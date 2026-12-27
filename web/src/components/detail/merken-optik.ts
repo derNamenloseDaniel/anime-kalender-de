@@ -34,3 +34,8 @@ export function merkenMenueLage(knopf: { top: number; bottom: number }, fensterH
   if (knopf.bottom + 4 + MERKEN_MENUE_HOEHE <= fensterHoehe) return { top: knopf.bottom + 4 }
   return knopf.top - 4 - MERKEN_MENUE_HOEHE >= 0 ? { bottom: fensterHoehe - knopf.top + 4 } : { bottom: 4 }
 }
+
+/** Hat sich der Knopf seit dem Öffnen bewegt? Bruchteile eines Pixels (Zoom, Rundung) zählen nicht. */
+export function merkenKnopfBewegt(vorher: { top: number; left: number }, jetzt: { top: number; left: number }): boolean {
+  return Math.abs(jetzt.top - vorher.top) > 1 || Math.abs(jetzt.left - vorher.left) > 1
+}

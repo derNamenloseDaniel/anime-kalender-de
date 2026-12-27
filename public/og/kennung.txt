@@ -545,6 +545,7 @@ dr-stone-science-future-part1 44c50f4500
 dr-stone-science-future-part2 c93a8b26a9
 dragon-ball-daima-rtlplus c9c6f81009
 dragon-ball-daima-toggo-plus 92b6230fde
+dragon-ball-daima-toggo-plus-2026-12 da60104619
 dragon-ball-super-broly-crunchyroll-de-2023-07-07 1ac91bdfe8
 dragon-ball-super-super-hero-crunchyroll-de-2023-07-13 066bd87710
 dragon-ball-super-super-hero-prosieben-maxx-2026-12-31 5d812771af
@@ -888,7 +889,7 @@ nukitashi-vol1 5e45d4f0a3
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx 27423e444b
+one-piece-whole-cake-island-prosieben-maxx f2bcaa5583
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 orient-cour-2-crunchyroll-de-2022-09-19 aa819bfd4b

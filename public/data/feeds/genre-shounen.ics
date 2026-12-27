@@ -12,7 +12,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:cr-GT00371866@2026-12-21@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261221T143000Z
 DTEND:20261221T150000Z
 SUMMARY:⚠ nicht erschienen: PSYREN – Folge 7/10
@@ -21,20 +21,30 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nD
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-21@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20261221T175000Z
-DTEND:20261221T182000Z
-SUMMARY:ONE PIECE – Folge 810/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-21#814@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261221T173000Z
+DTEND:20261221T180000Z
+SUMMARY:ONE PIECE – Folge 814/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nDetails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-21#815@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261221T175500Z
+DTEND:20261221T182500Z
+SUMMARY:ONE PIECE – Folge 815/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nDetails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:akame-ga-kill-prosieben-fun@2026-12-21#10@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261221T195500Z
 DTEND:20261221T202500Z
 SUMMARY:Akame ga Kill! – Folge 10–11/24
@@ -43,8 +53,18 @@ DESCRIPTION:Plattform: ProSieben FUN\nRelease-Art: Wöchentlich (Simuldub)\
 CATEGORIES:ProSieben FUN
 END:VEVENT
 BEGIN:VEVENT
+UID:dragon-ball-daima-toggo-plus-2026-12@2026-12-21@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261221T201500Z
+DTEND:20261221T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 11/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nDe
+ tails: https://anime-kalender.de/t/15503/
+CATEGORIES:TOGGO plus
+END:VEVENT
+BEGIN:VEVENT
 UID:auto-9181-primevideo@2026-12-21@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Motto To Love-Ru: Trouble (wieder bei Prime Video) (laut Anime2You)
@@ -56,44 +76,82 @@ DESCRIPTION:Plattform: Prime Video\nRelease-Art: Katalogtitel\nWar schon ei
 CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-22@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20261222T175000Z
-DTEND:20261222T182000Z
-SUMMARY:ONE PIECE – Folge 811/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-22#816@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261222T173000Z
+DTEND:20261222T180000Z
+SUMMARY:ONE PIECE – Folge 816/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nDetails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-23@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20261223T175000Z
-DTEND:20261223T182000Z
-SUMMARY:ONE PIECE – Folge 812/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-22#817@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261222T180000Z
+DTEND:20261222T183000Z
+SUMMARY:ONE PIECE – Folge 817/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nDetails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-24@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20261224T175000Z
-DTEND:20261224T182000Z
-SUMMARY:ONE PIECE – Folge 813/877
+UID:dragon-ball-daima-toggo-plus-2026-12@2026-12-22@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261222T201500Z
+DTEND:20261222T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 12/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nDe
+ tails: https://anime-kalender.de/t/15503/
+CATEGORIES:TOGGO plus
+END:VEVENT
+BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-23#818@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261223T173000Z
+DTEND:20261223T180000Z
+SUMMARY:ONE PIECE – Folge 818/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nDetails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-23#819@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261223T175500Z
+DTEND:20261223T182500Z
+SUMMARY:ONE PIECE – Folge 819/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nDetails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:dragon-ball-daima-toggo-plus-2026-12@2026-12-23@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261223T201500Z
+DTEND:20261223T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 13/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nDe
+ tails: https://anime-kalender.de/t/15503/
+CATEGORIES:TOGGO plus
+END:VEVENT
+BEGIN:VEVENT
+UID:dragon-ball-daima-toggo-plus-2026-12@2026-12-24@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261224T201500Z
+DTEND:20261224T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 14/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nDe
+ tails: https://anime-kalender.de/t/15503/
+CATEGORIES:TOGGO plus
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo-revengers-s3-disneyplus@2026-12-25@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261225T170000Z
 DTEND:20261225T173000Z
 SUMMARY:Tokyo Revengers: War of the Three Titans – Folge 13/13
@@ -102,20 +160,18 @@ DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nDetai
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-25@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20261225T175000Z
-DTEND:20261225T182000Z
-SUMMARY:ONE PIECE – Folge 814/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
+UID:dragon-ball-daima-toggo-plus-2026-12@2026-12-25@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261225T201500Z
+DTEND:20261225T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 15/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nDe
+ tails: https://anime-kalender.de/t/15503/
+CATEGORIES:TOGGO plus
 END:VEVENT
 BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2026-12-25@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261225T225000Z
 DTEND:20261225T232000Z
 SUMMARY:Chainsaw Man – Folge 2/12
@@ -125,7 +181,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2026-12-26@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261226T160000Z
 DTEND:20261226T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 8/13
@@ -135,7 +191,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00371866@2026-12-28@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261228T143000Z
 DTEND:20261228T150000Z
 SUMMARY:PSYREN – Folge 7/10
@@ -147,7 +203,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2026-12-28@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261228T155000Z
 DTEND:20261228T162000Z
 SUMMARY:Black Clover – Folge 155/170
@@ -156,20 +212,8 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-28@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20261228T175000Z
-DTEND:20261228T182000Z
-SUMMARY:ONE PIECE – Folge 815/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:akame-ga-kill-prosieben-fun@2026-12-28#12@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261228T195500Z
 DTEND:20261228T202500Z
 SUMMARY:Akame ga Kill! – Folge 12–13/24
@@ -178,8 +222,33 @@ DESCRIPTION:Plattform: ProSieben FUN\nRelease-Art: Wöchentlich (Simuldub)\
 CATEGORIES:ProSieben FUN
 END:VEVENT
 BEGIN:VEVENT
+UID:dragon-ball-daima-toggo-plus-2026-12@2026-12-28@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261228T201500Z
+DTEND:20261228T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 16/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nGe
+ schätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus 
+ oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/15
+ 503/
+CATEGORIES:TOGGO plus
+END:VEVENT
+BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-28#820@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:ONE PIECE – Folge 820–821/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2026-12-29@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261229T155000Z
 DTEND:20261229T162000Z
 SUMMARY:Black Clover – Folge 156/170
@@ -190,20 +259,33 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-29@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20261229T175000Z
-DTEND:20261229T182000Z
-SUMMARY:ONE PIECE – Folge 816/877
+UID:dragon-ball-daima-toggo-plus-2026-12@2026-12-29@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261229T201500Z
+DTEND:20261229T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 17/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nGe
+ schätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus 
+ oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/15
+ 503/
+CATEGORIES:TOGGO plus
+END:VEVENT
+BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-29#822@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:ONE PIECE – Folge 822–823/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2026-12-30@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261230T155000Z
 DTEND:20261230T162000Z
 SUMMARY:Black Clover – Folge 157/170
@@ -214,33 +296,34 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-30@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20261230T175000Z
-DTEND:20261230T182000Z
-SUMMARY:ONE PIECE – Folge 817/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
+UID:dragon-ball-daima-toggo-plus-2026-12@2026-12-30@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261230T201500Z
+DTEND:20261230T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 18/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nGe
+ schätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus 
+ oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/15
+ 503/
+CATEGORIES:TOGGO plus
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-31@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20261231T175000Z
-DTEND:20261231T182000Z
-SUMMARY:ONE PIECE – Folge 818/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-30#824@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:ONE PIECE – Folge 824–825/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:dragon-ball-super-super-hero-prosieben-maxx-2026-12-31@2026-12-31@anime
  -kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20261231T191500Z
 DTEND:20261231T194500Z
 SUMMARY:Dragon Ball Super: Super Hero
@@ -249,20 +332,32 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Film\nDetails: https://
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-01@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270101T175000Z
-DTEND:20270101T182000Z
-SUMMARY:ONE PIECE – Folge 819/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
+UID:dragon-ball-daima-toggo-plus-2026-12@2026-12-31@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20261231T201500Z
+DTEND:20261231T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 19/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nGe
+ schätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus 
+ oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/15
+ 503/
+CATEGORIES:TOGGO plus
+END:VEVENT
+BEGIN:VEVENT
+UID:dragon-ball-daima-toggo-plus-2026-12@2027-01-01@anime-kalender-de
+DTSTAMP:20261227T142125Z
+DTSTART:20270101T201500Z
+DTEND:20270101T204500Z
+SUMMARY:Dragon Ball DAIMA – Folge 20/20
+DESCRIPTION:Plattform: TOGGO plus\nRelease-Art: Wöchentlich (Simuldub)\nGe
+ schätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus 
+ oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/15
+ 503/
+CATEGORIES:TOGGO plus
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-177476-netflix@2027-01-01@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Yaiba: Samurai Legend (neu bei Netflix) (laut Anime2You)
@@ -274,7 +369,7 @@ CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-02@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270102T160000Z
 DTEND:20270102T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 9/13
@@ -286,7 +381,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00371866@2027-01-04@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270104T143000Z
 DTEND:20270104T150000Z
 SUMMARY:PSYREN – Folge 8/10
@@ -298,7 +393,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-04@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270104T155000Z
 DTEND:20270104T162000Z
 SUMMARY:Black Clover – Folge 158/170
@@ -309,20 +404,8 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-04@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270104T175000Z
-DTEND:20270104T182000Z
-SUMMARY:ONE PIECE – Folge 820/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:akame-ga-kill-prosieben-fun@2027-01-04#14@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270104T195500Z
 DTEND:20270104T202500Z
 SUMMARY:Akame ga Kill! – Folge 14–15/24
@@ -331,8 +414,21 @@ DESCRIPTION:Plattform: ProSieben FUN\nRelease-Art: Wöchentlich (Simuldub)\
 CATEGORIES:ProSieben FUN
 END:VEVENT
 BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-04#826@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:ONE PIECE – Folge 826–827/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270105T155000Z
 DTEND:20270105T162000Z
 SUMMARY:Black Clover – Folge 159/170
@@ -343,20 +439,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270105T175000Z
-DTEND:20270105T182000Z
-SUMMARY:ONE PIECE – Folge 821/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-05#828@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:ONE PIECE – Folge 828–829/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-06@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270106T155000Z
 DTEND:20270106T162000Z
 SUMMARY:Black Clover – Folge 160/170
@@ -367,20 +464,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-06@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270106T175000Z
-DTEND:20270106T182000Z
-SUMMARY:ONE PIECE – Folge 822/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-06#830@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:ONE PIECE – Folge 830–831/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-1735-disneyplus-folge-284-348@2027-01-06@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Naruto Shippuden – Staffel 6 (neu bei Disney+)
@@ -391,7 +489,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-07@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270107T155000Z
 DTEND:20270107T162000Z
 SUMMARY:Black Clover – Folge 161/170
@@ -402,20 +500,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-07@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270107T175000Z
-DTEND:20270107T182000Z
-SUMMARY:ONE PIECE – Folge 823/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-07#832@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:ONE PIECE – Folge 832–833/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-08@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270108T155000Z
 DTEND:20270108T162000Z
 SUMMARY:Black Clover – Folge 162/170
@@ -426,20 +525,8 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-08@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270108T175000Z
-DTEND:20270108T182000Z
-SUMMARY:ONE PIECE – Folge 824/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-01-08@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270108T225000Z
 DTEND:20270108T232000Z
 SUMMARY:Chainsaw Man – Folge 3/12
@@ -448,8 +535,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-08#834@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:ONE PIECE – Folge 834–835/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-09@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270109T160000Z
 DTEND:20270109T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 10/13
@@ -461,7 +561,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00371866@2027-01-11@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270111T143000Z
 DTEND:20270111T150000Z
 SUMMARY:PSYREN – Folge 9/10
@@ -473,7 +573,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-11@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270111T155000Z
 DTEND:20270111T162000Z
 SUMMARY:Black Clover – Folge 163/170
@@ -484,20 +584,8 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-11@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270111T175000Z
-DTEND:20270111T182000Z
-SUMMARY:ONE PIECE – Folge 825/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:akame-ga-kill-prosieben-fun@2027-01-11#16@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270111T195500Z
 DTEND:20270111T202500Z
 SUMMARY:Akame ga Kill! – Folge 16–17/24
@@ -506,8 +594,21 @@ DESCRIPTION:Plattform: ProSieben FUN\nRelease-Art: Wöchentlich (Simuldub)\
 CATEGORIES:ProSieben FUN
 END:VEVENT
 BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-11#836@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:ONE PIECE – Folge 836–837/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-12@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270112T155000Z
 DTEND:20270112T162000Z
 SUMMARY:Black Clover – Folge 164/170
@@ -518,20 +619,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-12@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270112T175000Z
-DTEND:20270112T182000Z
-SUMMARY:ONE PIECE – Folge 826/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-12#838@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:ONE PIECE – Folge 838–839/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-13@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270113T155000Z
 DTEND:20270113T162000Z
 SUMMARY:Black Clover – Folge 165/170
@@ -542,20 +644,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-13@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270113T175000Z
-DTEND:20270113T182000Z
-SUMMARY:ONE PIECE – Folge 827/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-13#840@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:ONE PIECE – Folge 840–841/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-14@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270114T155000Z
 DTEND:20270114T162000Z
 SUMMARY:Black Clover – Folge 166/170
@@ -566,20 +669,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-14@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270114T175000Z
-DTEND:20270114T182000Z
-SUMMARY:ONE PIECE – Folge 828/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-14#842@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:ONE PIECE – Folge 842–843/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270115T155000Z
 DTEND:20270115T162000Z
 SUMMARY:Black Clover – Folge 167/170
@@ -590,20 +694,8 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270115T175000Z
-DTEND:20270115T182000Z
-SUMMARY:ONE PIECE – Folge 829/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:call-of-the-night-s2-prosieben-maxx@2027-01-15#1@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270115T211500Z
 DTEND:20270115T214500Z
 SUMMARY:Call of the Night Staffel 2 – Folge 1–3/12
@@ -613,7 +705,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270115T225000Z
 DTEND:20270115T232000Z
 SUMMARY:Chainsaw Man – Folge 4/12
@@ -625,7 +717,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:please-put-them-on-takamine-vol1@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Bitte zieh dich an\, Takamine! – Vol. 1 (Disc)
@@ -635,7 +727,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:sakamoto-days-vol2@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Sakamoto Days – Vol. 2 (Disc)
@@ -646,7 +738,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:jujutsu-kaisen-hidden-inventory-premature-death-blu-ray@2027-01-15@anim
  e-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Jujutsu Kaisen: Hidden Inventory / Premature Death – The Movie (D
@@ -657,7 +749,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:dr-stone-science-future-part2@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Dr. STONE: Science Future – Teil 2 (Disc)
@@ -669,7 +761,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:dragon-ball-z-filmbox-2-rache-fuer-freezer@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Dragon Ball Z: Rache für Freezer (Disc)
@@ -679,7 +771,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:dragon-ball-z-filmbox-2-coolers-rueckkehr@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Dragon Ball Z: Coolers Rückkehr (Disc)
@@ -690,7 +782,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:dragon-ball-z-filmbox-2-angriff-der-cyborgs@2027-01-15@anime-kalender-d
  e
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Dragon Ball Z: Angriff der Cyborgs (Disc)
@@ -701,7 +793,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:dragon-ball-z-filmbox-2-der-legendaere-super-saiyajin@2027-01-15@anime-
  kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Dragon Ball Z: Der Legendäre Super-Saiyajin (Disc)
@@ -710,8 +802,21 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nUhrzeit n
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-15#844@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:ONE PIECE – Folge 844–845/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-16@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270116T160000Z
 DTEND:20270116T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 11/13
@@ -723,7 +828,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00371866@2027-01-18@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270118T143000Z
 DTEND:20270118T150000Z
 SUMMARY:PSYREN – Folge 10/10
@@ -735,7 +840,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-18@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270118T155000Z
 DTEND:20270118T162000Z
 SUMMARY:Black Clover – Folge 168/170
@@ -746,20 +851,8 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-18@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270118T175000Z
-DTEND:20270118T182000Z
-SUMMARY:ONE PIECE – Folge 830/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:akame-ga-kill-prosieben-fun@2027-01-18#18@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270118T195500Z
 DTEND:20270118T202500Z
 SUMMARY:Akame ga Kill! – Folge 18–19/24
@@ -768,8 +861,21 @@ DESCRIPTION:Plattform: ProSieben FUN\nRelease-Art: Wöchentlich (Simuldub)\
 CATEGORIES:ProSieben FUN
 END:VEVENT
 BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-18#846@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:ONE PIECE – Folge 846–847/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:auto-a2y-178025-disneyplus-folge-13-24@2027-01-18@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Gachiakuta – Teil 2 (neu bei Disney+)
@@ -780,7 +886,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270119T155000Z
 DTEND:20270119T162000Z
 SUMMARY:Black Clover – Folge 169/170
@@ -791,20 +897,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270119T175000Z
-DTEND:20270119T182000Z
-SUMMARY:ONE PIECE – Folge 831/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-19#848@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:ONE PIECE – Folge 848–849/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s4-prosieben-maxx@2027-01-20@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270120T155000Z
 DTEND:20270120T162000Z
 SUMMARY:Black Clover – Folge 170/170
@@ -815,44 +922,34 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-20@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270120T175000Z
-DTEND:20270120T182000Z
-SUMMARY:ONE PIECE – Folge 832/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-20#850@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:ONE PIECE – Folge 850–851/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-21@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270121T175000Z
-DTEND:20270121T182000Z
-SUMMARY:ONE PIECE – Folge 833/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-21#852@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:ONE PIECE – Folge 852–853/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-22@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270122T175000Z
-DTEND:20270122T182000Z
-SUMMARY:ONE PIECE – Folge 834/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:call-of-the-night-s2-prosieben-maxx@2027-01-22#4@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270122T211500Z
 DTEND:20270122T214500Z
 SUMMARY:Call of the Night Staffel 2 – Folge 4–6/12
@@ -862,7 +959,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-01-22@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270122T225000Z
 DTEND:20270122T232000Z
 SUMMARY:Chainsaw Man – Folge 5/12
@@ -873,8 +970,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-22#854@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:ONE PIECE – Folge 854–855/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-23@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270123T160000Z
 DTEND:20270123T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 12/13
@@ -885,20 +995,8 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-25@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270125T175000Z
-DTEND:20270125T182000Z
-SUMMARY:ONE PIECE – Folge 835/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:akame-ga-kill-prosieben-fun@2027-01-25#20@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270125T195500Z
 DTEND:20270125T202500Z
 SUMMARY:Akame ga Kill! – Folge 20–21/24
@@ -907,56 +1005,60 @@ DESCRIPTION:Plattform: ProSieben FUN\nRelease-Art: Wöchentlich (Simuldub)\
 CATEGORIES:ProSieben FUN
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-26@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270126T175000Z
-DTEND:20270126T182000Z
-SUMMARY:ONE PIECE – Folge 836/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-25#856@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:ONE PIECE – Folge 856–857/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-27@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270127T175000Z
-DTEND:20270127T182000Z
-SUMMARY:ONE PIECE – Folge 837/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-26#858@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:ONE PIECE – Folge 858–859/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-28@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270128T175000Z
-DTEND:20270128T182000Z
-SUMMARY:ONE PIECE – Folge 838/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-27#860@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:ONE PIECE – Folge 860–861/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-29@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270129T175000Z
-DTEND:20270129T182000Z
-SUMMARY:ONE PIECE – Folge 839/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-28#862@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:ONE PIECE – Folge 862–863/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:call-of-the-night-s2-prosieben-maxx@2027-01-29#7@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270129T211500Z
 DTEND:20270129T214500Z
 SUMMARY:Call of the Night Staffel 2 – Folge 7–9/12
@@ -966,7 +1068,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-01-29@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270129T225000Z
 DTEND:20270129T232000Z
 SUMMARY:Chainsaw Man – Folge 6/12
@@ -977,8 +1079,21 @@ DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-29#864@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:ONE PIECE – Folge 864–865/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-30@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270130T160000Z
 DTEND:20270130T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 13/13
@@ -989,20 +1104,8 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-01@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270201T175000Z
-DTEND:20270201T182000Z
-SUMMARY:ONE PIECE – Folge 840/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:akame-ga-kill-prosieben-fun@2027-02-01#22@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270201T195500Z
 DTEND:20270201T202500Z
 SUMMARY:Akame ga Kill! – Folge 22–23/24
@@ -1011,44 +1114,60 @@ DESCRIPTION:Plattform: ProSieben FUN\nRelease-Art: Wöchentlich (Simuldub)\
 CATEGORIES:ProSieben FUN
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-02@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270202T175000Z
-DTEND:20270202T182000Z
-SUMMARY:ONE PIECE – Folge 841/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-01#866@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:ONE PIECE – Folge 866–867/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-03@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270203T175000Z
-DTEND:20270203T182000Z
-SUMMARY:ONE PIECE – Folge 842/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-02#868@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:ONE PIECE – Folge 868–869/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-04@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270204T175000Z
-DTEND:20270204T182000Z
-SUMMARY:ONE PIECE – Folge 843/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-03#870@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:ONE PIECE – Folge 870–871/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-04#872@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:ONE PIECE – Folge 872–873/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-171630-netflix@2027-02-04@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:The One Piece (laut Anime2You)
@@ -1058,20 +1177,8 @@ DESCRIPTION:Plattform: Netflix\nRelease-Art: Katalogtitel\nLaut Anime2You\,
 CATEGORIES:Netflix
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270205T175000Z
-DTEND:20270205T182000Z
-SUMMARY:ONE PIECE – Folge 844/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:call-of-the-night-s2-prosieben-maxx@2027-02-05#10@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270205T211500Z
 DTEND:20270205T214500Z
 SUMMARY:Call of the Night Staffel 2 – Folge 10–12/12
@@ -1081,7 +1188,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270205T225000Z
 DTEND:20270205T232000Z
 SUMMARY:Chainsaw Man – Folge 7/12
@@ -1093,7 +1200,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:good-luck-girl-vol-1-2026-11-20@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Good Luck Girl! – Vol. 1 (Disc)
@@ -1103,7 +1210,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cafe-terrace-and-its-goddesses-s1-box@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:The Café Terrace and Its Goddesses – Staffel 1 (Disc)
@@ -1114,7 +1221,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:im-standing-on-a-million-lives-s2-box@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:I'm Standing on a Million Lives – Staffel 2 (Disc)
@@ -1124,8 +1231,21 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nAuf Deuts
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-05#874@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:ONE PIECE – Folge 874–875/877
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:auto-a2y-151801-disc-2027-02-05@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Mashle: Magic and Muscles (Disc)
@@ -1135,7 +1255,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-124080-disc-2027-02-05@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Horimiya (Disc)
@@ -1144,20 +1264,8 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nUhrzeit n
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-08@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270208T175000Z
-DTEND:20270208T182000Z
-SUMMARY:ONE PIECE – Folge 845/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:akame-ga-kill-prosieben-fun@2027-02-08@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270208T195500Z
 DTEND:20270208T202500Z
 SUMMARY:Akame ga Kill! – Folge 24/24
@@ -1166,56 +1274,21 @@ DESCRIPTION:Plattform: ProSieben FUN\nRelease-Art: Wöchentlich (Simuldub)\
 CATEGORIES:ProSieben FUN
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-09@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270209T175000Z
-DTEND:20270209T182000Z
-SUMMARY:ONE PIECE – Folge 846/877
+UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-08#876@anime-kalende
+ r-de
+DTSTAMP:20261227T142125Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:ONE PIECE – Folge 876–877/877
 DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-10@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270210T175000Z
-DTEND:20270210T182000Z
-SUMMARY:ONE PIECE – Folge 847/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-11@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270211T175000Z
-DTEND:20270211T182000Z
-SUMMARY:ONE PIECE – Folge 848/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-12@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270212T175000Z
-DTEND:20270212T182000Z
-SUMMARY:ONE PIECE – Folge 849/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
+ \nUhrzeit noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter g
+ enannter Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDet
+ ails: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-02-12@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270212T225000Z
 DTEND:20270212T232000Z
 SUMMARY:Chainsaw Man – Folge 8/12
@@ -1227,7 +1300,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:sakamoto-days-teil-2-vol-3-2026-11-13@2027-02-12@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Sakamoto Days: Teil 2 – Vol. 3 (Disc)
@@ -1236,68 +1309,8 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nUhrzeit n
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270215T175000Z
-DTEND:20270215T182000Z
-SUMMARY:ONE PIECE – Folge 850/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-16@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270216T175000Z
-DTEND:20270216T182000Z
-SUMMARY:ONE PIECE – Folge 851/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-17@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270217T175000Z
-DTEND:20270217T182000Z
-SUMMARY:ONE PIECE – Folge 852/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-18@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270218T175000Z
-DTEND:20270218T182000Z
-SUMMARY:ONE PIECE – Folge 853/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270219T175000Z
-DTEND:20270219T182000Z
-SUMMARY:ONE PIECE – Folge 854/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270219T225000Z
 DTEND:20270219T232000Z
 SUMMARY:Chainsaw Man – Folge 9/12
@@ -1309,7 +1322,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:yaiba-samurai-legend-vol-2-2027-02-19@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Yaiba: Samurai Legend – Vol. 2 (Disc)
@@ -1320,7 +1333,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:tsukimichi-s1-gesamtausgabe@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:TSUKIMICHI: Moonlit Fantasy – Staffel 1 (Gesamtausgabe) (Disc)
@@ -1330,7 +1343,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-198113-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Kill Blue (polyband-Shop) (Disc)
@@ -1341,7 +1354,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-813-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Dragon Ball Z (Disc)
@@ -1351,7 +1364,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-158927-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Spy × Family: Staffel 2 (Disc)
@@ -1361,68 +1374,8 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nAuf Deuts
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-22@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270222T175000Z
-DTEND:20270222T182000Z
-SUMMARY:ONE PIECE – Folge 855/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-23@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270223T175000Z
-DTEND:20270223T182000Z
-SUMMARY:ONE PIECE – Folge 856/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-24@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270224T175000Z
-DTEND:20270224T182000Z
-SUMMARY:ONE PIECE – Folge 857/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-25@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270225T175000Z
-DTEND:20270225T182000Z
-SUMMARY:ONE PIECE – Folge 858/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-26@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270226T175000Z
-DTEND:20270226T182000Z
-SUMMARY:ONE PIECE – Folge 859/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-02-26@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270226T225000Z
 DTEND:20270226T232000Z
 SUMMARY:Chainsaw Man – Folge 10/12
@@ -1434,7 +1387,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-198113-disc-2027-01-29@2027-02-26@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Kill Blue – Vol. 1 (Disc)
@@ -1444,68 +1397,8 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nAuf Deuts
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-01@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270301T175000Z
-DTEND:20270301T182000Z
-SUMMARY:ONE PIECE – Folge 860/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-02@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270302T175000Z
-DTEND:20270302T182000Z
-SUMMARY:ONE PIECE – Folge 861/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-03@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270303T175000Z
-DTEND:20270303T182000Z
-SUMMARY:ONE PIECE – Folge 862/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-04@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270304T175000Z
-DTEND:20270304T182000Z
-SUMMARY:ONE PIECE – Folge 863/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270305T175000Z
-DTEND:20270305T182000Z
-SUMMARY:ONE PIECE – Folge 864/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-03-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270305T225000Z
 DTEND:20270305T232000Z
 SUMMARY:Chainsaw Man – Folge 11/12
@@ -1517,7 +1410,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:good-luck-girl-vol-2-2027-02-05@2027-03-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Good Luck Girl! – Vol. 2 (Disc)
@@ -1527,7 +1420,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:spy-family-s1-steelbook@2027-03-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Spy × Family – Staffel 1 (Steelbook) (Disc)
@@ -1538,7 +1431,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:kaiju-no8-s2-komplettbox@2027-03-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Kaiju No. 8 – Staffel 2 – Komplettbox (Disc)
@@ -1548,7 +1441,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-128893-disc-2027-03-05@2027-03-05@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Hell’s Paradise (Disc)
@@ -1558,68 +1451,8 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nAuf Deuts
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-08@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270308T175000Z
-DTEND:20270308T182000Z
-SUMMARY:ONE PIECE – Folge 865/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-09@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270309T175000Z
-DTEND:20270309T182000Z
-SUMMARY:ONE PIECE – Folge 866/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-10@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270310T175000Z
-DTEND:20270310T182000Z
-SUMMARY:ONE PIECE – Folge 867/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-11@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270311T175000Z
-DTEND:20270311T182000Z
-SUMMARY:ONE PIECE – Folge 868/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-12@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270312T175000Z
-DTEND:20270312T182000Z
-SUMMARY:ONE PIECE – Folge 869/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:chainsaw-man-prosieben-maxx@2027-03-12@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART:20270312T225000Z
 DTEND:20270312T232000Z
 SUMMARY:Chainsaw Man – Folge 12/12
@@ -1631,7 +1464,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:sakamoto-days-teil-2-vol-4-2026-12-18@2027-03-12@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:Sakamoto Days: Teil 2 – Vol. 4 (Disc)
@@ -1640,68 +1473,8 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nUhrzeit n
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-15@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270315T175000Z
-DTEND:20270315T182000Z
-SUMMARY:ONE PIECE – Folge 870/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-16@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270316T175000Z
-DTEND:20270316T182000Z
-SUMMARY:ONE PIECE – Folge 871/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-17@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270317T175000Z
-DTEND:20270317T182000Z
-SUMMARY:ONE PIECE – Folge 872/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-18@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270318T175000Z
-DTEND:20270318T182000Z
-SUMMARY:ONE PIECE – Folge 873/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270319T175000Z
-DTEND:20270319T182000Z
-SUMMARY:ONE PIECE – Folge 874/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:please-put-them-on-takamine-vol2@2027-03-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Bitte zieh dich an\, Takamine! – Vol. 2 (Disc)
@@ -1711,7 +1484,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:dragon-ball-z-movies-box-3@2027-03-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Dragon Ball Z – Movies Box Vol. 3 (Disc)
@@ -1721,7 +1494,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-176276-disc@2027-03-19@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Demon Slave: Staffel 2 (Disc)
@@ -1730,44 +1503,8 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nUhrzeit n
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-22@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270322T175000Z
-DTEND:20270322T182000Z
-SUMMARY:ONE PIECE – Folge 875/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-23@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270323T175000Z
-DTEND:20270323T182000Z
-SUMMARY:ONE PIECE – Folge 876/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2027-03-24@anime-kalender-de
-DTSTAMP:20261227T121616Z
-DTSTART:20270324T175000Z
-DTEND:20270324T182000Z
-SUMMARY:ONE PIECE – Folge 877/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
- mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
- t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:auto-179950-disc@2027-03-25@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Petals of Reincarnation (Disc)
@@ -1777,7 +1514,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:jujutsu-kaisen-2027-05-07@2027-05-07@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Jujutsu Kaisen (Disc)
@@ -1787,7 +1524,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-176276-disc-2027-05-21@2027-05-21@anime-kalender-de
-DTSTAMP:20261227T121616Z
+DTSTAMP:20261227T142125Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270522
 SUMMARY:Demon Slave: Staffel 2 – Vol. 2 (Disc)

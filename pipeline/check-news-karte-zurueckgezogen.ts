@@ -44,12 +44,12 @@ pruefe('geltende Meldung: nichts gestrichen, kein Hinweis', !text(gilt).includes
 const halb = karte([meldung('disc', '2027-01-15', true), meldung('disc', '2027-02-05', false)])
 pruefe('eine gilt: kein „zurückgezogen“ auf der Karte', !text(halb).includes('zurückgezogen') && !halb.includes('line-through'), text(halb))
 pruefe('zwei Meldungen einer Art: Zähler 2 am Chip', /Auf Disc<span[^>]*>2<\/span>/.test(halb), halb)
-pruefe('eine Meldung: kein Zähler', !gilt.includes("Angekündigt<span"), gilt)
 pruefe('… und sie steht in der Kurzform', text(halb).includes('05.02.2027') && !text(halb).includes('15.01.2027'), text(halb))
 
 /* Zwei Arten, eine zurückgezogen: nur deren Chip ist gestrichen. */
 const zwei = karte([meldung('angekuendigt', '2026-12-21', false), meldung('disc', '2027-01-15', true)])
 pruefe('nur die zurückgezogene Art ist gestrichen', gestrichen(zwei).length === 1 && gestrichen(zwei)[0]!.includes('Disc') && text(zwei).split('zurückgezogen').length === 2 && text(zwei).includes('Neu angekündigt'), gestrichen(zwei))
+pruefe('eine Meldung je Art: kein Zähler', text(zwei).includes('Angekündigt') && text(zwei).includes('Auf Disc') && !/(Angekündigt|Auf Disc)<span/.test(zwei), zwei)
 
 /* Weiterer Anbieter ist eine eigene Gruppe: eigene Pille, hinter „Neu auf Deutsch“, eigener Filter (27.12.2026). */
 const bei = (platform: string, weiterer: boolean): NewsMeldung => ({ art: 'neu', datum: '2026-12-21', platform, ...(weiterer ? { weiterer } : {}) }) as NewsMeldung

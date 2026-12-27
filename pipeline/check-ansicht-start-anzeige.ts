@@ -381,7 +381,7 @@ console.log('\n„News“')
   halt = undefined
   console.warn = warnen
   DATEIEN['news-rest.json'] = REST
-  await mitBild(false, () => zeichne(anfang(), async () => {
+  await mitBild(false, () => zeichne(anfang(), async (neu) => {
     await gezeichnet()
     pruefe('vor dem größten Bild ist nichts weiter angefragt', gefragt.length === 0, gefragt)
     pruefe('die Kachel und die neueste Ausgabe stehen, ein nur teilweise bekannter Tag nicht', steht(900011) && !steht(900012) && !steht(900015) && da('data-ausgabe') === 1)
@@ -399,6 +399,8 @@ console.log('\n„News“')
     await bilderFertig()
     await bilderFertig()
     pruefe('… und die übrigen Tage in ihrer Reihenfolge', dom.wurzel.finde((k) => k.getAttribute('data-ausgabe') !== null).map((k) => k.getAttribute('data-ausgabe')).join() === '2026-12-26,2026-12-24,2026-12-20')
+    await neu(baueDataset([...FILME, titel(900004)] as never, [...KINO, spielt(900004, '2026-12-30')] as never, [], META as never))
+    pruefe('der volle Datensatz geht danach vor: ein Film, den nur er kennt, steht im Kino', steht(900004))
   }))
   await zeichne(anfang({ kino: 0 }), async () => pruefe('ohne Filme kein Platz dafür', da('data-kino-platz') === 0))
   await zeichne(anfang(), async (neu) => {

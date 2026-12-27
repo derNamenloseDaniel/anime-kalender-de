@@ -22,6 +22,7 @@ import type { NewsEintrag, Release, Title } from '../shared/types.ts'
 import { eigeneKennungen, uebersetzteKopie } from '../tools/vite-kennungen.ts'
 import { ansichtPakete, type Paket } from '../tools/vite-vorladen-pakete.ts'
 import { kopfAnsichtBilder } from '../tools/vite-vorladen-bilder.ts'
+import { BANNER_KACHEL_SIZES } from '../web/src/lib/news-bild.ts'
 import { ohneReiterListen, vorladeSkript } from '../tools/vite-vorladen.ts'
 import { TITEL_BLOCK } from '../tools/vite-vorladen-titel.ts'
 import { ergaenzeStartKoepfe } from './lib/start-koepfe.ts'
@@ -74,6 +75,9 @@ console.log('\nSchnitt: News')
   const sichtbar = ohneAusgeblendete(NEWS, klein.titleById).map((n) => n.titelId)
   pruefe('Meldungen zu ausgeblendeten Titeln (Ecchi) fehlen, alle anderen stehen da', gleich(sichtbar, [900007, 900098]) && gleich(sichtbar, ohneAusgeblendete(NEWS, voll.titleById).map((n) => n.titelId)), sichtbar)
   pruefe('mit: Kinotitel und gemeldete Ecchi-Titel, ohne: alles Übrige', gleich(newsKopf.titles.map((t) => t.id), [900002, 900005, 900001, 900003, 900004]), newsKopf.titles.map((t) => t.id))
+  const beleg = { url: 'https://x.test/a', name: 'x.test', veroeffentlichtAm: '2026-12-24' }
+  const mitBeleg = baueNewsKopf(KERN, [], [meldung(900007, HEUTE, { art: 'neu', quelle: 'q', belege: [{ ...beleg, bild: 'b.webp', markierung: [1], erstGeprueftAm: 'x' }] }, { art: 'disc' })], STAND).news![0]!
+  pruefe('Belege ohne Bild und Prüfdaten, alles andere bleibt', gleich(mitBeleg.meldungen, [{ art: 'neu', quelle: 'q', belege: [{ url: beleg.url, name: beleg.name, veroeffentlichtAm: beleg.veroeffentlichtAm }] }, { art: 'disc' }]), mitBeleg.meldungen)
   pruefe('nur Kino-Releases', newsKopf.releases.length === 5 && newsKopf.releases.every((r) => r.platform === 'kino'))
   const reich = titel(900001, { slug: 'film-1', titleEn: 'En', titleRomaji: 'Ro', studios: ['S'], watchLinks: [{ url: 'https://x' }], bannerImage: 'b.jpg' })
   const klein1 = baueNewsKopf([reich], [release(900001, 'kino', HEUTE, { sources: ['https://x'], quellen: [{ url: 'https://x' }], cinemaUntil: MORGEN, sprache: 'de', year: 2026 })], [], STAND)
@@ -314,13 +318,14 @@ console.log('\nPakete aus dem Bündel')
 
 console.log('\nDas größte Bild')
 {
-  const b = kopfAnsichtBilder({ news: newsKopf, entdecken: entdeckenKopf }, HEUTE)
-  pruefe('News: derselbe Film an beiden Tagen steht einmal, ohne Tag, in der Breite der Karte', b.news?.length === 1 && b.news[0]![0] === '' && b.news[0]![1].src.endsWith('/w342/900004.jpg') === false && b.news[0]![1].sizes === '150px', b.news)
-  /* 900004 (Ecchi) startete zuletzt und führt die Liste an, die Seite blendet ihn aus: vorgeladen wird der erste sichtbare. */
-  pruefe('News: ein ausgeblendeter Film zählt nicht', b.news?.[0]?.[1].src.includes('/900001.jpg') === true, b.news?.[0]?.[1].src)
-  const wechsel = kopfAnsichtBilder({ news: baueNewsKopf(KERN, [release(900001, 'kino', '2026-11-28'), release(900002, 'kino', '2027-01-05')], [], STAND) }, HEUTE)
-  pruefe('News: läuft der erste Film morgen nicht mehr mit, hat jeder Tag sein Bild', gleich(wechsel.news?.map(([tag, x]) => [tag, x.src.slice(-10)]), [[HEUTE, '900001.jpg'], [MORGEN, '900002.jpg']]), wechsel.news?.map(([tag, x]) => [tag, x.src]))
-  pruefe('… beide in der Breite der Karte', wechsel.news?.every(([, x]) => x.sizes === '150px') === true, wechsel.news)
+  const kino = (titelId: number, datum: string, mehr: object = {}) => ({ ...meldung(titelId, HEUTE, { art: 'kino', platform: 'kino', datum }), beliebt: 30, banner: tmdb(`banner-${titelId}`), ...mehr }) as NewsEintrag
+  const kopfMit = (...news: NewsEintrag[]) => ({ ...newsKopf, news })
+  /* 900005 (Ecchi) wäre die wichtigste Meldung, die Seite blendet sie aus: vorgeladen wird die erste sichtbare. */
+  const b = kopfAnsichtBilder({ news: kopfMit(kino(900005, '2027-01-10', { beliebt: 40 }), kino(900007, '2027-01-10')), entdecken: entdeckenKopf }, HEUTE)
+  pruefe('News: dieselbe große Kachel an beiden Tagen steht einmal, ohne Tag, mit den Breiten der Kachel', b.news?.length === 1 && b.news[0]![0] === '' && b.news[0]![1].src.endsWith('/w500/banner-900007.jpg') && b.news[0]![1].srcSet?.includes('/w780/banner-900007.jpg 780w') === true && b.news[0]![1].sizes === BANNER_KACHEL_SIZES, b.news)
+  const wechsel = kopfAnsichtBilder({ news: kopfMit(kino(900001, HEUTE), kino(900002, '2027-06-05')) }, HEUTE)
+  pruefe('News: steht morgen eine andere groß, hat jeder Tag sein Bild', gleich(wechsel.news?.map(([tag, x]) => [tag, x.src.slice(-10)]), [[HEUTE, '900001.jpg'], [MORGEN, '900002.jpg']]), wechsel.news?.map(([tag, x]) => [tag, x.src]))
+  pruefe('… ohne Banner das Cover, ohne beides und ohne Meldungen keins', kopfAnsichtBilder({ news: kopfMit(kino(900001, MORGEN, { banner: undefined, cover: tmdb('c1') })) }, HEUTE).news?.[0]?.[1].src.endsWith('/c1.jpg') === true && [kopfMit(kino(900001, MORGEN, { banner: undefined })), kopfMit(), { ...newsKopf, news: undefined }].every((news) => gleich(kopfAnsichtBilder({ news }, HEUTE), { news: [] })))
   pruefe('Entdecken: das siebte und achte Cover des Mosaiks', gleich(b.entdecken?.map(([tag, x]) => [tag, x.src.slice(-10), x.sizes]), [['', '900113.jpg', '92px'], ['', '900115.jpg', '92px']]), b.entdecken)
   pruefe('ohne Kopfdateien keine Bilder', gleich(kopfAnsichtBilder({}, HEUTE), {}))
 }

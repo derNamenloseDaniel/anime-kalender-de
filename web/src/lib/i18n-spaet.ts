@@ -1,9 +1,13 @@
 import { KEYWORD_DE } from '@shared/mappings-keywords.ts'
 import { registriereSchlagworte, registriereSpaeteTexte } from './i18n-spaet-ablage.ts'
 import { TEXTE_ANTWORT } from './i18n-antwort.ts'
+import { TEXTE_FILTER } from './i18n-filter.ts'
+import { TEXTE_HERKUNFT } from './i18n-herkunft.ts'
 import { TEXTE_ENTDECKEN } from './i18n-spaet-entdecken.ts'
 import { TEXTE_NEWS } from './i18n-spaet-news.ts'
+import { TEXTE_SPRECHER } from './i18n-sprecher.ts'
 import { TEXTE_TV } from './i18n-tv.ts'
+import { TEXTE_ZEILEN } from './i18n-zeilen.ts'
 
 /**
  * Texte, die nur nachgeladene Ansichten brauchen (Detail-Panel, Datenbank, News, Seiten, Empfehlung, Einstellungen, Filterfeld, Monat).
@@ -12,6 +16,10 @@ import { TEXTE_TV } from './i18n-tv.ts'
  */
 export const TEXTE_SPAET = {
   ...TEXTE_ANTWORT,
+  ...TEXTE_FILTER,
+  ...TEXTE_HERKUNFT,
+  ...TEXTE_SPRECHER,
+  ...TEXTE_ZEILEN,
   ...TEXTE_NEWS,
   ...TEXTE_ENTDECKEN,
   ...TEXTE_TV,

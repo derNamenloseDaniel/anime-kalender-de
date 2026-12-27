@@ -9,6 +9,7 @@ import { extname, join, normalize } from 'node:path'
 import type { Plugin } from 'vite'
 import { uebersetzeVerzeichnis } from '../pipeline/lib/ausgabe-kennung.ts'
 import { ergaenzeFeeds } from '../pipeline/lib/abo-feeds.ts'
+import { ergaenzeNewsGesicht } from '../pipeline/lib/news-gesicht.ts'
 import { ergaenzeCartoonSeiten, ergaenzeStartKoepfe } from '../pipeline/lib/start-koepfe.ts'
 
 const KENNUNGEN = 'data/kennungen.json'
@@ -21,6 +22,7 @@ export function uebersetzteKopie(wurzel = process.cwd()): string {
   cpSync(join(wurzel, 'public/data'), kopie, { recursive: true })
   uebersetzeVerzeichnis(kopie, join(wurzel, KENNUNGEN))
   ergaenzeFeeds(kopie)
+  ergaenzeNewsGesicht(kopie)
   ergaenzeStartKoepfe(kopie)
   ergaenzeCartoonSeiten(kopie)
   return kopie
@@ -42,6 +44,7 @@ export function eigeneKennungen(kopie: string): Plugin {
       if (!existsSync(ziel) || existsSync(join(ziel, MARKE))) return
       uebersetzeVerzeichnis(ziel, join(process.cwd(), KENNUNGEN))
       ergaenzeFeeds(ziel)
+      ergaenzeNewsGesicht(ziel)
       ergaenzeStartKoepfe(ziel)
       ergaenzeCartoonSeiten(ziel)
       writeFileSync(join(ziel, MARKE), '')

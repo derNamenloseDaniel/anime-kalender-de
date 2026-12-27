@@ -22,7 +22,7 @@ import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { SubscribeView } from './web/src/components/StaticViews.tsx'
 import { SaisonView } from './web/src/components/SaisonView.tsx'
-import { NewsTag } from './web/src/components/news-tag.tsx'
+import { NewsAusgabe } from './web/src/components/news-ausgabe.tsx'
 import { HandyNavigation } from './web/src/components/HandyNavigation.tsx'
 import { MonthView } from './web/src/components/MonthView.tsx'
 import { KopfNavigation } from './web/src/components/KopfNavigation.tsx'
@@ -63,7 +63,7 @@ export const tablet = () => ({
 export const seiten = (teile) => ({
   abo: renderToStaticMarkup(h('div', { className: 'px-4' }, h(SubscribeView, { meta: { platforms: ['disneyplus', 'netflix', 'crunchyroll', 'adn', 'disc', 'kino', 'rtlplus', 'primevideo', 'joyn', 'paramountplus', 'tv', 'aniverse'] } }))),
   saison: renderToStaticMarkup(h(SaisonView, { data: { titles: [], releasesByTitle: new Map() }, favorites: new Set(), oeffne: nichts, reiter: 'jetzt', setReiter: nichts })),
-  news: renderToStaticMarkup(h('div', { className: 'px-3' }, h(NewsTag, { tag: '2026-01-01', alle: teile ?? [meldungen(1), meldungen(2), gleich(3), gleich(4), gleich(5), gleich(6)], offen: new Set(), gleichOffen: false, schalteGleich: nichts, umschalten: nichts, oeffne: nichts, verlaeufe: new Map() }))),
+  news: renderToStaticMarkup(h('div', { className: 'px-3' }, h(NewsAusgabe, { tag: '2026-01-01', alle: teile ?? [meldungen(1), meldungen(2), gleich(3), gleich(4), gleich(5), gleich(6), gleich(7)], offen: new Set(), buendelOffen: new Set(), schalteBuendel: nichts, umschalten: nichts, oeffne: nichts, verlaeufe: new Map() }))),
   nav: renderToStaticMarkup(h(HandyNavigation, { aktiv: 'news', onView: nichts, kalender: 'woche' })),
 })
 `
@@ -168,7 +168,7 @@ const SOLL = [
   { seite: 'abo', auswahl: 'a.rounded-lg', zahl: 2, h: (breite, i) => (breite < 364 && i === 0 ? 38 : 44) },
   { seite: 'abo', auswahl: 'summary', zahl: 1, h: () => 44 },
   { seite: 'saison', auswahl: '[role="tab"]', zahl: 3, h: () => 44 },
-  { seite: 'news', auswahl: 'button[aria-expanded].w-full.rounded-lg', zahl: 1, h: () => 44 },
+  { seite: 'news', auswahl: '[data-buendel] > button[aria-expanded]', zahl: 1, h: () => 44 },
 ]
 
 async function pruefe(seite, name, breite, verstoesse) {

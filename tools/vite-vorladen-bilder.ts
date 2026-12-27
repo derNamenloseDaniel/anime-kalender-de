@@ -1,9 +1,10 @@
 import { MOSAIK_GANZ_IM_BILD } from '../shared/entdecken-mosaik.ts'
-import { kinoFilmeAus } from '../shared/kino-filme.ts'
+import { aufmacherAus } from '../shared/news-aufmacher.ts'
 import type { StartKopf } from '../shared/start-koepfe.ts'
 import { addDays } from '../shared/time.ts'
-import { coverBild, KINO_COVER_BREITE, MOSAIK_COVER_BREITE } from '../web/src/lib/cover.ts'
+import { coverBild, MOSAIK_COVER_BREITE } from '../web/src/lib/cover.ts'
 import { KACHEL_BILD_HOCH, kachelCover } from '../web/src/lib/kachel-bild.ts'
+import { aufmacherBild } from '../web/src/lib/news-bild.ts'
 import type { KopfBild, KopfBilder } from './vite-vorladen.ts'
 
 /**
@@ -22,24 +23,22 @@ export function kopfBilder(titel: readonly { coverImage?: string }[], anzahl: nu
 }
 
 /**
- * Das größte Bild von „News“ (Cover des ersten Films im Karussell, am Tag des Baus und am Tag danach; derselbe Film an beiden steht einmal, ohne Tag) und von
- * „Entdecken“. Dieselben Funktionen und Breiten wie `KinoKarte` und `Cover`: nur dann nimmt der Browser das vorgeladene Bild.
+ * Das größte Bild von „News“ (die große Kachel, am Tag des Baus und am Tag danach; dasselbe Bild an beiden steht einmal, ohne Tag) und von
+ * „Entdecken“. Dieselben Funktionen und Breiten wie `NewsAufmacher` und `Cover`: nur dann nimmt der Browser das vorgeladene Bild.
  */
 export function kopfAnsichtBilder({ news, entdecken }: { news?: StartKopf; entdecken?: StartKopf }, stand: string): KopfBilder {
-  const bild = (tag: string, titel: { coverImage?: string } | undefined, breite: number): [string, KopfBild][] => {
-    const { src, srcSet, sizes } = coverBild(titel?.coverImage, breite)
-    return src ? [[tag, { src, srcSet, sizes }]] : []
-  }
-  const ersterFilm = (kopf: StartKopf, tag: string) => {
-    const jeId = new Map(kopf.titles.filter((t) => !t.genres.includes('Ecchi')).map((t) => [t.id, t])) // das Karussell blendet sie aus
-    return kinoFilmeAus(kopf.releases, tag).flatMap((f) => jeId.get(f.titelId) ?? [])[0]
-  }
   const bilder: KopfBilder = {}
+  const eintrag = (tag: string, { src, srcSet, sizes }: { src?: string; srcSet?: string; sizes?: string } = {}): [string, KopfBild][] => (src ? [[tag, { src, srcSet, sizes }]] : [])
+  const grosseKachel = (kopf: StartKopf, tag: string) => {
+    const weg = new Set(kopf.titles.filter((t) => t.genres.includes('Ecchi')).map((t) => t.id)) // die Seite blendet sie aus
+    const erster = aufmacherAus(kopf.news ?? [], tag, (id) => weg.has(id))[0]
+    return erster && aufmacherBild(erster.e)
+  }
   if (news) {
     const morgen = addDays(stand, 1)
-    const [erster, zweiter] = [ersterFilm(news, stand), ersterFilm(news, morgen)]
-    bilder.news = erster === zweiter ? bild('', erster, KINO_COVER_BREITE) : [...bild(stand, erster, KINO_COVER_BREITE), ...bild(morgen, zweiter, KINO_COVER_BREITE)]
+    const [erstes, zweites] = [grosseKachel(news, stand), grosseKachel(news, morgen)]
+    bilder.news = erstes?.src === zweites?.src ? eintrag('', erstes) : [...eintrag(stand, erstes), ...eintrag(morgen, zweites)]
   }
-  if (entdecken) bilder.entdecken = MOSAIK_GANZ_IM_BILD.flatMap((i) => bild('', entdecken.titles[i], MOSAIK_COVER_BREITE))
+  if (entdecken) bilder.entdecken = MOSAIK_GANZ_IM_BILD.flatMap((i) => eintrag('', coverBild(entdecken.titles[i]?.coverImage, MOSAIK_COVER_BREITE)))
   return bilder
 }

@@ -133,6 +133,8 @@ export interface NewsMeldung {
    */
   teil?: string
   teilId?: number
+  /** Aus dem Seitenbau (`pipeline/lib/news-gesicht.ts`): „Staffel 2“, wenn der Termin nur eine Staffel des Titels meint. */
+  staffel?: string
   /**
    * **Wo das steht, was hier gemeldet wird**.
    *
@@ -219,6 +221,12 @@ export interface NewsEintrag {
   titel: string
   slug: string
   cover?: string
+  /** Aus dem Seitenbau (`pipeline/lib/news-gesicht.ts`): wie gefragt der Titel ist, 0 bis 40. */
+  beliebt?: number
+  /** Aus dem Seitenbau: das Banner bei TMDB (`w500`), nur bei Einträgen, die groß gezeigt werden können. */
+  banner?: string
+  /** Aus dem Seitenbau: das Studio, wenn es am selben Tag mehrere Einträge verbindet („Studio Ghibli“). */
+  studio?: string
   meldungen: NewsMeldung[]
 }
 

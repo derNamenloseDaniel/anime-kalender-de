@@ -31,16 +31,16 @@ export function brauchtKapsel(test) {
 }
 
 /**
- * Stellt ein Ersatz-`sudo` aus `ordner` in den PATH, das jeden Aufruf notiert und dann `befehl` fährt (Vorgabe: das echte `sudo`). Rückgabe: { aufrufe, variablen }:
- * die Befehle in der Kapsel (was hinter dem letzten `--` steht, erste Zeile) und die Namen aller Variablen, die ein Aufruf sah (nie Werte: das Log ist öffentlich). `echtesSudo()` nimmt es wieder heraus.
+ * Stellt ein Ersatz-`sudo` aus `ordner` in den PATH, das jeden Aufruf notiert und dann `befehl` fährt (Vorgabe: das echte `sudo`). Rückgabe: { aufrufe, orte, variablen }:
+ * die Befehle in der Kapsel (was hinter dem letzten `--` steht, erste Zeile), die Ordner der Werke und die Namen aller Variablen, die ein Aufruf sah (nie Werte: das Log ist öffentlich). `echtesSudo()` nimmt es wieder heraus.
  */
 export function sudoZeuge(ordner, befehl = `PATH='${PATH}' exec sudo "$@"`) {
   mkdirSync(ordner, { recursive: true })
-  const notiere = 'for a; do if [ "$a" = -- ]; then z=; else z="$z $a"; fi; done'
+  const notiere = `for a; do if [ "$a" = -- ]; then z=; else z="$z $a"; fi; case "$a" in */kapsel/*) echo "$a" >> '${ordner}/orte' ;; esac; done`
   writeFileSync(path.join(ordner, 'sudo'), `#!/bin/sh\n${notiere}\nprintf '%s\\n' "$z" | head -n 1 >> '${ordner}/aufrufe'\nenv | sed -n 's/^\\([A-Za-z_][A-Za-z0-9_]*\\)=.*/\\1/p' >> '${ordner}/variablen'\n${befehl}\n`, { mode: 0o755 })
   process.env.PATH = `${ordner}${path.delimiter}${PATH}`
   const notiz = (name) => (existsSync(path.join(ordner, name)) ? readFileSync(path.join(ordner, name), 'utf8').trim().split('\n') : [])
-  return { aufrufe: () => notiz('aufrufe'), variablen: () => [...new Set(notiz('variablen'))].sort() }
+  return { aufrufe: () => notiz('aufrufe'), orte: () => notiz('orte'), variablen: () => [...new Set(notiz('variablen'))].sort() }
 }
 export const echtesSudo = () => void (process.env.PATH = PATH)
 

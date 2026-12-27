@@ -140,6 +140,7 @@ console.log('Ordner und Umgebung des Wächters')
   pruefe('Grund: höchstens zwei Zeilen mit dem Verstoß, gekürzt auf 600 Zeichen', /^höchstens zwei x+$/.test(rest) && meldung.length === 600, rest)
   pruefe('schon der Aufruf der Kapsel trägt kein Token', sudo.variablen().includes('PATH') && !sudo.variablen().some((n) => /TOKEN|SECRET|^GITHUB_/.test(n)), sudo.variablen())
   pruefe('er steht im Werk der Kapsel', s.ordner === '/mnt/werk', s.ordner)
+  pruefe('Messordner: eigener Name im Temp-Ordner', sudo.orte().length > 0 && sudo.orte().every((o) => o.startsWith(path.join(wurzel, 'zug-ratschen-'))), sudo.orte())
   pruefe('Messordner ist weg', !readdirSync(wurzel).some((o) => /^zug-ratschen-(?!test)/.test(o)), readdirSync(wurzel))
 
   pruefe('ohne Daten und Doku auf der Platte, die er nicht liest', s.ordnerDesStands?.join() === '.gitignore,package-lock.json,package.json,public,shared,tools,web' && s.public?.join() === 'a.txt', s)

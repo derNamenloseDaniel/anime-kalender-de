@@ -45654,3 +45654,17 @@
   dub: true
   checkedAt: '2026-12-26'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B017YIZ75I: alle 7 Folgen geprüft, Abos: Prime, kinderweltde, zugang=abo_und_kauf, gti=amzn1.dv.gti.78a9f6c2-3571-c271-ded1-8f481d0691bb"
+
+# --- Handbeleg 26.12.2026: Isekai Quartet im Stream nur Originalton (Crunchyroll-Katalog); deutsch gibt es auf Disc ---
+- anilistId: 104454
+  title: "Isekai Quartet"
+  platform: crunchyroll
+  dub: false
+  checkedAt: '2026-12-22'
+  note: "Crunchyroll-Katalog (DE), Serie GR8DN7N7R, https://www.crunchyroll.com/series/GR8DN7N7R/isekai-quartet: Staffel „Isekai Quartet“, 12 Folgen, 0 mit deutschem Ton (data/crunchyroll-dub.json, Stand 22.12.2026). Deutsche Fassung auf DVD/Blu-ray ist davon unberührt."
+- anilistId: 110178
+  title: "Isekai Quartet 2"
+  platform: crunchyroll
+  dub: false
+  checkedAt: '2026-12-22'
+  note: "Crunchyroll-Katalog (DE), Serie GR8DN7N7R, https://www.crunchyroll.com/series/GR8DN7N7R/isekai-quartet: Staffel „Isekai Quartet2“, 12 Folgen, 0 mit deutschem Ton (data/crunchyroll-dub.json, Stand 22.12.2026). Deutsche Fassung auf DVD/Blu-ray ist davon unberührt."

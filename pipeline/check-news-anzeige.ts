@@ -4,12 +4,13 @@
  */
 import { createElement, type FunctionComponent } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { addDays, todayIso } from '../shared/time.ts'
+import { addDays } from '../shared/time.ts'
 import type { NewsEintrag, NewsMeldung } from '../shared/types.ts'
 import { NewsAufmacher } from '../web/src/components/news-aufmacher.tsx'
 import { NewsAusgabe, offenVorn } from '../web/src/components/news-ausgabe.tsx'
 import { NewsFavoriten } from '../web/src/components/news-favoriten.tsx'
 import { NewsBilderFrei } from '../web/src/components/news-kachel.tsx'
+import { festeUhr } from '../tools/feste-uhr.ts'
 import { ausgabeDatum } from '../web/src/lib/news-buendel.ts'
 import '../web/src/lib/i18n-spaet.ts'
 import '../web/src/lib/i18n-spaet-news.ts'
@@ -22,7 +23,8 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 const gleich = (name: string, ist: unknown, soll: unknown): void => pruefe(name, JSON.stringify(ist) === JSON.stringify(soll), ist)
 
-const HEUTE = todayIso()
+festeUhr('2026-12-27T12:00:00Z')
+const HEUTE = '2026-12-27'
 const GESTERN = addDays(HEUTE, -1)
 const FERN = addDays(HEUTE, -5)
 const tmdb = (name: string) => `https://image.tmdb.org/t/p/w500/${name}.jpg`

@@ -23,3 +23,4 @@ pipeline/check-dub-widerspruch-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0): Mot
 pipeline/check-lebenszeichen-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0): eine Wochenreihe ohne beobachtete Folge kann wirklich laufen (Anbieter ohne Abruf, Sicherheit der Regel 0,5), eine Marke stellte den Titel zurück; 05.12.2026
 pipeline/check-termin-bekannt-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0): Anime2You kann jederzeit einen Starttag melden, den der Bau keinem Titel zuordnet, Rot würde den Bestandsbau stoppen; 26.12.2026
 pipeline/check-handlung-offen-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0): Sammler bringen täglich neue Titel ohne Handlungssatz, Rot würde den Bestandsbau stoppen; 26.12.2026
+pipeline/check-tv-zeile-ohne-tag-bestand.ts	nur Warnung (⚠ WARNUNG, Exit 0): Anime2You kann jederzeit eine Programmzeile ohne eindeutigen Tag bringen, Rot würde den Bestandsbau stoppen; 27.12.2026

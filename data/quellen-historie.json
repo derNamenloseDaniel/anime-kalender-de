@@ -2412,7 +2412,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/07/24/parasyte-the-maxim-bei-adn-der-sci-fi-horror-klassiker/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2026-07-24"
     }
   ],
@@ -12496,6 +12496,122 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
       "sagt": "2026-01-22",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-1638-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "sagt": "2026-12-24",
+      "stand": "aktuell"
+    }
+  ],
+  "strike-witches-s2-vol2": [
+    {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "sagt": "2027-01-15",
+      "stand": "aktuell"
+    }
+  ],
+  "kikis-kleiner-lieferservice-prosieben-maxx-2026-12-31": [
+    {
+      "url": "https://www.anime2you.de/news/1079536/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1079563/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "traenen-der-erinnerung-prosieben-maxx-2026-12-31": [
+    {
+      "url": "https://www.anime2you.de/news/1079536/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1079563/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "die-legende-der-prinzessin-kaguya-prosieben-maxx-2026-12-31": [
+    {
+      "url": "https://www.anime2you.de/news/1079536/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1079563/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "stimme-des-herzens-prosieben-maxx-2026-12-31": [
+    {
+      "url": "https://www.anime2you.de/news/1079536/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1079563/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "mary-und-die-blume-der-hexen-prosieben-maxx-2026-12-31": [
+    {
+      "url": "https://www.anime2you.de/news/1079536/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1079563/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "dragon-ball-super-super-hero-prosieben-maxx-2026-12-31": [
+    {
+      "url": "https://www.anime2you.de/news/1079536/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1079563/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "call-of-the-night-s2-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1087061/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
       "stand": "aktuell"
     }
   ]

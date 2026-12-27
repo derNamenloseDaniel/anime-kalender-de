@@ -7,16 +7,16 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 57 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 59 Wege, nur Hinweis: 1.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 25.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 24.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 161 | 0 | 0.0 % | Flagge |
+| primevideo | 162 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
@@ -771,7 +771,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The After-Dinner Mysteries (184989) | Amazon Prime Video | amazon:amzn1.dv.gti.791957df-f3b5-4986-8eb5-d366996f3866 | ja |
 | Mobile Suit Gundam GQuuuuuuX (185213) | Amazon Prime Video | amazon:amzn1.dv.gti.f5ad8a9d-f1e5-4d09-934b-6d462852c8e3 | ja |
 | Alice im Wunderland: Dive in Wonderland (186181) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.c916af87-7d88-4180-afae-d285303cf578 | nein |
-| Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll | crunchyroll:GE00389229DEDE | nein |
+| Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll | crunchyroll:GE00389229FRFR | nein |
 | Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.9926471d-ad66-4a84-8ec3-ae569f0ca1f6 | ja |
 | Ein Stern, heller als die Sonne (186621) | Amazon Prime Video | amazon:amzn1.dv.gti.4604d36e-9206-4746-9b00-9ffd17026546 | ja |
 | My Status as an Assassin Obviously Exceeds the Hero’s (186794) | Crunchyroll | crunchyroll:GE00362143DEDE | nein |

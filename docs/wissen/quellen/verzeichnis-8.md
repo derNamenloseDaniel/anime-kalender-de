@@ -8,4 +8,6 @@ Teile von `docs/wissen/quellen.md`, neue Abschnitte. Einstieg: [quellen.md](../q
 - [Crunchyroll datiert deutsche Folgen nachträglich zurück (25.12.2026)](crunchyroll-datiert-deutsche-folgen-zurueck-25-12-2026.md)
 - [Crunchyrolls Datum für „kein Termin“ (25.12.2026)](crunchyroll-datum-kein-termin-25-12-2026.md)
 - [Crunchyroll datiert deutsche Folgen nachträglich zurück (25.12.2026)](crunchyroll-datiert-deutsche-folgen-zurueck-25-12-2026.md)
+- [TV-Programm für ProSieben MAXX fehlt: Sperre bei tv.de, Senderwache neu gefasst (27.12.2026)](tv-programm-prosieben-maxx-fehlt-sperre-und-senderwache-27-12-2026.md)
 - [Anime2You: „Staffel 6 (Folge 284 bis 348)“ an einem durchzählenden Titel (25.12.2026)](anime2you-staffel-mit-folgenbereich-25-12-2026.md)
+- [Anime2You: Der Tag steht über der Programmliste (27.12.2026)](anime2you-tag-ueber-der-programmliste-27-12-2026.md)

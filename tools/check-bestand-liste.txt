@@ -153,3 +153,4 @@ tools/wiedervorlage-bestand-pruefen.mjs
 pipeline/check-termin-bekannt-bestand.ts
 pipeline/check-panel-gegen-kalender-bestand.ts
 pipeline/check-film-name-bestand.ts
+pipeline/check-tv-zeile-ohne-tag-bestand.ts

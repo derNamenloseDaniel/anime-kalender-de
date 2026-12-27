@@ -46,10 +46,10 @@ const b = baue('2099-01-02T19:45:00.000Z')
 pruefe('späterer Bau: DTSTAMP folgt in allen Feeds mit', [b.all, b.cr, b.nf, b.genre].every((z) => z!.every((s) => s === 'DTSTAMP:20990102T194500Z')), b)
 
 const meldung = (titelId: number) => ({ am: '2099-01-01', titelId, titel: 'Titel', slug: 't', meldungen: [{ art: 'kino', platform: 'kino', datum: '2099-02-01' }] })
-schreibeAboFeeds({ newsFuerRss: [meldung(101), meldung(103)] as never, events: [], platforms: [], allTitles: [], genres: [], meta: { generatedAt: '2099-01-01T00:00:00.000Z' } as unknown as DataMeta, keywords: [] })
+schreibeAboFeeds({ newsFuerRss: [meldung(101), meldung(103)] as never, events: [], platforms: [], allTitles: [{ id: 102 }, { id: 103 }] as Title[], genres: [], meta: { generatedAt: '2099-01-01T00:00:00.000Z' } as unknown as DataMeta, keywords: [] })
 const rss = readFileSync(join(process.env.AK_ROOT!, 'public/data/feeds/news.xml'), 'utf8')
-const links = [...rss.matchAll(/<link>[^<]*[?]t=(\d+)<\/link>/g)].map((m) => Number(m[1]))
-pruefe('news.xml: die Links nennen die eigene Kennung (101 → 1, 103 → 3)', links.join() === '1,3', links)
+const links = [...rss.matchAll(/<item>.*?<link>https:\/\/anime-kalender\.de\/([^<]*)<\/link>/g)].map((m) => m[1])
+pruefe('news.xml: die Links nennen die eigene Kennung; auf die Titelseite nur, wer im Hauptbestand steht (101 → 1 nicht, 103 → 3 ja)', links.join() === '#/news?t=1,t/3/', links)
 pruefe('news.xml: die guid bleibt (sonst zeigen Feedreader alles neu)', rss.includes('>2099-01-01-101</guid>') && rss.includes('>2099-01-01-103</guid>'), rss.match(/<guid[^<]*<\/guid>/g))
 
 rmSync(wurzel, { recursive: true, force: true })

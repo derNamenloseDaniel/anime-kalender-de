@@ -14,6 +14,7 @@
  */
 import { akVon } from './ak-von.mjs'
 import { raeumeVerwaisteBaeume } from './bau-vergleich-reste.mjs'
+import { dateiFuer } from './dist-http.mjs'
 import { nurEinmalGleichzeitig } from './einzel-sperre.mjs'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -94,8 +95,8 @@ async function rendere(dist, ids) {
     const url = new URL(route.request().url())
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return route.continue()
     if (url.hostname !== 'ak.test') return route.fulfill({ status: 200, contentType: 'image/png', body: EIN_PUNKT })
-    const datei = path.join(dist, url.pathname === '/' ? '/index.html' : url.pathname)
-    if (!datei.startsWith(dist) || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
+    const datei = dateiFuer(dist, url.pathname)
+    if (!datei || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
     const typ = TYPEN[path.extname(datei)] ?? 'application/octet-stream'
     return route.fulfill({ status: 200, contentType: typ, body: await readFile(datei) })
   })

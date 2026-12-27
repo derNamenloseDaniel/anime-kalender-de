@@ -7,6 +7,7 @@
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
 import { weekdayIndex, weekdayName } from '../../shared/time.ts'
 import { findDates } from './feed.ts'
+import { tagDerProgrammzeile } from './anime2you-tagzeile.ts'
 import { dubBefund } from './sprachbefund.ts'
 import { maskiert, PLATTFORM_NAMEN, pruefeName, titelPasst, zeichenfolge } from './anime2you-abgleich.ts'
 import { titelzeilePasst, titelzeilenUeber } from './anime2you-blockkopf.ts'
@@ -91,10 +92,16 @@ function wochentagsWarnung(datum: string, zitat: string): string[] {
   return [`${datum} ist ein ${weekdayName(datum)}, das Zitat nennt andere Wochentage – gegenlesen`]
 }
 
-function pruefeDatum(v: Vorschlag, bezug: Artikelbezug): string | undefined {
+/** Der Tag einer TV-Programmzeile steht in der Datumszeile darüber (`anime2you-tagzeile.ts`); er geht vor, auch gegen einen anderen Tag im Zitat („Wiederholung vom …“). */
+function mitTagDerZeile(v: Vorschlag, bezug: Artikelbezug): { v: Vorschlag; warnung?: string } {
+  const tag = v.plattform === 'tv' && (v.art === 'start' || v.art === 'folgen') ? tagDerProgrammzeile(v, bezug) : undefined
+  return tag ? { v: { ...v, datum: tag }, warnung: `Tag ${tag} aus der Datumszeile über der Programmzeile` } : { v }
+}
+
+function pruefeDatum(v: Vorschlag, bezug: Artikelbezug, ausZeile?: boolean): string | undefined {
   if (v.datum === null) return undefined
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v.datum)) return 'datum ist kein JJJJ-MM-TT'
-  const im = findDates(v.zitat, bezug.veroeffentlicht, true).some((d) => d.iso === v.datum)
+  const im = ausZeile || findDates(v.zitat, bezug.veroeffentlicht, true).some((d) => d.iso === v.datum)
   if (!im) return `Tag ${v.datum} steht nicht im Zitat`
   const jahr = Number(v.datum.slice(0, 4))
   const artikelJahr = Number(bezug.veroeffentlicht.slice(0, 4))
@@ -181,14 +188,15 @@ function pruefeNamen(v: Vorschlag, bezug: Artikelbezug): { grund?: string; warnu
 
 /** Gegenprobe am Artikel: `{ ok }` mit Warnungen oder `{ grund }` für die Verwerfung. */
 export function pruefeVorschlag(roh: unknown, bezug: Artikelbezug): { ok: GepruefterVorschlag } | { grund: string } {
-  const v = leseVorschlag(roh)
-  if (typeof v === 'string') return { grund: v }
-  if (!zeichenfolge(bezug.text).includes(zeichenfolge(v.zitat))) return { grund: 'Zitat steht nicht wörtlich im Artikel' }
-  const grund = (v.art === 'aktion' ? pruefeAktion(v, bezug.veroeffentlicht) : pruefeDatum(v, bezug)) ?? pruefeUhrzeit(v) ?? pruefeSprache(v) ?? (v.art === 'rhythmus' ? pruefeRhythmus(v as Rhythmus, v.zitat, bezug.veroeffentlicht) : undefined)
+  const gelesen = leseVorschlag(roh)
+  if (typeof gelesen === 'string') return { grund: gelesen }
+  if (!zeichenfolge(bezug.text).includes(zeichenfolge(gelesen.zitat))) return { grund: 'Zitat steht nicht wörtlich im Artikel' }
+  const { v, warnung } = mitTagDerZeile(gelesen, bezug)
+  const grund = (v.art === 'aktion' ? pruefeAktion(v, bezug.veroeffentlicht) : pruefeDatum(v, bezug, Boolean(warnung))) ?? pruefeUhrzeit(v) ?? pruefeSprache(v) ?? (v.art === 'rhythmus' ? pruefeRhythmus(v as Rhythmus, v.zitat, bezug.veroeffentlicht) : undefined)
   if (grund) return { grund }
   if (v.plattform === 'tv' && !v.sender) return { grund: 'plattform tv ohne sender' }
   const namen = pruefeNamen(v, bezug)
   if (namen.grund) return { grund: namen.grund }
-  const warnungen = [...(v.datum ? wochentagsWarnung(v.datum, v.zitat) : []), ...namen.warnungen]
+  const warnungen = [...(warnung ? [warnung] : []), ...(v.datum ? wochentagsWarnung(v.datum, v.zitat) : []), ...namen.warnungen]
   return { ok: { ...v, wochentag: v.datum ? weekdayName(v.datum) : null, warnungen } }
 }

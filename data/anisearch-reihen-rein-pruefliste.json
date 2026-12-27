@@ -773,7 +773,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           },
           {
             "id": 10016600,
@@ -1067,7 +1067,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           }
         ],
         "alleinstehende": [],
@@ -1113,7 +1113,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           },
           {
             "id": 10021329,
@@ -1407,7 +1407,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           }
         ],
         "alleinstehende": [],
@@ -1424,7 +1424,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           }
         ],
         "alleinstehende": [],
@@ -1603,8 +1603,8 @@
     ]
   },
   "katalog": {
-    "inReihen": 12109,
-    "reihen": 3080,
+    "inReihen": 12119,
+    "reihen": 3084,
     "pruefliste": [
       {
         "art": "verschmilzt",

@@ -1,20 +1,20 @@
 {
   "stand": "2026-12-27",
   "deckung": {
-    "titel": 20805,
-    "mitSeite": 16417,
+    "titel": 20813,
+    "mitSeite": 16420,
     "ohneSeite": 7,
-    "ohneAnisearchKennung": 3099,
+    "ohneAnisearchKennung": 3104,
     "ohneReferenz": 1282,
-    "seitenImArchiv": 17639,
-    "kanten": 18670
+    "seitenImArchiv": 17641,
+    "kanten": 18672
   },
   "gesamt": {
-    "titel": 16417,
-    "gleich": 14052,
+    "titel": 16420,
+    "gleich": 14054,
     "fehlen": 944,
     "zusaetzlich": 1315,
-    "gemischt": 106
+    "gemischt": 107
   },
   "hauptbestand": {
     "titel": 2889,
@@ -24,22 +24,22 @@
     "gemischt": 9
   },
   "haelfteA": {
-    "titel": 7469,
-    "gleich": 6348,
+    "titel": 7480,
+    "gleich": 6358,
     "fehlen": 315,
     "zusaetzlich": 707,
-    "gemischt": 99
+    "gemischt": 100
   },
   "haelfteB": {
-    "titel": 8948,
-    "gleich": 7704,
+    "titel": 8940,
+    "gleich": 7696,
     "fehlen": 629,
     "zusaetzlich": 608,
     "gemischt": 7
   },
   "cluster": {
-    "einzel": 5791,
-    "gleich": 2454,
+    "einzel": 5790,
+    "gleich": 2455,
     "zerlegt": 103,
     "verschmilzt": 105,
     "gemischt": 9
@@ -333,7 +333,7 @@
       {
         "id": 80,
         "name": "Kidou Senshi Gundam",
-        "titel": 90,
+        "titel": 91,
         "referenz": 12,
         "anisearch": 2
       },

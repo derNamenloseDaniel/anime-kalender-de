@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T02:19:40.420Z",
+  "generatedAt": "2026-12-27T06:21:25.438Z",
   "titleCount": 2945,
-  "belegtCount": 2664,
-  "releaseCount": 1143,
-  "eventCount": 4833,
+  "belegtCount": 2666,
+  "releaseCount": 1151,
+  "eventCount": 4853,
   "genres": [
     "Action",
     "Adventure",
@@ -189,8 +189,8 @@
     "freenet meinVOD",
     "MagentaTV",
     "Videoload",
-    "Ausgabe bei aniSearch",
     "Amazon Prime (Aniverse)",
+    "Ausgabe bei aniSearch",
     "Akibapass",
     "Amazon (DVD / Blu-ray)",
     "Amazon Video",
@@ -278,6 +278,7 @@
     "Mubi",
     "Mubi Amazon Channel",
     "Pokémon TV",
+    "Redlight Cinema Amazon Channel",
     "Sony Pictures Core Amazon Channel",
     "Sooner",
     "Sun Nxt",
@@ -306,7 +307,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-26",
+  "patchnotesStand": "2026-12-27",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -317,18 +318,10 @@
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
   ],
-  "quarantaene": [
-    {
-      "titleId": 10011124,
-      "pruefung": "bereich-ueber-folgenzahl",
-      "grund": "disneyplus-Bereich bis Folge 27 bei 26 Folgen",
-      "releases": []
-    }
-  ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 58,
-      "bestaetigt": 141,
+      "gemeldet": 57,
+      "bestaetigt": 142,
       "widerlegt": 3
     },
     "Manime": {

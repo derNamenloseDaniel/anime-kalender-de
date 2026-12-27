@@ -7,7 +7,7 @@ import { datenKennung } from './tools/daten-kennung.ts'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen, schreibeDateienInMeta } from './tools/daten-kennungen.ts'
 import { vorladeSkript } from './tools/vite-vorladen.ts'
 import { kopfAnsichtBilder, kopfBilder } from './tools/vite-vorladen-bilder.ts'
-import { ansichtPakete, type Paket } from './tools/vite-vorladen-pakete.ts'
+import { ansichtPakete, panelPakete, type Paket } from './tools/vite-vorladen-pakete.ts'
 import { iconKennungen } from './tools/icon-kennung.mjs'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -120,8 +120,10 @@ function datenVorladen() {
       }
       const kopfAnsicht = kopfAnsichtBilder({ news: lies(START_KOEPFE.news), entdecken: lies(START_KOEPFE.entdecken) }, toIsoDate(new Date(lies('meta').generatedAt)))
       /* Im Entwicklungsserver gibt es kein Bündel. */
-      const pakete = ctx.bundle ? ansichtPakete(ctx.bundle as Record<string, Paket>, base) : []
-      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht })}\n  </head>`)
+      const buendel = ctx.bundle as Record<string, Paket> | undefined
+      const pakete = buendel ? ansichtPakete(buendel, base) : []
+      const panel = buendel ? panelPakete(buendel, base) : []
+      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht, panel })}\n  </head>`)
     },
   }
 }

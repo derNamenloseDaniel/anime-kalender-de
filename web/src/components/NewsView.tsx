@@ -3,7 +3,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useKachelBilderFrei } from '../lib/use-kachel-bilder.ts'
 import { useUeberlaeuft } from '../lib/use-ueberlaeuft.ts'
 import { NEWS_TAGE } from '@shared/news-fenster.ts'
-import { type NewsArt } from '@shared/types.ts'
 import { feedUrl, type Dataset } from '../lib/data.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { datumKurz } from '../lib/news-text.ts'
@@ -12,7 +11,7 @@ import { KinoKarte } from './kino-karte.tsx'
 import { Tooltip } from './ui.tsx'
 import { kinoFilme } from '../lib/kino-filme.ts'
 import { PatchnotesKnopf } from './PatchnotesKnopf.tsx'
-import { AELTERE_SCHRITT_TAGE } from '../lib/news-gruppen.ts'
+import { AELTERE_SCHRITT_TAGE, type NewsGruppe } from '../lib/news-gruppen.ts'
 import { NewsFilterKnoepfe } from './news-eintrag.tsx'
 import { NewsBilderFrei } from './news-kachel.tsx'
 import { NewsTag } from './news-tag.tsx'
@@ -132,7 +131,7 @@ export function KinoKarussell({
  */
 export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: number) => void }): React.JSX.Element {
   const { t } = useLang()
-  const [filter, setFilter] = useState<NewsArt | null>(null)
+  const [filter, setFilter] = useState<NewsGruppe | null>(null)
   /*
     **Vorn stehen die letzten 14 Tage, Älteres auf Knopfdruck** (Daniel,
     15.09.2026: „news seite auf letzte 14 tage beschränken und für ältere news

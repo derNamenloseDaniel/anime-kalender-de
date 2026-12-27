@@ -6,6 +6,7 @@
  *  - eigener PID-Raum mit eigenem /proc: kein fremder Prozess ist sichtbar; endet der Befehl oder seine Frist, beendet der Kernel alles darin;
  *  - eigene Sicht auf die Platte: alles nur lesbar, Heimatordner, Checkout, Runner-Ordner, /run und /tmp verdeckt; schreibbar sind das Werk samt eigenem /tmp und ein leeres Heim;
  *  - leere Umgebung bis auf PATH, HOME, TMPDIR und LANG.
+ * Zweiter Nutzer ist die Abfahrt des Zugs (`zug-ratschen.mjs`): Dort ist der Code von main, fremd sind seine Pakete; „Merger“ ist dann der Prozess der Fahrt.
  * Bedrohungsmodell: docs/wissen/betrieb/nacht-merger-pr-code-nur-in-der-kapsel-23-12-2026.md. Offen bleibt das Netz (`npm ci` und einige Prüfungen brauchen es) und der Verbrauch von Platte und Speicher.
  *
  * Fail closed: Vor dem ersten PR-Code läuft `probe` in der Kapsel; meldet sie irgendetwas oder fehlt sudo, gibt `hindernis()` den Grund, und nichts läuft.
@@ -14,7 +15,7 @@ import { spawnSync } from 'node:child_process'
 import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { testUmgebung } from './zug-tests-buehne.mjs'
+import { ohneOrdner, testUmgebung } from './zug-tests-buehne.mjs'
 
 /** Benutzer und Gruppe „nobody“; als Zahl, damit kein Eintrag in /etc/passwd nötig ist. */
 export const FREMDER = 65534
@@ -140,11 +141,11 @@ export function probe(lade, ziele) {
 
 const kurz = (text) => String(text).split('\n').filter((z) => z.trim() !== '' && z !== STEHT)[0] ?? 'ohne Ausgabe'
 
-/** Fährt `argv` in der Kapsel zu `ort`; Rückgabe stdout, wirft bei jedem Exit außer 0. */
-function rufe(ort, argv, fristS) {
-  const { befehl, args } = kapselBefehl(ort, argv, fristS, ort.sudo)
+/** Fährt `argv` in der Kapsel zu `ort`; Rückgabe stdout, wirft bei jedem Exit außer 0 (`stderr` hängt am Fehler). */
+function rufe(ort, argv, fristS, zusatz) {
+  const { befehl, args } = kapselBefehl(ort, argv, fristS, ort.sudo, { zusatz })
   const r = spawnSync(befehl, args, { encoding: 'utf8', maxBuffer: 1 << 26, timeout: (fristS + 10) * 1000, env: testUmgebung(), stdio: ['ignore', 'pipe', 'pipe'] })
-  if (r.status !== 0) throw new Error(`Kapsel Exit ${r.status}: ${kurz(r.error?.message ?? (r.stderr || r.stdout))}`)
+  if (r.status !== 0) throw Object.assign(new Error(`Kapsel Exit ${r.status}: ${kurz(r.error?.message ?? (r.stderr || r.stdout))}`), { stderr: String(r.stderr ?? '').replace(`${STEHT}\n`, '') })
   return r.stdout
 }
 
@@ -169,7 +170,7 @@ function ordnerVerwaltung(ordner, sudo) {
       try {
         rmSync(pfad, { recursive: true, force: true })
       } catch {
-        const r = spawnSync(sudo, ['-n', 'rm', '-rf', '--', pfad], { encoding: 'utf8', timeout: 60_000 })
+        const r = spawnSync(sudo, ['-n', 'rm', '-rf', '--', pfad], { encoding: 'utf8', timeout: 60_000, env: testUmgebung() })
         if (r.status !== 0) console.warn(`zug-tests: ${pfad} nicht gelöscht (${kurz(r.error?.message ?? r.stderr)})`)
       }
     },
@@ -194,13 +195,14 @@ function pruefeTrennung(ort, ziele) {
   }
 }
 
-/** Shell-Zeile, mit der der Fremde den Stand auscheckt. Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht. */
-const auschecken = (sha, mitPaketen) => [
+/** Shell-Zeile, mit der der Fremde den Stand auscheckt, ohne die Ordner `ohne`. Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht. */
+const auschecken = (sha, mitPaketen, ohne) => [
   'git -c init.templateDir= init -q .',
   'mkdir .git/info',
   'echo node_modules > .git/info/exclude',
   'echo /mnt/quelle/.git/objects > .git/objects/info/alternates',
   'if [ -f /mnt/quelle/.git/shallow ]; then cp /mnt/quelle/.git/shallow .git/shallow; fi',
+  ...(ohne ? [`git ${ohneOrdner(ohne).map((a) => `'${a}'`).join(' ')}`] : []),
   `git checkout -q --detach ${sha}`,
   'stand=$(git status --porcelain)',
   'if [ -n "$stand" ]; then echo "Stand unvollständig ausgecheckt" >&2; exit 1; fi',
@@ -250,16 +252,18 @@ export function neueKapsel({ buehne, ordner, wurzel, sudo = 'sudo' }) {
     /** null = die Trennung hält; sonst der Grund, warum kein PR-Code laufen darf. Einmal je Lauf geprüft. */
     hindernis,
     ort: () => werk,
-    /** Neues Werk mit dem Stand `sha`, vom Fremden selbst ausgecheckt; danach steht es in `ort()`. */
-    stelle(sha) {
+    /** Neues Werk mit dem Stand `sha`, vom Fremden selbst ausgecheckt; danach steht es in `ort()`. `ohne` = Ordner der Wurzel, die niemand braucht. */
+    stelle(sha, { ohne } = {}) {
       if (hindernis() !== null) throw new Error(`keine Trennung vom Merger (${gemerkt})`)
       if (werk !== null) platz.leere(werk.werk)
       werk = null
       const pakete = paketeFuer(sha)
       const pfad = platz.neu('werk')
-      rufe(ortVon(pfad), ['/bin/sh', '-c', auschecken(sha, pakete !== null)], EINRICHTEN_FRIST_S)
+      rufe(ortVon(pfad), ['/bin/sh', '-c', auschecken(sha, pakete !== null, ohne)], EINRICHTEN_FRIST_S)
       werk = ortVon(pfad, pakete)
     },
+    /** Fährt `argv` im Werk (zuvor `stelle`) höchstens `fristS` mit den Variablen `zusatz`; wirft wie `rufe`. */
+    fahre: (argv, fristS, zusatz) => rufe(werk, argv, fristS, zusatz),
     /** Räumt auf, was dem Fremden gehört. */
     ende() {
       for (const pfad of platz.alle()) platz.leere(pfad)

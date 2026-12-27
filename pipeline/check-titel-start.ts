@@ -3,7 +3,8 @@
  * 1. Schnitt (`shared/titel-start.ts`): Ein Titel aus dem Kern kennt von seiner Reihe nur die Teile im Kern, jeder andere alle, der Kern geht vor; dazu Releases der
  *    Reihe und Termine des Titels. Fixture: eine Reihe mit zwei Teilen im Kern und zwei außerhalb, eine zweite Reihe, zwei Cartoons.
  * 2. Seite (`pipeline/lib/titel-start-seite.ts`): Element und Marke, kein Text darin schließt das Element, falsche oder fehlende Daten fallen auf.
- * 3. Vorladen (`tools/vite-vorladen.ts`): Die Titelseite holt nie die vollen Dateien vor, wenn sie ihren Titel trägt, sonst wie bisher.
+ * 3. Vorladen (`tools/vite-vorladen.ts`): Die Titelseite holt nie die vollen Dateien vor, wenn sie ihren Titel trägt, sonst wie bisher. Ein Titel in der Raute
+ *    einer anderen Seite steht in `check-titel-raute.ts`.
  * 4. Datensatz des Panels (`web/src/lib/titel-start-laden.ts`) und die Weiche (`titel-start.ts`): Frist, Fehler, Lage.
  * 5. Echte App auf dem Mini-DOM: Das Panel steht ohne volle Dateien, bleibt beim Nachladen derselbe Knoten und holt `titles.json` nie. Ein Titel aus „Ähnliche
  *    Titel“ öffnet sein Panel mit seinen Veröffentlichungen, ohne `ohne-synchro.json`.
@@ -18,7 +19,7 @@ import { titelStartBauer, TITEL_START_ELEMENT, type TitelStartDaten } from '../s
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
-import { vorladeSkript } from '../tools/vite-vorladen.ts'
+import { ohneReiterListen, vorladeSkript } from '../tools/vite-vorladen.ts'
 import { titelStartElement, titelStartMangel, titelStartMarke, trenneTitelStart } from './lib/titel-start-seite.ts'
 
 let verletzt = 0
@@ -89,7 +90,8 @@ const heikel: TitelStartDaten = { ...drei, titles: drei.titles.map((t) => ({ ...
 console.log('\nVorladen: die Titelseite holt nur, was sie braucht')
 {
   const namen = ['meta', 'titles-core', 'releases', 'events', 'ak-umleitung', 'woche-kacheln']
-  const skript = vorladeSkript({ base: '/', kennungen: Object.fromEntries(namen.map((n) => [`${n}.json`, 'k'])), ersatz: 'e', woche: { von: '2026-12-21', bis: '2026-12-27' } }).replace(/^<script>/, '').replace(/<\/script>$/, '')
+  /* Mit dem Schnitt, den der Seitenbau an jeder Titelseite macht. */
+  const skript = ohneReiterListen(vorladeSkript({ base: '/', kennungen: Object.fromEntries(namen.map((n) => [`${n}.json`, 'k'])), ersatz: 'e', woche: { von: '2026-12-21', bis: '2026-12-27' } })).replace(/^<script>/, '').replace(/<\/script>$/, '')
   const lauf = (pathname: string, hash: string, marke?: number, heute = HEUTE) => {
     const links: string[] = []
     const fenster: { __akTitelStart?: number; __akWoche?: boolean } = marke === undefined ? {} : { __akTitelStart: marke }
@@ -105,8 +107,8 @@ console.log('\nVorladen: die Titelseite holt nur, was sie braucht')
   gleich('Seite aus einer alten Woche: nur meta', lauf('/t/21/', '#/woche', 21, '2026-12-28'), 'ak-umleitung,meta', false)
   gleich('Cartoon (Name im Pfad, Kennung im Hash)', lauf('/t/ein-name-5/', '#/woche?t=-5', -5), 'ak-umleitung,meta,woche-kacheln', true)
   gleich('anderer Titel im Hash: volle Dateien', lauf('/t/21/', '#/woche?t=22', 21), VOLL, false)
-  gleich('Titelseite mit Datenbank dahinter: volle Dateien', lauf('/t/21/', '#/datenbank', 21), VOLL, false)
-  gleich('Titel im Hash der Startseite (keine Daten in der Seite): volle Dateien', lauf('/', '#/woche?t=21'), VOLL, false)
+  gleich('Titelseite mit Datenbank dahinter: nur meta', lauf('/t/21/', '#/datenbank', 21), 'ak-umleitung,meta', false)
+  gleich('Titelseite mit einer anderen Ansicht dahinter: volle Dateien', lauf('/t/21/', '#/monat', 21), VOLL, false)
   gleich('Titelseite ohne Daten: volle Dateien', lauf('/t/21/', '#/woche'), VOLL, false)
 }
 
@@ -189,7 +191,7 @@ const route = (view: string, title?: number, date = HEUTE) => ({ view, title, da
 
 console.log('\nWeiche und Datensatz des Panels')
 {
-  pruefe('möglich nur für genau den Titel der Seite über der Woche', titelStartMoeglich(route('woche', 900003)) && !titelStartMoeglich(route('woche', 900001)) && !titelStartMoeglich(route('woche')) && !titelStartMoeglich(route('datenbank', 900003)) && !titelStartMoeglich(route('monat', 900003)))
+  pruefe('möglich nur für genau den Titel der Seite über Woche oder Datenbank', titelStartMoeglich(route('woche', 900003)) && !titelStartMoeglich(route('woche', 900001)) && !titelStartMoeglich(route('woche')) && titelStartMoeglich(route('datenbank', 900003)) && !titelStartMoeglich(route('monat', 900003)))
   Object.assign(window, { __akTitelStart: undefined })
   pruefe('ohne Marke nie, auch nicht ohne Titel in der Adresse', !titelStartMoeglich(route('woche', 900003)) && !titelStartMoeglich(route('woche')))
   Object.assign(window, { __akTitelStart: 900003 })
@@ -220,7 +222,7 @@ console.log('\nWeiche und Datensatz des Panels')
   pruefe('der volle Datensatz bekommt nur die Teile, die ihm fehlen', ids([...neu.titleById.values()]) === '900001,900002,900003,900004,900010' && neu.titleById.get(900001) === vorher && neu.titles.length === 3)
   pruefe('und die Reihe der Seite unter ihrer Wurzel', neu.reihen?.[900001] === drei.reihe && Object.keys(neu.reihen!).length === 1)
 
-  const teil = { id: 900003, data: d, hintergrund: voll }
+  const teil = { id: 900003, view: 'woche' as const, data: d, hintergrund: voll }
   const lage = (view: string, t?: number) => { const l = titelLage(teil, route(view, t)); return `${l.hintergrund === voll}/${l.gueltig}` }
   pruefe('Lage: Hintergrund, solange die Woche offen ist; gültig nur für den eigenen Titel', lage('woche', 900003) === 'true/true' && lage('woche', 900001) === 'true/false' && lage('woche') === 'true/false' && lage('datenbank', 900003) === 'false/false', [lage('woche', 900003), lage('woche')])
   pruefe('Lage ohne Start aus der Seite: nichts', !titelLage(undefined, route('woche', 900003)).gueltig && titelLage(undefined, route('woche')).hintergrund === undefined)

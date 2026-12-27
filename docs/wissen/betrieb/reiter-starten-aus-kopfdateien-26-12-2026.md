@@ -28,4 +28,4 @@ Befund: `/saison/`, `/news/`, `/verpasst/`, `/entdecken/` warteten auf den volle
 
 „Titel“ schwankt zwischen zwei Werten (6,5 und 7,3 s), je nachdem ob das Banner oder ein Cover der Liste das größte Bild wird; über zehn Läufe je Stand liegt das Mittel bei 6,99 und 6,97 s.
 
-**Offen, über 2,5 s:** News und Entdecken: weiter in [das größte Bild zuerst](news-und-entdecken-das-groesste-bild-zuerst-27-12-2026.md), der Rest ist das Start-Bündel. Titel (`#/datenbank?t=…`): wartet auf den vollen Datensatz; die Titelseite `/t/<ak>/` trägt ihre Startdaten schon, das Panel in der App könnte sie von dort lesen.
+**Offen, über 2,5 s:** News und Entdecken: weiter in [das größte Bild zuerst](news-und-entdecken-das-groesste-bild-zuerst-27-12-2026.md), der Rest ist das Start-Bündel. Titel (`#/datenbank?t=…`): erledigt am selben Tag, [Teildatei](titel-in-der-raute-startet-aus-seiner-seite-26-12-2026.md).

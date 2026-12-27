@@ -173,6 +173,8 @@ const ids = (w: { t: Title }[]) => w.map((x) => x.t.id)
   assert.ok(MESSUNG.has('DD-63'), 'Altbestand meldet nicht täglich neu')
 }
 assert.equal(jeAnbieterText(['a', 'c', 'b', 'c']), 'c 2, a 1, b 1')
+assert.equal(jeAnbieterText(['b', 'a']), 'a 1, b 1')
+assert.equal(jeAnbieterText(['a', 'b']), 'a 1, b 1')
 
 // ---- Liste ohne Erweiterung ----
 assert.deepEqual(angenommenAbschnitt([]), [])

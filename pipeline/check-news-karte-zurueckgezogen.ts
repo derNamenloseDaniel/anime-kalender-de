@@ -82,7 +82,7 @@ pruefe('vier reine Anbieter-Meldungen eingeklappt', sammel.includes('4 weitere �
 
 /* Reihenfolge, Farbe, Randfälle der Sammelzeile und der Pillentexte (überlebende Mutanten der ersten Probe). */
 const andersherum = text(karte([bei('crunchyroll', false), bei('adn', true)]))
-pruefe('erste Fassung bleibt vorn, auch wenn sie zuerst kommt', andersherum.indexOf('Neu auf Deutsch') < andersherum.indexOf('Neu bei ADN'), andersherum)
+pruefe('erste Fassung bleibt vorn, auch wenn sie zuerst kommt', andersherum.indexOf('Neu auf Deutsch') < andersherum.indexOf('Neu bei ADN') && andersherum.includes('bei Crunchyroll') && !andersherum.includes('mit deutscher Synchro'), andersherum)
 pruefe('Pille „Neu bei“ in der Farbe der Art „neu“', karte([bei('adn', true)]).includes(NEWS_FARBE.neu) && !karte([bei('adn', true)]).includes('undefined'), karte([bei('adn', true)]))
 
 const tagMit = (alle: NewsEintrag[], gleichOffen: boolean): string =>

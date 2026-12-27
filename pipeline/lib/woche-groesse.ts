@@ -10,8 +10,8 @@ const KB = 1024
  */
 export const WOCHE_GRENZE = 22 * KB
 
-/** Ab hier warnt der Bestandsbau (`⚠ WARNUNG`, Exit 0), damit Wachstum auffällt, bevor die Grenze den Bau rot macht (07.11.2026). */
-export const WOCHE_WARNUNG = 20 * KB
+/** Ab hier warnt der Bestandsbau (`⚠ WARNUNG`, Exit 0). 13 KB seit 27.12.2026: Mit 14,8 KB riss die Datei das Start-Budget (190 KB) um 1,3 KB, die alte Schwelle von 20 KB schwieg dazu. */
+export const WOCHE_WARNUNG = 13 * KB
 
 /** `{ code, text }` zur Größe einer Wochen-Datei; fehlende oder unlesbare Datei ist ein Fehler, kein Freibrief. */
 export function bewerteWocheGroesse(pfad: string, grenze: number = WOCHE_GRENZE, warnung: number = WOCHE_WARNUNG): { code: number; text: string } {

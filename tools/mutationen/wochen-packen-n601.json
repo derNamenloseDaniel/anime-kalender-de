@@ -4,13 +4,13 @@
   "aenderungen": []
  },
  {
-  "name": "shared/wochen-packen.ts:26 Parameter am Aufrufort entfernt nummern.map(Number).sort (1. von 1)",
+  "name": "shared/wochen-packen.ts:30 Parameter am Aufrufort entfernt nummern.map(Number).sort (1. von 1)",
   "aenderungen": [
    {
     "datei": "shared/wochen-packen.ts",
     "suche": "nummern.map(Number).sort((a, b) => a - b)",
     "ersetze": "nummern.map(Number).sort()",
-    "zeile": 26
+    "zeile": 30
    }
   ],
   "tests": [
@@ -18,27 +18,13 @@
   ]
  },
  {
-  "name": "shared/wochen-packen.ts:28 < → <=",
-  "aenderungen": [
-   {
-    "datei": "shared/wochen-packen.ts",
-    "suche": "i < k.length",
-    "ersetze": "i <= k.length",
-    "zeile": 28
-   }
-  ],
-  "tests": [
-   "npx tsx pipeline/check-wochen-packen.ts"
-  ]
- },
- {
-  "name": "shared/wochen-packen.ts:55 && → || (dritte Stelle, vor TAG.test(b))",
+  "name": "shared/wochen-packen.ts:102 && → || (dritte Stelle, vor TAG.test(b))",
   "aenderungen": [
    {
     "datei": "shared/wochen-packen.ts",
     "suche": "a.length === 10 && b.length === 10 && TAG.test(a) && TAG.test(b)",
     "ersetze": "a.length === 10 && b.length === 10 && TAG.test(a) || TAG.test(b)",
-    "zeile": 55
+    "zeile": 102
    }
   ],
   "tests": [
@@ -46,13 +32,13 @@
   ]
  },
  {
-  "name": "shared/wochen-packen.ts:55 && → || (zweite Stelle, vor TAG.test(a))",
+  "name": "shared/wochen-packen.ts:102 && → || (zweite Stelle, vor TAG.test(a))",
   "aenderungen": [
    {
     "datei": "shared/wochen-packen.ts",
     "suche": "a.length === 10 && b.length === 10 && TAG.test(a)",
     "ersetze": "a.length === 10 && b.length === 10 || TAG.test(a)",
-    "zeile": 55
+    "zeile": 102
    }
   ],
   "tests": [
@@ -60,13 +46,13 @@
   ]
  },
  {
-  "name": "shared/wochen-packen.ts:55 && → || (erste Stelle, zwischen den Längen)",
+  "name": "shared/wochen-packen.ts:102 && → || (erste Stelle, zwischen den Längen)",
   "aenderungen": [
    {
     "datei": "shared/wochen-packen.ts",
     "suche": "a.length === 10 && b.length === 10",
     "ersetze": "a.length === 10 || b.length === 10",
-    "zeile": 55
+    "zeile": 102
    }
   ],
   "tests": [
@@ -74,13 +60,13 @@
   ]
  },
  {
-  "name": "shared/wochen-packen.ts:61 || → &&",
+  "name": "shared/wochen-packen.ts:110 || → &&",
   "aenderungen": [
    {
     "datei": "shared/wochen-packen.ts",
     "suche": "!s || (!s.observed && !s.zeiten)",
     "ersetze": "!s && (!s.observed && !s.zeiten)",
-    "zeile": 61
+    "zeile": 110
    }
   ],
   "tests": [
@@ -88,13 +74,13 @@
   ]
  },
  {
-  "name": "shared/wochen-packen.ts:80 && → ||",
+  "name": "shared/wochen-packen.ts:130 && → ||",
   "aenderungen": [
    {
     "datei": "shared/wochen-packen.ts",
     "suche": "e.episode !== undefined && e.id === `${plain}#${e.episode}`",
     "ersetze": "e.episode !== undefined || e.id === `${plain}#${e.episode}`",
-    "zeile": 80
+    "zeile": 130
    }
   ],
   "tests": [
@@ -102,19 +88,172 @@
   ]
  },
  {
-  "name": "shared/wochen-packen.ts:32 > → >= (2. Fundstelle)",
+  "name": "Daten: Kette läuft über Lücken in den Nummern",
   "aenderungen": [
    {
     "datei": "shared/wochen-packen.ts",
-    "suche": "j > i",
-    "ersetze": "j >= i",
-    "zeile": 32,
-    "nr": 2
+    "suche": "for (; folgen[i + 1] === folgen[i]! + 1; i++) {\n      const abstand",
+    "ersetze": "for (; i + 1 < folgen.length; i++) {\n      const abstand"
    }
   ],
   "tests": [
    "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "Daten: Abstand 36 gilt noch als ein Zeichen",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "abstand < BASIS",
+    "ersetze": "abstand <= BASIS"
+   }
   ],
-  "gleichwertig": "ein Schritt s ist nur gesetzt, wenn die Schleife mindestens einmal lief, also j > i (PR 7326)"
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "Daten: Rückschritt wird mitgenommen",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "abstand >= 0 &&",
+    "ersetze": "abstand >= -1 &&"
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "Uhrzeiten: die 37. Uhrzeit bricht nicht ab",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "arten.push(wert) > BASIS",
+    "ersetze": "arten.push(wert) > BASIS + 1"
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "Uhrzeiten: Werte anderer Form kommen in die Kette",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "!UHRZEIT.test(wert) || ",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "Uhrzeiten: erster Wert anderer Form beginnt eine Kette",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "UHRZEIT.test(arten[0]!) && ",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "Uhrzeiten: Kette läuft über Lücken in den Nummern",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "&& folgen[i + 1] === folgen[i]! + 1",
+    "ersetze": "&& i + 1 < folgen.length"
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "Auspacken: Abstand wird immer ab dem ersten Tag gerechnet",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "addDays(aus[erste + i]!, tage)",
+    "ersetze": "addDays(anfang, tage)"
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "Auspacken: Uhrzeiten um eine Folge verschoben",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "aus[erste + i] = arten[s]!",
+    "ersetze": "aus[erste + i + 1] = arten[s]!"
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "ersteDeutsch wird nicht mehr gepackt",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "if (release.ersteDeutsch) aus.ersteDeutsch = packeTage(release.ersteDeutsch)",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "ersteDeutsch wird nicht mehr ausgepackt",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "if (release.ersteDeutsch) release.ersteDeutsch = entpackeFolgen(release.ersteDeutsch)",
+    "ersetze": ""
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "die alte Form a-b wird nicht mehr gelesen",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "const lauf = /^(\\d+)-(\\d+)$/.exec(schluessel)",
+    "ersetze": "const lauf = null as RegExpExecArray | null"
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
+ },
+ {
+  "name": "Packen ändert das übergebene Release",
+  "aenderungen": [
+   {
+    "datei": "shared/wochen-packen.ts",
+    "suche": "aus.schedule = { ...s }",
+    "ersetze": "aus.schedule = s"
+   }
+  ],
+  "tests": [
+   "npx tsx pipeline/check-wochen-packen.ts"
+  ]
  }
 ]

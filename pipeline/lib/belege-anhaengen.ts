@@ -11,6 +11,7 @@ import { ladeWiedervorlageSeit, rueckeDatumVor, type WiedervorlageSeit } from '.
 import { merkeNachmessung, type NachmessMeldung } from './nein-nachmessung.ts'
 import { blockIstEntfernt, ladeBelegeEntfernt } from './belege-entfernt.ts'
 import { ersetzeGleicheDurchsicht } from './beleg-durchsicht-ersetzen.ts'
+import { erneuereStaffelseiten } from './staffelseite-datum.ts'
 
 /** Liste der entfernten Fehlbelege neben der Beleg-Datei (`belege-entfernt.yaml`): kommen sie in den Meldungen wieder, werden sie nicht angehängt. */
 const ENTFERNT_NAME = 'belege-entfernt.yaml'
@@ -34,8 +35,11 @@ export function haengeBelegeAn(o: {
   const { text: datiert, erneuert } = erneuereNeinDatum(readFileSync(p, 'utf8'), zeilen)
   if (erneuert) log(`${erneuert} Nein-Beleg(e) mit neuem Messdatum`)
   /* Dieselbe Meldung nach dem `seit` einer Wiedervorlage: das Datum des vorhandenen Belegs rückt vor, sonst schließt sie nie (`beleg-datum-vorruecken.ts`). */
-  const { text: vorn, vorgerueckt } = rueckeDatumVor(datiert, zeilen, o.faellig ?? ladeWiedervorlageSeit(dirname(p)))
+  const { text: gerueckt, vorgerueckt } = rueckeDatumVor(datiert, zeilen, o.faellig ?? ladeWiedervorlageSeit(dirname(p)))
   if (vorgerueckt) log(`${vorgerueckt} Beleg(e) mit neuem Messdatum, weil eine Wiedervorlage darauf wartet`)
+  /* Dieselbe Meldung an einer gesperrten Staffelseite: nur ihr Datum hebt die Sperre auf oder erneuert sie (`staffelseite-datum.ts`). */
+  const { text: vorn, erneuert: seitenErneuert } = erneuereStaffelseiten(gerueckt, zeilen)
+  if (seitenErneuert) log(`${seitenErneuert} Beleg(e) an gesperrten Staffelseiten mit neuem Messdatum`)
   const { text: alt, gemerkt } = merkeNachmessung(vorn, o.meldungen ?? [])
   if (gemerkt) log(`${gemerkt} Nein-Beleg(e) mit Nachmessung durch eine Kanal-Meldung (Frist läuft neu)`)
   const kopf = `\n${o.kopf ?? `# --- Aus dem Browser gemeldet, abgeholt am ${heute} ---`}`
@@ -74,5 +78,5 @@ export function haengeBelegeAn(o: {
       `Die erzeugten Zeilen ergeben kein gültiges YAML — nichts geschrieben. ${(e as Error).message}`,
     )
   }
-  if (erneuert || vorgerueckt || gemerkt || ersatz.ersetzt || neueZeilen.some((z) => z.startsWith('- '))) schreibeBelege(p, neu, warn)
+  if (erneuert || vorgerueckt || gemerkt || ersatz.ersetzt || neueZeilen.some((z) => z.startsWith('- ')) || seitenErneuert) schreibeBelege(p, neu, warn)
 }

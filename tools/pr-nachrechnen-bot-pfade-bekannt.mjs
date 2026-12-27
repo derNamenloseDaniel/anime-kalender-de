@@ -28,6 +28,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-cartoon-reihen-lauf.ts': ['data/source-health.json'],
   'pipeline/check-cover-liste.ts': ['daniel-zum-abarbeiten/listen/cover-ohne-tmdb.md'],
   'pipeline/check-meldungen-liste.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
+  'pipeline/check-fetch-pruefungen-staffelseite.ts': ['data/meldungen-liegen.json'],
   'pipeline/check-meldungen-liegen.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-liegen.json'],
   'pipeline/check-nur-originalton-liste.ts': ['daniel-zum-abarbeiten/listen/23-nur-originalton.md'],
   'pipeline/check-lib-direkt-p.ts': ['daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md'],

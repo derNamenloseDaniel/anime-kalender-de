@@ -24,6 +24,9 @@ const KEIN_STREAM = new Set(['disc', 'kino', 'tv'])
 export const primeKennung = (url) =>
   /\/(?:dp|detail)\/([A-Z0-9]{10,32}|amzn1\.dv\.gti\.[a-z0-9-]+)/i.exec(url)?.[1] ?? /[?&]gti=(amzn1\.dv\.gti\.[a-z0-9-]+)/i.exec(url)?.[1]
 
+/** Sagt der Beleg, dass seine Seite nichts zeigt? `staffelseiteGesperrt` gilt nur dieser Seite, und nur nach ihr wird hier gefragt. */
+const istTotGemeldet = (b) => b.available === false || b.staffelseiteGesperrt === true
+
 /**
  * Welche Seite eines Termins ist zu prüfen? Die des Artikels; ist sie als tot gemeldet und die am Termin eine andere, noch nicht tote, dann diese
  * (Hanasaku Iroha, 25.12.2026: Der Link im Artikel führt auf eine Fehlerseite, das sagt nichts über den Anbieter).
@@ -31,7 +34,7 @@ export const primeKennung = (url) =>
 export function seiteZuPruefen(r, belege) {
   const artikel = r?.meldungSeite && primeKennung(r.meldungSeite)
   const eigene = r?.platformUrl && primeKennung(r.platformUrl)
-  const tot = (kennung) => belege.some((b) => b.available === false && b.anilistId === r.titleId && b.platform === r.platform && b.url && primeKennung(b.url) === kennung)
+  const tot = (kennung) => belege.some((b) => istTotGemeldet(b) && b.anilistId === r.titleId && b.platform === r.platform && b.url && primeKennung(b.url) === kennung)
   if (artikel && eigene && eigene !== artikel && tot(artikel) && !tot(eigene)) return r.platformUrl
   return r?.meldungSeite ?? r?.platformUrl
 }
@@ -39,7 +42,7 @@ export function seiteZuPruefen(r, belege) {
 /** Die Belege ohne die toten Artikelseiten, zu denen die eigene Seite noch zu prüfen ist: Sie beantworten den Termin nicht. */
 export function ohneToteArtikelseiten(belege, releases) {
   const tot = new Set(releases.filter((r) => r.meldungSeite && seiteZuPruefen(r, belege) !== r.meldungSeite).map((r) => `${r.titleId}|${primeKennung(r.meldungSeite)}`))
-  return tot.size ? belege.filter((b) => !(b.available === false && b.url && tot.has(`${b.anilistId}|${primeKennung(b.url)}`))) : belege
+  return tot.size ? belege.filter((b) => !(istTotGemeldet(b) && b.url && tot.has(`${b.anilistId}|${primeKennung(b.url)}`))) : belege
 }
 
 /** Die Messtage der Prime-Seiten je Titel aus den Handbelegen, dazu ob je ein Ja darunter war. */

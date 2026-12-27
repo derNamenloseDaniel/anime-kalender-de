@@ -33,3 +33,4 @@ Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr 
 - [Disney+: viele Staffeln, eine Kennung (27.12.2026)](disney-viele-staffeln-eine-kennung-27-12-2026.md)
 - [Prime: eine in der Region gesperrte Staffel wird nicht gesendet (27.12.2026)](prime-gesperrte-staffel-nicht-gesendet-27-12-2026.md)
 - [Westliche Filme auf den Prüflisten (27.12.2026)](westliche-filme-auf-den-prueflisten-27-12-2026.md)
+- [Prime: eine in der Region gesperrte Staffel gilt nur für ihre Seite (27.12.2026)](prime-gesperrte-staffel-nicht-gesendet-27-12-2026.md)

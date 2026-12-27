@@ -58,7 +58,7 @@ function juengsteJa(belege: (Beleg | null)[]): Map<string, string> {
 }
 
 /** Setzt `checkedAt` im Block auf `datum`; Einrückung bleibt, Anführungszeichen werden einfach. */
-function ersetzeDatum(block: string[], datum: string): string[] {
+export function ersetzeDatum(block: string[], datum: string): string[] {
   return block.map((z) => (/^\s+checkedAt:/.test(z) ? `${/^\s+/.exec(z)![0]}checkedAt: '${datum}'` : z))
 }
 

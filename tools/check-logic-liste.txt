@@ -393,6 +393,7 @@ pipeline/check-fetch-pruefungen-laufzeit.ts
 pipeline/check-fetch-pruefungen-nahtstellen.ts
 pipeline/check-fetch-pruefungen-bausteine.ts
 pipeline/check-fetch-pruefungen-seite.ts
+pipeline/check-fetch-pruefungen-staffelseite.ts
 pipeline/check-fetch-pruefungen-staffelzahl.ts
 pipeline/check-fetch-pruefungen-unbekannt.ts
 pipeline/check-meldungen-liegen.ts
@@ -917,6 +918,7 @@ pipeline/check-sprecher-wikipedia-bau.ts
 pipeline/check-sprung-lage.ts
 pipeline/check-sprung-lesestelle.ts
 pipeline/check-staerkste-seite.ts
+pipeline/check-staffelseite-gesperrt.ts
 pipeline/check-staffel-altmeldungen.ts
 pipeline/check-staffel-anzeige-bau.ts
 pipeline/check-staffel-anzeige-panel.ts

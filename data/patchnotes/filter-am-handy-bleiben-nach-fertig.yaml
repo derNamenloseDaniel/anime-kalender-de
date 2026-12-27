@@ -1,0 +1,3 @@
+kategorie: bugfix
+text: Filter der Datenbank bleiben am Handy gesetzt
+untertitel: Beim Schließen des Filterfensters gingen sie bisher wieder verloren

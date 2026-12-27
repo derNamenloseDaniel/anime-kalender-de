@@ -365,9 +365,7 @@
   title: "Die Tagebücher der Apothekerin: The Late Lady's Treasure (Kusuriya no Hitorigoto: Bouhi no Hihou)"
   jp: "2026-12-11"
   verleih: "Crunchyroll"
-  # Der Termin gehört nach data/curated/kino-2026.yaml, sobald der Abruf-Cache den Film kennt (Vormerkung in data/curated-ids.json);
-  # vorher baut die Kette mit „Titel 200929 gibt es nicht“.
-  deZeitraum: "30. März 2027"
+  # Der deutsche Kinostart steht als Termin in data/curated/kino-2026.yaml (apothekerin-film-schatz-kino).
   fassung: beides
   checkedAt: '2026-12-27'
   sources:

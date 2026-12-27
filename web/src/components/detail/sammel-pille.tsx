@@ -126,6 +126,7 @@ function SammelPille({ id, gruppe, children }: { id: PillenAnbieter['id']; grupp
   const color = plattform?.color ?? farbeZuAnbieter(id)
   return (
     <div
+      data-pille
       data-sammel-pille={id}
       /* Ohne Markenfarbe durchsichtig: eine fehlende Variable machte den ganzen Schatten samt Ring ungültig. */
       style={{ '--marke': color ?? 'transparent' } as CSSProperties}

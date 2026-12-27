@@ -11,7 +11,7 @@ import type {
 import { releaseStatus } from '@shared/logic.ts'
 import type { Dataset } from './data.ts'
 import { sucheGen, treibe, type Fundstelle, type FundstelleArt, type Suchfeld } from './search.ts'
-import { tvPremiere } from './tv-angabe.ts'
+import { tvPremiere } from './tv-premiere.ts'
 import { anzeigeName, nachAusstrahlung, reihenVertreter } from '@shared/titles.ts'
 import { kostenloseFolgen } from '@shared/kostenlos.ts'
 import { synonymeFuer } from './data.ts'

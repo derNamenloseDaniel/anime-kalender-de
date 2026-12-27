@@ -53,6 +53,10 @@ const bestand: Title[] = [
   titel(33, 'TV', 25, 'Berserk'),
   titel(97643, 'TV', 12, 'Berserk 2', undefined, { franchiseId: 33 }),
   titel(1735, 'TV', 500, 'Naruto Shippuden'),
+  titel(900109, 'TV', 12, 'Der lange Weg nach Ham'),
+  /* Beide Staffeln tragen denselben deutschen Namen (wie Mushoku Tensei). */
+  titel(900120, 'TV', 12, 'Nebelwald', 'Misty Forest'),
+  titel(900121, 'TV', 10, 'Nebelwald', 'Misty Forest Season 2', { franchiseId: 900120 }),
 ]
 
 const lesung = (plattform: string, name: string, zitat: string, datum: string, extra: Partial<GespeicherterVorschlag> = {}): GespeicherterVorschlag => ({
@@ -97,6 +101,9 @@ gleich('ohne diese Serien gälte er', filmKurznamen(bestand.filter((t) => ![9001
 gleich('ein einzelnes Wort ist kein Kurzname', film('Sarusuberi'), 'ohneTitel')
 gleich('eine Serie bekommt keinen Kurznamen', film('Garten der Lichter', 'joyn'), 'ohneTitel')
 gleich('Untertitel, der kein eigener Name ist: Verlust', film('Wächter der Zeit'), 'ohneTitel')
+gleich('auch ein Name mit Zeichen am Anfang zählt als Reihe', filmKurznamen([titel(900107, 'MOVIE', 1, 'Stille Nacht: Silent Night', 'Silent Night'), titel(900108, 'TV', 12, '– Stille Nacht –')]).size, 0)
+gleich('die Schreibweise hilft nur Filmen', film('Der lange Weg nach Hamm'), 'ohneTitel')
+gleich('zwei Wörter reichen, und jeder Name des Films zählt', filmKurznamen([titel(900106, 'MOVIE', 1, 'Stille Nacht: Silent Night', 'Silent Night', { titleRomaji: 'Shizuka Yoru - Silent Night' })]).get(900106), ['Stille Nacht', 'Shizuka Yoru'])
 gleich('ohne Film gibt es keine Kurznamen', filmKurznamen([titel(900104, 'TV', 12, 'A B: C D', 'C D')]).size, 0)
 const HAND = { slug: 'hand', titleId: 1029, platform: 'tv', sender: 'ProSieben MAXX', name: 'Tränen', releaseType: 'movie', schedule: { firstEpisodeDate: '2026-12-31' }, sources: ['https://example.org/'] } as unknown as Release
 const mitHand = lauf(lesung('tv', 'Tränen der Erinnerung', '31. Dezember 2026: »Tränen der Erinnerung«', '2026-12-31'), [HAND])
@@ -118,6 +125,8 @@ const stream = (name: string, zitat: string, folgen: string | null, plattform = 
 gleich('Goblin Slayer – Staffel 2', stream('Goblin Slayer – Staffel 2', GOBLIN, '12'), '129188 2026-11-01')
 gleich('die Staffel steht nur im Zitat', stream('Goblin Slayer', GOBLIN, '12 (komplett)'), '129188 2026-11-01')
 gleich('„Die zweite Staffel von …“', stream('The Ramparts of Ice', RAMPARTS, '13', 'netflix'), '213805 2026-11-01')
+const gleicherName = lauf(lesung('netflix', 'Nebelwald', '5. Februar: »Nebelwald« – Staffel 2 Episoden: 10 (komplett)', '2027-02-05', { folgen: '10' })).releases
+gleich('heißen beide Staffeln gleich, nennt der Termin die Staffel', gleicherName.map((r) => [r.titleId, r.name]), [[900121, 'Nebelwald – Staffel 2']])
 gleich('andere Folgenzahl: der Anbieter zählt anders', stream('Goblin Slayer – Staffel 2', GOBLIN.replace('12', '24'), '24'), 'ohneTeil')
 gleich('ohne Folgenzahl kein Titel', stream('Goblin Slayer – Staffel 2', GOBLIN, null), 'ohneTeil')
 gleich('Shaman King Staffel 4 gibt es bei uns nicht als Titel', stream('Shaman King – Staffel 4', '12. November: »Shaman King« – Staffel 4 Episoden: 16 (komplett)', '16'), 'ohneTeil')
@@ -129,7 +138,8 @@ gleich('zwei Staffeln im Zitat: offen', staffel('»Goblin Slayer« – Staffel 2
 gleich('Staffel 1 braucht diesen Weg nicht', staffel('»Goblin Slayer« – Staffel 1'), undefined)
 gleich('die Staffel eines anderen Titels zählt nicht', [staffel('»Goblin Slayer« und die zweite Staffel von »Berserk«'), staffel('»Berserk« – Staffel 2 und »Goblin Slayer«')], [undefined, undefined])
 gleich('Staffel und Teil zusammen: offen', staffel('»Goblin Slayer« – Staffel 2 (Teil 2)'), undefined)
-gleich('zweistellig und mit Ziffer davor', [staffel('»Goblin Slayer« – Staffel 12'), staffel('Die 2. Staffel von »Goblin Slayer«')], [12, 2])
+gleich('zweistellig und mit Ziffer davor', [staffel('»Goblin Slayer« – Staffel 12'), staffel('2. Staffel von »Goblin Slayer«')], [12, 2])
+gleich('der Titel steht zweimal, die Staffel erst beim zweiten Mal', staffel('»Goblin Slayer« kehrt zurück: »Goblin Slayer« – Staffel 2'), 2)
 const NARUTO = '6. Januar: »Naruto Shippuden« – Staffel 6 Episoden: 65 (Folge 284 bis 348)'
 gleich('durchgezählte Serie behält ihren Folgenbereich', lauf(lesung('disneyplus', 'Naruto Shippuden', NARUTO, '2027-01-06', { folgen: '284–348' })).releases.map((r) => [r.titleId, r.name]), [[1735, 'Naruto Shippuden – Staffel 6']])
 const zwoelf = titel(900110, 'TV', 12, 'X')

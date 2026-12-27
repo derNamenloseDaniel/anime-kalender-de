@@ -19,9 +19,12 @@ const SCHREIBWEISE_WOERTER = 4
 
 const folge = (name: string): string => namensWoerter(name).join(' ')
 
+/** Das erste Wort eines Namens; ein Anfang ohne Buchstaben („– Titel“) braucht den ganzen Namen. */
+const erstesWort = (name: string): string | undefined => namensWoerter(name.split(' ', 1)[0]!)[0] ?? namensWoerter(name)[0]
+
 /** Die Teile „vorn“ eines Namens „vorn: hinten“, bei denen „hinten“ ein weiterer Name desselben Films ist. */
 function deutscheTeile(t: Title): string[] {
-  const namen = titelNamen(t)
+  const namen = [...new Set(titelNamen(t))]
   return namen.flatMap((n) =>
     [...n.matchAll(/:\s+|\s[-–]\s/g)].flatMap((m) => {
       const hinten = folge(n.slice(m.index + m[0].length))
@@ -37,10 +40,12 @@ export function filmKurznamen(titel: Title[]): Map<number, string[]> {
     .flatMap((t) => [...new Set(deutscheTeile(t))].map((name) => ({ id: t.id, name, frage: folge(name) })))
     .filter((k) => k.frage.split(' ').length >= KURZNAME_WOERTER)
   if (!kandidaten.length) return new Map()
-  const alle = titel.flatMap((t) => titelNamen(t).map((n) => ({ id: t.id, n: folge(n) })))
+  /* Nur Namen mit demselben ersten Wort ganz zerlegen: das spart fast den ganzen Bestand. */
+  const anfaenge = new Set<string | undefined>(kandidaten.map((k) => k.frage.split(' ')[0]))
+  const verwandt = titel.flatMap((t) => titelNamen(t).flatMap((n) => (anfaenge.has(erstesWort(n)) ? [{ id: t.id, n: folge(n) }] : [])))
   const erg = new Map<number, string[]>()
   for (const k of kandidaten) {
-    if (alle.some((a) => a.id !== k.id && (a.n === k.frage || a.n.startsWith(`${k.frage} `)))) continue
+    if (verwandt.some((a) => a.id !== k.id && (a.n === k.frage || a.n.startsWith(`${k.frage} `)))) continue
     erg.set(k.id, [...(erg.get(k.id) ?? []), k.name])
   }
   return erg

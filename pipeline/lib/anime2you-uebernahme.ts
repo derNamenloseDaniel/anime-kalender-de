@@ -93,7 +93,7 @@ function zuordnen(name: string, tag: string, index: NamenIndex): Title | 'ohneTi
   const kopfTreffer = tu ? zuordnenGenau(tu.kopf, tag, index.genau) : 'ohneTitel'
   if (tu && typeof kopfTreffer !== 'string' && untertitelBelegt(tu.untertitel, kopfTreffer)) return kopfTreffer
   const schreibweise = filmSchreibweise(name)
-  return schreibweise ? zuordnenGenau(schreibweise, tag, index.schreibweise) : 'ohneTitel'
+  return schreibweise ? zuordnenGenau(schreibweise, tag, (index.schreibweise ??= schreibweisen(index.titel))) : 'ohneTitel'
 }
 
 /**
@@ -164,27 +164,33 @@ function titelUndTeil(v: GespeicherterVorschlag, z: DiscZeile | undefined, tag: 
 interface NamenIndex {
   genau: Map<string, Title[]>
   weich: Map<string, Title[]>
-  /** Dritte Stufe, nur Filme: Name ohne Filmnummer und mit einfachen Mitlauten (`filmSchreibweise`). */
-  schreibweise: Map<string, Title[]>
   titel: Title[]
+  /** Dritte Stufe, nur Filme, erst beim ersten Bedarf gefüllt (`schreibweisen`). */
+  schreibweise?: Map<string, Title[]>
   /** Erst beim ersten Bedarf gefüllt (`discSerien`). */
   serien?: Serie[]
+}
+
+function trage(index: Map<string, Title[]>, t: Title, namen: string[]): void {
+  for (const n of new Set(namen.map(glatt).filter(Boolean))) index.set(n, [...(index.get(n) ?? []), t])
+}
+
+/** Alle Filme unter ihrem Namen ohne Filmnummer und mit einfachen Mitlauten (`filmSchreibweise`). */
+function schreibweisen(titel: Title[]): Map<string, Title[]> {
+  const index = new Map<string, Title[]>()
+  for (const t of titel) if (t.format === 'MOVIE') trage(index, t, titelNamen(t).flatMap((n) => filmSchreibweise(n) ?? []))
+  return index
 }
 
 function nameIndex(titel: Title[], synonyme: Map<number, string[]>): NamenIndex {
   const genau = new Map<string, Title[]>()
   const weich = new Map<string, Title[]>()
-  const schreibweise = new Map<string, Title[]>()
   const kurz = filmKurznamen(titel)
-  const trage = (index: Map<string, Title[]>, t: Title, namen: string[]): void => {
-    for (const n of new Set(namen.map(glatt).filter(Boolean))) index.set(n, [...(index.get(n) ?? []), t])
-  }
   for (const t of titel) {
     trage(genau, t, [...titelNamen(t), ...(synonyme.get(t.id) ?? [])])
     trage(weich, t, [...weicheNamen(t), ...(kurz.get(t.id) ?? [])])
-    if (t.format === 'MOVIE') trage(schreibweise, t, titelNamen(t).flatMap((n) => filmSchreibweise(n) ?? []))
   }
-  return { genau, weich, schreibweise, titel }
+  return { genau, weich, titel }
 }
 
 const wegSchluessel = (titleId: number, platform: string, sender?: string): string => `${titleId}|${platform}|${platform === 'tv' ? glatt(sender ?? '') : ''}`

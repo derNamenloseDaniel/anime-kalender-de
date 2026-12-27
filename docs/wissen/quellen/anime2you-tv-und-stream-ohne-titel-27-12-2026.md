@@ -1,6 +1,6 @@
 ## Anime2You: TV- und Stream-Zeilen ohne Titel (27.12.2026, N155)
 
-Die Übernahme ließ 17 richtig gelesene Zeilen für Fernsehen, Streaming und Kino ohne Termin (6 künftig), sieben weitere Zeilen zu zwei Silvester-Filmen hingen dahinter an der Uhrzeit-Sperre. Gelöst in `pipeline/lib/anime2you-uebernahme.ts`:
+Die Übernahme ließ 17 richtig gelesene Zeilen für Fernsehen, Streaming und Kino ohne Termin (7 künftig), sechs weitere Zeilen zu zwei Silvester-Filmen hingen dahinter an der Uhrzeit-Sperre. Gelöst in `pipeline/lib/anime2you-uebernahme.ts`:
 
 - **Film mit angehängtem Originalnamen** („Tränen der Erinnerung“, bei uns „Tränen der Erinnerung: Only Yesterday“): `pipeline/lib/anime2you-filmname.ts` leitet den Kurznamen ab, wenn der hintere Teil selbst ein Name des Films ist und kein anderer Titel so beginnt.
 - **Filmnummer und Schreibweise** („Detektiv Conan Film 27: … Pentagram“): die Nummer fällt weg, doppelte Mitlaute zählen einfach. Selbstlaute und Ziffern bleiben, sonst wäre „II“ gleich „I“.

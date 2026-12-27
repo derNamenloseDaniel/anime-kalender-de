@@ -30,7 +30,8 @@ import type { Title } from '../shared/types.ts'
 import { log, readJson, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { todayIso } from '../shared/time.ts'
-import { stilleSenderZeilen } from './lib/tv-sender-wache.ts'
+import { meldeAnClaude } from './lib/meldung.ts'
+import { senderGelesenNeu, senderMeldung, stilleSender, stilleSenderZeilen, type SenderTage } from './lib/tv-sender-wache.ts'
 import { istKalenderTag } from './lib/kalender-tag.ts'
 
 const DATEI = 'data/tv-programm.json'
@@ -172,8 +173,13 @@ const tagDanach = (tag: string) => new Date(Date.parse(`${tag}T12:00:00Z`) + 864
 const TVDE_ABSCHNITT = /<section class="tw[-:]flex tw[-:]flex-row/
 const TVDE_ZEIT = /tw[-:]uppercase[^>]*>(\d{2}):(\d{2})<\/span>/
 
+/** Trägt die Tagesseite überhaupt Sendungen, mit oder ohne Anime? Trennt „Sender zeigt gerade keinen Anime“ von „Programm nicht lesbar“. */
+export const tvDeHatProgramm = (html: string): boolean => html.split(TVDE_ABSCHNITT).slice(1).some((block) => TVDE_ZEIT.test(block))
+
 export function tvDeSendungen(html: string, tag: string): { start: string; ende: string; titel: string; folge?: string; kennung: string }[] {
-  const roh: { start: string; titel: string; folge?: string; kennung: string }[] = []
+  const roh: { platz: number; start: string; titel: string; folge?: string; kennung: string }[] = []
+  /** Beginn jeder Sendung der Seite, auch ohne Anime: Er beendet die Sendung davor (18.11.2026: Yashahime „lief“ sonst von 05:05 bis zum nächsten Anime um 16:40). */
+  const beginne: string[] = []
   let datum = tag
   let vorher = -1
   for (const block of html.split(TVDE_ABSCHNITT).slice(1)) {
@@ -181,22 +187,26 @@ export function tvDeSendungen(html: string, tag: string): { start: string; ende:
     const link = /href="\/sendung\/[^"]*,(\d+)\/"/.exec(block)
     const kopf = /<h3[^>]*>([\s\S]*?)<\/h3>/.exec(block)
     const art = /<\/header>\s*<span[^>]*>([^<]*)<\/span>/.exec(block)?.[1] ?? ''
-    if (!zeit || !link || !kopf) continue
+    if (!zeit) continue
     const minuten = Number(zeit[1]) * 60 + Number(zeit[2])
     if (vorher >= 0 && minuten < vorher) datum = tagDanach(datum)
     vorher = minuten
-    if (!/anime/i.test(art)) continue
+    const start = `${datum}T${zeit[1]}:${zeit[2]}:00${berlinVersatz(datum)}`
+    beginne.push(start)
+    if (!link || !kopf || !/anime/i.test(art)) continue
     const innen = kopf[1]!
     const reihe = innen.replace(/<span[\s\S]*$/, '').replace(/<[^>]+>/g, '').trim()
     const zusatz = /<span[^>]*>([\s\S]*?)<\/span>/.exec(innen)?.[1]?.replace(/<[^>]+>/g, '').replace(/^\s*:\s*/, '').trim()
     roh.push({
-      start: `${datum}T${zeit[1]}:${zeit[2]}:00${berlinVersatz(datum)}`,
+      platz: beginne.length,
+      start,
       titel: entities(reihe),
       ...(zusatz ? { folge: entities(zusatz) } : {}),
       kennung: link[1]!,
     })
   }
-  return roh.map((r, i) => ({ ...r, ende: roh[i + 1]?.start ?? r.start }))
+  /* Die letzte Sendung der Seite hat kein bekanntes Ende (Ende = Beginn); die Detailseite trägt es nach. */
+  return roh.map(({ platz, ...r }) => ({ ...r, ende: beginne[platz] ?? r.start }))
 }
 
 /**
@@ -348,7 +358,8 @@ export async function rtlProgrammLesen(
 }
 
 type SendungsBestand = Record<string, TvSendung>
-type TvDatei = { sendungen?: SendungsBestand; tvdeGeholtAm?: string }
+/** `senderGelesen`: wann das Programm je Sender zuletzt gelesen wurde; `senderGemeldet`: wann sein Ausfall im Posteingang stand (`lib/tv-sender-wache.ts`). */
+type TvDatei = { sendungen?: SendungsBestand; tvdeGeholtAm?: string; senderGelesen?: SenderTage; senderGemeldet?: SenderTage }
 const TVDE_UA = 'anime-kalender-de (https://anime-kalender.de; einmal am Tag, nur Anime)'
 
 /** Sendername aus der RTL+-Kennung `rtlde_<sender>+<nr>+<tag>`. */
@@ -386,11 +397,13 @@ async function tvdeTagesseiten(
   namen: Map<string, number>,
   bestand: SendungsBestand,
   heute: string,
-): Promise<{ seiten: number; gesperrt: boolean; tvde: number; neu: number }> {
+): Promise<{ seiten: number; gesperrt: boolean; tvde: number; neu: number; gelesen: Set<string> }> {
   let tvde = 0
   let neu = 0
+  const gelesen = new Set<string>()
   const lauf = await tvDeSeitenLesen(abruf, tage, Object.keys(TVDE_SENDER), (slug, tag, html) => {
     const name = TVDE_SENDER[slug]!
+    if (tvDeHatProgramm(html)) gelesen.add(name)
     for (const s of tvDeSendungen(html, tag)) {
       const titleId = titelZuordnen(s.titel, namen)
       if (!titleId) continue
@@ -409,7 +422,7 @@ async function tvdeTagesseiten(
       log(`  ${name} ${s.start.slice(0, 16)} ${s.titel}${s.folge ? ` — ${s.folge}` : ''} → ${titleId} (tv.de)`)
     }
   })
-  return { seiten: lauf.seiten, gesperrt: lauf.gesperrt, tvde, neu }
+  return { seiten: lauf.seiten, gesperrt: lauf.gesperrt, tvde, neu, gelesen }
 }
 
 /** Nachtblöcke: je gesichteter Reihe und Sender einmal die Detailseite mit „Bald im TV". */
@@ -488,14 +501,20 @@ export async function main(abruf: typeof fetch = fetch, rtlPause?: () => Promise
 
   const geheilt = bestandEntmaskieren(bestand)
   if (geheilt) log(`${geheilt} maskiert gespeicherte Sendungen dekodiert.`)
+  /* Wächter: ein Sender ohne lesbares Programm seit 3 Tagen darf nicht still bleiben. Vor dem Aufräumen, damit die letzte Sichtung noch zählt. */
+  const senderGelesen = senderGelesenNeu(datei.senderGelesen ?? {}, bestand, [...sendungen.map((s) => rtlSender(s.kennung)), ...lauf.gelesen], heute)
+  const stille = stilleSender(senderGelesen, Object.values(TVDE_SENDER), heute)
+  for (const zeile of stilleSenderZeilen(stille)) log(zeile)
   aelteresEntfernen(bestand)
-  /* Wächter (04.12.2026): ein Sender ohne Sichtung seit 3 Tagen darf nicht still bleiben. */
-  for (const zeile of stilleSenderZeilen(bestand, heute)) log(zeile)
   log(`${neu} neue Anime-Sendungen, ${Object.keys(bestand).length} im Bestand.`)
   if (TROCKEN) return
+  const meldung = senderMeldung(stille, datei.senderGemeldet ?? {}, heute)
+  if (meldung.text) meldeAnClaude('tv-programm', 'warnung', meldung.text, 'data/source-health.json')
   writeJson(DATEI, {
     geholtAm: new Date().toISOString(),
     tvdeGeholtAm: tvdeMarke(tvdeSeiten, lauf.gesperrt, heute, datei.tvdeGeholtAm),
+    senderGelesen,
+    senderGemeldet: meldung.gemeldet,
     sendungen: bestand,
   })
   if (sendungen.length) recordSource('tv-programm', sendungen.length)

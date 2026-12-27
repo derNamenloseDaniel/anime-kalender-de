@@ -131,7 +131,7 @@ function ausKanalWiderspruch(wurzel, plattform, raus) {
 function ausAnbieterZaehlung(wurzel, plattform, raus) {
   try {
     const titel = JSON.parse(readFileSync(resolve(wurzel, 'public/data/titles.json'), 'utf8'))
-    const nachId = new Map((Array.isArray(titel) ? titel : Object.values(titel)).map((t) => [t.id, t]))
+    const nachId = new Map(Object.values(titel).map((t) => [t.id, t]))
     const belege = yaml.load(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) ?? []
     /*
       Es gilt der jüngste Beleg je Titel und Adresse (Solo Leveling, 17.09.2026):
@@ -147,11 +147,11 @@ function ausAnbieterZaehlung(wurzel, plattform, raus) {
     }
     for (const b of juengster.values()) {
       if (raus.has(b.anilistId)) continue
-      const n = nachId.get(b.anilistId)?.episodes ?? 0
+      const n = nachId.get(b.anilistId)?.episodes
       /* Sonderfolgen des Anbieters (Higurashi Kai Folge 25) zählen nicht, wie in `check:logic`. */
       const bis = Math.max(0, ...(b.dubRanges ?? []).map((r) => hoechsteEchteFolge(r, b.sonderfolgen ?? [])))
       /* Nur eine Zusatzfolge mehr (Miraculous, Disney+ 27 statt 26): Der Bau begrenzt den Bereich, eine neue Messung ergäbe dieselbe Zahl. */
-      if (n > 0 && bis > n && !belegBegrenzbar(b, nachId)) raus.set(b.anilistId, { anbieterZaehlung: { bis, folgen: n } })
+      if (n && bis > n && !belegBegrenzbar(b, nachId)) raus.set(b.anilistId, { anbieterZaehlung: { bis, folgen: n } })
     }
   } catch {
     /* Ohne Titel oder Belege gibt es nichts zu vergleichen. */

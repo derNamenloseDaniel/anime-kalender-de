@@ -12,7 +12,7 @@ export type BelegSonder = { anilistId?: number; platform?: string; url?: string;
 type Weg = { platform: string; url: string; dubRanges?: { from?: number; to?: number }[] }
 type TitelMitWegen = { id: number; episodes?: number; streams?: Weg[] }
 
-export type BereichUeber = { titleId: number; platform: string; url: string; bis: number; folgen: number }
+export type BereichUeber = { titleId: number; platform: string; url: string; bis: number; folgen: number; weg: Weg }
 
 export type BereichErgebnis = {
   treffer: BereichUeber[]
@@ -45,7 +45,7 @@ export function bereicheUeberFolgenzahl(titel: readonly TitelMitWegen[], belege:
       geprueft++
       const sonder = sonderfolgenDesWegs(mitSonder, t.id, s)
       const bis = Math.max(0, ...s.dubRanges.map((r) => hoechsteEchteFolge(r, sonder)))
-      if (bis > t.episodes) treffer.push({ titleId: t.id, platform: s.platform, url: s.url, bis, folgen: t.episodes })
+      if (bis > t.episodes) treffer.push({ titleId: t.id, platform: s.platform, url: s.url, bis, folgen: t.episodes, weg: s })
     }
   }
   return { treffer, geprueft, ohneFolgenzahl }

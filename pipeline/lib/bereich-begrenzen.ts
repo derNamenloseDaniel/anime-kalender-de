@@ -16,16 +16,16 @@ import { KAPPUNG_AB_UEBERSCHREITUNG } from './folgenbereiche.ts'
 import { begannVor } from './news-omu.ts'
 import { geteilteAdresse } from './teilseiten.ts'
 
-type Bereich = { from?: number; to?: number; dub?: boolean; checked?: number[] }
+type Bereich = { from: number; to: number; dub: boolean; checked?: number[] }
 type Weg = Pick<StreamLink, 'platform' | 'url'> & { dubRanges?: Bereich[] }
 export type TitelInReihe = Pick<Title, 'id' | 'episodes' | 'franchiseId' | 'jpStart' | 'jpYear'> & { streams?: Weg[] }
 export type BelegBereich = BelegSonder & { dubRanges?: Bereich[] }
 
 /** Alle Folgen 1 bis `bis` deutsch, ohne Lücke und ohne Nein? Nennt ein Bereich die gemessenen Folgen (`checked`), zählt nur, was gemessen ist. */
 export function lueckenlosDeutsch(bereiche: readonly Bereich[], bis: number): boolean {
-  if (bereiche.some((r) => r.dub !== true)) return false
+  if (bereiche.some((r) => !r.dub)) return false
   const deutsch = new Set<number>()
-  for (const r of bereiche) for (let n = r.from ?? 1; n <= (r.to ?? 0); n++) if (!r.checked || r.checked.includes(n)) deutsch.add(n)
+  for (const r of bereiche) for (let n = r.from; n <= r.to; n++) if (!r.checked || r.checked.includes(n)) deutsch.add(n)
   for (let n = 1; n <= bis; n++) if (!deutsch.has(n)) return false
   return true
 }
@@ -55,7 +55,7 @@ function grundGegenBegrenzung(t: TitelInReihe, weg: Weg, bis: number, belege: re
   const eigene = belege.filter((b) => b.anilistId === t.id && b.platform === weg.platform && (!b.url || b.url === weg.url))
   if (eigene.some((b) => b.sonderfolgen?.length)) return 'eigene Sonderfolgen im Handbeleg'
   /* Eine Teilmeldung („Folge 12 deutsch“) neben der vollen sagt nichts dagegen, ein Nein schon. */
-  const gemessen = eigene.map((b) => b.dubRanges ?? []).filter((r) => r.some((x) => x.dub !== true || (x.to ?? 0) > folgen))
+  const gemessen = eigene.map((b) => b.dubRanges ?? []).filter((r) => r.some((x) => !x.dub || x.to > folgen))
   if (![weg.dubRanges ?? [], ...gemessen].every((r) => lueckenlosDeutsch(r, bis))) return 'nicht jede Folge ab 1 deutsch gemessen'
   /* Ein Film oder Special auf derselben Seite ist gerade die Zusatzfolge (Shiboyugi, Netflix-Folge 12); eine Staffel hat eigene Folgen in der Zählung. */
   if (mitnutzer(t, weg, alle).some((u) => u.episodes !== 1)) return 'Seite mit einer anderen Staffel geteilt'
@@ -68,9 +68,9 @@ function grundGegenBegrenzung(t: TitelInReihe, weg: Weg, bis: number, belege: re
  * bleibt er ein Fall: Die Zusatzfolge gehört dann vermutlich dorthin.
  */
 export function belegBegrenzbar(b: BelegBereich, titel: ReadonlyMap<number, TitelInReihe>): boolean {
-  const t = titel.get(b.anilistId ?? 0)
+  const t = titel.get(b.anilistId!)
   if (!t?.episodes || !b.platform) return false
-  const bis = Math.max(0, ...(b.dubRanges ?? []).map((r) => hoechsteEchteFolge(r, b.sonderfolgen ?? [])))
+  const bis = Math.max(...(b.dubRanges ?? []).map((r) => hoechsteEchteFolge(r, b.sonderfolgen ?? [])))
   if (bis <= t.episodes) return false
   const url = b.url ?? t.streams?.find((s) => s.platform === b.platform)?.url ?? ''
   const weg: Weg = { platform: b.platform as Weg['platform'], url, dubRanges: b.dubRanges }
@@ -90,10 +90,9 @@ export function begrenzeBereiche(titel: readonly TitelInReihe[], belege: readonl
   const nachId = new Map(titel.map((t) => [t.id, t]))
   const begrenzt: Begrenzt[] = []
   const offen: (Begrenzt & { grund: string })[] = []
-  for (const { titleId, platform, url, bis, folgen } of bereicheUeberFolgenzahl(titel, belege).treffer) {
-    const t = nachId.get(titleId)!
-    const weg = t.streams!.find((s) => s.platform === platform && s.url === url && s.dubRanges?.some((r) => (r.to ?? 0) >= bis))!
-    const grund = grundGegenBegrenzung(t, weg, bis, belege, titel)
+  for (const { titleId, platform, bis, folgen, weg: roh } of bereicheUeberFolgenzahl(titel, belege).treffer) {
+    const weg = roh as Weg
+    const grund = grundGegenBegrenzung(nachId.get(titleId)!, weg, bis, belege, titel)
     if (grund) offen.push({ titleId, platform, bis, folgen, grund })
     else {
       weg.dubRanges = [{ from: 1, to: folgen, dub: true }]

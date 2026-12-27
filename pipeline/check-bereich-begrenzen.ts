@@ -81,7 +81,7 @@ console.log('Gemeldet bleibt:')
   }
   gleich('die Bestandsprüfung meldet sie weiter', bereicheUeberFolgenzahl(faelle.map(([, t]) => t), []).treffer.length, 9)
   const ohneFolge = beimBeleg(900149, { dubRanges: [ja(1, 27, zahlen(27))] })
-  gleich('Handbeleg voll gemessen, dazu eine Teilmeldung: begrenzt', urteil([titel(900149, 26, [ja(1, 27)])], [...ohneFolge, ...beimBeleg(900149, { dubRanges: [ja(12, 12)] })]), ['900149 begrenzt 27/26'])
+  gleich('Handbeleg voll gemessen, dazu eine Teilmeldung: begrenzt', urteil([titel(900149, 26, [ja(1, 27)])], [...ohneFolge, ...beimBeleg(900149, { dubRanges: [ja(12, 12), ja(26, 26)] })]), ['900149 begrenzt 27/26'])
   const fremd: BelegBereich[] = [
     { anilistId: 900149, platform: 'disneyplus', url: seite(2), dubRanges: [nein(1, 27)] },
     { anilistId: 900149, platform: 'netflix', dubRanges: [nein(1, 27)] },
@@ -131,7 +131,7 @@ console.log('Handbeleg als Zuordnungsfall:')
     [`900220 disneyplus ${url}: bis Folge 50 bei 26`],
   )
   gleich('Beleg ohne Bereich', belegBegrenzbar({ anilistId: 900220, platform: 'disneyplus' }, alle()), false)
-  gleich('lückenlos: leer ist nicht deutsch, `from` fehlt heißt ab 1', [lueckenlosDeutsch([], 1), lueckenlosDeutsch([{ to: 3, dub: true }], 3)], [false, true])
+  gleich('lückenlos: leer ist nicht deutsch, die letzte Folge zählt mit', [lueckenlosDeutsch([], 1), lueckenlosDeutsch([ja(1, 3)], 3), lueckenlosDeutsch([ja(1, 3)], 4)], [false, true, false])
 }
 
 console.log('Verdrahtung (schliesseWegeAb):')

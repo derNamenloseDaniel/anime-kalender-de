@@ -4120,6 +4120,11 @@
       "vorschlaege": 0,
       "grund": "Wirtschaftsbericht ohne Deutschland-Bezug"
     },
+    "1087665": {
+      "am": "2026-12-27",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1087682": {
       "am": "2026-12-19",
       "vorschlaege": 3
@@ -4295,6 +4300,11 @@
       "am": "2026-12-23",
       "vorschlaege": 15
     },
+    "1088485": {
+      "am": "2026-12-27",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
     "1088488": {
       "am": "2026-12-23",
       "vorschlaege": 0,
@@ -4348,6 +4358,11 @@
     "1088690": {
       "am": "2026-12-22",
       "vorschlaege": 4
+    },
+    "1088698": {
+      "am": "2026-12-27",
+      "vorschlaege": 0,
+      "grund": "Jahresvoting ohne Termin-Aussage"
     },
     "1088700": {
       "am": "2026-12-25",
@@ -4555,9 +4570,36 @@
       "am": "2026-12-25",
       "vorschlaege": 1
     },
+    "1089647": {
+      "am": "2026-12-27",
+      "vorschlaege": 0,
+      "grund": "nur japanische TV-Panne, kein Deutschland-Bezug"
+    },
     "1089661": {
       "am": "2026-12-26",
       "vorschlaege": 2
+    },
+    "1089687": {
+      "am": "2026-12-27",
+      "vorschlaege": 2
+    },
+    "1089694": {
+      "am": "2026-12-27",
+      "vorschlaege": 2
+    },
+    "1089719": {
+      "am": "2026-12-27",
+      "vorschlaege": 1
+    },
+    "1089727": {
+      "am": "2026-12-27",
+      "vorschlaege": 0,
+      "grund": "Staffel 2 angekündigt, Simulcast unbestätigt"
+    },
+    "1089740": {
+      "am": "2026-12-27",
+      "vorschlaege": 0,
+      "grund": "Finale Staffel angekündigt, Simulcast unbestätigt"
     }
   },
   "vorschlaege": [
@@ -33404,6 +33446,123 @@
       "quelle": "https://www.anime2you.de/news/1089606/i-lost-my-adventurers-license-trailer-ending/",
       "veroeffentlicht": "2026-12-26",
       "gelesenAm": "2026-12-26"
+    },
+    {
+      "titel": "Kino’s Journey",
+      "zitat": "»Kino’s Journey« Verfügbar bis: 14. Januar 2027 Episoden: 13 (komplett) Sprache: Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": "2027-01-14",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089694",
+      "artikel": "Netflix kündigt zwei Anime-Abgänge für nächsten Monat an",
+      "quelle": "https://www.anime2you.de/news/1089694/netflix-entfernt-kinos-journey-und-mehr/",
+      "veroeffentlicht": "2026-12-26",
+      "gelesenAm": "2026-12-27"
+    },
+    {
+      "titel": "Oshi no Ko",
+      "zitat": "»Oshi no Ko« Verfügbar bis: 14. Januar 2027 Episoden: 24 (Staffel 1 und 2) Sprache: Deutsch, Japanisch (UT)",
+      "art": "abgang",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2027-01-14",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089694",
+      "artikel": "Netflix kündigt zwei Anime-Abgänge für nächsten Monat an",
+      "quelle": "https://www.anime2you.de/news/1089694/netflix-entfernt-kinos-journey-und-mehr/",
+      "veroeffentlicht": "2026-12-26",
+      "gelesenAm": "2026-12-27"
+    },
+    {
+      "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
+      "zitat": "»Disney Twisted-Wonderland: Episode of Savanaclaw« Episoden: 1 von 8 Sprache: Deutsch, Japanisch (UT) Simulcast: Jeden Mittwoch",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": "Jeden Mittwoch",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089687",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Disney+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
+      "veroeffentlicht": "2026-12-26",
+      "gelesenAm": "2026-12-27"
+    },
+    {
+      "titel": "Tokyo Revengers",
+      "zitat": "»Tokyo Revengers« – Staffel 4 (Finale) Episoden: 13 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "disneyplus",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Disney+",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Bei Disney+ als dritte Staffel gelistet, Artikel nennt Staffel 4",
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „disney+“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089687",
+      "artikel": "Zwei Anime-Neuzugänge ab sofort bei Disney+ verfügbar",
+      "quelle": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
+      "veroeffentlicht": "2026-12-26",
+      "gelesenAm": "2026-12-27"
+    },
+    {
+      "titel": "Cosmic Princess Kaguya!",
+      "zitat": "»Cosmic Princess Kaguya!« entstand in den Studios Colorido und Chromato und steht seit dem 22. Januar 2026 mit deutscher Synchronisation sowie im japanischen Originalton mit Untertiteln bei Netflix zur Verfügung.",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2026-01-22",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1089719",
+      "artikel": "Netflix-Film »Cosmic Princess Kaguya!« erhält Spin-off-Anime + Teaser",
+      "quelle": "https://www.anime2you.de/news/1089719/cosmic-princess-kaguya-erhaelt-spin-off-anime/",
+      "veroeffentlicht": "2026-12-27",
+      "gelesenAm": "2026-12-27"
     }
   ]
 }

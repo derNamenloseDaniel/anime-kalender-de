@@ -29,7 +29,7 @@ function titelDerSeite(seite: string, quellen: { handbelege: DubCheck[]; nachUrl
   const adresse = amazonTitelAdresse(seite)
   const kern = adressKern(adresse)
   const ausBelegen = mitGesperrten(quellen.handbelege).filter((c) => c.platform === 'primevideo' && adressKern(c.url) === kern).map((c) => c.anilistId)
-  const ausWegen = [adresse, `https://www.amazon.de/dp/${seite}`].flatMap((url) => quellen.nachUrl.get(schluesselAdresse(url)) ?? [])
+  const ausWegen = quellen.nachUrl.get(schluesselAdresse(adresse)) ?? [] // `/dp/` hat denselben Schlüssel
   const ausFolgen = quellen.zugeordnet.filter(([url, z]) => z.seite === seite || adressKern(url) === kern).map(([, z]) => z.titleId)
   return [...new Set([...ausBelegen, ...ausWegen, ...ausFolgen])]
 }

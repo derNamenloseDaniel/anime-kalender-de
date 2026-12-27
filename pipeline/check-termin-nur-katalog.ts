@@ -78,7 +78,7 @@ const MELDUNGEN = [
   meldung(14, 'Start von »Meldung Altes Jahr« steht fest', '»Meldung Altes Jahr« startet auf Deutsch'),
   meldung(15, 'Zweite Staffel von »Erste Reihe« startet', 'die zweite Staffel startet auf Deutsch'),
   meldung(17, 'Termin des »Alte Sache«-Reboots steht fest', 'die Neuauflage mit dem Titel »Ganz Neue Sache« startet auf Deutsch'),
-  meldung(18, 'Start von »Wellenreiter« steht fest', '»Wellenreiter« startet auf Deutsch'),
+  meldung(18, 'Start von »Wilde Wellen« steht fest', '»Wilde Wellen« startet auf Deutsch'),
   { ...meldung(16, 'Netflix: Alle Anime-Neuzugänge', ''), dates: [], dub: 'unklar', sammel: [{ titel: 'Liebe & Luegen', datum: '2027-02-04', deutsch: true, woechentlich: false, stream: ['Netflix'], folgen: 7 }] },
 ]
 
@@ -88,7 +88,7 @@ const KATALOG: [number, string, number, string][] = [
   [900001, 'Lesung Deutsch', 2026, 'MOVIE'], [900002, 'Lesung Unklar', 2026, 'MOVIE'], [900003, 'Lesung Untertitel', 2026, 'MOVIE'], [900004, 'Lesung Handurteil', 2026, 'MOVIE'],
   [900005, 'Lesung Altes Jahr', 2018, 'MOVIE'], [900006, 'Lesung Ohne Tag', 2026, 'MOVIE'],
   [900011, 'Meldung Deutsch', 2027, 'ONA'], [900012, 'Meldung Untertitel', 2027, 'ONA'], [900013, 'Meldung Simulcast', 2027, 'TV'], [900014, 'Meldung Altes Jahr', 2018, 'TV'],
-  [900015, 'Fortsetzung Season 2', 2027, 'TV'], [900016, 'Liebe and Luegen', 2027, 'ONA'], [900017, 'Ganz Neue Sache', 2027, 'ONA'], [900018, 'Wellenreiter: Das grosse Rennen', 2027, 'ONA'],
+  [900015, 'Fortsetzung Season 2', 2027, 'TV'], [900016, 'Liebe and Luegen', 2027, 'ONA'], [900017, 'Ganz Neue Sache', 2027, 'ONA'], [900018, 'Wilde Wellen: Das grosse Rennen', 2027, 'ONA'],
   [900021, 'Kuratiert Ohne Termin', 2026, 'MOVIE'], [900022, 'Kuratiert Untertitel', 2026, 'MOVIE'], [900023, 'Kuratiert Ueber Slug', 2026, 'MOVIE'], [900024, 'Niemand Nennt Ihn', 2026, 'MOVIE'],
 ]
 const REIHE: Record<number, number> = { [NEU]: ALT, 900015: ERSTE }

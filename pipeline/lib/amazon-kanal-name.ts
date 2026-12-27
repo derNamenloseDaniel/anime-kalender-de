@@ -5,3 +5,14 @@ export function amazonKanalName(name: string): string {
   const kanal = / Amazon Channel$/i.test(name) ? providerName(name.replace(/ Amazon Channel$/i, '')) : name
   return `Amazon Prime (${kanal})`
 }
+
+/** Der Kanalname eines Amazon-Kanal-Angebots in der Schreibweise der Wege („ADN“, „aniverse“), sonst `undefined`. */
+export function amazonKanal(anbieter: string): string | undefined {
+  if (!/ Amazon Channel$/i.test(anbieter)) return undefined
+  const name = anbieter.replace(/ Amazon Channel$/i, '')
+  if (/^Anime Digital Network$/i.test(name)) return 'ADN'
+  return /^Aniverse$/i.test(name) ? 'aniverse' : name
+}
+
+/** Ist dieses Angebot der Kanal `kanal`? Groß und klein zählt nicht: JustWatch schreibt „ProSieben Fun“, der Termin „ProSieben FUN“. */
+export const istAmazonKanal = (anbieter: string, kanal: string): boolean => amazonKanal(anbieter)?.toLowerCase() === kanal.toLowerCase()

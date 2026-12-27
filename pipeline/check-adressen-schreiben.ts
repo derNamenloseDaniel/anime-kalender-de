@@ -55,7 +55,7 @@ console.log('\nnavigiere und ersetzeAdresse schreiben unter /t/<id>/ kein t=:')
 t = umgebung('/t/15957/', '#/woche')
 let gesetzt = 0
 navigiere(route(15957), { view: 'datenbank' }, { ...route(15957), view: 'datenbank' }, t.umg, () => void gesetzt++)
-pruefe('Ansicht wechseln: Hash ohne t=', t.umg.ort.hash === '#/datenbank', t.umg.ort.hash)
+pruefe('Ansicht wechseln, der Titel bleibt offen: Hash ohne t=, der Pfad nennt ihn weiter', t.umg.ort.hash === '#/datenbank' && t.umg.ort.pathname === '/t/15957/', t.umg.ort)
 t = umgebung('/', '#/woche')
 navigiere(route(), { title: 15957 }, route(15957), t.umg, () => void gesetzt++)
 pruefe('Panel öffnen von der Wurzel: neuer Eintrag mit t= (der Pfad kommt danach per syncSharePath)', t.aufrufe[0]?.[0] === 'neu' && t.aufrufe[0][1] === '/#/woche?t=15957', t.aufrufe)
@@ -295,6 +295,10 @@ pruefe('bei offenem Titel: News ist ein neuer Eintrag, Zurück führt wieder auf
 t = umgebung('/news/', '')
 schreiber({ ...route(), view: 'news' } as AppRoute, () => {}, () => t.umg).navigate({ view: 'news', title: undefined, disc: undefined })
 pruefe('derselbe Reiter noch einmal: kein Eintrag', t.aufrufe.length === 0, t.aufrufe)
+t = umgebung('/sub/datenbank/', '')
+t.umg.base = '/sub'
+schreiber(dbRoute(), () => {}, () => t.umg).navigate({ view: 'news' })
+pruefe('unter einer Basis: der neue Pfad liegt auch darunter', nurNeu(t, 'neu', '/sub/news/'), t.aufrufe)
 t = umgebung('/buehne.html', '#/datenbank')
 t.umg.base = '.'
 schreiber(dbRoute(), () => {}, () => t.umg).navigate({ view: 'news' })

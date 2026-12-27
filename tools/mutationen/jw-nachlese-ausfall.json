@@ -1,0 +1,8 @@
+[
+  { "name": "Kontrolle", "aenderungen": [] },
+  { "name": "Nachlese wieder mit festen 150 Titeln", "tests": ["npx tsx pipeline/check-jw-takt.ts"], "aenderungen": [{ "datei": "package.json", "suche": "tsx pipeline/fetch-justwatch-audio.ts --limit auto --budget 8", "ersetze": "tsx pipeline/fetch-justwatch-audio.ts --limit 150" }] },
+  { "name": "Nachlese-Budget eins zu klein", "tests": ["npx tsx pipeline/check-jw-takt.ts"], "aenderungen": [{ "datei": "package.json", "suche": "--limit auto --budget 8", "ersetze": "--limit auto --budget 6" }] },
+  { "name": "Nachholen ungeprüft", "tests": ["npx tsx pipeline/check-jw-takt.ts"], "aenderungen": [{ "datei": "pipeline/check-jw-takt.ts", "suche": "if (!(jeTag * NACHHOL_TAGE >= jeWoche))", "ersetze": "if (false)" }] },
+  { "name": "Nachholtage sieben statt sechs", "tests": ["npx tsx pipeline/check-jw-takt.ts"], "aenderungen": [{ "datei": "pipeline/check-jw-takt.ts", "suche": "const NACHHOL_TAGE = 6", "ersetze": "const NACHHOL_TAGE = 7" }] },
+  { "name": "auto in der Nachlese zählt das Budget nicht", "tests": ["npx tsx pipeline/check-jw-takt.ts"], "aenderungen": [{ "datei": "pipeline/check-jw-takt.ts", "suche": "b ? Number(b[1]) : WOCHEN_BUDGET_MINUTEN", "ersetze": "WOCHEN_BUDGET_MINUTEN" }] }
+]

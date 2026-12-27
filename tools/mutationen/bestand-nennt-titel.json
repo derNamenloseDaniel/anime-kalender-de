@@ -1,5 +1,6 @@
 [
  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx tools/bestand-nennt-titel.test.ts","node tools/bestand-fall-7850.test.mjs","node tools/bestand-marken.test.mjs"]},
+ {"name":"logik: [...filme, ...alle] → alle","aenderungen":[{"datei":"pipeline/check-logic-bestand.ts","zeile":148,"suche":"[...filme, ...alle]","ersetze":"alle"}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
  {"name":"adn-film: meldeTitel(kollisionen.map((k) => k.id) → meldeTitel([]","aenderungen":[{"datei":"pipeline/check-adn-film-bestand.ts","zeile":34,"suche":"meldeTitel(kollisionen.map((k) => k.id)","ersetze":"meldeTitel([]"}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
  {"name":"angebot: meldeTitel(funde.map((f) => f.titleId) → meldeTitel([]","aenderungen":[{"datei":"pipeline/check-angebot-bestand.ts","zeile":25,"suche":"meldeTitel(funde.map((f) => f.titleId)","ersetze":"meldeTitel([]"}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
  {"name":"anisearch-dubletten: if (!bis) meldeTitel(weichen → if (!bis) meldeTitel([]","aenderungen":[{"datei":"pipeline/check-anisearch-dubletten-bestand.ts","zeile":46,"suche":"if (!bis) meldeTitel(weichen","ersetze":"if (!bis) meldeTitel([]"}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},

@@ -104,7 +104,8 @@ eintraege:
 
 # --- 13.10.2026 (Anime2You-Vorschläge, zweite Runde): Netflix-Simulcast Januar 2027. Nur Untertitel genannt, keine Synchro. ---
 # Bride of the Barrier Master: „startet im Januar 2027 im japanischen Fernsehen und exklusiv bei Netflix im Simulcast – unter anderem im Originalton mit deutschen Untertiteln. Ein konkreter Termin steht bislang noch aus.“ (1052617, 21.09.2026)
-  - { anilistId: 197619, titel: "Bride of the Barrier Master", platform: netflix, omuAb: "2027-01", synchro: offen, stand: "2026-09-21", quellen: ["https://www.anime2you.de/news/1052617/netflix-bride-of-the-barrier-master-simulcast/"] }
+# Netflix-Übersicht Januar (1088383, 21.12.2026): 6. Januar, mittwochs, „Deutsch, Japanisch (UT)“ — damit ist die Synchro angekündigt.
+  - { anilistId: 197619, titel: "Bride of the Barrier Master", platform: netflix, omuAb: "2027-01-06", synchro: angekuendigt, stand: "2026-12-21", quellen: ["https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/", "https://www.anime2you.de/news/1052617/netflix-bride-of-the-barrier-master-simulcast/"] }
 
 # --- 13.10.2026 (Anime2You-Vorschläge, dritte Runde): Crunchyroll-Simulcast Januar 2027. Nur Untertitel genannt, keine Synchro. ---
 # Magical Buffs: „ab dem 4. Januar 2027 in Japan ausgestrahlt“, Crunchyroll zeigt die Serie „im Originalton mit deutschen Untertiteln im Simulcast“ (1058501, 09.10.2026); der Starttag bei Crunchyroll steht nicht im Artikel, darum nur der Monat.

@@ -148,7 +148,7 @@ function verarbeiteMeldung(
   const da = findeVorhandenenVerweis(title, plattform, seite)
   if (da) {
     ergaenzeVerweis(da, belegt, seite, zaehler)
-  } else if (seite && !folgeDerKanalSeite(title, alleChecks, eintrag, gemeldeteAdresse)) {
+  } else if (seite && !folgeDerKanalSeite(title, alleChecks, eintrag, { gemeldeteAdresse, seite })) {
     legeVerweisAn({ title, plattform, seite, belegt, belegeDerPlattform: checksJePlattform.get(dubKey(eintrag.titleId, plattform)) ?? [] }, zaehler)
   }
 }
@@ -243,11 +243,13 @@ function nurImKanalAbo(note: string | undefined): boolean {
  *
  * Kommt die Meldung von der Suche oder einer gti-Adresse und steht die gelesene Seite (oder die aufgerufene Adresse) schon am Titel, wäre ein Weg
  * auf die erste Folge derselbe noch einmal, nur ohne Kanalnamen: Die Pille verspräche den Titel im Prime-Abo. Ist die Seite auch zu kaufen
- * (`zugang=abo_und_kauf`), bleibt der zweite Weg: Er steht für den Kauf.
+ * (`zugang=abo_und_kauf`), bleibt der zweite Weg: Er steht für den Kauf. Zeigt der neue Weg auf die gelesene Seite selbst, trägt er ihre Kanäle
+ * und bleibt auch (To Love-Ru: Trouble 3455).
  */
-function folgeDerKanalSeite(title: Title, alleChecks: DubCheck[], eintrag: PrimeMeldung, gemeldeteAdresse: string): boolean {
+function folgeDerKanalSeite(title: Title, alleChecks: DubCheck[], eintrag: PrimeMeldung, { gemeldeteAdresse, seite }: { gemeldeteAdresse: string; seite: string }): boolean {
   if (!eintrag.seite || istTitelseite(gemeldeteAdresse)) return false
   const gelesen = amazonTitelAdresse(eintrag.seite)
+  if (adressGleich(seite, gelesen)) return false
   if (!title.streams.some((s) => adressGleich(s.url, gelesen) || adressGleich(s.url, gemeldeteAdresse))) return false
   const belege = alleChecks.filter((c) => c.anilistId === title.id && belegSeitenKern(c) === adressKern(gelesen))
   return belege.length > 0 && belege.every((c) => nurImKanalAbo(c.note))

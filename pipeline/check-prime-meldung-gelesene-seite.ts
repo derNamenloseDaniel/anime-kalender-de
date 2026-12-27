@@ -105,8 +105,8 @@ interface PhasenFall {
   /** Erste Folge der Liste, sonst B0FOLGE001; `null`: die Meldung kennt keine. */
   folge?: string | null
   kanalSeite?: string
-  /** Was die Notizen zur Kanal-Seite über Abos und Zugang sagen, je Beleg eine; `titel` für einen anderen Titel. */
-  angebot?: { notiz: string; titel?: number }[]
+  /** Was die Notizen zur Kanal-Seite über Abos und Zugang sagen, je Beleg eine; `titel` für einen anderen Titel, `belegt`: mit zweiter Quelle. */
+  angebot?: { notiz: string; titel?: number; belegt?: true }[]
   /** Prime-Wege vor der Phase: Kennung oder ganze Adresse. */
   vorher?: string[]
   /** Seite, die schon als Bezugsweg mit Kanalnamen am Titel steht. */
@@ -118,6 +118,7 @@ interface PhasenFall {
 }
 
 const NUR_KANAL = 'Abos: crunchyrollde, zugang=abo, gti=x'
+const OHNE_ANGEBOT: NonNullable<PhasenFall['angebot']> = [{ notiz: '' }]
 
 /** Teil 2: die Phase. `erwartet` sind die Prime-Wege danach als „Kennung:Häkchen“. */
 const phasenFaelle = [
@@ -161,6 +162,7 @@ const phasenFaelle = [
   { id: 900731, name: 'weder Seite noch aufgerufene Adresse stehen am Titel: die erste Folge bleibt sein Prime-Weg', vorher: ['B0ANDERERB'], meldungen: [[gtiAdresse(18), 'B0KANALNEU', [1, 2]]], kanalSeite: 'B0KANALNEU', angebot: [{ notiz: NUR_KANAL }], erwartet: ['B0ANDERERB:-', 'B0FOLGE001:-'] },
   { id: 900732, name: 'nur ein anderer Titel kennt die Seite als reine Kanal-Seite: der zweite Weg bleibt', vorher: ['B0FREMDKAN'], meldungen: [[gtiAdresse(19), 'B0FREMDKAN', [null]]], kanalSeite: 'B0FREMDKAN', angebot: [{ notiz: NUR_KANAL, titel: 900799 }], erwartet: ['B0FREMDKAN:-', 'B0FOLGE001:de'] },
   { id: 900733, name: 'von einer Titelseite gemeldet: die aufgerufene Adresse bleibt ein eigener Weg', vorher: ['B0KANALTIT'], meldungen: [[gp('B0AUFGERUG'), 'B0KANALTIT', [1, 2]]], kanalSeite: 'B0KANALTIT', angebot: [{ notiz: NUR_KANAL }], erwartet: ['B0KANALTIT:-', 'B0AUFGERUG:-'] },
+  { id: 900734, name: 'Kanal-Seite mit zweiter Quelle: der neue Weg zeigt auf sie und bleibt (To Love-Ru: Trouble)', vorher: [gtiAdresse(20)], meldungen: [[gtiAdresse(20), 'B0KANALBEL', [1, 2]]], kanalSeite: 'B0KANALBEL', angebot: [{ notiz: NUR_KANAL, belegt: true }], erwartet: [`detail?gti=${GTI(20)}:-`, 'B0KANALBEL:de'] },
   { id: 900722, name: 'Meldung ohne erste Folge legt weiter keinen Weg an', meldungen: [[suche('ohne'), 'B0OHNEFOLG', [1, 2]]], folge: null, erwartet: [] },
   { id: 900723, name: 'die Seite trägt nur einen Handbeleg dieses Titels: der Weg zeigt auf sie', meldungen: [[suche('eigen'), 'B0EIGENHAN', [1, 2]]], belege: [{ url: 'B0EIGENHAN' }], erwartet: ['B0EIGENHAN:de'] },
   { id: 900719, name: 'aufgerufene Titelseite: es bleibt die aufgerufene Adresse', meldungen: [[dp('B0AUFGERUF'), 'B0GELESENN', [1, 2]]], erwartet: ['B0AUFGERUF:de'] },
@@ -178,9 +180,9 @@ async function pruefePhase(): Promise<void> {
   const { uebernehmePrimeMeldungen } = await import('./bau/09-3-0-prime-meldungen.ts')
   const { dubKey } = await import('./lib/dub-confirmed.ts')
   const kanal = phasenFaelle.filter((f) => f.kanalSeite).flatMap((f) =>
-    (f.angebot ?? [{ notiz: '' }]).map((a) => {
-      const b = beleg((a as { titel?: number }).titel ?? f.id, gp(f.kanalSeite!), f.kanalSeite)
-      return { ...b, note: `${b.note}, ${a.notiz} — ACHTUNG: Kanal-Titel`, kanalOhneBeleg: true as const }
+    (f.angebot ?? OHNE_ANGEBOT).map((a) => {
+      const b = beleg(a.titel ?? f.id, gp(f.kanalSeite!), f.kanalSeite)
+      return { ...b, note: `${b.note}, ${a.notiz} — ACHTUNG: Kanal-Titel`, ...(a.belegt ? {} : { kanalOhneBeleg: true as const }) }
     }),
   )
   /* Ein jüngerer Beleg zu einer anderen Seite, sonst überspringt die Phase die Adresse des letzten Belegs. */

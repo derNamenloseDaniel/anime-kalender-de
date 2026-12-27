@@ -33,7 +33,7 @@ ignoriereCss()
 zeitscheibeSofort()
 const uhr = attrappeUhr()
 let jetzt = 10_000
-performance.now = () => jetzt
+Object.assign(performance, { now: () => jetzt })
 const seite = { y: 0, hoehe: 10_000, laedt: false, tage: true, wuchs: undefined as (() => void) | undefined }
 const gesetzt: ScrollToOptions[] = []
 const hoerer = new Map<string, Set<() => void>>()

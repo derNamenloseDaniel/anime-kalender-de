@@ -206,7 +206,7 @@ const zeilen = streamZeilen({
   tvVorbei: [],
 })
 const html = renderToStaticMarkup(createElement(Fragment, null, ...zeilen))
-const pilleVon = (name: string) => html.split('<div class="relative flex min-w-0 max-w-full').find((s) => s.includes(`>${name}<`)) ?? ''
+const pilleVon = (name: string) => html.split('<div data-pille="true" class="relative flex min-w-0 max-w-full').find((s) => s.includes(`>${name}<`)) ?? ''
 const netflix = pilleVon('Netflix')
 pruefe('Netflix-Pille trägt das Abzeichen „Fg. 24 ab 12.12.“', /data-folge-ab[^>]*aria-label="Folge 24 ab 12\.12\.2026"/.test(netflix) && netflix.includes('>Fg. 24 ab 12.12.<'), netflix.slice(0, 600))
 pruefe('Netflix-Pille: Spanne 1–23 bleibt lesbar', netflix.includes('Fg. 1–23'), netflix.slice(0, 600))

@@ -33,8 +33,8 @@ import { kuenftigerTeil, terminZumMerken, termineDesWegs } from './weg-termine.t
 import { NAECHSTER_TEIL } from './stream-pillen.ts'
 import { abBlasenAngabe } from './seit-datum.ts'
 
-/** Eine Zeile je Termin: Sender oder Anbieter, Datum, Folge; ein Prime-Kanal-Termin mit deutschem Anbieter-Weg trägt dessen Folgen und „Deutsch“. */
-export function terminPillen(rs: Release[], title: Title, releases: Release[], today: string, folgenAngabeFuer: FolgenAngabeFuer) {
+/** Eine Zeile je Termin (`jetzt`: die Uhr des Panels, „2026-12-01T19:00“): Sender oder Anbieter, Datum, Folge; ein Prime-Kanal-Termin mit deutschem Anbieter-Weg trägt dessen Folgen und „Deutsch“. */
+export function terminPillen(rs: Release[], title: Title, releases: Release[], today: string, folgenAngabeFuer: FolgenAngabeFuer, jetzt: string = jetztBerlin()) {
   return rs.map((r) => {
     const quelle = kanalTerminQuelle(r, title)
     return (
@@ -43,7 +43,7 @@ export function terminPillen(rs: Release[], title: Title, releases: Release[], t
         release={r}
         titel={anzeigeName(title)}
         today={today}
-        tvText={tvAngabe(r, title, releases, today, jetztBerlin().slice(11, 16))}
+        tvText={tvAngabe(r, title, releases, today, jetzt.slice(11, 16))}
         deutsch={quelle ? { folgen: folgenAngabeFuer(quelle) } : undefined}
       />
     )
@@ -68,7 +68,7 @@ export function streamZeilen({ sortiertNachZugang, title, t, today, folgenAngabe
   tvVorbei: TvZuletzt[]
   /** Deutsche Staffelgrenzen des Titels (`s` der Folgenliste): die Anbieterzeilen zählen dann in Staffeln. */
   staffeln?: StaffelZeile[]
-  /** Uhrzeit Berlin („2026-12-01T19:00“) für die Joyn-Ablaufwarnung; Standard: jetzt. */
+  /** Uhrzeit Berlin („2026-12-01T19:00“) für TV-Termine und die Joyn-Ablaufwarnung; Standard: jetzt. */
   jetzt?: string
 }) {
   return anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer, dubZeilen, releases, staffeln, jetzt })
@@ -106,7 +106,7 @@ export function streamZeilen({ sortiertNachZugang, title, t, today, folgenAngabe
        und nicht kauft. */
     .concat(streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }))
     .concat(
-      terminPillen(streamReleases, title, releases, today, folgenAngabeFuer),
+      terminPillen(streamReleases, title, releases, today, folgenAngabeFuer, jetzt),
     ).concat(tvVorbeiPillen(tvVorbei, anzeigeName(title), today, t('detail.tvNurVorbei')))
 }
 

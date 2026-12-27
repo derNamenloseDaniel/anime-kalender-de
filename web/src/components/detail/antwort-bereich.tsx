@@ -8,6 +8,7 @@ import type { TvZuletzt } from '../../lib/tv-zuletzt.ts'
 import { tvVorbeiGruppen } from './tv-vorbei.tsx'
 import type { Translate } from '../../lib/i18n.tsx'
 import type { NewsletterVerbindung } from '../../lib/newsletterSync.ts'
+import { jetztBerlin } from '../../lib/toggo.ts'
 import { type berechneAntwort } from './antwort-berechnen.ts'
 import { terminPillen, streamZeilen, discZeilen } from './wege-zeilen.tsx'
 import { angebotSeitZeileVon, kastenNotizText } from './kasten-hinweise.ts'
@@ -98,6 +99,7 @@ export function AntwortBereich({ antwort, sortiertNachZugang, ohneSprachbeleg, s
   discZuerst?: boolean
 }) {
   const { ankuendigung, staffeln } = useAngabenDesTitels(title, antwort?.art)
+  const uhr = jetztBerlin(jetzt)
   return (
     <>
       {antwort && (
@@ -107,7 +109,7 @@ export function AntwortBereich({ antwort, sortiertNachZugang, ohneSprachbeleg, s
           antwort={antwort}
           releases={releases}
           ohneSprachbeleg={ohneSprachbeleg}
-          terminPillen={terminPillen(terminReleases, title, releases, today, folgenAngabeFuer)}
+          terminPillen={terminPillen(terminReleases, title, releases, today, folgenAngabeFuer, uhr)}
           title={title}
           t={t}
           today={today}
@@ -117,7 +119,7 @@ export function AntwortBereich({ antwort, sortiertNachZugang, ohneSprachbeleg, s
           schnitt={kastenNotiz?.schnitt}
           angebotSeit={angebotSeitZeileVon(title, t)}
           hinweis={<KastenHinweis folgenLuecke={folgenLuecke} title={title} antwort={antwort} verbindung={verbindung} favorites={favorites} t={t} />}
-          stream={streamZeilen({ sortiertNachZugang: ohneAnkuendigungsWeg(sortiertNachZugang, ankuendigung), title, t, today, folgenAngabeFuer, dubZeilen, releaseJePlattform, streamReleases, releases, tvVorbei, staffeln })}
+          stream={streamZeilen({ sortiertNachZugang: ohneAnkuendigungsWeg(sortiertNachZugang, ankuendigung), title, t, today, folgenAngabeFuer, dubZeilen, releaseJePlattform, streamReleases, releases, tvVorbei, staffeln, jetzt: uhr })}
           disc={discZeilen({ sortiertNachZugang, title, t, today, folgenAngabeFuer, discAusgaben, discReleases })}
           discZuerst={discZuerst}
           key={discZuerst ? 'disc' : 'stream'}

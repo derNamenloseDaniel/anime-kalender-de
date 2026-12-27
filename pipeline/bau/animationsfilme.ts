@@ -8,6 +8,7 @@ import { animeFilmIndex, type AnimeFilme } from '../lib/animationsfilm-zwilling.
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
 import { plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
 import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
+import { gesperrteStaffelseiten } from '../lib/staffelseite-gesperrt.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import { ladeTitelDe, type TitelDe } from '../lib/titel-de.ts'
 import { log, readJson, slugify, warn, writeJson } from '../lib/util.ts'
@@ -99,7 +100,7 @@ export function baueFilmTitel(roh: Record<string, FilmRoh>, anime: AnimeFilme, b
   const titel = filme.map((f) => filmTitel(f, heute))
   const eigene = belege.filter((b) => b.anilistId < 0)
   ergaenzeCartoonJwWege(titel, jwForm(filme))
-  wendeCartoonBelegeAn(titel, eigene)
+  wendeCartoonBelegeAn(titel, eigene, gesperrteStaffelseiten(belege))
   const nein = new Set(eigene.filter((b) => b.available === false || b.dub === false).map((b) => `${b.anilistId}|${b.platform}`))
   for (const [i, t] of titel.entries()) tonHinweis(t, filme[i]!, nein)
   return { titel, filme }

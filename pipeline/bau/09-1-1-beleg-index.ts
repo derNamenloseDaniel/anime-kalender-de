@@ -5,11 +5,14 @@ import { type PlatformId, type StreamLink, type Title } from '../../shared/types
 import { log } from '../lib/util.ts'
 import { belegOhneGenaueAdresse } from '../lib/kanal-titel.ts'
 import { kanalWissen } from '../lib/kanal-wissen.ts'
+import { belegeZurAdresse } from '../lib/belege-je-adresse.ts'
+import { gesperrteStaffelseiten } from '../lib/staffelseite-gesperrt.ts'
 
 export function belegFuerAus({ checksJePlattform, alleChecks }: {
   checksJePlattform: Map<string, DubCheck[]>
   alleChecks: DubCheck[]
 }) {
+  const gesperrt = gesperrteStaffelseiten(alleChecks)
   const belegFuer = (
     titleId: number,
     plattform: PlatformId,
@@ -17,6 +20,9 @@ export function belegFuerAus({ checksJePlattform, alleChecks }: {
     /** Wie viele Verweise dieser Plattform der Titel hat — entscheidet über die Strenge. */
     anzahlWege = 1,
   ): DubCheck | undefined => {
+    /* Eine gesperrte Staffelseite verneint nur den Weg mit genau ihrer Adresse; jeder andere Weg fragt die übrigen Belege. */
+    const sperre = belegeZurAdresse(gesperrt, plattform, url).find((c) => c.anilistId === titleId)
+    if (sperre) return sperre
     const alle = checksJePlattform.get(dubKey(titleId, plattform))
     if (!alle?.length) return undefined
     /*

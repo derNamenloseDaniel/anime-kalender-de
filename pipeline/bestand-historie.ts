@@ -59,6 +59,7 @@ import { fehlendeTitelIds, titelAusCommit, umgeleiteteKennungen, verschobeneTite
 import { aufschluesselStand, bestandsSumme, kopfCommit } from './lib/historie-basis.ts'
 import { geltendeZeilen, letzteVerwerfen, offeneVerluste } from './lib/historie-zeilen.ts'
 import { adressKern, ladeHandbelege } from './lib/dub-confirmed.ts'
+import { mitGesperrten } from './lib/staffelseite-gesperrt.ts'
 import { ROOT } from './lib/util.ts'
 
 const DATEI = resolve(ROOT, 'data/bestand-historie.jsonl')
@@ -92,7 +93,8 @@ const titelJetzt = einmal((): Title[] => {
   return Array.isArray(roh) ? roh : Object.values(roh)
 })
 const summeJetzt = einmal(() => bestandsSumme(ROOT))
-const handbelege = einmal(ladeHandbelege)
+/** Samt gesperrter Staffelseiten: Gefragt wird hier nach genau einer Adresse oder nach Kanal-Titeln, nie nach „nicht verfügbar“ je Anbieter. */
+const handbelege = einmal(() => mitGesperrten(ladeHandbelege()))
 const gewollteWege = einmal(() => ladeGewollteWege(DATEI_GEWOLLT))
 /** Beide Listen gewollter Entzüge: `belege-entfernt.yaml` sperrt den Beleg, `wege-gewollt-entfernt.yaml` erklärt nur. */
 const entzogene = einmal((): BelegEntfernt[] => [...ladeBelegeEntfernt(DATEI_BELEGE_ENTFERNT), ...gewollteWege().gueltig])

@@ -10,6 +10,7 @@ import { hatAufnahmeBeleg, mitHandkorrekturen, ohneDoppelteAnkuendigung, ohneDop
 import { type CartoonEintrag, type JwAngebotTon, alsTitel, jwTonAnbieter, plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
 import { ohneFremdeAnbieter } from '../lib/cartoon-namensvetter.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
+import { gesperrteStaffelseiten } from '../lib/staffelseite-gesperrt.ts'
 import { type Title, type Release, type Quelle } from '../../shared/types.ts'
 import { OUT, kinoFeld, mitAnkuendigung } from './grundlagen.ts'
 import { ladeNeinBelege, mitErwartet, vorstaffelIndex } from '../lib/ankuendigung-erwartet.ts'
@@ -197,14 +198,15 @@ export function schreibeCartoons(): void {
   if (jwAdressen) log(`${jwAdressen} Cartoon-Verweise mit Adresse von JustWatch`)
   const adnWege = ergaenzeAdnWege(titel, roh, adnShowsLesen())
   if (adnWege) log(`${adnWege} Cartoon-Verweise zu ADN (Handliste, deutscher Ton)`)
-  const belege = loadDubChecks().filter((b) => b.anilistId < 0)
+  const alleBelege = loadDubChecks()
+  const belege = alleBelege.filter((b) => b.anilistId < 0)
   const joynNeu = ergaenzeCartoonJoyn(titel, jw)
   if (joynNeu) log(`${joynNeu} Cartoon-Joyn-Verweise aus JustWatch ergänzt`)
   const jwWege = ergaenzeCartoonJwWege(titel, jw)
   if (jwWege) log(`${jwWege} Cartoon-Bezugswege (Kauf, Leihe, Abo) aus JustWatch ergänzt`)
   const handWege = ergaenzeCartoonHandWege(titel)
   if (handWege) log(`${handWege} Cartoon-Wege von Hand (watch-links.yaml)`)
-  const belegt = wendeCartoonBelegeAn(titel, belege)
+  const belegt = wendeCartoonBelegeAn(titel, belege, gesperrteStaffelseiten(alleBelege))
   if (belegt) log(`${belegt} Cartoon-Verweise mit Handbeleg`)
   const erst = setzeCartoonErstausgabe(titel)
   if (erst.gesetzt) log(`${erst.gesetzt} Cartoons mit belegter deutscher Erstausstrahlung`)

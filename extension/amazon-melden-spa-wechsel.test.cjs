@@ -142,7 +142,7 @@ function grundZeigen(knopf, gruende) {
 console.log('SPA-Wechsel: Klick')
 const handler = klickHandlerText(quelle)
 
-async function klicken({ eintragTitel, listenKey, seitenTitelWert, verlassen, seitenKennung = A, geladen = 2, wechselt = false, unbekannt = false, tot = false, knopfVorher = '' }) {
+async function klicken({ eintragTitel, listenKey, seitenTitelWert, verlassen, seitenKennung = A, geladen = 2, wechselt = false, unbekannt = false, tot = false, knopfVorher = '', region = false, listenUrl = `https://www.amazon.de/dp/${A}` }) {
   const knopf = knopfNeu()
   if (knopfVorher) knopf.textContent = knopfVorher
   if (wechselt) knopf.dataset.wechselt = 'true'
@@ -165,9 +165,11 @@ async function klicken({ eintragTitel, listenKey, seitenTitelWert, verlassen, se
     deutschInFolgen: () => true,
     geladeneFolgen: () => geladen,
     sprachenAusFolgen: () => ['Deutsch'],
-    seitenLage: () => ({ folgenLautSeite: 2 }),
+    seitenLage: () => ({ folgenLautSeite: 2, regionWeg: region }),
+    asin: () => seitenKennung,
+    kennungAus: (url) => /\/dp\/([A-Z0-9]{10})/.exec(url)?.[1] ?? null,
     gesehen: { gesamt: 2, jeFolge: null },
-    eintrag: { url: `https://www.amazon.de/dp/${A}`, titel: eintragTitel, ...(unbekannt ? { unbekannt: true } : {}) },
+    eintrag: { url: listenUrl, titel: eintragTitel, ...(unbekannt ? { unbekannt: true } : {}) },
     quelltextVonFruehererSeite: () => false,
     asinAusAdresse: () => A,
     asinAusSeite: () => seitenKennung,
@@ -214,9 +216,23 @@ async function haupt() {
   /* A2: Auf einer unbekannten Seite geht „nicht abrufbar" ohne gelesene Folge nie als „weg" raus; der Prüflisten-Eintrag darf es weiter. */
   const unbekanntTot = await klicken({ eintragTitel: null, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, unbekannt: true, geladen: 0, tot: true })
   pruefe('unbekannte Seite, nicht abrufbar, keine Folge: nichts gesendet, Grund am Knopf', unbekanntTot.gesendet.length === 0 && unbekanntTot.knopfText === '⚠ keine Folge gelesen', unbekanntTot)
-  /* Die Staffelseite zeigt die Regionssperre: nichts geht raus, der Grund nennt sie (Naruto Shippuden, 27.12.2026). */
-  const unbekanntRegion = await klicken({ eintragTitel: null, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, unbekannt: true, geladen: 0, tot: true, knopfVorher: '✕ in dieser Region nicht mehr verfügbar — melden' })
-  pruefe('unbekannte Seite, in der Region gesperrt: nichts gesendet, Grund „in dieser Region gesperrt“', unbekanntRegion.gesendet.length === 0 && unbekanntRegion.knopfText === '⚠ in dieser Region gesperrt', unbekanntRegion)
+  /* Die Staffelseite zeigt die Regionssperre: Sie geht raus und trägt das Zeichen, dass sie nur für diese Seite gilt (Naruto Shippuden, 27.12.2026). */
+  const NUR = 'nur-staffelseite=1'
+  const REGION = '✕ in dieser Region nicht mehr verfügbar — melden'
+  const gesperrt = { eintragTitel: null, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, unbekannt: true, geladen: 0, tot: true, region: true, knopfVorher: REGION }
+  const unbekanntRegion = await klicken(gesperrt)
+  pruefe('unbekannte Seite, in der Region gesperrt: „weg“ nur für diese Staffelseite', unbekanntRegion.gesendet.length === 1 && unbekanntRegion.gesendet[0].includes('"vorhanden":"nein"') && unbekanntRegion.gesendet[0].includes(NUR) && unbekanntRegion.gesendet[0].includes(`"seiten_kennung":"${A}"`), unbekanntRegion)
+  const ohneKennung = await klicken({ ...gesperrt, seitenKennung: null })
+  pruefe('… ohne Kennung der Seite: nichts gesendet, Grund „in dieser Region gesperrt“', ohneKennung.gesendet.length === 0 && ohneKennung.knopfText === '⚠ in dieser Region gesperrt', ohneKennung)
+  /* Die Prüfliste nennt eine andere Seite der Serie (Listenschlüssel über den Serientitel): Auch dann gilt die Sperre nur der gelesenen Seite. */
+  const andereSeite = await klicken({ ...gesperrt, unbekannt: false, eintragTitel: TITEL_A, listenUrl: `https://www.amazon.de/dp/${B}` })
+  pruefe('gesperrte Staffelseite unter dem Eintrag einer anderen Seite: nur diese Staffelseite', andereSeite.gesendet.length === 1 && andereSeite.gesendet[0].includes(NUR), andereSeite)
+  const eigeneSeite = await klicken({ ...gesperrt, unbekannt: false, eintragTitel: TITEL_A })
+  pruefe('Kontrolle: die Seite der Prüfliste selbst gesperrt: „weg“ ohne das Zeichen (gilt dem ganzen Weg)', eigeneSeite.gesendet.length === 1 && eigeneSeite.gesendet[0].includes('"vorhanden":"nein"') && !eigeneSeite.gesendet[0].includes(NUR), eigeneSeite)
+  const ausSuche = await klicken({ ...gesperrt, unbekannt: false, eintragTitel: TITEL_A, listenUrl: 'https://www.amazon.de/s?k=x' })
+  pruefe('Kontrolle: Suchauftrag, Seite der Prüfliste unbekannt: kein Zeichen', ausSuche.gesendet.length === 1 && !ausSuche.gesendet[0].includes(NUR), ausSuche)
+  const lesbar = await klicken({ ...gesperrt, geladen: 2, tot: false, knopfVorher: '' })
+  pruefe('Kontrolle: Regionssatz, aber Folgen gelesen: Deutsch gemeldet, kein Zeichen', lesbar.gesendet.length === 1 && lesbar.gesendet[0].includes('"ton_de":"ja"') && !lesbar.gesendet[0].includes(NUR), lesbar)
   /* Endet ein Lauf, muss die Zeile unter „übersprungen“ landen; derselbe Wortlaut entscheidet dort (`akPrimeEndeDaten`). */
   const unbekanntWeg = await klicken({ eintragTitel: null, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, unbekannt: true, geladen: 0, tot: true, knopfVorher: '✕ derzeit nicht verfügbar — melden' })
   pruefe('Kontrolle: anderer toter Knopf behält „keine Folge gelesen“', unbekanntWeg.gesendet.length === 0 && unbekanntWeg.knopfText === '⚠ keine Folge gelesen', unbekanntWeg)

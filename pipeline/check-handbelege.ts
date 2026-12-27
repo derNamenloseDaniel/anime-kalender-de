@@ -48,6 +48,7 @@
  */
 import { istEinzelneBrowserTotmeldung } from './lib/browser-tot-einzeln.ts'
 import { loadDubChecks, adressKern, neinHandbelege, veralteterBeleg, type DubCheck } from './lib/dub-confirmed.ts'
+import { gesperrteStaffelseiten } from './lib/staffelseite-gesperrt.ts'
 import { readJson, log, warn, ROOT } from './lib/util.ts'
 import { resolve } from 'node:path'
 import { readFileSync } from 'node:fs'
@@ -255,6 +256,13 @@ if (fehler.length) {
   if (fehler.length > 25) warn(`   … und ${fehler.length - 25} weitere`)
   console.log(`VERSTÖSSE: ${fehler.length}`)
   process.exit(1)
+}
+
+/* Eine gesperrte Staffelseite nimmt genau ihren Weg weg. Nur eine Warnung: Bis zum nächsten Bestandsbau trägt der Datensatz den alten Stand. */
+{
+  const nochDa = gesperrteStaffelseiten(belege).filter((c) => (nachId.get(c.anilistId)?.streams ?? []).some((s) => s.platform === c.platform && adressKern(s.url) === adressKern(c.url)))
+  if (nochDa.length) console.log(`  ⚠ WARNUNG Handbelege: ${nochDa.length} gesperrte Staffelseite(n) stehen noch als Weg im Datensatz: ${nochDa.slice(0, 10).map((c) => `${c.anilistId} ${c.url}`).join('; ')}`)
+  else log(`✓ Keine der ${gesperrteStaffelseiten(belege).length} gesperrten Staffelseiten steht als Weg im Datensatz.`)
 }
 
 /**

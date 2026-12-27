@@ -53,6 +53,7 @@ import { berichteLauf } from './lib/pruefungen-bericht.ts'
 import { urteilsZeilenDerGruppe } from './lib/pruefungen-eintrag.ts'
 import { kopfZeilenDerGruppe } from './lib/pruefungen-eintrag-kopf.ts'
 import { staffelEinsFremdeSeite } from './lib/pruefungen-staffel-eins.ts'
+import { nimmStaffelseiten } from './lib/pruefungen-staffelseite.ts'
 import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
 import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
 import { ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
@@ -235,6 +236,10 @@ const erledigteIds = new Set<number>(gesperrt)
 const verworfen: Verworfen[] = []
 const abschnitte: { gruppe: Pruefung[]; ab: number }[] = []
 
+/* „Nur diese Staffelseite ist gesperrt“ geht nicht durch die Gruppen: Dort verneinte ein „weg“ den ganzen Weg der Serie. */
+const staffelseiten = nimmStaffelseiten({ pruefungen, liste, handbelege, nachUrl, zugeordnet: besitz.zugeordnet, zeilen, erledigteIds, verworfen, heute, log })
+uebernommen += staffelseiten.geschrieben
+
 /**
  * Meldungen zur selben Adresse gehören zusammen.
  *
@@ -245,7 +250,7 @@ const abschnitte: { gruppe: Pruefung[]; ab: number }[] = []
  * komplett schlecht". Deshalb wird jetzt erst gebündelt, dann gefolgert.
  */
 const jeAdresse = new Map<string, Pruefung[]>()
-for (const p of pruefungen) {
+for (const p of staffelseiten.rest) {
   /*
     **Und die Seitenkennung gehört dazu — sonst frisst die zweite Ausgabe die
     erste.**

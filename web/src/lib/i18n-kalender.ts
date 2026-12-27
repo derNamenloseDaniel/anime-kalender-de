@@ -46,6 +46,7 @@ export const TEXTE_KALENDER = {
   'kal.einTermin': '1 Termin',
   'kal.termine': '{n} Termine',
   'kal.keinTermin': 'Kein Termin an diesem Tag.',
+  'kal.keinTerminMonat': 'Kein Termin in diesem Monat.',
   'kal.nichtsGefiltert': 'Nichts für diese Filter.',
   'kal.imTv': 'Im Fernsehen',
   'kal.laeuft': 'Läuft',

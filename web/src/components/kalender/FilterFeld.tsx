@@ -49,7 +49,7 @@ export function FilterFeld(p: FilterFeldProps) {
   /* Alle Genres, die häufigsten des Zeitraums zuerst — gekürzt wird erst im Filter (Vorschau, Suche, „alle anzeigen"). */
   const genreListe = useMemo(() => nachZahlGeordnet(p.data.meta.genres, zaehlungen.proGenre), [zaehlungen, p.data.meta.genres])
   /* Der Streifen bringt nur etwas, wenn er etwas zu zeigen hat — sonst bliebe eine leere Zeile. */
-  const etwasGewaehlt = isFilterActive(p.filters) || p.filters.search.trim() !== '' || p.tvAn === false
+  const etwasGewaehlt = isFilterActive(p.filters) || p.tvAn === false
 
   return (
     <section
@@ -64,7 +64,7 @@ export function FilterFeld(p: FilterFeldProps) {
           meta={p.data.meta}
           filters={p.filters}
           onChange={p.onChange}
-          showConfidence={false /* „Streambar" und „Belegstärke" filtern nur Titel (`passtTitel`), keine Termine (`releaseMatches`). */}
+          showConfidence={false /* „Streambar", „Belegstärke" und „Bezugsquelle" filtern nur Titel (`passtTitel`), keine Termine (`releaseMatches`). */}
           favoriteCount={p.favoriteCount}
           tvAn={p.tvAn}
           setTvAn={p.setTvAn}
@@ -82,6 +82,7 @@ export function FilterFeld(p: FilterFeldProps) {
       </HerkunftZaehlungContext.Provider>
       <FilterFuss
         treffer={<><b className="font-extrabold text-ak-text">{p.treffer}</b> {t('filter.treffer', { gesamt: p.zeitraum.length, zeitraum: p.zeitraumWort })}</>}
+        gefiltert={etwasGewaehlt}
         zuruecksetzen={() => {
           p.onChange({ ...EMPTY_FILTERS })
           p.setTvAn(true)

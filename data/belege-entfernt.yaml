@@ -1111,13 +1111,3 @@
   grund: 'Seite der ersten Staffel (134, 13 Folgen); die OVA steht mit Il Teatrino auf B0G1KJL6FL (15 Folgen = 13 + 2, auch bei aniSearch)'
   entferntAm: '2026-12-25'
   wegEntfaellt: true
-- anilistId: -93588
-  url: https://www.netflix.com/title/81691739
-  grund: 'Die Seite führt die 26 Folgen der Serie von 2021 (-153492): je zwei bis drei Kurzgeschichten, Titel und Reihenfolge wie deren 77 Folgen, nicht wie die 50 Kurzfilme ab 2017'
-  entferntAm: '2026-12-27'
-  wegEntfaellt: true
-- anilistId: -61174
-  url: https://www.netflix.com/title/81245457
-  grund: 'Die Seite führt eine Staffel mit 16 Folgen und als Folge 16 „Ich lasse dich nicht allein“: die Serie von 2022 (-205783, Folge 16 „I Won’t Leave You Alone“), nicht die 10 Folgen ab 2014'
-  entferntAm: '2026-12-27'
-  wegEntfaellt: true

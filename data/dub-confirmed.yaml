@@ -34633,6 +34633,20 @@
       checked: [1, 2, 3, 75, 76, 77]
   checkedAt: '2026-10-15'
   note: "Folgen 1–26 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], fr|Französisch, es|Spanisch (Lateinamerika), pt-BR|Portugiesisch (Brasilien) — Gemessen in der Randprobe — gemessen: Folge 1 und 26, dazwischen nicht geprüft — Folge 26: Warten auf Maizie / Ganz neue Töne / Lucas, der Pirat — Umrechnung: Netflix fasst je drei Kurzfolgen zusammen, in Folge 4 zwei (26 Folgen = 25 mal 3 + 2 = unsere 77); gemessene Netflix-Folge 1 „Heiße Kekse / Das große Quietschen / Springspinne Lucas“ = unsere 1–3 („Too Hot to Handle“, „The Big Squeak“, „Big Jumping Spider“), Folge 26 = unsere 75–77 („Waiting for Maizie“, „Boops in the Night“, „Lucas the Pirate“)"
+- anilistId: -93588
+  title: "Lukas, die Spinne"
+  platform: netflix
+  url: https://www.netflix.com/title/81691739
+  available: false
+  checkedAt: '2026-12-27'
+  note: "Die Seite führt die Serie von 2021 (-153492): 26 Folgen aus je zwei bis drei Kurzgeschichten, Titel und Reihenfolge wie deren 77 Folgen (gemessen am 15.10.2026: Folge 1 „Heiße Kekse / Das große Quietschen / Springspinne Lucas“, Folge 26 „Warten auf Maizie / Ganz neue Töne / Lucas, der Pirat“), nicht die 50 Kurzfilme ab 2017"
+- anilistId: -61174
+  title: "Bee and PuppyCat"
+  platform: netflix
+  url: https://www.netflix.com/title/81245457
+  available: false
+  checkedAt: '2026-12-27'
+  note: "Die Seite führt die Serie von 2022 (-205783): eine Staffel mit 16 Folgen, gemessen am 13.10.2026 Folge 16 „Ich lasse dich nicht allein“ (dort Folge 16 „I Won't Leave You Alone“), nicht die 10 Folgen ab 2014"
 - anilistId: -228436
   title: "Vida the Vet"
   platform: netflix

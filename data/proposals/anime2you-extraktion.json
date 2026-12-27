@@ -3799,10 +3799,6 @@
       "am": "2026-12-16",
       "vorschlaege": 3
     },
-    "1085611": {
-      "am": "2026-12-27",
-      "vorschlaege": 1
-    },
     "1085641": {
       "am": "2026-12-15",
       "vorschlaege": 0,
@@ -4134,10 +4130,6 @@
       "vorschlaege": 0,
       "grund": "Wirtschaftsbericht ohne Deutschland-Bezug"
     },
-    "1087662": {
-      "am": "2026-12-27",
-      "vorschlaege": 1
-    },
     "1087665": {
       "am": "2026-12-27",
       "vorschlaege": 0,
@@ -4453,11 +4445,6 @@
       "am": "2026-12-23",
       "vorschlaege": 1
     },
-    "1089012": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
     "1089018": {
       "am": "2026-12-24",
       "vorschlaege": 1
@@ -4607,11 +4594,6 @@
       "am": "2026-12-26",
       "vorschlaege": 2
     },
-    "1089666": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "deutscher Kinotermin steht noch aus"
-    },
     "1089687": {
       "am": "2026-12-27",
       "vorschlaege": 2
@@ -4642,25 +4624,6 @@
     "1089772": {
       "am": "2026-12-27",
       "vorschlaege": 1
-    },
-    "1089779": {
-      "am": "2026-12-27",
-      "vorschlaege": 3
-    },
-    "1089780": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1089782": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1089792": {
-      "am": "2026-12-27",
-      "vorschlaege": 0,
-      "grund": "nur japanische TV-Termine, weichen laut Artikel von DE ab"
     }
   },
   "vorschlaege": [
@@ -33422,122 +33385,6 @@
       "artikelId": "1089772",
       "artikel": "Netflix-Serie »Blue Box« erhält eine dritte Staffel + Teaser",
       "quelle": "https://www.anime2you.de/news/1089772/blue-box-staffel-3-angekuendigt/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "The Apothecary Diaries",
-      "zitat": "Der erste Teil der dritten Staffel von »The Apothecary Diaries« lief in der Herbst-Season 2026 im japanischen Fernsehen sowie bei Crunchyroll im Simulcast. Der zweite Teil startet am 2. April 2027.",
-      "art": "start",
-      "sprache": "unklar",
-      "plattform": "crunchyroll",
-      "datum": "2027-04-02",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": "Crunchyroll wird im Satz nur für den ersten Teil ausdrücklich genannt, für den zweiten Teil ist der Anbieter nicht sicher belegt.",
-      "wochentag": "Freitag",
-      "warnungen": [],
-      "artikelId": "1087662",
-      "artikel": "Wie Google Maps die dritte »Apotherkerin«-Staffel mitgestaltet",
-      "quelle": "https://www.anime2you.de/news/1087662/apotherkerin-staffel-3-google-maps/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Attack on Titan: The Last Attack",
-      "zitat": "»Attack on Titan: The Last Attack« erscheint nach derzeitigem Stand am 5. März 2027 in einer limitierten Steelbook-Edition mit einer 4K-Blu-ray und einer regulären Blu-ray.",
-      "art": "disc",
-      "sprache": "unklar",
-      "plattform": "disc",
-      "datum": "2027-03-05",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": "Der Termin gilt laut Artikel vorläufig, und die Angabe zu deutscher und japanischer Tonspur steht an anderer Stelle im Text, nicht im selben Satz wie der Termin.",
-      "wochentag": "Freitag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1085611",
-      "artikel": "»Attack on Titan: The Last Attack« erscheint als limitierte 4K-Steelbook-Edition",
-      "quelle": "https://www.anime2you.de/news/1085611/attack-on-titan-the-last-attack-4k-steelbook/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Spirit Circle",
-      "zitat": "Bei dem Simulcast-Neustart handelt es sich um die Anime-Umsetzung von »Spirit Circle«, deren erste sieben Episoden ab sofort im Originalton mit Untertiteln zur Verfügung stehen.",
-      "art": "start",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": "1–7",
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089779",
-      "artikel": "Crunchyroll ergänzt zwei Anime-Neuzugänge + Synchro",
-      "quelle": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Spirit Circle",
-      "zitat": "»Spirit Circle« (Simulcast) Episoden: 7 von 18 verfügbar Sprache: Japanisch (UT) Simulcast: Ab 8. Januar 2027 jeden Freitag",
-      "art": "folgen",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": "2027-01-08",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": "jeden Freitag",
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Freitag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089779",
-      "artikel": "Crunchyroll ergänzt zwei Anime-Neuzugänge + Synchro",
-      "quelle": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
-      "veroeffentlicht": "2026-12-27",
-      "gelesenAm": "2026-12-27"
-    },
-    {
-      "titel": "Demon Slayer",
-      "zitat": "»Demon Slayer« – Staffel 1 (Synchro) Episoden: 26 (komplett) Sprache: Deutsch, Japanisch (UT) Hinweis: Deutsche Synchronfassung wieder verfügbar",
-      "art": "sprachfassung",
-      "sprache": "deutsch+omu",
-      "plattform": "crunchyroll",
-      "datum": null,
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": "26",
-      "unsicher": null,
-      "wochentag": null,
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089779",
-      "artikel": "Crunchyroll ergänzt zwei Anime-Neuzugänge + Synchro",
-      "quelle": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
       "veroeffentlicht": "2026-12-27",
       "gelesenAm": "2026-12-27"
     }

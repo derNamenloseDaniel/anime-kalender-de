@@ -12,7 +12,7 @@ export interface SchnellEintrag {
   zeichen: ReactNode
 }
 
-/** Die Schnellfilter in Reihenfolge des Fensters; TV nur im Kalender, „verfügbar" nur mit Belegstärke. */
+/** Die Schnellfilter in Reihenfolge des Fensters; TV nur im Kalender, „Streambar" nur in der Datenbank: Termine filtert es nicht (`releaseMatches`). */
 export function schnellListe(t: Translate, showConfidence: boolean, mitTv: boolean): SchnellEintrag[] {
   return [
     { id: 'favoriten', text: t('filter.schnell.favoriten'), zeichen: '★' },
@@ -21,7 +21,7 @@ export function schnellListe(t: Translate, showConfidence: boolean, mitTv: boole
     ...(mitTv ? [{ id: 'tv' as const, text: t('filter.schnell.tv'), zeichen: <TvZeichen className="size-3 opacity-80" /> }] : []),
     { id: 'disc', text: t('filter.schnell.disc'), zeichen: <DiscZeichen className="size-3 opacity-80" /> },
     ...(mitTv ? [{ id: 'bestaetigt' as const, text: t('filter.schnell.bestaetigt'), zeichen: '✓' }] : []),
-    ...(showConfidence ? [{ id: 'verfuegbar' as const, text: t('filter.schnell.verfuegbar'), zeichen: '▶' }] : []),
+    ...(showConfidence && !mitTv ? [{ id: 'verfuegbar' as const, text: t('filter.schnell.verfuegbar'), zeichen: '▶' }] : []),
     ...(mitTv ? [{ id: 'zweitanbieter' as const, text: t('filter.schnell.zweitanbieter'), zeichen: '↪' }] : []),
   ]
 }

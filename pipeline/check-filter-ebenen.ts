@@ -5,10 +5,13 @@
  * kennen „bestätigt" nur im Kalender, „verfügbar" (verfuegbar) nur in der Datenbank. Aufruf: `npm run check:logic`.
  */
 import { readFileSync } from 'node:fs'
+import { act, createElement as h, type ReactElement } from 'react'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, type MiniKnoten } from '../tools/mini-dom.ts'
 import { EMPTY_FILTERS, LIST_KEYS } from '../web/src/lib/filters.ts'
 import { FILTER_EBENEN } from '../web/src/lib/filter-ebenen.ts'
 import { schnellListe } from '../web/src/components/schnellfilter.tsx'
 
+ignoriereCss()
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
   if (ok) return void console.log(`  ✓ ${name}`)
@@ -33,8 +36,32 @@ const t = ((k: string) => k) as never
 const ids = (mitTv: boolean, konfidenz: boolean) => schnellListe(t, konfidenz, mitTv).map((e) => e.id)
 pruefe('Datenbank (ohne TV): kein „bestätigt"', !ids(false, true).includes('bestaetigt'), ids(false, true))
 pruefe('Datenbank: „verfügbar" (verfuegbar) bleibt', ids(false, true).includes('verfuegbar'))
-pruefe('Kalender (mit TV): „bestätigt" und TV bleiben', ids(true, false).includes('bestaetigt') && ids(true, false).includes('tv'))
-pruefe('Kalender: kein „verfügbar"', !ids(true, false).includes('verfuegbar'))
+pruefe('Kalender (mit TV): „bestätigt" und TV bleiben', ids(true, true).includes('bestaetigt') && ids(true, true).includes('tv'), ids(true, true))
+pruefe('Kalender: kein „verfügbar"', !ids(true, true).includes('verfuegbar'), ids(true, true))
+
+/*
+  Der echte Aufrufer (27.12.2026): Bis dahin prüfte die Zeile darüber den Kalender mit einer Angabe, die `FilterFeld` nie macht,
+  und „Streambar" stand trotzdem im Fenster. Es filtert Titel, keine Termine, und fiel beim Schließen wieder ab.
+*/
+console.log('\nSchnellchips im echten Fenster:')
+installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
+const { createRoot } = await import('react-dom/client')
+const { FilterFeld } = await import('../web/src/components/kalender/FilterFeld.tsx')
+const { FilterDetailsFeld } = await import('../web/src/components/FilterDetails.tsx')
+const meta = { genres: ['Action'], platforms: ['netflix', 'tv'], keywords: ['Magie'], years: [2024], providers: ['maxdome'] }
+async function schnellchips(fenster: ReactElement): Promise<string[]> {
+  const behaelter = document.createElement('div') as unknown as MiniKnoten
+  const wurzel = createRoot(behaelter as unknown as Element)
+  await act(async () => wurzel.render(fenster))
+  const namen = behaelter.finde((k) => k.tagName === 'BUTTON').flatMap((k) => /^([^:]+): nicht gewählt/.exec(k.getAttribute('aria-label') ?? '')?.[1] ?? [])
+  await act(async () => wurzel.unmount())
+  return namen
+}
+const nichts = () => undefined
+const kalender = await schnellchips(h(FilterFeld, { data: { meta, titleById: new Map() } as never, filters: EMPTY_FILTERS, onChange: nichts, tvAn: true, setTvAn: nichts, favoriteCount: 0, zeitraum: [], treffer: 0, zeitraumWort: 'in dieser Woche', schliessen: nichts }))
+pruefe('Kalenderfenster: alle Schnellfilter außer „Streambar"', kalender.join() === 'Favoriten,Cartoon,kostenlos,TV,Disc,bestätigt,Zweitanbieter', kalender)
+const datenbank = await schnellchips(h(FilterDetailsFeld, { meta: meta as never, filters: EMPTY_FILTERS, onChange: nichts, showConfidence: true, favoriteCount: 0 }))
+pruefe('Datenbankfenster: „Streambar" bleibt', datenbank.join() === 'Favoriten,Cartoon,kostenlos,Disc,Streambar', datenbank)
 
 if (verletzt) {
   console.error(`\ncheck-filter-ebenen: ${verletzt} Verletzung(en)`)

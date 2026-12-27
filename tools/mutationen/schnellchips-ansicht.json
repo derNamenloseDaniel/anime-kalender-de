@@ -1,0 +1,7 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-filter-ebenen.ts"] },
+  { "name": "web/src/components/schnellfilter.tsx:24 „Streambar“ auch im Kalender (alte Fehlerzeile)", "aenderungen": [{ "datei": "web/src/components/schnellfilter.tsx", "suche": "showConfidence && !mitTv ? [{ id: 'verfuegbar'", "ersetze": "showConfidence ? [{ id: 'verfuegbar'", "zeile": 24 }], "tests": ["npx tsx pipeline/check-filter-ebenen.ts"] },
+  { "name": "web/src/components/schnellfilter.tsx:24 „Streambar“ nur im Kalender", "aenderungen": [{ "datei": "web/src/components/schnellfilter.tsx", "suche": "showConfidence && !mitTv ? [{ id: 'verfuegbar'", "ersetze": "showConfidence && mitTv ? [{ id: 'verfuegbar'", "zeile": 24 }], "tests": ["npx tsx pipeline/check-filter-ebenen.ts"] },
+  { "name": "web/src/components/schnellfilter.tsx:24 „Streambar“ nirgends", "aenderungen": [{ "datei": "web/src/components/schnellfilter.tsx", "suche": "showConfidence && !mitTv ? [{ id: 'verfuegbar'", "ersetze": "false ? [{ id: 'verfuegbar'", "zeile": 24 }], "tests": ["npx tsx pipeline/check-filter-ebenen.ts"] },
+  { "name": "web/src/components/schnellfilter.tsx:23 „bestätigt“ fehlt im Kalender", "aenderungen": [{ "datei": "web/src/components/schnellfilter.tsx", "suche": "mitTv ? [{ id: 'bestaetigt'", "ersetze": "false ? [{ id: 'bestaetigt'", "zeile": 23 }], "tests": ["npx tsx pipeline/check-filter-ebenen.ts"] }
+]

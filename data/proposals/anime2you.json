@@ -1,180 +1,15 @@
 {
-  "scrapedAt": "2026-12-27T16:03:45.062Z",
+  "scrapedAt": "2026-12-26T00:03:27.967Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 18,
-    "schon in einem Rubrik-Feed gelesen": 5,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
-    "Sprachhinweis älter als 45 Tage": 5
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 4,
+    "schon in einem Rubrik-Feed gelesen": 7,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 12,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
-    {
-      "articleTitle": "Start des »Millennium Family«-Anime steht fest + Trailer",
-      "articleUrl": "https://www.anime2you.de/news/1089765/start-von-millennium-family/",
-      "publishedAt": "2026-12-27",
-      "category": "allgemein",
-      "platforms": [],
-      "dates": [
-        {
-          "month": "2027-04",
-          "context": "Serie verkündet. Einen ersten Trailer findet ihr weiter unten. Start im April 2027 »Millennium Family« startet demzufolge im April 2027 im"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Crunchyroll ergänzt zwei Anime-Neuzugänge + Synchro",
-      "articleUrl": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
-      "publishedAt": "2026-12-27",
-      "category": "streaming",
-      "platforms": [
-        "crunchyroll"
-      ],
-      "dates": [
-        {
-          "iso": "2027-01-08",
-          "context": "it Untertiteln zur Verfügung stehen. Weitere Folgen erscheinen ab dem 8. Januar […] Der Beitrag Crunchyroll ergänzt zwei Anime-Neuzugänge"
-        }
-      ],
-      "dub": "ja",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "»Attack on Titan: The Last Attack« erscheint als limitierte 4K-Steelbook-Edition",
-      "articleUrl": "https://www.anime2you.de/news/1085611/attack-on-titan-the-last-attack-4k-steelbook/",
-      "publishedAt": "2026-12-27",
-      "category": "disc",
-      "platforms": [
-        "crunchyroll",
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2027-03-05",
-          "context": "Attack on Titan: The Last Attack« erscheint nach derzeitigem Stand am 5. März 2027 in einer limitierten Steelbook-Edition […] Der Beitrag"
-        },
-        {
-          "month": "2027-03",
-          "context": "ray und 4K-Blu-ray veröffentlichen wird. Wir fassen zusammen. Release im März 2027 »Attack on Titan: The Last Attack« erscheint nach derzeit"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/",
-      "publishedAt": "2026-12-26",
-      "category": "streaming",
-      "platforms": [
-        "primevideo",
-        "aniverse"
-      ],
-      "dates": [],
-      "dub": "unklar",
-      "alreadyCurated": false,
-      "sammel": [
-        {
-          "titel": "Berserk",
-          "zusatz": "Part 2",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "aniverse"
-          ],
-          "folgen": 12,
-          "datum": "2026-12-26",
-          "datumGeschaetzt": true,
-          "seite": "https://www.amazon.de/dp/B0FKZM9J6V"
-        },
-        {
-          "titel": "Peter Pan",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "aniverse"
-          ],
-          "folgen": 41,
-          "datum": "2026-12-26",
-          "datumGeschaetzt": true,
-          "seite": "https://www.amazon.de/dp/B0HKZH6CGM"
-        }
-      ],
-      "sammelGelesen": "2026-12-27"
-    },
-    {
-      "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei Disney+ verfügbar",
-      "articleUrl": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
-      "publishedAt": "2026-12-26",
-      "category": "streaming",
-      "platforms": [
-        "disneyplus"
-      ],
-      "dates": [],
-      "dub": "unklar",
-      "alreadyCurated": false,
-      "sammel": [
-        {
-          "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
-          "deutsch": true,
-          "woechentlich": true,
-          "stream": [
-            "Disney+"
-          ],
-          "datum": "2026-12-26",
-          "datumGeschaetzt": true
-        },
-        {
-          "titel": "Tokyo Revengers",
-          "zusatz": "Staffel 4",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Disney+"
-          ],
-          "folgen": 13,
-          "datum": "2026-12-26",
-          "datumGeschaetzt": true
-        }
-      ],
-      "sammelGelesen": "2026-12-27"
-    },
-    {
-      "articleTitle": "»Detektiv Conan«-Sender entschuldigt sich für peinliche Streaming-Panne",
-      "articleUrl": "https://www.anime2you.de/news/1089647/detektiv-conan-peinliche-streaming-panne/",
-      "publishedAt": "2026-12-26",
-      "category": "allgemein",
-      "platforms": [],
-      "dates": [
-        {
-          "iso": "2026-12-26",
-          "context": "tung Wie aus einer Stellungnahme hervorgeht, war der für den heutigen 26. Dezember 2026 angesetzte dritte und letzte Teil des Miträtsel-Spec"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Netflix entfernt bald zwei Anime-Serien aus seinem Programm",
-      "articleUrl": "https://www.anime2you.de/news/1089694/netflix-entfernt-kinos-journey-und-mehr/",
-      "publishedAt": "2026-12-26",
-      "category": "streaming",
-      "platforms": [
-        "netflix",
-        "kino"
-      ],
-      "dates": [
-        {
-          "iso": "2027-01-14",
-          "context": "enteuerserie »Kino’s Journey« aus dem Jahr 2003, die nur noch bis zum 14. Januar 2027 im japanischen Originalton mit deutschen Untertiteln z"
-        }
-      ],
-      "dub": "nein",
-      "alreadyCurated": false
-    },
     {
       "articleTitle": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
       "articleUrl": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
@@ -191,46 +26,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false,
-      "sammel": [
-        {
-          "titel": "Akane-banashi",
-          "zusatz": "Staffel 2",
-          "deutsch": false,
-          "woechentlich": false,
-          "stream": [
-            "aniverse"
-          ],
-          "nurUntertitel": true,
-          "datum": "2027-01-10",
-          "seite": "https://www.amazon.de/dp/B0GR5J4Z8N"
-        },
-        {
-          "titel": "Aoharu Once More",
-          "deutsch": false,
-          "woechentlich": false,
-          "stream": [],
-          "nurUntertitel": true,
-          "datum": "2027-01-07"
-        },
-        {
-          "titel": "Giant Ojosama",
-          "deutsch": false,
-          "woechentlich": false,
-          "stream": [],
-          "nurUntertitel": true,
-          "datum": "2027-01-12"
-        },
-        {
-          "titel": "MURCIÉLAGO",
-          "deutsch": false,
-          "woechentlich": false,
-          "stream": [],
-          "nurUntertitel": true,
-          "datum": "2027-01-09"
-        }
-      ],
-      "sammelGelesen": "2026-12-27"
+      "alreadyCurated": false
     },
     {
       "articleTitle": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
@@ -247,43 +43,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false,
-      "sammel": [
-        {
-          "titel": "Naruto Shippuden",
-          "zusatz": "Staffel 6",
-          "datum": "2027-01-06",
-          "deutsch": true,
-          "woechentlich": false,
-          "stream": [
-            "Disney+"
-          ]
-        },
-        {
-          "titel": "Though I Am an Inept Villainess",
-          "zusatz": "Part 2",
-          "datum": "2027-01-10",
-          "deutsch": false,
-          "woechentlich": false,
-          "stream": [
-            "Disney+"
-          ],
-          "nurUntertitel": true
-        },
-        {
-          "titel": "Gachiakuta",
-          "zusatz": "Part 2",
-          "datum": "2027-01-18",
-          "deutsch": false,
-          "woechentlich": false,
-          "stream": [
-            "Disney+"
-          ],
-          "folgen": 24,
-          "nurUntertitel": true
-        }
-      ],
-      "sammelGelesen": "2026-12-27"
+      "alreadyCurated": false
     },
     {
       "articleTitle": "Anime-Neuheiten im Januar 2027 auf DVD und Blu-ray",
@@ -300,226 +60,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": true,
-      "discZeilen": [
-        {
-          "datum": "2027-01-08",
-          "titel": "Virgin Road – Vol. 2",
-          "label": "animoon-publishing",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "limited-edition"
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "As a Reincarnated Aristocrat (Staffel 2) – Vol. 2",
-          "label": "crunchyroll",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": ""
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Bitte zieh dich an, Takamine! – Vol. 1",
-          "label": "animoon-publishing",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "limited-edition sammelschuber"
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Bocchi the Rock! – Vol. 2",
-          "label": "animoon-publishing",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "limited-edition"
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Die Tagebücher der Apothekerin (Staffel 2) – Vol. 2",
-          "label": "crunchyroll",
-          "format": "serie",
-          "medium": "dvd blu-ray",
-          "edition": ""
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Dr. STONE: Science Future – Part 2",
-          "label": "crunchyroll",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": ""
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Dragon Ball Z – Movies Box – Vol. 2",
-          "label": "crunchyroll",
-          "format": "film",
-          "medium": "dvd blu-ray",
-          "edition": ""
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Inazuma Eleven – Staffel 1",
-          "label": "animoon-publishing",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "gesamtausgabe"
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Jujutsu Kaisen: Hidden Inventory / Premature Death – The Movie",
-          "label": "crunchyroll",
-          "format": "film",
-          "medium": "blu-ray",
-          "edition": ""
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Re:ZERO (Staffel 3) – Vol. 3",
-          "label": "crunchyroll",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": ""
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Sailor Moon SuperS – Staffel 4",
-          "label": "crunchyroll",
-          "format": "serie",
-          "medium": "dvd blu-ray",
-          "edition": "gesamtausgabe limited-edition steelbook"
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Sakamoto Days – Vol. 2",
-          "label": "animoon-publishing",
-          "format": "serie",
-          "medium": "dvd blu-ray",
-          "edition": "limited-edition steelbook"
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 2",
-          "label": "animoon-publishing",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "limited-edition"
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "Strike Witches (Staffel 2) – Vol. 2",
-          "label": "animoon-publishing",
-          "format": "serie",
-          "medium": "dvd blu-ray",
-          "edition": "limited-edition"
-        },
-        {
-          "datum": "2027-01-15",
-          "titel": "The Rising of the Shield Hero (Staffel 4) – Vol. 2",
-          "label": "crunchyroll",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": ""
-        },
-        {
-          "datum": "2027-01-28",
-          "titel": "Die Königin der 1000 Jahre",
-          "label": "ksm-anime",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "gesamtausgabe"
-        },
-        {
-          "datum": "2027-01-28",
-          "titel": "Digimon Adventure 02",
-          "label": "ksm-anime",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "gesamtausgabe"
-        },
-        {
-          "datum": "2027-01-28",
-          "titel": "Isekai Onsen Paradise",
-          "label": "ksm-anime",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "gesamtausgabe"
-        },
-        {
-          "datum": "2027-01-28",
-          "titel": "Lady Oscar",
-          "label": "ksm-anime",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "gesamtausgabe"
-        },
-        {
-          "datum": "2027-01-29",
-          "titel": "Arte",
-          "label": "polyband-anime",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "gesamtausgabe"
-        },
-        {
-          "datum": "2027-01-29",
-          "titel": "Infinite Stratos – Staffel 1",
-          "label": "polyband-anime",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "gesamtausgabe"
-        },
-        {
-          "datum": "2027-01-29",
-          "titel": "Infinite Stratos – Staffel 2",
-          "label": "polyband-anime",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "gesamtausgabe"
-        },
-        {
-          "datum": "2027-01-29",
-          "titel": "Loner Life in Another World – Vol. 2",
-          "label": "polyband-anime",
-          "format": "serie",
-          "medium": "blu-ray",
-          "edition": "limited-edition"
-        },
-        {
-          "datum": "2027-01-29",
-          "titel": "Nukitashi: Welcome to Love Island – Vol. 2",
-          "label": "animoon-publishing",
-          "format": "serie",
-          "medium": "dvd blu-ray",
-          "edition": "limited-edition"
-        },
-        {
-          "datum": "2027-01-29",
-          "titel": "Pokémon: Schwarz und Weiß – Staffel 14 bis 16",
-          "label": "polyband-anime",
-          "format": "serie",
-          "medium": "dvd",
-          "edition": "gesamtausgabe limited-edition"
-        },
-        {
-          "datum": "2027-01-29",
-          "titel": "Shin Chan – Vol. 17",
-          "label": "polyband-anime",
-          "format": "serie",
-          "medium": "dvd",
-          "edition": ""
-        },
-        {
-          "datum": "2027-01-29",
-          "titel": "When Will Ayumu Make His Move?",
-          "label": "polyband-anime",
-          "format": "serie",
-          "medium": "dvd",
-          "edition": "gesamtausgabe"
-        }
-      ],
-      "discGelesen": "2026-12-27"
+      "alreadyCurated": false
     },
     {
       "articleTitle": "Manga-Neuheiten im Januar 2027 im Überblick",
@@ -670,7 +211,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": true
+      "alreadyCurated": false
     },
     {
       "articleTitle": "»Suikoden« legt Pause vor Start des zweiten Teils ein + Trailer",
@@ -858,7 +399,7 @@
         }
       ],
       "dub": "ja",
-      "alreadyCurated": true
+      "alreadyCurated": false
     },
     {
       "articleTitle": "Letzte Chance vor Weihnachten: Amazon lockt mit XXL-Anime-Schnäppchen",
@@ -1213,7 +754,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": true,
+      "alreadyCurated": false,
       "sammel": [
         {
           "titel": "Durarara!!",
@@ -1895,6 +1436,13 @@
       ],
       "dates": [],
       "dub": "unklar",
+      "zeiten": [
+        {
+          "tag": "samstag",
+          "zeit": "11:00",
+          "satz": "l allerdings echte Mitstreiterinnen, darunter die talentierte Schwertkämpferin Norl. »Huo Wang« Start: Bereits gestartet Sprache: Chinesisch (UT) Hinweis: Neue Episoden erscheinen samstags um 11:00 Uhr. Stream: Crunchyroll , Prime Video Hand"
+        }
+      ],
       "alreadyCurated": false,
       "sammel": [
         {
@@ -2565,7 +2113,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": true
+      "alreadyCurated": false
     },
     {
       "articleTitle": "Deutscher Synchro-Trailer zu »Witch on the Holy Night« + Kinoplakat",
@@ -2741,7 +2289,6 @@
             "aniverse"
           ],
           "folgen": 25,
-          "rueckkehr": true,
           "datum": "2026-12-10",
           "datumGeschaetzt": true,
           "seite": "https://www.amazon.de/dp/B0CGP55YLW"
@@ -2755,13 +2302,12 @@
             "aniverse"
           ],
           "folgen": 13,
-          "rueckkehr": true,
           "datum": "2026-12-10",
           "datumGeschaetzt": true,
           "seite": "https://www.amazon.de/dp/B0DPZW2L8B"
         }
       ],
-      "sammelGelesen": "2026-12-27"
+      "sammelGelesen": "2026-12-24"
     },
     {
       "articleTitle": "Netflix lizenziert neuen Original-Anime »GROTESQQQUE« + Trailer",
@@ -2834,8 +2380,7 @@
           "stream": [
             "Netflix"
           ],
-          "folgen": 3,
-          "spracheOffen": true
+          "folgen": 3
         },
         {
           "titel": "Sonic the Hedgehog 2",
@@ -2847,7 +2392,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-27"
+      "sammelGelesen": "2026-12-24"
     },
     {
       "articleTitle": "Nur heute: Große Action- und Fantasy-Rabattaktion im AKIBA PASS SHOP",
@@ -2958,7 +2503,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": true
+      "alreadyCurated": false
     },
     {
       "articleTitle": "Offizielles »Frieren«-Konzert kommt nach Deutschland + Tickets",
@@ -5128,7 +4673,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": true
+      "alreadyCurated": false
     },
     {
       "articleTitle": "Erste »Horimiya«-Staffel erscheint als Blu-ray-Gesamtausgabe",
@@ -5360,7 +4905,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": true
+      "alreadyCurated": false
     },
     {
       "articleTitle": "Neue Anime-Katalogtitel im Dezember 2026 bei aniverse",
@@ -5471,7 +5016,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": true
+      "alreadyCurated": false
     },
     {
       "articleTitle": "Termin von »The Reincarnated Elf Left on a Journey to Master His Magic« + Trailer",

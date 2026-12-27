@@ -2412,7 +2412,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/07/24/parasyte-the-maxim-bei-adn-der-sci-fi-horror-klassiker/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "vermutlich-ueberholt",
+      "stand": "aktuell",
       "sagt": "2026-07-24"
     }
   ],
@@ -9864,11 +9864,19 @@
   ],
   "virgin-road-vol2": [
     {
+      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-11-25",
+      "sagt": "2027-01-15",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-20",
       "sagt": "2027-01-08",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-01-15"
     },
     {
       "url": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
@@ -9876,15 +9884,7 @@
       "gesehenAm": "2026-12-20",
       "sagt": "2026-12-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-08"
-    },
-    {
-      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
-      "name": "anisearch.de",
-      "gesehenAm": "2026-11-25",
-      "sagt": "2027-01-15",
-      "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-08"
+      "grund": "Termin laut aniSearch: 2027-01-15"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -9892,24 +9892,24 @@
       "gesehenAm": "2026-11-18",
       "sagt": "2026-12-17",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-08"
+      "grund": "Termin laut aniSearch: 2027-01-15"
     }
   ],
   "virgin-road-vol3": [
-    {
-      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-11-18",
-      "stand": "aktuell",
-      "sagt": "2027-01-29"
-    },
     {
       "url": "https://www.anisearch.de/article/198026,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-3-3-limited-mediabook-edition-blu-ray",
       "name": "anisearch.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2027-02-26",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-11-18",
+      "sagt": "2027-01-29",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-29"
+      "grund": "Termin laut aniSearch: 2027-02-26"
     }
   ],
   "auto-176276-disc": [

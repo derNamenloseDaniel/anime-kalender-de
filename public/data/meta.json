@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T18:52:46.331Z",
+  "generatedAt": "2026-12-27T19:24:23.136Z",
   "titleCount": 2945,
-  "belegtCount": 2664,
+  "belegtCount": 2663,
   "releaseCount": 1171,
-  "eventCount": 4996,
+  "eventCount": 4993,
   "genres": [
     "Action",
     "Adventure",
@@ -278,7 +278,6 @@
     "Mubi",
     "Mubi Amazon Channel",
     "Pokémon TV",
-    "Redlight Cinema Amazon Channel",
     "Sony Pictures Core Amazon Channel",
     "Sooner",
     "Sun Nxt",
@@ -340,7 +339,7 @@
   "anbieterStand": {
     "Anime2You": {
       "gemeldet": 46,
-      "bestaetigt": 151,
+      "bestaetigt": 150,
       "widerlegt": 3
     },
     "Manime": {

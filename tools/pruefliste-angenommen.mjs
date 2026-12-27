@@ -1,11 +1,11 @@
 /**
  * Prime-Wege, deren „deutsch“ nur angenommen ist und deren Seite niemand gelesen hat, ans Ende der Prüfliste der Erweiterung (26.12.2026).
- * Höchstens `HOECHSTENS` auf einmal: Der Altbestand sind Hunderte, die Liste lädt auf jeder Amazon-Seite. Wird einer gemeldet, rückt der nächste nach.
+ * Höchstens `HOECHSTENS` auf einmal: Der Altbestand sind Hunderte (423 Seiten am 27.12.2026), die Liste lädt auf jeder Amazon-Seite. 150 sind rund 55 KB, Disney+ lädt 108 KB. Wird einer gemeldet, rückt der nächste nach.
  */
 import { primeKennung } from './prime-faellig.mjs'
 import { angenommeneWege, nachBekanntheit, teileNachMessung } from './ton-nie-gemessen.ts'
 
-export const HOECHSTENS = 25
+export const HOECHSTENS = 150
 
 /** `gesehen`: Seiten, zu denen schon irgendeine Prime-Meldung vorliegt; dort käme dieselbe Antwort noch einmal. */
 export function mitAngenommenen(offen, titel, belege, meldungen, { gesehen = new Set(), name = (t) => t.titleDe ?? String(t.id), hoechstens = HOECHSTENS } = {}) {

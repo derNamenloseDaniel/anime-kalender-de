@@ -24,9 +24,9 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
-/* Reihe 900: Staffel 2 sprang am 03.12., Staffel 1 nicht. Reihe 901: sprang ganz, ihre Folgen sind freigegeben. */
+/* Reihe 900: Staffel 2 sprang am 03.12., Staffel 1 nicht. Reihe 901: sprang ganz, ihre Folgen sind freigegeben. Reihe 903: sprang, läuft aber noch (Folge 7 vom 01.12.), ihre Folgen sind „offen“. */
 const folgen = (ab: number, staffel: string) => Object.fromEntries([0, 1, 2, 3, 4, 5].map((i) => [String(ab + i), { am: '2026-01-01', staffel }]))
-schreibe('data/adn-ungeklaert.json', { freigegeben: [21, 22, 23, 24, 25, 26], tage: { '2026-12-03': { 900: { folgen: folgen(11, '2') }, 901: { folgen: folgen(21, '1') } } } })
+schreibe('data/adn-ungeklaert.json', { freigegeben: [21, 22, 23, 24, 25, 26], tage: { '2026-12-03': { 900: { folgen: folgen(11, '2') }, 901: { folgen: folgen(21, '1') }, 903: { folgen: { ...folgen(41, '1'), 47: { am: '2026-12-01', staffel: '1' } } } } } })
 schreibe('data/adn-staffelzuordnung.yaml', '900011: 1\n900012: 2\n')
 schreibe('data/kino-ankuendigungen.yaml', '[]\n')
 
@@ -75,15 +75,15 @@ pruefe('Meldung trennt Hand und Erweiterung', meldung.vonHand.join() === '900001
 
 console.log('\nBau: Katalog und Cartoon geben das Ja nicht zurück')
 const show = (showId: number, title: string, ab: number, n = 6) => ({ showId, title, url: adresse(showId), batch: true, episodes: Array.from({ length: n }, (_, i) => ({ date: '2026-01-01', time: '10:00', episode: i + 1, url: `${adresse(showId)}/${ab + i}-folge-${i + 1}` })) })
-schreibe('data/adn-catalog.json', { scrapedAt: '', window: { from: '', to: '' }, shows: [show(900, 'Sprungreihe', 11), show(902, 'Echte Reihe', 31), show(901, 'Freie Reihe', 21)] })
+schreibe('data/adn-catalog.json', { scrapedAt: '', window: { from: '', to: '' }, shows: [show(900, 'Sprungreihe', 11), show(902, 'Echte Reihe', 31), show(901, 'Freie Reihe', 21), show(903, 'Laufende Reihe', 41, 7)] })
 const { belegeAdnUeberKatalog } = await import('./bau/09-5-2-adn-belege.ts')
-const titel = (id: number, titleRomaji: string) => ({ id, titleRomaji, episodes: 6, streams: [{ platform: 'adn', url: 'https://animationdigitalnetwork.de/video/x' }] }) as unknown as Title
-const titles = new Map([titel(900001, 'Sprungreihe'), titel(900002, 'Echte Reihe'), titel(900003, 'Freie Reihe')].map((t) => [t.id, t]))
+const titel = (id: number, titleRomaji: string, episodes = 6) => ({ id, titleRomaji, episodes, streams: [{ platform: 'adn', url: 'https://animationdigitalnetwork.de/video/x' }] }) as unknown as Title
+const titles = new Map([titel(900001, 'Sprungreihe'), titel(900002, 'Echte Reihe'), titel(900003, 'Freie Reihe'), titel(900004, 'Laufende Reihe', 7)].map((t) => [t.id, t]))
 belegeAdnUeberKatalog({ titles })
 const ton = [...titles.values()].map((t) => String(t.streams[0]!.dub)).join()
-pruefe('Katalog: Sprungreihe offen, die beiden anderen deutsch', ton === 'undefined,true,true', ton)
+pruefe('Katalog: Sprungreihe und laufende Sprungreihe offen, die beiden anderen deutsch', ton === 'undefined,true,true,undefined', ton)
 const { adnShowsLesen } = await import('./bau/cartoon-adn.ts')
-pruefe('Cartoon-Weg: Sprungreihe fehlt', adnShowsLesen().map((s) => s.showId).join() === '902,901', adnShowsLesen().map((s) => s.showId))
+pruefe('Cartoon-Weg: beide Sprungreihen fehlen', adnShowsLesen().map((s) => s.showId).join() === '902,901', adnShowsLesen().map((s) => s.showId))
 
 console.log('\nProzess: check-handbelege')
 const tsx = createRequire(join(import.meta.dirname, '..', 'package.json')).resolve('tsx/cli')

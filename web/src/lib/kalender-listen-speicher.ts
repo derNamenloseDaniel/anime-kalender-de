@@ -5,14 +5,13 @@ import { EMPTY_FILTERS, LIST_KEYS, emptyLists, type FilterLists, type FilterStat
  * **Die Listenfilter des Kalenders (Anbieter, Genre, Jahr, Stichwort …, Wertung, Verknüpfung) bleiben nach dem Neuladen stehen** — wie
  * `tvAus` nur im Browser (`localStorage`), nie in der Adresse und nie an einen Dienst gesendet. Der Schlüssel folgt dem der Schnellfilter
  * (`vorlieben.kalender`, siehe `vorlieben.ts`); gelesen wird einmal beim Start, ohne zusätzliche Anfrage. Das Disc-Auge gehört den
- * Schnellfiltern und liegt hier nicht. Ein Wert mit anderer Version, kaputtes JSON oder ein unbekannter Filter ergibt die
+ * Schnellfiltern und liegt hier nicht; eine Belegstärke aus älteren Besuchen bleibt liegen (sie wirkt auf Termine nicht). Ein Wert mit anderer Version, kaputtes JSON oder ein unbekannter Filter ergibt die
  * Standardansicht bzw. wird ignoriert; ein einzelner schlechter Eintrag verwirft nur sich selbst.
  */
 export const LISTEN_SCHLUESSEL = 'vorlieben.kalender.listen'
 const VERSION = 1
 
 const ZAHLENLISTEN: ListKey[] = ['years', 'fsk']
-const STUFEN = ['low', 'normal', 'high', 'very-high']
 const MODUS_FELDER: ModusFeld[] = ['platforms', 'providers', 'releaseTypes', 'years', 'genres', 'keywords']
 
 const istObjekt = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
@@ -52,7 +51,6 @@ export function listenfilterLesen(): FilterState {
       ...EMPTY_FILTERS,
       ...listenLesen(roh.eingeschlossen),
       excluded: { ...ausgeschlossen, releaseTypes: ausgeschlossen.releaseTypes.filter((a) => a !== 'disc') },
-      minConfidence: STUFEN.includes(roh.minConfidence as string) ? (roh.minConfidence as FilterState['minConfidence']) : 'low',
       minScore: typeof roh.minScore === 'number' && roh.minScore >= 0 && roh.minScore <= 100 ? roh.minScore : 0,
       ohneWertungAus: roh.ohneWertungAus === true,
       modus: modusLesen(roh.modus),
@@ -70,7 +68,7 @@ export function listenfilterSchreiben(f: FilterState): void {
   try {
     localStorage.setItem(
       LISTEN_SCHLUESSEL,
-      JSON.stringify({ v: VERSION, eingeschlossen, ausgeschlossen, minConfidence: f.minConfidence, minScore: f.minScore, ohneWertungAus: f.ohneWertungAus, modus: f.modus }),
+      JSON.stringify({ v: VERSION, eingeschlossen, ausgeschlossen, minScore: f.minScore, ohneWertungAus: f.ohneWertungAus, modus: f.modus }),
     )
   } catch {
     /* Gesperrter Speicher: nichts zu tun. */

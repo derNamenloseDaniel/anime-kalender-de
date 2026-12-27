@@ -251,6 +251,7 @@ console.log('\n„Verpasst?“')
 console.log('\n„News“')
 {
   const { NewsView } = await import('../web/src/components/NewsView.tsx')
+  const { useGemerkteZahl } = await import('../web/src/lib/reiter-stelle.ts')
   Object.assign(globalThis, { ResizeObserver: class { observe() {} unobserve() {} disconnect() {} } })
   const FILME = [titel(900001), titel(900002), titel(900003)]
   const KINO = [spielt(900001, '2026-12-20'), spielt(900002, '2026-12-28'), spielt(900003, '2027-01-04')]
@@ -268,6 +269,19 @@ console.log('\n„News“')
     await act(async () => wurzel.unmount())
   }
   const aeltere = () => dom.wurzel.finde((k) => k.tagName === 'BUTTON' && k.textContent.includes('Ältere')).at(0) as MiniKnoten | undefined
+  /* „Ältere“ überlebt den Wechsel des Reiters (`reiter-stelle.ts`), hier also auch den nächsten Fall. */
+  const vergissAeltere = async () => {
+    let zurueck = () => {}
+    const wurzel = createRoot(dom.wurzel as never)
+    const Zaehler = () => {
+      const [tage, mehr] = useGemerkteZahl('news-tage', 0)
+      zurueck = () => mehr(-tage)
+      return null
+    }
+    await act(async () => wurzel.render(h(Zaehler)))
+    await act(async () => zurueck())
+    await act(async () => wurzel.unmount())
+  }
   /* Zuerst der Ausfall: `loadNews` merkt sich nur eine gelungene Antwort. */
   fehlt = 'news.json'
   const warnung = console.warn
@@ -284,6 +298,11 @@ console.log('\n„News“')
     await bis(() => gefragt.includes('news.json'))
     pruefe('„Ältere“ holt news.json, auch ohne den vollen Datensatz, und zeigt, was schon da ist', vorher.length === 0 && gefragt.includes('news.json') && steht(900013), [vorher, gefragt])
   })
+  await zeichne(ausschnitt({ news: structuredClone(MELDUNGEN) as never }), async () => {
+    await bis(() => gefragt.includes('news.json'))
+    pruefe('wer „Ältere“ offen hatte, sieht sie nach der Rückkehr wieder', gefragt.includes('news.json') && steht(900013), gefragt)
+  })
+  await vergissAeltere()
   console.warn = warnung
   fehlt = ''
   await zeichne(ausschnitt(), async (neu) => {

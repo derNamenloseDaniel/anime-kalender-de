@@ -69,13 +69,17 @@ function weiterleitung(ziel: string, zurSeite: boolean): string {
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Weiterleitung</title><meta name="robots" content="noindex">${canonical}<meta http-equiv="refresh" content="0; url=${ziel}"><script>${sprung}</script></head><body><a href="${ziel}">Weiter zum Titel</a></body></html>`
 }
 
-/** `seiten`: die Adressen aller geschriebenen Titelseiten. Eine Seite wird nie überschrieben. */
-export function schreibeUmleitungen(dist: string, alte: AlteAdresse[], seiten: ReadonlySet<string>): { seite: number; panel: number } {
+/**
+ * `seiten`: die Adressen aller geschriebenen Titelseiten. Eine Seite wird nie überschrieben. `zurueckgestellt`: Titel in Quarantäne
+ * (`meta.quarantaene`) haben gerade weder Seite noch Panel, ihre alten Adressen führen bis zum nächsten sauberen Bau zur Datenbank.
+ */
+export function schreibeUmleitungen(dist: string, alte: AlteAdresse[], seiten: ReadonlySet<string>, zurueckgestellt: ReadonlySet<number> = new Set()): { seite: number; panel: number } {
   const zahl = { seite: 0, panel: 0 }
   for (const { von, ak, adresse } of alte) {
     if (seiten.has(String(von))) continue
     const zurSeite = seiten.has(adresse)
-    const ziel = zurSeite ? `${SITE}${teilenPfad(adresse)}` : `${SITE}#/datenbank?t=${ak}`
+    const panel = zurueckgestellt.has(ak) ? '' : `?t=${ak}`
+    const ziel = zurSeite ? `${SITE}${teilenPfad(adresse)}` : `${SITE}#/datenbank${panel}`
     const dir = resolve(dist, teilenPfad(von))
     mkdirSync(dir, { recursive: true })
     writeFileSync(resolve(dir, 'index.html'), weiterleitung(ziel, zurSeite))

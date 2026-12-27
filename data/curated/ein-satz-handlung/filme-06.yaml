@@ -1,0 +1,781 @@
+# Ein Satz Handlung, westliche Filme Block 6 (Kennung wie in animationsfilme.json), eigene Worte, Quellenfamilien statt Texte
+- id: -100026809
+  satz: "Elf Wayne wartet vergeblich auf die Beförderung und bekommt stattdessen den übereifrigen Neuling Lanny, während ein Schneesturm das Fest bedroht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100041394
+  satz: "Yosemite Sam darf nach einem Teufelspakt die Hölle verlassen, wenn er Ersatz liefert, und Bugs Bunny hat bald noch mit dem Ganoven Rocky zu tun."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100081684
+  satz: "Trotz aller Warnungen des Vaters zieht das neugierige Grüffelokind nachts in den dunklen Wald, um die geheimnisvolle Maus zu finden."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100455411
+  satz: "Tom und Jerry helfen Charlie an eine goldene Eintrittskarte und wollen verhindern, dass ein Rivale von Willy Wonka eine besondere Süßigkeit stiehlt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101154598
+  satz: "Als das rätselhafte Rote Phantom das Multiversum bedroht, müssen die Lego-Avengers ausgerechnet mit ihren schrulligen Gegnern gemeinsame Sache machen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100019323
+  satz: "Brainiac kehrt auf die Erde zurück, und Lex Luthor bietet ihm seine Technik samt Kryptonit an, um Superman aus dem Weg zu räumen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100439059
+  satz: "Nach zwanzig Jahren kehren Rocko, Heffer und Filbert auf die Erde zurück, wo die neue, schnelle Welt sie begeistert und überfordert."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100016774
+  satz: "Ein Professor gerät in den Bann alter japanischer Dämonen, und Hellboy landet durch ein verwunschenes Samuraischwert in einer Geisterwelt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100287663
+  satz: "Fünf Jahre vor „Eine neue Hoffnung“ nimmt eine ungewöhnliche Schiffscrew den Kampf gegen das Galaktische Imperium auf."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100013351
+  satz: "Scooby-Doo und Shaggy vertilgen als Vorkoster das Essen des Kalifen, müssen fliehen und retten sich nach der Entdeckung mit wilden Geschichten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100061080
+  satz: "Micky und Pluto fällen ausgerechnet den Christbaum, in dem die Hörnchen A und B zu Hause sind."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100260234
+  satz: "Draculaura soll den Thron der Vampire erben, doch um das zu prüfen, muss ihre Clique erst das legendäre Vampirherz finden."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100011243
+  satz: "Ein Zauberlehrling beschwört versehentlich einen bösen Geist, der die guten Gefühle auf der Erde zerstören will, und die Glücksbärchis greifen ein."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100066834
+  satz: "Micky, Goofy und Donald putzen ein Uhrwerk und kämpfen dabei mit Getrieben, Federn, Glocken und einem schlafenden Storch."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100342917
+  satz: "An Halloween will der Joker mit einer Schurkenbande Gothams Technik per Computervirus lahmlegen, und Batman braucht Verbündete."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100021078
+  satz: "Tom und Jerry landen auf dem Mars, wo man Jerry für den vermissten Chef des Volkes hält, und müssen eine Invasion der Erde verhindern."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100036868
+  satz: "Eine defekte Zeitmaschine schickt die Feuersteins in die Roboterzukunft und die Jetsons zu den Dinosauriern."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100116977
+  satz: "Nachts leben im Supermarkt die Maskottchen auf, und Detektiv Dex vermisst seine Liebste, während die neue Marke Brand X alle anderen verdrängt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100192911
+  satz: "Clawdeen darf in Scaris bei einer berühmten Designerin lernen, muss gegen zwei Rivalinnen bestehen, und unter den Straßen lauert ein Geheimnis."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100378111
+  satz: "Spatz Richard wuchs bei Störchen auf und will beweisen, dass er einer ist, indem er ihnen allein nach Afrika hinterherfliegt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100378112
+  satz: "Am Tag der Toten will die 16-jährige Waise Salma in Santa Clara endlich etwas über die Eltern erfahren, die sie nie kannte."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100025741
+  satz: "Rentierjunge Niko will fliegen lernen wie sein unbekannter Vater und sucht ihn mit Flughörnchen Julius und Wiesel Wilma beim Weihnachtsmann."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100166747
+  satz: "Weil beide Starspieler verletzt sind, holt Frankie ihre Freundinnen ins Jungsteam, doch die Rivalen spielen mit üblen Tricks."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100690369
+  satz: "Ein einziges Zauberwort macht den zehnjährigen Billy Batson zum erwachsenen Superhelden."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101064307
+  satz: "Während zwei tollpatschige Teenager ihr erstes Mal erleben, will Spermium Simon mit seinen Freunden die Eizelle erreichen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100067713
+  satz: "Als Popeye an Sindbads Insel vorbeisegelt, lässt der prahlerische Seefahrer seine Freundin rauben und stellt ihn auf die Probe."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100234862
+  satz: "Der zurückgezogene Junggeselle Hublot lebt in einer mechanischen Welt nach festen Gewohnheiten und fürchtet jede Veränderung."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100013204
+  satz: "Hellboys Team untersucht die Spukvilla eines Milliardärs und stößt auf den Plan, eine Vampirin aus Professor Bruttenholms Vergangenheit zu wecken."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100430474
+  satz: "Der wagemutige Thommi löst mit seinen Freunden eine Explosion aus, die ihre Meereshöhle verschüttet, und nur der Wal Nathan kann noch helfen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100003126
+  satz: "Die singenden Chipmunks bleiben nach Parkschluss zurück, und in einem Schloss nebenan hat Dr. Frankenstein gerade ein Monster fertiggestellt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100008983
+  satz: "Kater Francis findet nach dem Umzug in ein düsteres Haus einen getöteten Artgenossen und lernt den einäugigen Kater Blaubart kennen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100035614
+  satz: "Weil Troll Stanley trotz Verbot Blumen wachsen lässt, verbannt ihn die Königin nach New York, wo er Freunde findet, ehe sie ihn zurückholen will."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100448779
+  satz: "Die Dschungeltruppe „Die Asse“ macht sich den abgewiesenen Koala Igor zum erbitterten Feind, und Pinguin Maurice wächst bei Tigerin Natacha auf."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100141528
+  satz: "Eine Fundsache in Uhrform schickt Hook zurück ins Jahr 1910, wo er Stanley trifft, den Erfinder von Radiator Springs."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100382512
+  satz: "Brainiac will die Erde seiner Planetensammlung einverleiben und verstreut Superman und andere in der Zeit, während Batman die Liga sammeln muss."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100022500
+  satz: "Auf dem friedlichen Planeten Gandahar werden Menschen an den Grenzen zu Stein, und Sylvain soll die Bedrohung erkunden."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100023056
+  satz: "Roboterjunge Pinocchio durchschaut, dass der Bürgermeister alle Kinder der Stadt in Roboter verwandeln will, und stellt sich ihm entgegen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100027653
+  satz: "Um seine Angst vor dem Ungeheuer von Manhattan loszuwerden, hilft Feivel seiner Schwester, dem Geheimnis des Mäuseentführers nachzuspüren."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100042982
+  satz: "Die Stop-Motion-Satire Robot Chicken nimmt sich erneut die Helden aus Star Wars vor, ungeschnitten und unzensiert."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100394759
+  satz: "Wolf Grey will Rudelführer werden, lässt sich aber in ein Schaf verwandeln und muss die Herde dann vor seinem eigenen Rudel schützen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100396330
+  satz: "Batman lässt sich zu einem Urlaub überreden und überlässt Gotham der Justice League, für die das alles andere als erholsam wird."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100987750
+  satz: "1934 jagt der Spinnen-Inspektor Sun an Bord eines Wasserflugzeugs seinen Erzfeind, während ein Todesfall ein Rätsel aufgibt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100137548
+  satz: "Waisenjunge Timo soll Gladiator werden, faulenzt aber lieber, bis er Lucilla trifft und plötzlich kämpfen will."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100421456
+  satz: "In Paris der Belle Époque geht die junge Kanakin Dilili mit dem Lieferjungen Orel mehreren rätselhaften Kindesentführungen nach."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100353595
+  satz: "Lex Luthor schart Sinestro, Black Manta und weitere Schurken zu einer eigenen Liga und will den Stützpunkt Area 52 angreifen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100013248
+  satz: "Als Kaufhausbesitzer denkt Daffy Duck an Weihnachten nur ans Geld, in einer Looney-Tunes-Fassung von Dickens’ Weihnachtsgeschichte."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100349158
+  satz: "Die Canterlot High hat die Friendship Games noch nie gewonnen, und diesmal wollen Pinkie Pie, Rarity und die anderen gemeinsam den Pokal holen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100624620
+  satz: "Beim Rennen Adventure Bay 500 fällt der Starfahrer aus, und Welpe Marshall soll für ihn ans Steuer."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100023521
+  satz: "Daffy Duck eröffnet eine Geisterjägeragentur, weil er bei Kunden mit Spukproblemen vor allem das Geld sieht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100033065
+  satz: "Der starke Aljoscha hat für das Lernen wenig übrig und will stattdessen ein Held werden, wofür eine gefährliche Reise auf ihn wartet."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100598387
+  satz: "Tom muss beim Tiger Mr. Hu uralte Magie lernen, um das Phönix-Ei zu hüten, nachdem seine Großmutter, dessen Hüterin, gefallen ist."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100241004
+  satz: "Professor Bienlein hat eine 3D-Kopiermaschine erfunden, und auf dem Weg nach Syldavien müssen Tim und seine Freunde im Gebirge notlanden."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100413736
+  satz: "Weil Menschen Monster fürchten, will Vampirmädchen Draculaura mit ihren Freundinnen eine Schule gründen, in der alle Übernatürlichen Platz haben."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100417047
+  satz: "Beim Ausflug zu einem Pferde-Tanzfestival auf einer Tropeninsel gehen Barbie und ihren Schwestern die Welpen verloren."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100653528
+  satz: "Als der Strom ausfällt, beruhigt Peter Griffin seine Familie, indem er ihr die Geschichte von Star Wars erzählt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100042518
+  satz: "Schiffsarzt Gulliver erwacht gefesselt in Lilliput, wo ihn die winzigen Bewohner für einen Riesen halten und in ihren Krieg einspannen wollen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100283161
+  satz: "Der im Exil lebende Dichter Mustafa reist mit seiner Haushälterin und ihrer Tochter heim, während Behörden fürchten, seine Worte könnten Aufstand entfachen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100416153
+  satz: "Polarfuchs Swifty will Starkurier werden, bringt eine Sendung zu einem verborgenen Ziel und stößt auf die Festung des Walrosses Otto."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100369552
+  satz: "In einem Land, wo Seelenmeister die vier Reiche mit ihren Kräften schützen, beginnt die Geschichte eines Jungen aus dem Reich Aslan."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100726664
+  satz: "Zocker Reid schaltet das schwerste Level eines Videospiels frei, nämlich Babysitten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100061672
+  satz: "Titeufs Liebesbrief an Nadia landet bei seiner Mutter, und dann drohen auch noch die Scheidung der Eltern und Ärger beim Rektor."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100072972
+  satz: "Ein Tornado trägt Dorothy, Toto, Tom und Jerry nach Oz, wo sie auf dem Weg zum Zauberer die Westhexe besiegen müssen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100268092
+  satz: "Während Cybertron wiederaufgebaut wird, will ein wiedererweckter Feind den Kern des Planeten zerstören, was zu ungewohnten Bündnissen zwingt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100518596
+  satz: "Als Urfin Juice erneut die Macht in der Smaragdstadt an sich reißen will, stellen sich ihm Elly, ihr Freund Tim und Hund Totoschka in den Weg."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100033539
+  satz: "Weil Dachsmädchen Michelle schwer verletzt ist, suchen Abigail, Edgar und Russel ein seltenes Kraut für den Heiltrank des Meisters Dachs."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100290727
+  satz: "Frankie Steins Clique will zur Eröffnung ihrer Schule zurückreisen, landet aber in einem Horrorlabor und in einem fatalen Experiment."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100054184
+  satz: "Der Storch liefert versehentlich ein Löwenjunges bei den Schafen ab, und Lambert hält sich für eins von ihnen, bis eines Nachts ein Wolf kommt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100109298
+  satz: "Mit zwei der kleinen Schweinchen nimmt Rotkäppchen eine Abkürzung durch den Wald zur kranken Großmutter, der sie Essen bringt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100724475
+  satz: "Ein Bekannter aus Bens Vergangenheit bedroht erneut Familie und Erde, sodass Ben ins All aufbrechen muss."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100913205
+  satz: "Die Schurkinnen entkommen durch ein Portal, und Lex Luthor bildet mit einem Amulett eine Legion, die alle Superhelden wegsperren will."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100052761
+  satz: "Cowboy Lucky Luke soll in Daisy Town als Sheriff für Ordnung sorgen, doch dann planen die Daltons dort ihre nächsten Gemeinheiten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100054648
+  satz: "Kurz vor der Pinguinhochzeit wird der kleine Hubi aus seiner Heimat vertrieben und muss um die Welt reisen, um zu Marina zurückzukehren."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100862491
+  satz: "Catwoman will ein Juwel stehlen, doch Interpol, Schurken aus Gotham und ein mächtiger Konzern sitzen ihr im Nacken."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100022259
+  satz: "Der einst mächtige Herrscher Mata Nui erwacht auf einem Wüstenschrottplatz, dessen Dorfbewohner aus Resten Unterkünfte und Arenen bauen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100080607
+  satz: "Daffy Duck findet auf einer Insel einen Wunschbrunnen, und bald drängen die anderen Looney Tunes mit ihren Wünschen heran."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100287757
+  satz: "Scooby-Doos Truppe und Batman mit Robin jagen Joker und Pinguin, die in eine Falschgeldsache verwickelt sind."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100413770
+  satz: "Die Ehe von Ethel und Ernest Briggs von den 1920er- bis in die 1970er-Jahre, während um sie herum Außergewöhnliches geschieht."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100088212
+  satz: "Drei Tage vor Weihnachten sollen Lanny und Wayne für Mrs. Santa eine Schatulle aus Santas Büro stibitzen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101119090
+  satz: "Eine junge Schriftstellerin reist im 19. Jahrhundert in Mexiko in ihr Unterbewusstsein und trifft dort die Gestalten ihrer Gruselgeschichten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100461303
+  satz: "Sams Vater ist oft auf Geschäftsreise, doch das Kofferpacken bringt er seinem Sohn bei."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100812456
+  satz: "Chelsea glaubt, ihr siebter Geburtstag sei beim Überqueren der Datumsgrenze verloren gegangen, und zieht allein zu einer verwunschenen Insel los."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100609271
+  satz: "Eine Landkrabbe verliebt sich in eine Seekrabbe, die zu Besuch ist, ihre Familien sehen das mit Unmut, und ein Sturm trägt die beiden weit fort."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100051406
+  satz: "Zwei friedliche Nachbarn geraten über eine einzige Blume zwischen ihren Häusern in einen Kampf auf Leben und Tod."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100094196
+  satz: "Die junge Giraffe Zarafa ist ein Geschenk des ägyptischen Herrschers und soll per Heißluftballon zum König von Frankreich reisen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100763539
+  satz: "Lilliput erwartet den Riesen Gulliver zurück, um Rettung zu finden, doch ankommt nur ein gewöhnlicher Mann."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100927254
+  satz: "Fiese Schurken wollen die Stadt an sich reißen, und zwei beherzte Kinder stemmen sich mit einer Zaubertierfamilie dagegen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100939338
+  satz: "Maus Pattie sucht das Abenteuer, Kater Sam die Ruhe, doch dann erpresst der gekränkte Poseidon ihre Heimatstadt Iolkos."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100009514
+  satz: "Werner wettet um das Hausschwein, dass er ein Gefährt bauen kann, das schneller ist als der Bentley eines Angebers."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100144616
+  satz: "Die achtjährige Sofia wird durch die Heirat ihrer Mutter Prinzessin und bekommt ein Amulett, mit dem sie mit Tieren sprechen kann."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100171536
+  satz: "Hook freundet sich mit einem kleinen Ufo an und rettet es, als die Armee es fängt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100029204
+  satz: "Vier Generationen einer eingewanderten Musikerfamilie erleben, wie sich die amerikanische Popmusik im 20. Jahrhundert wandelt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -101359227
+  satz: "Ein junger Superheldenfan hilft versehentlich, einen mächtigen Schurken zu erschaffen, der die Avengers loswerden will."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101538497
+  satz: "Teenagerin Billie setzt versehentlich ihre Magie frei, landet im Reich Hex und muss sich mit ihrer vorsichtigen Mutter zusammentun."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100074658
+  satz: "Zu Schuljahresbeginn wollen drei böse Hexen dem Lebensbaum die Kraft entziehen, und die Winx müssen zusammen dagegenhalten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100510318
+  satz: "Regisseur Buñuel arbeitet an seinem dritten Film, der Blick geht dabei auch in seine Träume und Gedanken."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100997776
+  satz: "Mitglieder der Justice League werden zu Teenagern, landen auf der Welt Remnant und verbünden sich dort mit Team RWBY."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100023903
+  satz: "Der neugierige Affe Coco will einen einsamen Zirkuselefanten zu seiner Familie bringen und macht sich mit ihm auf nach Afrika."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100081077
+  satz: "Während die Ameisen Vorräte sammeln, singt und tanzt ein fauler Grashüpfer lieber und bereut das im Winter."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100095414
+  satz: "Ein verrückter Wissenschaftler bedroht die Stadt mit einer Strahlenwaffe und nimmt die Reporterin Lois Lane gefangen, sodass Superman eingreifen muss."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100023998
+  satz: "Vor Weihnachten braucht Charlie Brown dringend Geld für ein Geschenk an seinen Schwarm, während Sally um ihren Auftritt im Theaterstück bangt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100140967
+  satz: "Stuntman Hook zieht Lightning McQueen unfreiwillig in seinen bisher größten Stunt hinein."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100382581
+  satz: "Tänzerin Lagoona erstarrt vor Publikum vor Lampenfieber, bis Posea, Tochter des Meeresgottes, sie samt Freundinnen in die Tiefsee entführt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100405314
+  satz: "Im Camp Everfree fürchtet Twilight, ihre neuen Zauberkräfte könnten von ihrem Albtraum-Ich Midnight Sparkle stammen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100021793
+  satz: "Ein Wettflug im Ballon soll Diamantenschmugglern dabei helfen, ihre Beute wegzubringen, und dafür wollen sie Alwin und seine Brüder benutzen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100067699
+  satz: "Weil Donald seine verkleideten Neffen mit Wasser übergießt, hilft ihnen die Hexe Hazel mit Magie zu ihren Süßigkeiten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100134632
+  satz: "An Halloween wird jetzt Jagd auf Monster gemacht, und das trifft den wie ein Mensch aussehenden Holt, als die Monsterjäger ihn entdecken."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100539745
+  satz: "Als die verschuldete Farm an die Bank fällt, erheben sich die Tiere, doch Schwein Napoleon reißt bald die Macht an sich."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100560052
+  satz: "Elmer lebt sich in der Stadt schwer ein, läuft davon und sucht auf einer geheimnisvollen Insel einen jungen Drachen in Not."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100663459
+  satz: "Plötzlich reden die Dschungeltiere, weil der kleine Außerirdische Fneep bei seinem Eroberungsversuch ein Übersetzungsgerät mitgebracht hat."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100864388
+  satz: "Die Hexenschülerinnen Minnie und Daisy müssen vier Prüfungen bestehen und merken dabei, dass Teamwork ihre Magie stärkt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101037858
+  satz: "Ein böser Wissenschaftler raubt Fußballstars ihr Talent, und vier junge Fans helfen ihren Idolen, es zurückzubekommen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100022561
+  satz: "Ein Animator bebildert sechs klassische Stücke, von Colatropfen-Ungetümen zu Ravel bis zu einer Schlange, die an den Teufel gerät."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100339526
+  satz: "Als Littlefoot erfährt, dass sein Vater nach einem Vulkanausbruch in der Wildnis festsitzt, zieht er mit seinen Freunden los, um ihn zu suchen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100491633
+  satz: "Ms. Marvel und weitere junge Heldinnen und Helden tun sich zusammen, um die Welt vor einer unerwarteten Gefahr zu schützen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100680952
+  satz: "Der Zeichner Josep Bartolí flieht 1939 aus Spanien, landet in einem französischen Lager und zeichnet dort mit Hilfe eines Gendarmen weiter."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100076346
+  satz: "Weil ein gieriger Grundbesitzer auf ihrem Zuhause einen Minigolfpark plant, müssen Nessie und ihr Quietscheentchen ins Moor umziehen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100148605
+  satz: "Hook kämpft als Monstertruck gegen immer neue Rivalen bis zum Weltmeistertitel und holt sich dabei Lightning McQueen als Partner."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100152581
+  satz: "Eine Hexe und ihre Katze fliegen auf dem Besen davon und merken nicht, dass ein geweckter Drache ihnen folgt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100220845
+  satz: "Schlaubi gewinnt die Schlumpfbeerenjagd immer wieder, und als McTapfer dahinterkommen will, tappt er in einer Höhle in Gargamels Falle."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100091815
+  satz: "Donald und Peter Pig wollen der kleinen Henne nicht beim Maisanbau helfen, beim Essen aber sehr gern."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100096826
+  satz: "Ben hat Ärger in der Schule und Hausarrest, und dann lässt ihn auch noch sein Verwandlungsgerät Omnitrix im Stich."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100597398
+  satz: "Ein Junge landet am Fallschirm auf einer einsamen Insel und flieht vor einem riesigen schwarzen Schatten, der ihm langsam näherkommt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101061798
+  satz: "In Paris macht ein Virus schwule Männer hetero, und Fitness-Influencer Jim sucht mit dem frisch geouteten Lucien nach einem Heilmittel."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100597845
+  satz: "Hobbydetektivin Christine, 13, kann nach dem Einzug die unsichtbaren Plüschwesen Finns sehen, die bisher alle Bewohner vertrieben haben."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100666154
+  satz: "Kayara träumt davon, zu den Chasqui-Boten zu gehören, die bislang nur Männer sind, und stellt sich dafür gegen Traditionen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100858064
+  satz: "In einem abgelegenen Bauernhaus kämpft eine Gruppe von Menschen ums Überleben gegen blutrünstige Zombies."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101187326
+  satz: "Tad und Sara sind Eltern der kleinen Olimpia geworden, was Momia die Aufmerksamkeit kostet, und dann geht es in den Urlaub nach London."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100036617
+  satz: "Lucia schlägt sich einen Zahn aus und wartet auf die Maus Herr Figo, die in ihrer Fabrik aus Kinderzähnen Perlen macht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100061901
+  satz: "Der Junge Jimbo entdeckt telekinetische Kräfte, und zwanzig Jahre später versammelt er weitere Wunderkinder, bis sie brutal angegriffen werden."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100167666
+  satz: "Auf der Reise zur Party erleiden die Monster-High-Freunde Schiffbruch, und auf der Insel wird Frankie von einem Monster entführt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100374251
+  satz: "Stockmann lebt glücklich mit Frau und drei Kindern, doch dann gerät er auf eine gefährliche Reise und will bis Weihnachten wieder daheim sein."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100513736
+  satz: "Als der Alarm der Justice League ertönt, muss Aquaman, König von Atlantis, einmal mehr zeigen, was in ihm steckt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100765172
+  satz: "Ein Fremder aus der Zukunft fordert Leonardo und seine Brüder auf, den Kampf gegen die Krang anzuführen, die die Erde vernichten wollen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100812204
+  satz: "Als ein Musikmogul Bodis Band als Vorgruppe buchen will, winkt die Rockkarriere, doch dafür soll die Gruppe ein neues Image bekommen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101192209
+  satz: "Zwei musizierende Mäuse erfahren von der Sintflut, doch weil beide Männchen sind, will Noah sie nicht beide in die Arche lassen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100039030
+  satz: "Hook ist in Spanien ein gefeierter Bulldozer-Kämpfer, der sich sogar mehrere Gegner zugleich vom Leib hält."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100352812
+  satz: "Eine alte, skurrile Uhr in einem Londoner Laden greift ein, als ein Dieb die wertvolleren Stücke stehlen will."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100656561
+  satz: "Eine Elfe verwechselt einen Außerirdischen mit einem Spielzeug, das die Schwerkraft ausschalten und alle Geschenke stehlen will."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100050166
+  satz: "Die Daltons wollen für ein Erbe Richter und Geschworene ihres Onkels beseitigen und brauchen Lucky Luke als Zeugen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100378107
+  satz: "Der polnische Reporter Ryszard Kapuściński reist 1975 in den Bürgerkrieg in Angola, der ihn als Schriftsteller zurückkehren lässt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100047288
+  satz: "Die Britin Anna soll die Kinder des Königs von Siam erziehen und gerät mit dem strengen Herrscher aneinander, der seine Zusagen nicht immer hält."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100072214
+  satz: "Weil ein Junge über die Schneekönigin spottet, lässt sie sein Herz gefrieren und entführt ihn, und seine Freundin sucht ihn."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100366142
+  satz: "Zwei Minions treten in einem Bombenlabor gegeneinander an."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100752455
+  satz: "Zu Weihnachten will Angela ihre Familie zusammenbringen, obwohl der Vater fern in Australien arbeitet."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100033427
+  satz: "Clutch Powers reist mit Freunden auf einen Gefängnisplaneten und muss dabei das Königreich Ashlar von einem bösen Zauberer befreien."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100893366
+  satz: "Sempé und Goscinny erschaffen den kleinen Nick, dessen Kindheit aus Freundschaft, Raufereien, Dummheiten und vielen Strafen besteht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100768726
+  satz: "Der ungestüme Gascogner D’Artagnan zieht im 17. Jahrhundert nach Paris, um zu den MuskeTieren der königlichen Garde zu gehören."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101123093
+  satz: "Greg will auf keinen Fall auf Santas Liste der unartigen Kinder landen, während zu Hause ein Schneesturm heraufzieht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100014518
+  satz: "Peter lässt sich trotz Verbots in den Wald locken, und als ein Wolf seine Ente verschlingt, zieht er erneut los, um ihn zu fangen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100056553
+  satz: "Mater erzählt, er sei einmal ein Feuerwehrauto gewesen, doch Lightning McQueen glaubt ihm kein Wort."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100031718
+  satz: "Im Ferienlager werden die Peanuts von drei Rüpeln und Peppermint Patty drangsaliert, bis ein gefährliches Floßrennen die Macht klären soll."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100035837
+  satz: "Söldner Boogie ärgert sich, dass ein Mafiaboss seinen Rivalen Blackburn auf einen Kronzeugen ansetzt, und mischt sich selbst ein."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100292014
+  satz: "Im Wettbewerb um die Trollprinzessin übertreibt Orm seine Taten gegen die Schneekönigin und verschweigt, dass er ihr früher gedient hat."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100033534
+  satz: "Ein verschuldeter Fürst will seine Nichte nicht an den armen Yelisey verheiraten und schickt ihn mit dem Recken Dobrynia auf gefährliche Reise."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100052989
+  satz: "Ein Helfer soll für die kranke Ladenbesitzerin Befana Spielzeug verschenken, will es aber verkaufen, und hat sie selbst krank gemacht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100238302
+  satz: "Ein neuer Elf in Santas Werkstatt entdeckt die Zeitmaschine für die Geschenknacht, und ein Schurke will damit den Weihnachtsmann verhindern."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100351065
+  satz: "Comiczeichnerin Emma findet in ihrem Postfach eine riesige Lieferung Koks, die ihr Nachbar zurückhaben will."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100586954
+  satz: "Als der Bach versiegt, zieht Igelmädchen Latte los, um den Wasserstein zu holen, den der Bärenkönig gestohlen haben soll."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100601329
+  satz: "Ein Mann in einem Café fragt sich, was Liebe ist, und findet seine Antwort in einer Reihe kleiner Szenen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100881211
+  satz: "Weil die Großmutter nicht kommt, plant Lucy die ultimative Silvesterparty, und Charlie Brown will noch vor Mitternacht einen Vorsatz einlösen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101205229
+  satz: "Als ein Meteorvirus Zootiere zu Zombies macht, tun sich Wolf und Berglöwe zusammen, um die Ausbreitung zu stoppen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100013517
+  satz: "Ratte Ratso flieht in ein Entengehege, wird dort mit einem Ei erwischt und gilt nun als Eierdieb."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100021379
+  satz: "Weil unbekannte Mächte Metru Nui bedrohen, gibt Toa Lhikan sechs Inselbewohnern die Ausrüstung, mit der sie erst ihre Kräfte entdecken müssen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100026538
+  satz: "Wintergeist Jack Frost verliebt sich in ein Menschenmädchen und soll als Mensch bis zum Frühling Haus, Pferd, Gold und Ehefrau erringen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100051985
+  satz: "Kurz vor Weihnachten hypnotisiert Bulldogge Carface die Hunde mit einer Pfeife, um ihnen alles abzunehmen, und Charlie muss helfen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100148607
+  satz: "Hooks Garagenband schafft mit einem Hit den Durchbruch und spielt dann mit Lightning McQueen ein Riesenkonzert."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100492015
+  satz: "Fahrradmechaniker Felge baut mit Geld eines Ölscheichs ein Rennauto, um gegen seinen Ex-Assistenten anzutreten, der ihm eine Erfindung stahl."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100939210
+  satz: "Als Josh für ein Broadway-Musical vorsprechen darf, reisen er und Blue erstmals nach New York."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100148606
+  satz: "Privatdetektiv Hook soll nach Tias Bitte ihre verschwundene Schwester Mia finden."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100256766
+  satz: "Ein göttliches Schwert gegen den Kriegsherrn Raven Lord tötet jeden menschlichen Träger, doch eine Prophezeiung nennt einen Auserwählten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100019386
+  satz: "Prinz Adam soll in einer fremden Dimension ein Zauberschwert übergeben und erfährt dort, dass er auf Etheria eine Zwillingsschwester hat."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100050237
+  satz: "Königin Bazonga lässt Jane wegen ihrer Haare für eine Perücke entführen, und der unbedarfte Dschungelheld Tarzoon will sie befreien."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100066872
+  satz: "Micky und Minni tanzen auf Hawaii Hula, während Pluto, Donald und Goofy jeder ein eigenes Malheur erleben."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100453364
+  satz: "In Teheran kreuzen sich die Wege dreier Frauen und eines Musikers, deren Leben von Verboten, Doppelmoral und religiösem Druck bestimmt ist."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100980804
+  satz: "Nach dem Kampf gegen Palpatine wollen Rey, Finn, Poe und die anderen endlich Sommerurlaub machen, doch es läuft nicht nach Plan."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100013664
+  satz: "Das an Heiligabend geborene Kalb Annabelle freundet sich mit Billy an, der seit einem Scheunenbrand kein Wort mehr spricht."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100019508
+  satz: "Garfield denkt nur ans Essen, bis die Superkatze Garzooka aus den Comics auftaucht und er mit ihr ihre Welten retten soll."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100148608
+  satz: "Abschleppwagen Hook fliegt zum Mond, um Impala XIII ins Schlepptau zu nehmen und heimzubringen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100641364
+  satz: "Die kleine Eule Shooom wird bei Unwetter aus dem Nest geschleudert und muss sich und das Geschwisterei Pieps durch den Wald retten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100660851
+  satz: "Specki will Forky erklären, was es mit Geld auf sich hat."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100823609
+  satz: "Die Wünschmanns werden noch einmal zu Monstern, um Baba Yaga und Renfield vor der Jägerin Mila Starr zu retten."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101354627
+  satz: "Beim Ehemaligentreffen im Kamp Koral verfolgt eine finstere Gestalt SpongeBob und die Bande, während die Camper verschwinden."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100009496
+  satz: "Als ein Investor Werners Viertel für ein Einkaufszentrum abreißen will, plant Werner mit Meister Röhrich eine riesige Verstopfung als Gegenschlag."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100016508
+  satz: "Doug will seiner Freundin Patty beim Tanzfest helfen und hört von einem Monster im See, an das sein Kumpel Skeeter glaubt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100036540
+  satz: "Winnie Puuh findet seinen letzten Honigtopf leer und macht sich auf, den Bienen im Honigbaum neuen Honig abzuluchsen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100053478
+  satz: "Beim Holzhacken zerstört Donald das Zuhause der Streifenhörnchen, die alles tun, damit es nicht verfeuert wird."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100067152
+  satz: "Beim Schlittschuhlaufen auf dem Fluss gerät Donald nach einem Streich an Pluto selbst in Schwierigkeiten und wird von Micky gerettet."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100627661
+  satz: "Weil Danny versehentlich ein Dimensionsportal öffnet, muss er sich mit seiner Rivalin Liz zusammentun und die Monsterinvasion stoppen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100795522
+  satz: "Sumpfhexe Tzod sucht eine blaue Zauberblüte, um sich an den Angreifern ihres Dorfes zu rächen, obwohl ihr Wächter vor dem Verderben warnt."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100031112
+  satz: "Charlie Brown soll zum Schüleraustausch nach Frankreich, und Linus, Snoopy und der blinde Passagier Woodstock reisen mit."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100034655
+  satz: "Nach der Festnahme der Daltons in New York soll Lucky Luke einen Siedlertreck quer durch Amerika zu ihrem Land an der Westküste führen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100053474
+  satz: "Donald backt nach einer Radiosendung Waffeln, erwischt dabei Gummikleber und stürmt nach dem Chaos wütend zum Sender."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100088096
+  satz: "Weil ein hackendes Kind die Technik der Werkstatt kontrolliert, müssen Wayne und Lanny Hilfe bei einem Kenner ungezogener Kinder suchen."
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100411802
+  satz: "Nach einer Blamage bekommt Robin Damian es mit Mr. Freeze und dem Pinguin zu tun, die Gotham mit Eismonstern einfrieren wollen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100419566
+  satz: "Die Forscher von Jurassic World erschaffen eine Kreatur, die Hotdogs liebt, und was passiert, wenn keine mehr da sind?"
+  quellen: [tmdb]
+  geprueftAm: 2026-12-27

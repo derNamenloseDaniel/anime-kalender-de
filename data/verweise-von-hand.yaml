@@ -480,13 +480,14 @@
   beleg: 'JustWatch-Seite des Films (Abruf 16.12.2026): Anbieter „Aniverse Amazon Channel“ (Flatrate), Ziel obige Adresse, dieselbe wie das Kaufangebot „Amazon Video“; der Abruf vom 23.11.2026 in data/justwatch-audio.json kannte den Kanal noch nicht (Start 03.12.2026, Anime2You 1080180). Amazon-Seite nicht abgerufen. Das Sprachurteil steht im Handbeleg Aniverse vom 06.12.2026, dieser Eintrag urteilt nicht.'
 
 # Nachtrag aus PR 6497 (Eintrag fehlte im Diff): Staffel 2 hatte als Prime-Weg nur den Kanal ohne Adresse (weg-ohne-adresse).
+# 27.12.2026: statt JustWatchs gti-Adresse (…631f1feb…) die Seite, die unter ihr gelesen wurde; an ihr hängt die Messung.
 - anilistId: 152677
   title: 'The Detective Is Already Dead Season 2'
   platform: primevideo
   kanal: Crunchyroll
-  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.631f1feb-57c1-4149-acb4-5cd5e5444f9b
-  belegtAm: '2026-11-16'
-  beleg: 'JustWatch-Abruf vom 16.11.2026 (data/justwatch-audio.json, jwId ts279925): Staffel 2 (Eintrag "152677", geprueftAm 16.11.: 6 Folgen; jüngere Zählung im Eintrag "128712", 23.11., gleiche jwId und gti: 7 Folgen), Anbieter „Crunchyroll Amazon Channel“ (Flatrate) führt diese gti, Audio de/en/es/fr/hi/ja/pt; die gti der Staffel 1 (fb11c80b) ist eine andere. Die Seite selbst ist aus der Cloud nicht abgerufen. Der Eintrag urteilt nicht über den Ton.'
+  url: https://www.amazon.de/gp/video/detail/B0HKK838BT
+  belegtAm: '2026-12-24'
+  beleg: 'Meldung der Erweiterung vom 24.12.2026 (data/dub-confirmed.yaml, data/anbieter-roh.json): Seite B0HKK838BT, Staffel 2, 12 Folgen, nur im Crunchyroll-Kanal, aufgerufen über JustWatchs gti 631f1feb (data/prime-zugeordnet.json). Davor JustWatch-Abruf vom 16.11.2026 (data/justwatch-audio.json, jwId ts279925): Staffel 2 (Eintrag "152677", geprueftAm 16.11.: 6 Folgen; jüngere Zählung im Eintrag "128712", 23.11., gleiche jwId und gti: 7 Folgen), Anbieter „Crunchyroll Amazon Channel“ (Flatrate) führt diese gti, Audio de/en/es/fr/hi/ja/pt; die gti der Staffel 1 (fb11c80b) ist eine andere. Die Seite selbst ist aus der Cloud nicht abgerufen. Der Eintrag urteilt nicht über den Ton.'
 
 # Heidi (2225) und Wickie (2836) bei RTL+ (17.12.2026): Anime2You-Streaming-Guide 51/2026 nennt beide ab 15.12.2026 bei RTL+, die Termine
 # auto-2225-rtlplus und auto-2836-rtlplus blieben ohne Adresse (Daniel: „bei der heidi rtl+ pill … ist kein klick möglich“). Je eine Seite heißt

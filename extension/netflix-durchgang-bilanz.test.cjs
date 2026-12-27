@@ -106,6 +106,7 @@ function urteil() {
   pruefe('… führt das Menü inzwischen Staffel 3, wird sie gemessen: kein Urteil', fehlt([netflix(1), netflix(2), aus(3), aus(4)], [1, 2, 3]) === false)
   pruefe('… führt es nur die 4, ebenso', fehlt([netflix(1), netflix(2), aus(3), aus(4)], [1, 2, 4]) === false)
   pruefe('ist auch eine Netflix-Staffel offen, gibt es kein Urteil', fehlt([netflix(1, { offen: true }), aus(2)], [1]) === false)
+  pruefe('… auch nicht, wenn die Seite gerade diese Netflix-Staffel auslässt', fehlt([netflix(1), netflix(2, { offen: true })], [1, 3]) === false)
   pruefe('ohne offene Staffel kein Urteil', fehlt([netflix(1), aus(2, { offen: false })], [1]) === false && k.akNetflixStaffelFehlt(undefined, [1]) === false)
   pruefe('Staffelliste nicht gelesen: kein Urteil', fehlt([netflix(1), aus(2)], null) === false)
   pruefe('weniger Staffeln gelesen, als Netflix laut Prüfliste hat: nicht fertig geladen, kein Urteil', fehlt([netflix(1), netflix(2), aus(3)], [1]) === false)
@@ -260,6 +261,10 @@ async function ganzeLaeufe() {
 
   const f = await durchgang({ staffeln: frisch, gemeldet: true })
   pruefe('alle Folgen schon gemeldet, die Prüfliste führt den Titel noch: „schon gemessen“, nicht gemessen', f.geoeffnet.length === 0 && f.ende?.zaehlung.gemessen === 0 && f.ende.zaehlung.gruende['schon gemessen'] === 1 && !f.ende.rot, f.ende)
+
+  /* Netflix' eigene Staffel 2 ist offen, die Seite zeigt nur die längst gemeldete Staffel 1: kein Urteil, aber ein Grund. */
+  const h = await durchgang({ staffeln: [lukas[0], { nr: 2, folgen: 26, erste: 1, film: false, offen: true, zustand: 'melden' }], gemeldet: true })
+  pruefe('alles auf der Seite ist gemeldet, eine Netflix-Staffel fehlt noch: „schon gemessen“, bleibt offen', h.versuche === 2 && h.geoeffnet.length === 0 && h.ende?.zaehlung.gruende['schon gemessen'] === 1 && h.ende.uebersprungen.join() === REIHE && h.w.run('selbstUebersprungen.zurueckZahl()') === 1, [h.versuche, h.ende])
 }
 
 async function alles() {

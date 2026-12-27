@@ -66,6 +66,12 @@ function entferne(pfad) {
   else if (s !== undefined) rmSync(pfad, { recursive: true, force: true })
 }
 
+/** `node_modules` in `woher`, wenn die Paketliste dort dieselbe Fassung ist, sonst null. */
+const eigenePakete = (fassung, woher) => {
+  const [liste, ordnerDort] = [join(woher, 'package-lock.json'), join(woher, 'node_modules')]
+  return existsSync(ordnerDort) && existsSync(liste) && readFileSync(liste, 'utf8') === fassung ? ordnerDort : null
+}
+
 const npmCi = (ordner) => spawnSync('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline'], { cwd: ordner, encoding: 'utf8', timeout: NPM_FRIST_MS, windowsHide: true, shell: process.platform === 'win32', env: testUmgebung() })
 
 /**
@@ -75,11 +81,6 @@ const npmCi = (ordner) => spawnSync('npm', ['ci', '--ignore-scripts', '--no-audi
 export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
   let pakete = null
   const ausKlon = (name) => resolve(git(['rev-parse', '--git-path', name]).trim())
-  /** `node_modules` in `woher`, wenn die Paketliste dort dieselbe Fassung ist, sonst null. */
-  const eigenePakete = (fassung, woher) => {
-    const [liste, ordnerDort] = [join(woher, 'package-lock.json'), join(woher, 'node_modules')]
-    return existsSync(ordnerDort) && existsSync(liste) && readFileSync(liste, 'utf8') === fassung ? ordnerDort : null
-  }
   const anlegen = () => {
     if (!existsSync(join(ordner, '.git'))) {
       // Ohne Vorlagen: sonst liefen Hooks des Nutzers mit

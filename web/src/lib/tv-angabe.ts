@@ -31,6 +31,17 @@ export interface TvLaeuft {
 /** Minuten seit 1970 für eine Berliner Ortszeit „YYYY-MM-DDTHH:MM" — nur zum Vergleichen. */
 const minuten = (lokal: string) => Date.parse(`${lokal}:00Z`) / 60_000
 
+type Laufend = NonNullable<Release['sendungen']>[number]
+
+/** Folge, Titel und Fortschritt der laufenden Sendung; `jetzt` als „YYYY-MM-DDTHH:MM". */
+function laeuftAngabe(laufend: Laufend, nr: number | undefined, jetzt: string): TvLaeuft {
+  return {
+    text: [nr ? `Fg. ${nr}` : undefined, laufend.folge].filter(Boolean).join(' · '),
+    anteil: Math.min(1, Math.max(0, (minuten(jetzt) - minuten(laufend.start)) / (minuten(laufend.ende) - minuten(laufend.start) || 1))),
+    bis: laufend.ende.slice(11, 16),
+  }
+}
+
 /**
  * „Fg. 16 · heute 21:15" plus `premiere` — oder `undefined`, wenn es keinen Termin gibt.
  * „Premiere" ist ein eigenes Abzeichen an der Pille,
@@ -108,11 +119,7 @@ export function tvAngabe(
     premiere,
     ...(programm ? { programm } : {}),
     ...(kommend && zeit ? { zeit } : {}),
-    laeuft: {
-      text: [nr ? `Fg. ${nr}` : undefined, laufend.folge].filter(Boolean).join(' · '),
-      anteil: Math.min(1, Math.max(0, (minuten(jetzt) - minuten(laufend.start)) / (minuten(laufend.ende) - minuten(laufend.start) || 1))),
-      bis: laufend.ende.slice(11, 16),
-    },
+    laeuft: laeuftAngabe(laufend, nr, jetzt),
   }
 }
 

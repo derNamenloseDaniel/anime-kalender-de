@@ -950,9 +950,9 @@ for (const [text, teil, ort] of [
   }
   pruefe('Shippuden: jede der 24 Staffeln genau einmal besucht', besucht.length === 24 && new Set(besucht).size === 24, besucht)
   pruefe('Shippuden: nur die 7 abrufbaren zählen als gemeldete Seiten', w.lauf().seiten === 7, w.lauf().seiten)
-  const daten = w.kontext.akPrimeEndeDaten({ grund: 'nichts mehr offen', uebersprungen: [...w.lauf().uebersprungen, 'Bleach – Knopf blieb bei: x'] })
+  const daten = w.kontext.akPrimeEndeDaten({ grund: 'nichts mehr offen', uebersprungen: [...w.lauf().uebersprungen, 'Bleach – Knopf blieb bei: x', 'Zeile ohne Grund'] })
   const gruppe = (art) => daten.gruppen.find((g) => g.art === art)?.eintraege ?? []
-  pruefe('Shippuden: „selbst prüfen“ enthält keine gesperrte Staffel', gruppe('pruefen').map((e) => e.titel).join() === 'Bleach', gruppe('pruefen'))
+  pruefe('Shippuden: „selbst prüfen“ enthält keine gesperrte Staffel, eine Zeile ohne Grund bleibt dort', gruppe('pruefen').map((e) => e.titel).join() === 'Bleach,Zeile ohne Grund', gruppe('pruefen'))
   pruefe('Shippuden: die 17 gesperrten stehen unter „übersprungen“', gruppe('uebersprungen').length === 17, gruppe('uebersprungen').length)
   const s2 = gruppe('uebersprungen').find((e) => e.titel === 'Naruto · Staffel 2')
   pruefe('Shippuden: Link führt auf die Staffelseite, nicht auf die Titelseite', s2?.url === 'https://www.amazon.de/gp/video/detail/B0STAFFEL02', s2)

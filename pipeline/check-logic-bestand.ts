@@ -144,7 +144,8 @@ console.log('\nWerktitel gegen Teiltitel')
   const hand = ladeTitelDe()
   const roh = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as Title[] | Record<string, Title>
   const alle = Array.isArray(roh) ? roh : Object.values(roh)
-  const nachId = new Map(alle.map((t) => [t.id, t]))
+  const filme = JSON.parse(readFileSync('public/data/animationsfilme.json', 'utf8')) as Title[]
+  const nachId = new Map([...filme, ...alle].map((t) => [t.id, t]))
   const unbekannt = hand.filter((e) => !nachId.has(e.id))
   pruefe('jeder Handtitel zeigt auf einen Titel im Bestand', unbekannt.length === 0, unbekannt.map((e) => e.id))
   const ueberschrieben = hand.filter((e) => {

@@ -171,8 +171,8 @@ function mitProtokoll(f: () => void): string {
   const haupt = unbedingteAufrufe(folge, 'bauePhasenfolge')
   pruefe('phasenfolge.ts: stelleZurueck({ titles, releases, events })', args(haupt, 'stelleZurueck') === '{ titles, releases, events }', args(haupt, 'stelleZurueck'))
   pruefe(
-    'phasenfolge.ts: stelleZurueck nach schliesseWegeAb',
-    stelle(haupt, 'schliesseWegeAb') >= 0 && stelle(haupt, 'stelleZurueck') > stelle(haupt, 'schliesseWegeAb'),
+    'phasenfolge.ts: stelleZurueck nach dem Abschluss',
+    stelle(haupt, 'schliesseWegeUndTermineAb') >= 0 && stelle(haupt, 'stelleZurueck') > stelle(haupt, 'schliesseWegeUndTermineAb'),
     haupt.map((x) => `${x.stelle}:${x.name}`),
   )
   pruefe('phasenfolge.ts: die Rückgabe trägt die Quarantäne', /return \{\s*quarantaene,/.test(folge), 'return')

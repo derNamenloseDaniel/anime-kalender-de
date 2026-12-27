@@ -119,6 +119,9 @@ function pruefeAlsIso(): void {
   gleich('alsIso: unbekannter Monat (Foo)', alsIso('14. Foo 2016'), undefined)
   gleich('alsIso: Jahr nur zweistellig', alsIso('14. Jul 16'), undefined)
   gleich('alsIso: dreistelliger Tag', alsIso('123. Jul 2016'), undefined)
+  /* Seit der Kalenderprobe (istKalenderTag) fallen „123.“ und „16“ ohnehin durch; die Ziffernzahl zeigt sich nur an gültigen Zahlenwerten. */
+  gleich('alsIso: dreistelliger Tag mit führender Null (im Kalender gültig)', alsIso('012. Jul 2016'), undefined)
+  gleich('alsIso: Jahr nur dreistellig (im Kalender gültig)', alsIso('14. Jul 201'), undefined)
   gleich('alsIso: Text davor (nicht verankert gelesen)', alsIso('Am 14. Jul 2016'), undefined)
   gleich('alsIso: leerer Text', alsIso(''), undefined)
   gleich('alsIso: fehlender Text (undefined) wirft nicht', alsIso(undefined as unknown as string), undefined)

@@ -140,8 +140,6 @@ const erstes = await oeffne()
 const liste = filterKnoepfe(erstes)
 await erstes.ende()
 const gruppen = [...new Set(liste.map((k) => k.gruppe))]
-/* Kein Termin trägt je diesen Status (`releaseStatus`): Die Wahl leert den Kalender immer. Folgeauftrag, bis dahin namentlich. */
-const IMMER_LEER = ['Erschienen', 'Termin unbekannt']
 const wirkungslos: string[] = []
 const leer: string[] = []
 const falscheZahl: string[] = []
@@ -158,7 +156,7 @@ for (const k of liste) {
 }
 pruefe(`${liste.length} Knöpfe in ${gruppen.length} Gruppen, keiner ohne Wirkung`, liste.length >= 40 && wirkungslos.length === 0, { liste: liste.length, wirkungslos })
 pruefe('Schnellfilter, Plattform, Film / Serie, Status, Wertung, FSK, Genre, Art, Herkunft und Keywords sind dabei', gruppen.length === 10, gruppen)
-pruefe('keiner leert den Kalender immer, außer den zwei bekannten', leer.join() === IMMER_LEER.join(), leer)
+pruefe('keiner leert den Kalender immer', leer.length === 0, leer)
 pruefe('die Zahl am Knopf ist die Zahl der Treffer (auch im Kanal eines Anbieters)', falscheZahl.length === 0, falscheZahl)
 
 console.log('\n„egal / alle“ steht nur, wo es wirkt:')

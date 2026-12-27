@@ -7,7 +7,7 @@ import { Tooltip } from '../ui.tsx'
 import { createPortal } from 'react-dom'
 import { googleCalendarUrl, wochenserie } from '@shared/ics.ts'
 import { downloadIcs } from './hilfen.tsx'
-import { MERKEN_ZEILE_HUELLE, MERKEN_ZEILE_KNOPF, merkenHuelleKlasse, merkenKnopfKlasse, merkenMenueLage, merkenSymbolKlasse } from './merken-optik.ts'
+import { MERKEN_ZEILE_HUELLE, MERKEN_ZEILE_KNOPF, merkenHuelleKlasse, merkenKnopfBewegt, merkenKnopfKlasse, merkenMenueLage, merkenSymbolKlasse } from './merken-optik.ts'
 
 type MenueStelle = ReturnType<typeof merkenMenueLage> & { right: number }
 
@@ -17,14 +17,20 @@ function useMerkenMenue() {
   /* Das Menü steht am `<body>` und wird gemessen: Als Kind der scrollenden Anbieterliste erzeugte es dort eine Bildlaufleiste. */
   const knopf = useRef<HTMLButtonElement>(null)
   const [pos, setPos] = useState<MenueStelle | null>(null)
+  /** Wo der Knopf beim Öffnen stand. */
+  const start = useRef<DOMRect | undefined>(undefined)
   useEffect(() => {
     if (!offen) return
-    /* Scrollt die Liste unter dem offenen Menü weg, stimmt seine Stelle nicht mehr. */
     const zu = () => setOffen(false)
-    window.addEventListener('scroll', zu, true)
+    /* Nur ein Rollen, das den Knopf bewegt, macht die Stelle falsch. Hinter dem Titel-Panel rollt die Woche beim ersten Tipp von selbst zu heute. */
+    const beiRollen = () => {
+      const r = knopf.current?.getBoundingClientRect()
+      if (!r || !start.current || merkenKnopfBewegt(start.current, r)) zu()
+    }
+    window.addEventListener('scroll', beiRollen, true)
     window.addEventListener('resize', zu)
     return () => {
-      window.removeEventListener('scroll', zu, true)
+      window.removeEventListener('scroll', beiRollen, true)
       window.removeEventListener('resize', zu)
     }
   }, [offen])
@@ -34,6 +40,7 @@ function useMerkenMenue() {
       return
     }
     const r = knopf.current?.getBoundingClientRect()
+    start.current = r
     if (r) setPos({ ...merkenMenueLage(r, window.innerHeight), right: Math.max(8, sichtbareBreite() - r.right) })
     setOffen(true)
   }
@@ -80,10 +87,9 @@ function MerkenMenue({ pos, ev, kuenftige, slug, schliessen }: MerkenMenueProps)
         }}
         className="fixed inset-0 z-40"
       />
-      <span
-        style={pos ?? { left: -9999, top: 0 }}
-        className="fixed z-50 flex w-max flex-col overflow-hidden rounded-lg border border-ak-rand bg-ak-flaeche text-t4 shadow-lg"
-      >
+      {/* Rechtsbündig am Knopf; passt das Menü links davon nicht (Knopf in der linken Spalte), bleibt es 8 px vom linken Rand: `ml-auto` wird dann 0. */}
+      <span style={pos ?? { left: -9999, top: 0 }} className="pointer-events-none fixed left-2 z-50 flex">
+      <span className="pointer-events-auto ml-auto flex w-max shrink-0 flex-col overflow-hidden rounded-lg border border-ak-rand bg-ak-flaeche text-t4 shadow-lg">
         <a
           href={googleCalendarUrl(ev, {}, wochenserie(kuenftige))}
           target="_blank"
@@ -111,6 +117,7 @@ function MerkenMenue({ pos, ev, kuenftige, slug, schliessen }: MerkenMenueProps)
         >
           {t('detail.merkenIcs')}
         </button>
+      </span>
       </span>
     </>,
     document.body,

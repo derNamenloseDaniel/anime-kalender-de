@@ -23,6 +23,7 @@ import './src/lib/i18n-spaet.ts'
 import { createElement as h, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AboMenue } from './src/components/kalender/AboMenue.tsx'
+import { Schwebe } from './src/components/kalender/Schwebe.tsx'
 import { PatchnotesKnopf } from './src/components/PatchnotesKnopf.tsx'
 import { EinstellungenLazy } from './src/components/EinstellungenLazy.tsx'
 window.__darunter = 0
@@ -34,6 +35,7 @@ function Probe() {
   return h('div', { style: { height: 3000, padding: 8 } },
     h('header', null, h(AboMenue, { onView: (v) => history.pushState(null, '', '/' + v + '/'), favorites: new Set(), einstellungen: () => setOffen(true) })),
     h('button', { id: 'darunter', style: { position: 'fixed', left: 4, bottom: 4 }, onClick: () => window.__darunter++ }, 'darunter'),
+    h(Schwebe, { art: 'klick', label: 'schlicht', inhalt: h('p', { id: 'innen' }, 'innen') }, h('button', { id: 'schlicht' }, 'schlicht')),
     h('div', { style: { marginTop: 80 } }, h(PatchnotesKnopf, { stand: '2026-12-27' })),
     h(EinstellungenLazy, { offen, schliessen: () => setOffen(false) }))
 }
@@ -256,11 +258,39 @@ async function neuLadenUndRollen({ s, breite, handy, tipp, ruhe, pfad, fenster, 
   }
 }
 
+/** Am Rechner: eine Schwebe ohne Verlauf bleibt, wie sie war, und ein Link im neuen Tab lässt die Seite stehen. */
+async function unveraendertes({ s, kontext, tipp, ruhe, pfad, fenster, frisch, oeffne, zurueck }) {
+  await frisch()
+  await tipp(s.locator('#schlicht'))
+  await ruhe()
+  await s.locator('#innen').hover()
+  await s.mouse.down()
+  await ruhe()
+  assert.equal(await fenster(), 1, 'schlichte Schwebe: Drücken in der Karte lässt sie offen')
+  await s.mouse.up()
+  await s.mouse.move(12, 785)
+  await s.mouse.down()
+  await ruhe()
+  assert.equal(await fenster(), 0, 'schlichte Schwebe: schließt schon beim Drücken daneben')
+  await s.mouse.up()
+  assert.equal(await zurueck(), '/vorher', 'schlichte Schwebe: kein Eintrag im Verlauf')
+
+  await frisch()
+  await oeffne['Patch Notes']()
+  const [tab] = await Promise.all([kontext.waitForEvent('page'), s.locator('a.pn-link').first().click({ modifiers: ['Control'] })])
+  await tab.close()
+  await ruhe()
+  await ruhe()
+  assert.deepEqual([await fenster(), pfad()], [0, '/seite'], 'Strg-Klick: Dialog zu, die Seite bleibt')
+  assert.equal(await zurueck(), '/vorher', 'Strg-Klick: kein Schritt ohne Wirkung')
+}
+
 async function pruefe(browser, gebaut, breite) {
   const h = await seite(browser, gebaut, breite)
   await schliessWege(h)
   await wechselWege(h)
   await neuLadenUndRollen(h)
+  if (!h.handy) await unveraendertes(h)
   assert.deepEqual(h.fehler, [])
   await h.kontext.close()
 }

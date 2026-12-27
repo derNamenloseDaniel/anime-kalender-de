@@ -9,3 +9,5 @@ Fallen beim Bauen, jede hat Fehlalarme erzeugt:
 - 1×1-Knöpfe „Details zu …“ sind Absicht (die Karte ist das Ziel).
 - Ein Element zählt je Breite einmal, sonst reicht die Zeit nicht (Kopfleiste in jeder Ansicht).
 - Chromium ohne Proxy und Namensauflösung: Rahmen fremder Seiten (Trailer) verlassen den Rechner sonst an `page.route` vorbei.
+
+**Stelle je Reiter (27.12.2026, N141):** `scroll-stelle.mjs` geht Datenbank → Kalender → Datenbank → News → Datenbank → Kalender und läuft auf Handy und Rechner jeden Tag zuerst (`taeglich`), nicht nur in der Wochenscheibe. Fallen: Eine laufende weiche Bewegung schiebt Chrome nach `scrollTo` noch 24 bis 354 px nach, erst das zweite Setzen im nächsten Bild sitzt. Der Browser stellt beim Neuladen der Datenbank mal 0, mal 145 her (auch vorher schon), darauf keine Prüfung bauen.

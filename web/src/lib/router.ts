@@ -13,6 +13,7 @@ import { todayIso } from '@shared/time.ts'
 import { ANSICHT_SEITEN, ansichtPfad } from '@shared/ansicht-seiten.ts'
 import { filterAusVorlieben, vorliebenLesen, vorliebenNachfuehren, type Ansicht } from './vorlieben.ts'
 import { kalenderBasis } from './kalender-filter.ts'
+import { meldeWechsel } from './reiter-stelle.ts'
 import { HERKUENFTE } from './herkunft.ts'
 import { ohneEcchiGenre } from './ecchi.ts'
 import { wertungAusAdresse, wertungInAdresse } from './filter-wertung.ts'
@@ -558,9 +559,13 @@ export function schreiber(route: AppRoute, setRoute: (r: AppRoute) => void, umge
     if (ansichtVon(route.view) === ansichtVon(merged.view)) vorliebenNachfuehren(ansichtVon(merged.view), route.filters, merged.filters)
     /* Ein Ansichtswechsel nimmt die Schnellfilter der anderen Ansicht nicht mit, sondern holt die der Zielansicht. */
     else if (!next.filters) merged.filters = filterAusVorlieben(ansichtVon(merged.view))
+    meldeWechsel()
     navigiere(route, next, merged, umgebung(), setRoute)
     titelNachEintrag(route, merged, typeof document === 'undefined' ? undefined : document)
   }
-  const ersetze = (next: Partial<AppRoute>) => ersetzeAdresse({ ...route, ...next }, umgebung(), setRoute)
+  const ersetze = (next: Partial<AppRoute>) => {
+    meldeWechsel()
+    ersetzeAdresse({ ...route, ...next }, umgebung(), setRoute)
+  }
   return { navigate, ersetze }
 }

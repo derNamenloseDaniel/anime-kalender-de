@@ -1,4 +1,4 @@
-import { Fragment, useRef, type ReactNode } from 'react'
+import { Fragment, useRef, useState, type ReactNode } from 'react'
 import { useLang, type TranslationKey } from '../lib/i18n.tsx'
 import type { RelevanzArt } from '../lib/db-relevanz.ts'
 import type { DbSort } from '../lib/router.ts'
@@ -8,6 +8,7 @@ import type { ListenEintrag, ListenZahlen } from '../lib/db-liste.ts'
 import { DemnaechstBereiche } from './db-demnaechst.tsx'
 import { kachelBildPlan } from '../lib/kachel-bild.ts'
 import { useKachelBilderFrei } from '../lib/use-kachel-bilder.ts'
+import { stelleVon } from '../lib/reiter-stelle.ts'
 
 /** Zählzeile links, Sortierung rechts. */
 export function DbZaehlzeile({ ergebnisse, mitSynchro, suche, sort, onSortChange, hinweis }: {
@@ -111,11 +112,18 @@ export function MehrKnopf({ schritt, rest, onClick }: { schritt: number; rest: n
 }
 
 /** Das Kachelraster der Datenbank, in der Relevanz-Ansicht mit Gruppenüberschriften; „Demnächst“ teilt sich in Bereiche. */
-export function DbRaster({ liste, zahlen, ...rest }: Omit<DbKarteProps, 'main' | 'members' | 'gruppe' | 'ab' | 'titelId' | 'staffel' | 'bildPlan' | 'demnaechst'> & { liste: ListenEintrag[]; zahlen: ListenZahlen }) {
+export function DbRaster({ liste, zahlen, platz, ...rest }: Omit<DbKarteProps, 'main' | 'members' | 'gruppe' | 'ab' | 'titelId' | 'staffel' | 'bildPlan' | 'demnaechst' | 'nr'> & {
+  liste: ListenEintrag[]
+  zahlen: ListenZahlen
+  /** Höhe der Karten, die bei der Rückkehr erst nach dem ersten Bild kommen (`usePlatzhalter`). */
+  platz?: Map<number, number>
+}) {
   const wurzel = useRef<HTMLDivElement>(null)
-  const bilderFrei = useKachelBilderFrei(wurzel)
-  const karte = ({ main, members, art, ab, titelId, staffel, bereich, auchDisc, zeitraum }: ListenEintrag, i: number) => (
-    <DbKarte main={main} members={members} gruppe={art} ab={ab} titelId={titelId} staffel={staffel} demnaechst={bereich && { bereich, auchDisc, zeitraum }} bildPlan={kachelBildPlan(i, bilderFrei)} {...rest} />
+  /* Wer zurückkommt, steht vielleicht tief in der Liste: Dort warteten die Bilder sonst bis zur Frist auf die ersten Kacheln, die niemand sieht. */
+  const [zurueck] = useState(() => stelleVon('datenbank') !== undefined)
+  const bilderFrei = useKachelBilderFrei(wurzel) || zurueck
+  const karte = ({ main, members, art, ab, titelId, staffel, bereich, auchDisc, zeitraum }: ListenEintrag, i: number) => platz?.has(i) ? <div aria-hidden="true" data-karte={i} style={{ height: platz.get(i) }} className="rounded-xl border border-ak-rand bg-ak-flaeche" /> : (
+    <DbKarte nr={i} main={main} members={members} gruppe={art} ab={ab} titelId={titelId} staffel={staffel} demnaechst={bereich && { bereich, auchDisc, zeitraum }} bildPlan={kachelBildPlan(i, bilderFrei)} {...rest} />
   )
   /* Die Kacheln mit Bereich stehen am Stück (`ordneListe`): die erste zeichnet den ganzen Block. */
   const bald = liste.filter((e) => e.bereich)

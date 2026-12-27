@@ -211,7 +211,7 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
   pruefe('der Plan hält die übrigen fünf', w.lauf().plan.length === 5, w.lauf().plan)
 
   w.ergebnis(w.offen()[1], { ok: false, grund: 'Knopf blieb bei: Staffel wechselt — einen Moment' })
-  pruefe('ein Fehlschlag wird mit Staffelnummer übersprungen', w.lauf().uebersprungen.join() === 'Naruto · Staffel 2 – Knopf blieb bei: Staffel wechselt — einen Moment → https://www.amazon.de/gp/video/detail/B07VP6VPVR', w.lauf().uebersprungen)
+  pruefe('ein Fehlschlag wird mit Staffelnummer übersprungen', w.lauf().uebersprungen.join() === `Naruto · Staffel 2 – Knopf blieb bei: Staffel wechselt — einen Moment → https://www.amazon.de/gp/video/detail/${NARUTO[1]}`, w.lauf().uebersprungen)
   pruefe('… und sofort rückt die nächste Staffel nach', w.offen().length === 3 && w.offen().map(kennung).includes(NARUTO[3]))
 
   /* Ein Frame, der nie antwortet: nach 90 s entfernt. */
@@ -926,6 +926,38 @@ for (const [text, teil, ort] of [
   pruefe('Handliste: Titel, Grund und Adresse getrennt (Titel wird ein Link)', eintrag.titel === 'Bleach · Staffel 2' && eintrag.grund === 'Seitentitel „Prime Video – x“' && eintrag.url === 'https://www.amazon.de/gp/video/detail/B1', eintrag)
   const ohne = welt().kontext.akPrimeHandEintrag('ohne Titel')
   pruefe('Handliste: Zeile ohne Grund und Adresse bleibt Titel', ohne.titel === 'ohne Titel' && ohne.url === null && ohne.grund === null, ohne)
+}
+
+/*
+  Naruto Shippuden (27.12.2026): Staffel 1, 6, 10 und 12 bis 15 abrufbar, die anderen in der Region gesperrt. Gesendet werden nur die
+  abrufbaren; jede gesperrte steht mit wahrem Grund und dem Link ihrer eigenen Staffelseite (samt Query) unter „übersprungen“, nicht unter
+  „selbst prüfen“. Staffel 23 und 24 teilen sich eine ASIN.
+*/
+{
+  const offen = [1, 6, 10, 12, 13, 14, 15]
+  const asin = (n) => (n === 1 ? 'B07VP6VPVR' : `B0STAFFEL${String(Math.min(n, 23)).padStart(2, '0')}`)
+  const staffeln = Array.from({ length: 24 }, (_, i) => ({ kennung: asin(i + 1), nummer: i + 1, gewaehlt: i === 0, link: `/gp/video/detail/${asin(i + 1)}?ref_=atv_dp_season_select_s${i + 1}` }))
+  const w = welt()
+  vm.runInContext('primeLaufStarten()', w.kontext)
+  const nr = (el) => Number(/_s(\d+)$/.exec(el.src)?.[1] ?? (el.src.endsWith('B07VP6VPVR') ? 1 : el.src.slice(-2)))
+  const besucht = []
+  while (w.offen().length && w.lauf()?.titel === 'B07VP6VPVR') {
+    const el = w.offen()[0]
+    const n = nr(el)
+    besucht.push(n)
+    const antwort = offen.includes(n) ? {} : { ok: false, gesendet: false, grund: 'nicht gesendet: in dieser Region gesperrt' }
+    w.ergebnis(el, { hier: asin(n), staffeln, ...antwort })
+  }
+  pruefe('Shippuden: jede der 24 Staffeln genau einmal besucht', besucht.length === 24 && new Set(besucht).size === 24, besucht)
+  pruefe('Shippuden: nur die 7 abrufbaren zählen als gemeldete Seiten', w.lauf().seiten === 7, w.lauf().seiten)
+  const daten = w.kontext.akPrimeEndeDaten({ grund: 'nichts mehr offen', uebersprungen: [...w.lauf().uebersprungen, 'Bleach – Knopf blieb bei: x'] })
+  const gruppe = (art) => daten.gruppen.find((g) => g.art === art)?.eintraege ?? []
+  pruefe('Shippuden: „selbst prüfen“ enthält keine gesperrte Staffel', gruppe('pruefen').map((e) => e.titel).join() === 'Bleach', gruppe('pruefen'))
+  pruefe('Shippuden: die 17 gesperrten stehen unter „übersprungen“', gruppe('uebersprungen').length === 17, gruppe('uebersprungen').length)
+  const s2 = gruppe('uebersprungen').find((e) => e.titel === 'Naruto · Staffel 2')
+  pruefe('Shippuden: Link führt auf die Staffelseite, nicht auf die Titelseite', s2?.url === 'https://www.amazon.de/gp/video/detail/B0STAFFEL02', s2)
+  const s24 = gruppe('uebersprungen').find((e) => e.titel === 'Naruto · Staffel 24')
+  pruefe('Shippuden: geteilte ASIN behält die Query der Staffel', s24?.url === 'https://www.amazon.de/gp/video/detail/B0STAFFEL23?ref_=atv_dp_season_select_s24', s24)
 }
 
 console.log('')

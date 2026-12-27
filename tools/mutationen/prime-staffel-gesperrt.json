@@ -1,0 +1,16 @@
+[
+  { "name": "Kontrolle (unmutiert)", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"], "aenderungen": [] },
+
+  { "name": "alte Zeile: Grund wieder fest „keine Folge gelesen“", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-melden-spa-wechsel.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "abweisenMitGrund(globalThis.akPrimeLeerGrund(knopf.textContent))", "ersetze": "abweisenMitGrund('keine Folge gelesen')" }] },
+  { "name": "Grund: Regionssperre immer behauptet", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-melden-spa-wechsel.test.cjs"],
+    "aenderungen": [{ "datei": "extension/prime-region.js", "suche": "/in dieser Region/.test(String(knopfText ?? ''))", "ersetze": "true" }] },
+  { "name": "alte Zeile: Link wieder auf die Titelseite", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "globalThis.akPrimeEintragAdresse(f.kennung, () => {})", "ersetze": "liste[lauf.titel]?.url" }] },
+  { "name": "Gruppen: Gesperrtes bleibt unter „selbst prüfen“", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "eintraege.filter((e) => !gesperrt(e))", "ersetze": "eintraege" }] },
+  { "name": "Gruppen: Gesperrtes fällt ganz heraus", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "eintraege: eintraege.filter(gesperrt)", "ersetze": "eintraege: []" }] },
+  { "name": "Gruppen: Eintrag ohne Grund bricht", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
+    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "test(e.grund ?? '')", "ersetze": "test(e.grund.trim())" }] }
+]

@@ -92,6 +92,10 @@
     }, 4000)
   }
 
+  /** Warum ohne gelesene Folge nicht gesendet wird; die Regionssperre nennt der Knopf selbst („in dieser Region …“). */
+  globalThis.akPrimeLeerGrund = (knopfText) =>
+    /in dieser Region/.test(String(knopfText ?? '')) ? 'in dieser Region gesperrt' : 'keine Folge gelesen'
+
   /** Antwort des Durchgangs auf eine Abweisung. */
   globalThis.akPrimeAbweisungAntwort = (m) => ({
     ok: m.ok,

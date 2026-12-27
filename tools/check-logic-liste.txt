@@ -100,6 +100,7 @@ pipeline/check-anime2you-sammelartikel.ts
 pipeline/check-anime2you-tagzeile.ts
 pipeline/check-anime2you-tv-stream-zuordnung.ts
 pipeline/check-anime2you-vorschlag.ts
+pipeline/check-anime2you-widerspruch.ts
 pipeline/check-anime2you-anbieter-wortgrenze.ts
 pipeline/check-anisearch-archiv-text.ts
 pipeline/check-anisearch-archiv.ts

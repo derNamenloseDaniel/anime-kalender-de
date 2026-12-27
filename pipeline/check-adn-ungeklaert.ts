@@ -16,7 +16,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'adn-ungeklaert-'))
 process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data', 'adn-raw'), { recursive: true })
 writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
-const { ungeklaerteFolgen, wechselAufVde, merkeWechsel, archivFolgen, ladeUngeklaerteFolgen, ladeUngeklaertDatei } = await import('./lib/adn-ungeklaert.ts')
+const { ungeklaerteFolgen, sprungJeReihe, wechselAufVde, merkeWechsel, archivFolgen, ladeUngeklaerteFolgen, ladeUngeklaertDatei } = await import('./lib/adn-ungeklaert.ts')
 const { ladeAdnArchiv, beurteileAdnVerweis } = await import('./lib/adn-sprachen.ts')
 const { ausreisserAusArchiv } = await import('./lib/adn-ausreisser.ts')
 const { ergaenzeAdnTitel } = await import('./bau/07-adn.ts')
@@ -51,6 +51,17 @@ pruefe('15 Tage alt zählt', zahl(tag({ folgen: folgen(6, '2026-11-18') })) === 
 const laufend = ungeklaerteFolgen(tag({ folgen: { ...folgen(6), ...folgen(1, '2026-11-30', 7), ...folgen(2, '2026-01-01', 20, '2') } }))
 pruefe('laufende Staffel bleibt ganz „offen“, die alte Nachbarstaffel fällt', laufend.offen.size === 7 && laufend.entfaellt.size === 2, [[...laufend.offen], [...laufend.entfaellt]])
 pruefe('freigegebene Folge ist weder noch', zahl({ ...tag({ folgen: folgen(6) }), freigegeben: [1] }) === 5)
+
+console.log('\nSprünge je Reihe (für die Handbelege)')
+const zweimal: UngeklaertDatei = {
+  freigegeben: [21, 22, 23, 24, 25, 26],
+  tage: {
+    '2026-11-01': { 1: { folgen: folgen(6, '2026-01-01', 1, '1') }, 2: { folgen: folgen(5, '2026-01-01', 11) } },
+    '2026-12-03': { 1: { folgen: { ...folgen(6, '2026-01-01', 31, '2'), ...folgen(6, '2026-01-01', 21, '3') } }, 3: { folgen: folgen(6, '2026-01-01', 21) } },
+  },
+}
+const jeReihe = [...sprungJeReihe(zweimal)].map(([show, s]) => `${show}:${s.map((x) => `${x.tag}/${[...x.staffeln].join('+')}`).join(',')}`).join(' ')
+pruefe('beide Sprünge der Reihe 1 mit Staffel; kleine und freigegebene Reihen fehlen', jeReihe === '1:2026-11-01/1,2026-12-03/2', jeReihe)
 
 console.log('\nWache: was beim Abruf als Wechsel zählt')
 const v = (id: number, sprachen: string[]) => ({ id, languages: sprachen, releaseDate: '2026-01-01T10:00:00Z', season: '1' })

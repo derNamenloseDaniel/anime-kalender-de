@@ -113,7 +113,8 @@ assert.deepEqual(geschrieben, [[VERLAGE_DATEI, { a: { am: '2026-12-27', verlag: 
 assert.deepEqual(discVerlageImArtikel(seite('Neu', `<h3>Polyband Anime:</h3>${tabelle('Arte')}`)), { zeilen: [['Arte', 'polyband anime']] })
 assert.deepEqual(einzeln('Zuvor erschien die Serie auf DVD. Der Publisher KSM Anime bringt die Box.'), { verlag: 'KSM Anime', werk: 'Kill Blue' })
 assert.deepEqual(discVerlageImArtikel(seite('Neuheiten', `${p('Der Publisher KSM Anime bringt Neues.')}${karte('Arte', 'Unbekanntes Label')}`)), {})
-assert.deepEqual(discVerlageImArtikel(`<article>${p('Der Publisher KSM Anime bringt alles.')}`), {})
+assert.deepEqual(discVerlageImArtikel(`<article>${p('Der Publisher KSM Anime bringt alles.')}<div>Ende</div>`), {}, 'ohne </article> kein Artikel')
+assert.deepEqual(discVerlageImArtikel(seite('»Arte« und mehr', `${p('Der Publisher KSM Anime bringt Neues.')}${tabelle('Berserk')}`)), { verlag: 'KSM Anime' }, 'eine Liste gilt nicht nur für das Werk der Überschrift')
 assert.deepEqual(discVerlageImArtikel(`</article>${seite('»Arte«', p('Der Publisher KSM Anime bringt alles.'))}`), { verlag: 'KSM Anime', werk: 'Arte' })
 
 /* Werk und Termin dürfen beide der längere Name sein; ein anderer Name mit gleichem Anfang eines Worts ist es nicht. */

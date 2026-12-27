@@ -109,6 +109,29 @@ merkeDiscVerlage(gelesen, [{ plattform: 'disc', quelle: 'a' }, { plattform: 'net
 merkeDiscVerlage(gelesen, [{ plattform: 'netflix', quelle: 'b' }], '2026-12-27', lies, schreibe)
 assert.deepEqual(geschrieben, [[VERLAGE_DATEI, { a: { am: '2026-12-27', verlag: 'KSM Anime' } }]])
 
+/* Ränder: Schreibweise der Überschrift, Rückblick im selben Absatz, Monatsseite ohne bekannten Verlag, kaputtes oder vorangestelltes </article>. */
+assert.deepEqual(discVerlageImArtikel(seite('Neu', `<h3>Polyband Anime:</h3>${tabelle('Arte')}`)), { zeilen: [['Arte', 'polyband anime']] })
+assert.deepEqual(einzeln('Zuvor erschien die Serie auf DVD. Der Publisher KSM Anime bringt die Box.'), { verlag: 'KSM Anime', werk: 'Kill Blue' })
+assert.deepEqual(discVerlageImArtikel(seite('Neuheiten', `${p('Der Publisher KSM Anime bringt Neues.')}${karte('Arte', 'Unbekanntes Label')}`)), {})
+assert.deepEqual(discVerlageImArtikel(`<article>${p('Der Publisher KSM Anime bringt alles.')}`), {})
+assert.deepEqual(discVerlageImArtikel(`</article>${seite('»Arte«', p('Der Publisher KSM Anime bringt alles.'))}`), { verlag: 'KSM Anime', werk: 'Arte' })
+
+/* Werk und Termin dürfen beide der längere Name sein; ein anderer Name mit gleichem Anfang eines Worts ist es nicht. */
+assert.equal(setze(disc('Kill Blue Sequel', ['werk'])), 'Crunchyroll')
+assert.equal(setze(disc('Kill', ['werk'])), 'Crunchyroll')
+assert.equal(setze(disc('Kil', ['werk'])), undefined)
+/* Ohne Lesungen und als Zahl; Lesungen ohne Tag zählen nicht. */
+const zwei = [disc('Burst Angel', ['liste']), disc('Arte', ['liste'])]
+assert.equal(discVerlageSetzen(zwei, datei, titel), 2)
+assert.equal(setze(disc('Burst Angel', ['ohne']), [{ ...lesung, datum: null }]), undefined)
+assert.equal(setze(disc('Burst Angel', ['ohne']), [lesung, { ...lesung, quelle: 'ganz' }]), undefined, 'zwei Artikel desselben Tags, zwei Verlage')
+/* Genau 400 Tage alt bleibt. */
+assert.deepEqual(Object.keys(ergaenzeVerlage({ rand: { am: '2025-11-22', verlag: 'KSM Anime' }, davor: { am: '2025-11-21', verlag: 'KSM Anime' } }, [], '2026-12-27')), ['rand'])
+/* Gelesen und geschrieben wird dieselbe Datei, lesbar formatiert. */
+const aufrufe: unknown[][] = []
+merkeDiscVerlage(gelesen, [{ plattform: 'disc', quelle: 'a' }], '2026-12-27', ((...a: unknown[]) => (aufrufe.push(a), a[1])) as typeof readJson, ((...a: unknown[]) => void aufrufe.push([a[0], a[2]])) as typeof writeJson)
+assert.deepEqual(aufrufe, [[VERLAGE_DATEI, {}], [VERLAGE_DATEI, true]])
+
 /* Der Bauschritt liest Verlagsdatei und Lesungen; der Verlag kommt, auch wenn der Termin danach ohne Kaufweg bleibt. */
 const imBau = disc('Burst Angel', ['ohne'])
 const liesBau = ((pfad: string, leer: unknown) => (pfad === VERLAGE_DATEI ? datei : pfad.includes('extraktion') ? { gelesen: {}, vorschlaege: [lesung] } : leer)) as typeof readJson

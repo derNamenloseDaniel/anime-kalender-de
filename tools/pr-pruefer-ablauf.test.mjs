@@ -7,6 +7,7 @@
  */
 import fs from 'node:fs'
 import { parse } from 'yaml'
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { bedingungWahr, laufeBisEingang, laufeProbeJob, prDaten, KOPF } from './pr-pruefer-kulisse.mjs'
 
 const fehler = []
@@ -16,7 +17,7 @@ const pruefe = (name, ok, info) => {
   console.error(`  ✗ ${name}${info === undefined ? '' : ` — ${JSON.stringify(info)}`}`)
 }
 
-const wf = parse(fs.readFileSync(new URL('../.github/workflows/pr-pruefer.yml', import.meta.url), 'utf8'))
+const wf = workflowOhneZweitversuch(parse(fs.readFileSync(new URL('../.github/workflows/pr-pruefer.yml', import.meta.url), 'utf8')))
 // `gh … -q` endet mit Zeilenumbruch, daher drei vor dem Nachträge-Kopf.
 const ERWARTET = 'Titel: Titel 7\nZweig: zweig-7\n\nBeschreibung 7\n'
   + '\n\n## Nachträge (gelten als Teil der Beschreibung, spätere gehen vor)\n\n## Nachtrag eins\n\n**Nachtrag zwei'

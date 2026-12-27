@@ -62,6 +62,21 @@ jobs:
       zweig: ${{ steps.ziel.outputs.zweig }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           persist-credentials: false
 
@@ -89,6 +104,21 @@ jobs:
       uebernommen: ${{ steps.uebernahme.outputs.uebernommen }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           persist-credentials: false
 
@@ -121,6 +151,21 @@ jobs:
       HEAD_SHA: ${{ needs.ziel.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           persist-credentials: false
 
@@ -185,6 +230,21 @@ jobs:
     steps:
       # Der Dispatch läuft auf main: der Checkout holt den Stand von main (vertrauenswürdig).
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           persist-credentials: false
 

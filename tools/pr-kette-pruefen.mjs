@@ -17,6 +17,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { pruefeAussehen } from './pr-kette-aussehen.mjs'
 import { DATENBAU_NAME, pruefeDatenbau } from './pr-kette-datenbau.mjs'
 import { ortFehler, ortZeile } from './pr-kette-ort.mjs'
@@ -167,7 +168,9 @@ function pruefeAuflagen(doc, jobs, sammlerId, vorCommit) {
 }
 
 /** Gesamtprüfung: Liste der Verstöße (leer = in Ordnung). */
-export function pruefeKette(doc, scripts, aktion) {
+export function pruefeKette(roh, scripts, aktion) {
+  // Der zweite Versuch eines hängenden Checkouts zählt mit dem ersten als einer, aber nur in genau seiner Form (sonst: „genau ein Checkout“).
+  const doc = workflowOhneZweitversuch(roh)
   const vorCommit = npmNamen(scripts['check:vor-commit'])
   const jobs = doc.jobs ?? {}
   const sammlerId = Object.keys(jobs).find((id) => jobs[id].name === SAMMEL)

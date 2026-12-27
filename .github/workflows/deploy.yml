@@ -102,6 +102,25 @@ jobs:
 
       # Zunächst nur `tools` mit Verlauf (Herkunftsprüfung braucht den Elterncommit).
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            .github/actions
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           fetch-depth: 2
           filter: blob:none
@@ -236,6 +255,25 @@ jobs:
     steps:
       # Zunächst nur `tools` mit Verlauf für die Herkunftsprüfung und den Workflows-Beleg (tools/workflows-beleg.mjs): Commit-Nachrichten der letzten 30, ohne ihre Inhalte.
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 30
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            .github/actions
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           fetch-depth: 30
           filter: blob:none
@@ -365,6 +403,25 @@ jobs:
     steps:
       # Zunächst nur `tools` mit Verlauf für die Herkunftsprüfung und den Logik-Beleg (tools/logik-beleg.mjs): Commit-Nachrichten der letzten 30, ohne ihre Inhalte.
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 30
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            .github/actions
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           fetch-depth: 30
           filter: blob:none
@@ -539,6 +596,22 @@ jobs:
 
       # Überholt ein neuerer Lauf diesen (er hatte den geprüften Bau, dieser musste prüfen), darf dieser nicht über ihn deployen.
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 1
+          sparse-checkout: tools
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           fetch-depth: 1
           sparse-checkout: tools
@@ -624,6 +697,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 1
+          sparse-checkout: tools
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           fetch-depth: 1
           sparse-checkout: tools
@@ -698,13 +787,13 @@ jobs:
   # Abmeldung und Aufräumen nach allen Jobs: Sie brauchen das Meldeskript (Auscheckvorgang) und den Gesamtstand.
   # Danach (30.10.2026): Kachelränder an der ausgelieferten Seite, dieselbe Pixelmessung wie in der PR-Kette, aber gegen die echte Adresse (Service Worker gesperrt, fremde Bilder ersetzt).
   # Ein Befund macht nur diese Schritte rot (`continue-on-error`), nie den Deploy und nie die Abmeldung (sie steht davor). Der Job hängt seit 18.11.2026 nicht mehr an der Gruppe `pages`
-  # (er blockiert keinen folgenden Lauf); die Frist an jedem Schritt bleibt (Test: deploy-aus-build.test.mjs): Checkout 2, Melder 1, Abmeldung 1, Aufräumen 3 (ein hängender Checkout hielt die Gruppe am 16.10.2026 sechs Minuten, normal unter einer),
-  # Einrichten 4, Messung 8 (lokal gegen live 3 x ca. 117 s, 30.10.2026) = 19 min, Job-Frist 20: die Job-Frist greift nie vor einer Schritt-Frist (kein Job-Abbruch, der den Lauf rot macht).
+  # (er blockiert keinen folgenden Lauf); die Frist an jedem Schritt bleibt (Test: deploy-aus-build.test.mjs): Checkout 2 (nach Fehlschlag Räumen 1, zweiter Versuch 5), Melder 1, Abmeldung 1, Aufräumen 3 (ein hängender Checkout hielt die Gruppe am 16.10.2026 sechs Minuten, normal unter einer),
+  # Einrichten 4, Messung 8 (lokal gegen live 3 x ca. 117 s, 30.10.2026) = 25 min, Job-Frist 26: die Job-Frist greift nie vor einer Schritt-Frist (kein Job-Abbruch, der den Lauf rot macht).
   # Einrichten und Messung stehen auf `continue-on-error`: ein Hänger dort bleibt ein Befund der Messung, kein roter Lauf.
   abschluss:
     needs: [build, pruefen, zusicherungen, deploy_hart, deploy_schlank]
     if: always() && needs.build.result != 'skipped'
-    timeout-minutes: 20
+    timeout-minutes: 26
     runs-on: ubuntu-latest
     env:
       LAUF_ZWECK: "Veröffentlicht den aktuellen Stand von anime-kalender.de"
@@ -712,7 +801,19 @@ jobs:
       LAUF_SCHRITTE: '6'
     steps:
       - uses: actions/checkout@v4
+        id: checkout
         timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
 
       - name: Melder bereitlegen
         timeout-minutes: 1

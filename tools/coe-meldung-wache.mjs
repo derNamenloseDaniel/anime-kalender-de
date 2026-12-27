@@ -4,11 +4,12 @@
  * `DATEN_WARNUNG` (gelbe Lauf-Meldung), eine `FEHLER:`-Zeile (liest `tools/wache-weicher-schritt.mjs` aus dem Log),
  * der Lauf-Melder (`$MELDER`, `lauf-melden.sh`, `lauf-abmelden.sh`) oder `schritte-auswerten.sh` (gibt die Fehlschläge weiter).
  * Ein Pipeline-Skript mit `recordSource(`/`meldeAbbruch(` (direkt oder über `npm run`) meldet selbst. Alle anderen Schritte (auch `uses:`-Schritte ohne `run`) stehen mit Grund in `AUSNAHMEN`; eine Ausnahme ohne Treffer
- * oder zu einem Schritt, der inzwischen meldet, ist ebenfalls ein Fehler. Prüfschritte (Nr. 43) prüft `coe-pruefschritt-wache.mjs`.
+ * oder zu einem Schritt, der inzwischen meldet, ist ebenfalls ein Fehler. Ein Checkout mit zweitem Versuch (tools/checkout-zweitversuch.mjs) zählt nicht: der zweite wird rot. Prüfschritte (Nr. 43) prüft `coe-pruefschritt-wache.mjs`.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { geduldet } from './coe-pruefschritt-wache.mjs'
 
 const MELDUNG = /DATEN_WARNUNG|^\s*(?:echo\s+)?["']?FEHLER:|\$MELDER\b|\$\{MELDER\}|lauf-melden\.sh|lauf-abmelden\.sh|schritte-auswerten\.sh/m
@@ -128,7 +129,7 @@ export function pruefeMeldung(wurzel, ausnahmen = AUSNAHMEN) {
   for (const datei of readdirSync(dir).filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))) {
     let doc
     try {
-      doc = parse(readFileSync(resolve(dir, datei), 'utf8'))
+      doc = workflowOhneZweitversuch(parse(readFileSync(resolve(dir, datei), 'utf8')))
     } catch {
       continue // ungültiges YAML meldet der Hauptlauf schon
     }

@@ -94,6 +94,22 @@ jobs:
       noetig: ${{ steps.pruefen.outputs.noetig }}
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          sparse-checkout: tools/bau-schon-gebaut.sh
+          sparse-checkout-cone-mode: false
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           sparse-checkout: tools/bau-schon-gebaut.sh
           sparse-checkout-cone-mode: false
@@ -144,9 +160,25 @@ jobs:
           permission-contents: write
 
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
         with:
           # Der Sammler hat gerade gepusht — dieser Lauf braucht dessen Stand,
           # nicht den Commit, für den er ausgelöst wurde.
+          ref: main
+          token: ${{ steps.app.outputs.token }}
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
+        with:
           ref: main
           token: ${{ steps.app.outputs.token }}
 
@@ -574,6 +606,24 @@ jobs:
       pull-requests: read
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          sparse-checkout: |
+            tools/deploy-anstossen.mjs
+            tools/markierte-sammler-prs.sh
+          sparse-checkout-cone-mode: false
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           sparse-checkout: |
             tools/deploy-anstossen.mjs

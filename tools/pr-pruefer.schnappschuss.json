@@ -50,6 +50,23 @@
       "steps": [
         {
           "uses": "actions/checkout@v4",
+          "id": "checkout",
+          "timeout-minutes": 2,
+          "continue-on-error": true,
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Reste des ersten Checkouts räumen",
+          "if": "steps.checkout.outcome == 'failure'",
+          "timeout-minutes": 1,
+          "run": "echo \"::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)\"\nif pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi\nrm -rf .git\n"
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "if": "steps.checkout.outcome == 'failure'",
+          "timeout-minutes": 5,
           "with": {
             "persist-credentials": false
           }
@@ -82,6 +99,23 @@
       "steps": [
         {
           "uses": "actions/checkout@v4",
+          "id": "checkout",
+          "timeout-minutes": 2,
+          "continue-on-error": true,
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Reste des ersten Checkouts räumen",
+          "if": "steps.checkout.outcome == 'failure'",
+          "timeout-minutes": 1,
+          "run": "echo \"::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)\"\nif pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi\nrm -rf .git\n"
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "if": "steps.checkout.outcome == 'failure'",
+          "timeout-minutes": 5,
           "with": {
             "persist-credentials": false
           }
@@ -120,6 +154,23 @@
       "steps": [
         {
           "uses": "actions/checkout@v4",
+          "id": "checkout",
+          "timeout-minutes": 2,
+          "continue-on-error": true,
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Reste des ersten Checkouts räumen",
+          "if": "steps.checkout.outcome == 'failure'",
+          "timeout-minutes": 1,
+          "run": "echo \"::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)\"\nif pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi\nrm -rf .git\n"
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "if": "steps.checkout.outcome == 'failure'",
+          "timeout-minutes": 5,
           "with": {
             "persist-credentials": false
           }
@@ -182,6 +233,23 @@
       "steps": [
         {
           "uses": "actions/checkout@v4",
+          "id": "checkout",
+          "timeout-minutes": 2,
+          "continue-on-error": true,
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Reste des ersten Checkouts räumen",
+          "if": "steps.checkout.outcome == 'failure'",
+          "timeout-minutes": 1,
+          "run": "echo \"::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)\"\nif pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi\nrm -rf .git\n"
+        },
+        {
+          "uses": "actions/checkout@v4",
+          "if": "steps.checkout.outcome == 'failure'",
+          "timeout-minutes": 5,
           "with": {
             "persist-credentials": false
           }

@@ -55,6 +55,25 @@ jobs:
       # Checkout 16 s im Median, auf dem kritischen Pfad jedes PR): die drei Skripte lesen Dateinamen per `git diff`, Dateien nur aus tools/ und .github/ und
       # package.json per `git show` (Blob wird nachgeladen).
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            .github
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           fetch-depth: 2
           filter: blob:none
@@ -81,6 +100,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
       - uses: ./.github/actions/kette-einrichten
       # Läuft unter dem Workflow-Namen „PR-Prüfkette“: ohne Claude-CLI scheitert der Test hier, statt zu überspringen (tools/browser-weiche.mjs).
       - name: Mod-Tests (claude plugin test)
@@ -104,6 +136,19 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
       - uses: ./.github/actions/kette-einrichten
       # Jede Prüfung, die Markdown aus den Doku-Ordnern liest (Begründung je Eintrag: DOKU_PRUEFUNGEN in tools/pr-nur-doku.mjs). Alle laufen durch (CI=true), auch nach einer roten.
       - name: Prüfungen, die Doku-Markdown lesen
@@ -121,6 +166,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
       - uses: ./.github/actions/kette-einrichten
         with:
           playwright: 'true'
@@ -137,6 +195,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
       - uses: ./.github/actions/kette-einrichten
         with:
           playwright: 'true'
@@ -152,6 +223,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
       - uses: ./.github/actions/kette-einrichten
         with:
           playwright: 'true'
@@ -187,6 +271,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
       - uses: ./.github/actions/kette-einrichten
         with:
           playwright: 'true'
@@ -202,6 +299,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
       - uses: ./.github/actions/kette-einrichten
         with:
           playwright: 'true'
@@ -215,6 +325,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
       - uses: ./.github/actions/kette-einrichten
       - run: npm run typecheck
       - run: npm run check:worker
@@ -228,6 +351,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
       - uses: ./.github/actions/kette-einrichten
         with:
           playwright: 'true'
@@ -260,6 +396,22 @@ jobs:
     # Checkout nur `tools` ohne fremde Blobs (17.12.2026): das Urteil liest nur tools/kette-urteil.mjs, zug-tor.mjs, zug-aktiv.mjs samt zug-aktiv.json; voller Checkout 16 s am Ende jedes PR.
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          filter: blob:none
+          sparse-checkout: tools
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           filter: blob:none
           sparse-checkout: tools
@@ -299,6 +451,22 @@ jobs:
     steps:
       # Tiefe 2: die Bestandsprüfungen bauen bei Rot die Basis HEAD^1 zum Vergleich. Ohne Token in der Git-Konfiguration (Schreibrecht am Job, PR-Code im Bau).
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           fetch-depth: 2
           persist-credentials: false
@@ -364,6 +532,21 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 2
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           fetch-depth: 2
       - uses: ./.github/actions/kette-einrichten
@@ -438,6 +621,21 @@ jobs:
             frist: 25 # CI-Messung 12.11.2026: Einrichtung 2 + Basis 7 + Kopf 7 min; Fristen 10 + 10 min in buehne-basis.mjs
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          fetch-depth: 2
+      - name: Reste des ersten Checkouts räumen
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 1
+        run: |
+          echo "::warning::Der erste Checkout scheiterte oder hing, zweiter Versuch (tools/checkout-zweitversuch.mjs)"
+          if pkill -KILL '^git'; then echo 'Hängende git-Prozesse beendet'; fi
+          rm -rf .git
+      - uses: actions/checkout@v4
+        if: steps.checkout.outcome == 'failure'
+        timeout-minutes: 5
         with:
           fetch-depth: 2
       - uses: ./.github/actions/kette-einrichten

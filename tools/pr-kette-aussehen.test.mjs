@@ -6,10 +6,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { einzelbefehle } from './aussehen-gruppe.mjs'
 import { pruefeAussehen } from './pr-kette-aussehen.mjs'
 
-const lies = () => parse(readFileSync(resolve(import.meta.dirname, '../.github/workflows/pr-pruefung.yml'), 'utf8')).jobs
+/** Wie `pruefeKette`: Checkout und zweiter Versuch zusammengefasst (Abweichungen dort: tools/pr-kette-pruefen.test.mjs). */
+const lies = () => workflowOhneZweitversuch(parse(readFileSync(resolve(import.meta.dirname, '../.github/workflows/pr-pruefung.yml'), 'utf8'))).jobs
 
 /** Die 19 Teile vor dem Zusammenlegen (`<skript>[ <scheibe>]`, Stand origin/zug 788438b6e). Nur mit Absicht kürzen: Was hier steht, muss in der Kette laufen. */
 const VORHER = [

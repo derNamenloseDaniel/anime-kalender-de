@@ -29,6 +29,6 @@
   {"name":"workflow: Suchhinweis fällt aus der Gruppe","aenderungen":[{"datei":".github/workflows/pr-pruefung.yml","suche":" \"npm run check:suchhinweis\"","ersetze":"","zeile":593}],"tests":["node tools/pr-kette-aussehen.test.mjs"]},
   {"name":"workflow: Filter-Tempo läuft neben den anderen","aenderungen":[{"datei":".github/workflows/pr-pruefung.yml","suche":"--allein \"npm run check:filter-tempo\"","ersetze":"--spur \"npm run check:filter-tempo\"","zeile":596}],"tests":["node tools/pr-kette-aussehen.test.mjs"]},
   {"name":"workflow: Bühne-Panel in eigener Spur (zwei Bauten von buehne-dist)","aenderungen":[{"datei":".github/workflows/pr-pruefung.yml","suche":" \"npm run check:buehne-panel\"","ersetze":"\n              --spur \"npm run check:buehne-panel\"","zeile":593}],"tests":["node tools/pr-kette-aussehen.test.mjs"]},
-  {"name":"workflow: Entpacken behält die alte Zeit","aenderungen":[{"datei":".github/workflows/pr-pruefung.yml","suche":"run: tar -xzmf","ersetze":"run: tar -xzf","zeile":651}],"tests":["node tools/pr-kette-aussehen.test.mjs"]},
+  {"name":"workflow: Entpacken behält die alte Zeit","aenderungen":[{"datei":".github/workflows/pr-pruefung.yml","suche":"run: tar -xzmf","ersetze":"run: tar -xzf","zeile":656}],"tests":["node tools/pr-kette-aussehen.test.mjs"]},
   {"name":"workflow: Sammeljob ohne den Baujob","aenderungen":[{"datei":".github/workflows/pr-pruefung.yml","suche":"datenbau, aussehen-bau, aussehen]","ersetze":"datenbau, aussehen]","zeile":386}],"tests":["node tools/pr-kette-pruefen.test.mjs"]}
 ]

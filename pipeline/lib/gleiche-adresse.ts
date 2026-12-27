@@ -30,6 +30,8 @@ export interface BelegKurz {
   url?: string
   /** `false` = der Beleg sagt „hier kein Weg“ (z. B. Kopf einer Sammelseite) und beansprucht die Seite nicht. */
   available?: boolean
+  /** Die Seite ist gesperrt, wie `available: false` nur für sie. */
+  staffelseiteGesperrt?: boolean
 }
 export interface ZuordnungKurz {
   titleId?: number
@@ -66,7 +68,7 @@ export function fehlDoppelungen(belege: BelegKurz[], zuordnung: Record<string, Z
   const besitzer = eigentuemer(zuordnung)
   const je = new Map<string, Set<number>>()
   for (const b of belege) {
-    if (!b.url || b.anilistId === undefined || b.available === false) continue
+    if (!b.url || b.anilistId === undefined || b.available === false || b.staffelseiteGesperrt) continue
     const kern = adressKern(b.url)
     const menge = je.get(kern) ?? new Set<number>()
     menge.add(b.anilistId)
@@ -84,7 +86,7 @@ export function fehlDoppelungen(belege: BelegKurz[], zuordnung: Record<string, Z
 function belegteTitel(belege: BelegKurz[]): Map<string, Set<number>> {
   const je = new Map<string, Set<number>>()
   for (const b of belege) {
-    if (!b.url || b.anilistId === undefined || b.available === false) continue
+    if (!b.url || b.anilistId === undefined || b.available === false || b.staffelseiteGesperrt) continue
     const kern = adressKern(b.url)
     je.set(kern, (je.get(kern) ?? new Set<number>()).add(b.anilistId))
   }

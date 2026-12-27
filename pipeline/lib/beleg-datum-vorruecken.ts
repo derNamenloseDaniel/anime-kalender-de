@@ -125,9 +125,9 @@ export function rueckeDatumVor(alt: string, zeilen: string[], faellig: Wiedervor
   const von = anfaenge(text)
   const bloecke = von.map((start, n) => ({ start, ende: von[n + 1] ?? text.length }))
   const gelesen = bloecke.map((b) => lies(text.slice(b.start, b.ende)))
-  /** Ein jüngerer Beleg desselben Titels und Anbieters mit anderem Urteil: dann bleibt das Datum. */
+  /** Ein jüngerer Beleg desselben Titels und Anbieters mit anderem Urteil: dann bleibt das Datum. Eine gesperrte Staffelseite urteilt nur über sich. */
   const widersprochen = (b: Beleg) =>
-    gelesen.some((x) => x && paar(x.anilistId, x.platform) === paar(b.anilistId, b.platform) && tag(x) > tag(b) && urteil(x) !== urteil(b))
+    gelesen.some((x) => x && !x.staffelseiteGesperrt && paar(x.anilistId, x.platform) === paar(b.anilistId, b.platform) && tag(x) > tag(b) && urteil(x) !== urteil(b))
   let vorgerueckt = 0
   gelesen.forEach((b, n) => {
     if (!b) return

@@ -1,19 +1,18 @@
-## Prime: eine in der Region gesperrte Staffel wird nicht gesendet (27.12.2026)
+## Prime: eine in der Region gesperrte Staffel gilt nur für ihre Seite (27.12.2026)
 
-Staffelseiten außerhalb der Prüfliste melden „in dieser Region nicht mehr verfügbar“ nicht (`klickBefund`). Der Durchgang führt sie unter
-„übersprungen, bleiben offen“, mit dem Link der Staffelseite. Nach Code gelesen: Meldet die Titelseite selbst, führt der Worker den Titel
-nicht mehr als Ziel (`fertigSelbst()`), dann besucht der Durchgang die gesperrten Staffeln nicht erneut; ihre alten `dub: true` bleiben.
+Zeigt eine Staffelseite „in dieser Region nicht mehr verfügbar“ und ist sie nicht die Seite der Prüfliste, sendet die Erweiterung „weg“ mit
+dem Zeichen `nur-staffelseite=1` in der Notiz (`akPrimeNurStaffelseite`, `extension/prime-region.js`). Der Worker reicht die Notiz durch.
 
-**Nicht einfach freischalten.** Ein „weg“ für eine Staffel streicht heute den ganzen Prime-Weg eines Titels mit einer Kennung
-(Naruto Shippuden, 500 Folgen, viele Staffelseiten):
+- **Einleser** (`pipeline/lib/pruefungen-staffelseite.ts`): schreibt `staffelseiteGesperrt: true` mit der Seite als Adresse und der
+  Staffelnummer, ohne `dub` und ohne `available`, an die Titel, denen die Seite schon gehört. Eine Seite ohne Titel wird gezählt verworfen.
+- **Lader** (`pipeline/lib/staffelseite-gesperrt.ts`): gibt die Zeile nicht mit den Belegen heraus. Wer je Titel und Anbieter liest
+  (`maengel-nein`, 09-1-3, `nebendateien`, 11-7), sieht sie nicht. Wer genau eine Adresse fragt (`belegFuer`, Rohfolgen, Wachprotokoll),
+  holt sie mit `gesperrteStaffelseiten()` oder `mitGesperrten()`.
+- **Aufheben:** Eine Messung derselben Seite vom selben Tag oder später. Auch eine wortgleiche: `staffelseite-datum.ts` rückt ihr Datum vor.
+- **Mehrere Staffeln an einer Adresse:** Nennt ein älterer Beleg dort eine andere Staffel, wirkt die Sperre nicht.
 
-- `wegGiltGanzerAdresse()` gilt bei einem Titel an der Adresse für die ganze Adresse (`available: false`).
-- `belegFuer()` gibt dem einzigen Weg ohne passende Adresse den ersten Beleg nach `vergleicheBelege` (jüngstes Datum, dann Abo vor
-  Kanal, dann die meisten geprüften Folgen). Ist das „weg“ jünger als jedes Ja, entfernt `09-2-linkpruefung.ts` den Weg; am selben
-  Tag gewinnt ein Ja und der Weg bleibt. Das Ergebnis hängt also an der Reihenfolge der Meldetage.
-- Auch 11-7, `maengel-nein`, 09-1-3 und `nebendateien` lesen `available: false` je Titel und Anbieter.
+**Warum kein `available: false`:** Viele Stellen lesen es je Titel und Anbieter. An einer Serie mit einer Kennung und vielen Staffelseiten
+(Naruto Shippuden) strich es den ganzen Prime-Weg.
 
-**Was fehlt:** ein Beleg, der sagt „nur diese Staffelseite“, den Einleser und Bau nur für genau diese Adresse auswerten.
-
-**Offen:** Löst die Erweiterung eine Staffelseite über den Serientitel als Prüflisten-Eintrag auf (`listenSchluessel()`), sendet sie das
-„weg“ schon heute.
+**Offen:** Kommt der Auftrag aus einer Suche oder einer gti-Adresse, kennt die Erweiterung die Seite der Prüfliste nicht. Dann meldet sie die
+Sperre wie bisher ohne Zeichen, und das „weg“ gilt dem ganzen Weg.

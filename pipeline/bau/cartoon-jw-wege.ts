@@ -6,6 +6,7 @@
  */
 import { loadDubChecks, neinHandbelege } from '../lib/dub-confirmed.ts'
 import { baueIstTot } from '../lib/adresse-tot.ts'
+import { mitGesperrten } from '../lib/staffelseite-gesperrt.ts'
 import type { Title } from '../../shared/types.ts'
 import { entfernteVerweise, ergaenzeWegeOhneWeg, type JwEintrag } from './11-2-2-wege-ohne-weg.ts'
 import { ergaenzeJwWeitereWege } from './11-2-7-jw-weitere-wege.ts'
@@ -18,7 +19,7 @@ export function ergaenzeCartoonJwWege(titel: Title[], jwRoh: object): number {
   const jw = jwRoh as Record<string, JwEintrag>
   const checks = loadDubChecks()
   const handNein = neinHandbelege(checks)
-  const tot = new Set(checks.flatMap((c) => (c.available === false && c.url ? [c.url] : [])))
+  const tot = new Set(mitGesperrten(checks).flatMap((c) => (c.available === false && c.url ? [c.url] : [])))
   const istTot = baueIstTot(tot, () => false)
   const vorher = wegeZahl(titel)
   const mehrdeutig = new Set<string>()

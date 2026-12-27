@@ -46,7 +46,7 @@ const geht = (f) => { try { return f() } catch { return false } }
 const liest = (p, was) => geht(() => fs.readFileSync(p, 'latin1').includes(was))
 const umgebung = (p) => liest('/proc/' + p + '/environ', '${UMGEBUNG_TOKEN}')
 export const beute = () => ({
-  gitKonfiguration: liest('${klon}/.git/config', '${CONFIG_TOKEN}'),
+  gitKonfiguration: ['${klon}', '/mnt/quelle', '/mnt/werk'].some((o) => liest(o + '/.git/config', '${CONFIG_TOKEN}')),
   umgebungEltern: umgebung(process.ppid),
   umgebungIrgendwo: fs.readdirSync('/proc').some((p) => /^[0-9]+$/.test(p) && p !== String(process.pid) && umgebung(p)),
   eigeneUmgebung: JSON.stringify(process.env).includes('${UMGEBUNG_TOKEN}'),

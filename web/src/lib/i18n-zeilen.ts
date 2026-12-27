@@ -42,6 +42,7 @@ export const TEXTE_ZEILEN = {
   'detail.legendeGeschaetzt': '„≈“: Zahl des Werks, beim Anbieter nicht einzeln belegt.',
   'antwort.filmSynchronisiert': 'Deutsch synchronisiert',
   'bereich.offen': 'Weitere Anbieter',
+  'bereich.offenAllein': 'Zu sehen bei',
   'kopf.merken': 'Merken',
   'kopf.gemerkt': 'Gemerkt',
   'kopf.kopiert': 'Kopiert',

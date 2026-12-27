@@ -48639,3 +48639,11 @@
   dub: false
   checkedAt: '2026-12-27'
   note: "Amazon-Seite B0FVJQW4CK: alle 4 Folgen geprüft, 24 in der Region gesperrt, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, gti=amzn1.dv.gti.ccb709d2-9069-d846-880a-4aa0f5b9163b, regionsperre=laut Seite nicht mehr im Abo"
+
+- anilistId: -100940009
+  title: "Ray Gunn"
+  platform: netflix
+  url: https://www.netflix.com/title/81756797
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Sichtung bei Netflix am 27.12.2026: deutsche Tonspur vorhanden (gesehen auf Englisch, Deutsch stand zur Wahl)."

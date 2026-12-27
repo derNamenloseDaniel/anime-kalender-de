@@ -14,7 +14,21 @@ export function verstoesse(text) {
     }
   }
   if (wf.permissions?.contents !== 'read') fehler.push('contents muss read sein (kein Push ohne App-Token)')
-  return [...fehler, ...bedienungVerstoesse(wf.jobs ?? {})]
+  return [...fehler, ...skripteVerstoesse(wf.jobs?.detektiv), ...bedienungVerstoesse(wf.jobs ?? {})]
+}
+
+/** Die Messung der fremden Skripte (DD-65) braucht Chromium, läuft vor der Rechnung, und diese liest genau ihre Datei. */
+function skripteVerstoesse(detektiv) {
+  const schritte = detektiv?.steps ?? []
+  const stelle = (stueck) => schritte.findIndex((s) => String(s.run ?? '').includes(stueck))
+  const messung = stelle('tools/seiten-skripte.mjs')
+  const rechnung = stelle('tools/seiten-detektiv.ts')
+  if (messung < 0 || messung > rechnung) return ['skripte: Messung fehlt vor der Rechnung']
+  const fehler = []
+  const datei = /--aus ("\$RUNNER_TEMP\/[\w.-]+")/.exec(schritte[messung].run)?.[1]
+  if (!schritte[rechnung].run.includes(`--skripte ${datei}`)) fehler.push('skripte: Rechnung liest eine andere Datei')
+  if (schritte.find((s) => String(s.uses ?? '').endsWith('/kette-einrichten'))?.with?.playwright !== 'true') fehler.push('skripte: kein Chromium im Job detektiv')
+  return fehler
 }
 
 /** Der Job „Seite bedienen“ und sein Weg ins Sammel-Issue: Reihenfolge, Exit-Weiche, Artefaktpaar. */
@@ -50,6 +64,9 @@ assert.match(verstoesse(echt.replace('      - uses: actions/checkout@v4', '     
 assert.match(verstoesse(echt.replace('contents: read', 'contents: write')).join('\n'), /contents muss read sein/)
 /** Jede Verstümmelung des neuen Jobs muss auffallen. */
 const mutanten = [
+  ['        run: node tools/seiten-skripte.mjs --aus "$RUNNER_TEMP/seiten-skripte.json"', '        run: echo', /Messung fehlt vor der Rechnung/],
+  [' --skripte "$RUNNER_TEMP/seiten-skripte.json"', '', /Rechnung liest eine andere Datei/],
+  ["        with:\n          playwright: 'true'\n", '', /kein Chromium im Job detektiv/],
   ['    needs: bedienung\n', '', /needs: bedienung fehlt/],
   ['    if: ${{ !cancelled() }}\n', '', /läuft nach gescheiterter Bedienung nicht/],
   ['-gt 1 ]', '-gt 0 ]', /Exit-Weiche/],

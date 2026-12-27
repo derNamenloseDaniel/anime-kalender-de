@@ -29,6 +29,7 @@ import { staffelReihe } from './staffel-reihe.ts'
 import { sendungenZuordnen } from './tv-staffelwechsel.ts'
 
 export { staffelReihe }
+import { mitGuideTerminen } from './tv-guide-termine.ts'
 
 /**
  * Folgenlisten je Titel. Ohne `url` ist `seite` eine Wikipedia-Seite; mit `url` stammt die
@@ -508,6 +509,8 @@ function herkunftUndQuellen(
   ausAnhang = false,
 ): { herkunft: string; sources: string[] } {
   const erste = liste[0]!
+  /* Guide-Sendungen werden getrennt gruppiert (`mitGuideTerminen`): Trägt die erste eine `quelle`, tragen alle eine. */
+  if (erste.quelle) return { herkunft: `Automatisch aus dem TV-Guide von Anime2You (${liste.length} Sendungen).`, sources: [...new Set(liste.map((s) => s.quelle!))] }
   const tvde = TVDE_NACH_NAME.get(erste.sender.toLowerCase())
   const teil = ohneNummer ? ` ${ohneNummer} davon ohne Treffer in der Liste, ohne Folgennummer.` : ''
   const quelleName = ausAdn ? 'den Folgentiteln von ADN' : wikiListe?.url ? wikiListe.seite : 'der Episodenliste der Wikipedia'
@@ -561,6 +564,18 @@ function tvReleaseAusGruppe(
 }
 
 export function releasesAusTvProgramm(
+  sendungen: TvSendung[],
+  titles: Map<number, Title>,
+  vorhanden: Release[],
+  wiki: WikiListen = {},
+  nurVollstaendig = false,
+): Release[] {
+  const teil = (guide: boolean): Release[] => releasesEinerQuelle(sendungen.filter((s) => Boolean(s.quelle) === guide), titles, vorhanden, wiki, nurVollstaendig)
+  return einzigeJeSlug(mitGuideTerminen(teil(false), teil(true)))
+}
+
+/** Die Termine aus den Sendungen einer Quellenart (Programmseiten oder TV-Guide). */
+function releasesEinerQuelle(
   sendungen: TvSendung[],
   titles: Map<number, Title>,
   vorhanden: Release[],

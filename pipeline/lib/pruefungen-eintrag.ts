@@ -5,7 +5,7 @@ import { type ListenTitel, type Pruefung } from './pruefungen-hilfen.ts'
 import type { AdnTitelBereiche } from './meldungen-bereiche.ts'
 import type { Urteil } from './staffelsumme.ts'
 
-export function urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe }: {
+export function urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe, staffelnGemessen }: {
   gruppe: Pruefung[]
   eigene: Folgenbereich[]
   p: Pruefung
@@ -19,6 +19,8 @@ export function urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, vert
   notizJeStaffel: Map<number, string>
   id: number
   summe: Urteil | null
+  /** Nur Cartoons bei Disney+ (`cartoon-je-staffel.ts`): unsere Staffeln, die gemessen sind. */
+  staffelnGemessen?: number[]
 }) {
   /*
     **Aus einem Kanal-Titel wird nie ein Nein.** Prime führt eigene Inhalte und Kanal-Abos (ADN, aniverse,
@@ -54,6 +56,7 @@ export function urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, vert
   } else {
     zeilen.push(...urteilsZeilen(gruppe))
   }
+  if (staffelnGemessen?.length && !weg) zeilen.push(`  staffelnGemessen: [${staffelnGemessen.join(', ')}]`)
   // Ortszeit, nicht UTC: Eine Meldung um 00:41 Uhr trug sonst das Datum
   // des Vortags (22.08.2026).
   if (ueberKanal && !weg) zeilen.push(`  kanalMessung: ${neinAusKanal ? 'nein' : 'ja'}`)

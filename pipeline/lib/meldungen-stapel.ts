@@ -10,6 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { istFremd, ladeFremdeMeldungen, type FremdeMeldung } from './netflix-fremde-meldung.ts'
 import { istFehlUmleitung, UMLEITUNG_GILT_AB, zeitUnlesbar } from './netflix-umleitung-meldung.ts'
+import { mitNachgelesenen } from './meldungen-nachlesen.ts'
 import { log, ROOT } from './util.ts'
 
 type Meldung = { id: number; url: string; plattform: string; folge?: string | null; befund?: string; notiz?: string | null; gemeldet_am?: string }
@@ -43,13 +44,22 @@ export function sperreAufPruefungen<T extends Meldung>(pruefungen: T[], sperre: 
   return r
 }
 
+/** Der Text des Briefkastens, wo nötig um schon abgehakte Meldungen ergänzt (`meldungen-nachlesen.ts`); sonst unverändert. */
+async function ergaenzt(roh: string, adresse: string, token: string): Promise<string> {
+  const { pruefungen } = JSON.parse(roh) as { pruefungen: Meldung[] }
+  const alle = await mitNachgelesenen(pruefungen, adresse, token)
+  return alle === pruefungen ? roh : JSON.stringify({ pruefungen: alle })
+}
+
 export async function ladeMeldungen(adresse: string, token: string): Promise<Response> {
   const nachspiel = process.env.MELDUNGEN_ANTWORT
   const antwort = nachspiel ? new Response(readFileSync(nachspiel, 'utf8')) : await fetch(adresse, { headers: { Authorization: `Bearer ${token}` } })
   const sichern = process.env.MELDUNGEN_SICHERN
   const ohneDatei = process.env.MELDUNGEN_OHNE
   if (!antwort.ok) return antwort
-  const text = await antwort.text()
+  const roh = await antwort.text()
+  /* Nachgelesenes steht auch im gesicherten Stapel: Das Eingrenzen spielt denselben Stapel nach. */
+  const text = nachspiel ? roh : await ergaenzt(roh, adresse, token)
   if (sichern) writeFileSync(sichern, text)
   if (!ohneDatei) return new Response(text)
   const ohne = new Set(JSON.parse(readFileSync(ohneDatei, 'utf8')) as number[])

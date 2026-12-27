@@ -26,7 +26,7 @@ export function fremderHost(adresse, eigener) {
   return hostname === eigener || hostname.endsWith(`.${eigener}`) ? undefined : hostname
 }
 
-/** Öffnet eine Adresse; liefert alle Skriptadressen (angefragt oder im Dokument, also auch gesperrte) und den sichtbaren Text. */
+/** Öffnet eine Adresse; liefert alle angefragten Skriptadressen (auch von der Seite selbst gesperrte) und den sichtbaren Text. */
 async function oeffne(kontext, adresse, nachlauf) {
   const seite = await kontext.newPage()
   const skripte = new Set()
@@ -34,10 +34,9 @@ async function oeffne(kontext, adresse, nachlauf) {
   const antwort = await seite.goto(adresse, { waitUntil: 'load', timeout: 45_000 })
   if (!antwort.ok()) throw new Error(`${adresse}: Antwort ${antwort.status()}`)
   await seite.waitForTimeout(nachlauf)
-  const imDokument = await seite.evaluate(() => [...document.scripts].map((e) => e.src).filter(Boolean))
   const text = await seite.evaluate(() => document.body.innerText)
   await seite.close()
-  return { skripte: [...skripte, ...imDokument], text }
+  return { skripte: [...skripte], text }
 }
 
 /** `vorbereiten` bekommt den Browserkontext vor dem ersten Aufruf (der Test legt dort seine Kulisse ein). */

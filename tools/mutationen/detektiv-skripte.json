@@ -21,8 +21,6 @@
   {"name":"data: und blob: zählen","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (protocol !== 'https:' && protocol !== 'http:') return undefined","ersetze":""}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"Unterdomain gilt als fremd","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":" || hostname.endsWith(`.${eigener}`)","ersetze":""}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"fremder Name mit eigenem Ende gilt als eigen","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"hostname.endsWith(`.${eigener}`)","ersetze":"hostname.endsWith(eigener)"}],"tests":["node tools/seiten-skripte.test.mjs"]},
-  {"name":"nur das Dokument","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"skripte: [...skripte, ...imDokument]","ersetze":"skripte: imDokument"}],"tests":["node tools/seiten-skripte.test.mjs"]},
-  {"name":"nur die Anfragen","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"skripte: [...skripte, ...imDokument]","ersetze":"skripte: [...skripte]"}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"jede Anfrage zählt als Skript","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (r.resourceType() === 'script') ","ersetze":""}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"Fehlerantwort zählt als Messung","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (!antwort.ok()) throw","ersetze":"if (false) throw"}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"kein Nachlauf","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"  await seite.waitForTimeout(nachlauf)\n","ersetze":""}],"tests":["node tools/seiten-skripte.test.mjs"]},
@@ -30,6 +28,6 @@
   {"name":"ohne Skript trotzdem gemessen","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (!skripte.length) throw","ersetze":"if (false) throw"}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"ohne Datenschutztext trotzdem gemessen","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (!datenschutz.includes('Datenschutzerklärung')) throw","ersetze":"if (false) throw"}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"letzte statt erste Fundstelle","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (host && !fremde.has(host))","ersetze":"if (host)"}],"tests":["node tools/seiten-skripte.test.mjs"]},
-  {"name":"Text der letzten Seite nur zufällig","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (pfad === DATENSCHUTZ) datenschutz = text","ersetze":"if (pfad === '/x') datenschutz = text"}],"tests":["node tools/seiten-skripte.test.mjs"]},
+  {"name":"Text der ersten statt der Datenschutzseite","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"if (pfad === DATENSCHUTZ) datenschutz = text","ersetze":"datenschutz ||= text"}],"tests":["node tools/seiten-skripte.test.mjs"]},
   {"name":"Absturz statt Grund","aenderungen":[{"datei":"tools/seiten-skripte.mjs","suche":"return { fremde: [], datenschutz: '', fehler: e.message.split('\\n')[0] }","ersetze":"throw e"}],"tests":["node tools/seiten-skripte.test.mjs"]}
 ]

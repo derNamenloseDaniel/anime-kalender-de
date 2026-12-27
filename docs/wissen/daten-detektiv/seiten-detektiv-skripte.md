@@ -4,7 +4,7 @@
 
 **Regel** (`tools/daten-detektiv/regeln-seite-skripte.ts`, täglich): Jeder fremde Host, von dem die Live-Seite ein Skript lädt, steht in `tools/daten-detektiv/fremde-skripte.ts`; zu jedem Eintrag steht `nennung` wörtlich im ausgelieferten Datenschutztext. Funde: Host nicht in der Liste, Eintrag nicht genannt, Messung gescheitert.
 
-**Messung** (`tools/seiten-skripte.mjs`): Chromium öffnet Start, Datenbank, News und Datenschutz live und sammelt angefragte Skripte und die im Dokument. Ein schlichter Abruf mit Browser-Kennung bekam das Skript am 27.12.2026 nicht, der Browser schon. Grenze: Was erst ein Klick lädt (YouTube-Player), fehlt.
+**Messung** (`tools/seiten-skripte.mjs`): Chromium öffnet Start, Datenbank, News und Datenschutz live und sammelt die angefragten Skripte. Ein schlichter Abruf mit Browser-Kennung bekam das Skript am 27.12.2026 nicht, der Browser schon. Grenze: Was erst ein Klick lädt (YouTube-Player), fehlt.
 
 **Neuer Host:** erst den Abschnitt in `web/src/components/Datenschutz.tsx`, dann der Eintrag.
 

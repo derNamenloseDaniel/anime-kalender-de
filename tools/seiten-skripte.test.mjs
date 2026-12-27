@@ -1,6 +1,6 @@
 /**
  * Test für `tools/seiten-skripte.mjs` (DD-65): echter Browser gegen eine Kulisse, jede Anfrage beantwortet `route`, nichts geht ins Netz.
- * Die Kulisse setzt fremde Skripte so ein, wie es am Rand geschieht: im HTML, nachgeladen und von der Seite selbst gesperrt.
+ * Die Kulisse setzt fremde Skripte so ein, wie es am Rand geschieht: im HTML, nachgeladen, verspätet und von der Seite selbst gesperrt.
  */
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
@@ -22,7 +22,9 @@ assert.equal(zeile({ fremde: [] }), 'Fremde Skript-Hosts: keine')
 assert.equal(zeile({ fremde: [{ host: 'a.example' }, { host: 'b.example' }] }), 'Fremde Skript-Hosts: a.example, b.example')
 
 const KOPF = '<script src="/assets/eigen.js"></script>'
-const TEXT = '<h1>Datenschutzerklärung</h1><p>Cloudflare Web Analytics</p>'
+/** Der Text steht wie auf der echten Seite nur in der Ansicht „Datenschutz“. */
+const TEXT = "<p>Kalender</p><script>if (location.hash === '#/datenschutz') document.body.insertAdjacentHTML('beforeend', '<h1>Datenschutzerklärung</h1><p>Cloudflare Web Analytics</p>')</script>"
+const SPAET = "<script>addEventListener('load', () => setTimeout(() => document.body.append(Object.assign(document.createElement('script'), { src: 'https://spaet.example/s.js' })), 100))</script>"
 const EINGESETZT = '<script type="module" src="https://rand.example/beacon.min.js"></script>'
 
 /** Kontext, der jede Adresse aus `html` bedient; Skripte: `rand.example` lädt `kette.example` nach. */
@@ -40,14 +42,15 @@ const kulisse = (html, { status = 200, gesehen = [] } = {}) => async (kontext) =
 
 if (browserDa('seiten-skripte', { executablePath: () => browserPfad() ?? chromium.executablePath() })) {
   const browser = await starteBrowser()
-  const hosts = async (html) => (await messe(browser, { nachlauf: 300, vorbereiten: kulisse(html) })).fremde.map((f) => f.host).sort()
+  const hosts = async (html) => (await messe(browser, { nachlauf: 800, vorbereiten: kulisse(html) })).fremde.map((f) => f.host).sort()
   const grund = async (html, optionen) => (await messeOderFehler(starteBrowser, { nachlauf: 0, vorbereiten: kulisse(html, optionen) })).fehler
   try {
     assert.ok(ADRESSEN.includes(DATENSCHUTZ) && ADRESSEN.includes('/'))
     assert.deepEqual(await hosts(KOPF + TEXT), [], 'nur eigene Skripte')
     assert.deepEqual(await hosts(KOPF + EINGESETZT + TEXT), ['kette.example', 'rand.example'], 'eingesetztes Skript und was es nachlädt')
-    const csp = `<meta http-equiv="Content-Security-Policy" content="script-src 'self'">`
-    assert.deepEqual(await hosts(csp + KOPF + EINGESETZT + TEXT), ['rand.example'], 'gesperrt steht es trotzdem im Dokument')
+    const csp = `<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'">`
+    assert.deepEqual(await hosts(csp + KOPF + EINGESETZT + TEXT), ['rand.example'], 'auch von der Seite gesperrt')
+    assert.deepEqual(await hosts(KOPF + SPAET + TEXT), ['spaet.example'], 'kurz nach dem Laden')
 
     const gesehen = []
     const r = await messe(browser, { nachlauf: 0, vorbereiten: kulisse(KOPF + EINGESETZT + TEXT, { gesehen }) })
@@ -59,7 +62,7 @@ if (browserDa('seiten-skripte', { executablePath: () => browserPfad() ?? chromiu
     assert.match(await grund(KOPF + TEXT, { status: 503 }), /Antwort 503/)
     assert.match(await grund(TEXT), /kein einziges Skript gesehen/)
     assert.match(await grund(`${KOPF}<p>Wartung</p>`), /Datenschutztext nicht gefunden/)
-    assert.equal((await messeOderFehler(async () => { throw new Error('kein Browser\nStapel') })).fehler, 'kein Browser')
+    assert.deepEqual(await messeOderFehler(async () => { throw new Error('kein Browser\nStapel') }), { fremde: [], datenschutz: '', fehler: 'kein Browser' })
     assert.equal(await grund(KOPF + TEXT), undefined)
   } finally {
     await browser.close()

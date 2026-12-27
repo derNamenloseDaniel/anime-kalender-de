@@ -49,6 +49,7 @@ assert.equal(rechne(live(['a.example'], BEIDE)).geprueft, 2)
   assert.deepEqual(r.treffer, [{ schluessel: 'messung', text: 'Live-Seite nicht geprüft: Antwort 503' }])
   assert.equal(r.geprueft, 0)
   const ohne = rechne(undefined)
+  assert.deepEqual([ohne.name, ohne.folge], ['Fremdes Skript ohne Eintrag im Datenschutztext', 'Browser lädt ein fremdes Skript, von dem der Datenschutztext nichts sagt'])
   assert.deepEqual([ohne.id, ohne.treffer.length, ohne.geprueft, ohne.hinweis], ['DD-65', 0, 0, 'nicht gemessen (ohne --skripte)'])
 }
 
@@ -67,7 +68,7 @@ assert.equal(EINSTUFUNG['DD-65']?.empfehlung, 'nein')
 const wurzel = mkdtempSync(join(tmpdir(), 'seiten-skripte-'))
 try {
   assert.equal(ladeLiveSkripte(undefined), undefined)
-  assert.equal(ladeLiveSkripte(join(wurzel, 'fehlt.json'))?.fehler, 'Ergebnisdatei fehlt')
+  assert.deepEqual(ladeLiveSkripte(join(wurzel, 'fehlt.json')), { fremde: [], datenschutz: '', fehler: 'Ergebnisdatei fehlt' })
   mkdirSync(join(wurzel, 'public/data'), { recursive: true })
   writeFileSync(join(wurzel, 'public/data/titles.json'), '[]')
   writeFileSync(join(wurzel, 'public/data/meta.json'), '{"generatedAt":"2026-12-22T00:00:00Z"}')

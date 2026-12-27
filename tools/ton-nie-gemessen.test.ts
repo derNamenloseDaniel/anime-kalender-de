@@ -1,7 +1,6 @@
 /**
  * Deutsch nur angenommen, Seite nie gelesen: `ton-nie-gemessen.ts`, DD-63 (`daten-detektiv/regeln-seite-ungemessen.ts`) und die Prime-Prüfliste
  * (`pruefliste-angenommen.mjs`). Je Grenze ein Fall mit und ohne Fund.
- * Typen der Werkzeuge: `pruefliste-angenommen.d.mts`, `pruefliste-termin-ohne-weg.d.mts`.
  */
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'

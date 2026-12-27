@@ -23,7 +23,7 @@
       2: "2026-08-29"
       3: "2026-08-30"
       20: "2026-09-22"
-  hinweis: "Wiederholung ab 26.09.2026 samstags und sonntags um 21:15. Die TV-Fassung ist geschnitten."
+  hinweis: "Die TV-Fassung ist geschnitten."
   schnitt:
     was:
       - "Mr. Popo ist aus dem Bild entfernt: Szenen mit ihm gekürzt, das Bild herangezoomt oder durch ein Standbild ersetzt."
@@ -35,6 +35,43 @@
     - https://www.anime2you.de/news/1044800/dragon-ball-daima-ab-heute-im-free-tv/
     - https://www.anime2you.de/news/1047175/toggo-plus-dragon-ball-daima-wiederholung/
     - https://www.manime.de/news/rtl-toggo-zensiert-dragon-ball-daima/0064225/
+
+# Dragon Ball DAIMA, Wiederholung im Dezember — Anime2You 1072212 (16.11.2026): „ab dem 7. Dezember 2026 jeweils von Montag bis Freitag um 21:15 Uhr mit deutscher
+# Synchronisation“, „Den Auftakt macht die erste Episode“. TV-Guides: Folge 1–5 in KW 50 (1081768), 6–10 in KW 51 (1084925), 11–15 in KW 52 samt 24. und 25.12. (1088255);
+# das RTL+-Programm (data/tv-programm.json) führt dieselben Tage. Eigener Eintrag, weil ein Handeintrag alle späteren Sichtungen desselben Senders ersetzt.
+- slug: dragon-ball-daima-toggo-plus-2026-12
+  anilistId: 170083
+  search: "Dragon Ball Daima"
+  platform: tv
+  sender: TOGGO plus
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2026-12-07"
+    time: "21:15"
+    episodeCount: 20
+    wochentage: [1, 2, 3, 4, 5]
+    observed:
+      1: "2026-12-07"
+      2: "2026-12-08"
+      3: "2026-12-09"
+      4: "2026-12-10"
+      5: "2026-12-11"
+      6: "2026-12-14"
+      7: "2026-12-15"
+      8: "2026-12-16"
+      9: "2026-12-17"
+      10: "2026-12-18"
+      11: "2026-12-21"
+      12: "2026-12-22"
+      13: "2026-12-23"
+      14: "2026-12-24"
+      15: "2026-12-25"
+  hinweis: "Wiederholung, montags bis freitags."
+  sources:
+    - https://www.anime2you.de/news/1072212/
+    - https://www.anime2you.de/news/1081768/
+    - https://www.anime2you.de/news/1084925/
+    - https://www.anime2you.de/news/1088255/
 
 # YAIBA: Samurai Legend — Anime2You, 09.10.2026: ab 5. November 2026 „jeweils von Montag bis Freitag
 # um 18:25 Uhr" auf ProSieben MAXX, deutsche Synchronfassung, erste Staffel 24 Folgen, danach auf Joyn.
@@ -57,7 +94,9 @@
     # (Joyn führt nur 1-6); Beleg tvspielfilm.de, Sendersicht ProSieben MAXX. tv.de sperrt die Runner.
     # 17.11.2026: 17:30-20:15 „ran Fußball: U21 Kroatien - Deutschland“, keine Folge (tv.de-Tagesseite, lokal
     # abgerufen 13.11.); die Folgentitel dort stellen Folge 7 auf den 16.11., Folge 8 auf den 18.11.
-    skipDates: ["2026-11-13", "2026-11-17"]
+    # 27.11.2026: „Aufgrund von Sportübertragungen entfällt der Anime-Block am Freitagnachmittag“ (TV-Guide KW 48, 1075001); Folge 14 lief am 26.11., 15 am 30.11.
+    # (1078367), 24 als Finale am 11.12. (1081768).
+    skipDates: ["2026-11-13", "2026-11-17", "2026-11-27"]
     # Sendeplan Mo–Fr (Anime2You 1059480) mit den belegten Pausen: jeder Folgentag steht fest, auch das Finale (24 Folgen).
     sendeplanBelegt: true
   # Das Belegdatum (Joyn führt die Serie seit 05.11.2026) steht bei den Quellen, nicht im Hinweis.
@@ -70,6 +109,8 @@
   sources:
     - https://www.anime2you.de/news/1059480/yaiba-samurai-legend-prosieben-maxx-termin/
     - https://www.anime2you.de/news/1059541/
+    - https://www.anime2you.de/news/1075001/
+    - https://www.anime2you.de/news/1081768/
     - https://www.tvspielfilm.de/tv-programm/sendungen/?filter=1&order=time&date=2026-11-13
     - https://www.tv.de/sender/prosieben-maxx/17.11.2026/
 
@@ -78,7 +119,10 @@
 # Whole-Cake-Island-Arc (783–877) = 98 Folgen. Nicht aufgenommen: die neun „Characters Log"-Specials ab 29.10.
 # (nur Originalton mit Untertiteln) und die Folgen ab 1123 im Frühjahr 2027 (kein Termin). Ein Termin von Hand
 # ersetzt den automatisch aus tv.de gebildeten Eintrag desselben Senders; die Sendungen hängt der Bau wieder an.
-# Das Ende (98 Sendetage) ist gerechnet und kennt keine Feiertagspausen.
+# Rhythmus nachgeprüft am 27.12.2026 (N156) an den TV-Guides KW 45 bis 52 (1066723, 1069143, 1072136, 1075001, 1078367, 1081768, 1084925, 1088255):
+# bis 11.12. eine Folge je Tag (799 am 07.12., 803 am 11.12.), „ProSieben MAXX zeigt ab Montag jeweils zwei Episoden von »One Piece« ab 18:30 Uhr“ (1084925):
+# 804/805 am 14.12., 812/813 am 18.12., 814/815 am 21.12., 818/819 am 23.12. Kein Anime-Block am 27.11. (Sport), 24.12. und 25.12. (Filme); 31.12. Filme bis nach
+# 20:15 (1079536), 01.01. Kochshow (1087072). Gesehen ist bis Folge 819; die Tage danach rechnen mit zwei Folgen je Werktag und bleiben geschätzt.
 - slug: one-piece-whole-cake-island-prosieben-maxx
   anilistId: 21
   search: "One Piece"
@@ -88,14 +132,100 @@
   schedule:
     firstEpisodeDate: "2026-11-05"
     firstEpisodeNumber: 780
-    time: "18:50"
+    # Uhrzeiten nur für gesehene Folgen; die gerechneten ab 820 haben keine, der Blockbeginn steht im Hinweis.
     episodeCount: 98
     wochentage: [1, 2, 3, 4, 5]
+    folgenJeSendetag: 2
     # 13.11. und 17.11.2026: Fußball statt One Piece (siehe Yaiba); tv.de stellt 786 auf den 16.11., 787 auf den 18.11.
-    skipDates: ["2026-11-13", "2026-11-17"]
-  hinweis: "Wiederholung der Folgen 780 bis 877; die Characters-Log-Specials laufen nur im Originalton mit Untertiteln."
+    skipDates: ["2026-11-13", "2026-11-17", "2026-11-27", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]
+    zeiten:
+      780: "18:50"
+      781: "18:50"
+      782: "18:50"
+      783: "18:50"
+      784: "18:50"
+      785: "18:50"
+      786: "18:50"
+      787: "18:50"
+      788: "18:50"
+      789: "18:50"
+      790: "18:50"
+      791: "18:50"
+      792: "18:50"
+      793: "18:50"
+      794: "18:50"
+      795: "18:50"
+      796: "18:50"
+      797: "18:50"
+      798: "18:50"
+      799: "18:50"
+      800: "18:50"
+      801: "18:50"
+      802: "18:50"
+      803: "18:50"
+      804: "18:30"
+      805: "18:55"
+      806: "18:30"
+      807: "18:55"
+      808: "18:30"
+      809: "18:55"
+      810: "18:30"
+      811: "18:55"
+      812: "18:30"
+      813: "18:55"
+      814: "18:30"
+      815: "18:55"
+      816: "18:30"
+      817: "19:00"
+      818: "18:30"
+      819: "18:55"
+    observed:
+      780: "2026-11-05"
+      781: "2026-11-06"
+      782: "2026-11-09"
+      783: "2026-11-10"
+      784: "2026-11-11"
+      785: "2026-11-12"
+      786: "2026-11-16"
+      787: "2026-11-18"
+      788: "2026-11-19"
+      789: "2026-11-20"
+      790: "2026-11-23"
+      791: "2026-11-24"
+      792: "2026-11-25"
+      793: "2026-11-26"
+      794: "2026-11-30"
+      795: "2026-12-01"
+      796: "2026-12-02"
+      797: "2026-12-03"
+      798: "2026-12-04"
+      799: "2026-12-07"
+      800: "2026-12-08"
+      801: "2026-12-09"
+      802: "2026-12-10"
+      803: "2026-12-11"
+      804: "2026-12-14"
+      805: "2026-12-14"
+      806: "2026-12-15"
+      807: "2026-12-15"
+      808: "2026-12-16"
+      809: "2026-12-16"
+      810: "2026-12-17"
+      811: "2026-12-17"
+      812: "2026-12-18"
+      813: "2026-12-18"
+      814: "2026-12-21"
+      815: "2026-12-21"
+      816: "2026-12-22"
+      817: "2026-12-22"
+      818: "2026-12-23"
+      819: "2026-12-23"
+  hinweis: "Wiederholung der Folgen 780 bis 877, seit 14. Dezember zwei am Stück ab 18:30 Uhr."
   sources:
     - https://www.anime2you.de/news/1059541/
+    - https://www.anime2you.de/news/1081768/
+    - https://www.anime2you.de/news/1084925/
+    - https://www.anime2you.de/news/1088255/
     - https://www.tvspielfilm.de/tv-programm/sendungen/?filter=1&order=time&date=2026-11-13
     - https://www.tv.de/sender/prosieben-maxx/17.11.2026/
 

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useEscape } from '../../lib/escape.ts'
 import { sichtbareBreite } from '../../lib/sichtbare-breite.ts'
+import { useVerlaufEintrag } from '../../lib/use-verlauf-eintrag.ts'
 
 /**
  * Eine schwebende Karte an einem Auslöser: beim Zeigen (`zeigen`), per Klick (`klick`) oder beides.
@@ -11,8 +12,9 @@ import { sichtbareBreite } from '../../lib/sichtbare-breite.ts'
  * schließt sie beim Verlassen erst nach einer kurzen Frist — lang genug, um mit der Maus vom
  * Auslöser in die Karte zu wechseln. Per Portal am `body`, damit kein `overflow` sie abschneidet.
  */
-export function Schwebe({ inhalt, children, art = 'zeigen', breite = 320, className = '', label }: SchwebeProps) {
-  const { anker, karte, id, offen, fest, pos, betreten, verlassen, umschalten, schliessen, setOffen } = useSchwebe(art)
+export function Schwebe({ inhalt, children, art = 'zeigen', breite = 320, className = '', label, verlauf = false }: SchwebeProps) {
+  const { anker, karte, id, offen, fest, pos, betreten, verlassen, umschalten, schliessen, setOffen } = useSchwebe(art, verlauf)
+  useVerlaufEintrag(verlauf && offen, schliessen)
 
   return (
     <span
@@ -38,6 +40,7 @@ export function Schwebe({ inhalt, children, art = 'zeigen', breite = 320, classN
           betreten={betreten}
           verlassen={verlassen}
           schliessen={schliessen}
+          schleier={verlauf}
         >
           {inhalt}
         </SchwebeKarte>
@@ -54,6 +57,8 @@ interface SchwebeProps {
   className?: string
   /** Name der Karte für Vorlesende. */
   label?: string
+  /** Ein Menü (nur `klick`): „Zurück“ schließt es, und Tippen daneben schließt nur, statt zu treffen, was darunter liegt. */
+  verlauf?: boolean
 }
 
 interface KartenPos {
@@ -63,7 +68,7 @@ interface KartenPos {
 }
 
 /** Zustand, Fristen und Ereignisse der Schwebe; Hook-Reihenfolge gehört zur Komponente. */
-function useSchwebe(art: NonNullable<SchwebeProps['art']>) {
+function useSchwebe(art: NonNullable<SchwebeProps['art']>, schleier: boolean) {
   const [offen, setOffen] = useState(false)
   const [fest, setFest] = useState(false)
   const anker = useRef<HTMLSpanElement>(null)
@@ -79,7 +84,7 @@ function useSchwebe(art: NonNullable<SchwebeProps['art']>) {
     setFest(false)
     setOffen(false)
   }
-  useSchliessen(offen, anker, karte, stumm, schliessen)
+  useSchliessen(offen, anker, karte, stumm, schliessen, schleier)
 
   /* Per Klick geöffnet, bekommt die Karte den Fokus: Sie hängt am Ende des `body`, mit Tab käme man nie hinein. */
   useEffect(() => {
@@ -118,11 +123,15 @@ interface SchwebeKarteProps {
   betreten: () => void
   verlassen: () => void
   schliessen: () => void
+  schleier: boolean
 }
 
 /** Die Karte selbst, per Portal am `body`. */
-function SchwebeKarte({ children, karte, id, art, label, breite, pos, betreten, verlassen, schliessen }: SchwebeKarteProps) {
+function SchwebeKarte({ children, karte, id, art, label, breite, pos, betreten, verlassen, schliessen, schleier }: SchwebeKarteProps) {
   return createPortal(
+    <>
+    {/* Sein Klick kommt durch das Portal am Auslöser an und schaltet dort zu. */}
+    {schleier && <div aria-hidden="true" className="fixed inset-0 z-40" />}
     <div
       ref={karte}
       id={id}
@@ -139,7 +148,8 @@ function SchwebeKarte({ children, karte, id, art, label, breite, pos, betreten, 
       className="fixed z-50 overflow-y-auto overscroll-contain rounded-2xl border border-ak-rand bg-ak-flaeche p-2 text-ak-text shadow-[0_18px_40px_rgba(0,0,0,.45)]"
     >
       {children}
-    </div>,
+    </div>
+    </>,
     document.body,
   )
 }
@@ -184,6 +194,7 @@ function useSchliessen(
   karte: React.RefObject<HTMLDivElement | null>,
   stumm: React.RefObject<boolean>,
   schliessen: () => void,
+  schleier: boolean,
 ) {
   const zu = useRef(schliessen)
   zu.current = schliessen
@@ -195,13 +206,14 @@ function useSchliessen(
     }
     /* Die Karte steht `fixed` — rollt die Seite, gehört sie nicht mehr zu ihrem Auslöser. */
     const rollen = (e: Event) => !karte.current?.contains(e.target as Node) && zu.current()
-    document.addEventListener('mousedown', draussen)
+    /* Mit Schleier schließt erst der Klick: Nimmt schon das Drücken ihn weg, landen Loslassen und Klick bei dem, was darunter liegt. */
+    if (!schleier) document.addEventListener('mousedown', draussen)
     window.addEventListener('scroll', rollen, true)
     return () => {
       document.removeEventListener('mousedown', draussen)
       window.removeEventListener('scroll', rollen, true)
     }
-  }, [offen, anker, karte, stumm])
+  }, [offen, anker, karte, stumm, schleier])
   useEscape(offen, () => {
     zu.current()
     const knopf = anker.current?.querySelector<HTMLElement>('button')

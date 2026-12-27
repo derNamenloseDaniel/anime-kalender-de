@@ -2,15 +2,30 @@ import { useEffect, useRef } from 'react'
 
 /** Browser-Teile, die der Verlaufseintrag braucht (für Tests ersetzbar). */
 export interface VerlaufUmgebung {
-  history: Pick<History, 'state' | 'pushState' | 'replaceState' | 'back'>
+  history: Pick<History, 'state' | 'pushState' | 'replaceState' | 'back'> & Partial<Pick<History, 'scrollRestoration'>>
   location: Pick<Location, 'href'>
   addEventListener: (art: 'popstate', f: () => void) => void
   removeEventListener: (art: 'popstate', f: () => void) => void
 }
 
 let zaehler = 0
-/** Das offene Fenster: seine Marke und, sobald etwas gewählt wurde, die Adresse damit. */
-let fenster: { marke: number; adresse?: string } | undefined
+/** Das offene Fenster: seine Marke, die Adresse mit der Wahl darin und ob sein Eintrag gerade weggenommen wird (`nachFensterZu`). */
+let fenster: { marke: number; adresse?: string; geht?: boolean } | undefined
+
+/**
+ * Zurück vom Fenster lässt die Seite stehen, wo sie ist. Sonst stellt der Browser die Rollstelle vom Öffnen her: Wer bei offenem Menü
+ * weiterrollt (es schließt dabei), spränge zurück (27.12.2026). Gilt, bis der Eintrag unter dem Fenster wieder erreicht ist.
+ */
+function rollstelleHalten(marke: number, umg: VerlaufUmgebung): void {
+  const vorher = umg.history.scrollRestoration
+  umg.history.scrollRestoration = 'manual'
+  const angekommen = () => {
+    if (umg.history.state?.vorFenster !== marke) return
+    umg.removeEventListener('popstate', angekommen)
+    umg.history.scrollRestoration = vorher ?? 'auto'
+  }
+  umg.addEventListener('popstate', angekommen)
+}
 
 /**
  * Legt den Verlaufseintrag eines offenen Fensters an und gibt die Rücknahme zurück.
@@ -25,6 +40,7 @@ export function oeffneVerlaufEintrag(schliessen: () => void, umg: VerlaufUmgebun
   const marke = ++zaehler
   const vorher = umg.location.href
   umg.history.replaceState({ ...umg.history.state, vorFenster: marke }, '')
+  rollstelleHalten(marke, umg)
   umg.history.pushState({ filter: 1 }, '')
   fenster = { marke }
   const zurueck = () => {
@@ -33,11 +49,29 @@ export function oeffneVerlaufEintrag(schliessen: () => void, umg: VerlaufUmgebun
   umg.addEventListener('popstate', zurueck)
   return () => {
     umg.removeEventListener('popstate', zurueck)
+    /* Ist der Schritt zurück schon unterwegs, ginge ein zweiter über die Seite hinaus. */
+    const geht = fenster?.marke === marke && fenster.geht
     fenster = undefined
-    if (!umg.history.state?.filter) return
+    if (geht || !umg.history.state?.filter) return
     if (umg.location.href === vorher) umg.history.back()
     else umg.history.replaceState(null, '')
   }
+}
+
+/**
+ * Führt aus dem Fenster weg (Reiter wechseln, ein weiteres Fenster öffnen, neu laden): erst seinen Eintrag wegnehmen, dann handeln. Sonst bliebe
+ * er als Schritt im Verlauf, der nichts tut. Ohne offenes Fenster sofort.
+ */
+export function nachFensterZu(aktion: () => void, umg: VerlaufUmgebung = window): void {
+  if (!fenster || !umg.history.state?.filter) return aktion()
+  if (fenster.geht) return
+  fenster.geht = true
+  const weiter = () => {
+    umg.removeEventListener('popstate', weiter)
+    aktion()
+  }
+  umg.addEventListener('popstate', weiter)
+  umg.history.back()
 }
 
 /**

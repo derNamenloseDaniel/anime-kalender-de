@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto'
 import { aussagenAusAnime2You } from './aussagen-anime2you.ts'
 import { alsAusserhalb, discTvBestand, type BestandRelease, type Ergebnis } from './aussagen-abgleich.ts'
 import { ausschlussFuer, type Ausserhalb } from './ausserhalb-umfang.ts'
+import { bleibtBisZumTermin } from './aufbewahrung.ts'
 import { zaehle, type Aussage, type Verwerfungen } from './aussagen.ts'
 
 /** Die einzigen Dateien, die der Lauf schreibt. Alles andere verweigert `schreibeNurVorschlag`. */
@@ -132,10 +133,10 @@ export function fuehreZusammen(alt: Vorschlag[], gelesen: Ergebnis[], heute: str
   return { liste: [...nachId.values()], neu, geaendert }
 }
 
-/** Vorschläge, deren Artikel länger als `BEHALTEN_TAGE` zurückliegt, fallen aus dem Protokoll. */
+/** Vorschläge, deren Artikel länger als `BEHALTEN_TAGE` zurückliegt, fallen aus dem Protokoll, außer ihr Tag kommt noch (`bleibtBisZumTermin`). */
 export function beschneide(liste: Vorschlag[], heute: string): Vorschlag[] {
   const grenze = new Date(Date.parse(heute) - BEHALTEN_TAGE * 86_400_000).toISOString().slice(0, 10)
-  return liste.filter((v) => v.ergebnis.quelle.veroeffentlicht >= grenze)
+  return liste.filter((v) => v.ergebnis.quelle.veroeffentlicht >= grenze || bleibtBisZumTermin(v.ergebnis.quelle.veroeffentlicht, v.ergebnis.datum, heute))
 }
 
 /** ISO-Zeitpunkt, ab dem der nächste Lauf liest: der Stand, sonst `ERSTER_LAUF_TAGE` zurück. */

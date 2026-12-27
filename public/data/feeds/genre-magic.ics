@@ -13,7 +13,7 @@ X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:das-wandelnde-schloss-prosieben-fun-2026-12@2026-12-22@anime-kalender-d
  e
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Das wandelnde Schloss (neu bei Prime Video)
@@ -25,7 +25,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kikis-kleiner-lieferservice-prosieben-fun-2026-12@2026-12-22@anime-kale
  nder-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Kikis kleiner Lieferservice (neu bei Prime Video)
@@ -36,7 +36,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2026-12-23@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20261223T151500Z
 DTEND:20261223T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 9/≈24
@@ -47,7 +47,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2026-12-23@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
@@ -58,7 +58,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GDKHZEP21@2026-12-24@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20261224T170000Z
 DTEND:20261224T173000Z
 SUMMARY:The Iceblade Sorcerer Shall Rule the World II – Folge 9/12
@@ -68,7 +68,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:last-boss-s2-crunchyroll@2026-12-26@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20261226T143000Z
 DTEND:20261226T150000Z
 SUMMARY:A Wild Last Boss Appeared! – Staffel 2 – Folge 11/12
@@ -78,7 +78,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2026-12-26@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20261226T160000Z
 DTEND:20261226T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 8/13
@@ -87,8 +87,30 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nD
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2026-12-28@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20261228T155000Z
+DTEND:20261228T162000Z
+SUMMARY:Black Clover – Folge 155/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nDetails: https://anime-kalender.de/t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2026-12-29@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20261229T155000Z
+DTEND:20261229T162000Z
+SUMMARY:Black Clover – Folge 156/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:cr-GT00383994@2026-12-30@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20261230T151500Z
 DTEND:20261230T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 10/≈24
@@ -100,8 +122,20 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2026-12-30@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20261230T155000Z
+DTEND:20261230T162000Z
+SUMMARY:Black Clover – Folge 157/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:auto-202282-disneyplus@2026-12-30@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
@@ -113,7 +147,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kikis-kleiner-lieferservice-prosieben-maxx-2026-12-31@2026-12-31@anime-
  kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20261231T063000Z
 DTEND:20261231T070000Z
 SUMMARY:Kikis kleiner Lieferservice
@@ -123,7 +157,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-2890-tv-prosieben-maxx@2026-12-31@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20261231T082500Z
 DTEND:20261231T085500Z
 SUMMARY:Ponyo: Das große Abenteuer am Meer
@@ -133,7 +167,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GDKHZEP21@2026-12-31@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20261231T170000Z
 DTEND:20261231T173000Z
 SUMMARY:The Iceblade Sorcerer Shall Rule the World II – Folge 10/12
@@ -146,7 +180,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:mary-und-die-blume-der-hexen-prosieben-maxx-2026-12-31@2026-12-31@anime
  -kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20261231T171500Z
 DTEND:20261231T174500Z
 SUMMARY:Mary und die Blume der Hexen
@@ -156,7 +190,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:last-boss-s2-crunchyroll@2027-01-02@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270102T143000Z
 DTEND:20270102T150000Z
 SUMMARY:A Wild Last Boss Appeared! – Staffel 2 – Folge 12/12
@@ -168,7 +202,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-02@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270102T160000Z
 DTEND:20270102T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 9/13
@@ -179,8 +213,32 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-04@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270104T155000Z
+DTEND:20270104T162000Z
+SUMMARY:Black Clover – Folge 158/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-05@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270105T155000Z
+DTEND:20270105T162000Z
+SUMMARY:Black Clover – Folge 159/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:cr-GT00383994@2027-01-06@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270106T151500Z
 DTEND:20270106T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 11/≈24
@@ -192,8 +250,20 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-06@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270106T155000Z
+DTEND:20270106T162000Z
+SUMMARY:Black Clover – Folge 160/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-06@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
@@ -203,8 +273,20 @@ DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-07@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270107T155000Z
+DTEND:20270107T162000Z
+SUMMARY:Black Clover – Folge 161/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:cr-GDKHZEP21@2027-01-07@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270107T170000Z
 DTEND:20270107T173000Z
 SUMMARY:The Iceblade Sorcerer Shall Rule the World II – Folge 11/12
@@ -215,8 +297,30 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-08@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270108T155000Z
+DTEND:20270108T162000Z
+SUMMARY:Black Clover – Folge 162/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:elainas-reise-prosieben-maxx@2027-01-08#10@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270108T210500Z
+DTEND:20270108T213500Z
+SUMMARY:Wandering Witch: The Journey of Elaina – Folge 10–12/12
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nDetails: https://anime-kalender.de/t/10891/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:virgin-road-vol2@2027-01-08@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Virgin Road – Vol. 2 (Disc)
@@ -226,7 +330,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-09@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270109T160000Z
 DTEND:20270109T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 10/13
@@ -237,8 +341,32 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-11@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270111T155000Z
+DTEND:20270111T162000Z
+SUMMARY:Black Clover – Folge 163/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-12@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270112T155000Z
+DTEND:20270112T162000Z
+SUMMARY:Black Clover – Folge 164/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:cr-GT00383994@2027-01-13@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270113T151500Z
 DTEND:20270113T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 12/≈24
@@ -250,8 +378,20 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-13@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270113T155000Z
+DTEND:20270113T162000Z
+SUMMARY:Black Clover – Folge 165/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-13@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
@@ -261,8 +401,20 @@ DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-14@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270114T155000Z
+DTEND:20270114T162000Z
+SUMMARY:Black Clover – Folge 166/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:cr-GDKHZEP21@2027-01-14@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270114T170000Z
 DTEND:20270114T173000Z
 SUMMARY:The Iceblade Sorcerer Shall Rule the World II – Folge 12/12
@@ -273,8 +425,20 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-15@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270115T155000Z
+DTEND:20270115T162000Z
+SUMMARY:Black Clover – Folge 167/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:sailor-moon-super-s-2026-12-04@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Sailor Moon Super S (Disc)
@@ -287,7 +451,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:shield-hero-s4-vol2@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:The Rising of the Shield Hero – Staffel 4 – Vol. 2 (Disc)
@@ -299,7 +463,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:re-zero-s3-vol3@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Re:ZERO – Staffel 3 – Vol. 3 (Disc)
@@ -311,7 +475,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:strike-witches-s2-vol2@2027-01-15@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Strike Witches (Staffel 2) – Vol. 2 (Disc)
@@ -321,7 +485,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-16@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270116T160000Z
 DTEND:20270116T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 11/13
@@ -332,8 +496,32 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nG
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-18@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270118T155000Z
+DTEND:20270118T162000Z
+SUMMARY:Black Clover – Folge 168/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-19@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270119T155000Z
+DTEND:20270119T162000Z
+SUMMARY:Black Clover – Folge 169/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:cr-GT00383994@2027-01-20@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270120T151500Z
 DTEND:20270120T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 13/≈24
@@ -345,8 +533,20 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:black-clover-s4-prosieben-maxx@2027-01-20@anime-kalender-de
+DTSTAMP:20261227T113630Z
+DTSTART:20270120T155000Z
+DTEND:20270120T162000Z
+SUMMARY:Black Clover – Folge 170/170
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
+ \nGeschätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhyth
+ mus oder Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/
+ t/8368/
+CATEGORIES:ProSieben MAXX
+END:VEVENT
+BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-20@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
@@ -357,7 +557,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-23@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270123T160000Z
 DTEND:20270123T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 12/13
@@ -369,7 +569,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-143103-kino@2027-01-26@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Witch on the Holy Night
@@ -379,7 +579,7 @@ CATEGORIES:Kino
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-01-27@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270127T151500Z
 DTEND:20270127T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 14/≈24
@@ -392,7 +592,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-27@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
@@ -403,7 +603,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-171019-disc@2027-01-28@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Isekai Onsen Paradise (Disc)
@@ -413,7 +613,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:virgin-road-vol3@2027-01-29@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Virgin Road – Vol. 3 (Disc)
@@ -423,7 +623,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:loner-life-vol2@2027-01-29@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Loner Life in Another World – Vol. 2 (Disc)
@@ -434,7 +634,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:black-clover-s2-crunchyroll-synchro@2027-01-30@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270130T160000Z
 DTEND:20270130T163000Z
 SUMMARY:Black Clover – Staffel 2 – Folge 13/13
@@ -446,7 +646,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-03@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270203T151500Z
 DTEND:20270203T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 15/≈24
@@ -459,7 +659,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-02-03@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
@@ -470,7 +670,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:mushoku-tensei-s1-gesamtausgabe@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Mushoku Tensei: Jobless Reincarnation – Staffel 1 (Gesamtausgabe)
@@ -481,7 +681,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:bofuri-s2-gesamtausgabe@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:BOFURI – Staffel 2 (Gesamtausgabe) (Disc)
@@ -491,7 +691,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:7th-prince-s2-box@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:I Was Reincarnated as the 7th Prince – Staffel 2 (Disc)
@@ -502,7 +702,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-112609-disc@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Elainas Reise (Disc)
@@ -513,7 +713,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-151801-disc-2027-02-05@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Mashle: Magic and Muscles (Disc)
@@ -523,7 +723,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-178869-disc-2027-02-05@2027-02-05@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Clevatess – Vol. 2 (Disc)
@@ -534,7 +734,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-10@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270210T151500Z
 DTEND:20270210T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 16/≈24
@@ -547,7 +747,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-02-10@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
@@ -558,7 +758,7 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-17@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270217T151500Z
 DTEND:20270217T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 17/≈24
@@ -571,7 +771,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:sailor-moon-sailor-stars-2027-01-15@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Sailor Moon Sailor Stars (Disc)
@@ -584,7 +784,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:tsukimichi-s1-gesamtausgabe@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:TSUKIMICHI: Moonlit Fantasy – Staffel 1 (Gesamtausgabe) (Disc)
@@ -594,7 +794,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-170577-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Campfire Cooking in Another World with My Absurd Skill: Staffel 2 (
@@ -606,7 +806,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-128715-disc-2027-02-19@2027-02-19@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Sacrificial Princess and the King of Beasts (Disc)
@@ -617,7 +817,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-24@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270224T151500Z
 DTEND:20270224T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 18/≈24
@@ -630,7 +830,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-03@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270303T151500Z
 DTEND:20270303T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 19/≈24
@@ -643,7 +843,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-186794-disc-2027-03-05@2027-03-05@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:My Status as an Assassin Obviously Exceeds the Hero’s (Disc)
@@ -654,7 +854,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-176298-disc-2027-03-05@2027-03-05@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Tales of Wedding Rings: Staffel 2 (Disc)
@@ -665,7 +865,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-10@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270310T151500Z
 DTEND:20270310T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 20/≈24
@@ -678,7 +878,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-17@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270317T151500Z
 DTEND:20270317T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 21/≈24
@@ -691,7 +891,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-24@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270324T151500Z
 DTEND:20270324T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 22/≈24
@@ -704,7 +904,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-31@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270331T141500Z
 DTEND:20270331T144500Z
 SUMMARY:Magic Knight Rayearth – Folge 23/≈24
@@ -717,7 +917,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-04-07@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART:20270407T141500Z
 DTEND:20270407T144500Z
 SUMMARY:Magic Knight Rayearth – Folge 24/≈24
@@ -730,7 +930,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:jujutsu-kaisen-2027-05-07@2027-05-07@anime-kalender-de
-DTSTAMP:20261227T101125Z
+DTSTAMP:20261227T113630Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Jujutsu Kaisen (Disc)

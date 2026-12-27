@@ -149,7 +149,7 @@ function archiviereSerie(showId: number, videos: AdnVideo[]): boolean {
   const wechsel = wechselAufVde(alt, videos, ladeVdeHistorie()[String(showId)])
   const sprung = wechsel ? merkeWechsel(showId, wechsel, ROOT) : []
   if (sprung.length) {
-    warn(`ADN ${showId}: Sprung auf vde — ${sprung.length} Folgen als ungeklärt geführt (${UNGEKLAERT_DATEI}), bitte prüfen.`)
+    warn(`ADN ${showId}: Sprung auf vde — ${sprung.length} Folgen als ungeklärt geführt (${UNGEKLAERT_DATEI}). Belegt eine zweite Quelle oder der Player den Ton, die Videokennungen dort unter „freigegeben“ eintragen.`)
     process.exitCode = 1
   }
   return true

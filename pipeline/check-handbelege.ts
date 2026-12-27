@@ -67,6 +67,7 @@ import { ueberholteNeins } from './bau/11-7-wege-aus-terminen.ts'
 import { todayIso } from '../shared/time.ts'
 import { mitZurueckgestellten } from './lib/quarantaene.ts'
 import { artikelMarkeFehler } from './lib/nur-artikel.ts'
+import { nurAusAdnSprung, sprungMeldungen } from './lib/handbeleg-adn-sprung.ts'
 
 /*
   Seit dem 11.10.2026 verteilt `bau/cartoon-wege.ts` einen Cartoon-Weg auf Staffeln (ein Weg je Staffel, gleiche Adresse).
@@ -88,8 +89,8 @@ const belege = loadDubChecks()
  * Verweis bereits zusammen, und genau diese Zusammenfuehrung soll unten geprueft
  * werden. Wer das Ergebnis gegen sich selbst prueft, prueft nichts.
  */
-const rohBelege = ((yaml.load(readFileSync(resolve(ROOT, 'data/dub-confirmed.yaml'), 'utf8')) ??
-  []) as {
+const nurSprung = nurAusAdnSprung()
+const alleZeilen = (yaml.load(readFileSync(resolve(ROOT, 'data/dub-confirmed.yaml'), 'utf8')) ?? []) as {
   anilistId?: number
   platform?: string
   checkedAt?: string
@@ -99,7 +100,24 @@ const rohBelege = ((yaml.load(readFileSync(resolve(ROOT, 'data/dub-confirmed.yam
   dub?: boolean
   available?: boolean
   note?: string
-}[]).filter((b) => !istEinzelneBrowserTotmeldung(b)) // wie `ladeHandbelege`: zählt nicht, kann also keinen Beleg verschlucken (Bakugan, 18.11.2026)
+}[]
+const rohBelege = alleZeilen.filter((b) => !istEinzelneBrowserTotmeldung(b) && !nurSprung(b)) // wie `ladeHandbelege`: zählt nicht, kann also keinen Beleg verschlucken (Bakugan, 18.11.2026)
+
+/*
+  Ein ADN-Ja, das nur ADNs Schnittstelle nach einem `vde`-Sprung wiederholt (Tougen Anki Staffel 2 und Dorohedoro Staffel 1, 07.12.2026; der Player bot nur
+  Japanisch). Der Bau überliest es. Von Hand geschrieben bricht es ab; eine Meldung der Erweiterung ist nur ein Hinweis, die Automatik schreibt sie.
+*/
+{
+  const { vonHand, gemeldet } = sprungMeldungen(alleZeilen as DubCheck[], nurSprung)
+  if (gemeldet.length) console.log(`  ⚠ WARNUNG Handbelege: ${gemeldet.length} ADN-Meldung(en) zählen nicht, ihr Ton stammt nur aus ADNs nachträglicher Umstellung: ${gemeldet.join('; ')}`)
+  if (vonHand.length) {
+    warn(`Abbruch: ${vonHand.length} ADN-Handbeleg(e) stützen „deutsch“ allein auf ADNs nachträgliche Umstellung (data/adn-ungeklaert.json): ${vonHand.join('; ')}`)
+    warn('   Nötig ist der Ton im Player („Player“ in der note) oder eine zweite Quelle (zweiteQuelle), nicht die ADN-Schnittstelle.')
+    console.log(`VERSTÖSSE: ${vonHand.length}`)
+    process.exit(1)
+  }
+  log('✓ Kein ADN-Handbeleg stützt „deutsch“ allein auf eine nachträgliche Umstellung bei ADN.')
+}
 
 /** Alle Belege eines Verweises zusammen — ein Verweis, nicht ein Eintrag. */
 const jeVerweis = new Map<string, typeof belege>()

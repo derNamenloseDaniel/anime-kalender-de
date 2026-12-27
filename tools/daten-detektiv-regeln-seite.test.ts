@@ -183,7 +183,7 @@ const bestand = (b: Partial<Bestand>): Bestand => ({ ...leer, heute: HEUTE, jetz
 {
   const ids = regelnSeite(bestand({})).map((r) => r.id)
   assert.deepEqual(ids.slice(0, 6), ['DD-27', 'DD-28', 'DD-29', 'DD-30', 'DD-31', 'DD-32'], 'tools/daten-detektiv/seiten-liste.ts: die ersten sechs Regeln, in dieser Reihenfolge')
-  assert.deepEqual([...MESSUNG], ['DD-30'], 'nur DD-30 ist eine reine Messung')
+  assert.deepEqual([...MESSUNG], ['DD-30', 'DD-63'], 'reine Messungen: DD-30 und der Altbestand DD-63')
   const lauf = readFileSync(new URL('./seiten-detektiv.ts', import.meta.url), 'utf8')
   assert.match(lauf, /regelnSeite\(b\)/, 'tools/seiten-detektiv.ts rechnet die Liste')
   assert.doesNotMatch(lauf.replace(/\/\*[\s\S]*?\*\//g, ''), /process\.exit|exitCode/, 'der Lauf setzt nie einen Exit-Code: Funde sind Meldungen, kein Rot')

@@ -53,6 +53,10 @@ const bei = (platform: string, weiterer: boolean): NewsMeldung => ({ art: 'neu',
 const gemischt = text(karte([bei('adn', true), bei('crunchyroll', false)]))
 pruefe('erste Fassung vor neuem Anbieter, zwei Pillen', gemischt.indexOf('Neu auf Deutsch') >= 0 && gemischt.indexOf('Neu auf Deutsch') < gemischt.indexOf('Neu bei ADN'), gemischt)
 pruefe('… die Kurzform nennt die erste Fassung', gemischt.includes('bei Crunchyroll') && !gemischt.includes('mit deutscher Synchro'), gemischt)
+const zweiAnbieter = text(karte([bei('adn', true), bei('netflix', true)]))
+pruefe('zwei neue Anbieter: die Zahl steht nur im Namen', zweiAnbieter.includes('Neu bei 2 Anbietern') && !zweiAnbieter.includes('Anbietern 2'), zweiAnbieter)
+const zweimalEiner = text(karte([bei('adn', true), bei('adn', true)]))
+pruefe('zwei Meldungen bei einem neuen Anbieter: Name und Zähler', zweimalEiner.includes('Neu bei ADN 2'), zweimalEiner)
 const nurWeiterer = text(karte([bei('adn', true)]))
 pruefe('nur neuer Anbieter: Pille nennt ihn, Kurzform wiederholt ihn nicht', nurWeiterer.includes('Neu bei ADN') && nurWeiterer.includes('mit deutscher Synchro') && !nurWeiterer.includes('Neu auf Deutsch') && !nurWeiterer.includes('auch bei'), nurWeiterer)
 

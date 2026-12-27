@@ -97,13 +97,16 @@ function NewsEintragKopf({ umschalten, e, auf, erste, t, arten, sortiert }: Pick
 function ArtChips({ arten, sortiert, t }: Pick<NewsEintragInhaltProps, 'arten' | 'sortiert' | 't'>) {
   return (
     <>
-      {arten.map(([a, n]) => {
+      {arten.map(([a, anzahl]) => {
         const dieser = sortiert.filter((m) => gruppeVon(m) === a)
         const weg = dieser.every((m) => m.zurueckgezogen)
+        const name = gruppenLabel(a, dieser)
+        /* „Neu bei 2 Anbietern“ trägt die Zahl schon im Namen, der Zähler stünde doppelt da. */
+        const n = name === gruppenLabel(a, dieser.slice(0, 1)) ? anzahl : 1
         return (
           <Fragment key={a}>
             <span className={`max-w-full shrink-0 truncate rounded px-1.5 py-px text-[11px] ${weg ? 'bg-ak-flaeche-2 text-ak-leise line-through' : NEWS_FARBE[artDerGruppe(a)]}`}>
-              {gruppenLabel(a, dieser)}
+              {name}
               {n > 1 && <span className="ml-1 tabular-nums">{n}</span>}
             </span>
             {weg && <span className="shrink-0 text-[11px] text-ak-fehler-text">{t('news.zurueckgezogen')}</span>}

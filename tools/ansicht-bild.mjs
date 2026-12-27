@@ -23,6 +23,7 @@ import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { bilderOrdner } from './bilder-ordner.mjs'
 import { installiereLinuxSchrift } from './linux-schrift.mjs'
 import { pruefeFilterfenster } from './ansicht-filterfenster.mjs'
@@ -483,10 +484,15 @@ async function meldeSuchIconFokus() {
   const r = await pruefeSuchIconFokus(chromium, 20, antworteAusDist, { drossel: 4, sofort: true })
   console.log(`\nSuch-Icon fokussiert das Suchfeld und behält den Fokus (Rechner 1366 und Handy 390 px, Start und Datenbank, Klick direkt nach dem Laden, je 20 Versuche): ${r.abweichungen.length ? '' : 'ok'}`)
   for (const l of r.abweichungen) console.log(`  ✕ ${l}`)
+  return r.abweichungen.length > 0
+}
+
+/** Dasselbe Icon per Tastatur; wahr, wenn rot. */
+async function meldeSuchIconTastatur() {
   const t = await pruefeSuchIconTastatur(chromium, 6, antworteAusDist)
   console.log(`Such-Icon per Tastatur (Tab, Enter, Leertaste fokussieren das Feld; Escape am aufklappbaren Handy-Feld schließt und gibt den Fokus ans Icon, je 6 Versuche): ${t.abweichungen.length ? '' : 'ok'}`)
   for (const l of t.abweichungen) console.log(`  ✕ ${l}`)
-  return r.abweichungen.length + t.abweichungen.length > 0
+  return t.abweichungen.length > 0
 }
 
 /** Klick neben das Filterfeld der Woche schließt nur das Feld, ohne die Karte dahinter zu öffnen; wahr, wenn rot. */
@@ -510,25 +516,37 @@ async function meldeEscapeStapel() {
   return r.abweichungen.length > 0
 }
 
+/** Filterfenster am Rechner; wahr, wenn rot. */
+async function meldeFilterfensterRechner() {
+  const r = await pruefeFilterfensterRechner(chromium, antworteAusDist)
+  console.log(`\nFilterfenster am Rechner (1280 px, Woche und Datenbank): ${r.abweichungen.length ? '' : 'ok'}`)
+  for (const l of r.abweichungen) console.log(`  ✕ ${l}`)
+  return r.abweichungen.length > 0
+}
+
+/** Prüfungen am Rechner mit eigenem Browser, soweit ihre Ansichten gewählt sind; `lauf` druckt den Befund und ist wahr, wenn er rot ist. */
+export function rechnerAufgaben(ansichten) {
+  const aufgaben = [
+    { name: 'Filterfenster am Rechner', braucht: ['woche', 'datenbank'], lauf: meldeFilterfensterRechner },
+    { name: 'Filter-Knopf', braucht: ['datenbank'], lauf: meldeFilterknopf },
+    { name: 'Escape-Stapel', braucht: ['datenbank'], lauf: meldeEscapeStapel },
+    { name: 'Such-Icon-Fokus', braucht: ['datenbank'], lauf: meldeSuchIconFokus },
+    { name: 'Such-Icon per Tastatur', braucht: ['datenbank'], lauf: meldeSuchIconTastatur },
+    { name: 'Cover-Vorschau', braucht: ['woche'], lauf: meldeHoverCover },
+    { name: 'Klick neben das Filterfeld', braucht: ['woche'], lauf: meldeKlickDaneben },
+    { name: 'Entdecken', braucht: ['entdecken'], lauf: meldeEmpfehlung },
+    { name: 'Kopfleiste in Entdecken', braucht: ['entdecken'], lauf: meldeZuruecksetzen },
+  ]
+  return aufgaben.filter((a) => a.braucht.every((name) => ansichten.includes(name)))
+}
+
 /** Die Zusatzprüfungen nach den Bildern; wahr, wenn eine rot ist. */
 async function meldeZusatzpruefungen(seite, ansichten, handy) {
   /* Der Cartoon-Filter wird am Rechner geprüft; am Handy liegt der Schalter im geschlossenen Filterfenster. */
   let rot = ansichten.includes('datenbank') && !handy ? await meldeCartoonFilter(seite) : false
   if (ansichten.includes('datenbank') && !handy && (await pruefeAdressen(seite, DIST))) rot = true
   if (['datenbank', 'news'].every((a) => ansichten.includes(a)) && !handy && (await pruefeStatusfarben(seite))) rot = true
-  if (!handy && ['woche', 'datenbank'].every((a) => ansichten.includes(a))) {
-    const rechner = await pruefeFilterfensterRechner(chromium, antworteAusDist)
-    console.log(`\nFilterfenster am Rechner (1280 px, Woche und Datenbank): ${rechner.abweichungen.length ? '' : 'ok'}`)
-    for (const l of rechner.abweichungen) console.log(`  ✕ ${l}`)
-    if (rechner.abweichungen.length) rot = true
-  }
-  if (!handy && ansichten.includes('datenbank') && (await meldeFilterknopf())) rot = true
-  if (!handy && ansichten.includes('datenbank') && (await meldeEscapeStapel())) rot = true
-  if (!handy && ansichten.includes('datenbank') && (await meldeSuchIconFokus())) rot = true
-  if (!handy && ansichten.includes('woche') && (await meldeHoverCover())) rot = true
-  if (!handy && ansichten.includes('woche') && (await meldeKlickDaneben())) rot = true
-  if (!handy && ansichten.includes('entdecken') && (await meldeEmpfehlung())) rot = true
-  if (!handy && ansichten.includes('entdecken') && (await meldeZuruecksetzen())) rot = true
+  for (const { lauf } of handy ? [] : rechnerAufgaben(ansichten)) if (await lauf()) rot = true
   if (handy && ['woche', 'monat', 'datenbank'].every((a) => ansichten.includes(a))) {
     const leiste = await pruefeWerkzeugleiste(seite)
     console.log(`\nWerkzeugleiste unten (320/360/393/440 px): ${leiste.length ? '' : 'ok'}`)
@@ -647,4 +665,4 @@ async function main() {
   if (rot) process.exitCode = 1
 }
 
-await main()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main()

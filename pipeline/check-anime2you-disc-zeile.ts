@@ -4,7 +4,7 @@
  * Jahren nachgebaut. Zu jeder gelösten Klasse gehören Gegenproben: ähnlicher Titel, andere Staffel, Neuauflage, Film gegen Serie.
  */
 import type { Release, Title } from '../shared/types.ts'
-import { discZeile, kettenglied, staffelZusatz } from './lib/anime2you-disc-zeile.ts'
+import { discSerien, discTitel, discZeile, kettenglied, staffelZusatz } from './lib/anime2you-disc-zeile.ts'
 import { ohneProduktzusatz } from './lib/anime2you-produktzusatz.ts'
 import { uebernahmeAus } from './lib/anime2you-uebernahme.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
@@ -162,6 +162,14 @@ gleich('Gegenprobe: die Reihe beginnt vor dem Bestand', ergebnis(zeile('Fremdes 
 gleich('Gegenprobe: ein anderer Titel heißt genau so', ergebnis(zeile('Sternwarte – Staffel 2 (Komplettbox)')), 'ohneTeil')
 gleich('ohne diesen Titel trägt der Kurzname', ergebnis(zeile('Sternwarte – Staffel 2 (Komplettbox)'), bestand.filter((t) => t.id !== 900031)), '900033 Sternwarte: Akte Nord Staffel 2')
 gleich('Gegenprobe: Staffel 2 erscheint erst nach der Disc', ergebnis(zeile('Kurzname – Staffel 2 (Komplettbox)')), 'ohneTitel')
+
+console.log('\nStaffelwahl direkt')
+const serien = discSerien([...bestand, titel(-7, 2020, 'Bofuri Zeichentrick')])
+gleich('Filme, OVAs und Cartoons sind keine Serien', serien.filter((s) => s.t.id < 0 || s.t.format !== 'TV').length, 0)
+const direkt = (kopf: string, staffel: number | undefined, tag: string): number | undefined => discTitel({ name: kopf, kopf, staffel }, tag, serien, [])?.id
+gleich('im Startjahr der Staffel gilt sie, im Jahr davor nicht', [direkt('BOFURI', 2, '2023-01-05'), direkt('BOFURI', 2, '2022-12-31')], [116867, undefined])
+gleich('auch Staffel 1 erst ab ihrem Startjahr', [direkt(BOFURI, 1, '2020-03-01'), direkt(BOFURI, 1, '2019-03-01')], [106479, undefined])
+gleich('Name ohne Treffer', direkt('Gibt es nicht', 2, '2027-02-05'), undefined)
 
 console.log('\nNeuauflage: zwei Reihen beginnen gleich')
 gleich('Spice and Wolf Staffel 2 bleibt offen (2009 oder Neuauflage)', ergebnis(zeile('Spice and Wolf – Staffel 2 (Komplettbox)')), 'ohneTeil')

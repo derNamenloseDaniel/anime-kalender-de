@@ -9,7 +9,8 @@ import { NewsTag } from '../web/src/components/news-tag.tsx'
 import { NewsFilterKnoepfe } from '../web/src/components/news-eintrag.tsx'
 import { NEWS_FARBE } from '../web/src/components/news-farben.ts'
 import { translate } from '../web/src/lib/i18n.tsx'
-import type { NewsGruppe } from '../web/src/lib/news-gruppen.ts'
+import { teileGleichmelder, type NewsGruppe } from '../web/src/lib/news-gruppen.ts'
+import { artLabel } from '../web/src/lib/news-text.ts'
 import { useNewsListe, type NewsListe } from '../web/src/lib/use-news-liste.ts'
 import '../web/src/lib/i18n-spaet.ts'
 
@@ -78,6 +79,21 @@ pruefe('… beide in der Farbe der Art „neu“', knoepfe.split(NEWS_FARBE.neu)
 const vier = [1, 2, 3, 4].map((n) => eintrag(900010 + n, [bei('adn', true)]))
 const sammel = text(renderToStaticMarkup(createElement(NewsTag, { tag: '2026-12-21', alle: vier, offen: new Set<string>(), gleichOffen: false, schalteGleich: () => {}, umschalten: () => {}, oeffne: () => {}, verlaeufe: { vorgaenger: new Map() } } as never)))
 pruefe('vier reine Anbieter-Meldungen eingeklappt', sammel.includes('4 weitere „Neu bei …“-Meldungen anzeigen'), sammel)
+
+/* Reihenfolge, Farbe, Randfälle der Sammelzeile und der Pillentexte (überlebende Mutanten der ersten Probe). */
+const andersherum = text(karte([bei('crunchyroll', false), bei('adn', true)]))
+pruefe('erste Fassung bleibt vorn, auch wenn sie zuerst kommt', andersherum.indexOf('Neu auf Deutsch') < andersherum.indexOf('Neu bei ADN'), andersherum)
+pruefe('Pille „Neu bei“ in der Farbe der Art „neu“', karte([bei('adn', true)]).includes(NEWS_FARBE.neu) && !karte([bei('adn', true)]).includes('undefined'), karte([bei('adn', true)]))
+
+const tagMit = (alle: NewsEintrag[], gleichOffen: boolean): string =>
+  text(renderToStaticMarkup(createElement(NewsTag, { tag: '2026-12-21', alle, offen: new Set<string>(), gleichOffen, schalteGleich: () => {}, umschalten: () => {}, oeffne: () => {}, verlaeufe: { vorgaenger: new Map() } } as never)))
+pruefe('aufgeklappte Sammelzeile bietet das Einklappen an', tagMit(vier, true).includes('„Neu bei …“-Meldungen einklappen'), tagMit(vier, true))
+const erstmals = [1, 2, 3, 4].map((n) => eintrag(900020 + n, [bei('adn', false)]))
+pruefe('erste Fassungen werden nie eingeklappt', !tagMit(erstmals, false).includes('weitere „Neu bei'), tagMit(erstmals, false))
+pruefe('Einträge ohne Meldung zählen nicht als Anbieter-Meldung', teileGleichmelder([1, 2, 3, 4].map((n) => eintrag(900030 + n, []))).gleich.length === 0)
+
+pruefe('neuer Anbieter ohne Namen', artLabel({ art: 'neu', weiterer: true } as NewsMeldung) === 'Neuer Anbieter', artLabel({ art: 'neu', weiterer: true } as NewsMeldung))
+pruefe('„weiterer“ macht aus keiner anderen Art eine Ankündigung', artLabel({ art: 'disc', weiterer: true } as NewsMeldung) === 'Auf Disc', artLabel({ art: 'disc', weiterer: true } as NewsMeldung))
 
 if (verletzt) {
   console.error(`check-news-karte-zurueckgezogen: ${verletzt} Zusicherung(en) verletzt`)

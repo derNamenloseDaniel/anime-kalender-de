@@ -25,7 +25,10 @@ import { folgenKern } from '../../shared/folgen-zuordnung.ts'
 import { warn } from './util.ts'
 import { ersatzNummerGilt } from './tv-folgen-ersatz.ts'
 import { doppelfolgeNummer } from './tv-doppelfolge.ts'
+import { staffelReihe } from './staffel-reihe.ts'
 import { sendungenZuordnen } from './tv-staffelwechsel.ts'
+
+export { staffelReihe }
 
 /**
  * Folgenlisten je Titel. Ohne `url` ist `seite` eine Wikipedia-Seite; mit `url` stammt die
@@ -80,15 +83,6 @@ const slugTeil = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
-
-const JAHRESZEIT: Record<string, number> = { WINTER: 0, SPRING: 1, SUMMER: 2, FALL: 3 }
-
-/** Die TV-Staffeln (mit Folgenzahl) der Reihe von `title`, nach Ausstrahlung sortiert. */
-export function staffelReihe(title: Title, titles: Map<number, Title>): Title[] {
-  return [...titles.values()]
-    .filter((t) => t.franchiseId === title.franchiseId && t.format === 'TV' && t.episodes)
-    .sort((a, b) => (a.jpYear ?? 0) - (b.jpYear ?? 0) || (JAHRESZEIT[a.jpSeason ?? ''] ?? 0) - (JAHRESZEIT[b.jpSeason ?? ''] ?? 0))
-}
 
 /**
  * **Eine Nummer jenseits der Staffel gehört in die nächste** (19.09.2026). ProSieben MAXX

@@ -15,6 +15,6 @@ Auftrag: „Masse an News lesbarer für user machen, wichtigstes auf einen blick
 - **Mit Filter** steht alles offen, und der Eintrag spricht für die gewählte Art (Dragon Ball stand sonst bei „Auf Disc“ unter „Demnächst im Fernsehen“).
 - **Beliebtheit, Banner, Studio, Staffel** schreibt nur der Seitenbau in `news.json` (`pipeline/lib/news-gesicht.ts`), nie der Datenlauf. Sie sind Darstellung, keine Aussage.
 
-**Ersetzt frühere Vorgaben:** Kino-Karussell ganz oben (17.09.2026; steht jetzt unter der neuesten Ausgabe), Sammelzeile ab vier „Neu bei“-Einträgen (`teileGleichmelder`, 06.10.2026).
+**Ersetzt frühere Vorgaben:** Kino-Karussell ganz oben (17.09.2026; steht jetzt unter der neuesten Ausgabe), Sammelzeile ab vier „Neu bei“-Einträgen (06.10.2026).
 
 **Ladezeit:** Das Bild der großen Kachel lädt vor (`tools/vite-vorladen-bilder.ts`), alles andere wartet darauf; vorher wird nur die neueste Ausgabe gezeichnet. Belege in `news-kopf.json` tragen kein Bild und keine Prüfdaten. Größtes Bild nach 2,2 s, vorher 2,1 s (Pixel-7-Nachbildung, 4× CPU, 1,6 Mbit/s, Median aus 7); ohne Sprung.

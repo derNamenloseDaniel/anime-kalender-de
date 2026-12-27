@@ -3,6 +3,10 @@
   satz: "Grollen aus den alten Minen und verschwundene Güterwagen: Thomas geht mit seinem Abenteuerclub dem angeblichen Minenmonster nach."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -101274214
+  satz: "Aliens entführen die Tochter des Essensboten Papa Zola, der dafür in eine Agentenzeit zurückkehrt, an die er sich nicht erinnert."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101282280
   satz: "Im verregneten Livland des 17. Jahrhunderts löst eine gestohlene Reliquie Hexenvorwürfe aus, und ein greiser selbsternannter Werwolf taucht auf."
   quellen: [tmdb]
@@ -11,8 +15,12 @@
   satz: "Ein verletzter Kranich landet bei Conni, und sie muss ihm helfen, während Nachbar Oswald aus Sorge um seine Rosen hinter dem Vogel her ist."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -101596270
+  satz: "Drei Jugendliche saßen für einen Mord an einer Schule in Baltimore 36 Jahre unschuldig in Haft. Die Doku rollt den Fall auf."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101722167
-  satz: "Micky und seine Freunde planen mit neuen Fahrzeugen ein riesiges Bauernhoffest und hoffen, dass Daisys Cowgirl-Idol Lasso Lucy vorbeischaut."
+  satz: "Micky und seine Freunde planen mit neuen Fahrzeugen ein riesiges Bauernhoffest, zu dem hoffentlich auch Daisys Idol Lasso Lucy kommt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100061395
@@ -32,7 +40,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100139869
-  satz: "Mit der Karte eines toten Seemanns bricht Jim Hawkins mit dem einbeinigen Long John Silver und anderen auf, um den Schatz des Piraten Flint zu finden."
+  satz: "Mit der Karte eines toten Seemanns sucht Jim Hawkins den Schatz des Piraten Flint, begleitet unter anderem von Long John Silver."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100139941
@@ -47,17 +55,29 @@
   satz: "Die Nachtschrecks ärgern saubere Menschen mit Schleimspuren, doch dann freundet sich Jessica mit einem von ihnen an und bringt beide Welten durcheinander."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100468369
+  satz: "Der neugierige sechsjährige Ayas erkundet mit seiner Schwester und all seinen Cousins seine Heimatstadt Istanbul."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100480255
-  satz: "Die Shopkins und Shoppies suchen rund um die Welt nach ihrer verschwundenen Freundin Kooky Cookie und einem gestohlenen Diamanten."
+  satz: "Die Shopkins und Shoppies suchen rund um die Welt nach Kooky Cookie, die verschwunden ist, und nach einem gestohlenen Diamanten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100550373
   satz: "Der Yeti Arvid will den Weihnachtsmann mit mächtigen Schriftrollen für immer verbannen, und nur Finn und sein Drache Haldor können das verhindern."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100552624
+  satz: "Die Beziehung eines Paares mittleren Alters wird auf die Probe gestellt, als der Mann an Demenz erkrankt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100555874
   satz: "Der geizige Scrooge wird am Abend vor Weihnachten vom Geist seines toten Partners gewarnt, sonst würden ihn drei weitere Geister heimsuchen."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100636344
+  satz: "Der junge Mohammed will gefangene Familien toter Seehändler von Piraten und König Daher befreien und verliebt sich unterwegs."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100731362
   satz: "Kater Blanket erzählt seinem Sohn Cape vom Katzenparadies Peachtopia, worauf der Kleine die Hochhauswohnung verlässt, um es zu suchen."
@@ -68,11 +88,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101061717
-  satz: "Die kleine Glocke Bim fliegt mit Freunden nach Rom, um das magische Ei zu holen, dessen Zauber den Frühling zurückbringt."
+  satz: "Die kleine Glocke Bim fliegt mit Freunden nach Rom, denn nur das Zauberei von dort bringt nach dem Winter den Frühling wieder."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101212199
-  satz: "Die kranken Geschwister Gunnar und Gunilla langweilen sich, bis der Kuckuck einer alten Uhr ihnen Geschichten von Astrid Lindgren erzählt."
+  satz: "Die kranken Geschwister Gunnar und Gunilla langweilen sich, bis der Kuckuck einer alten Uhr anfängt, von Michel, Tomten und anderen zu erzählen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101234053
@@ -80,7 +100,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101297962
-  satz: "Weil Aisha ein verbotenes Buch aus der Bibliothek des Kalifen mitgenommen hat, wird ihr Vater verhaftet, und sie muss aufbrechen, um ihn zu retten."
+  satz: "Aisha nimmt ohne Erlaubnis ein Buch aus der Bücherei des Kalifen mit, ihr Vater wird dafür verhaftet, und sie will ihn retten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101301059
@@ -90,6 +110,10 @@
 - id: -101308068
   satz: "Zwei Katzen erleben ihren ersten Schnee, und nebenan ist der große Hund Blaf eingezogen, dessen ständiges Gebell sie nicht ausstehen können."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101316999
+  satz: "Weil ihre Mutter an Alzheimer erkrankt, muss Sarah in die konservative Kleinstadt zurück, aus der sie erst kürzlich geflohen ist."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -101357819
   satz: "Die kleine Fledermaus Benjamin fürchtet die Dunkelheit und singt gern, und als er sich in eine Singvogeldame verliebt, braucht er Mut."
@@ -108,11 +132,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100067821
-  satz: "Nach dem Tod seines Vaters soll der achtjährige Macius den Thron besteigen, während ein kriegssüchtiger General einen Putsch plant."
+  satz: "Der achtjährige Macius muss nach dem Tod seines Vaters König werden, während ein kriegslüsterner General den Putsch vorbereitet."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100079928
-  satz: "Nachdem Bibi in die Torte gekracht ist, verhängt ihr Vater ein Hexverbot und schließt den Besen ein, der kurz darauf spurlos verschwindet."
+  satz: "Weil Bibi in die Torte gekracht ist, darf sie nicht mehr hexen und der Besen wird weggesperrt, doch kurz darauf ist er verschwunden."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100098608
@@ -123,20 +147,36 @@
   satz: "Winnetou und Old Shatterhand wollen dem Banditen Brinkley das Handwerk legen, als eine Schatzkarte zum Silbersee auftaucht."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100330160
+  satz: "Eine Gruppe von Affen dreht einen Film, in einer psychedelischen Satire auf das Hollywood der 1970er."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100351332
   satz: "Prinz Tamino jagt so eifrig einem Eber nach, dass er trotz aller Warnungen auf das Ende der Welt zuläuft."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100528115
+  satz: "Nach einem Monolog von David Hare: Die animierte Doku fragt, was die israelische Sperranlage für den Frieden in Nahost bedeutet."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100604994
-  satz: "Ein kleines Häschen wird vor Kummer krank, weil sein Großvater gestorben ist und nicht mehr mit ihm Ostereier bemalen kann."
+  satz: "Ein Häschen trauert so sehr um seinen Opa, mit dem es keine Ostereier mehr bemalen kann, dass es krank wird."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100630653
+  satz: "Nach dem Tod des Vaters sucht Nicholas mit seiner Familie Hilfe beim Onkel in London, der sie trennen und ausnutzen will."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100653504
+  satz: "Josefs neidische Brüder verkaufen ihn in die Sklaverei, doch in Ägypten verhilft ihm seine Gabe der Traumdeutung zum Aufstieg."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100791116
   satz: "Das Fohlen Doru ist der geborene Anführer, doch seine Mutter verschweigt ihm aus Angst vor den Menschen, dass sein Vater ein Rennpferd ist."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100893324
-  satz: "Das vergessene Königreich der Löwen ist bedroht, und Samar bricht mit seinem Jugendfreund Tusha ins Weltall auf, um es zu retten."
+  satz: "Samar und sein Jugendfreund Tusha brechen ins Weltall auf, um das bedrohte Löwenreich zu retten, das in Vergessenheit geraten ist."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100936219
@@ -164,7 +204,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101485539
-  satz: "Ein magisches Instrument verwandelt Dora und Boots in Meerjungfrauen, die mit Marisol und Delfin Rosa Unterwasserabenteuer erleben."
+  satz: "Ein magisches Instrument macht aus Dora und Boots Meerjungfrauen, die mit Marisol und Delfin Rosa Unterwasserabenteuer erleben."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101534205
@@ -172,7 +212,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101711956
-  satz: "Der junge Mateo hat die Mutter verloren und reist quer durch das Land und über den Ozean, um seinen kaum gekannten Vater zu finden."
+  satz: "Der junge Mateo hat die Mutter verloren und macht sich über Land und Meer auf, um den Vater zu finden, der für ihn kaum mehr als ein Rätsel ist."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101727244
@@ -188,15 +228,19 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100061637
-  satz: "Straßenhund Jericho freundet sich mit dem Zimmermann Jesus an und ruft nach dessen Festnahme andere Tiere zu Hilfe."
+  satz: "Straßenhund Jericho gewinnt in Jesus, einem Zimmermann, einen Freund und ruft nach dessen Festnahme andere Tiere zu Hilfe."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100246641
+  satz: "Rob wird in Johannesburg irrtümlich als Bankräuber verhaftet und fürchtet nach einem großen Rubbellosgewinn um sein Leben."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100251375
   satz: "Emma reitet auf ihrem verzauberten Pferd Wings in den Hohen Norden, wo die böse Wolfsreiterin Ivenna herrscht."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100279221
-  satz: "Der kleine Kaufmann Sindbad lebt in Bagdad und wird stets vom Raben Sheila begleitet, der eigentlich eine verzauberte Prinzessin ist."
+  satz: "Der kleine Kaufmann Sindbad lebt in Bagdad und wird stets vom Raben Sheila begleitet, hinter dem eine verwunschene Prinzessin steckt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100283940
@@ -219,6 +263,10 @@
   satz: "Ein armer Holzfäller wird durch die Schätze einer Räuberhöhle reich und muss sich mit seinem Flaschengeist gegen die Rache der Diebe wehren."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100421892
+  satz: "Shrek, Esel und Fiona erleben gemeinsam mit den nun erwachsenen Oger-Drillingen ein Abenteuer in einer weit entfernten Stadt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100430660
   satz: "Mit ihren 127 Jahren ist die kleine Hexe zu jung für die Walpurgisnacht auf dem Blocksberg, doch davon lässt sie sich nicht abhalten."
   quellen: [tmdb]
@@ -230,6 +278,10 @@
 - id: -100512619
   satz: "Halb Biografie, halb Trickfilm: Anka Schmid erkundet, was Haare als politisches Statement, Körperschmuck und Kunstmaterial bedeuten."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100536097
+  satz: "Der genetisch gezüchtete Soldat 19 überlebt als Einziger eine Invasion und jagt den Verräter, mit drei toten Kameraden im Gepäck."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100569575
   satz: "Im Santaland nahe dem Nordpol will der Weihnachtsmann all seinen Rentierfreunden eine gemütliche Weihnachtsgeschichte erzählen."
@@ -246,6 +298,10 @@
 - id: -100639725
   satz: "Die jungen Pinguine Zooey und Flip wollen vor Weihnachten genug Fisch beschaffen, damit jeder in der Kolonie ein Festessen bekommt."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100656618
+  satz: "Das junge Eichhörnchen Wirral verärgert die tyrannische Eule Gretsch, die Stimmen stiehlt, und landet bei einer Truppe junger Rebellen."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100719773
   satz: "Nach der Weihnachtsgeschichte zum Einschlafen träumt ein kleiner Esel, dass er sich auf die Suche nach dem Christkind macht."

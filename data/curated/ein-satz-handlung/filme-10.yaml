@@ -1,7 +1,15 @@
 # Ein Satz Handlung, westliche Filme Block 10 (Kennung wie in animationsfilme.json), eigene Worte, Quellenfamilien statt Texte
+- id: -100150859
+  satz: "Der auf die Stadt Sonapur gebannte Dämon Damyaan will frei sein, und Bheem wird misstrauisch, als dessen Minister den König mit Schätzen lockt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100207323
   satz: "Ein Geschäftsmann will eine geheime dänische Erfindung an den Meistbietenden verkaufen, was Egon Olsen und seine Bande mit allen Mitteln verhindern wollen."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100264553
+  satz: "Aus vier Jahren Haft wurden für Mark DeFriest nach Ausbrüchen und Verstößen Jahrzehnte, viele davon in Einzelhaft."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100305024
   satz: "Gerade hat Pontypandy eine neue Feuerwache bekommen, da rast ein Hurrikan heran und Kinder sitzen mit Penny in der alten Mine fest."
@@ -12,23 +20,27 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100517800
-  satz: "Kaum jemand nimmt den kleinen Piraten Sharky ernst, und als er wieder vor seinen Gegnern flieht, landen zwei blinde Passagiere auf seinem Boot."
+  satz: "Kaum jemand nimmt den kleinen Piraten Sharky ernst, und als er vor Gegnern flüchtet, bekommt er zwei ungeplante Mitreisende."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100532293
   satz: "Prinzessin Emmy kann mit Pferden sprechen und braucht deren Hilfe, als ihre Cousine Gizana sie vor der Aufnahme in die royale Gesellschaft ständig sabotiert."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100603320
+  satz: "In der schlimmsten Finanzkrise aller Zeiten legen sich Obdachlose mit einer Diktatur an, um zu ihrem Lager unter der Brücke zurückzukönnen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100677558
   satz: "Aus einem schmelzenden Eisberg bricht ein Monster aus, und ein unsicherer junger Buckelwal muss sein Lied finden, das die Ozeane retten kann."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100947650
-  satz: "Der leuchtende Tony darf kaum aus dem Haus, bis Shelly einzieht und ihre Freundschaft ihm hilft, sich gegen die Dunkelheit zu behaupten."
+  satz: "Der leuchtende Tony darf kaum aus dem Haus, bis er sich mit der neu eingezogenen Shelly anfreundet und lernt, der Dunkelheit zu trotzen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101217473
-  satz: "Erinnerungen von Antoine de Saint-Exupéry und Gespräche mit ihm Nahestehenden zeichnen nach, wie „Der kleine Prinz“ entstand."
+  satz: "Wie „Der kleine Prinz“ entstand, zeigen Saint-Exupérys Erinnerungen und Gespräche mit Menschen, die ihm nahestanden."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100076686
@@ -44,7 +56,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100144216
-  satz: "Dr. Watson blickt zurück, wie er Sherlock Holmes kennenlernte und ihr erster Fall eine Tragödie um religiösen Fanatismus, Liebe und Hass enthüllte."
+  satz: "Dr. Watson blickt zurück, wie er Sherlock Holmes kennenlernte und ihr erster Fall ein Drama um Glaubenseifer, Liebe und Hass ans Licht brachte."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100168875
@@ -80,7 +92,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100548617
-  satz: "Die fiese Katze Marlon Butterpaws will das Universum auslöschen, und nur die Weltraumhunde des Star-Paw-Teams stehen ihr noch im Weg."
+  satz: "Marlon Butterpaws, eine gemeine Katze, will das Universum auslöschen, und nur die Weltraumhunde des Star-Paw-Teams stehen ihr noch im Weg."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100676629
@@ -90,6 +102,10 @@
 - id: -101197087
   satz: "Florian Eder will die geerbte Werkstatt seines Onkels verkaufen, bis Kobold Pumuckl am Leim kleben bleibt und für ihn sichtbar wird."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101450374
+  satz: "Eine Flaschenpost führt den Delfinjungen und seine Gefährten auf eine gefährliche Fahrt, bei der er auch seine Eltern sucht."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -101453418
   satz: "Acht Serienfolgen rund ums Essen: Bei den Heelers geht es um Takeaway, ein feines Restaurant, Omelett und Entenkuchen."
@@ -123,6 +139,10 @@
   satz: "Lars befreit mit Robbie einen Oktopus im Wrack und sucht für den verirrten Pinguin Caruso den Heimweg vom Nordpol."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100136274
+  satz: "Kinder, die der Krieg in Kolumbien vertrieben hat, erzählen mit eigener Stimme und eigenen Zeichnungen, was sie erlebt haben."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100136279
   satz: "Ein Uhrendefekt weckt das Burggespenst plötzlich mittags statt um Mitternacht, und sein Unfug bei Tageslicht versetzt die Stadt in Unruhe."
   quellen: [tmdb]
@@ -143,6 +163,10 @@
   satz: "Über Pontypandy werden UFOs gesichtet, und Feuerwehrmann Sam will ihr Geheimnis klären, bevor der Alien-Jäger Buck Douglas ihm zuvorkommt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100461844
+  satz: "Waisenkinder in Swasiland erfinden die Geschichte von Liyana, die mit ihrem Stier auszieht, um ihre entführten Zwillingsbrüder zu retten."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100550315
   satz: "Ein Rettungsvideo macht Sam berühmt und bringt ihm eine Filmrolle ein, doch sein neidischer Kollege Flex Dexter schreckt nicht vor Sabotage zurück."
   quellen: [tmdb]
@@ -156,7 +180,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100915866
-  satz: "Die größten Schurken von Summersette verbünden sich zu Silvester, und Zoey muss als Superheldin Sternenstreif das Fest retten."
+  satz: "In Summersette verbünden sich zu Silvester die schlimmsten Schurken, und Zoey muss als Superheldin Sternenstreif das Fest retten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100989246
@@ -180,15 +204,19 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101385670
-  satz: "Die vierjährige Lotte vermisst nach dem Umzug ihre Freunde, bis durch ein Loch in der Hecke der gleichaltrige Totte zu ihr herüberschaut."
+  satz: "Die vierjährige Lotte vermisst nach dem Umzug ihre Freunde, bis der gleichaltrige Totte durch eine Lücke in der Hecke schaut."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101400794
+  satz: "Die Halbbrüder Seth und Peter blicken auf ihr Verhältnis zurück, das 16 Jahre Altersunterschied und verschiedene Herkunft erschwerten."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100029561
   satz: "Als das Lämmchen Wolke entführt wird, müssen ausgerechnet der angebliche Schauspielstar Johnny Mauser, Waldemar und Franz zur Rettung ausrücken."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100038694
-  satz: "Der Mond ist vom Himmel verschwunden und spielt bei Mondbär Dame, doch bevor die Tiere ihn zurückbringen können, schläft er ein."
+  satz: "Die Tiere finden den verschwundenen Mond beim Damespiel mit Mondbär, doch bevor sie ihn zurückbringen können, schläft er ein."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100046954
@@ -212,7 +240,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100084583
-  satz: "Lillifee will ein Baby-Einhorn zu seiner Mutter zurückbringen und erfährt, dass ein Fluch dessen Heimat Bluetopia zu Eis werden lässt."
+  satz: "Lillifee will das Fohlen eines Einhorns heimbringen und erfährt, dass ein Fluch dessen Heimat Bluetopia zu Eis werden lässt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100100838
@@ -232,11 +260,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100146017
-  satz: "Ein rechtschaffener Cowboy kämpft gegen Bodenspekulanten beim Eisenbahnbau und befreit einen US-Senator aus ihrer Gewalt."
+  satz: "Ein redlicher Cowboy stoppt betrügerische Bodenspekulanten beim Eisenbahnbau und holt einen Senator aus deren Fängen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100204087
-  satz: "Auf der Suche nach Abenteuern in fernen Ländern gewinnt der kleine Marco die Liebe einer Prinzessin und muss um sie kämpfen."
+  satz: "Der kleine Marco sucht in der Ferne Abenteuer, erobert das Herz einer Prinzessin und muss dann um sie ringen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100242139
@@ -246,6 +274,10 @@
 - id: -100245163
   satz: "Im Städtchen Harmonie gibt es keine Musik, bis drei Waisenkinder ein altes Glockenspiel finden und eine Weihnachtsüberraschung planen."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100274003
+  satz: "Der selbstsüchtige Löwenkönig Max drangsaliert seine Untertanen mit absurden Gesetzen und merkt nicht, wie verhasst er ist."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100299118
   satz: "Ein fieser Professor hat Nanos Großvater einen Miniroboter in den Körper gepflanzt, um ihn zu steuern, und Nano und Lilly eilen zur Rettung."
@@ -259,9 +291,17 @@
   satz: "Die Waise Heidi lebt sich bei ihrem Großvater auf der Alm ein, bis Tante Dete sie mit in die Großstadt nimmt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100498280
+  satz: "Hahn, Esel, Hund und Katze sind Freunde und machen als Band gemeinsam Musik."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100575410
   satz: "Am Korallenriff fiebern alle dem Preis für den besten Tiefsee-Vater entgegen und entdecken im Ozean, was wirklich zählt."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100706687
+  satz: "Die Konzeptkünstlerin Sarah schließt sich mit Martin einer revolutionären Kommune an, während Inspektor Ambroz ihnen auf den Fersen ist."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100710212
   satz: "Kater Mau hat sich in Connis Gepäck auf die Kindergartenfahrt geschmuggelt, und obwohl Tiere verboten sind, will sie ihn verstecken."
@@ -275,8 +315,12 @@
   satz: "Außerirdische landen auf einem Planeten voller Tiere und suchen den besonderen Panda, den sie im Fernsehen gesehen haben."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100832504
+  satz: "Arbeiter Kyle entpuppt sich als Kriegsheld eines fernen Planeten, der seine Heimat vor dem Tyrannen Diederick retten soll."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100978102
-  satz: "Das Haus des Weihnachtsmanns treibt auf einer schmelzenden Eisscholle ins Meer, und Fuchs und Storch müssen es in Sicherheit bringen."
+  satz: "Weil das Haus des Weihnachtsmanns auf brüchigem Eis davontreibt, müssen Fuchs und Storch es in Sicherheit bringen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101199118
@@ -284,12 +328,24 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101218067
-  satz: "Ein magischer Unfall macht das kleine Nilpferd Mumbo Jumbo zum Riesen, und nur die Hexe Baba Jaga kann den Zauber rückgängig machen."
+  satz: "Nach einem magischen Unfall ist Mumbo Jumbo, ein kleines Nilpferd, riesengroß, und nur die Hexe Baba Jaga kann das rückgängig machen."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101404169
+  satz: "Robot soll aus Celeste eine brillante Wissenschaftlerin machen und bleibt unglücklich zurück, als sie zur ersten Weltraummission fliegt."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100027979
   satz: "Der achtjährige Timothy nimmt ein weggeworfenes Weihnachtslicht mit nach Hause, und bei einem Stromausfall im Schneesturm scheint dessen Moment gekommen."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100038056
+  satz: "Seit ein Kriegsschaden dem Jeep Tugger einen Flugzeugpropeller als Lüfter eingebracht hat, träumt er vom Fliegen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100101126
+  satz: "Die Familie von Zipi und Zape übernachtet in einem Spukhaus, und die beiden begegnen in einer ägyptischen Pyramide einer Mumie."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100119426
   satz: "Holzfäller Ali Baba entdeckt die Schatzhöhle einer Räuberbande samt Flaschengeist, worauf die Bestohlenen bittere Rache schwören."
@@ -304,8 +360,12 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100256170
-  satz: "In einem Tal führen die gut organisierten roten Ameisen Krieg gegen die faulen und wehrlosen gelben."
+  satz: "In einem Tal bekriegen die straff organisierten roten Ameisen die trägen gelben, die sich nicht zu wehren wissen."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100274246
+  satz: "Nach dem Tod seiner Eltern ziehen Affen den kleinen Tarzan groß, der sich als Erwachsener in die schiffbrüchige Jane verliebt."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100378127
   satz: "Ein liebenswerter, ausgestoßener Buckliger verehrt ein Roma-Mädchen, erzählt als warmherziges Zeichentrickmusical."
@@ -316,7 +376,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100388940
-  satz: "Garry will das Autofahren weltweit abschaffen, zerstört Hot Wheels City und nimmt seinen Zwillingsbruder Larry gefangen."
+  satz: "Garry will das Autofahren weltweit abschaffen, legt die Stadt Hot Wheels City in Trümmer und sperrt seinen Zwillingsbruder Larry ein."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100487382
@@ -336,7 +396,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100856470
-  satz: "Ein weit gereister Storch bringt Mama Muh ins Grübeln, ob ihre Wiese und der Hof wirklich ihr Zuhause sind."
+  satz: "Ein weit gereister Storch bringt Mama Muh ins Grübeln, ob der Bauernhof wirklich ihr Zuhause ist."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101063591
@@ -347,8 +407,12 @@
   satz: "Mama Muh will ein eigenes Musical aufführen, und als Lillebrors Teddy verschwindet, sucht die Krähe ihn mit ihr als Huhn verkleidet."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -101217954
+  satz: "Lucys Gaben stoßen auf ihrer abgelegenen Insel auf Ablehnung, bis sie ein Mädchen trifft, das nur sie sehen kann."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101365598
-  satz: "Eine Dürre bedroht ihre Wiese, und die tollpatschigen Ameisen Arnie und Barney kommen auf der Suche nach dem Wasser einem Schmuggel auf die Spur."
+  satz: "Eine Dürre bedroht ihre Wiese, und bei der Suche nach dem Wasser kommen Arnie und Barney, zwei ungeschickte Ameisen, Schmugglern auf die Spur."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101583409
@@ -367,36 +431,52 @@
   satz: "Feen, Prinzen und Hexen machen den Menschen im Königreich das Leben schwer, weshalb Däumling und Däumelinchen sich zusammentun."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100103921
+  satz: "Ein intriganter Berater schießt den Thronfolger Teo in den Hyperraum, und auf der Erde wird dieser für einen Hund gehalten."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100109654
+  satz: "Der Palästinenser Zuhdi Al Adawi kommt mit 15 in ein israelisches Hochsicherheitsgefängnis und schmuggelt von dort seine Kunst hinaus."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100248622
   satz: "Theaterbesitzer Draco entführt Bären, damit sie für ihn auftreten, und das Grizzlymädchen Griselda ruft Sebastian Superbär zu Hilfe."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100266906
-  satz: "Die Fee erweckt den aus Eichenholz geschnitzten Pinocchio zum Leben, und auf seiner Reise lernt er, auch sein Herz zu benutzen."
+  satz: "Die Fee erweckt den aus Eichenholz geschnitzten Pinocchio zum Leben, und unterwegs lernt er, nicht nur mit dem Kopf zu handeln."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100316728
-  satz: "Auf Futtersuche am geschlossenen Campingplatz wird Kobold Siebenpunkt von den Sumpfratten entführt, und seine Freunde ziehen los, um ihn zu befreien."
+  satz: "Auf Futtersuche am geschlossenen Campingplatz wird Kobold Siebenpunkt von den Sumpfratten verschleppt, und seine Freunde wollen ihn herausholen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100326972
+  satz: "Ein erfinderischer Großvater hält sein Elixier zum Sprechen mit Tieren geheim, doch der Dorfjunge Ökkeş weiß davon."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100361530
-  satz: "Zoowärter Tobias Totz hat viel Verständnis für seine Tiere, und besonders der Löwe ist ihm ans Herz gewachsen."
+  satz: "Tobias Totz ist ein verständnisvoller Zoowärter, und besonders der Löwe ist ihm ans Herz gewachsen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100387587
-  satz: "Vor Waldemars Geburtstag hat das rüde Wildschwein Horst von Borst es auf die Leckereien abgesehen und besetzt den Hof Mullewapp."
+  satz: "Vor Waldemars Geburtstag will sich Horst von Borst, ein grobes Wildschwein, die Leckereien holen und macht sich auf dem Hof breit."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100422214
   satz: "Die neue Shoppie Peppa-Mint bringt mit einem Kochwettbewerb für Teams frischen Wind in die Stadt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100474139
+  satz: "Die Dorfbewohner ächten den wilden jungen Nezha, doch im Kampf gegen den Drachenclan muss gerade er ihr Zuhause verteidigen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100512756
-  satz: "Die Enchantimals nehmen einen verirrten Pfau und seine beste Freundin bei sich auf, und dann wird es wild."
+  satz: "Als sich ein Pfau samt bester Freundin verläuft, nehmen die Enchantimals die beiden auf, und dann wird es wild."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100543211
-  satz: "In sechs Abenteuern auf und unter Wasser hilft die Paw Patrol einem Baby-Tintenfisch und einem Hai und findet einen Piratenschatz."
+  satz: "Sechs Einsätze im und am Meer: Die Paw Patrol hilft einem Baby-Tintenfisch und einem Hai und findet einen Piratenschatz."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100549422
@@ -416,7 +496,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100641367
-  satz: "Der kleine Rabe Socke und seine Freunde wollen einen Schatz unbedingt vor den Biber-Brüdern finden, und es beginnt ein Wettlauf."
+  satz: "Rabe Socke und die anderen wollen einen Schatz unbedingt vor den Biber-Brüdern finden, und es beginnt ein Wettlauf."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100735858
@@ -424,6 +504,6 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100757873
-  satz: "Die alten Hexen laden Bibi erstmals zu ihrem Halloween ein, doch am selben Abend soll sie mit Florian und Marita im Rathaus auftreten."
+  satz: "Die alten Hexen laden Bibi erstmals zu ihrem Halloween ein, das aber mit ihrem geplanten Auftritt im Rathaus zusammenfällt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27

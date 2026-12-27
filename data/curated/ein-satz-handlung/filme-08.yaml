@@ -1,14 +1,14 @@
 # Ein Satz Handlung, westliche Filme Block 8 (Kennung wie in animationsfilme.json), eigene Worte, Quellenfamilien statt Texte
 - id: -100012697
-  satz: "Nach dem Umzug fühlt sich die kleine Laura allein, bis ein Stern vom Himmel fällt, den sie mit Nachbarsjunge Max zurückbringen muss, bevor er erlischt."
+  satz: "Nach dem Umzug ist die kleine Laura einsam, bis sie einen abgestürzten Stern umsorgt, den sie mit Max vor dem Erlöschen heimschicken muss."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100035927
-  satz: "König Babar erzählt seinen Kindern, wie er als kleiner Prinz loszog, um das Dorf seiner Freundin Celeste gegen Lord Rataxes und seine Nashörner zu verteidigen."
+  satz: "König Babar erzählt seinen Kindern, wie er als kleiner Prinz loszog, um Freundin Celestes Dorf gegen Lord Rataxes und seine Nashörner zu verteidigen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100073924
-  satz: "Der Bauernbursche Iwan, der im Reich des mächtigen Zaren Afron lebt, träumt von einem geflügelten Ross, das selbst der Wind nicht einholt."
+  satz: "Der Bauernbursche Iwan im Reich des Zaren Afron wünscht sich ein Pferd mit Flügeln, schneller als jeder Wind."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100606149
@@ -24,7 +24,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100929563
-  satz: "Cricket Green überredet seine Familie vom Land zu einem Trip ins All, der schließlich ganz Big City bedroht."
+  satz: "Cricket Green überredet seine ländliche Familie zu einem Trip ins All, der schließlich ganz Big City bedroht."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100062670
@@ -32,7 +32,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100425104
-  satz: "Kurz vor Ninjagos Gedenktag setzt eine magische Klinge die Geister der schlimmsten Verbrecher frei, und die Ninja müssen sie ohne den gefangenen Cole einfangen."
+  satz: "Kurz vor Ninjagos Gedenktag befreit eine magische Klinge die Geister übelster Ganoven, und die Ninja müssen sie ohne den gefangenen Cole einfangen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100587311
@@ -40,7 +40,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100717196
-  satz: "Rentier Niko kämpft gegen Neuling Stella um den letzten Platz in der fliegenden Truppe, als kurz vor Weihnachten der Schlitten gestohlen wird."
+  satz: "Rentier Niko kämpft mit Neuling Stella um den letzten Platz in der fliegenden Truppe, als kurz vor dem Fest jemand den Schlitten stiehlt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100879097
@@ -96,7 +96,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100490594
-  satz: "Ein Zauberteppich reißt den jungen Aladin aus seinem langweiligen Dorfleben und trägt ihn mitten in ein turbulentes Märchen."
+  satz: "Ein Zauberteppich reißt den jungen Aladin aus dem öden Dorfalltag und trägt ihn mitten in ein turbulentes Märchen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100589972
@@ -108,7 +108,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100090319
-  satz: "Zar Saltan heiratet die jüngste von drei Schwestern, doch während er im Krieg ist, sorgen die neidischen anderen dafür, dass sie samt Sohn ins Meer geworfen wird."
+  satz: "Zar Saltan heiratet die jüngste von drei Schwestern, doch während er im Krieg ist, lassen die neidischen anderen sie samt Sohn im Fass ins Meer werfen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100254263
@@ -132,7 +132,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100022817
-  satz: "Ein Killer-Asteroid rast auf die Erde zu, und Vulkanologe Harry Bottoms soll ihn mit einem chaotischen Spezialtrupp aufhalten."
+  satz: "Ein Killer-Asteroid bedroht die Erde, und Vulkanologe Harry Bottoms soll ihn mit einem chaotischen Spezialtrupp aufhalten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100042313
@@ -152,11 +152,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100518601
-  satz: "Ein Biber und eine Katze, inzwischen beste Freunde, wollen ihre von Außerirdischen verschleppten Gefährten befreien."
+  satz: "Biber und Katze, inzwischen beste Freunde, wollen ihre von Außerirdischen verschleppten Gefährten befreien."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100568381
-  satz: "Nach einem Unfall mit Fahrerflucht blickt Mischlingshündin Marona auf ihr Leben zurück, in dem ihre Menschen sie immer wieder auf der Straße ausgesetzt haben."
+  satz: "Nach einem Unfall mit Fahrerflucht blickt Mischlingshündin Marona auf ihr Leben zurück, in dem ihre Menschen sie stets wieder aussetzten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100681303
@@ -176,7 +176,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100586945
-  satz: "Die Kinder Kyona und Adriel werden von ihren Eltern getrennt und suchen auf einer Reise bis ins Erwachsensein nach Schutz, Frieden und ihrer Familie."
+  satz: "Von den Eltern getrennt, suchen Kyona und Adriel auf einer Reise bis ins Erwachsensein nach Schutz, Frieden und ihrer Familie."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100588890
@@ -200,11 +200,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100230731
-  satz: "Weil zu Weihnachten kein Schnee fällt, baut ein Erfinder eine Maschine, die der Zeitungschef stiehlt, und Louis und Luca müssen die Schneemassen stoppen."
+  satz: "Weil zu Weihnachten kein Schnee fällt, baut ein Erfinder eine Maschine, die der Zeitungschef stiehlt, und nun müssen Louis und Luca die Massen stoppen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100305387
-  satz: "Der siebenjährige Nicolas ist neuer Weihnachtsmann, soll aber zwei Tage vor dem Fest abgesetzt werden, weil dessen Magie zu schwinden droht."
+  satz: "Der siebenjährige Nicolas ist neuer Weihnachtsmann, soll aber kurz vor Heiligabend abgesetzt werden, weil die Magie des Festes zu schwinden droht."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100754158
@@ -216,11 +216,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100294512
-  satz: "Entgegen allen Warnungen wagen sich die Jungwölfe Runt, Stinky und Claudette in die Säbelzahnhöhle, in der es tatsächlich spukt."
+  satz: "Obwohl alle davor warnen, betreten Omega-Wolf Runt, Stinky und Claudette die Säbelzahnhöhle, in der tatsächlich Geister umgehen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100544052
-  satz: "Kokosnuss und Oskar schmuggeln Stachelschwein Matilda ins Drachen-Ferienlager, doch das Schiff rammt einen Felsen und alle müssen zu Fuß durch den Dschungel."
+  satz: "Kokosnuss und Oskar schmuggeln Stachelschwein Mathilda ins Ferienlager, doch das Schiff rammt einen Felsen und alle müssen zu Fuß durch den Dschungel."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101427833
@@ -236,7 +236,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100257951
-  satz: "Der Federkönig holt nachts die Mutter des Hasenjungen Johan in sein Reich, und Johan sucht trotz der Flucht mit seinem Vater nach einem Weg, sie zurückzuholen."
+  satz: "Als der Federkönig nachts Johans Mutter holt, flieht der Vater mit dem Hasenjungen aufs Meer, doch Johan sucht einen Weg, sie zurückzuholen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100421126
@@ -264,7 +264,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100726940
-  satz: "Die Oktonauten wollen einem Kraken den Weg zurück in die Karibik bahnen und müssen dafür viele Unterwasserhöhlen durchqueren."
+  satz: "Die Oktonauten wollen einem Oktopus zurück in die Karibik helfen und müssen sich dafür durch viele Unterwasserhöhlen kämpfen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100036301
@@ -272,11 +272,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100726661
-  satz: "Die Klasse dockt mit dem Zauberschulbus an der Raumstation an und muss dort vor einem riesigen Bärtierchen fliehen."
+  satz: "Mit dem Zauberschulbus geht es zur Raumstation, wo plötzlich die Flucht vor einem gewaltigen Bärtierchen ansteht."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101333099
-  satz: "Nach dem Tod ihres Vaters findet die zwölfjährige Dalia ein rotes Buch, das sie in eine Welt zieht, deren Figuren auf das noch fehlende Ende warten."
+  satz: "Die zwölfjährige Dalia findet nach dem Tod des Vaters ein rotes Buch, das sie in eine Welt zieht, deren Figuren auf das noch fehlende Ende warten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100013017
@@ -312,7 +312,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100676727
-  satz: "Der eigensinnige Erfinder Leonardo da Vinci baut Flugmaschinen und erforscht mit Prinzessin Marguerite die große Frage nach dem Sinn des Lebens."
+  satz: "Der eigensinnige Erfinder Leonardo da Vinci baut Flugmaschinen und erforscht mit Prinzessin Marguerite, wozu wir leben."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101276521
@@ -324,7 +324,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100136619
-  satz: "Gepettos Holzsohn Pinocchio stürmt in die Welt, gerät an Gauner und verliebt sich in ein blauhaariges Mädchen, während sein Vater ihn verzweifelt sucht."
+  satz: "Gepettos Holzsohn Pinocchio stürmt in die Welt, gerät an Gauner und verliert sein Herz an ein blauhaariges Mädchen, während der Vater ihn sucht."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100414223
@@ -336,7 +336,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101484453
-  satz: "Im Sommercamp erfahren Charlie Brown und seine Freunde, dass es schließen soll, und setzen alles daran, es zu retten."
+  satz: "Als ihrem Sommercamp das Ende droht, setzen Charlie Brown und die anderen alles daran, es zu retten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100091030
@@ -356,7 +356,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101136767
-  satz: "Meerprinzessin Sereia rettet den Prinzen Lucas, lässt sich von einer Meereshexe Beine geben und hat ein Jahr, um sein Herz zu gewinnen, sonst verliert sie die Stimme."
+  satz: "Meerprinzessin Sereia rettet Prinz Lucas und erhält von einer Hexe für ein Jahr Menschengestalt: Gewinnt sie sein Herz nicht, verliert sie ihre Stimme."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100018606
@@ -368,7 +368,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100109420
-  satz: "Heidi zieht aus der Stadt zu ihrem Großvater in die Berge und entdeckt mit Freund Peter das Leben auf der Alm."
+  satz: "Das Stadtkind Heidi zieht zum Großvater auf die Alm und erlebt mit Freund Peter viele Abenteuer."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100158742
@@ -428,15 +428,15 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101507275
-  satz: "Santa ist an Weihnachten krank, die PAW Patrol sucht eine Lösung, und Bürgermeister Besserwisser schleicht zum Nordpol, um alle Geschenke zu kassieren."
+  satz: "Santa ist an Weihnachten krank, die PAW Patrol sucht eine Lösung, und Bürgermeister Besserwisser schleicht zum Nordpol, um die Gaben zu kassieren."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100415838
-  satz: "Barbie und Chelsea schwimmen mit ihren Welpen und Meerjungfrauen durch Regenbogenflüsse und fliegen mit Feen durch Zuckerwattewolken."
+  satz: "Barbie, Chelsea und Welpe Honey schwimmen mit Meerjungfrauen durch Regenbogenflüsse und fliegen mit Feen durch Zuckerwattewolken."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101186402
-  satz: "Ein Monster droht Emily Erdbeer und den anderen Beeren die Gruselzeit zu verderben, und sie müssen ihre Furcht besiegen, um das Rätsel zu lösen."
+  satz: "Ein Monster droht Emily Erdbeer und den anderen Beeren die Gruselzeit zu verderben, und nur mit Mut lässt sich das Rätsel knacken."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100008990
@@ -448,7 +448,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100506734
-  satz: "Die LEGO DC Super Hero Girls wollen herausfinden, was wirklich hinter der Schule Uber High steckt."
+  satz: "An der Schule Uber High stimmt etwas nicht, und die LEGO-Ausgabe der DC Super Hero Girls soll die Wahrheit herausfinden."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100947507
@@ -472,11 +472,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100233423
-  satz: "Drei junge Inuit suchen das sagenhafte Land Sarila, um ihr Dorf vor dem Hunger zu retten, während ein Schamane sie heimlich sabotiert."
+  satz: "Drei junge Inuit suchen das sagenhafte Land Sarila, um ihr Dorf vor dem Hunger zu retten, während ein Schamane ihre Reise sabotiert."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100425218
-  satz: "Stadthase Max landet in der Häschenschule, wo ihn Füchse an der Flucht hindern, und könnte am Ende das Goldene Ei und damit Ostern retten."
+  satz: "Stadthase Max landet in der Häschenschule, wo ihn Füchse an der Flucht hindern, und könnte schließlich das Goldene Ei und Ostern retten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100678320
@@ -544,15 +544,15 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100587065
-  satz: "Die Magie der Elfenwelt schwindet, und Prinzessin Surah bringt das letzte Drachenei zu dessen Eltern, verfolgt von den Schergen der Schattenkönigin."
+  satz: "Die Magie der Elfenwelt schwindet, und Prinzessin Surah bringt das letzte Ei der Drachen heim, während die Schattenkönigin sie jagen lässt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100605829
-  satz: "Zum Musikwettbewerb an Alises Geburtstag reist Prinzessin Mei Li heimlich mit, um Odette und Derek um Hilfe für den in einen Drachen verwandelten Chen zu bitten."
+  satz: "An Alises Geburtstag reist Prinzessin Mei Li heimlich zum Musikwettbewerb mit, um Odette und Derek um Hilfe für den zum Drachen verfluchten Chen zu bitten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100785429
-  satz: "Nach einem Waldbrand in einem Reservat aufgewachsen, zieht das Orang-Utan-Mädchen Jazzy los, um seine Eltern zu finden und den Regenwald zu schützen."
+  satz: "Nach einem Waldbrand in einem Reservat aufgewachsen, zieht Orang-Utan-Mädchen Jazzy los, um die Eltern zu suchen und den Wald zu schützen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101627824
@@ -592,7 +592,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100308167
-  satz: "Als den Feuerdrachen das Feuergras gestohlen wird, will Kokosnuss, der nicht fliegen kann, mit Oskar und Matilda beweisen, was in ihm steckt."
+  satz: "Als den Feuerdrachen das Feuergras gestohlen wird, will Kokosnuss, der nicht fliegen kann, mit Oscar und Matilda beweisen, was in ihm steckt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100374331
@@ -600,11 +600,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101497036
-  satz: "Auf einer Insel voller Strände freunden sich zwei junge Schnipfen auf unerwartete Weise an, in einem Musical nach Dr. Seuss."
+  satz: "Zwei junge Schnipfen auf einer Strandinsel werden unerwartet Freunde, in einem Musical nach Dr. Seuss."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101716604
-  satz: "Nach Pennys Wutrede über den Weihnachtskommerz schmeißt Santa hin, und sie muss selbst in den roten Anzug schlüpfen und Geschenke ausliefern."
+  satz: "Nach Pennys Wutrede über den Weihnachtskommerz schmeißt Santa hin, und nun muss sie im roten Anzug die Geschenke ausliefern."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101760311
@@ -612,7 +612,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100020715
-  satz: "Vlad aus Russland und Joska aus Ungarn wollen ohne Aufenthaltspapiere in Los Angeles ihr Glück machen und stolpern von einer Katastrophe in die nächste."
+  satz: "Vlad aus Russland und Joska aus Ungarn wollen ohne Aufenthaltspapiere in Los Angeles ihr Glück machen und stolpern von einem Schlamassel ins nächste."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100033868
@@ -644,11 +644,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100458777
-  satz: "Die Models Derek Zoolander und Hansel schützen als Superhelden Prominente und Normalos vor finsteren Mächten der Modewelt."
+  satz: "Die unverschämt gut aussehenden Helden Derek Zoolander und Hansel schützen Prominente und Normalos vor finsteren Mächten der Modewelt."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100481583
-  satz: "Barbie und Chelsea reisen in ihrer Fantasie durch Bonbon- und Juwelenreiche und retten dort allerlei Missgeschicke, vom Zauberstab bis zur Scheune."
+  satz: "Barbie und Chelsea reisen in ihrer Fantasie ins Bonbon- und Juwelenreich und meistern dort Pannen, vom verlorenen Zauberstab bis zur Schokoladenscheune."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100588524

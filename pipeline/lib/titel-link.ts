@@ -39,8 +39,8 @@ export function panelAdresse(anilist: number, karte: AkKarte, ansicht: 'datenban
 }
 
 /** Markdown-Verweis auf den Titel; ohne eigene Kennung steht nur der Name da. */
-export function titelVerweis(name: string, anilist: number, karte: AkKarte, ansicht: 'datenbank' | 'woche' = 'datenbank'): string {
-  const adresse = panelAdresse(anilist, karte, ansicht)
+export function titelVerweis(name: string, anilist: number, karte: AkKarte, ansicht: 'datenbank' | 'woche' = 'datenbank', mitSeite = mitTitelseite()): string {
+  const adresse = panelAdresse(anilist, karte, ansicht, mitSeite)
   return adresse ? `[${name}](${adresse})` : name
 }
 

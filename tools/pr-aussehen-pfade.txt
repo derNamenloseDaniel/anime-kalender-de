@@ -7,6 +7,7 @@ tools/ak-von.mjs
 tools/ansicht-abzeichen.mjs
 tools/ansicht-adressen.mjs
 tools/ansicht-art-streifen.mjs
+tools/ansicht-bahnen.mjs
 tools/ansicht-bild.mjs
 tools/ansicht-details-overlay.mjs
 tools/ansicht-duell.mjs

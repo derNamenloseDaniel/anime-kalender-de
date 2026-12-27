@@ -1396,5 +1396,6 @@ pipeline/check-erstausgabe-exklusiv.ts
 pipeline/check-panel-gegen-kalender.ts
 pipeline/check-film-name.ts
 pipeline/check-bereich-begrenzen.ts
+pipeline/check-reiter-stelle.ts
 pipeline/check-lesung-bis-zum-termin.ts
 pipeline/check-termin-nur-katalog.ts

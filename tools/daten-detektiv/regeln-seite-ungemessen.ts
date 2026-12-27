@@ -55,7 +55,7 @@ function alteStarts(b: Bestand, wege: readonly AngenommenerWeg[]): Treffer[] {
 }
 
 /**
- * DD-63 (26.12.2026), der ganze Bestand ohne Altersgrenze: angenommenes Deutsch an einer nie gelesenen Seite (`ton-nie-gemessen.ts`), dazu die
+ * DD-64 (26.12.2026), der ganze Bestand ohne Altersgrenze: angenommenes Deutsch an einer nie gelesenen Seite (`ton-nie-gemessen.ts`), dazu die
  * Starts, die DD-58 nicht mehr prüft. Nur Messung (`MESSUNG`): Der Altbestand steht täglich mit Zahl im Sammel-Issue und meldet nichts neu.
  */
 export function tonNurAngenommen(b: Bestand): Regel {
@@ -71,5 +71,5 @@ export function tonNurAngenommen(b: Bestand): Regel {
   const art = jeAnbieterText(offen.map((w) => w.art)) || '–'
   const namen = nein.length ? ` (${nein.map((w) => `${titelName(w.t)} ${w.t.id}`).join(', ')})` : ''
   const hinweis = `je Anbieter: ${je}; je Art: ${art}; alte Starts ${alt.length}; Seite gelesen ohne Deutsch, Weg behauptet es: ${nein.length}${namen}`
-  return { ...regel('DD-63', 'Deutsch nur angenommen, Seite nie gemessen (ganzer Bestand)', 'Besucher schaltet ein und hört kein Deutsch', wege.length, treffer), hinweis }
+  return { ...regel('DD-64', 'Deutsch nur angenommen, Seite nie gemessen (ganzer Bestand)', 'Besucher schaltet ein und hört kein Deutsch', wege.length, treffer), hinweis }
 }

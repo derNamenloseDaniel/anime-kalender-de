@@ -20,7 +20,7 @@ export interface SeitenBestand extends Bestand {
   jetzt?: Date
   /** Handbelege für den Katalog-Release (`data/katalog-release-von-hand.yaml`). */
   katalogBelege?: KatalogBelegEintrag[]
-  /** Meldungen der Erweiterung je Adresse (`data/prime-zugeordnet.json`), für DD-63. */
+  /** Meldungen der Erweiterung je Adresse (`data/prime-zugeordnet.json`), für DD-64. */
   primeMeldungen?: Meldungen
   /** Handbelege (`data/dub-confirmed.yaml`), für DD-53. */
   handbelege?: DubCheck[]

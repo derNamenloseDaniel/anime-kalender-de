@@ -2,7 +2,7 @@
  * **Deutsch nur angenommen, die Seite nie gelesen** (26.12.2026). Angenommen ist das Ja eines Wegs, wenn es `dubAbgeleitet` trägt (Joyn pauschal,
  * Prime-Kanal vom Anbieter, Telekom, Schwester-Shop) oder von einer anderen Seite bzw. aus der Netflix-Erstausgabe stammt (`dubBeleg` „anderswo“,
  * „netflix-eigen“). Gelesen ist eine Seite, wenn ein Handbeleg oder eine Meldung desselben Titels beim selben Anbieter genau sie nennt, gleich wie
- * sie ausfiel. Leser: Seiten-Detektiv DD-63, Prime-Prüfliste, Joyn-Liste. Ein Artikel und JustWatch sind keine Messung.
+ * sie ausfiel. Leser: Seiten-Detektiv DD-64, Prime-Prüfliste, Joyn-Liste. Ein Artikel und JustWatch sind keine Messung.
  */
 import { adressKern } from '../shared/adresse-kern.ts'
 import { anbieterName, type StreamLink, type Title } from '../shared/types.ts'

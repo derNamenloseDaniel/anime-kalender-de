@@ -1,5 +1,5 @@
 /**
- * Deutsch nur angenommen, Seite nie gelesen: `ton-nie-gemessen.ts`, DD-63 (`daten-detektiv/regeln-seite-ungemessen.ts`) und die Prime-Prüfliste
+ * Deutsch nur angenommen, Seite nie gelesen: `ton-nie-gemessen.ts`, DD-64 (`daten-detektiv/regeln-seite-ungemessen.ts`) und die Prime-Prüfliste
  * (`pruefliste-angenommen.mjs`). Je Grenze ein Fall mit und ohne Fund.
  */
 import assert from 'node:assert/strict'
@@ -146,11 +146,11 @@ const ids = (w: { t: Title }[]) => w.map((x) => x.t.id)
   assert.equal(r.folge, 'Besucher schaltet ein und hört kein Deutsch')
   const meldungen = { [seite(1)]: { titleId: 1, plattform: 'primevideo' } }
   assert.equal(tonNurAngenommen({ ...basis, releases: [], primeMeldungen: meldungen } as unknown as Bestand).treffer.length, 1, 'eine Meldung zählt als gelesen')
-  assert.deepEqual(EINSTUFUNG['DD-63'] && [EINSTUFUNG['DD-63'].wirkung, EINSTUFUNG['DD-63'].sicherheit, EINSTUFUNG['DD-63'].empfehlung], [3, 0.5, 'nein'])
-  assert.match(EINSTUFUNG['DD-63']!.stichprobe!, /Altbestand als Messung/)
+  assert.deepEqual(EINSTUFUNG['DD-64'] && [EINSTUFUNG['DD-64'].wirkung, EINSTUFUNG['DD-64'].sicherheit, EINSTUFUNG['DD-64'].empfehlung], [3, 0.5, 'nein'])
+  assert.match(EINSTUFUNG['DD-64']!.stichprobe!, /Altbestand als Messung/)
 }
 
-// ---- DD-63: ohne Altersgrenze, je Anbieter ausgewiesen, nur Messung ----
+// ---- DD-64: ohne Altersgrenze, je Anbieter ausgewiesen, nur Messung ----
 {
   const rel = (slug: string, titleId: number, datum: string, platform = 'adn') =>
     ({ slug, titleId, name: slug, platform, releaseType: 'batch', schedule: { firstEpisodeDate: datum } }) as unknown as Release
@@ -163,13 +163,13 @@ const ids = (w: { t: Title }[]) => w.map((x) => x.t.id)
     handbelege: [beleg(2, { url: seite(2), kanalMessung: 'nein' })],
   } as unknown as Bestand
   const r = tonNurAngenommen(b)
-  assert.equal(r.id, 'DD-63')
+  assert.equal(r.id, 'DD-64')
   assert.equal(r.geprueft, 4)
   assert.deepEqual(r.treffer.map((t) => t.schluessel), ['3|Joyn|https://www.joyn.de/serien/p3', '1|Joyn|https://www.joyn.de/serien/p1', '-5|Joyn|https://www.joyn.de/serien/p5', 'tag-121', 'aelter'])
   assert.equal(r.treffer[0]!.text, 'Titel 3, Joyn: Deutsch pauschal, weil Joyn deutsch ist, Seite nie gemessen')
   assert.equal(r.treffer[3]!.text, 'tag-121, ADN: Start 2026-08-27 als deutsch geführt, Ton nie gemessen')
   assert.equal(r.hinweis, 'je Anbieter: Joyn 3; je Art: joyn-pauschal 3; alte Starts 2; Seite gelesen ohne Deutsch, Weg behauptet es: 1 (Titel 2 2)')
-  assert.ok(MESSUNG.has('DD-63'), 'Altbestand meldet nicht täglich neu')
+  assert.ok(MESSUNG.has('DD-64'), 'Altbestand meldet nicht täglich neu')
 }
 assert.equal(jeAnbieterText(['a', 'c', 'b', 'c']), 'c 2, a 1, b 1')
 assert.equal(jeAnbieterText(['b', 'a']), 'a 1, b 1')

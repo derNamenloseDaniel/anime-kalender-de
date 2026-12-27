@@ -20,7 +20,7 @@ import { verpasstBeimErscheinen, verpasstImTageslauf, widerspruchNachDemTermin }
 import { anbieterOderZielMehrfach } from './regeln-seite-ziel.ts'
 
 /** Kennungen, die nur messen (Bestandsliste, kein Urteil): sie stehen im Sammel-Issue, lösen aber keine Meldung aus. */
-export const MESSUNG = new Set(['DD-30', 'DD-63'])
+export const MESSUNG = new Set(['DD-30', 'DD-64'])
 
 /** Rundgang vom 22.12.2026: Datenbank, Panel, Disc, Suche, Abo und News gegeneinander (`docs/wissen/daten-detektiv/seiten-detektiv-rundgang.md`). */
 const regelnRundgang = (b: Bestand): Regel[] => [

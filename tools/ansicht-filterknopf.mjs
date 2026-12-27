@@ -6,6 +6,7 @@
  * Eigener Browser ohne `--hide-scrollbars` (sonst misst man eine Leiste von 0 px und sieht keinen Sprung).
  */
 import { escapeAbweichungen, messeEscape } from './ansicht-filterknopf-escape.mjs'
+import { warteAufKnopf } from './ansicht-filterknopf-ruhe.mjs'
 
 const BREITEN = [1366, 1920]
 const THEMEN = ['hell', 'dunkel']
@@ -47,20 +48,20 @@ async function pruefeFall(browser, antworte, breite, thema, adresse) {
   await knopf.waitFor({ state: 'visible' })
   const zu = await seite.evaluate(messeKnopf, KNOPF)
   await knopf.click()
-  await seite.waitForTimeout(800)
+  await warteAufKnopf(seite, KNOPF, true, 800)
   const offen = await seite.evaluate(messeKnopf, KNOPF)
   await knopf.click()
-  await seite.waitForTimeout(800)
+  await warteAufKnopf(seite, KNOPF, false, 800)
   const danach = await seite.evaluate(messeKnopf, KNOPF)
   await knopf.click()
-  await seite.waitForTimeout(500)
+  await warteAufKnopf(seite, KNOPF, true, 500)
   await seite.evaluate(() => document.activeElement?.blur())
   await seite.keyboard.press('Escape')
   await seite.waitForTimeout(300)
   const draussen = await seite.evaluate((sel) => document.querySelector(sel)?.getAttribute('aria-expanded'), KNOPF)
   await knopf.focus()
   await seite.keyboard.press('Escape')
-  await seite.waitForTimeout(500)
+  await warteAufKnopf(seite, KNOPF, false, 500)
   const fokus = await seite.evaluate((sel) => document.activeElement === document.querySelector(sel), KNOPF)
   const zuNachEsc = await seite.evaluate((sel) => document.querySelector(sel)?.getAttribute('aria-expanded'), KNOPF)
   const escape = await messeEscape(seite, KNOPF)

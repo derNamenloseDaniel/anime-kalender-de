@@ -19,6 +19,7 @@ tools/ansicht-filterfenster-rechner.mjs
 tools/ansicht-filterfenster-s5.mjs
 tools/ansicht-filterfenster.mjs
 tools/ansicht-filterknopf-escape.mjs
+tools/ansicht-filterknopf-ruhe.mjs
 tools/ansicht-filterknopf.mjs
 tools/ansicht-fortsetzen.mjs
 tools/ansicht-gemeldet.mjs

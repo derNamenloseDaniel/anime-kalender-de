@@ -1,0 +1,22 @@
+[
+  {"name":"Bahnen: drei statt zwei","datei":"tools/ansicht-bahnen.mjs","suche":"bahnen = 2","ersetze":"bahnen = 3","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Bahnen: nur eine","datei":"tools/ansicht-bahnen.mjs","suche":"bahnen = 2","ersetze":"bahnen = 1","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Bahnen: allein läuft in den Bahnen mit","datei":"tools/ansicht-bahnen.mjs","suche":"aufgaben.filter((a) => !a.allein)","ersetze":"[...aufgaben]","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Bahnen: allein fällt weg","datei":"tools/ansicht-bahnen.mjs","suche":"for (const a of aufgaben.filter((x) => x.allein)) await einer(a)","ersetze":"","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Bahnen: allein zugleich statt einzeln","datei":"tools/ansicht-bahnen.mjs","suche":"for (const a of aufgaben.filter((x) => x.allein)) await einer(a)","ersetze":"await Promise.all(aufgaben.filter((x) => x.allein).map(einer))","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Bahnen: rote Prüfung zählt nicht","datei":"tools/ansicht-bahnen.mjs","suche":"if (istRot) rot.push(name)","ersetze":"","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Bahnen: Abbruch zählt als grün","datei":"tools/ansicht-bahnen.mjs","suche":"      istRot = true\n","ersetze":"      istRot = false\n","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Bahnen: fehlendes Urteil bleibt still","datei":"tools/ansicht-bahnen.mjs","suche":"if (typeof istRot !== 'boolean') throw","ersetze":"if (false) throw","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Werkzeug: Exit 3 gilt als grün","datei":"tools/ansicht-bahnen.mjs","suche":"fertig(code !== 0)","ersetze":"fertig(code === 1)","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Werkzeug: Fehlerausgabe geht verloren","datei":"tools/ansicht-bahnen.mjs","suche":"of [kind.stdout, kind.stderr]","ersetze":"of [kind.stdout]","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Aufgaben: Such-Icon-Fokus nicht mehr allein","datei":"tools/ansicht-bild.mjs","suche":"lauf: meldeSuchIconFokus, allein: true","ersetze":"lauf: meldeSuchIconFokus","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Aufgaben: Escape-Stapel fehlt","datei":"tools/ansicht-bild.mjs","suche":"    { name: 'Escape-Stapel', braucht: ['datenbank'], lauf: meldeEscapeStapel },\n","ersetze":"","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Aufgaben: Tastatur fährt die Fokus-Prüfung","datei":"tools/ansicht-bild.mjs","suche":"lauf: meldeSuchIconTastatur }","ersetze":"lauf: meldeSuchIconFokus }","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Aufgaben: Kachel-Ecken fehlt auch mit Schalter","datei":"tools/ansicht-bild.mjs","suche":"...(kachelEcken ? [","ersetze":"...(false ? [","tests":["node tools/ansicht-bahnen.test.mjs"]},
+  {"name":"Kette: Schalter für Kachel-Ecken fehlt","datei":"package.json","suche":"tools/ansicht-bild.mjs --kachel-ecken &&","ersetze":"tools/ansicht-bild.mjs &&","tests":["node tools/schwer-verdrahtung.test.mjs"]},
+  {"name":"Ruhe: Zustand egal","datei":"tools/ansicht-filterknopf-ruhe.mjs","suche":" || laeuft || !erreicht","ersetze":" || laeuft","tests":["node tools/ansicht-filterknopf-ruhe.test.mjs"]},
+  {"name":"Ruhe: laufende Animation egal","datei":"tools/ansicht-filterknopf-ruhe.mjs","suche":" || laeuft || !erreicht","ersetze":" || !erreicht","tests":["node tools/ansicht-filterknopf-ruhe.test.mjs"]},
+  {"name":"Ruhe: sofort zufrieden","datei":"tools/ansicht-filterknopf-ruhe.mjs","suche":"vorher.seit >= ruheMs","ersetze":"vorher.seit >= 0","tests":["node tools/ansicht-filterknopf-ruhe.test.mjs"]},
+  {"name":"Ruhe: Breite des Docks zählt nicht","datei":"tools/ansicht-filterknopf-ruhe.mjs","suche":"kasten(knopf?.closest('.fixed'))","ersetze":"null","tests":["node tools/ansicht-filterknopf-ruhe.test.mjs"]},
+  {"name":"Ruhe: jeder Fehler wird verschluckt","datei":"tools/ansicht-filterknopf-ruhe.mjs","suche":"if (e.name !== 'TimeoutError') throw e","ersetze":"void e","tests":["node tools/ansicht-filterknopf-ruhe.test.mjs"]}
+]

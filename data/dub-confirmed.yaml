@@ -48208,3 +48208,13 @@
   dub: true
   checkedAt: '2026-12-27'
   note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], tr|Türkisch, it|Italienisch, fr|Französisch, en|Englisch, hi|Hindi, id|Indonesisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: Um jeden Preis"
+
+# --- Anime2You-Automatik, 2026-12-27: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 119978
+  title: "Beauty Water"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-27'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Beauty Water« Laufzeit: 85 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

@@ -120,15 +120,19 @@ try {
   schreibe('data/curated/leer', '')
   schreibe('extension/leer', '')
   schreibe('alle.json', [...ABGEHAKT, ...HALB])
-  schreibe(join('data', 'cartoons.json'), { '-900004': { staffeln: [9, 20, 15].map((folgen, i) => ({ nr: i + 1, folgen })) } })
   schreibe('offen.json', [...HALB, ...GEMISCHT, ...QUELLEN, ...NUR_GEMISCHT, ...AM_NETFLIX, ...REIHE])
 
   /* Der volle Durchgang selbst, ohne Vorgeschichte: Vor dem 27.12.2026 blieb davon „Folgen 1–25“. */
   schreibe('data/dub-confirmed.yaml', '# leer\n')
-  schreibe('offen.json', ABGEHAKT)
+  schreibe('offen.json', [...ABGEHAKT, ...HALB, ...QUELLEN])
+  /* Wie nach einem Bau: je Staffel ein Weg auf dieselbe Seite. */
+  schreibe('public/data/cartoons.json', CARTOONS.map((t) => (t.id === -900002 ? { ...t, streams: [...t.streams, ...t.streams] } : t)))
   starte('pipeline/fetch-pruefungen.ts', '2026-12-26')
   assert.deepEqual(beleg(-456).dubRanges.map(spanne), [[1, GEMESSEN, true]], 'voller Durchgang: jede Staffel zählt für sich')
-  assert.equal(abgehakt().length, ABGEHAKT.length, 'alle Meldungen angekommen')
+  assert.deepEqual(beleg(-900002).dubRanges.map(spanne), [[1, 25, true], [51, 74, true]], 'auch mit einem Weg je Staffel und fremder Folgensumme')
+  assert.deepEqual(beleg(-900004).dubRanges.map(spanne), [[1, 9, true]], 'ohne passenden Schnitt gilt nur Staffel 1')
+  assert.equal(abgehakt().length, ABGEHAKT.length + HALB.length + 9, 'was angekommen ist, ist abgehakt; Staffel 2 ohne Schnitt nicht')
+  schreibe(join('data', 'cartoons.json'), { '-900004': { staffeln: [9, 20, 15].map((folgen, i) => ({ nr: i + 1, folgen })) } })
   schreibe('data/dub-confirmed.yaml', FALSCH)
 
   assert.equal(offeneStaffeln('2026-12-27')['Die Simpsons'].length, 36, 'Ausgangslage wie gemessen: 36 von 38 Staffeln offen')

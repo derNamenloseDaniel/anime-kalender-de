@@ -41,5 +41,5 @@
   {"name":"Wächter: auch ein Nein braucht das Feld","aenderungen":[{"datei":"pipeline/lib/nur-artikel.ts","suche":"z.dub === true && !z.nurArtikel","ersetze":"!z.nurArtikel","zeile":19}],"tests":["npx tsx pipeline/check-nur-artikel.ts"]},
   {"name":"Wächter: Feld am Nein erlaubt","aenderungen":[{"datei":"pipeline/lib/nur-artikel.ts","suche":"z.dub !== true || /Tonspuren","ersetze":"/Tonspuren","zeile":20}],"tests":["npx tsx pipeline/check-nur-artikel.ts"]},
   {"name":"Wächter: Feld an gelesener Tonspur erlaubt","aenderungen":[{"datei":"pipeline/lib/nur-artikel.ts","suche":" || /Tonspuren:/.test(note)","ersetze":"","zeile":20}],"tests":["npx tsx pipeline/check-nur-artikel.ts"]},
-  {"name":"check-handbelege warnt nicht","aenderungen":[{"datei":"pipeline/check-handbelege.ts","suche":"artikelMarkeFehler(rohBelege as DubCheck[])","ersetze":"[] as string[]","zeile":400}],"tests":["npx tsx pipeline/check-handbelege-veraltet-lauf.ts"]}
+  {"name":"check-handbelege warnt nicht","aenderungen":[{"datei":"pipeline/check-handbelege.ts","suche":"artikelMarkeFehler(rohBelege as DubCheck[])","ersetze":"[] as string[]","zeile":401}],"tests":["npx tsx pipeline/check-handbelege-veraltet-lauf.ts"]}
 ]

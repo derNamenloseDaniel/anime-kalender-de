@@ -75,10 +75,11 @@ import { nurAusAdnSprung, sprungMeldungen } from './lib/handbeleg-adn-sprung.ts'
   Fehlt das Häkchen auf allen Teilwegen der Adresse, bleibt es ein Fehler.
 */
 const roh = readJson<Title[] | Record<string, Title>>(resolve(ROOT, 'public/data/titles.json'), [])
-/* Cartoons (negative Kennungen) tragen seit dem 16.09.2026 ebenfalls Handbelege. */
+/* Cartoons (negative Kennungen) tragen seit dem 16.09.2026 ebenfalls Handbelege, Animationsfilme seit dem 27.12.2026 (Ray Gunn). */
 const titel = [
   ...(Array.isArray(roh) ? roh : Object.values(roh)),
   ...readJson<Title[]>(resolve(ROOT, 'public/data/cartoons.json'), []),
+  ...readJson<Title[]>(resolve(ROOT, 'public/data/animationsfilme.json'), []),
 ]
 const nachId = new Map(titel.map((t) => [t.id, t]))
 

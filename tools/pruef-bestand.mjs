@@ -116,7 +116,7 @@ export function ladeFilme(wurzel, plattform, andere, erbeten) {
   const r = regeln(wurzel)
   if (!r.erweitert) return []
   const { filme, geteilt } = ohneGeteilteAdressen(leseFilme(wurzel), andere)
-  const lautQuelle = (t, s) => r.ausblenden.includes(angabe(t, plattform, s, r).vertrauen)
+  const lautQuelle = (t) => r.ausblenden.includes(angabe(t, plattform, {}, r).vertrauen)
   const { filme: gewaehlt, zahl } = waehleFilme(filme, plattform, { erbeten, lautQuelle })
   console.log(
     `Filme ${PLATFORMS[plattform].name}: ${zahl.offen} zu messen, ${zahl.wartend} warten auf einen Platz, ${zahl.lautQuelle} deutsch laut JustWatch (nicht auf der Liste), ` +

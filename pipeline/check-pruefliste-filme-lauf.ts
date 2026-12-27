@@ -11,6 +11,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { addDays, todayIso } from '../shared/time.ts'
 import type { Title } from '../shared/types.ts'
 
 const REPO = resolve(import.meta.dirname, '..')
@@ -49,16 +50,20 @@ const FAELLE = ['ja', 'nein', 'weg', 'offen', 'jw'] as const
 const NUMMER = Object.fromEntries(ANBIETER.map((a, i) => [a, Object.fromEntries(FAELLE.map((f, j) => [f, 900100 + i * 10 + j]))])) as Record<Anbieter, Record<(typeof FAELLE)[number], number>>
 /** Diese Adresse trägt auch ein Cartoon. */
 const GETEILT = 900190
+/** Bei Netflix für die Reihenfolge: ein Titel des Hauptbestands und ein Film aus diesem Jahr. */
+const HAUPT = 900191
+const NEU = 900192
 
-function rohFilm(a: Anbieter, n: number, de = false): [string, object] {
-  const film = { id: id(n), tmdbId: n, titleOrig: `Probe ${n}`, titleDe: `Probe ${n}`, sprache: 'en', jahr: 2020, start: '2020-03-01', laufzeit: 90, genres: ['Animation'], land: ['US'], stimmen: 500 }
+function rohFilm(a: Anbieter, n: number, de = false, start = '2020-03-01'): [string, object] {
+  const film = { id: id(n), tmdbId: n, titleOrig: `Probe ${n}`, titleDe: `Probe ${n}`, sprache: 'en', jahr: 2020, start, laufzeit: 90, genres: ['Animation'], land: ['US'], stimmen: 500 }
   return [String(n), { ...film, anbieterDe: [TMDB_NAME[a]], jw: [{ anbieter: TMDB_NAME[a], art: 'FLATRATE', url: adresse(a, n), ...(de ? { de } : {}) }] }]
 }
 
 function kulisse(): void {
   const filme = ANBIETER.flatMap((a) => FAELLE.map((f) => rohFilm(a, NUMMER[a][f], f === 'jw')))
-  inDaten('animationsfilme.json', Object.fromEntries([...filme, rohFilm('netflix', GETEILT)]))
-  schreibe('public/data/titles.json', [{ id: 1, titleRomaji: 'Füllung', format: 'TV', episodes: 12, streams: [] }])
+  const neu = rohFilm('netflix', NEU, false, addDays(todayIso(), -30)) // uhr-echt: die Erzeuger lesen selbst den heutigen Tag
+  inDaten('animationsfilme.json', Object.fromEntries([...filme, neu, rohFilm('netflix', GETEILT)]))
+  schreibe('public/data/titles.json', [{ id: 1, titleRomaji: 'Füllung', format: 'TV', episodes: 12, streams: [{ platform: 'netflix', url: adresse('netflix', HAUPT) }] }])
   schreibe('public/data/cartoons.json', [{ id: -7, titleEn: 'Serie', format: 'TV', episodes: 1, streams: [{ platform: 'netflix', url: adresse('netflix', GETEILT) }] }])
   for (const d of ['releases', 'ohne-synchro']) schreibe(`public/data/${d}.json`, [])
   schreibe('public/data/franchises.json', {})
@@ -90,9 +95,9 @@ interface Eintrag {
   eintraege?: Teil[]
 }
 const DATEI = { netflix: 'netflix', disneyplus: 'disney', primevideo: 'amazon' }
-/** Kennungen mit offener Arbeit auf der Liste, als TMDB-Nummer. */
+/** Filme mit offener Arbeit auf der Liste, als TMDB-Nummer; der neue Film steht nur für die Reihenfolge da. */
 const offeneFilme = (a: Anbieter): number[] =>
-  Object.values(lies<Record<string, Eintrag>>(`extension/offene-${DATEI[a]}.js`)).flatMap((e) => (e.staffeln ?? e.eintraege ?? []).filter((x) => x.offen && x.id < -1e8).map((x) => -1e8 - x.id)).sort()
+  Object.values(lies<Record<string, Eintrag>>(`extension/offene-${DATEI[a]}.js`)).flatMap((e) => (e.staffeln ?? e.eintraege ?? []).filter((x) => x.offen && x.id < -1e8).map((x) => -1e8 - x.id)).filter((n) => n !== NEU).sort()
 interface Stand {
   plattform: string
   offen: number
@@ -101,6 +106,9 @@ interface Stand {
   ohneSeite: number
   ziele: { url: string }[]
 }
+/** Die Adressen der drei, die nur bei Netflix und nur für Reihenfolge und geteilte Seite da sind. */
+const BEIWERK = [HAUPT, NEU, GETEILT].map((n) => adresse('netflix', n))
+const filmZiele = (a: Anbieter): string[] => stand(a).ziele.map((z) => z.url).filter((u) => !BEIWERK.includes(u)).sort()
 const stand = (a: Anbieter): Stand => lies<{ anbieter: Stand[] }>('public/data/pruefstand.json').anbieter.find((x) => x.plattform === a)!
 
 /** Die Meldung eines Films, wie der Worker sie herausgibt; `folge`: Disney+ und mancher Player nennen Folge 1. */
@@ -144,14 +152,15 @@ function pruefeVorher(protokoll: string): void {
     const n = NUMMER[a]
     assert.deepEqual(offeneFilme(a), [n.ja, n.nein, n.weg, n.offen], `${a}: vier Filme zu messen; „laut JustWatch“ und die geteilte Seite nicht`)
     const s = stand(a)
-    const cartoon = a === 'netflix' ? 1 : 0
-    assert.deepEqual([s.offen, s.gesamt, s.gemeldet, s.ohneSeite, s.ziele.length], [4 + cartoon, 4 + cartoon, 0, 0, 4 + cartoon], `${a}: der Prüfstand zählt dieselben`)
-    assert.deepEqual(s.ziele.map((z) => z.url).filter((u) => u !== adresse('netflix', GETEILT)).sort(), [n.ja, n.nein, n.weg, n.offen].map((x) => adresse(a, x)))
+    const zahl = a === 'netflix' ? 4 + BEIWERK.length : 4
+    assert.deepEqual([s.offen, s.gesamt, s.gemeldet, s.ohneSeite, s.ziele.length], [zahl, zahl, 0, 0, zahl], `${a}: der Prüfstand zählt dieselben`)
+    assert.deepEqual(filmZiele(a), [n.ja, n.nein, n.weg, n.offen].map((x) => adresse(a, x)))
   }
+  assert.deepEqual(stand('netflix').ziele.slice(0, 3).map((z) => z.url), BEIWERK, 'Reihenfolge: Hauptbestand, neuer Film, Cartoon, dann ältere Filme')
   const netflix = lies<Record<string, Eintrag>>('extension/offene-netflix.js')
   assert.deepEqual(netflix[GETEILT]!.staffeln!.map((s) => s.id), [-7], 'die geteilte Seite steht einmal da, beim Cartoon')
   assert.equal(netflix[NUMMER.netflix.ja]!.staffeln![0]!.film, true)
-  assert.match(protokoll, /Filme Netflix: 4 zu messen, 0 warten auf einen Platz, 1 deutsch laut JustWatch \(nicht auf der Liste\), 0 beantwortet, 0 ohne Adresse, 1 an der Adresse/)
+  assert.match(protokoll, /Filme Netflix: 5 zu messen, 0 warten auf einen Platz, 1 deutsch laut JustWatch \(nicht auf der Liste\), 0 beantwortet, 0 ohne Adresse, 1 an der Adresse/)
   assert.match(protokoll, /Filme Disney\+: .*, 0 an der Adresse/)
 }
 
@@ -163,7 +172,7 @@ function pruefeNachher(): void {
     assert.deepEqual([wege(n.nein), wege(n.weg)], [[], []], `${a}: Nein und „nicht verfügbar“ nehmen den Weg heraus, wie bei Titeln und Cartoons`)
     assert.deepEqual(wege(n.offen), [{ platform: a, url: adresse(a, n.offen) }], `${a}: ohne Meldung bleibt der Weg offen`)
     assert.deepEqual(offeneFilme(a), [n.offen], `${a}: gemeldete Filme sind von der Liste`)
-    assert.deepEqual(stand(a).ziele.map((z) => z.url).filter((u) => u !== adresse('netflix', GETEILT)), [adresse(a, n.offen)], `${a}: … und aus dem Prüfstand`)
+    assert.deepEqual(filmZiele(a), [adresse(a, n.offen)], `${a}: … und aus dem Prüfstand`)
   }
 }
 
@@ -179,7 +188,7 @@ async function pruefeWiedervorlage(): Promise<void> {
 /** Ohne `erweitert` bleibt die Liste, wie sie ohne Cartoons und Filme war. */
 async function pruefeSchalter(): Promise<void> {
   await starte([join(REPO, 'tools/extension-offene-liste.mjs')], { PRUEFLISTE_ERWEITERT: '0' })
-  assert.deepEqual(lies('extension/offene-netflix.js'), {})
+  assert.deepEqual(Object.keys(lies<object>('extension/offene-netflix.js')), [String(HAUPT)])
 }
 
 try {

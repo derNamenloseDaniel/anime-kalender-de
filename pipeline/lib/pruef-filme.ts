@@ -50,8 +50,8 @@ export type FilmLage = 'beantwortet' | 'offen' | 'wartend' | 'lautQuelle' | 'ohn
 interface WahlRegeln {
   /** Kennungen mit Wiedervorlage: Sie kommen immer auf die Liste. */
   erbeten: { has(id: number): boolean }
-  /** Nennt eine Quelle, der wir dafür folgen, an diesem Weg schon Deutsch? */
-  lautQuelle: (t: PruefFilm, s: StreamLink) => boolean
+  /** Nennt eine Quelle, der wir dafür folgen, den Film bei diesem Anbieter schon auf Deutsch? */
+  lautQuelle: (t: PruefFilm) => boolean
   hoechstens?: number
 }
 
@@ -65,7 +65,7 @@ export function waehleFilme(filme: PruefFilm[], plattform: string, { erbeten, la
     if (!s.url) return 'ohneAdresse'
     if (s.dub !== undefined) return 'beantwortet'
     if (erbeten.has(t.id)) return 'offen'
-    if (lautQuelle(t, s)) return 'lautQuelle'
+    if (lautQuelle(t)) return 'lautQuelle'
     return zahl.offen < hoechstens ? 'offen' : 'wartend'
   }
   const start = (t: PruefFilm): string => t.jpStart ?? String(t.jpYear ?? '')

@@ -14,7 +14,7 @@
     "web/src": {
       "funktionen": 0,
       "dateien": 0,
-      "ketten": 36
+      "ketten": 35
     },
     "worker/src": {
       "funktionen": 0,
@@ -23,7 +23,7 @@
     },
     "extension": {
       "funktionen": 0,
-      "dateien": 10343,
+      "dateien": 10298,
       "ketten": 45
     },
     "tools": {

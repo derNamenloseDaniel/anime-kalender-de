@@ -1,5 +1,3 @@
-import type { NewsEintrag } from './types.ts'
-
 /** Was die Kopfdatei der News nicht trägt: das Kino und die Meldungen der übrigen Tage. Die Seite holt die Datei, sobald ihr größtes Bild zu sehen ist. */
 export const NEWS_REST = 'news-rest'
 
@@ -38,7 +36,7 @@ export function zaehleErst(erst: NewsErst, grenze: string, mitEcchi: boolean): M
 }
 
 /** Beide Teile wieder in der Reihenfolge der ganzen Liste. */
-export function fuegeEin(erste: readonly NewsEintrag[], rest: readonly NewsEintrag[], plaetze: readonly number[]): NewsEintrag[] {
+export function fuegeEin<T>(erste: readonly T[], rest: readonly T[], plaetze: readonly number[]): T[] {
   const liste = [...rest]
   plaetze.forEach((platz, i) => liste.splice(platz, 0, erste[i]!))
   return liste

@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import type { ReleaseEvent } from '@shared/types.ts'
 import type { Dataset } from '../lib/data.ts'
 import { istStaffelstart } from '../lib/staffelstart.ts'
+import { terminSorte } from '@shared/termin-sorte.ts'
 import { addDays, formatDate, nowHhMm, startOfWeek, todayIso, weekdayName } from '@shared/time.ts'
 import { fruehesteKommende, kachelAngabe } from '@shared/laeuft-jetzt.ts'
 import { useLang } from '../lib/i18n.tsx'
@@ -46,15 +47,13 @@ export function tageDerWoche(events: ReleaseEvent[], monday: string): Tag[] {
   return Array.from({ length: 7 }, (_, i) => {
     const date = addDays(monday, i)
     const alle = (byDate.get(date) ?? []).slice().sort(nachZeit)
-    /* Disc-Termine sind eine eigene Sorte: weniger interessant, gehören nicht in den Stream-Zähler. */
-    const disc = alle.filter((e) => e.releaseType === 'disc')
-    const stream = alle.filter((e) => e.platform !== 'tv' && e.releaseType !== 'disc')
+    const stream = alle.filter((e) => terminSorte(e) === 'stream')
     const imRaster = stream.filter((e) => !e.zweitanbieter)
     return {
       date,
       stream,
-      disc,
-      tv: alle.filter((e) => e.platform === 'tv'),
+      disc: alle.filter((e) => terminSorte(e) === 'disc'),
+      tv: alle.filter((e) => terminSorte(e) === 'tv'),
       zweit: stream.filter((e) => e.zweitanbieter),
       timed: imRaster.filter((e) => e.time),
       untimed: imRaster.filter((e) => !e.time),
@@ -119,6 +118,7 @@ function TagZeile({
   landingId?: string
   landingRef: React.RefObject<HTMLDivElement | null>
 }) {
+  const { t } = useLang()
   const heute = tag.date === today
   const vorbei = tag.date < today
   /* Ausgeschaltet bleibt der Kasten mit dem Auge stehen, solange der Tag Fernsehtermine hat — gezeigt werden dann nur Premieren. */
@@ -138,7 +138,7 @@ function TagZeile({
         vorbei ? 'ak-vorbei' : '',
       ].join(' ')}
     >
-      <TagKopf tag={tag} heute={heute} tvAn={p.tvAn} />
+      <TagKopf date={tag.date} heute={heute} zahl={zaehlung(tag.stream.length, p.tvAn ? tag.tv.length : 0, tag.disc.length, t)} />
       <div className={['flex min-w-0 flex-col gap-4', rasterLeer && zeigeTv ? 'lg:min-h-[250px]' : ''].join(' ')}>
         {!rasterLeer && <PosterRaster tag={tag} p={p} heute={heute} now={now} landingId={landingId} landingRef={landingRef} />}
         <ZweitanbieterZeilen termine={tag.zweit} data={p.data} hidden={p.hidden} vorbeiBis={vorbeiBis} onOpen={p.onOpen} />
@@ -169,21 +169,19 @@ function TvSpalte({ tag, p, vorbeiBis, jetzt }: { tag: Tag; p: WocheProps; vorbe
   )
 }
 
-function TagKopf({ tag, heute, tvAn }: { tag: Tag; heute: boolean; tvAn: boolean }) {
+function TagKopf({ date, heute, zahl }: { date: string; heute: boolean; zahl: string }) {
   const { t } = useLang()
   const farbe = heute ? 'text-ak-akzent-text' : 'ak-titel text-ak-text'
   return (
     <div className="flex items-baseline gap-3 lg:flex-col lg:items-start lg:gap-1">
       <h2 className={`text-[13px] font-bold uppercase tracking-[0.12em] ${farbe}`}>
-        {weekdayName(tag.date, true)}
+        {weekdayName(date, true)}
         {heute && <span> · {t('week.today')}</span>}
       </h2>
       <span className={`order-first font-display text-3xl leading-none font-bold lg:order-none lg:text-[44px] ${farbe}`}>
-        {Number(tag.date.slice(8))}
+        {Number(date.slice(8))}
       </span>
-      <span className="ml-auto text-xs text-ak-leise lg:ml-0">
-          {zaehlung(tag.stream.length, tvAn ? tag.tv.length : 0, tag.disc.length, t)}
-      </span>
+      <span className="ml-auto text-xs text-ak-leise lg:ml-0">{zahl}</span>
     </div>
   )
 }

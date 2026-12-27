@@ -3,6 +3,7 @@ import type { ReleaseEvent } from '@shared/types.ts'
 import type { Dataset } from '../../lib/data.ts'
 import type { AppRoute } from '../../lib/router.ts'
 import { activeFilterCount, EMPTY_FILTERS, type FilterState } from '../../lib/filters.ts'
+import { terminSorte } from '@shared/termin-sorte.ts'
 import { addDays, monthName, startOfMonth, startOfWeek, todayIso } from '@shared/time.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { merkeZielTag } from '../../lib/ziel-tag.ts'
@@ -49,8 +50,8 @@ export function KalenderBereich(p: KalenderBereichProps) {
   const [von, bis] = spanne(route)
   const zeitraum = useMemo(() => p.data.events.filter((e) => e.date >= von && e.date <= bis), [p.data, von, bis])
   const imZeitraum = useMemo(() => p.events.filter((e) => e.date >= von && e.date <= bis), [p.events, von, bis])
-  const handel = imZeitraum.filter((e) => e.releaseType === 'disc').length
-  const stream = imZeitraum.filter((e) => e.platform !== 'tv' && e.releaseType !== 'disc').length
+  const handel = imZeitraum.filter((e) => terminSorte(e) === 'disc').length
+  const stream = imZeitraum.filter((e) => terminSorte(e) === 'stream').length
   const tv = imZeitraum.length - stream - handel
   const unterzeile = monat
     ? zaehlung(stream, p.tvAn ? tv : 0, handel, t)

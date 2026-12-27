@@ -3,7 +3,7 @@ name: Messprobe Blood (Sprache)
 on:
   push:
     branches: [poc/blood-messung]
-    paths: ['poc/sprache/**', '.github/workflows/poc-blood-sprache.yml']
+    paths: ['poc/sprache/**', 'poc/web/**', '.github/workflows/poc-blood-sprache.yml']
 permissions:
   contents: read
 concurrency:

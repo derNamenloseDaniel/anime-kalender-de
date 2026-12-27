@@ -1,0 +1,41 @@
+/// Liest unsere Titeldatei (4 MB JSON) und zählt je Genre: das Muster der meisten Pipeline-Schritte.
+namespace suche.lesen
+
+/// Die drei Felder, die der Schritt braucht; alle anderen überliest der Leser.
+@derive(std.Json)
+pub struct Titel {
+    pub id: i64
+    pub genres: Vec<str> = []
+    pub titleDe: Option<str> = .None
+}
+
+/// Aufruf: `lesen TITELDATEI RUNDEN`
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow, std.json.Bad } {
+    provide { std.sys.Host } {
+        let a = std.os.args()
+        let runden = std.num.parse_u64(a[1])?
+        for r in 0..runden {
+            let text = std.sys.Fs.read_text(a[0])?
+            let titel = std.json.decode<Vec<Titel>>(text)?
+            let je_genre: Map<str, u64> = Map.new()
+            let deutsch: u64 = 0
+            for t in titel {
+                if t.titleDe is .Some(_) { deutsch += 1 }
+                for g in t.genres {
+                    let bisher: u64 = je_genre.lookup(g) ?? 0
+                    je_genre.insert(g.clone(), bisher + 1)
+                }
+            }
+            if r + 1 == runden {
+                let namen = je_genre.keys()
+                namen.sort()
+                let aus = "${titel.len()} $deutsch"
+                for n in namen {
+                    let zahl: u64 = je_genre.lookup(n) ?? 0
+                    aus.push(" $n=$zahl")
+                }
+                std.sys.Stdio.write_out("$aus\n")?
+            }
+        }
+    }
+}

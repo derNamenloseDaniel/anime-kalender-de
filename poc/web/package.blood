@@ -1,0 +1,8 @@
+/// Die Titelsuche als WebAssembly-Modul für den Browser. `suche.blood` und `schnell.blood` legt messen.sh daneben.
+Package {
+    name: "suche-web"
+    src: "."
+    entry: "suche.root"
+    caps: []
+    ffi: Ffi { symbols: ["b_suche*"] }
+}

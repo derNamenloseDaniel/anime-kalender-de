@@ -1,35 +1,46 @@
 #!/usr/bin/env bash
-# Prüft, baut und misst die Titelsuche in Blood und TypeScript. Jede Zeile „MESS name;Sekunden;CPU;RAM in MB“.
+# Prüft, baut und misst Titelsuche und Titeldatei-Leser in Blood und TypeScript. Jede Zeile „MESS name;Sekunden;CPU;System;RAM in KB“.
 set -uo pipefail
 mkdir -p ergebnis
+E=$PWD/ergebnis
 mess() { # Name, Befehl…
   local name=$1; shift
-  /usr/bin/time -f "%e;%U;%S;%M" -o ergebnis/zeit.txt "$@" > ergebnis/aus.txt 2>&1
+  /usr/bin/time -f "%e;%U;%S;%M" -o "$E/zeit.txt" "$@" > "$E/aus.txt" 2>&1
   local code=$?
-  echo "MESS $name;$(tail -1 ergebnis/zeit.txt);code $code;$(tail -1 ergebnis/aus.txt | cut -c1-160)"
-  if [ $code -ne 0 ]; then head -c 6000 ergebnis/aus.txt; fi
+  echo "MESS $name;$(tail -1 "$E/zeit.txt");code $code;$(tail -1 "$E/aus.txt" | cut -c1-160)"
+  if [ $code -ne 0 ]; then head -c 5000 "$E/aus.txt"; fi
 }
 
 echo "== Blood: prüfen, testen, bauen"
 cd poc/sprache
-mkdir -p ergebnis
-for r in 1 2 3; do mess "blood check $r" blood check; done
-for r in 1 2 3; do mess "blood test $r" blood test; done
-mess "blood build kalt" blood build -o ../../ergebnis/suche
-echo "// Änderung" >> suche.blood
-mess "blood test nach Änderung" blood test
-mess "blood build nach Änderung" blood build -o ../../ergebnis/suche
+mess "blood check kalt" blood check
+mess "blood test kalt" blood test
+mess "blood build suche" blood build -o "$E/suche"
+mess "blood build lesen" blood build suche.lesen.main -o "$E/lesen"
+for r in 1 2 3; do # echte Codeänderung, jedes Mal eine andere
+  sed -i "s/gemeinsam \* [0-9]* >= (paare.len() + andere.len()) \* [0-9]*/gemeinsam * $((20 * (r + 1))) >= (paare.len() + andere.len()) * $((6 * (r + 1)))/" suche.blood
+  mess "blood test nach Codeänderung $r" blood test
+  mess "blood build nach Codeänderung $r" blood build -o "$E/suche"
+done
 cd ../..
-ls -l ergebnis/suche || exit 1
 
-echo "== TypeScript: prüfen"
-for r in 1 2 3; do mess "tsc $r" npx tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --types node --allowImportingTsExtensions poc/sprache/suche.ts; done
+echo "== Blood: WebAssembly"
+cp poc/sprache/suche.blood poc/sprache/schnell.blood poc/web/
+(cd poc/web && mess "blood build wasm" blood build suche.root -o "$E/suche.wasm" --cdylib --target wasm32-unknown-unknown --opt z)
+[ -f "$E/suche.wasm" ] && node poc/web/lauf.mjs "$E/suche.wasm"
 
-echo "== Laufzeit, 1 und 6 Durchgänge abwechselnd"
-for r in 0 1 2 3 4; do
+ls -l "$E"
+TS="node --experimental-strip-types --no-warnings"
+echo "== Laufzeit, abwechselnd"
+for r in 0 1 2 3; do
   for n in 1 6; do
-    mess "blood n=$n r=$r" ergebnis/suche ergebnis/titel.txt ergebnis/fragen.txt $n
-    mess "ts wie heute n=$n r=$r" node --experimental-strip-types --no-warnings poc/sprache/suche.ts ergebnis/titel.txt ergebnis/fragen.txt $n
-    mess "ts getunt n=$n r=$r" node --experimental-strip-types --no-warnings poc/sprache/suche.ts ergebnis/titel.txt ergebnis/fragen.txt $n --schnell
+    mess "blood n=$n r=$r" "$E/suche" "$E/titel.txt" "$E/fragen.txt" $n
+    mess "blood getunt n=$n r=$r" "$E/suche" "$E/titel.txt" "$E/fragen.txt" $n --schnell
+    mess "ts wie heute n=$n r=$r" $TS poc/sprache/suche.ts "$E/titel.txt" "$E/fragen.txt" $n
+    mess "ts getunt n=$n r=$r" $TS poc/sprache/suche.ts "$E/titel.txt" "$E/fragen.txt" $n --schnell
+  done
+  for n in 1 11; do
+    mess "lesen blood n=$n r=$r" "$E/lesen" public/data/titles.json $n
+    mess "lesen ts n=$n r=$r" $TS poc/sprache/lesen.ts public/data/titles.json $n
   done
 done

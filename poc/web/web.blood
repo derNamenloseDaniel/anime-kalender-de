@@ -1,0 +1,24 @@
+namespace suche
+
+/// Sucht alle Fragen in allen Titeln, `runden` mal; die Summe belegt dieselben Treffer.
+@export("b_suche")
+pub fn b_suche(titel: [u8], fragen: [u8], runden: u32) -> u64 {
+    let t = worte_aus(std.text.from_utf8_slice(titel) ?? "")
+    let f = worte_aus(std.text.from_utf8_slice(fragen) ?? "")
+    let summe: u64 = 0
+    for _ in 0..runden {
+        let r = suche_schnell(t, f)
+        summe += r.1
+    }
+    summe
+}
+
+/// Hält `b_suche` im Modul.
+@export("b_suche_root")
+pub fn root(flag: u32) -> u32 {
+    if flag == 1112292401 {
+        let eins: [u8; 1] = [97u8]
+        let _ = b_suche(eins, eins, 1)
+    }
+    1112292401
+}

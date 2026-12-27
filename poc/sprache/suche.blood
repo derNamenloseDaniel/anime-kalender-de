@@ -53,7 +53,7 @@ pub fn toleranz(laenge: u64) -> u64 {
 }
 
 /// Beginnt `a` mit `b`?
-fn beginnt(a: [u32], b: [u32]) -> bool {
+pub fn beginnt(a: [u32], b: [u32]) -> bool {
     a.len() >= b.len() && a[0..b.len()].eq(b)
 }
 

@@ -1,0 +1,112 @@
+/// Dieselbe Suche getunt: Buchstabenpaare je Wort einmal, eine Zeile im Abstand, keine Listen je Vergleich.
+namespace suche
+
+/// Ein Titelwort mit seinen Zeichen und Buchstabenpaaren ohne Doppelte.
+pub struct Wort {
+    pub zeichen: Vec<u32>
+    pub paare: Vec<u64>
+}
+
+/// Buchstabenpaare ohne Doppelte; ein Wort hat wenige, darum reicht die lineare Suche.
+pub fn paare_von(w: [u32]) -> Vec<u64> {
+    let out: Vec<u64> = []
+    for i in 1..w.len() {
+        let p: u64 = w[i - 1].to_u64() * 4294967296 + w[i].to_u64()
+        if !out.contains(p) { out.push(p) }
+    }
+    out
+}
+
+/// Levenshtein-Abstand mit einer wiederverwendeten Zeile, abgebrochen über `max`.
+pub fn abstand_schnell(a: [u32], b: [u32], max: u64, mut zeile: Vec<u64>) -> u64 {
+    let n = b.len()
+    let unterschied: u64 = if a.len() > n { a.len() - n } else { n - a.len() }
+    if unterschied > max { return max + 1 }
+    for j in 0..n + 1 { zeile[j] = j }
+    for i in 1..a.len() + 1 {
+        let c = a[i - 1]
+        let schraeg: u64 = zeile[0]
+        zeile[0] = i
+        let links: u64 = i
+        let kleinster: u64 = i
+        for j in 1..n + 1 {
+            let oben: u64 = zeile[j]
+            let kosten: u64 = if c == b[j - 1] { 0 } else { 1 }
+            let wert: u64 = std.num.min(std.num.min(links, oben) + 1, schraeg + kosten)
+            zeile[j] = wert
+            schraeg = oben
+            links = wert
+            if wert < kleinster { kleinster = wert }
+        }
+        if kleinster > max { return max + 1 }
+    }
+    zeile[n]
+}
+
+/// Mindestens 60 % gemeinsame Buchstabenpaare?
+fn aehnlich_schnell(a: [u64], b: [u64]) -> bool {
+    let gemeinsam: u64 = 0
+    for p in a {
+        for q in b {
+            if p == q { gemeinsam += 1 }
+        }
+    }
+    gemeinsam * 20 >= (a.len() + b.len()) * 6
+}
+
+/// Trifft das Suchwort ungefähr auf eines der Titelwörter?
+pub fn trifft_schnell(suchwort: Wort, heu: Vec<Wort>, mut zeile: Vec<u64>) -> bool {
+    let n = suchwort.zeichen.len()
+    let tol = toleranz(n)
+    if tol == 0 { return false }
+    for wort in heu {
+        let m = wort.zeichen.len()
+        if n >= 4 && m >= 4 && (beginnt(wort.zeichen, suchwort.zeichen) || beginnt(suchwort.zeichen, wort.zeichen)) { return true }
+        if abstand_schnell(suchwort.zeichen, wort.zeichen, tol, mut zeile) <= tol { return true }
+        if n >= 5 && m >= 5 && aehnlich_schnell(suchwort.paare, wort.paare) { return true }
+    }
+    false
+}
+
+/// Wie `titel_aus`, mit Buchstabenpaaren je Wort.
+pub fn worte_aus(text: str) -> Vec<Vec<Wort>> {
+    let out: Vec<Vec<Wort>> = []
+    for zeile in text.lines() {
+        let woerter: Vec<Wort> = []
+        for w in zeile.split(" ") {
+            if !w.is_empty() {
+                let z = zeichen(w)
+                let p = paare_von(z)
+                woerter.push(Wort { zeichen: z, paare: p })
+            }
+        }
+        out.push(woerter)
+    }
+    out
+}
+
+/// Wie `suche`, getunt.
+pub fn suche_schnell(titel: Vec<Vec<Wort>>, fragen: Vec<Vec<Wort>>) -> (u64, u64) {
+    let anzahl: u64 = 0
+    let summe: u64 = 0
+    let zeile: Vec<u64> = Vec.filled<u64>(256, 0)
+    for q in 0..fragen.len() {
+        for t in 0..titel.len() {
+            if trifft_schnell(fragen[q][0], titel[t], mut zeile) {
+                anzahl += 1
+                summe += (t + 1) * (q + 1)
+            }
+        }
+    }
+    (anzahl, summe)
+}
+
+test "getunter Abstand gleicht dem einfachen" {
+    let zeile: Vec<u64> = Vec.filled<u64>(256, 0)
+    let worte = ["naruto", "narutu", "bleach", "mädchen", "madchen", "one", "shippuden", "shippuuden", "転生", "転死"]
+    for a in worte {
+        for b in worte {
+            assert abstand_schnell(zeichen(a), zeichen(b), 2, mut zeile) == abstand(zeichen(a), zeichen(b), 2)
+        }
+    }
+}

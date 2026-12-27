@@ -7,8 +7,10 @@ import type { CuratedEntry } from '../lib/curated.ts'
 import { meldungenFuerBau } from '../lib/deutsch-termin-offen.ts'
 import { ladeKatalogEintraege } from '../lib/katalog-eingefroren.ts'
 import { cartoonPasstZumTermin, releasesAus, terminDerMeldung, type Vorschlag } from '../lib/meldungen.ts'
+import { nameDerNeufassung } from '../lib/neufassung-name.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { spracheDerMeldung } from '../lib/sprachbefund.ts'
+import { artikelNamen, norm, titelNamen } from '../lib/titel-name-trifft.ts'
 import { log, readJson } from '../lib/util.ts'
 import type { ZuletztGebaut } from './gemeldet-aus-katalog.ts'
 import { legeKatalogTitelAn } from './katalog-titel.ts'
@@ -28,12 +30,33 @@ export function kuratierteKennungen({ curated = [], curatedIds = {} }: Kuratiert
 /** Ein Katalogtitel zählt nur, wenn sein Jahr zum Termin passt: ein Film von 2018 ist nicht die Serie von 2026. */
 const passende = (hinter: Title[], tag: string): Title[] => hinter.filter((t) => cartoonPasstZumTermin(t, tag))
 
+/** Name ohne Satzzeichen; „Love & Lies“ und „Love and Lies“ sind derselbe. */
+const schluessel = (name: string): string => norm(name.replace(/&/g, 'and'))
+
+/**
+ * Die Titel, die ein Name meinen kann: er steht am Namensanfang, oder ein anderer Teil der Reihe trägt ihn („»X« – Staffel 2“). Vorauswahl, damit nicht
+ * jede Meldung gegen alle 20.000 Titel läuft (5,2 s je Bau ohne sie); das Urteil fällt danach `releasesAus`.
+ */
+function titelZumNamen(z: ZuletztGebaut): (namen: string[]) => ZuletztGebaut {
+  const reihe = (t: Title) => t.franchiseId ?? t.id
+  const zeilen = [...z.haupt, ...z.hinter].map((t) => ({ reihe: reihe(t), namen: titelNamen(t).map(schluessel) }))
+  return (gesucht) => {
+    const anfang = gesucht.map(schluessel).filter(Boolean)
+    const reihen = new Set(zeilen.filter((e) => e.namen.some((n) => anfang.some((a) => n.startsWith(a)))).map((e) => e.reihe))
+    const dabei = (liste: Title[]) => (reihen.size ? liste.filter((t) => reihen.has(reihe(t))) : [])
+    return { haupt: dabei(z.haupt), hinter: dabei(z.hinter) }
+  }
+}
+
 /** Titel, für die eine Meldung einen Tag nennt **und** die deutsche Fassung zusagt. Der Hauptbestand geht vor, sonst verlöre ihn der zweite Bau. */
 function ausMeldungen(meldungen: Vorschlag[], z: ZuletztGebaut, heute: string): number[] {
-  return meldungen.flatMap((v) => {
-    const tag = terminDerMeldung(v)
-    if (!tag || spracheDerMeldung(v) !== 'ja') return []
-    const treffer = releasesAus([v], z.haupt, [], heute)[0] ?? releasesAus([v], [...z.haupt, ...passende(z.hinter, tag)], [], heute)[0]
+  const zugesagt = meldungen.filter((v) => spracheDerMeldung(v) === 'ja' && terminDerMeldung(v))
+  if (!zugesagt.length) return []
+  const suche = titelZumNamen(z)
+  return zugesagt.flatMap((v) => {
+    const tag = terminDerMeldung(v)!
+    const { haupt, hinter } = suche([...artikelNamen(v.articleTitle), nameDerNeufassung(v, tag) ?? ''])
+    const treffer = releasesAus([v], haupt, [], heute)[0] ?? releasesAus([v], [...haupt, ...passende(hinter, tag)], [], heute)[0]
     return treffer ? [treffer.titleId] : []
   })
 }

@@ -23,6 +23,8 @@ const START = '2027-03-30'
 const FILM = 200929
 const ALT = 21
 const NEU = 171630
+/** Erste Staffel im Hauptbestand, die zweite liegt nur im Katalog. */
+const ERSTE = 900040
 
 const ARTIKEL = 'https://www.anime2you.de/news/'
 const lesung = (nr: number, titel: string, mehr: object = {}) => ({
@@ -74,6 +76,10 @@ const MELDUNGEN = [
   meldung(12, 'Start von »Meldung Untertitel« steht fest', '»Meldung Untertitel« startet im Originalton mit deutschen Untertiteln', { dub: 'nein' }),
   meldung(13, 'Start von »Meldung Simulcast« steht fest', '»Meldung Simulcast« startet', { dub: 'unklar', platforms: ['crunchyroll'] }),
   meldung(14, 'Start von »Meldung Altes Jahr« steht fest', '»Meldung Altes Jahr« startet auf Deutsch'),
+  meldung(15, 'Zweite Staffel von »Erste Reihe« startet', 'die zweite Staffel startet auf Deutsch'),
+  meldung(17, 'Termin des »Alte Sache«-Reboots steht fest', 'die Neuauflage mit dem Titel »Ganz Neue Sache« startet auf Deutsch'),
+  meldung(18, 'Start von »Wellenreiter« steht fest', '»Wellenreiter« startet auf Deutsch'),
+  { ...meldung(16, 'Netflix: Alle Anime-Neuzugänge', ''), dates: [], dub: 'unklar', sammel: [{ titel: 'Liebe & Luegen', datum: '2027-02-04', deutsch: true, woechentlich: false, stream: ['Netflix'], folgen: 7 }] },
 ]
 
 /** Katalogtitel: Kennung, Name, Jahr, Format. Alle hinter dem Schalter. */
@@ -82,9 +88,11 @@ const KATALOG: [number, string, number, string][] = [
   [900001, 'Lesung Deutsch', 2026, 'MOVIE'], [900002, 'Lesung Unklar', 2026, 'MOVIE'], [900003, 'Lesung Untertitel', 2026, 'MOVIE'], [900004, 'Lesung Handurteil', 2026, 'MOVIE'],
   [900005, 'Lesung Altes Jahr', 2018, 'MOVIE'], [900006, 'Lesung Ohne Tag', 2026, 'MOVIE'],
   [900011, 'Meldung Deutsch', 2027, 'ONA'], [900012, 'Meldung Untertitel', 2027, 'ONA'], [900013, 'Meldung Simulcast', 2027, 'TV'], [900014, 'Meldung Altes Jahr', 2018, 'TV'],
+  [900015, 'Fortsetzung Season 2', 2027, 'TV'], [900016, 'Liebe and Luegen', 2027, 'ONA'], [900017, 'Ganz Neue Sache', 2027, 'ONA'], [900018, 'Wellenreiter: Das grosse Rennen', 2027, 'ONA'],
   [900021, 'Kuratiert Ohne Termin', 2026, 'MOVIE'], [900022, 'Kuratiert Untertitel', 2026, 'MOVIE'], [900023, 'Kuratiert Ueber Slug', 2026, 'MOVIE'], [900024, 'Niemand Nennt Ihn', 2026, 'MOVIE'],
 ]
-const hinter = KATALOG.map(([id, titleRomaji, jpYear, format]) => ({ id, titleRomaji, titleEn: titleRomaji, jpYear, format, ...(id === NEU ? { franchiseId: ALT } : {}) }))
+const REIHE: Record<number, number> = { [NEU]: ALT, 900015: ERSTE }
+const hinter = KATALOG.map(([id, titleRomaji, jpYear, format]) => ({ id, titleRomaji, titleEn: titleRomaji, jpYear, format, ...(REIHE[id] ? { franchiseId: REIHE[id] } : {}) }))
 schreibe(['data', 'cache', 'anilist-katalog.json'], { eintraege: KATALOG.map(([id, name, jahr, format]) => ({ id, mal: id + 1, t: [name, name, null], format, jahr, folgen: format === 'MOVIE' ? 1 : 7, start: jahr === 2027 ? '2027-02-04' : `${jahr}-12-11`, genres: [], score: null, cover: null, rel: [] })) })
 schreibe(['data', 'anisearch-dubs.json'], Object.fromEntries(KATALOG.map(([id]) => [id, '-'])))
 schreibe(['data', 'ohne-synchro-von-hand.yaml'], '- anilistId: 900004\n  sources:\n    - https://example.org/probe\n')
@@ -110,6 +118,11 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 const alteSerie = { id: ALT, idMal: ALT, title: { romaji: 'ONE PIECE', english: 'ONE PIECE', native: null }, format: 'TV', status: 'RELEASING', episodes: null, startDate: { year: 1999, month: 10, day: 20 }, seasonYear: 1999, genres: [], tags: [], externalLinks: [], relations: { edges: [] }, studios: { nodes: [] }, coverImage: { large: null } }
+const ersteStaffel = { ...alteSerie, id: ERSTE, idMal: ERSTE, title: { romaji: 'Erste Reihe', english: 'Erste Reihe', native: null }, startDate: { year: 2025, month: 1, day: 5 }, seasonYear: 2025, episodes: 12 }
+const HAUPT = [
+  { id: ALT, titleEn: 'ONE PIECE', jpYear: 1999, format: 'TV' },
+  { id: ERSTE, titleEn: 'Erste Reihe', jpYear: 2025, format: 'TV', episodes: 12 },
+]
 const alteTermine = (): Release[] => [{ slug: 'one-piece-adn', titleId: ALT, name: 'One Piece', platform: 'adn', releaseType: 'batch', schedule: { firstEpisodeDate: '2019-05-20' }, year: 2019, sources: ['https://example.org/adn'] } as unknown as Release]
 
 interface Lauf { titles: Map<number, Title>; releases: Release[]; zeilen: string[] }
@@ -130,7 +143,9 @@ async function bau(vorher: Stand): Promise<Lauf> {
   console.log = console.warn = (...a: unknown[]) => void zeilen.push(a.join(' '))
   try {
     const curated = KURATIERT as never
-    const { titles, jpStart } = baueTitelGemessen({ byMal: {}, confidenceRaw: {}, byAniId: { [ALT]: alteSerie as never }, anisearch: {}, curated, curatedIds: SLUGS })
+    const { titles, jpStart } = baueTitelGemessen({ byMal: {}, confidenceRaw: {}, byAniId: { [ALT]: alteSerie as never, [ERSTE]: ersteStaffel as never }, anisearch: {}, curated, curatedIds: SLUGS })
+    /* Phase 03 führt die Reihen zusammen (AniList-Relationen); hier stehen sie fest. */
+    for (const [id, reihe] of Object.entries(REIHE)) if (titles.has(Number(id))) titles.get(Number(id))!.franchiseId = reihe
     const { releases } = baueReleases({ curated, curatedIds: SLUGS, titles, tmdb: {}, anisearchEpisodes: () => undefined, findCrunchyroll: () => undefined, crKalenderBis: undefined, crunchyroll: { window: { from: HEUTE, to: '2027-01-10' }, entries: [] } as never })
     releases.push(...alteTermine())
     ergaenzeTermineAusNewsUndTv({ titles, releases })
@@ -145,7 +160,7 @@ const termineVon = (l: Lauf, id: number) => l.releases.filter((r) => r.titleId =
 const ohneTitel = (l: Lauf) => l.releases.filter((r) => !l.titles.has(r.titleId)).map((r) => r.slug)
 
 try {
-  const erster = await bau({ haupt: [{ id: ALT, titleEn: 'ONE PIECE', jpYear: 1999, format: 'TV' }], hinter })
+  const erster = await bau({ haupt: HAUPT, hinter })
   console.log('Kuratierter Termin an einem Katalogtitel:')
   pruefe('der Apothekerin-Film steht mit Titel und Kinostart im Bestand', erster.titles.has(FILM) && termineVon(erster, FILM).join() === `apothekerin-film-schatz-kino ${START}`, termineVon(erster, FILM))
   pruefe('die Kennung aus `curated-ids.json` zählt ebenso', erster.titles.has(900023) && termineVon(erster, 900023).length === 1, termineVon(erster, 900023))
@@ -159,14 +174,18 @@ try {
   console.log('Meldung oder Lesung mit deutscher Fassung:')
   pruefe('Lesung „deutsch+omu“ mit Kinostart: Titel und Termin', termineVon(erster, 900001).join() === `auto-a2y-900001-kino ${START}` && erster.titles.has(900001), termineVon(erster, 900001))
   pruefe('Meldung mit Zusage: Titel und Termin', termineVon(erster, 900011).join() === 'auto-900011-netflix 2027-02-04' && erster.titles.has(900011), termineVon(erster, 900011))
-  const soll = [ALT, FILM, NEU, 900001, 900011, 900023].sort((a, b) => a - b)
+  pruefe('„Zweite Staffel von »Erste Reihe«“: der Teil der Reihe kommt, auch wenn er anders heißt', erster.titles.has(900015), [...erster.titles.keys()])
+  pruefe('Zeile eines Sammelartikels, „&“ statt „and“', termineVon(erster, 900016).join() === 'auto-900016-netflix 2027-02-04', termineVon(erster, 900016))
+  pruefe('Neufassung unter eigenem Namen, ohne Verbindung zur alten Reihe', termineVon(erster, 900017).join() === 'auto-900017-netflix 2027-02-04', termineVon(erster, 900017))
+  pruefe('Kurzname, der genau einen Titel meint', termineVon(erster, 900018).join() === 'auto-900018-netflix 2027-02-04', termineVon(erster, 900018))
+  const soll = [ALT, ERSTE, FILM, NEU, 900001, 900011, 900015, 900016, 900017, 900018, 900023].sort((a, b) => a - b)
   pruefe('sonst kommt keiner: Fassung unklar oder nur Untertitel, Handurteil, anderes Jahr, kein Tag, niemand nennt ihn', [...erster.titles.keys()].sort((a, b) => a - b).join() === soll.join(), [...erster.titles.keys()])
-  pruefe('das Protokoll zählt die geholten', erster.zeilen.some((z) => z.includes('Termin mit deutscher Fassung belegt: 6 Titel aus dem Katalog geholt')), erster.zeilen.filter((z) => z.includes('deutscher Fassung belegt')))
+  pruefe('das Protokoll zählt die geholten', erster.zeilen.some((z) => z.includes('Termin mit deutscher Fassung belegt: 10 Titel aus dem Katalog geholt')), erster.zeilen.filter((z) => z.includes('deutscher Fassung belegt')))
 
   console.log('Neufassung mit eigenem Namen:')
   pruefe('THE ONE PIECE trägt den Netflix-Termin', termineVon(erster, NEU).join() === 'auto-171630-netflix 2027-02-04', termineVon(erster, NEU))
   pruefe('die Serie von 1999 behält ihren Termin und bekommt keinen dazu', termineVon(erster, ALT).join() === 'one-piece-adn 2019-05-20', termineVon(erster, ALT))
-  const ohneNeu = await bau({ haupt: [{ id: ALT, titleEn: 'ONE PIECE', jpYear: 1999, format: 'TV' }], hinter: hinter.filter((t) => t.id !== NEU) })
+  const ohneNeu = await bau({ haupt: HAUPT, hinter: hinter.filter((t) => t.id !== NEU) })
   pruefe('kennt der Bestand den eigenen Namen nicht, entsteht kein Termin, auch nicht an der alten Serie', !termineVon(ohneNeu, NEU).length && termineVon(ohneNeu, ALT).length === 1, [termineVon(ohneNeu, NEU), termineVon(ohneNeu, ALT)])
   const { nameDerNeufassung } = await import('./lib/neufassung-name.ts')
   const name = (kopf: string, satz: string, tag = '2027-02-04') => nameDerNeufassung({ articleTitle: kopf, dates: [{ month: '2027-01', context: 'Reboot mit dem Titel »Falscher Satz«' }, { iso: '2027-02-04', context: satz }] }, tag)

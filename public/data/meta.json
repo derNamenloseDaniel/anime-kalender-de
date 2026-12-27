@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-27T03:44:38.464Z",
+  "generatedAt": "2026-12-27T04:33:06.534Z",
   "titleCount": 2945,
-  "belegtCount": 2665,
+  "belegtCount": 2666,
   "releaseCount": 1143,
   "eventCount": 4833,
   "genres": [
@@ -189,8 +189,8 @@
     "freenet meinVOD",
     "MagentaTV",
     "Videoload",
-    "Ausgabe bei aniSearch",
     "Amazon Prime (Aniverse)",
+    "Ausgabe bei aniSearch",
     "Akibapass",
     "Amazon (DVD / Blu-ray)",
     "Amazon Video",
@@ -278,6 +278,7 @@
     "Mubi",
     "Mubi Amazon Channel",
     "Pokémon TV",
+    "Redlight Cinema Amazon Channel",
     "Sony Pictures Core Amazon Channel",
     "Sooner",
     "Sun Nxt",

@@ -8,6 +8,7 @@ import { STAND_ZEILE, writeTextStand } from '../lib/stand-halten.ts'
 import { plattformAusAdresse } from '../../shared/adresse-passt.ts'
 import { hatAufnahmeBeleg, mitHandkorrekturen, ohneDoppelteAnkuendigung, ohneDoppelteSerie } from '../lib/cartoon-aufnahme.ts'
 import { type CartoonEintrag, type JwAngebotTon, alsTitel, jwTonAnbieter, plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
+import { ohneFremdeAnbieter } from '../lib/cartoon-namensvetter.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
 import { type Title, type Release, type Quelle } from '../../shared/types.ts'
 import { OUT, kinoFeld, mitAnkuendigung } from './grundlagen.ts'
@@ -156,7 +157,11 @@ export function schreibeSuchadressen(offen: { id: number; titel: string; plattfo
  * von der Seite nehmen.
  */
 export function schreibeCartoons(): void {
-  const roh = mitHandkorrekturen(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))
+  const jw = readJson<Record<string, { angebote?: (JwAngebotTon & { url?: string })[]; staffeln?: Staffel[]; geprueftAm?: string }>>(
+    'data/justwatch-audio.json',
+    {},
+  )
+  const roh = mitHandkorrekturen(ohneFremdeAnbieter(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}), jw))
   const eintraege = ohneDoppelteSerie(ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg)))
   if (!eintraege.length) {
     warn('Keine data/cartoons.json — cartoons.json bleibt auf dem letzten Stand. Holen mit "npm run data:cartoons".')
@@ -175,10 +180,6 @@ export function schreibeCartoons(): void {
     Tonspur-Angabe bleibt unbenutzt (CLAUDE.md, JustWatch gilt der Serie).
     Abonnement vor Kauf, wenn beide dasselbe Ziel haben.
   */
-  const jw = readJson<Record<string, { angebote?: (JwAngebotTon & { url?: string })[]; staffeln?: Staffel[]; geprueftAm?: string }>>(
-    'data/justwatch-audio.json',
-    {},
-  )
   let jwAdressen = 0
   for (const t of titel) {
     const angebote = [...(jw[String(t.id)]?.angebote ?? [])].sort(

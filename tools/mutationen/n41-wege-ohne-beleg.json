@@ -426,7 +426,7 @@
     "datei": "shared/anbieter-stand.ts",
     "suche": "!magazin(u)",
     "ersetze": "!MAGAZINE[wirt(u)]",
-    "zeile": 138
+    "zeile": 144
    }
   ],
   "tests": [
@@ -580,7 +580,7 @@
     "datei": "tools/daten-detektiv/seiten-liste.ts",
     "suche": "wegOhneBeleg(b), ",
     "ersetze": "",
-    "zeile": 37
+    "zeile": 38
    }
   ],
   "tests": [

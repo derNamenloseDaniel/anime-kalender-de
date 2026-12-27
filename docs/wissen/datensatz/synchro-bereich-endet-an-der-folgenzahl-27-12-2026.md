@@ -1,0 +1,7 @@
+## Synchro-Bereich endet an der Folgenzahl (27.12.2026, Miraculous)
+
+- **Anlass:** „Miraculous“ (10011124) fehlte ab dem Bestand vom 26.12. 23:32 UTC ganz. Disney+ führt Staffel 1 mit 27 Folgen, alle deutsch gemessen, unser Titel hat 26. `check-bereich-folgenzahl-bestand.ts` meldete den Bereich, der Titel kam in die Quarantäne.
+- **Regel** (`pipeline/lib/bereich-begrenzen.ts`, Schritt `bau/11-10-bereich-begrenzen.ts` am Ende des Wege-Abschlusses): Ist jede Folge ab 1 deutsch gemessen und zählt der Anbieter nur 1 oder 2 mehr, endet der Bereich an der Folgenzahl. Baulog: „Bereich begrenzt: Titel, Anbieter, gemessen, Folgenzahl“.
+- **Gemeldet bleibt:** ab 3 Folgen zu viel (`KAPPUNG_AB_UEBERSCHREITUNG`, dieselbe Grenze wie beim Einlesen), Lücke, Nein, Beginn nach Folge 1, eigene `sonderfolgen`, Seite mit einer anderen Staffel geteilt, Folgestaffel. Das Baulog nennt den Grund.
+- **Beleg der Grenze:** 186 Stände von `data/dub-confirmed.yaml` seit August. Lückenlos und 1 bis 2 mehr waren Zusatzfolgen (Shiboyugi 12/11, Dorohedoro 13/12, Tokyo Revengers 26/24), ab 12 mehr die ganze Serie (Spy × Family 25/12, Haikyu!! To the Top 25/13). Mushoku Tensei Part 2 und Kengan Ashura S2 beginnen nicht bei 1.
+- **Prüfliste und Obergrenze:** Ein solcher Handbeleg ist kein Zuordnungsfall mehr (`zuordnungsfaelle`, höchstens acht) und kommt nicht zurück auf „Erneut melden“ (`tools/verdacht.mjs`). Führt die Seite noch einen Titel von uns, bleibt er dort.

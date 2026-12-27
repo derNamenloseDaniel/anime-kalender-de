@@ -31,10 +31,11 @@ const release = { slug: 'w-termin', titleId: -900009, name: 'Cartoon mit Termin'
 try {
   schreibe('dist/index.html', '<html><head><!-- social:start --><!-- social:end --></head><body><div id="root"></div></body></html>')
   /* Kennungen: Titel 101 → 1, 102 → 2 (mit Seite); 103 → 3 ist in 1 aufgegangen, 104 → 4 in 5 (ohne Seite); Anime des Umzugs: 101. */
-  schreibe('data/kennungen.json', { titel: [[1, 101], [2, 102], [3, 103, 0, 1], [4, 104, 0, 5], [5, 105]] })
-  schreibe('data/cartoon-umzug.json', [[-900001, 101], [WEICHT, BLEIBT]])
+  schreibe('data/kennungen.json', { titel: [[1, 101], [2, 102], [3, 103, 0, 1], [4, 104, 0, 5], [5, 105], [6, 106]] })
+  /* Titel 106 → 6 steht in Quarantäne (meta.json, AniList-Kennung): keine Seite, kein Panel. */
+  schreibe('data/cartoon-umzug.json', [[-900001, 101], [WEICHT, BLEIBT], [-900050, 106]])
   const roh = (id: number, namen: object) => ({ [id]: { id, genres: [], anbieterDe: [], ...namen } })
-  schreibe('data/cartoons.json', { ...roh(-900001, { titleDe: 'Alter Name' }), ...roh(WEICHT, { titleDe: 'Zweitname', titleEn: 'Second' }), ...roh(BLEIBT, { titleEn: 'First' }) })
+  schreibe('data/cartoons.json', { ...roh(-900001, { titleDe: 'Alter Name' }), ...roh(-900050, { titleDe: 'In Quarantäne' }), ...roh(WEICHT, { titleDe: 'Zweitname', titleEn: 'Second' }), ...roh(BLEIBT, { titleEn: 'First' }) })
   schreibe('data/cartoon-alte-adressen.json', [[-900001, 'al-er-name-900001'], [BLEIBT, 'first-alt']])
   const titles = [titel(101, 'Eins'), titel(102, 'Zwei')]
   schreibe('public/data/titles.json', titles)
@@ -46,12 +47,12 @@ try {
   /* Titel 102 % 32 = 6: der Satz beschreibt nur die Reihe */
   schreibe('public/data/synopses/6.json', { 102: { de: 'Langtext der Reihe.', satz: 'Satz der Reihe.', satzReihe: true } })
   schreibe('public/data/releases.json', [release])
-  schreibe('public/data/meta.json', { belegtCount: 1, platforms: ['netflix', 'unbekannt'] })
+  schreibe('public/data/meta.json', { belegtCount: 1, platforms: ['netflix', 'unbekannt'], quarantaene: [{ titleId: 106, pruefung: 'x', grund: 'x', releases: [] }] })
 
   const bauen = () => spawnSync(process.execPath, [tsx, join(repo, 'pipeline/build-share-pages.ts')], { env: { ...process.env, AK_ROOT: kulisse, SITE_URL: 'https://anime-kalender.de/' }, cwd: kulisse, encoding: 'utf8', windowsHide: true, timeout: 120_000 })
   const lauf = bauen()
   pruefe('Seitenbau läuft durch', lauf.status === 0, lauf.stderr.slice(-600))
-  pruefe('Weiterleitungen: 6 zur Titelseite, 1 zum Panel', lauf.stdout.includes('Weiterleitungen: 6 zur Titelseite, 1 zum Panel'), lauf.stdout)
+  pruefe('Weiterleitungen: 6 zur Titelseite, 2 zum Panel', lauf.stdout.includes('Weiterleitungen: 6 zur Titelseite, 2 zum Panel'), lauf.stdout)
 
   const ziel = (von: string): string => {
     const pfad = join(kulisse, 'dist/t', von, 'index.html')
@@ -62,6 +63,7 @@ try {
     ['zusammengeführt ohne Seite', '4', '#/datenbank?t=5'],
     ['umgezogener Cartoon', 'alter-name-900001', 't/1/'],
     ['früher veröffentlichte Schreibweise', 'al-er-name-900001', 't/1/'],
+    ['umgezogener Cartoon, Anime in Quarantäne', 'in-quarantaene-900050', '#/datenbank'],
     ['Cartoon mit Termin', '-900009', 't/mit-termin-900009/'],
     ['doppelter Cartoon', `zweitname${WEICHT}`, `t/zweitname${BLEIBT}/`],
     ['bleibender Cartoon unter seinem früheren Namen', 'first-alt', `t/zweitname${BLEIBT}/`],

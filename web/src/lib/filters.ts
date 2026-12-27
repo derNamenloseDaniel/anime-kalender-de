@@ -13,7 +13,7 @@ import type { Dataset } from './data.ts'
 import { sucheGen, treibe, type Fundstelle, type FundstelleArt, type Suchfeld } from './search.ts'
 import { tvPremiere } from './tv-premiere.ts'
 import { buendelKennung } from '@shared/film-kennung.ts'
-import { anzeigeName, nachAusstrahlung, reihenVertreter } from '@shared/titles.ts'
+import { anzeigeName, reihenVertreter } from '@shared/titles.ts'
 import { kostenloseFolgen } from '@shared/kostenlos.ts'
 import { synonymeFuer } from './data.ts'
 import { eigeneNamen } from './eigene-namen.ts'
@@ -541,7 +541,7 @@ export function* titelFuerAnsichtGen(
  * die Suche „Haikyu!! Lev **Ken**zen" — ein *anderer* Titel derselben Reihe. Mit eingeschalteter
  * Gruppierung zeigt die Karte den Reihenkopf, also muss die Rangfolge ihn auch messen; sonst gilt ein
  * unsichtbarer Name als sichtbarer Treffer. Dieselbe Regel wie `groupByFranchise()`
- * (`reihenVertreter` nach Ausstrahlung).
+ * (`reihenVertreter` ordnet selbst nach Ausstrahlung).
  */
 export function reihenKopf(quelle: Title[]): (t: Title) => string {
   const nachReihe = new Map<number, Title[]>()
@@ -552,7 +552,7 @@ export function reihenKopf(quelle: Title[]): (t: Title) => string {
     else nachReihe.set(k, [t])
   }
   const kopf = new Map<number, Title>()
-  for (const [k, mitglieder] of nachReihe) kopf.set(k, reihenVertreter(mitglieder.slice().sort(nachAusstrahlung)))
+  for (const [k, mitglieder] of nachReihe) kopf.set(k, reihenVertreter(mitglieder))
   return (t) => anzeigeName(kopf.get(buendelKennung(t)) ?? t)
 }
 

@@ -13,7 +13,8 @@ import { uebersetzeDatei } from './lib/ausgabe-kennung.ts'
 import { mitGeschichte, type Zeile } from '../web/src/components/detail/neuigkeiten-regeln.ts'
 import { ungefaehrText } from '../web/src/components/detail/geschichte-zeile.tsx'
 import { NeuigkeitenKarte } from '../web/src/components/detail/neuigkeiten.tsx'
-import { artLabel, newsSatz } from '../web/src/lib/news-text.ts'
+import { artLabel, gruppenLabel, newsSatz } from '../web/src/lib/news-text.ts'
+import { gruppeVon } from '../web/src/lib/news-gruppen.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
 import { newsSatz as mailSatz } from '../worker/src/mail-abschnitte.ts'
 
@@ -116,7 +117,10 @@ pruefe('neu beim selben Anbieter: „wieder“', nach(neu).frueher === 'gleich' 
 pruefe('neu bei anderem Anbieter: nicht „erstmals“, nicht „wieder“', nach({ ...neu, platform: 'crunchyroll' }).frueher === 'anderer' && newsSatz(nach({ ...neu, platform: 'crunchyroll' })).startsWith('Jetzt mit'))
 pruefe('der Newsletter sagt denselben Satz wie die Seite', [neu, nach(neu), nach({ ...neu, platform: 'crunchyroll' }), nach({ ...neu, weiterer: true })].every((m) => mailSatz(m) === newsSatz(m)) && mailSatz(nach(neu)) === 'Wieder mit deutscher Synchro bei Prime Video' && mailSatz(nach({ ...neu, platform: 'crunchyroll' })) === 'Jetzt mit deutscher Synchro bei Crunchyroll')
 pruefe('Art-Marke sagt nicht mehr „Neu“', artLabel(nach(neu)) === 'Wieder auf Deutsch' && artLabel(neu) === 'Neu auf Deutsch')
-pruefe('Art-Marke der Ankündigung bleibt', artLabel(meldung({})) === 'Angekündigt' && artLabel(meldung({ weiterer: true })) === 'Angekündigt' && artLabel({ ...neu, weiterer: true }) === 'Neu auf Deutsch')
+pruefe('Art-Marke der Ankündigung bleibt', artLabel(meldung({})) === 'Angekündigt' && artLabel(meldung({ weiterer: true })) === 'Angekündigt')
+pruefe('Weiterer Anbieter: die Pille nennt ihn statt „Neu auf Deutsch“ (Durarara!! bei ADN, 27.12.2026)', artLabel({ ...neu, platform: 'adn', anbieter: undefined, weiterer: true }) === 'Neu bei ADN')
+pruefe('Zwei Meldungen bei einem Anbieter: ein Name; bei zweien die Zahl', gruppenLabel('neuBei', [{ ...neu, platform: 'adn', weiterer: true }, { ...neu, platform: 'adn', weiterer: true }]) === 'Neu bei ADN' && gruppenLabel('neuBei', [{ ...neu, platform: 'adn', weiterer: true }, { ...neu, platform: 'netflix', weiterer: true }]) === 'Neu bei 2 Anbietern')
+pruefe('Erste deutsche Fassung und weiterer Anbieter sind getrennte Filter', gruppeVon({ art: 'neu' }) === 'neu' && gruppeVon({ art: 'neu', weiterer: true }) === 'neuBei' && gruppeVon({ art: 'angekuendigt', weiterer: true }) === 'angekuendigt')
 pruefe('neu zählt nach dem Tag des Eintrags', nach({ ...neu, datum: '2030-01-01' }, geschichten, 7, '2023-01-01').frueher === undefined)
 pruefe('„auch bei“ bleibt „auch bei“', nach({ ...neu, weiterer: true }).frueher === undefined)
 pruefe('„auch bei“ mit Jahren: Jahre weg, kein „wieder“', nach({ ...neu, weiterer: true, jahre: 9 }).jahre === undefined && nach({ ...neu, weiterer: true, jahre: 9 }).frueher === undefined)

@@ -1061,6 +1061,8 @@ pipeline/check-tv-rtl-main.ts
 pipeline/check-tv-rtl-maskierung.ts
 pipeline/check-tv-rtl-nachversuch.ts
 pipeline/check-tv-schaetzung.ts
+pipeline/check-tv-de-ende.ts
+pipeline/check-tv-sender-ausfall.ts
 pipeline/check-tv-sender-wache.ts
 pipeline/check-tv-sichtungen-vor-start.ts
 pipeline/check-unbekannte-seite.ts

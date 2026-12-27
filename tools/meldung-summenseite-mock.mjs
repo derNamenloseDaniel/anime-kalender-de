@@ -8,12 +8,12 @@ import { baueFetchAttrappe, istMeldungsabruf, meldungsAntwort } from './fetch-at
 const seite = (n) => `https://www.amazon.de/gp/video/detail/B0TESTSUMME${n}`
 const titel = (id, episodes) => ({ id, titleDe: `Summen-Titel ${id}`, episodes, streams: [{ platform: 'primevideo', url: seite(id) }] })
 const attrappe = { titles: [titel(1, 13), titel(2, 12), titel(3, 12), titel(4, 12), titel(5, 12)], franchises: {}, cartoons: [] }
-const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons)\.json$/
+const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons|animationsfilme)\.json$/
 
 const echteLesung = fs.readFileSync
 fs.readFileSync = (p, ...rest) => {
   const treffer = typeof p === 'string' ? bestandDatei.exec(p) : null
-  return treffer ? JSON.stringify(attrappe[treffer[1]]) : echteLesung(p, ...rest)
+  return treffer ? JSON.stringify(attrappe[treffer[1]] ?? []) : echteLesung(p, ...rest)
 }
 syncBuiltinESMExports()
 

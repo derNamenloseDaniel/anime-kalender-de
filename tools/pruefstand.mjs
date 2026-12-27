@@ -29,10 +29,12 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bekannteFolgen } from './pruefstand-bekannt.mjs'
 import { ladeZusatz, zaehleZusatzZiele } from './netflix-zweite-kennung.mjs'
+import { kennung as primeSeite } from './prime-liste-namen.mjs'
 import { unterscheideGleicheTitel } from './pruefstand-titel.mjs'
 import { suchadressenFuerPille } from './pruefstand-suchadressen.mjs'
 import { antwortTagVon } from './briefkasten-wache-logik.mjs'
-import { ladeBestand, ladeCartoons, sortiereListe } from './pruef-bestand.mjs'
+import { ladeBestand, ladeCartoons, ladeFilme, sortiereListe } from './pruef-bestand.mjs'
+import { verdachtsfaelle } from './verdacht.mjs'
 
 // AK_ROOT: Kulissentest (pipeline/check-netflix-zweite-kennung.ts) lässt den echten Lauf in einem Wegwerf-Ordner arbeiten.
 const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -87,7 +89,9 @@ const ANBIETER = [
     global: 'AK_OFFENE_AMAZON',
     /* Bei Amazon steht die Adresse im Eintrag, bei Netflix ist sie der Schlüssel. */
     ziel: (schluessel, wert) => wert.url ?? schluessel,
-    /* Dieselbe Regel wie in `extension-offene-amazon.mjs`: /dp/ oder /detail/, 10–32 Zeichen. */
+    /* Wie in der Liste zählt auch JustWatchs `watch.amazon.de/detail?gti=…` als Seite; ohne sie fehlten offene Einträge in `gesamt` (27.12.2026). */
+    hatSeite: primeSeite,
+    /* /dp/ oder /detail/, 10–32 Zeichen. */
     kennung: (u) => /\/(?:dp|detail)\/([A-Z0-9]{10,32})/.exec(u)?.[1],
     offene: (wert) => (wert.eintraege ?? []).filter((e) => e.offen).length,
     /*
@@ -187,13 +191,13 @@ const ANBIETER = [
 ]
 
 /** Verweise der Titel auf einen Anbieter: mit Titelseite (`gesamt`) und ohne (`ohneSeite`). */
-function zaehleStreams(a) {
+function zaehleStreams(a, bestand) {
   let gesamt = 0
   let ohneSeite = 0
-  for (const t of titel) {
+  for (const t of bestand) {
     for (const s of t.streams ?? []) {
       if (s.platform !== a.plattform) continue
-      if (a.kennung(s.seite ?? s.url ?? '')) gesamt++
+      if ((a.hatSeite ?? a.kennung)(s.seite ?? s.url ?? '')) gesamt++
       else ohneSeite++
     }
   }
@@ -226,7 +230,8 @@ function zieleVon(a, liste) {
 }
 
 function standVon(a) {
-  const liste = sortiereListe(Object.entries(listeLesen(a.datei, a.global)), titel, a.plattform)
+  const bestand = [...titel, ...ladeFilme(wurzel, a.plattform, titel, verdachtsfaelle(wurzel, a.plattform))]
+  const liste = sortiereListe(Object.entries(listeLesen(a.datei, a.global)), bestand, a.plattform)
   const offen = liste.reduce((n, [, wert]) => n + a.offene(wert), 0)
 
   /*
@@ -245,7 +250,7 @@ function standVon(a) {
     Eine geschönte Zahl ist schlimmer als eine unbequeme: Sie behauptet
     Erledigtes, das niemand erledigt hat.
   */
-  const { gesamt, ohneSeite: ohneSeiteTitel } = zaehleStreams(a)
+  const { gesamt, ohneSeite: ohneSeiteTitel } = zaehleStreams(a, bestand)
   let ohneSeite = ohneSeiteTitel
 
   /*

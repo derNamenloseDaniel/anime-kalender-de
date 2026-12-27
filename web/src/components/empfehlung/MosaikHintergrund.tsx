@@ -15,7 +15,7 @@ const JE_SPALTE = 4
 export function MosaikHintergrund({ titel, ids }: { titel?: Map<number, Title>; ids: number[] }) {
   const mosaik = Array.from({ length: SPALTEN }, (_, s) => Array.from({ length: JE_SPALTE }, (_, i) => ids[(s * JE_SPALTE + i) % Math.max(1, ids.length)]))
   const raster = useRef<HTMLDivElement>(null)
-  const frei = useKachelBilderFrei(raster)
+  const frei = useKachelBilderFrei(raster, true)
   return (
     <>
       {titel && ids.length > 0 && (

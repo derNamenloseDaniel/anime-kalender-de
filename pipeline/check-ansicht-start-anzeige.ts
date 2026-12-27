@@ -6,6 +6,7 @@
  * 4. „Entdecken“: Die Einleitung steht vor dem Pool, bleibt beim Nachladen derselbe Knoten, und ein frühes „Los“ geht nicht verloren.
  * 5. Ein vorab geladenes Paket zeichnet ohne Platzhalter.
  * 6. „News“: Die Meldungen der Kopfdatei stehen sofort, alle übrigen kommen mit dem vollen Datensatz oder auf „Ältere“; zuerst lädt nur das vorderste Kinocover.
+ * 7. „News“ aus der geteilten Kopfdatei: Kacheln, neueste Ausgabe und die Zahlen an den Filtern stehen sofort, Kino und übrige Tage folgen nach dem größten Bild.
  * Schnitt und Vorladen prüft `check-ansicht-start.ts`. Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-ansicht-start-anzeige.ts`.
  */
 import { spawnSync } from 'node:child_process'
@@ -68,6 +69,8 @@ let gefragt: string[] = []
 const jeGefragt = new Set<string>()
 let kaputt = false
 let fehlt = ''
+/** Hält jede Antwort auf, bis der Test sie freigibt. */
+let halt: Promise<void> | undefined
 Object.assign(globalThis, {
   localStorage: lager,
   sessionStorage: lager,
@@ -76,6 +79,7 @@ Object.assign(globalThis, {
     const name = String(adresse).split('/').pop()!.split('?')[0]!
     gefragt.push(name)
     jeGefragt.add(name)
+    await halt
     const da = DATEIEN[name] !== undefined && !(kaputt && VOLLE.includes(name)) && name !== fehlt
     return { ok: da, status: da ? 200 : 404, json: async () => structuredClone(DATEIEN[name]) }
   },
@@ -93,6 +97,11 @@ Object.assign(Object.getPrototypeOf(dom.wurzel), {
   complete: true,
   querySelectorAll(this: MiniKnoten, wahl: string) { return wahl === 'img[data-kachel-bild]' ? this.finde((k) => k.tagName === 'IMG' && k.getAttribute('data-kachel-bild') !== null) : [] },
 })
+
+/** Wartet auf das Zeichnen (`requestAnimationFrame`); der Test löst es aus. */
+let zeichnungen: (() => void)[] = []
+Object.assign(globalThis, { requestAnimationFrame: (f: () => void) => zeichnungen.push(f), cancelAnimationFrame: (n: number) => void (zeichnungen[n - 1] = () => {}) })
+const gezeichnet = () => act(async () => { for (let i = 0; i < 2; i++) { const jetzt = zeichnungen; zeichnungen = []; for (const f of jetzt) f() } await new Promise((r) => setImmediate(r)) })
 
 const { useStartdaten } = await import('../web/src/lib/start-daten.ts')
 const { paketVorab, SeitenAnsichtLazy } = await import('../web/src/components/SeitenAnsichtLazy.tsx')
@@ -159,6 +168,7 @@ async function fehltMeta(): Promise<void> {
 await holtSelbst('abo', 'SeitenAnsicht.tsx')
 await holtSelbst('news', 'NewsView.tsx')
 for (const v of ['news', 'saison', 'entdecken', 'verpasst', 'abo'] as const) await paketVorab(v)
+await (await import('../web/src/components/news-spaet-lazy.tsx')).newsSpaetVorab()
 
 const runde = () => act(async () => { for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r)) })
 const bilderFertig = () => act(async () => { for (const f of [...takte]) f(); await new Promise((r) => setImmediate(r)) })
@@ -338,6 +348,66 @@ console.log('\n„News“')
     pruefe('… mit ergänzter Cover-Adresse in der Größe der Zeile', liste.join() === 'https://image.tmdb.org/t/p/w92/m1.jpg 40px,https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/m2.jpg 40px', liste)
     const { istSammelartikel } = await import('../web/src/lib/sammel-belege.ts')
     pruefe('… und die Sammelartikel sind gemerkt', istSammelartikel('https://x.test/sammel') && !istSammelartikel('https://x.test/einzeln'))
+  })
+  console.log('\n„News“ aus der geteilten Kopfdatei')
+  /* Fenster: 26.12. groß und neueste Ausgabe, 24.12. nur im Rest. Der große Titel meldete schon am 20.12.: Der Eintrag liegt im Anfang, sein Tag ist dort aber unvollständig. */
+  const alt = { ...structuredClone(MELDUNGEN[1]!), am: '2026-12-20', titelId: 900015, titel: 'Titel 900015' }
+  const ganz = [structuredClone(MIT_KACHEL[0]!), { ...structuredClone(MELDUNGEN[1]!), am: '2026-12-24' }, alt]
+  const erst = { von: HEUTE, bis: '2026-12-27', ab: '2026-12-26', zahlen: [{ tag: '2026-12-26', offen: { angekuendigt: 1 } }, { tag: '2026-12-24', offen: { neu: 1 }, ecchi: { neu: 5 } }, { tag: '2026-12-20', offen: { neu: 1 } }, { tag: '2026-12-01', offen: { neu: 7 } }], kino: 3, plaetze: [0, 2] }
+  const anfang = (mehr: object = {}) => ({ ...baueDataset([], [], [], META as never), teil: true as const, news: [ganz[0], alt] as never, newsErst: { ...erst, ...mehr } as never })
+  const REST = { titles: FILME, releases: KINO, news: [ganz[1]] }
+  const da = (merkmal: string) => dom.wurzel.finde((k) => k.getAttribute(merkmal) !== null).length
+  const chips = () => dom.wurzel.finde((k) => k.tagName === 'BUTTON' && k.getAttribute('aria-pressed') !== null).map((k) => k.textContent.trim()).join()
+  const chip = (text: string) => dom.wurzel.finde((k) => k.tagName === 'BUTTON' && k.textContent.startsWith(text)).at(0)!
+  const mitBild = async (fertig: boolean, f: () => Promise<void>) => { Object.assign(Object.getPrototypeOf(dom.wurzel), { complete: fertig }); await f(); Object.assign(Object.getPrototypeOf(dom.wurzel), { complete: true }) }
+  const warnen = console.warn
+  console.warn = () => {}
+  /* Zuerst der Ausfall: `ganzeNews` merkt sich nur eine gelungene Antwort. */
+  delete DATEIEN['news-rest.json']
+  await zeichne(anfang(), async () => {
+    await gezeichnet()
+    await bis(() => steht(900012))
+    pruefe('fehlt news-rest.json, trägt news.json (oben schon geladen) alle Tage', gefragt.join() === 'news-rest.json' && steht(900012), gefragt)
+  })
+  let los = () => {}
+  halt = new Promise<void>((f) => (los = f))
+  await mitBild(false, () => zeichne(anfang(), async () => {
+    await act(async () => klicke(dom.wurzel, chip('Neu auf Deutsch')))
+    pruefe('ein Filter holt den Rest, ohne auf das Bild zu warten; bis dahin Ladeplatz statt „noch keine Meldungen“', gefragt.join() === 'news-rest.json' && da('data-ladeplatz') === 1 && !steht(900015) && !dom.wurzel.textContent.includes('Noch keine Meldungen'), [gefragt, dom.wurzel.textContent.slice(0, 200)])
+    los()
+    await bis(() => steht(900012))
+    pruefe('… dann steht die Liste', steht(900012) && da('data-ladeplatz') === 0)
+  }))
+  halt = undefined
+  console.warn = warnen
+  DATEIEN['news-rest.json'] = REST
+  await mitBild(false, () => zeichne(anfang(), async (neu) => {
+    await gezeichnet()
+    pruefe('vor dem größten Bild ist nichts weiter angefragt', gefragt.length === 0, gefragt)
+    pruefe('die Kachel und die neueste Ausgabe stehen, ein nur teilweise bekannter Tag nicht', steht(900011) && !steht(900012) && !steht(900015) && da('data-ausgabe') === 1)
+    pruefe('die Zahlen an den Filtern stimmen schon, ohne Ecchi und ohne Tage vor dem Fenster', chips() === 'Alles,Neu auf Deutsch 2,Angekündigt 1', chips())
+    pruefe('statt des Kinos steht sein Platz, für drei Filme', da('data-kino-platz') === 1 && da('data-kino') === 0 && dom.wurzel.finde((k) => k.getAttribute('data-kino-platz') !== null)[0]!.finde((k) => /w-28/.test(k.getAttribute('class') ?? '')).length === 3)
+    pruefe('„Ältere“ wartet auf den Rest', aeltere() === undefined)
+    const bild = dom.wurzel.finde((k) => k.tagName === 'IMG')[0]!
+    await act(async () => { for (const h of bild.hoerer.get('load') ?? []) h.f({}) })
+    pruefe('geladen, aber noch nicht gezeichnet: weiter nichts', gefragt.length === 0, gefragt)
+    await gezeichnet()
+    await bis(() => da('data-kino') === 1)
+    pruefe('danach kommen Kino und Zahlen aus dem Rest, die Zahlen bleiben gleich', gefragt.join() === 'news-rest.json' && da('data-kino-platz') === 0 && chips() === 'Alles,Neu auf Deutsch 2,Angekündigt 1', [gefragt, chips()])
+    pruefe('… die übrigen Tage warten weiter auf das Bild', da('data-ausgabe') === 1)
+    Object.assign(Object.getPrototypeOf(dom.wurzel), { complete: true })
+    await bilderFertig()
+    await bilderFertig()
+    pruefe('… und die übrigen Tage in ihrer Reihenfolge', dom.wurzel.finde((k) => k.getAttribute('data-ausgabe') !== null).map((k) => k.getAttribute('data-ausgabe')).join() === '2026-12-26,2026-12-24,2026-12-20')
+    await neu(baueDataset([...FILME, titel(900004)] as never, [...KINO, spielt(900004, '2026-12-30')] as never, [], META as never))
+    pruefe('der volle Datensatz geht danach vor: ein Film, den nur er kennt, steht im Kino', steht(900004))
+  }))
+  await zeichne(anfang({ kino: 0 }), async () => pruefe('ohne Filme kein Platz dafür', da('data-kino-platz') === 0))
+  await zeichne(anfang(), async (neu) => {
+    await neu(voll())
+    await gezeichnet()
+    await bis(() => da('data-kino') === 1)
+    pruefe('ist der volle Datensatz schneller, kommt das Kino aus ihm', da('data-kino') === 1 && steht(900011))
   })
 }
 

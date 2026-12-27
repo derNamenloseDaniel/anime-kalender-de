@@ -46,7 +46,7 @@ import { mitSchwesterAdressen, schwesterSeiten } from './prime-schwester-seiten.
 import { leseZugeordnet } from '../pipeline/lib/prime-meldung-riegel.ts'
 import { todayIso } from '../shared/time.ts'
 import { verdachtsFelder, verdachtHinweis, verdachtsfaelle } from './verdacht.mjs'
-import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, nachRang, regeln, wartet } from './pruef-bestand.mjs'
+import { ausgeblendet, brauchtUrteil, eintragsInfo, ladeBestand, ladeCartoons, ladeFilme, nachRang, regeln, wartet } from './pruef-bestand.mjs'
 import { nachschlagVon } from './prime-nachschlag.mjs'
 import { kennung, listenName, mitTeilnummer, suchbegriffAus } from './prime-liste-namen.mjs'
 /**
@@ -125,9 +125,12 @@ const primeSeite = (s) => {
   return status === 404 || status === 'region' ? undefined : s.seite
 }
 
+const mitCartoons = [...titel, ...ladeCartoons(wurzel)]
+const alleTitel = [...mitCartoons, ...ladeFilme(wurzel, 'primevideo', mitCartoons, verdaechtig)]
+
 /** Alle unsere Einträge je Amazon-Kennung — auch die schon beantworteten. */
 const jeAsin = new Map()
-for (const t of [...titel, ...ladeCartoons(wurzel)]) {
+for (const t of alleTitel) {
   for (const s of t.streams ?? []) {
     if (s.platform !== 'primevideo') continue
     const seite = primeSeite(s)
@@ -138,7 +141,7 @@ for (const t of [...titel, ...ladeCartoons(wurzel)]) {
 }
 
 /* Belegte Titelseite aus `erneut-melden.yaml` für einen Titel ohne Prime-Weg: Ohne sie hätte er keine Zeile (20763, Issue 8043). */
-for (const t of [...titel, ...ladeCartoons(wurzel)]) {
+for (const t of alleTitel) {
   const v = verdaechtig.get(t.id)
   const asin = v?.wiedervorlage && v.url && kennung(v.url)
   if (!asin || (t.streams ?? []).some((s) => s.platform === 'primevideo')) continue
@@ -707,7 +710,7 @@ if (ohneSeite) console.log(`  ${ohneSeite} fällige(r) Prime-Termin(e) ohne Tite
 /* Meldungen kommen auch unter einer anderen Kennung derselben Seite an; die Wache fragt sie mit (`auch`). */
 const zugeordnet = leseZugeordnet()
 /* Danach, was nur angenommen deutsch ist und nie gelesen wurde (`pruefliste-angenommen.mjs`), ohne die ausgeblendeten Wege. */
-const sichtbar = [...titel, ...ladeCartoons(wurzel)].map((t) => ({ ...t, streams: (t.streams ?? []).filter((s) => !ausgeblendet(t, 'primevideo', s, regeln(wurzel))) }))
+const sichtbar = mitCartoons.map((t) => ({ ...t, streams: (t.streams ?? []).filter((s) => !ausgeblendet(t, 'primevideo', s, regeln(wurzel))) }))
 const angenommen = mitAngenommenen(offenMitFaelligen, sichtbar, ladeHandbelege(), zugeordnet, { gesehen: geprueftePrime.kennungen, name: listenName })
 if (angenommen.dazu) console.log(`  ${angenommen.dazu} Seite(n) mit nur angenommenem Deutsch hinten angestellt`)
 offen = mitSchwesterAdressen(angenommen.liste, schwesterSeiten(zugeordnet))

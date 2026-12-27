@@ -25,6 +25,7 @@ export const KULISSE_DATEIEN = {
   'public/data/titles.json': titles,
   'public/data/franchises.json': { 7001: reihe([7001, 7002]), 7004: reihe([7004, 7005]), 7008: reihe([7008, 7009]) },
   'public/data/cartoons.json': [],
+  'public/data/animationsfilme.json': [],
   'public/data/ohne-synchro.json': [],
   'data/anbieter-staffeln.json': listen,
   'data/anisearch.json': { 7001: { anisearchId: 1 }, 7002: { anisearchId: 2 }, 7009: { anisearchId: 3 } },

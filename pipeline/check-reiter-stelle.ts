@@ -88,7 +88,7 @@ class Groesse {
     seite.wuchs = undefined
   }
 }
-Object.assign(globalThis, { localStorage: speicher, sessionStorage: speicher, location: window.location, ResizeObserver: Groesse, MutationObserver: Groesse })
+Object.assign(globalThis, { localStorage: speicher, sessionStorage: speicher, location: window.location, requestAnimationFrame: window.requestAnimationFrame, cancelAnimationFrame: window.cancelAnimationFrame, ResizeObserver: Groesse, MutationObserver: Groesse })
 Object.assign(performance, { getEntriesByType: () => [] })
 
 const { createRoot } = await import('react-dom/client')

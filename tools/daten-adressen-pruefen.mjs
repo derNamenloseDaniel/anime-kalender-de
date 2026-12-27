@@ -9,6 +9,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { CARTOON_SEITEN_MUSTER } from '../shared/cartoon-seiten.ts'
+import { NEWS_REST } from '../shared/news-teil.ts'
 import { START_KOEPFE } from '../shared/start-koepfe.ts'
 import { toIsoDate } from '../shared/time.ts'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen } from './daten-kennungen.ts'
@@ -56,6 +57,12 @@ const kopfVon = (ansicht) => {
 }
 const bilder = JSON.stringify(kopfAnsichtBilder({ news: kopfVon('news'), entdecken: kopfVon('entdecken') }, toIsoDate(new Date(JSON.parse(lies('data/meta.json')).generatedAt)))).replace(/</g, '\\u003c')
 if (!html.includes(` kopfBilder = ${bilder}, pakete = `)) fehler.push(`Vorladen: Bilder der Ansichten sind nicht ${bilder}`)
+
+/* Trägt die Kopfdatei nur den Anfang, fehlten ohne `news-rest.json` die übrigen Tage und das Kino, bis der volle Datensatz da ist. */
+if (kopfVon('news')?.erst) {
+  if (!existsSync(join(datenOrdner, `${NEWS_REST}.json`))) fehler.push(`data/${NEWS_REST}.json fehlt, news-kopf.json trägt nur den Anfang`)
+  if (!vorgeladeneDateien.includes(`${NEWS_REST}.json`)) fehler.push(`Vorladen: ${NEWS_REST}.json fehlt`)
+}
 
 const buendel = readdirSync(join(dist, 'assets')).filter((n) => n.endsWith('.js')).map((n) => lies(join('assets', n))).join('\n')
 for (const [name, kennung] of eintraege) if (!buendel.includes(`"${name}":"${kennung}"`)) fehler.push(`Bündel kennt ${name}:${kennung} nicht`)

@@ -29,6 +29,9 @@ mkdirSync(join(wurzel, 'public/data'), { recursive: true })
 writeFileSync(join(wurzel, 'public/data/cartoons.json'), JSON.stringify([{ id: -62475, titleEn: 'Heidi', streams: [{ url: HEIDI_CARTOON }] }]))
 writeFileSync(join(wurzel, 'public/data/ohne-synchro.json'), JSON.stringify([{ id: 900011, titleEn: 'Freezing OVA', streams: [{ url: FREEZING, seite: SUCHE }] }, { id: 900012 }]))
 const fremd = streamAdressen(wurzel)
+const FILM = 'https://www.netflix.com/title/900081'
+writeFileSync(join(wurzel, 'public/data/animationsfilme.json'), JSON.stringify([{ id: -100900081, streams: [{ platform: 'netflix', url: FILM }, { platform: 'youtube', url: 'https://www.youtube.com/watch?v=film' }] }]))
+const mitFilmen = streamAdressen(wurzel)
 rmSync(wurzel, { recursive: true, force: true })
 
 const titel = new Set([2225, 900001, 900002, 900003])
@@ -47,6 +50,9 @@ pruefe('Beleg eines Titels außerhalb von titles.json (Cartoon, negative Kennung
 pruefe('Beleg ohne Adresse oder Kennung zählt nicht', findeFremdeBelege([{ anilistId: 2225 }, { url: HEIDI_BELEG }], titel, fremd, ohneAusnahme).offen.length === 0)
 pruefe('Zweiter Eintrag im Cartoon-Bestand (ohne Streams) bricht den Lauf nicht', fremd.size === 3, [...fremd.keys()])
 pruefe('Adresse nur als Seite (Suchseite) eines fremden Eintrags zählt ebenfalls', findeFremdeBelege([{ anilistId: 900002, url: SUCHE }], titel, fremd, ohneAusnahme).offen.length === 1)
+pruefe('YouTube-Weg eines Films sperrt nicht jedes YouTube-Video', mitFilmen.size === fremd.size + 1, [...mitFilmen.keys()])
+const filmBeleg = [{ anilistId: 900001, url: FILM }]
+pruefe('Adresse eines westlichen Films ist fremd (27.12.2026); ohne die Filmdatei läuft es wie bisher', findeFremdeBelege(filmBeleg, titel, mitFilmen, ohneAusnahme).offen[0]?.fuehrtAuch[0] === 'animationsfilme.json:-100900081' && findeFremdeBelege(filmBeleg, titel, fremd, ohneAusnahme).offen.length === 0)
 
 if (fehler) process.exit(1)
 console.log(`check-handbeleg-fremde-adresse: ${faelle} Fälle grün, Handbeleg an fremder Adresse wird gemeldet.`)

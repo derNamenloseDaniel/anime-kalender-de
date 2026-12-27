@@ -152,7 +152,7 @@ try {
   assert.equal(live.aufrufe.length, 18, 'live: neun Seiten, je zwei Läufe')
   for (const r of ['saison', 'entdecken', 'news', 'abo', 'verpasst']) assert.equal(live.aufrufe.filter((a) => a.includes(` http://127.0.0.1:9/${r}/ --output=json`)).length, 2, `live misst /${r}/`)
   assert.equal(JSON.parse(readFileSync(live.ausgabe, 'utf8')).laeufe.News.length, 2, 'Einzelläufe der Reiter im Ausgabe-JSON')
-  assert.match(live.md, /\| News \| 900 \(≤ 12000\) /, 'Reiter in der Tabelle mit seiner Grenze')
+  assert.match(live.md, /\| News \| 900 \(≤ 3300\) /, 'Reiter in der Tabelle mit seiner Grenze')
   const fremd = lauf('fremd', 900, { profil: 'quatsch' })
   assert.deepEqual([fremd.status, fremd.aufrufe.length], [1, 0], 'unbekanntes Profil: Exit 1, kein Lauf')
   assert.match(fremd.stderr, /unbekanntes Profil „quatsch“/, 'und benannt')

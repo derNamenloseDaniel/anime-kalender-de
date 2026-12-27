@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { appendFileSync, cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen } from '../tools/daten-kennungen.ts'
@@ -118,6 +118,22 @@ for (const [schluessel, datei] of [['meta', 'meta.json'], ['titles-core', 'title
   const unvollstaendig = gut()
   unvollstaendig.html = unvollstaendig.html.replace(new RegExp(`"${schluessel}":"[^"]*",?`), '').replace(',}', '}')
   erwarte(`Vorladen ohne ${datei}`, unvollstaendig, 1, `Vorladen: ${datei} fehlt`)
+}
+
+/* Eine geteilte Kopfdatei der News braucht ihren zweiten Teil, im Bau und im Vorlade-Skript. */
+for (const [name, da, vorgeladen, teil] of [['ganz', true, true, ''], ['ohne Datei', false, true, 'news-rest.json fehlt, news-kopf.json trägt nur den Anfang'], ['ohne Vorladen', true, false, 'Vorladen: news-rest.json fehlt']] as const) {
+  const geteilt = gut()
+  geteilt.nachBau = (d) => {
+    const kopf = JSON.parse(readFileSync(join(d, 'news-kopf.json'), 'utf8'))
+    writeFileSync(join(d, 'news-kopf.json'), JSON.stringify({ ...kopf, erst: {} }))
+    if (da) writeFileSync(join(d, 'news-rest.json'), '{}')
+    const neu = dateiKennungen(d, NACH_DEM_BAU_UMGESCHRIEBEN)
+    const seite = readFileSync(join(d, '../index.html'), 'utf8').replace(`news-kopf.json?v=${echt['news-kopf.json']}`, `news-kopf.json?v=${neu['news-kopf.json']}`)
+    writeFileSync(join(d, '../index.html'), vorgeladen ? seite.replace('var A = {', `var A = {"news-rest":"/data/news-rest.json?v=${neu['news-rest.json'] ?? 'v1'}",`) : seite)
+    writeFileSync(join(d, 'meta.json'), JSON.stringify({ generatedAt: '2026-11-10T03:00:00Z', dateien: neu }))
+    writeFileSync(join(d, '../assets/index-x.js'), JSON.stringify({ ...neu, 'meta.json': 'v1', 'patchnotes.json': 'v1' }))
+  }
+  erwarte(`geteilte News-Kopfdatei ${name}`, geteilt, teil ? 1 : 0, teil)
 }
 
 const ohnePaket = gut()

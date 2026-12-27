@@ -10,6 +10,8 @@ import { NewsAufmacher } from '../web/src/components/news-aufmacher.tsx'
 import { NewsAusgabe, offenVorn } from '../web/src/components/news-ausgabe.tsx'
 import { NewsFavoriten } from '../web/src/components/news-favoriten.tsx'
 import { NewsBilderFrei } from '../web/src/components/news-kachel.tsx'
+import { newsSpaetVorab } from '../web/src/components/news-spaet-lazy.tsx'
+import { ignoriereCss } from '../tools/mini-dom.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { ausgabeDatum } from '../web/src/lib/news-buendel.ts'
 import '../web/src/lib/i18n-spaet.ts'
@@ -24,6 +26,8 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 const gleich = (name: string, ist: unknown, soll: unknown): void => pruefe(name, JSON.stringify(ist) === JSON.stringify(soll), ist)
 
 festeUhr('2026-12-27T12:00:00Z')
+ignoriereCss()
+await newsSpaetVorab() // die aufgeklappten Meldungen liegen in einem eigenen Paket
 const HEUTE = '2026-12-27'
 const GESTERN = addDays(HEUTE, -1)
 const FERN = addDays(HEUTE, -5)

@@ -1,6 +1,7 @@
 import type { EmpfehlungsDatei } from './empfehlung-pool.ts'
 import { einstiegeOhneEcchi, mosaikIds, MOSAIK_COVER } from './entdecken-mosaik.ts'
 import { newsFenster } from './news-fenster.ts'
+import type { NewsErst } from './news-teil.ts'
 import type { NewsEintrag, Release, Title } from './types.ts'
 
 /**
@@ -18,6 +19,8 @@ export interface StartKopf {
   releases: Release[]
   /** Nur „News“: was die Seite beim Öffnen zeigt (`newsFenster`). */
   news?: NewsEintrag[]
+  /** Nur „News“: gesetzt, wenn die übrigen Meldungen und das Kino in `news-rest.json` stehen. */
+  erst?: NewsErst
 }
 
 /** Ein Titel, von dem nur das Cover zählt. Die Listen stehen leer dabei: Die App rechnet im Hintergrund über jeden Titel ihres Datensatzes. */
@@ -39,7 +42,7 @@ const ohneArchiv = (e: NewsEintrag): NewsEintrag => ({
 })
 
 /**
- * „News“: die Meldungen, mit denen die Seite öffnet, die Kinofilme des Karussells mit ihren Kino-Releases und die Ecchi-Titel mit einer Meldung (ihre Meldungen
+ * „News“, noch ungeteilt (der Seitenbau trennt danach den Anfang ab, `pipeline/lib/news-kopf-teilen.ts`): die Meldungen, mit denen die Seite öffnet, die Kinofilme des Karussells mit ihren Kino-Releases und die Ecchi-Titel mit einer Meldung (ihre Meldungen
  * sind ausgeblendet, `ohneAusgeblendete`). Alle Kino-Releases, nicht nur die laufenden: Welcher Film heute läuft, rechnet die Ansicht (`kinoFilme`).
  */
 export function baueNewsKopf(kern: Title[], releases: Release[], news: NewsEintrag[], meta: { generatedAt: string }): StartKopf {

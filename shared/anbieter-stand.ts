@@ -55,9 +55,15 @@ export function magazineVon(sources: readonly string[] = []): string[] {
 /** Zählt dieses Release für den Zustand? Nur Streaming mit mindestens einem Magazin als Quelle. */
 export const mitZustand = (r: Pick<Release, 'platform' | 'sources'>): boolean => !OHNE_ANBIETER.has(r.platform) && magazineVon(r.sources).length > 0
 
+/**
+ * Eine Seitenkennung hinter „Amazon-Seite“, „Seitenadresse:“ oder „gti=“: ASIN (B0 und acht Zeichen), lange Kennung (26) oder vollständige gti.
+ * Bis 27.12.2026 verlangte der Ausdruck elf Zeichen; eine ASIN hat zehn, die gelesene Seite zählte nie. „Amazon-Seite selbst“ ist keine Kennung.
+ */
+const NOTIZ_SEITE = /(?:Amazon-Seite|Seitenadresse:|gti=) ?(B0[A-Z0-9]{8}|[A-Z0-9]{26}|amzn1[.]dv[.]gti[.][0-9a-f-]{36})(?![A-Za-z0-9])/g
+
 /** Die Seiten, die eine Meldung der Erweiterung nennt: Adresse, gelesene Seite, geöffnete Seite und gti. */
-function seitenDesBelegs(b: StandBeleg): string[] {
-  const notiz = [...(b.note ?? '').matchAll(/(?:Amazon-Seite|Seitenadresse:|gti=) ?([A-Za-z0-9.-]{10,60}[A-Za-z0-9])/g)].map((m) => m[1]!)
+export function seitenDesBelegs(b: Pick<StandBeleg, 'url' | 'note'>): string[] {
+  const notiz = [...(b.note ?? '').matchAll(NOTIZ_SEITE)].map((m) => m[1]!)
   return [...(b.url ? [primeKennung(b.url) ?? ''] : []), ...notiz]
 }
 

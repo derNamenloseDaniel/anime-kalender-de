@@ -98,3 +98,97 @@
     - https://www.anime2you.de/news/1059541/
     - https://www.tvspielfilm.de/tv-programm/sendungen/?filter=1&order=time&date=2026-11-13
     - https://www.tv.de/sender/prosieben-maxx/17.11.2026/
+
+# Silvester 2026 auf ProSieben MAXX — Anime2You 1079536 (02.12.2026): „07:30 Uhr: »Kikis kleiner Lieferservice« Laufzeit: 103 Minuten Sprache: Deutsch“
+# (je Film ebenso); 1079563 (05.12.2026) nennt dieselben Zeiten am 31.12. Ponyo (09:25) hat der Sammler schon übernommen.
+- slug: kikis-kleiner-lieferservice-prosieben-maxx-2026-12-31
+  anilistId: 512
+  search: "Kikis kleiner Lieferservice"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: movie
+  schedule: { firstEpisodeDate: "2026-12-31", time: "07:30" }
+  sources:
+    - https://www.anime2you.de/news/1079536/
+    - https://www.anime2you.de/news/1079563/
+- slug: traenen-der-erinnerung-prosieben-maxx-2026-12-31
+  anilistId: 1029
+  search: "Tränen der Erinnerung"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: movie
+  schedule: { firstEpisodeDate: "2026-12-31", time: "11:15" }
+  sources:
+    - https://www.anime2you.de/news/1079536/
+    - https://www.anime2you.de/news/1079563/
+- slug: die-legende-der-prinzessin-kaguya-prosieben-maxx-2026-12-31
+  anilistId: 16664
+  search: "Die Legende der Prinzessin Kaguya"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: movie
+  schedule: { firstEpisodeDate: "2026-12-31", time: "13:30" }
+  sources:
+    - https://www.anime2you.de/news/1079536/
+    - https://www.anime2you.de/news/1079563/
+- slug: stimme-des-herzens-prosieben-maxx-2026-12-31
+  anilistId: 585
+  search: "Stimme des Herzens"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: movie
+  schedule: { firstEpisodeDate: "2026-12-31", time: "16:05" }
+  sources:
+    - https://www.anime2you.de/news/1079536/
+    - https://www.anime2you.de/news/1079563/
+- slug: mary-und-die-blume-der-hexen-prosieben-maxx-2026-12-31
+  anilistId: 97981
+  search: "Mary und die Blume der Hexen"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: movie
+  schedule: { firstEpisodeDate: "2026-12-31", time: "18:15" }
+  sources:
+    - https://www.anime2you.de/news/1079536/
+    - https://www.anime2you.de/news/1079563/
+- slug: dragon-ball-super-super-hero-prosieben-maxx-2026-12-31
+  anilistId: 133898
+  search: "Dragon Ball Super: Super Hero"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: movie
+  schedule: { firstEpisodeDate: "2026-12-31", time: "20:15" }
+  sources:
+    - https://www.anime2you.de/news/1079536/
+    - https://www.anime2you.de/news/1079563/
+
+# Call of the Night, Staffel 2 — Anime2You 1087061 (19.12.2026): „läuft ab dem 15. Januar 2027 jeden Freitag ab circa 22:15 Uhr“, „mit jeweils drei
+# Episoden am Stück auf Deutsch“, „zwölfteilige Fortsetzung“. Vier Freitage zu je drei Folgen; die Folgezeiten nennt der Artikel nicht (Blockbeginn).
+- slug: call-of-the-night-s2-prosieben-maxx
+  anilistId: 175914
+  search: "Call of the Night Season 2"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2027-01-15"
+    time: "22:15"
+    episodeCount: 12
+    wochentage: [5]
+    observed:
+      1: "2027-01-15"
+      2: "2027-01-15"
+      3: "2027-01-15"
+      4: "2027-01-22"
+      5: "2027-01-22"
+      6: "2027-01-22"
+      7: "2027-01-29"
+      8: "2027-01-29"
+      9: "2027-01-29"
+      10: "2027-02-05"
+      11: "2027-02-05"
+      12: "2027-02-05"
+    sendeplanBelegt: true
+  hinweis: "Jeden Freitag drei Folgen am Stück, ab etwa 22:15 Uhr."
+  sources:
+    - https://www.anime2you.de/news/1087061/

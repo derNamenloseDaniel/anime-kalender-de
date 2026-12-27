@@ -72,13 +72,13 @@ function gleicheSendung(a: GespeicherterVorschlag, b: GespeicherterVorschlag): b
   return tageDerZeile(a).some((tag) => tage.includes(tag))
 }
 
-/** Nennt ein Artikel beide Uhrzeiten, läuft der Titel an dem Tag zweimal. */
+/** Nennt ein Artikel beide Uhrzeiten, läuft der Titel an dem Tag zweimal; ein Artikel widerspricht sich darum nie selbst. */
 const zweiSendungen = (v: GespeicherterVorschlag, w: GespeicherterVorschlag, gleicherWeg: GespeicherterVorschlag[]): boolean =>
   gleicherWeg.some(
     (x) =>
       x.uhrzeit === v.uhrzeit && gleicheSendung(x, v) && gleicherWeg.some((y) => y.artikelId === x.artikelId && y.uhrzeit === w.uhrzeit && gleicheSendung(y, w)),
   )
 
-/** Die Zeilen anderer Artikel, die derselben Sendung eine andere Uhrzeit geben. `gleicherWeg`: alle Zeilen mit Sendezeit und demselben `sendungsSchluessel`. */
+/** Die Zeilen, die derselben Sendung eine andere Uhrzeit geben. `gleicherWeg`: alle Zeilen mit Sendezeit und demselben `sendungsSchluessel`. */
 export const widersprechende = (v: GespeicherterVorschlag, gleicherWeg: GespeicherterVorschlag[]): GespeicherterVorschlag[] =>
-  gleicherWeg.filter((w) => w.artikelId !== v.artikelId && w.uhrzeit !== v.uhrzeit && gleicheSendung(v, w) && !zweiSendungen(v, w, gleicherWeg))
+  gleicherWeg.filter((w) => w.uhrzeit !== v.uhrzeit && gleicheSendung(v, w) && !zweiSendungen(v, w, gleicherWeg))

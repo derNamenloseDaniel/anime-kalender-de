@@ -16,10 +16,10 @@ export const YAML = 'data/erneut-melden.yaml'
 
 const liesJson = (wurzel, pfad, sonst) => (existsSync(resolve(wurzel, pfad)) ? JSON.parse(readFileSync(resolve(wurzel, pfad), 'utf8')) : sonst)
 
-/** Titel und Cartoons (negative Kennungen) nach Kennung. */
+/** Titel, Cartoons und westliche Filme (negative Kennungen) nach Kennung. */
 export function ladeTitel(wurzel) {
   const roh = JSON.parse(readFileSync(resolve(wurzel, 'public/data/titles.json'), 'utf8'))
-  return new Map([...(Array.isArray(roh) ? roh : roh.titles), ...liesJson(wurzel, 'public/data/cartoons.json', [])].map((t) => [t.id, t]))
+  return new Map([...(Array.isArray(roh) ? roh : roh.titles), ...liesJson(wurzel, 'public/data/cartoons.json', []), ...liesJson(wurzel, 'public/data/animationsfilme.json', [])].map((t) => [t.id, t]))
 }
 
 /** Vom Bau zurückgestellte Titel (`meta.quarantaene`): Sie fehlen im Bestand, ihre Wiedervorlage ist darum kein Fehler. */

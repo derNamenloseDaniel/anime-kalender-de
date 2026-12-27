@@ -20,7 +20,7 @@ const ADN_OHNE_REIHE = 'https://animationdigitalnetwork.com/de/video/1351-ohne-r
 const netflixTitel = { id: 6, titleDe: 'Gti-Titel 6', episodes: 6, streams: [{ platform: 'netflix', url: NETFLIX }, { platform: 'adn', url: ADN_OHNE_REIHE }] }
 const titel5 = { ...titel(5, 12), streams: [...titel(5, 12).streams, { platform: 'adn', url: ADN_S2 }] }
 const attrappe = { titles: [titel(1, 24), titel(2, 12), titel(3, 12), titel(4, 12), titel5, netflixTitel], franchises: { 40: reihe }, cartoons: [] }
-const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons)\.json$/
+const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons|animationsfilme)\.json$/
 const befundDatei = /(?:^|[\\/])data[\\/]meldungs-auffaelligkeiten\.json$/
 const am = '2026-10-01'
 const alteDateien = {
@@ -51,7 +51,7 @@ fs.readFileSync = (p, ...rest) => {
   if (typeof p !== 'string') return echteLesung(p, ...rest)
   if (befundDatei.test(p)) return JSON.stringify(alt)
   const treffer = bestandDatei.exec(p)
-  return treffer ? JSON.stringify(attrappe[treffer[1]]) : echteLesung(p, ...rest)
+  return treffer ? JSON.stringify(attrappe[treffer[1]] ?? []) : echteLesung(p, ...rest)
 }
 const log = fs.openSync(process.env.AUFFAELLIGKEITEN_LOG, 'a')
 const schreibe = (p, inhalt) => fs.writeSync(log, JSON.stringify({ pfad: String(p), inhalt: String(inhalt) }) + '\n')

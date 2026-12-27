@@ -25,7 +25,7 @@ const attrappe = {
   franchises: {},
   cartoons: [],
 }
-const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons)\.json$/
+const bestandDatei = /(?:^|[\\/])public[\\/]data[\\/](titles|franchises|cartoons|animationsfilme)\.json$/
 const belegDatei = /(?:^|[\\/])data[\\/]dub-confirmed\.yaml$/
 const merkDatei = /(?:^|[\\/])data[\\/]kanal-seiten\.json$/
 const ziel = (p) => (belegDatei.test(p) ? process.env.ADN_MOCK_YAML : merkDatei.test(p) ? `${process.env.ADN_MOCK_YAML}.kanal.json` : null)
@@ -34,7 +34,7 @@ const echteLesung = fs.readFileSync
 fs.readFileSync = (p, ...rest) => {
   if (typeof p !== 'string') return echteLesung(p, ...rest)
   const bestand = bestandDatei.exec(p)
-  if (bestand) return JSON.stringify(attrappe[bestand[1]])
+  if (bestand) return JSON.stringify(attrappe[bestand[1]] ?? [])
   return echteLesung(ziel(p) ?? p, ...rest)
 }
 const echteSchreibung = fs.writeFileSync

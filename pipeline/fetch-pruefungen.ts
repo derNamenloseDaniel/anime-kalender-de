@@ -174,7 +174,7 @@ const entferntJeAdresse = ergaenzeUmEntfernte(nachUrl, resolve(ROOT, 'data/verwe
  * Nur für Meldungen, deren Adresse nichts trifft — und nur als Vorschlag.
  */
 const nachTitel = new Map<string, number[]>()
-for (const t of liste) {
+for (const t of liste.filter((x) => !x.westfilm)) {
   for (const name of [t.titleDe, t.titleEn, t.titleRomaji]) {
     if (!name) continue
     const k = titelSchluessel(name)

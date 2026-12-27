@@ -186,4 +186,6 @@ export interface ListenTitel extends PruefTitelStaffel {
   /** Die Reihe, zu der der Titel gehört — der Bau rechnet sie aus den AniList-Relationen aus. */
   franchiseId?: number
   streams?: Array<{ platform: string; url: string; seite?: string }>
+  /** Westlicher Film (`pruef-filme.ts`): Er bekommt eine Meldung nur über seine Adresse, nie über den Namen. */
+  westfilm?: true
 }

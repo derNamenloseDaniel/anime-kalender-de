@@ -158,10 +158,10 @@ async function main(): Promise<void> {
       sammleAnker(asFolgen[String(asKennung[String(t.id)]?.anisearchId)]?.folgen, tmdbFuerTitel(t, tmdbFolgen), t),
     nummernLage: nummernLageAus(folgen, readJson('public/data/franchises.json', {})),
   }
-  /* Cartoons und Handbeleg-Adressen zuerst: sie stehen nicht in titles.json (F20, 16.10.2026). */
+  /* Cartoons, westliche Filme und Handbeleg-Adressen zuerst: sie stehen nicht in titles.json (F20, 16.10.2026). */
   const cartoonLauf = ordneCartoonsZu(
     jeUrl,
-    readJson<Title[]>('public/data/cartoons.json', []),
+    [...readJson<Title[]>('public/data/cartoons.json', []), ...readJson<Title[]>('public/data/animationsfilme.json', [])],
     handbelegAdressen(yaml.load(readFileSync(resolve(ROOT, 'data/dub-confirmed.yaml'), 'utf8')) as Parameters<typeof handbelegAdressen>[0]),
     readJson<CartoonFolgenDatei>('data/cartoon-folgen.json', {}),
     animeZugehoerigkeit(titles),

@@ -5,6 +5,7 @@
   per Klick) die Ausstrahlungen. Ein Klick auf die Tageszahl springt in der Woche zu diesem Tag
   (`lib/ziel-tag.ts`). Unter `sm` ist die ganze Zelle ein Knopf, der den Tag aufklappt — Cover
   von 22 px wären kein Touch-Ziel.
+  Discs: leise Zeile „3 im Handel“ statt Cover (27.12.2026; vorher gezählt, nie gezeichnet).
 - **Zählung** je Tag und Monat: „8 Termine · 9 im TV“ (`zaehlung()`); Termine sind Streaming und
   Kino — **nicht Disc** (die stehen im eigenen Kasten, seit 30.09.2026) und nicht Fernsehen. Eine
   Null entfällt, der leere Tag sagt „Kein Termin an diesem Tag.“, ein Tag nur mit Fernsehen sagt

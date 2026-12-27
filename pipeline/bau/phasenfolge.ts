@@ -13,7 +13,7 @@ import { ergaenzeTermineAusNewsUndTv } from './08-news-tv.ts'
 import { haengeEigeneUm } from './eigene-titel-umhaengen.ts'
 import { pruefeSynchroJePlattform } from './09-synchro.ts'
 import { rolleTermineAusMitKomplettabwurf } from './10-komplettabwurf.ts'
-import { schliesseWegeAb } from './11-wege-abschluss.ts'
+import { schliesseWegeUndTermineAb } from './11-wege-abschluss.ts'
 import { baueIstTot, type IstTot } from '../lib/adresse-tot.ts'
 import { stelleZurueck } from './11-9-quarantaene.ts'
 import { entferneVomKalender } from './sperre.ts'
@@ -104,7 +104,7 @@ export function bauePhasenfolge(quellen: ReturnType<typeof ladeQuellen>): Phasen
   haltePunkt('10-komplettabwurf', titles)
 
   // Alles, was Verweise ändert, muss vor `baueMeta` stehen — dort beginnt die Auslieferung.
-  schliesseWegeAb({ ...synchro, titles, anisearch, releases, tmdbMehrdeutig, toteAdressen, verweiseEntfernt })
+  schliesseWegeUndTermineAb({ ...synchro, titles, anisearch, releases, events, tmdbMehrdeutig, toteAdressen, verweiseEntfernt })
   haltePunkt('11-wege-abschluss', titles)
   const quarantaene = stelleZurueck({ titles, releases, events })
 

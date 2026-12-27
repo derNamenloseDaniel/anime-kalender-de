@@ -47,9 +47,9 @@ function zustand(): void {
   process.exitCode = 0
 }
 
-function health(): { lastError?: string } | undefined {
+function health(quelle = 'tv-programm'): { lastCount?: number; lastError?: string } | undefined {
   try {
-    return JSON.parse(readFileSync(join(ordner, 'source-' + 'health.json'), 'utf8'))['tv-programm']
+    return JSON.parse(readFileSync(join(ordner, 'source-' + 'health.json'), 'utf8'))[quelle]
   } catch {
     return undefined
   }
@@ -94,7 +94,7 @@ const mitGuide = (async (url: string) => {
 zustand()
 await main(mitGuide, async () => {}, async () => {})
 const nachGuide = JSON.parse(readFileSync(join(ordner, 'tv-programm.json'), 'utf8')) as { guides?: Record<string, { geaendert: string; eintraege: unknown[] }>; senderGelesen?: Record<string, string> }
-const guideHealth = (JSON.parse(readFileSync(join(ordner, 'source-health.json'), 'utf8')) as Record<string, { lastCount?: number; lastError?: string }>)['tv-guide']
+const guideHealth = health('tv-guide')
 
 console.log = log
 console.warn = warnung

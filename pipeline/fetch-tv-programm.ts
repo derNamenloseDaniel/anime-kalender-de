@@ -169,12 +169,15 @@ function berlinVersatz(tag: string): string {
 
 const tagDanach = (tag: string) => new Date(Date.parse(`${tag}T12:00:00Z`) + 864e5).toISOString().slice(0, 10)
 
+const TVDE_ABSCHNITT = /<section class="tw[-:]flex tw[-:]flex-row/
+const TVDE_ZEIT = /tw[-:]uppercase[^>]*>(\d{2}):(\d{2})<\/span>/
+
 export function tvDeSendungen(html: string, tag: string): { start: string; ende: string; titel: string; folge?: string; kennung: string }[] {
   const roh: { start: string; titel: string; folge?: string; kennung: string }[] = []
   let datum = tag
   let vorher = -1
-  for (const block of html.split(/<section class="tw[-:]flex tw[-:]flex-row/).slice(1)) {
-    const zeit = /tw[-:]uppercase[^>]*>(\d{2}):(\d{2})<\/span>/.exec(block)
+  for (const block of html.split(TVDE_ABSCHNITT).slice(1)) {
+    const zeit = TVDE_ZEIT.exec(block)
     const link = /href="\/sendung\/[^"]*,(\d+)\/"/.exec(block)
     const kopf = /<h3[^>]*>([\s\S]*?)<\/h3>/.exec(block)
     const art = /<\/header>\s*<span[^>]*>([^<]*)<\/span>/.exec(block)?.[1] ?? ''
@@ -348,24 +351,30 @@ type SendungsBestand = Record<string, TvSendung>
 type TvDatei = { sendungen?: SendungsBestand; tvdeGeholtAm?: string }
 const TVDE_UA = 'anime-kalender-de (https://anime-kalender.de; einmal am Tag, nur Anime)'
 
+/** Sendername aus der RTL+-Kennung `rtlde_<sender>+<nr>+<tag>`. */
+function rtlSender(kennung: string): string {
+  const code = kennung.split('+')[0]!.replace(/^rtlde_/, '')
+  return SENDER[code] ?? code
+}
+
 /** Schreibt die zugeordneten RTL+-Sendungen in den Bestand; liefert die Zahl neuer Einträge. */
 function rtlUebernehmen(sendungen: ReturnType<typeof sendungenAusSeite>, namen: Map<string, number>, bestand: SendungsBestand, heute: string): number {
   let neu = 0
   for (const s of sendungen) {
     const titleId = titelZuordnen(s.titel, namen)
     if (!titleId) continue
-    const code = s.kennung.split('+')[0]!.replace(/^rtlde_/, '')
+    const sender = rtlSender(s.kennung)
     if (!bestand[s.kennung]) neu++
     bestand[s.kennung] = {
       titleId,
       titel: s.titel,
       ...(s.folge ? { folge: s.folge } : {}),
-      sender: SENDER[code] ?? code,
+      sender,
       start: s.start,
       ende: s.ende,
       gesehenAm: bestand[s.kennung]?.gesehenAm ?? heute,
     }
-    log(`  ${SENDER[code] ?? code} ${s.start.slice(0, 16)} ${s.titel}${s.folge ? ` — ${s.folge}` : ''} → ${titleId}`)
+    log(`  ${sender} ${s.start.slice(0, 16)} ${s.titel}${s.folge ? ` — ${s.folge}` : ''} → ${titleId}`)
   }
   return neu
 }

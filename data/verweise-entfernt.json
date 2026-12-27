@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-27T06:40:17.552Z",
+  "stand": "2026-12-27T15:36:37.337Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -5117,6 +5117,17 @@
       "letzterWeg": false
     },
     {
+      "titleId": 1735,
+      "titel": "Naruto Shippuden",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/dp/B07Q6VL4QC",
+      "seriesId": null,
+      "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-27",
+      "letzterWeg": false
+    },
+    {
       "titleId": 1817,
       "titel": "DearS: Zu heiß gebadet",
       "plattform": "crunchyroll",
@@ -7213,6 +7224,17 @@
       "url": "https://animationdigitalnetwork.de/video/ragna-crimson",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-27",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 146984,
+      "titel": "Attack on Titan: Final Season - The Final Chapters",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/dp/B0CGYKQHZ6",
+      "seriesId": null,
+      "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
       "geprueftAm": null,
       "entferntAm": "2026-12-27",
       "letzterWeg": false

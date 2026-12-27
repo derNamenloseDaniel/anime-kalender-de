@@ -4620,6 +4620,10 @@
       "am": "2026-12-27",
       "vorschlaege": 0,
       "grund": "nur japanischer Starttermin, Simulcast offen"
+    },
+    "1089772": {
+      "am": "2026-12-27",
+      "vorschlaege": 1
     }
   },
   "vorschlaege": [
@@ -33357,6 +33361,30 @@
       "artikelId": "1089719",
       "artikel": "Netflix-Film »Cosmic Princess Kaguya!« erhält Spin-off-Anime + Teaser",
       "quelle": "https://www.anime2you.de/news/1089719/cosmic-princess-kaguya-erhaelt-spin-off-anime/",
+      "veroeffentlicht": "2026-12-27",
+      "gelesenAm": "2026-12-27"
+    },
+    {
+      "titel": "Blue Box",
+      "zitat": "Auf der offiziellen Website der Anime-Umsetzung von »Blue Box« wurde nach dem heutigen Finale der zweiten Staffel verkündet, dass die Serie demnächst eine dritte Staffel erhält.",
+      "art": "ankuendigung",
+      "sprache": "unklar",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1089772",
+      "artikel": "Netflix-Serie »Blue Box« erhält eine dritte Staffel + Teaser",
+      "quelle": "https://www.anime2you.de/news/1089772/blue-box-staffel-3-angekuendigt/",
       "veroeffentlicht": "2026-12-27",
       "gelesenAm": "2026-12-27"
     }

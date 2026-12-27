@@ -6,6 +6,7 @@ import { chromium } from 'playwright'
 import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
+import { dateiFuer } from './dist-http.mjs'
 
 const DIST = path.resolve('dist')
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' }
@@ -20,8 +21,8 @@ await s.route('**/*', async (r) => {
   const u = new URL(r.request().url())
   if (u.hostname === 'cdn.jsdelivr.net') return r.continue()
   if (u.hostname !== 'ak.test') return r.fulfill({ status: 200, contentType: 'image/png', body: PUNKT })
-  const d = path.join(DIST, u.pathname === '/' ? '/index.html' : u.pathname)
-  if (!existsSync(d)) return r.fulfill({ status: 404, body: '' })
+  const d = dateiFuer(DIST, u.pathname)
+  if (!d || !existsSync(d)) return r.fulfill({ status: 404, body: '' })
   return r.fulfill({ status: 200, contentType: T[path.extname(d)] ?? 'application/octet-stream', body: await readFile(d) })
 })
 

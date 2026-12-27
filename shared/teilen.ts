@@ -21,6 +21,13 @@ export function teilenZiel(titel: { id: number; slug?: string; ohneSynchro?: boo
   return slug ? teilenPfad(slug) : titelHash(titel.id, '')
 }
 
+/**
+ * Wohin ein eigener Link auf den Titel `ak` führt, relativ zur Wurzel: auf seine Titelseite, wenn es sie sicher gibt (`hatSeite`; sie steht in unter
+ * einer Sekunde da und hat eine Vorschau), sonst auf sein Panel. Keine Seite haben Titel ohne Synchro; Cartoons tragen dort ihren Namen statt der Kennung.
+ */
+export const titelZiel = (ak: number, hatSeite: boolean, ansicht: 'datenbank' | 'woche' | 'news' = 'datenbank'): string =>
+  hatSeite ? teilenPfad(ak) : `#/${ansicht}?t=${ak}`
+
 /** Cartoon mit belegter deutscher Synchro: ein Weg mit `dub: true`, nicht nur abgeleitet. „Laut JustWatch“ (`dubHinweis`) reicht für die Sitemap nicht. */
 export function cartoonMitSynchroBeleg(titel: { originalDeutsch?: true; streams?: Array<{ dub?: boolean; dubAbgeleitet?: string }> }): boolean {
   if (titel.originalDeutsch) return true

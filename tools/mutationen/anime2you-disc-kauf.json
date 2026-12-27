@@ -29,5 +29,5 @@
   {"name":"Bau: keine Warnung","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"if (zurueck.length) warn(","ersetze":"if (false) warn("}],"tests":["npx tsx pipeline/check-anime2you-disc-kauf.ts"]},
   {"name":"Lauf: --auswahl liest keine Links","aenderungen":[{"datei":"pipeline/anime2you-extraktion.ts","suche":"k.discLinks = discLinksImArtikel(html!)","ersetze":""}],"tests":["npx tsx pipeline/check-anime2you-disc-kauf.ts"]},
   {"name":"Lauf: --uebernehmen hängt keine Links an","aenderungen":[{"datei":"pipeline/anime2you-extraktion.ts","suche":"mitDiscKauf(neu.splice(abArtikel), k.discLinks)","ersetze":"neu.splice(abArtikel)"}],"tests":["npx tsx pipeline/check-anime2you-disc-kauf.ts"]},
-  {"name":"Bau 08: Disc ohne Produktseite wird nicht zurückgehalten","aenderungen":[{"datei":"pipeline/bau/08-news-tv.ts","suche":"...discsOhneKaufweg(releases), ","ersetze":""}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]}
+  {"name":"Bau 08: Disc ohne Produktseite wird nicht zurückgehalten","aenderungen":[{"datei":"pipeline/bau/08-news-tv.ts","suche":"...discsAbschliessen(releases, titles), ","ersetze":""}],"tests":["npx tsx pipeline/check-anime2you-uebernahme-bau.ts"]}
 ]

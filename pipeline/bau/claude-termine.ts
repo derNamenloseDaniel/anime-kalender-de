@@ -119,8 +119,8 @@ export function discsOhneKaufweg(releases: Release[], lies: typeof readJson = re
 }
 
 /** Automatische Disc-Termine ohne Verlag bekommen den, den ihr Artikel nennt (`lib/anime2you-disc-verlag.ts`). */
-export function discVerlageErgaenzen(releases: Release[], titles: ReadonlyMap<number, Title>, lies: typeof readJson = readJson): void {
-  const { vorschlaege } = lies<Bestand>('data/proposals/anime2you-extraktion.json', { gelesen: {}, vorschlaege: [] })
+function discVerlageErgaenzen(releases: Release[], titles: ReadonlyMap<number, Title>, lies: typeof readJson): void {
+  const { vorschlaege } = lies<Pick<Bestand, 'vorschlaege'>>('data/proposals/anime2you-extraktion.json', { vorschlaege: [] })
   const n = discVerlageSetzen(releases, lies<VerlagsDatei>(VERLAGE_DATEI, {}), titles, vorschlaege)
   if (n) log(`${n} automatische Disc-Termine mit dem Verlag aus ihrem Artikel`)
 }

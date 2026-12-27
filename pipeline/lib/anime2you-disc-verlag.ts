@@ -89,16 +89,16 @@ function listenZeilen(html: string): { zeilen: [string, string][]; koepfe: numbe
   const zeilen: [string, string][] = []
   let verlag: string | undefined
   let koepfe = 0
-  for (const m of html.matchAll(/<h([2-4])\b[^>]*>([\s\S]*?)<\/h\1>|<table\b[\s\S]*?<\/table>/gi)) {
-    if (m[2] !== undefined) {
-      const kopf = lesbar(m[2]).replace(/\s*:$/, '')
+  for (const m of html.matchAll(/<h([2-4])\b[^>]*>[\s\S]*?<\/h\1>|<table\b[\s\S]*?<\/table>/gi)) {
+    if (m[1] !== undefined) {
+      const kopf = lesbar(m[0]).replace(/\s*:$/, '')
       verlag = kanonisch(kopf)
       if (verlag) koepfe++
       continue
     }
     if (!verlag) continue
-    for (const tr of m[0].matchAll(/<tr\b[^>]*>\s*<td\b[^>]*>([\s\S]*?)<\/td>/gi)) {
-      const name = lesbar(tr[1]!)
+    for (const tr of m[0].matchAll(/<tr\b[^>]*>\s*<td\b[^>]*>[\s\S]*?<\/td>/gi)) {
+      const name = lesbar(tr[0])
       if (name && name !== 'Titel') zeilen.push([name, verlag])
     }
   }
@@ -106,17 +106,15 @@ function listenZeilen(html: string): { zeilen: [string, string][]; koepfe: numbe
 }
 
 export function discVerlageImArtikel(seite: string): DiscVerlage {
-  const von = seite.indexOf('<article')
-  const bis = seite.indexOf('</article>', von)
-  if (von < 0 || bis < 0) return {}
-  const html = seite.slice(von, bis)
+  const html = /<article[\s\S]*?<\/article>/.exec(seite)?.[0]
+  if (!html) return {}
   const { zeilen, koepfe } = listenZeilen(html)
   const karten = kartenZeilen(html)
   if (koepfe || karten.length || html.includes('disc-title-row')) return zeilen.length || karten.length ? { zeilen: [...zeilen, ...karten] } : {}
-  const absaetze = [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => lesbar(m[1]!)).filter(Boolean)
+  const absaetze = [...html.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/gi)].map((m) => lesbar(m[0])).filter(Boolean)
   const funde = genannteVerlage(absaetze.slice(0, VORSPANN_ABSAETZE))
   if (funde.size !== 1) return {}
-  const ueberschrift = lesbar(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? '')
+  const ueberschrift = lesbar(/<h1\b[^>]*>[\s\S]*?<\/h1>/i.exec(html)?.[0] ?? '')
   /* Listen ohne Zwischenüberschrift („Elf Disc-Neuheiten von Crunchyroll“) haben eine Tabelle: dort gilt der Verlag für jedes Produkt. */
   const werk = /<table\b/i.test(html) ? undefined : /»([^«]+)«/.exec(ueberschrift)?.[1]
   return { verlag: [...funde][0]!, ...(werk ? { werk } : {}) }
@@ -178,7 +176,7 @@ function artikelZumTermin(r: Release, p: Produkt, jeTag: ReadonlyMap<string, Dis
  * Setzt `publisher` an automatischen Disc-Terminen ohne Verlag, wenn ihre Artikel genau einen nennen. Handeinträge bleiben, wie sie sind.
  * Ändert `releases` an Ort und Stelle und gibt die Zahl der ergänzten zurück.
  */
-export function discVerlageSetzen(releases: Release[], datei: VerlagsDatei, titel: ReadonlyMap<number, Title>, lesungen: readonly DiscLesung[] = []): number {
+export function discVerlageSetzen(releases: Release[], datei: VerlagsDatei, titel: ReadonlyMap<number, Title>, lesungen: readonly DiscLesung[]): number {
   const jeTag = new Map<string, DiscLesung[]>()
   for (const v of lesungen) if (v.plattform === 'disc' && v.datum) jeTag.set(v.datum, [...(jeTag.get(v.datum) ?? []), v])
   let gesetzt = 0

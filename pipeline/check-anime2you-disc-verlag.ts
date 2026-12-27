@@ -123,7 +123,7 @@ assert.equal(setze(disc('Kill', ['werk'])), 'Crunchyroll')
 assert.equal(setze(disc('Kil', ['werk'])), undefined)
 /* Ohne Lesungen und als Zahl; Lesungen ohne Tag zählen nicht. */
 const zwei = [disc('Burst Angel', ['liste']), disc('Arte', ['liste'])]
-assert.equal(discVerlageSetzen(zwei, datei, titel), 2)
+assert.equal(discVerlageSetzen(zwei, datei, titel, []), 2)
 assert.equal(setze(disc('Burst Angel', ['ohne']), [{ ...lesung, datum: null }]), undefined)
 assert.equal(setze(disc('Burst Angel', ['ohne']), [lesung, { ...lesung, quelle: 'ganz' }]), undefined, 'zwei Artikel desselben Tags, zwei Verlage')
 /* Genau 400 Tage alt bleibt. */

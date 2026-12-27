@@ -37,7 +37,7 @@ const SAISON = ['meta', SAISON_KOPF_DATEI]
 /** Dazu holt der Reiter „Jetzt“ der Saison `saison.json` (Japan-Starttage, Katalog); ohne sie wartet die erste Karte auf einen eigenen Abruf nach dem Bündel. */
 const SAISON_DAZU = ['saison']
 /** Kopfdatei je Ansicht, bei „News“ mit den Meldungen; „Entdecken“ holt seinen Pool selbst, wenn die Einleitung steht. */
-const KOEPFE: Record<KopfAnsicht, string[]> = { news: ['meta', START_KOEPFE.news, 'news'], entdecken: ['meta', START_KOEPFE.entdecken] }
+const KOEPFE: Record<KopfAnsicht, string[]> = { news: ['meta', START_KOEPFE.news], entdecken: ['meta', START_KOEPFE.entdecken] }
 
 type Fenster = { von: string; bis: string }
 export type KopfBild = { src: string; srcSet?: string; sizes?: string }

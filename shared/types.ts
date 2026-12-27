@@ -97,6 +97,8 @@ export interface Schedule {
    * Fehlt das Feld, folgt jede Folge sieben Tage nach der vorigen.
    */
   wochentage?: number[]
+  /** Folgen je Sendetag hinter der letzten beobachteten (One Piece, ProSieben MAXX: zwei seit 14.12.2026); die Rechnung bleibt geschätzt, die Beobachtung muss ihren Tag abschließen. */
+  folgenJeSendetag?: number
   /**
    * Tatsächlich beobachtete Termine einzelner Folgen, `{ "1": "2026-07-04" }`.
    *

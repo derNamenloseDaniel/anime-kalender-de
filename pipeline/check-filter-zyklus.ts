@@ -53,7 +53,7 @@ async function rendere(mitTv: boolean, start: FilterState = EMPTY_FILTERS, tvSta
     const [tvAn, setTvAn] = useState(tvStart)
     stand.f = f
     stand.tvAn = tvAn
-    return h(FilterDetailsFeld, { meta, filters: f, onChange: setF, showConfidence: false, ...(mitTv ? { tvAn, setTvAn } : {}) })
+    return h(FilterDetailsFeld, { meta, filters: f, onChange: setF, showConfidence: !mitTv, ...(mitTv ? { tvAn, setTvAn } : {}) })
   }
   await act(async () => createRoot(dom.wurzel as unknown as Element).render(h(Halter)))
   const knoepfe = () => dom.wurzel.finde((k) => k.tagName === 'BUTTON')

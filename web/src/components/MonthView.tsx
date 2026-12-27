@@ -31,6 +31,8 @@ export interface MonatProps {
   onOpen: (slug: string, date: string) => void
   /** Tag in der Woche zeigen (springt dort zu diesem Tag). */
   onPickDay: (date: string) => void
+  /** Alle Filter zurücksetzen; nur gesetzt, solange einer gesetzt ist. */
+  zuruecksetzen?: () => void
   /** Je gebündeltem Termin das ganze Bündel (`buendeleTermine`) — nur innerhalb einer Zelle gesetzt. */
   buendel?: Map<string, ReleaseEvent[]>
   /** Je Kachel ihre Auszeichnung (Staffelstart, -finale, Katalog-Release) — nur innerhalb einer Zelle gesetzt. */
@@ -67,6 +69,16 @@ export function MonthView(p: MonatProps) {
 
   return (
     <div className="flex flex-col gap-2">
+      {tage.every((tag) => !tag.stream.length && !tag.tv.length && !tag.disc.length) && (
+        <p className="flex flex-wrap items-center gap-x-3 text-sm text-ak-leise">
+          {t(p.zuruecksetzen ? 'kal.nichtsGefiltert' : 'kal.keinTerminMonat')}
+          {p.zuruecksetzen && (
+            <button type="button" onClick={p.zuruecksetzen} className="h-11 cursor-pointer font-semibold underline">
+              {t('filter.alleZuruecksetzen')}
+            </button>
+          )}
+        </p>
+      )}
       <div className="grid grid-cols-7 gap-1 sm:gap-2" aria-hidden="true">
         {Array.from({ length: 7 }, (_, i) => (
           <span key={i} className="px-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-ak-leise">

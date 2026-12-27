@@ -79,6 +79,17 @@ async function pruefe(browser, gebaut, breite) {
   const { s, kontext, fehler, antippen, tippe, ruhe, menue, offen } = await seite(browser, gebaut, breite)
   const kante = (id) => s.locator(`#${id} button`).evaluate((b) => b.getBoundingClientRect().right)
 
+  /* Zählt die offenen Roll-Hörer am Fenster: Jedes geschlossene Menü meldet seinen wieder ab. */
+  await s.evaluate(() => {
+    const hoerer = new Set()
+    const an = window.addEventListener.bind(window)
+    const ab = window.removeEventListener.bind(window)
+    const fang = (o) => Boolean(o === true || o?.capture)
+    window.addEventListener = (art, f, o) => (art === 'scroll' && fang(o) && hoerer.add(f), an(art, f, o))
+    window.removeEventListener = (art, f, o) => (art === 'scroll' && fang(o) && hoerer.delete(f), ab(art, f, o))
+    window.__rollHoerer = () => hoerer.size
+  })
+
   for (const id of ['links', 'rechts']) {
     await antippen(`#${id} button`)
     await ruhe()
@@ -93,6 +104,7 @@ async function pruefe(browser, gebaut, breite) {
     await tippe(m.left >= 30 ? m.left - 20 : m.right + 20, m.top + m.height / 2)
     await ruhe()
     assert.equal(await offen(), false, `${breite} ${id}: Tippen daneben schließt`)
+    assert.equal(await s.evaluate(() => window.__rollHoerer()), 0, `${breite} ${id}: Roll-Hörer abgemeldet`)
   }
 
   await antippen('#links button')

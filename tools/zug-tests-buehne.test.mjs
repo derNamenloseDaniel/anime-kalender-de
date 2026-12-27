@@ -83,6 +83,21 @@ try {
   assert.throws(() => buehne.lese(luecke), /^Error: Inhalt von shared\/luecke\.ts fehlt$/, 'auch beim Lesen, mit Namen')
   assert.throws(() => buehne.stelle(luecke), /^Error: (Stand unvollständig ausgecheckt|git checkout Exit)/, 'ein fehlender Inhalt fällt auf')
 
+  // Nur die Dateien: ohne Pakete, auf Wunsch ohne einzelne Ordner; der nächste volle Stand hat wieder alles
+  const nackt = join(wurzel, 'nackt')
+  mkdirSync(nackt)
+  const ohnePakete = neueBuehne({ git: imKlon, ordner: nackt })
+  const liegen = () => ['data/x.json', 'data/alt.json', 'shared/z.ts', 'node_modules'].filter((p) => existsSync(join(nackt, p)))
+  ohnePakete.checkeAus(eins)
+  assert.deepEqual(liegen(), ['data/x.json', 'shared/z.ts'], 'ganzer Stand, keine Pakete')
+  writeFileSync(join(nackt, 'data', 'alt.json'), '')
+  ohnePakete.checkeAus(eins)
+  assert.deepEqual(liegen(), ['data/x.json', 'shared/z.ts'], 'Reste sind weg')
+  ohnePakete.checkeAus(zwei, { ohne: ['data', 'public/data'] })
+  assert.deepEqual([liegen(), readFileSync(join(nackt, 'shared', 'z.ts'), 'utf8')], [['shared/z.ts'], 'z2\n'], 'ohne den Ordner data')
+  ohnePakete.merkeZweig('main', eins)
+  assert.equal(execFileSync('git', ['-C', nackt, 'rev-parse', 'origin/main'], { encoding: 'utf8', timeout: 60_000 }).trim(), eins, 'main heißt dort origin/main')
+
   // Pakete: gleiche Fassung verlinkt, andere installiert; der Wechsel löst den Verweis, ohne seinen Inhalt zu löschen
   buehne.stelle(eins)
   assert.equal(existsSync(join(ordner, 'node_modules', 'echt')), true, 'gleiche Fassung: verlinkt')
@@ -108,6 +123,12 @@ try {
     delete process.env.GH_TOKEN
     process.env.PATH = pfad
     const sah = readFileSync(join(ordner, 'npm-sah'), 'utf8')
+    // Ersatz-git: der Checkout meldet Erfolg, der Status nennt trotzdem eine Abweichung
+    const echt = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8', timeout: 10_000 }).trim()
+    writeFileSync(join(bin, 'git'), `#!/bin/sh\ncase "$*" in *"status --porcelain") echo " D shared/z.ts" ;; *) exec '${echt}' "$@" ;; esac\n`, { mode: 0o755 })
+    process.env.PATH = `${bin}:${pfad}`
+    assert.throws(() => ohnePakete.checkeAus(eins), /^Error: Stand unvollständig ausgecheckt$/, 'unvollständiger Stand trotz Exit 0')
+    process.env.PATH = pfad
     assert.equal(sah.includes('PATH=') && !sah.includes('geheim'), true, 'npm sieht kein Token')
   }
   const kaputt = commit(eins, { 'package-lock.json': '{kaputt' })

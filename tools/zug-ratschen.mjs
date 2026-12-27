@@ -121,13 +121,12 @@ function richteEin(git, ordner, { kopf, main, ohne }) {
     mkdirSync(join(ordner, name))
     return join(ordner, name)
   }
-  const wurzel = git(['rev-parse', '--show-toplevel']).trim()
   // Die Bühne fragt git nur nach Pfaden im Klon; ganz ausgeschrieben gelten sie in jedem Ordner
   const pfadImKlon = ([befehl, ...rest]) => git([befehl, '--path-format=absolute', ...rest])
-  const buehne = neueBuehne({ git: pfadImKlon, ordner: unter('stand'), wurzel })
+  const buehne = neueBuehne({ git: pfadImKlon, ordner: unter('stand') })
   buehne.checkeAus(kopf, { ohne })
   buehne.merkeZweig('main', main)
-  return neueKapsel({ buehne, ordner: unter('kapsel'), wurzel })
+  return neueKapsel({ buehne, ordner: unter('kapsel'), wurzel: git(['rev-parse', '--show-toplevel']).trim() })
 }
 
 /** Hält der zusammengeführte Stand `kopf` die Grenzen in `dateien` ein? '' = ja, sonst der Grund gegen die Abfahrt. */
@@ -136,7 +135,7 @@ export function rechneNach(git, kopf, dateien) {
   let kapsel = null
   try {
     const main = git(['rev-parse', 'origin/main']).trim()
-    kapsel = richteEin(git, ordner, { kopf, main, ohne: dateien.some((d) => RATSCHEN[d].daten) ? [] : OHNE })
+    kapsel = richteEin(git, ordner, { kopf, main, ohne: dateien.some((d) => RATSCHEN[d].daten) ? undefined : OHNE })
     kapsel.stelle(main, { ohne: OHNE })
     const pfade = [...new Set(dateien.flatMap((d) => werkzeugDateien(join(kapsel.ort().werk, 'stand'), RATSCHEN[d])))]
     const anders = git(['diff', '--no-renames', '--name-only', main, kopf, '--', ...pfade]).split('\n').filter(Boolean)

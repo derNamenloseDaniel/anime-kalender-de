@@ -96,9 +96,9 @@ export function neueBuehne({ git, ordner, wurzel, installieren = npmCi }) {
     const flach = ausKlon('shallow')
     if (existsSync(flach)) copyFileSync(flach, join(ordner, '.git', 'shallow'))
   }
-  const checkeAus = (sha, { ohne = [] } = {}) => {
+  const checkeAus = (sha, { ohne } = {}) => {
     anlegen()
-    if (ohne.length > 0) gitOk(ordner, ohneOrdner(ohne))
+    if (ohne) gitOk(ordner, ohneOrdner(ohne))
     gitOk(ordner, ['checkout', '-q', '--force', '--detach', sha])
     gitOk(ordner, ['clean', '-fdq'])
     // Ein leerer Status belegt den vollständigen Stand, der Exit von `git checkout` allein nicht

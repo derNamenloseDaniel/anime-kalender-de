@@ -142,7 +142,7 @@ export function probe(lade, ziele) {
 const kurz = (text) => String(text).split('\n').filter((z) => z.trim() !== '' && z !== STEHT)[0] ?? 'ohne Ausgabe'
 
 /** Fährt `argv` in der Kapsel zu `ort`; Rückgabe stdout, wirft bei jedem Exit außer 0 (`stderr` hängt am Fehler). */
-function rufe(ort, argv, fristS, zusatz = {}) {
+function rufe(ort, argv, fristS, zusatz) {
   const { befehl, args } = kapselBefehl(ort, argv, fristS, ort.sudo, { zusatz })
   const r = spawnSync(befehl, args, { encoding: 'utf8', maxBuffer: 1 << 26, timeout: (fristS + 10) * 1000, env: testUmgebung(), stdio: ['ignore', 'pipe', 'pipe'] })
   if (r.status !== 0) throw Object.assign(new Error(`Kapsel Exit ${r.status}: ${kurz(r.error?.message ?? (r.stderr || r.stdout))}`), { stderr: String(r.stderr ?? '').replace(`${STEHT}\n`, '') })
@@ -202,7 +202,7 @@ const auschecken = (sha, mitPaketen, ohne) => [
   'echo node_modules > .git/info/exclude',
   'echo /mnt/quelle/.git/objects > .git/objects/info/alternates',
   'if [ -f /mnt/quelle/.git/shallow ]; then cp /mnt/quelle/.git/shallow .git/shallow; fi',
-  ...(ohne.length > 0 ? [`git ${ohneOrdner(ohne).map((a) => `'${a}'`).join(' ')}`] : []),
+  ...(ohne ? [`git ${ohneOrdner(ohne).map((a) => `'${a}'`).join(' ')}`] : []),
   `git checkout -q --detach ${sha}`,
   'stand=$(git status --porcelain)',
   'if [ -n "$stand" ]; then echo "Stand unvollständig ausgecheckt" >&2; exit 1; fi',
@@ -253,7 +253,7 @@ export function neueKapsel({ buehne, ordner, wurzel, sudo = 'sudo' }) {
     hindernis,
     ort: () => werk,
     /** Neues Werk mit dem Stand `sha`, vom Fremden selbst ausgecheckt; danach steht es in `ort()`. `ohne` = Ordner der Wurzel, die niemand braucht. */
-    stelle(sha, { ohne = [] } = {}) {
+    stelle(sha, { ohne } = {}) {
       if (hindernis() !== null) throw new Error(`keine Trennung vom Merger (${gemerkt})`)
       if (werk !== null) platz.leere(werk.werk)
       werk = null

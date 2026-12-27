@@ -113,7 +113,7 @@ const rohBelege = alleZeilen.filter((b) => !istEinzelneBrowserTotmeldung(b) && !
   if (gemeldet.length) console.log(`  ⚠ WARNUNG Handbelege: ${gemeldet.length} ADN-Meldung(en) zählen nicht, ihr Ton stammt nur aus ADNs nachträglicher Umstellung: ${gemeldet.join('; ')}`)
   if (vonHand.length) {
     warn(`Abbruch: ${vonHand.length} ADN-Handbeleg(e) stützen „deutsch“ allein auf ADNs nachträgliche Umstellung (data/adn-ungeklaert.json): ${vonHand.join('; ')}`)
-    warn('   Nötig ist der Ton im Player („Player“ in der note) oder eine zweite Quelle (zweiteQuelle), nicht die ADN-Schnittstelle.')
+    warn('   Nötig ist der Ton im Player („im Player gemessen“ in der note) oder eine zweite Quelle (zweiteQuelle), die nicht wieder ADN ist.')
     console.log(`VERSTÖSSE: ${vonHand.length}`)
     process.exit(1)
   }

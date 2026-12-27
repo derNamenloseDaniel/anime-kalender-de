@@ -13,13 +13,17 @@ import { pruefeAussehen } from './pr-kette-aussehen.mjs'
 /** Wie `pruefeKette`: Checkout und zweiter Versuch zusammengefasst (Abweichungen dort: tools/pr-kette-pruefen.test.mjs). */
 const lies = () => workflowOhneZweitversuch(parse(readFileSync(resolve(import.meta.dirname, '../.github/workflows/pr-pruefung.yml'), 'utf8'))).jobs
 
-/** Die 19 Teile vor dem Zusammenlegen (`<skript>[ <scheibe>]`, Stand origin/zug 788438b6e). Nur mit Absicht kürzen: Was hier steht, muss in der Kette laufen. */
+/**
+ * Die Teile der Kette (`<skript>[ <scheibe>]`). Nur mit Absicht kürzen: Was hier steht, muss in der Kette laufen.
+ * 27.12.2026: Bühne-Messen 3 statt 5 Scheiben, Bühne-Basis 3 statt einer; gemessen wird dasselbe, nur anders verteilt.
+ */
 const VORHER = [
   'check:panel', 'check:ansichten-desktop', 'check:ansichten-handy', 'check:cls-erstladen', 'check:cls-wechsel', 'check:einstellungen', 'check:suchhinweis', 'check:filter-tempo',
-  'check:lighthouse', 'check:leerlauf', 'check:buehne-fenster', 'check:buehne-messen 1/5', 'check:buehne-messen 2/5', 'check:buehne-messen 3/5', 'check:buehne-messen 4/5',
-  'check:buehne-messen 5/5', 'check:buehne-basis', 'check:buehne-panel', 'check:kasten',
+  'check:lighthouse', 'check:leerlauf', 'check:buehne-fenster', 'check:buehne-messen 1/3', 'check:buehne-messen 2/3', 'check:buehne-messen 3/3',
+  'check:buehne-basis 1/3', 'check:buehne-basis 2/3', 'check:buehne-basis 3/3', 'check:buehne-panel', 'check:kasten',
 ]
-const teile = (jobs) => jobs.aussehen.strategy.matrix.include.flatMap((e) => einzelbefehle(e.befehl).map((b) => b.replace('npm run ', '') + (e.scheibe ? ` ${e.scheibe}` : '')))
+const scheibeVon = (e) => e.scheibe ?? e.basisScheibe
+const teile = (jobs) => jobs.aussehen.strategy.matrix.include.flatMap((e) => einzelbefehle(e.befehl).map((b) => b.replace('npm run ', '') + (scheibeVon(e) ? ` ${scheibeVon(e)}` : '')))
 const fehlend = (jobs) => VORHER.filter((v) => !teile(jobs).includes(v))
 
 const jetzt = teile(lies())
@@ -31,8 +35,8 @@ assert.equal(new Set(jetzt).size, jetzt.length, `ein Teil läuft doppelt: ${jetz
   const gruppe = jobs.aussehen.strategy.matrix.include.find((e) => e.teil === 'Kurze Teile')
   gruppe.befehl = gruppe.befehl.replace(' "npm run check:suchhinweis"', '')
   assert.deepEqual(fehlend(jobs), ['check:suchhinweis'], 'ein aus der Gruppe gestrichener Teil fällt auf')
-  jobs.aussehen.strategy.matrix.include = jobs.aussehen.strategy.matrix.include.filter((e) => e.scheibe !== '3/5')
-  assert.deepEqual(fehlend(jobs), ['check:suchhinweis', 'check:buehne-messen 3/5'], 'eine gestrichene Scheibe fällt auf')
+  jobs.aussehen.strategy.matrix.include = jobs.aussehen.strategy.matrix.include.filter((e) => e.scheibe !== '3/3')
+  assert.deepEqual(fehlend(jobs), ['check:suchhinweis', 'check:buehne-messen 3/3'], 'eine gestrichene Scheibe fällt auf')
 }
 
 // Die Zeitmessung läuft allein, die Bühnen-Prüfungen (gemeinsames buehne-dist/) in einer Spur

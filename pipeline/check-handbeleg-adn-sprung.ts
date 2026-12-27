@@ -30,7 +30,7 @@ schreibe('data/adn-ungeklaert.json', { freigegeben: [21, 22, 23, 24, 25, 26], ta
 schreibe('data/adn-staffelzuordnung.yaml', '900011: 1\n900012: 2\n')
 schreibe('data/kino-ankuendigungen.yaml', '[]\n')
 
-const { nurAusAdnSprung, sprungMeldungen } = await import('./lib/handbeleg-adn-sprung.ts')
+const { imPlayerGemessen, nurAdnSelbst, nurAusAdnSprung, sprungMeldungen } = await import('./lib/handbeleg-adn-sprung.ts')
 const { ladeHandbelege, roheHandbelege } = await import('./lib/dub-confirmed.ts')
 const nurSprung = nurAusAdnSprung()
 type Zeile = Parameters<typeof nurSprung>[0]
@@ -49,7 +49,45 @@ pruefe('Staffel aus der Adresse', faellt({ url: adresse(900, '?s=2') }))
 pruefe('Staffel aus der Zuordnung', faellt({ anilistId: 900012 }))
 pruefe('Staffel aus der Notiz', faellt({ note: `${API}, ADN-Staffel 2` }))
 
+/* „Player“ steht da, gemessen wurde nicht (27.12.2026, #8408 ließ das durch). */
+const NICHT = [
+  'im Player nicht gemessen',
+  'Im ADN-Player noch nicht geprüft',
+  'nicht im Player gemessen',
+  'Deutsch laut Titelseite, nicht im Player', // ohne Verb: nur die Regel „nicht … Player“ greift
+  'im Player nie gehört',
+  'im Player ungeprüft',
+  'ohne Messung im Player',
+  'ohne Player',
+  'im Player keine Messung',
+  'Prüfung im Player steht noch aus',
+  'Player-Messung fehlt',
+  'Ton im Player offen',
+  'im Player, Stand 07.12.2026, nicht gemessen',
+  'Player und Katalog nicht geprüft',
+  'Niemand hat im Player nachgesehen',
+]
+for (const text of NICHT) pruefe(`„${text}“ ist keine Messung`, !imPlayerGemessen(text) && faellt({ note: `${API}; ${text}` }))
+for (const quelle of ['ADN-Katalog: Sprache Deutsch', 'ADNs Titelseite nennt „Deutsch“', 'https://animationdigitalnetwork.com/de/video/900-x: Deutsch', 'Animation Digital Network, Sprachangabe', 'ADN-Player nicht gemessen', 'laut ADN auf Deutsch; ADN-Schnittstelle: vde'])
+  pruefe(`zweite Quelle „${quelle}“ ist wieder ADN`, faellt({ zweiteQuelle: quelle }))
+
 console.log('\nWas weiter zählt')
+const GEMESSEN = [
+  'im Player gemessen',
+  'im ADN-Player Deutsch gehört',
+  'Folgen 1–6 mit deutschem Ton, im Player unter Audio „Deutsch“',
+  'am 27.12.2026 im ADN-Player nachgesehen (https://animationdigitalnetwork.com/de/video/900-x/1-folge-1): Ton Deutsch',
+  'Folge 1 im Player gemessen, die Folgen 2–6 nicht gemessen',
+  'Folge 1 im Player gemessen und Folge 2 nicht gemessen',
+  'im Player nicht nur Japanisch gehört',
+  'nicht nur laut Schnittstelle, sondern im Player gemessen',
+  'im Player Deutsch gehört und keine Untertitel gesehen',
+  'Folge 2 im Player nicht gemessen. Folge 1 im Player gemessen',
+]
+for (const text of GEMESSEN) pruefe(`„${text}“ ist eine Messung`, imPlayerGemessen(text) && !faellt({ note: `${API}; ${text}` }))
+for (const quelle of ['JustWatch: ADN mit Ton de, ja', 'JustWatch (data/justwatch-audio.json): Anime Digital Network Amazon Channel — Ton de, ja', 'ADN-Katalog und Synchronkartei', 'Anime2You 2025-12-12: mit deutscher Sprachfassung bei ADN', 'ADN-Ankündigung, https://www.verlag.example/x', 'Pressetext des Verlags', 'ADN-News https://news.animationdigitalnetwork.com/de/2026/11/02/x/', 'im ADN-Player gemessen'])
+  pruefe(`zweite Quelle „${quelle}“ zählt`, !faellt({ zweiteQuelle: quelle }))
+pruefe('nurAdnSelbst: ein Text ohne ADN ist nicht ADN', !nurAdnSelbst('Pressetext des Verlags') && nurAdnSelbst('ADN-Katalog'))
 pruefe('am Tag vor dem Sprung geprüft', !faellt({ checkedAt: '2026-12-02' }))
 pruefe('Ton im Player gehört', !faellt({ note: `${API}; im ADN-Player Deutsch gehört` }))
 pruefe('Artikel von ADN', !faellt({ note: 'Artikel https://news.animationdigitalnetwork.com/de/2026/12/05/x/' }))
@@ -72,6 +110,8 @@ pruefe('das Nein vom Oktober gewinnt', belege.length === 1 && belege[0]!.dub ===
 pruefe('auch als Prüfung mit Tag zählt nur das Nein', roheHandbelege().map((b) => b.dub).join() === 'false', roheHandbelege())
 const meldung = sprungMeldungen([zeile(), zeile({ note: 'Tonspuren: ja, de' }), zeile({ dub: false })], nurSprung)
 pruefe('Meldung trennt Hand und Erweiterung', meldung.vonHand.join() === '900001 (2026-12-07)' && meldung.gemeldet.length === 1, meldung)
+const vonHandOhneDaten = sprungMeldungen([zeile({ note: 'Deutsch, im Player nicht gemessen' }), zeile({ note: 'Deutsch', zweiteQuelle: 'ADN-Katalog' })], nurSprung)
+pruefe('… „Player“ oder eine zweite Quelle schreibt nur eine Hand', vonHandOhneDaten.vonHand.length === 2 && vonHandOhneDaten.gemeldet.length === 0, vonHandOhneDaten)
 
 console.log('\nBau: Katalog und Cartoon geben das Ja nicht zurück')
 const show = (showId: number, title: string, ab: number, n = 6) => ({ showId, title, url: adresse(showId), batch: true, episodes: Array.from({ length: n }, (_, i) => ({ date: '2026-01-01', time: '10:00', episode: i + 1, url: `${adresse(showId)}/${ab + i}-folge-${i + 1}` })) })

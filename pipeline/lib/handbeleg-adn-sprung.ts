@@ -4,6 +4,9 @@
  * Am 07.12.2026 machten zwei Handbelege aus dem Sprung vom 03.12. (`adn-ungeklaert.ts`) ein „von Hand geprüft“: Tougen Anki Staffel 2 und
  * Dorohedoro Staffel 1. Der Player bot bei Tougen Anki nur Japanisch. Auch „Tonspuren: ja, de“ aus der Erweiterung ist bei ADN keine eigene
  * Messung: Sie liest dieselbe Schnittstelle. Als eigener Beleg zählen der Ton im Player, ein Artikel oder eine zweite Quelle.
+ *
+ * Das Wort „Player“ allein genügt nicht: „im Player nicht gemessen“ sagt das Gegenteil. Und eine zweite Quelle, die wieder nur ADN selbst
+ * ist (Katalog, Titelseite, Sprachangabe), ist keine zweite.
  */
 import { ladeUngeklaertDatei, sprungJeReihe, type Sprung } from './adn-ungeklaert.ts'
 import { ladeAdnStaffelzuordnung } from './adn-staffelzuordnung.ts'
@@ -22,11 +25,48 @@ export interface SprungZeile {
 
 const ADN_DATEN = /ADN-API|ADN-Schnittstelle|adn-raw|adn-catalog|adn-vde-historie|gw\.api\.animationdigitalnetwork|\bvde\b/i
 const PLAYER = /\bPlayer\b/
+/** Verben und Hauptwörter, mit denen die Handbelege eine Messung nennen. */
+const MESSUNG = '(?:gemessen|gehört|geprüft|nachgesehen|nachgehört|angesehen|angehört|gesehen|kontrolliert|getestet|bestätigt|belegt|geöffnet|abgespielt)'
+/** Eine verneinte oder ausstehende Messung: „nicht gemessen“, „nie im Player“, „ungeprüft“, „ohne Prüfung“, „Messung steht noch aus“. „nicht nur“ verneint nichts. */
+const NICHT_GEMESSEN = new RegExp(
+  [
+    `\\b(?:nicht|nie|niemand|keiner)\\b(?! nur\\b).{0,40}?\\b${MESSUNG}`,
+    '\\b(?:nicht|nie)\\b(?! nur\\b).{0,20}?\\bPlayer\\b',
+    `\\bun${MESSUNG}`,
+    '\\b(?:ohne|kein\\w*)\\b.{0,20}?\\b(?:Player|Messung|Prüfung|Hörprobe)\\b',
+    '\\b(?:Player|Messung|Prüfung)\\b.{0,30}?\\b(?:steht (?:noch )?aus|ausstehend|offen|fehlt)\\b',
+  ].join('|'),
+  'i',
+)
+const GEMESSEN = new RegExp(`\\b${MESSUNG}`, 'i')
 const ARTIKEL = /https?:\/\/(?:news\.animationdigitalnetwork\.com|(?:www\.)?anime2you\.de)\//
 
+/** Quellen, die ADN nur wiedergeben oder unabhängig davon sprechen; ihr Name rettet eine Angabe, in der auch „ADN“ steht. */
+const ANDERE_QUELLE = /JustWatch|Anime2You|aniSearch|AniList|Crunchyroll|Aniverse|Netflix|Prime|Amazon|Joyn|RTL|Synchronkartei|Wikipedia|TMDB|Blu-ray|DVD/i
+const ADN_NAME = /\bADNs?\b|Animation Digital Network|animationdigitalnetwork/i
+const FREMDE_ADRESSE = /https?:\/\/(?![\w.-]*animationdigitalnetwork\.)/
+
+/**
+ * Sagt der Text, dass jemand den Ton im Player gehört hat? Gelesen wird je Satz und darin je Teilsatz: „Folge 1 im Player gemessen, die übrigen nicht
+ * gemessen“ ist eine Messung, „im Player nicht gemessen“ keine. Ein Teilsatz ohne Verb („im Player, Stand 07.12., nicht gemessen“) erbt die
+ * Verneinung seines Satzes.
+ */
+export function imPlayerGemessen(text: string): boolean {
+  return text.split(/;|\.\s|\s[—–]\s/).some((satz) =>
+    satz.split(/,|\s(?:und|aber|sondern)\s/).some((teil) => PLAYER.test(teil) && !NICHT_GEMESSEN.test(teil) && (GEMESSEN.test(teil) || !NICHT_GEMESSEN.test(satz))),
+  )
+}
+
+/** Ist diese Angabe wieder nur ADN selbst (Schnittstelle, Katalog, Titelseite)? Ein ADN-Artikel mit Adresse und eine Messung im Player sind eigene Belege. */
+export function nurAdnSelbst(quelle: string): boolean {
+  if (ADN_DATEN.test(quelle)) return true
+  if (ARTIKEL.test(quelle) || FREMDE_ADRESSE.test(quelle) || ANDERE_QUELLE.test(quelle)) return false
+  return ADN_NAME.test(quelle) && !imPlayerGemessen(quelle)
+}
+
 function eigenerBeleg(b: SprungZeile): boolean {
-  if (PLAYER.test(b.note ?? '') || ARTIKEL.test(b.note ?? '')) return true
-  return (b.zweiteQuelle ?? '').split(';').some((teil) => teil.trim() !== '' && !ADN_DATEN.test(teil))
+  if (imPlayerGemessen(b.note ?? '') || ARTIKEL.test(b.note ?? '')) return true
+  return (b.zweiteQuelle ?? '').split(';').some((teil) => teil.trim() !== '' && !nurAdnSelbst(teil) && !(PLAYER.test(teil) && !imPlayerGemessen(teil)))
 }
 
 /** Stützt sich dieses ADN-Ja allein auf einen Sprung? Ohne erkennbare ADN-Staffel gilt es als betroffen, sobald die Reihe einen Sprung hat. */
@@ -45,9 +85,9 @@ export function nurAusAdnSprung(wurzel = ROOT): (b: SprungZeile) => boolean {
   return (b) => stuetztSichNurAufSprung(b, spruenge, staffeln)
 }
 
-/** Die betroffenen Zeilen, getrennt nach von Hand geschrieben (nennt ADNs Daten) und von der Erweiterung gemeldet. */
+/** Die betroffenen Zeilen, getrennt nach von Hand geschrieben (nennt ADNs Daten, den Player oder eine zweite Quelle, das schreibt keine Meldung) und von der Erweiterung gemeldet. */
 export function sprungMeldungen(zeilen: readonly SprungZeile[], nurSprung: (b: SprungZeile) => boolean): { vonHand: string[]; gemeldet: string[] } {
   const aus = { vonHand: [] as string[], gemeldet: [] as string[] }
-  for (const b of zeilen.filter(nurSprung)) (ADN_DATEN.test(b.note ?? '') ? aus.vonHand : aus.gemeldet).push(`${b.anilistId} (${b.checkedAt})`)
+  for (const b of zeilen.filter(nurSprung)) (ADN_DATEN.test(b.note ?? '') || PLAYER.test(b.note ?? '') || b.zweiteQuelle ? aus.vonHand : aus.gemeldet).push(`${b.anilistId} (${b.checkedAt})`)
   return aus
 }

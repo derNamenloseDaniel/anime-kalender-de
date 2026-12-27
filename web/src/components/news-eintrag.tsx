@@ -6,7 +6,7 @@ import { QuellenKnopf } from './beleg-dialog.tsx'
 import type { Stand, Verlaeufe } from '../lib/news-verlauf.ts'
 import { NEWS_FARBE } from './news-farben.ts'
 import { artLabel, gruppenLabel, newsKurz, newsSatz } from '../lib/news-text.ts'
-import { artDerGruppe, gruppeVon, type NewsGruppe } from '../lib/news-gruppen.ts'
+import { ARTEN, artDerGruppe, gruppeVon, type NewsGruppe } from '../lib/news-gruppen.ts'
 import { AbgeloestHinweis } from './news-abgeloest.tsx'
 import { NachtragText } from './news-nachtrag.tsx'
 import { Klapptext } from './klapptext.tsx'
@@ -183,17 +183,6 @@ export function NewsFilterKnoepfe({ setFilter, filter, t, jeArt }: {
 /** Gewählter Filter (eins von n), einheitlich mit Reitern und Segmenten (design-regeln.md). */
 const GEWAEHLT = 'bg-ak-gewaehlt font-bold text-ak-auf-gewaehlt'
 
-/**
- * Die Reihenfolge ist **fest**, nicht nach Häufigkeit — sonst springen die
- * Chips von Tag zu Tag an eine andere Stelle, und das Auge findet nichts
- * wieder. Sie ist zugleich die Rangfolge: Was hier vorn steht, formuliert die
- * Satzzeile der Übersicht.
- */
-export const ARTEN = ['neu', 'neuBei', 'angekuendigt', 'nachgetragen', 'verspaetet', 'nachgereicht', 'rhythmus', 'takt', 'offiziell', 'aktion', 'kino', 'disc', 'folgen'] as const satisfies readonly NewsGruppe[]
-
-/* Fehlt eine `NewsGruppe` in `ARTEN`, ist diese Zuweisung ein Typfehler (sonst ohne Chip und mit Rang -1). */
-const _artenVollstaendig: Exclude<NewsGruppe, (typeof ARTEN)[number]> extends never ? true : never = true
-void _artenVollstaendig
 
 /**
  * **Eine Meldungszeile** — Art-Pille, Teil-Nennung, Satz und Quelle (29.09.2026 herausgelöst: Die

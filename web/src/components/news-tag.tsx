@@ -2,10 +2,10 @@ import { type NewsEintrag } from '@shared/types.ts'
 import { todayIso, addDays } from '@shared/time.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { datumKurz } from '../lib/news-text.ts'
-import { gruppeVon, teileGleichmelder } from '../lib/news-gruppen.ts'
+import { ARTEN, gruppeVon, teileGleichmelder } from '../lib/news-gruppen.ts'
 import { type Verlaeufe } from '../lib/news-verlauf.ts'
 import { schluesselVon } from '../lib/use-news-aufklappen.ts'
-import { ARTEN, NewsEintragInhalt } from './news-eintrag.tsx'
+import { NewsEintragInhalt } from './news-eintrag.tsx'
 
 interface NewsTagProps {
   tag: string

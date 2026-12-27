@@ -187,10 +187,10 @@ const ANBIETER = [
 ]
 
 /** Verweise der Titel auf einen Anbieter: mit Titelseite (`gesamt`) und ohne (`ohneSeite`). */
-function zaehleStreams(a) {
+function zaehleStreams(a, bestand) {
   let gesamt = 0
   let ohneSeite = 0
-  for (const t of titel) {
+  for (const t of bestand) {
     for (const s of t.streams ?? []) {
       if (s.platform !== a.plattform) continue
       if (a.kennung(s.seite ?? s.url ?? '')) gesamt++
@@ -226,7 +226,8 @@ function zieleVon(a, liste) {
 }
 
 function standVon(a) {
-  const liste = sortiereListe(Object.entries(listeLesen(a.datei, a.global)), titel, a.plattform)
+  const bestand = titel
+  const liste = sortiereListe(Object.entries(listeLesen(a.datei, a.global)), bestand, a.plattform)
   const offen = liste.reduce((n, [, wert]) => n + a.offene(wert), 0)
 
   /*
@@ -245,7 +246,7 @@ function standVon(a) {
     Eine geschönte Zahl ist schlimmer als eine unbequeme: Sie behauptet
     Erledigtes, das niemand erledigt hat.
   */
-  const { gesamt, ohneSeite: ohneSeiteTitel } = zaehleStreams(a)
+  const { gesamt, ohneSeite: ohneSeiteTitel } = zaehleStreams(a, bestand)
   let ohneSeite = ohneSeiteTitel
 
   /*

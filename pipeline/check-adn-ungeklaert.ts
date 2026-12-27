@@ -16,7 +16,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'adn-ungeklaert-'))
 process.env.AK_ROOT = wurzel
 mkdirSync(join(wurzel, 'data', 'adn-raw'), { recursive: true })
 writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
-const { ungeklaerteFolgen, sprungJeReihe, wechselAufVde, merkeWechsel, archivFolgen, ladeUngeklaerteFolgen, ladeUngeklaertDatei } = await import('./lib/adn-ungeklaert.ts')
+const { ungeklaerteFolgen, ungeklaerteKennungen, sprungJeReihe, wechselAufVde, merkeWechsel, archivFolgen, ladeUngeklaerteFolgen, ladeUngeklaertDatei } = await import('./lib/adn-ungeklaert.ts')
 const { ladeAdnArchiv, beurteileAdnVerweis } = await import('./lib/adn-sprachen.ts')
 const { ausreisserAusArchiv } = await import('./lib/adn-ausreisser.ts')
 const { ergaenzeAdnTitel } = await import('./bau/07-adn.ts')
@@ -77,6 +77,7 @@ pruefe('erster Lauf unter der Schwelle: kein Alarm', merkeWechsel(5, teil(1, 4),
 pruefe('zweiter Lauf desselben Tages überschreitet sie: Alarm über alle 6', merkeWechsel(5, teil(5, 2), wurzel, TAG).length === 6)
 pruefe('derselbe Sprung meldet nicht zweimal', merkeWechsel(5, teil(5, 2), wurzel, TAG).length === 0)
 pruefe('die Datei hält den Befund', ladeUngeklaerteFolgen(wurzel).entfaellt.size === 6)
+pruefe('ungeklaerteKennungen nennt genau diese sechs', [...ungeklaerteKennungen(wurzel)].join() === '1,2,3,4,5,6', [...ungeklaerteKennungen(wurzel)])
 
 pruefe('ohne Datei ist nichts festgehalten', Object.keys(ladeUngeklaertDatei(join(wurzel, 'leer')).tage).length === 0)
 

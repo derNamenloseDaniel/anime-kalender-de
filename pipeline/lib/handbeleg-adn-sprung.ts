@@ -30,7 +30,7 @@ function eigenerBeleg(b: SprungZeile): boolean {
 }
 
 /** Stützt sich dieses ADN-Ja allein auf einen Sprung? Ohne erkennbare ADN-Staffel gilt es als betroffen, sobald die Reihe einen Sprung hat. */
-export function stuetztSichNurAufSprung(b: SprungZeile, spruenge: ReadonlyMap<string, Sprung[]>, staffeln: Record<number, string>): boolean {
+function stuetztSichNurAufSprung(b: SprungZeile, spruenge: ReadonlyMap<string, Sprung[]>, staffeln: Record<number, string>): boolean {
   if (b?.platform !== 'adn' || !(b.dub === true || b.dubRanges?.some((r) => r.dub))) return false
   const show = /\/video\/(\d+)/.exec(b.url ?? '')?.[1]
   const staffel = /[?&]s=(\d+)/.exec(b.url ?? '')?.[1] ?? staffeln[b.anilistId ?? 0] ?? /ADN-Staffel (\d+)/.exec(b.note ?? '')?.[1]

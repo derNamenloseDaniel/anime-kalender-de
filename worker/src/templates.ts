@@ -19,6 +19,8 @@ import {
   ausfallWort,
   ohneGemeldeteAusfaelle,
   newsText,
+  titelLink,
+  type HatSeite,
   tvWiederholungen,
   wiederholungsText,
   type RowContext,
@@ -296,6 +298,8 @@ export interface DigestOptions {
    * die Titelseite, wo die Belege stehen.
    */
   news?: NewsEintrag[]
+  /** Ob ein Titel sicher seine Seite `/t/<ak>/` hat; fehlt die Auskunft, führen die Links auf das Panel. */
+  hatSeite?: HatSeite
 }
 
 /** Eine Abschnitts-Überschrift in der Farbe ihrer Rubrik. */
@@ -356,6 +360,7 @@ function koerper(o: {
   meldungen: NewsEintrag[]
   frequency: 'daily' | 'weekly'
   siteUrl: string
+  hatSeite?: HatSeite
 }): string {
   let body = ''
   if (o.verschoben.length) body += verschobenBlock(o.verschoben)
@@ -371,7 +376,7 @@ function koerper(o: {
     body += heading(rubrik.titel, rubrik.farbe) + (rubrik.hinweis ? hinweisZeile(rubrik.hinweis) : '') + dateSections(o.ctx, drin, false)
   }
   if (o.wiederholungen.length) body += tvWiederholungen(o.ctx, o.wiederholungen)
-  if (o.meldungen.length) body += newsBlock(o.meldungen, o.siteUrl)
+  if (o.meldungen.length) body += newsBlock(o.meldungen, o.siteUrl, o.hatSeite)
   return body
 }
 
@@ -409,6 +414,7 @@ function verschobenBlock(events: ReleaseEvent[]): string {
   verschoben: ReleaseEvent[]
   meldungen: NewsEintrag[]
   siteUrl: string
+  hatSeite?: HatSeite
   neu: NeuMitSynchro[]
   auchBei: { id: number; name: string; anbieter: string }[]
 }): string {
@@ -434,7 +440,7 @@ function verschobenBlock(events: ReleaseEvent[]): string {
           (n) =>
             `* ${n.name} — ${
               n.termin ? `erster deutscher Termin: ${formatDate(n.termin)}` : 'angekündigt, Termin steht noch aus'
-            }\n  ${o.siteUrl}#/datenbank?t=${n.id}`,
+            }\n  ${titelLink(o.siteUrl, n.id, o.hatSeite)}`,
         )
         .join('\n') +
       '\n\n'
@@ -442,7 +448,7 @@ function verschobenBlock(events: ReleaseEvent[]): string {
   if (o.auchBei.length > 0) {
     text +=
       `JETZT AUCH BEI\n\n` +
-      o.auchBei.map((a) => `* ${a.name} — jetzt auch auf Deutsch bei ${a.anbieter}\n  ${o.siteUrl}#/datenbank?t=${a.id}`).join('\n') +
+      o.auchBei.map((a) => `* ${a.name} — jetzt auch auf Deutsch bei ${a.anbieter}\n  ${titelLink(o.siteUrl, a.id, o.hatSeite)}`).join('\n') +
       '\n\n'
   }
   if (o.meine.length > 0) text += `DEINE FAVORITEN\n\n${textSections(o.ctx, o.meine)}\n\n`
@@ -453,7 +459,7 @@ function verschobenBlock(events: ReleaseEvent[]): string {
     text += `${titel}\n\n${textSections(o.ctx, drin)}\n\n`
   }
   if (o.wiederholungen.length) text += `TV — WEITERE SENDUNGEN\n\n${wiederholungsText(o.wiederholungen)}\n\n`
-  if (o.meldungen.length) text += `NEUIGKEITEN\n\n${newsText(o.meldungen, o.siteUrl)}\n\n`
+  if (o.meldungen.length) text += `NEUIGKEITEN\n\n${newsText(o.meldungen, o.siteUrl, o.hatSeite)}\n\n`
   return text
 }
 
@@ -480,7 +486,7 @@ export function digestMail(
   const rest = events.filter((e) => !favorites.has(e.titleId))
   const neu = options.neuMitSynchro ?? []
   const auchBei = options.auchBei ?? []
-  const meldungen = options.news ?? []
+  const { news: meldungen = [], hatSeite } = options
   /*
     **Einordnen nach Rubriken und Wichtigkeit** — die Regeln stehen in `mail-sorten.ts`.
   */
@@ -499,9 +505,9 @@ export function digestMail(
 
   const subject = digestBetreff({ neu, neuGemerkt, neuAusReihe, auchBei, mine, rest, meine, events, frequency })
 
-  const kopfBloecke = neuBloecke({ neu, neuGemerkt, neuAusReihe, auchBei, siteUrl })
+  const kopfBloecke = neuBloecke({ neu, neuGemerkt, neuAusReihe, auchBei, siteUrl, hatSeite })
 
-  const body = kopfBloecke + koerper({ ctx, meine, nachSorte, wiederholungen, verschoben, meldungen, frequency, siteUrl })
+  const body = kopfBloecke + koerper({ ctx, meine, nachSorte, wiederholungen, verschoben, meldungen, frequency, siteUrl, hatSeite })
 
   // Ohne gemerkte Titel ist der Hinweis nützlich; mit gemerkten wäre er Lärm.
   const favouriteHint =
@@ -524,7 +530,7 @@ export function digestMail(
 
   const text =
     `${subject}\n\n` +
-    textKoerper({ ctx, meine, nachSorte, wiederholungen, verschoben, meldungen, siteUrl, neu, auchBei }) +
+    textKoerper({ ctx, meine, nachSorte, wiederholungen, verschoben, meldungen, siteUrl, hatSeite, neu, auchBei }) +
     `Kalender: ${siteUrl}\n` +
     `Gerät mit dem Newsletter verbinden: ${siteUrl}#/newsletter\n` +
     `\n${SLOGAN}\nDas hier ist der ${rhythmus.name} — er kommt ${rhythmus.wann}.\n` +

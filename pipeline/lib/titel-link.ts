@@ -3,6 +3,7 @@
  * (`data/kennungen.json`); ein Link mit der AniList-Kennung öffnet ein leeres Panel oder einen fremden Anime (25.12.2026).
  * Lieber kein Link als ein falscher: Ohne Zeile in den Kennungen gibt es keine Adresse.
  */
+import { titelZiel } from '../../shared/teilen.ts'
 import { readJson } from './util.ts'
 import type { KennungsZeile } from './ausgabe-kennung.ts'
 
@@ -23,15 +24,23 @@ export function akKarte(): AkKarte {
   return gelesen
 }
 
-/** Adresse des Panels zu einer AniList-Kennung; Cartoons (negativ) behalten ihre Kennung. */
-export function panelAdresse(anilist: number, karte: AkKarte, ansicht: 'datenbank' | 'woche' = 'datenbank'): string | undefined {
-  const ak = anilist < 0 ? anilist : karte.get(anilist)
-  return ak === undefined ? undefined : `${SEITE}/#/${ansicht}?t=${ak}`
+let seiten: ReadonlySet<number> | undefined
+
+/** AniList-Kennungen mit eigener Titelseite: der Hauptbestand (`titles.json`). Titel ohne Synchro und Cartoons fehlen. Je Prozess einmal gelesen. */
+export function mitTitelseite(): ReadonlySet<number> {
+  seiten ??= new Set(animeSlugs().values())
+  return seiten
 }
 
-/** Markdown-Verweis auf das Panel; ohne eigene Kennung steht nur der Name da. */
-export function titelVerweis(name: string, anilist: number, karte: AkKarte, ansicht: 'datenbank' | 'woche' = 'datenbank'): string {
-  const adresse = panelAdresse(anilist, karte, ansicht)
+/** Adresse, die den Titel zu einer AniList-Kennung öffnet: seine Seite, sonst sein Panel in `ansicht`; Cartoons (negativ) behalten ihre Kennung. */
+export function panelAdresse(anilist: number, karte: AkKarte, ansicht: 'datenbank' | 'woche' = 'datenbank', mitSeite = mitTitelseite()): string | undefined {
+  const ak = anilist < 0 ? anilist : karte.get(anilist)
+  return ak === undefined ? undefined : `${SEITE}/${titelZiel(ak, mitSeite.has(anilist), ansicht)}`
+}
+
+/** Markdown-Verweis auf den Titel; ohne eigene Kennung steht nur der Name da. */
+export function titelVerweis(name: string, anilist: number, karte: AkKarte, ansicht: 'datenbank' | 'woche' = 'datenbank', mitSeite = mitTitelseite()): string {
+  const adresse = panelAdresse(anilist, karte, ansicht, mitSeite)
   return adresse ? `[${name}](${adresse})` : name
 }
 

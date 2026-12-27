@@ -15,6 +15,7 @@ const skript = vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'ersatz'
 
 const UM = '/data/ak-umleitung.json?v=uuuuuuuu'
 const VOLL = ['/data/meta.json?v=mmmmmmmm', '/data/titles-core.json?v=tttttttt', '/data/releases.json?v=rrrrrrrr', '/data/events.json?v=eeeeeeee']
+const META = VOLL[0]
 const TEIL = ['/data/meta.json?v=mmmmmmmm', '/data/woche-kacheln.json?v=kkkkkkkk']
 
 /** Führt das Skript mit Adresse und Speicher aus und gibt die Adressen der Vorlade-Links in ihrer Reihenfolge zurück. `speicher === null`: gesperrt. */
@@ -41,9 +42,11 @@ gleich(lauf('/', '#/woche', { theme: 'dark', installDialogSeen: '1', meineAnbiet
 // Eine Titel-Adresse: die Umleitung zuerst, dann die vollen Dateien (eigener Titel nimmt nie den Wochen-Pfad).
 gleich(lauf('/t/21/', ''), [UM, ...VOLL], '/t/21/')
 gleich(lauf('/t/21', ''), [UM, ...VOLL], '/t/21 ohne Schrägstrich')
-gleich(lauf('/', '#/datenbank?t=5'), [UM, ...VOLL], 'Titel im Hash')
-gleich(lauf('/', '#/woche?t=-12'), [UM, ...VOLL], 'Cartoon (negative Kennung) im Hash')
-gleich(lauf('/', '#/woche?d=2026-12-16&t=7'), [UM, ...VOLL], 'Titel nach anderem Zusatz im Hash')
+gleich(lauf('/', '#/monat?t=5'), [UM, ...VOLL], 'Titel im Hash')
+gleich(lauf('/', '#/monat?t=-12'), [UM, ...VOLL], 'Cartoon (negative Kennung) im Hash')
+// Über Woche und Datenbank kommt der Titel aus seiner Seite (`pipeline/check-titel-raute.ts`); die Umleitung bleibt die erste Datei.
+gleich(lauf('/', '#/datenbank?t=5'), [UM, META], 'Titel über der Datenbank')
+gleich(lauf('/', '#/woche?d=2026-12-16&t=7'), [UM, ...TEIL], 'Titel nach anderem Zusatz im Hash, über der Woche')
 gleich(lauf('/t/abc/', ''), TEIL, 'keine Zahl im Pfad: kein Titel')
 gleich(lauf('/t/21/x', ''), TEIL, 'Pfad geht über die Titelkennung hinaus: kein Titel')
 gleich(lauf('/', '#/woche?tag=7'), TEIL, 'Zusatz tag= ist kein t=')

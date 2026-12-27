@@ -311,6 +311,9 @@ function merkeFundstellen<T>(
 
 const herkunftOderUnbekannt = (title: Title | undefined): Herkunft => (title ? herkunftVon(title) : 'XX')
 
+/** Die Status, die ein Termin haben kann. „Erschienen“ und „Termin unbekannt“ gelten nur Titeln ohne Termin (`titleStatus`); im Kalender träfen sie nie. */
+export const TERMIN_STATUS: ReleaseStatus[] = ['airing', 'tba', 'abgeschlossen']
+
 /** Prüft einen einzelnen Release gegen die Filter. */
 export function releaseMatches(
   release: Release,

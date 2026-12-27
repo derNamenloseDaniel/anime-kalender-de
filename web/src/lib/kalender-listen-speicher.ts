@@ -1,5 +1,6 @@
 import { markenSchreibweise } from '@shared/marken.ts'
 import { EMPTY_FILTERS, LIST_KEYS, emptyLists, type FilterLists, type FilterState, type ListKey, type ModusFeld } from './filters.ts'
+import { TERMIN_STATUS } from './filters.ts'
 
 /**
  * **Die Listenfilter des Kalenders (Anbieter, Genre, Jahr, Stichwort …, Wertung, Verknüpfung) bleiben nach dem Neuladen stehen** — wie
@@ -39,6 +40,9 @@ function modusLesen(roh: unknown): FilterState['modus'] {
   return modus
 }
 
+/** Ohne Status, die kein Termin trägt: Sie stehen im Fenster nicht mehr und leerten den Kalender, ohne dass man sie dort abwählen könnte. */
+const nurTerminStatus = (l: FilterLists): FilterLists => ({ ...l, statuses: l.statuses.filter((s) => TERMIN_STATUS.includes(s)) })
+
 /** Aus dem gespeicherten Text die Listenfilter, sonst die Standardwerte; wirft nie. */
 export function listenfilterLesen(): FilterState {
   try {
@@ -46,10 +50,10 @@ export function listenfilterLesen(): FilterState {
     if (!text) return EMPTY_FILTERS
     const roh: unknown = JSON.parse(text)
     if (!istObjekt(roh) || roh.v !== VERSION) return EMPTY_FILTERS
-    const ausgeschlossen = listenLesen(roh.ausgeschlossen)
+    const ausgeschlossen = nurTerminStatus(listenLesen(roh.ausgeschlossen))
     return {
       ...EMPTY_FILTERS,
-      ...listenLesen(roh.eingeschlossen),
+      ...nurTerminStatus(listenLesen(roh.eingeschlossen)),
       excluded: { ...ausgeschlossen, releaseTypes: ausgeschlossen.releaseTypes.filter((a) => a !== 'disc') },
       minScore: typeof roh.minScore === 'number' && roh.minScore >= 0 && roh.minScore <= 100 ? roh.minScore : 0,
       ohneWertungAus: roh.ohneWertungAus === true,

@@ -318,6 +318,7 @@ function DiscZeile({
     <li {...zeiger}>
       <button
         type="button"
+        data-schliesst
         onClick={() => onOpen(ev.releaseSlug, ev.date)}
         className="flex w-full cursor-pointer items-center gap-2 rounded-lg py-1 text-left text-[13px] transition hover:bg-ak-flaeche-2"
       >

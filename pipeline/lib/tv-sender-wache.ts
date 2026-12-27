@@ -74,7 +74,7 @@ export function senderMeldung(stille: StillerSender[], gemeldet: SenderTage, heu
   }
   const liste = stille.map(({ sender, letzte }) => `${sender} (${letzte ? `zuletzt gelesen ${letzte}` : 'noch nie gelesen'})`)
   return {
-    text: `TV-Sender ohne Programm, neue Sendungen und Endzeiten fehlen: ${liste.join(', ')}. Grund je Quelle unter tv-de und tv-programm.`,
+    text: `TV-Sender ohne Programm, neue Sendungen und Endzeiten fehlen: ${liste.join(', ')}. Grund je Quelle: Quellen-Gesundheit, tv-de und tv-programm.`,
     gemeldet: Object.fromEntries(stille.map(({ sender }) => [sender, heute])),
   }
 }

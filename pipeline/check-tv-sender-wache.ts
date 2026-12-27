@@ -51,7 +51,7 @@ const zwei = [
   { sender: 'MAXX', letzte: '2026-11-13', tage: 44 },
 ]
 const text =
-  'TV-Sender ohne Programm, neue Sendungen und Endzeiten fehlen: KiKA (noch nie gelesen), MAXX (zuletzt gelesen 2026-11-13). Grund je Quelle unter tv-de und tv-programm.'
+  'TV-Sender ohne Programm, neue Sendungen und Endzeiten fehlen: KiKA (noch nie gelesen), MAXX (zuletzt gelesen 2026-11-13). Grund je Quelle: Quellen-Gesundheit, tv-de und tv-programm.'
 gleich('neu still: eine Meldung für alle', senderMeldung(zwei, {}, heute), { text, gemeldet: { KiKA: heute, MAXX: heute } })
 gleich('27 Tage nach der Meldung: Ruhe, Rückkehrer entfällt', senderMeldung(zwei, { KiKA: '2026-11-30', MAXX: '2026-11-30', Zurück: '2026-11-30' }, heute), {
   gemeldet: { KiKA: '2026-11-30', MAXX: '2026-11-30' },

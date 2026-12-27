@@ -509,7 +509,7 @@ export async function main(abruf: typeof fetch = fetch, rtlPause?: () => Promise
   log(`${neu} neue Anime-Sendungen, ${Object.keys(bestand).length} im Bestand.`)
   if (TROCKEN) return
   const meldung = senderMeldung(stille, datei.senderGemeldet ?? {}, heute)
-  if (meldung.text) meldeAnClaude('tv-programm', 'warnung', meldung.text, 'data/source-health.json')
+  if (meldung.text) meldeAnClaude('tv-programm', 'warnung', meldung.text, DATEI)
   writeJson(DATEI, {
     geholtAm: new Date().toISOString(),
     tvdeGeholtAm: tvdeMarke(tvdeSeiten, lauf.gesperrt, heute, datei.tvdeGeholtAm),

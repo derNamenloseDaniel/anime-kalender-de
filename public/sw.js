@@ -57,7 +57,10 @@ async function precache() {
 
   const html = await (await shell.match('/'))?.text()
   if (html) {
-    const assets = [...html.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)].map((m) => m[1])
+    // Der Kalender ist ein eigenes Paket und steht nur in der Liste des Vorlade-Skripts (`pakete`, tools/vite-vorladen-pakete.ts):
+    // Ohne ihn bliebe offline gerade die Startseite leer.
+    const kalender = /\["",[^\]]*\],\[([^\]]*)\]/.exec(html)?.[1] ?? ''
+    const assets = [...html.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g), ...kalender.matchAll(/"(\/assets\/[^"]+)"/g)].map((m) => m[1])
     // Einzeln, damit eine fehlende Datei nicht die ganze Einrichtung kippt.
     await Promise.all([...new Set(assets)].map((url) => shell.add(url).catch(() => undefined)))
   }

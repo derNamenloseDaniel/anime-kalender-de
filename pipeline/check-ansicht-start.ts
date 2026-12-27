@@ -162,7 +162,7 @@ console.log('\nSeitenbau: beide Kopien tragen die Kopfdateien mit unseren Kennun
 const KENNUNGEN = Object.fromEntries(['meta', 'titles-core', 'releases', 'events', 'woche-kacheln', 'datenbank-kopf', 'saison-kopf', 'saison', 'news-kopf', 'news', 'entdecken-kopf', 'empfehlung', 'ak-umleitung'].map((n) => [`${n}.json`, 'v']))
 const HEUTE_BIS_MORGEN = { von: HEUTE, bis: MORGEN }
 const BILDER = { news: [[HEUTE, { src: 'heute.jpg', srcSet: 'heute.jpg 92w', sizes: '150px' }], [MORGEN, { src: 'morgen.jpg' }]], entdecken: [['', { src: 'eins.jpg' }], ['', { src: 'zwei.jpg' }]] } as never
-const PAKETE: [string[], string[]][] = [[['news'], ['/assets/News.js', '/assets/News.css']], [['abo', 'quellen'], ['/assets/Seiten.js']]]
+const PAKETE: [string[], string[]][] = [[['', 'woche', 'agenda', 'favoriten', 'monat'], ['/assets/Kalender.js', '/assets/Werkzeug.js']], [['news'], ['/assets/News.js', '/assets/News.css']], [['abo', 'quellen'], ['/assets/Seiten.js']]]
 type Link = { rel: string; as?: string; href: string; crossOrigin?: string }
 
 /** Ein Element, das sich seine Attribute merkt. */
@@ -232,8 +232,12 @@ console.log('\nVorladen: Paket und größtes Bild')
   const sonst = (pfad: string, heute = HEUTE) => lauf(pfad, '', { heute }).sonst
   const pakete = sonst('/news/').filter((l) => l.as !== 'image').map((l) => [l.rel, l.as, l.href, l.crossOrigin])
   pruefe('Skript als modulepreload, CSS als preload, beide mit crossorigin wie der Bau sie später anfragt', gleich(pakete, [['modulepreload', undefined, '/assets/News.js', ''], ['preload', 'style', '/assets/News.css', '']]), pakete)
-  pruefe('zwei Ansichten teilen ein Paket, andere bekommen keins', sonst('/quellen/').map((l) => l.href).join() === '/assets/Seiten.js' && sonst('/').length === 0 && sonst('/saison/').length === 0)
-  pruefe('unter einem geöffneten Titel kein Paket: Dort zählt das Bild des Panels', lauf('/news/', '#?t=21').sonst.length === 0 && lauf('/', '#/abo?t=21').sonst.length === 0)
+  pruefe('zwei Ansichten teilen ein Paket, andere bekommen keins', sonst('/quellen/').map((l) => l.href).join() === '/assets/Seiten.js' && sonst('/datenbank/').length === 0 && sonst('/saison/').length === 0)
+  const kalender = (pfad: string, hash = '') => lauf(pfad, hash).sonst.map((l) => `${l.rel} ${l.href}`).join()
+  const KALENDER = 'modulepreload /assets/Kalender.js,modulepreload /assets/Werkzeug.js'
+  pruefe('der Kalender lädt sein Paket auf der Startseite, unter jedem seiner Namen und im Monat', [kalender('/'), kalender('/', '#/woche?d=2026-12-24'), kalender('/', '#/agenda'), kalender('/', '#/favoriten'), kalender('/monat/'), kalender('/news/', '#/woche')].every((k) => k === KALENDER), kalender('/'))
+  pruefe('… und kein anderer Reiter lädt es mit', ['news', 'saison', 'entdecken', 'verpasst', 'abo', 'datenbank'].every((a) => !kalender(`/${a}/`).includes('Kalender')))
+  pruefe('unter einem geöffneten Titel kein Paket: Dort zählt das Bild des Panels', lauf('/news/', '#?t=21').sonst.length === 0 && lauf('/', '#/abo?t=21').sonst.length === 0 && lauf('/', '#/monat?t=21').sonst.length === 0)
   const bilder = (pfad: string, heute?: string) => sonst(pfad, heute).filter((l) => l.as === 'image')
   pruefe('News: das Bild des Tages, am Tag danach das andere, später keins', bilder('/news/').map((b) => b.href).join() === 'heute.jpg' && bilder('/news/', MORGEN).map((b) => b.href).join() === 'morgen.jpg' && bilder('/news/', '2026-12-28').length === 0)
   pruefe('Entdecken: Bilder ohne Tag gelten immer', bilder('/entdecken/', '2027-03-01').map((b) => b.href).join() === 'eins.jpg,zwei.jpg')
@@ -249,16 +253,16 @@ console.log('\nTitelseite: ohne die Listen der Reiter')
   const voll = vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'ersatz', pakete: PAKETE, kopfBilder: BILDER })
   const kurz = ohneReiterListen(voll)
   const ohneTitelBlock = voll.replace(TITEL_BLOCK, '')
-  pruefe('Kopfdateien, Bilder, Pakete und das Holen einer fremden Titelseite sind weg, sonst nichts', kurz.includes('koepfe = {}, kopfBilder = {}, pakete = [], nimm = voll') && !/News\.js|heute\.jpg/.test(kurz) && !kurz.includes('__akTitelSeite') && gleich(ohneTitelBlock.split('\n').filter((z, i) => z !== kurz.split('\n')[i]).length, 1) && ohneTitelBlock.split('\n').length === kurz.split('\n').length)
+  pruefe('Kopfdateien, Bilder, Pakete und das Holen einer fremden Titelseite sind weg, sonst nichts', kurz.includes('koepfe = {}, kopfBilder = {}, pakete = [], nimm = voll') && !/News\.js|Kalender\.js|heute\.jpg/.test(kurz) && !kurz.includes('__akTitelSeite') && gleich(ohneTitelBlock.split('\n').filter((z, i) => z !== kurz.split('\n')[i]).length, 1) && ohneTitelBlock.split('\n').length === kurz.split('\n').length)
   const t = (pfad: string, hash: string) => lauf(pfad, hash, { titelseite: true })
-  pruefe('Titel und Woche laden wie zuvor', gleich(t('/t/21/', ''), lauf('/t/21/', '')) && gleich(t('/', ''), lauf('/', '')), t('/t/21/', '').dateien)
+  pruefe('Titel und Woche laden wie zuvor', t('/t/21/', '').dateien === lauf('/t/21/', '').dateien && t('/', '').dateien === lauf('/', '').dateien && gleich(t('/', '').marken, lauf('/', '').marken), t('/t/21/', '').dateien)
   pruefe('ein Reiter in der Raute startet dort aus den vollen Dateien, die App erfährt es', t('/', '#/news').dateien === VOLL && t('/', '#/news').marken.__akKopf === '')
 }
 
 console.log('\nPakete aus dem Bündel')
 {
   const chunk = (fileName: string, wurzel: string | null, imports: string[] = [], css: string[] = [], isEntry = false): [string, Paket] => [fileName, { type: 'chunk', fileName, facadeModuleId: wurzel && `/x/web/src/${wurzel}`, imports, isEntry, viteMetadata: { importedCss: new Set(css) } }]
-  const WURZELN = ['components/SaisonView.tsx', 'components/verpasst/VerpasstLeer.tsx', 'components/empfehlung/EmpfehlungView.tsx', 'components/SeitenAnsicht.tsx']
+  const WURZELN = ['components/kalender/KalenderBereich.tsx', 'components/SaisonView.tsx', 'components/verpasst/VerpasstLeer.tsx', 'components/empfehlung/EmpfehlungView.tsx', 'components/SeitenAnsicht.tsx']
   const buendel = Object.fromEntries([
     chunk('index.js', null, ['kern.js'], ['index.css'], true), chunk('kern.js', null), chunk('texte.js', null, ['kern.js', 'tief.js', 'fremd.js']), chunk('tief.js', null, ['texte.js'], ['tief.css']),
     chunk('News.js', 'components/NewsView.tsx', ['index.js', 'tief.js'], ['News.css', 'index.css']), ...WURZELN.map((w, i) => chunk(`p${i}.js`, w, ['index.js'])),
@@ -267,7 +271,12 @@ console.log('\nPakete aus dem Bündel')
   const p = ansichtPakete(buendel, '/')
   const von = (a: string) => p.find(([ansichten]) => ansichten.includes(a))?.[1]
   pruefe('Paket, mittelbare Importe (auch im Kreis) und ihr CSS, ohne Fremdes und ohne alles aus dem Start-Bündel', gleich(von('news'), ['/News.js', '/News.css', '/tief.js', '/tief.css', '/texte.js']), von('news'))
-  pruefe('jeder Reiter hat eins, die Textseiten teilen sich eins, Monat und Datenbank keins', von('monat') === undefined && von('datenbank') === undefined && ['news', 'saison', 'abo', 'newsletter', 'quellen', 'verpasst', 'entdecken', 'impressum', 'datenschutz'].every((a) => von(a)?.length) && von('abo') === von('impressum') && p.length === 5, p.length)
+  pruefe('jeder Reiter hat eins, die Textseiten teilen sich eins, Woche und Monat auch, die Datenbank hat keins', ['', 'woche', 'agenda', 'favoriten', 'monat'].every((a) => von(a)?.join() === '/p0.js') && von('datenbank') === undefined && ['news', 'saison', 'abo', 'newsletter', 'quellen', 'verpasst', 'entdecken', 'impressum', 'datenschutz'].every((a) => von(a)?.length) && von('abo') === von('impressum') && p.length === 6, p.length)
+  pruefe('der Kalender steht vorn: Dort suchen ihn der Service Worker und `daten-adressen-pruefen.mjs`', p[0]?.[0].join() === ',woche,agenda,favoriten,monat', p[0])
+  /* Legt der Schnitt (`vite-buendel-schnitt.ts`) mehrere Module zusammen, nennt Rollup keine Fassade. Ein statisches Paket mit derselben Datei zählt nicht. */
+  const gelegt = { ...buendel, 'p0.js': { ...buendel['p0.js']!, facadeModuleId: null, isDynamicEntry: true, moduleIds: ['/x/web/src/components/WeekView.tsx', '/x/web/src/components/kalender/KalenderBereich.tsx'] } }
+  const statischesPaket: Paket = { type: 'chunk', fileName: 'a.js', facadeModuleId: null, moduleIds: ['/x/web/src/components/kalender/KalenderBereich.tsx'] }
+  pruefe('ein zusammengelegtes Paket wird an der Datei erkannt, die es enthält', gleich(ansichtPakete({ 'a.js': statischesPaket, ...gelegt }, '/')[0]?.[1], ['/p0.js']), ansichtPakete({ 'a.js': statischesPaket, ...gelegt }, '/')[0])
   const { 'News.js': _, ...ohne } = buendel
   let fehler = ''
   try { ansichtPakete(ohne, '/') } catch (e) { fehler = (e as Error).message }

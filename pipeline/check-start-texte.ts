@@ -1,6 +1,7 @@
 /**
  * Start-Budget (19.11.2026): Die Texte der nachgeladenen Ansichten liegen in `web/src/lib/i18n-spaet.ts`. Jede Datei, die die App per
  * `import('…')` nachlädt, muss sie importieren (sonst zeigt die Ansicht rohe Schlüssel), und kein Schlüssel steht in beiden Tafeln.
+ * Der Kalender ist ausgenommen: Er nennt nur frühe Texte (`check-kalender-paket.ts`), die Tafel wäre schwerer als er selbst.
  * Seit 25.12.2026 (N58) kommen auch die deutschen Schlagwort-Namen (3 KB gzip) erst mit ihnen.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -37,7 +38,7 @@ export function schluessel(text: string): string[] {
 }
 
 const quellen = new Map(dateien(SRC).map((p) => [p, readFileSync(p, 'utf8')] as const))
-const wurzeln = nachgeladeneWurzeln(quellen)
+const wurzeln = nachgeladeneWurzeln(quellen).filter((p) => !p.endsWith('KalenderBereich.tsx'))
 /* 7 seit 16.12.2026: der Patch-Notes-Dialog liegt statisch im Bündel, damit ein alter Tab ihn noch öffnet (PR 6983). */
 pruefe('es gibt nachgeladene Wurzeln', wurzeln.length >= 7, wurzeln.length)
 const ohne = wurzeln.filter((p) => !/import '(\.\.\/)+lib\/i18n-spaet\.ts'|import '\.\/i18n-spaet\.ts'/.test(quellen.get(p) ?? ''))

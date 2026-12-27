@@ -44,6 +44,8 @@ for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events.j
 /** Die Paketliste des Vorlade-Skripts (`tools/vite-vorladen-pakete.ts`). */
 const pakete = [...new Set([...(/ pakete = (\[.*?\]), nimm = /.exec(html)?.[1] ?? '').matchAll(/"(\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]))]
 if (pakete.length === 0) fehler.push('Vorladen: kein Paket einer Ansicht')
+/* Ohne ihn fände der Browser den Kalender erst nach dem Bündel, und der Service Worker legte ihn nicht für offline ab. */
+if (!/ pakete = \[\[\["","woche"[^\]]*\],\["[^"]*\/KalenderBereich-/.test(html)) fehler.push('Vorladen: Paket des Kalenders fehlt')
 /** Die Pakete des Panels über einem Titel in der Raute (`tools/vite-vorladen-titel.ts`). */
 const panel = JSON.parse(/if \(fremd\) (\[.*?\])\.forEach\(paket\)/.exec(html)?.[1] ?? '[]')
 for (const name of ['DetailPanel', 'titel-start-laden']) if (!panel.some((p) => p.includes(`/${name}-`))) fehler.push(`Vorladen: Paket ${name} des Panels fehlt`)

@@ -5,6 +5,7 @@ import { lesFavoriten } from '../lib/favorites.ts'
 import type { ViewId } from '../lib/router.ts'
 import { brauchtSeitenAnsicht } from '../lib/seiten-ansicht.ts'
 import { EmpfehlungLazy, EmpfehlungView } from './EmpfehlungLazy.tsx'
+import { kalenderVorab } from './kalender/KalenderBereichLazy.tsx'
 
 /**
  * News, Saison und „Verpasst?“ haben je ein eigenes Paket, die übrigen Seiten (Abo, Newsletter, Quellen, Impressum, Datenschutz) eins zusammen: Jede lädt erst auf
@@ -19,8 +20,9 @@ const SeitenAnsicht = lazyMitRueckfall<ComponentProps<typeof import('./SeitenAns
 
 const EIGENES_PAKET: Partial<Record<ViewId, { vorab: () => Promise<void> }>> = { news: NewsView, saison: SaisonView, entdecken: EmpfehlungView }
 
-/** Lädt das Paket der Ansicht, ohne sie zu zeichnen; für Kalender und Datenbank nichts. */
+/** Lädt das Paket der Ansicht, ohne sie zu zeichnen; für die Datenbank nichts. */
 export function paketVorab(view: ViewId): Promise<void> {
+  if (view === 'woche' || view === 'monat') return kalenderVorab()
   if (view === 'verpasst') return (lesFavoriten().size ? VerpasstView : VerpasstLeer).vorab()
   const paket = EIGENES_PAKET[view] ?? (brauchtSeitenAnsicht(view) ? SeitenAnsicht : undefined)
   return paket ? paket.vorab() : Promise.resolve()

@@ -6,12 +6,23 @@ export interface Paket {
   fileName: string
   isEntry?: boolean
   facadeModuleId?: string | null
+  isDynamicEntry?: boolean
+  moduleIds?: string[]
   imports?: string[]
   viteMetadata?: { importedCss: Set<string> }
 }
 
-/** Die Wurzel des nachgeladenen Pakets je Ansicht (`SeitenAnsichtLazy.tsx`, `EmpfehlungLazy.tsx`). Monat und Datenbank fehlen: Ihr größtes Bild ist ein Cover, das Paket stritte mit ihm um die Leitung. */
-const WURZELN: Record<Exclude<AnsichtMitSeite, 'monat' | 'datenbank'>, string> = {
+/** Unter diesen Namen in der Raute steht der Kalender (`parseHash`), ohne Raute auch. */
+type KalenderName = '' | 'woche' | 'agenda' | 'favoriten'
+const KALENDER = 'components/kalender/KalenderBereich.tsx'
+
+/** Die Wurzel des nachgeladenen Pakets je Ansicht (`SeitenAnsichtLazy.tsx`, `EmpfehlungLazy.tsx`, `KalenderBereichLazy.tsx`). Die Datenbank fehlt: Ihr größtes Bild ist ein Cover, das Paket stritte mit ihm um die Leitung. */
+const WURZELN: Record<Exclude<AnsichtMitSeite, 'datenbank'> | KalenderName, string> = {
+  '': KALENDER,
+  woche: KALENDER,
+  agenda: KALENDER,
+  favoriten: KALENDER,
+  monat: KALENDER,
   news: 'components/NewsView.tsx',
   saison: 'components/SaisonView.tsx',
   verpasst: 'components/verpasst/VerpasstLeer.tsx',
@@ -58,7 +69,7 @@ function paketDateien(buendel: Record<string, Paket>, base: string): (wurzel: st
   const start = new Set<string>()
   for (const p of pakete) if (p.isEntry) sammle(p.fileName, start)
   return (wurzel) => {
-    const p = pakete.find((x) => x.facadeModuleId?.endsWith(`/${wurzel}`))
+    const p = pakete.find((x) => x.facadeModuleId?.endsWith(`/${wurzel}`)) ?? pakete.find((x) => x.isDynamicEntry && x.moduleIds?.some((m) => m.endsWith(`/${wurzel}`)))
     if (!p) throw new Error(`Vorladen: kein Paket für ${wurzel}`)
     return [...sammle(p.fileName, new Set())].filter((d) => !start.has(d)).map((d) => base + d)
   }

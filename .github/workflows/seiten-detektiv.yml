@@ -41,11 +41,17 @@ jobs:
           ref: main
 
       - uses: ./.github/actions/kette-einrichten
+        with:
+          playwright: 'true'
+
+      # DD-65: gerenderte Live-Seite, weil Cloudflare Skripte am Rand einsetzt. Scheitert die Messung, steht der Grund in der Datei und wird zum Fund.
+      - name: Fremde Skripte der Live-Seite
+        run: node tools/seiten-skripte.mjs --aus "$RUNNER_TEMP/seiten-skripte.json"
 
       # `shell: bash` (mit pipefail): ohne sie verschluckt `tee` den Exit-Code, ein Absturz bliebe grün (wie bei `delta-wache.yml`, 18.10.2026).
       - name: Rechnen
         shell: bash
-        run: npx tsx tools/seiten-detektiv.ts --aus "$RUNNER_TEMP/seiten-detektiv.json" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: npx tsx tools/seiten-detektiv.ts --aus "$RUNNER_TEMP/seiten-detektiv.json" --skripte "$RUNNER_TEMP/seiten-skripte.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
       # `pattern` statt `name`: Fehlt die Datei, scheitert der Schritt nicht, das Issue sagt „nicht geprüft“.
       - uses: actions/download-artifact@v4

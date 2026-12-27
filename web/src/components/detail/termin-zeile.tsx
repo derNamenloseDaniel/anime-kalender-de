@@ -2,10 +2,9 @@ import type { ReactNode } from 'react'
 import { anbieterName, PLATFORMS, type Release } from '@shared/types.ts'
 import { formatDate } from '@shared/time.ts'
 import { mediumAus } from '@shared/disc-medium.ts'
-import { expandEvents, zaehltAlsDa, merkbareTermine } from '@shared/logic.ts'
-import { Tooltip } from '../ui.tsx'
+import { expandEvents, zaehltAlsDa } from '@shared/logic.ts'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
-import type { tvAngabe } from '../../lib/tv-angabe.ts'
+import type { TvAngabe } from '../../lib/tv-angabe.ts'
 import { AnbieterIcon } from '../../lib/anbieter-icon.tsx'
 import { PremiereFaehnchen, zeigtPremiere } from './premiere-faehnchen.tsx'
 import { MerkenKnopf } from './merken.tsx'
@@ -16,11 +15,9 @@ import { terminZiel } from './pillen-ziel.ts'
 import { istSuchadresse } from '@shared/pillen-ziel.ts'
 import { abBlasenAngabe, seitAbText } from './seit-datum.ts'
 import { kurzeAusgabe } from './disc-ausgabe.ts'
-import { tvQuelle } from './tv-quelle.ts'
-import { liveAdresse } from '../../lib/live-adresse.ts'
-import { LiveLink } from './live-link.tsx'
+import { TvKarte } from './tv-karte.tsx'
 
-type TvText = ReturnType<typeof tvAngabe>
+type TvText = TvAngabe | undefined
 
 /**
  * Eine Ausgabe, die es noch nicht gibt — mit Erinnerungsknopf.
@@ -97,33 +94,6 @@ function shopAdresse(release: Release): string | undefined {
 /** Ein Trennzeichen, das in keinem Text vorkommt — dann bleibt der Text ein Stück. */
 const KEIN_TRENNER = '\u0001'
 
-/**
- * **Der volle Text im Tooltip — nur, wo zwei Zeilen ihn abschneiden können** (Daniel, 22.09.2026:
- * „falls 2 zeilen immer noch nicht reichen sollten dann ... und tooltip"). Die Schwelle ist grob:
- * Bei `max-w-72` und 11 px passen rund 45 Zeichen in eine Zeile. Ein kürzerer Text bekommt keinen
- * Tooltip, denn der würde nur wiederholen, was dasteht. Eigene Komponente statt `title`: keine
- * Standard-Tooltips des Browsers (12.08.2026).
- */
-function LangMitTooltip({ text, children }: { text: string; children: ReactNode }) {
-  return text.length > 90 ? (
-    <Tooltip text={text} seite="oben">
-      {children}
-    </Tooltip>
-  ) : (
-    <>{children}</>
-  )
-}
-
-/** Ein neutraler Fernseher (Umriss, Form wie Tabler „device-tv") — kennzeichnet TV-Pillen. */
-function TvZeichen() {
-  return (
-    <svg aria-hidden viewBox="0 0 24 24" width={14} height={14} className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="7" width="18" height="13" rx="2" />
-      <path d="M16 3l-4 4l-4-4" />
-    </svg>
-  )
-}
-
 /** Ein Stream-Termin nennt den Anbieter wie jede Anbieterzeile — nicht den Serientitel, der im Kopf steht („Undefeated Bahamut Chronicle“ statt „ADN“, 16.09.2026). */
 function kurzerNameVon(release: Release, titel: string | undefined, t: Translate): string {
   if (release.releaseType === 'disc') {
@@ -172,7 +142,7 @@ export function terminAbBlase(release: Release, tvText: TvText | undefined, toda
   return abBlasenAngabe(release.schedule?.firstEpisodeDate, today, t, release.schedule?.estimated)
 }
 
-/** Tag und Uhrzeit farbig, der Rest bleibt grau; ohne Zeit trennt der Platzhalter nichts. */
+/** Das Datum einer Disc farbig, der Rest bleibt grau; ohne Datum trennt der Platzhalter nichts. */
 function Unterzeile({ text, zeit }: { text: string; zeit?: string }) {
   return (
     <>
@@ -188,56 +158,10 @@ function Unterzeile({ text, zeit }: { text: string; zeit?: string }) {
   )
 }
 
-/** Was gerade läuft, mit Folge und Fortschritt (Daniel, 22.09.2026): Folgentitel auf höchstens zwei Zeilen, der volle im Tooltip. */
-function LaeuftZeile({ laeuft, t }: { laeuft: NonNullable<NonNullable<TvText>['laeuft']>; t: Translate }) {
-  return (
-    <>
-      <LangMitTooltip text={[t('tv.laeuft'), laeuft.text].filter(Boolean).join(' · ')}>
-        <span className="line-clamp-2 block text-t4 text-ak-leise">
-          <span className="font-semibold text-ak-gut-text">{t('tv.laeuft')}</span>
-          {laeuft.text ? ` · ${laeuft.text}` : ''}
-        </span>
-      </LangMitTooltip>
-      <span aria-hidden className="my-0.5 block h-[3px] w-full max-w-72 overflow-hidden rounded bg-ak-rand">
-        <span className="block h-full rounded bg-ak-gut" style={{ width: `${Math.round(laeuft.anteil * 100)}%` }} />
-      </span>
-    </>
-  )
-}
-
-/** Führt zur laufenden, sonst zur nächsten Sendung im tv.de-Programm; steht neben der Zeile, nicht darin. */
-function ProgrammLink({ href, hinweis }: { href: string; hinweis: string }) {
-  return (
-    <Tooltip text={hinweis} seite="oben" eigenerFokus className="shrink-0">
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener"
-        aria-label={hinweis}
-        className="grid size-11 place-items-center rounded-full border border-ak-rand text-ak-leise transition hover:border-ak-leise hover:text-ak-text"
-      >
-        <TvZeichen />
-      </a>
-    </Tooltip>
-  )
-}
-
 /** Bei einer Disc steht das Erscheinungsdatum in der Farbe der TV-Termine, damit es aus der Zeile herausspringt. */
 function discDatum(release: Release): string | undefined {
   const datum = release.schedule?.firstEpisodeDate
   return release.releaseType === 'disc' && datum ? formatDate(datum) : undefined
-}
-
-/** Die Fußzeile der Pille gibt es erst ab zwei Knöpfen; ein einzelner steht rechts neben der Kopfzeile. */
-export function brauchtFussZeile(knoepfe: number): boolean {
-  return knoepfe >= 2
-}
-
-/** Das Fernseh-Zeichen führt ins Programm; gibt es noch keins, zur Quelle der Ankündigung. */
-export function programmZiel(release: Release, tvText: TvText | undefined, t: Translate): { href: string; hinweis: string } | undefined {
-  if (tvText?.programm) return { href: tvText.programm, hinweis: t('tv.imProgramm') }
-  const quelle = tvQuelle(release)
-  return quelle ? { href: quelle.url, hinweis: t('tv.quelle', { name: quelle.name }) } : undefined
 }
 
 function terminName(release: Release, titel: string | undefined, t: Translate, premiere: boolean): ReactNode {
@@ -251,12 +175,12 @@ function terminName(release: Release, titel: string | undefined, t: Translate, p
   )
 }
 
-/** Ein Termin als Anbieterzeile: Sender oder Anbieter, Datum, Folge; bei TV mit Programm-Link, mit Kalenderknopf. */
+/** Ein Termin als Anbieterzeile: Anbieter, Datum, Folge, mit Kalenderknopf; ein TV-Termin ist eine eigene Karte (`TvKarte`). */
 export function TerminZeile({ release, titel, today, tvText, deutsch }: {
   release: Release
   titel?: string
   today: string
-  /** Bei TV: „Fg. 16 · heute 21:15“ und ob es eine Premiere ist (`lib/tv-angabe.ts`). */
+  /** Bei TV: Termin, laufende Sendung und ob es eine Premiere ist (`lib/tv-angabe.ts`). */
   tvText?: TvText
   /** Ein Prime-Kanal-Termin, dessen Anbieter Deutsch belegt: die Blase „Deutsch“ und dessen Folgen statt der Zählung des Termins. */
   deutsch?: { folgen: string }
@@ -267,41 +191,25 @@ export function TerminZeile({ release, titel, today, tvText, deutsch }: {
   const ab = terminAbBlase(release, tvText, today, t, Boolean(deutsch))
   const laut = release.gemeldet ? `${t('kal.laut', { quelle: release.gemeldet })}. ${t('kal.nichtBestaetigt')}` : ''
   const offen = release.sprache === 'offen' && !deutsch ? t('kal.synchroOffen') : ''
-  const text = [offen, zweite, deutsch?.folgen || fortschrittVon(release, t), ab ? '' : terminTeil(release, tvText, today, t), laut].filter(Boolean).join(' · ')
-  const tvLink = tv ? programmZiel(release, tvText, t) : undefined
-  /* Ohne Adresse zeigt die Pille „Link folgt“, bei TV führt sie zum Programm bzw. zur Quelle (Heidi auf RTL+, 17.12.2026: nie eine Suche). */
-  const ziel = terminZiel(release, tvLink?.href)
-  const live = tv ? liveAdresse(release.sender) : undefined
-  const unten = (
-    <>
-      {tvText?.laeuft && <LaeuftZeile laeuft={tvText.laeuft} t={t} />}
-      <LangMitTooltip text={tvText?.text ?? ''}>
-        <span className={`${tvText ? 'line-clamp-2' : ''} block`}>
-          <Unterzeile text={text} zeit={tvText?.zeit ?? discDatum(release)} />
-        </span>
-      </LangMitTooltip>
-    </>
-  )
-  const knoepfe = (
-    <>
-      {live && <LiveLink url={live.url} hinweis={release.sender ? t('tv.liveSender', { sender: release.sender, name: live.name }) : t('tv.live', { name: live.name })} sender={release.sender} />}
-      {tvLink && <ProgrammLink href={tvLink.href} hinweis={tvLink.hinweis} />}
-      <MerkenKnopf release={release} today={today} zeile />
-    </>
-  )
-  /* MerkenKnopf zeigt sich nur bei einem künftigen Termin (`merkbareTermine`). */
-  const fuss = brauchtFussZeile([live, tvLink, merkbareTermine(release, today).length > 0].filter(Boolean).length)
+  const teil = ab ? '' : terminTeil(release, tvText, today, t)
+  const text = [offen, zweite, deutsch?.folgen || fortschrittVon(release, t), teil, laut].filter(Boolean).join(' · ')
+  const name = terminName(release, titel, t, zeigtPremiere(release, tvText?.premiere))
+  if (tv) return <TvKarte release={release} name={name} farbe={farbeVon(release)} today={today} tv={tvText} dazu={[offen, zweite, tvText ? '' : teil, laut].filter(Boolean).join(' · ')} />
   return (
     <Pille
-      name={terminName(release, titel, t, zeigtPremiere(release, tvText?.premiere))}
+      name={name}
       anbieter={{ id: release.platform, kanal: release.kanal }}
       farbe={farbeVon(release)}
-      ziel={ziel}
-      icon={release.releaseType !== 'disc' ? <AnbieterIcon was={tv ? (release.sender ?? '') : release.platform} groesse={18} /> : undefined}
-      unten={unten}
+      ziel={terminZiel(release)}
+      icon={release.releaseType !== 'disc' ? <AnbieterIcon was={release.platform} groesse={18} /> : undefined}
+      unten={
+        <span className="block">
+          <Unterzeile text={text} zeit={discDatum(release)} />
+        </span>
+      }
       status={deutsch ? <DubStatus art="belegt" /> : ab ? <AbBlase ab={ab} /> : undefined}
-      aktion={fuss ? undefined : knoepfe}
-      fuss={fuss ? knoepfe : undefined}
+      /* MerkenKnopf zeigt sich nur bei einem künftigen Termin (`merkbareTermine`). */
+      aktion={<MerkenKnopf release={release} today={today} zeile />}
     />
   )
 }

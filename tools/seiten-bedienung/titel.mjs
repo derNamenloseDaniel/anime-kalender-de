@@ -46,7 +46,17 @@ export function waehle(nachGruppe, zahl = 40) {
   return [...gewaehlt.values()]
 }
 
+/** Titel mit einem TV-Termin nach heute, der nächste zuerst. Ihre TV-Karte wird jeden Tag geprüft, nicht nur in der Scheibe des Tages. */
+export function mitTvTermin(termine, heute, hoechstens = 6) {
+  const kommend = termine.filter((e) => e.platform === 'tv' && e.date > heute).sort((a, b) => a.date.localeCompare(b.date))
+  return [...new Set(kommend.map((e) => e.titleId))].slice(0, hoechstens).map((id) => ({ id, gruppe: 'tv' }))
+}
+
+const lesen = (dist, n) => JSON.parse(readFileSync(path.join(dist, 'data', n), 'utf8'))
+
+export const tvTitelAus = (dist, heute) => mitTvTermin(liste(lesen(dist, 'events.json'), 'events'), heute)
+
 export function titelAus(dist, heute, zahl) {
-  const lies = (n) => JSON.parse(readFileSync(path.join(dist, 'data', n), 'utf8'))
+  const lies = (n) => lesen(dist, n)
   return waehle(gruppen(liste(lies('titles.json'), 'titles'), liste(lies('events.json'), 'events'), liste(lies('releases.json'), 'releases'), heute), zahl)
 }

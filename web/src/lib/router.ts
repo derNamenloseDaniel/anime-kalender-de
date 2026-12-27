@@ -17,6 +17,7 @@ import { meldeWechsel } from './reiter-stelle.ts'
 import { HERKUENFTE } from './herkunft.ts'
 import { ohneEcchiGenre } from './ecchi.ts'
 import { wertungAusAdresse, wertungInAdresse } from './filter-wertung.ts'
+import { wahlUebernehmen } from './use-verlauf-eintrag.ts'
 
 /** Woche und Monat haben ihre Filter nicht in der Adresse (`kalender-filter.ts`). */
 const istKalender = (view: ViewId): boolean => view === 'woche' || view === 'monat'
@@ -544,6 +545,7 @@ export function useRoute(): [AppRoute, (next: Partial<AppRoute>) => void, (next:
 
 /** Die Route aus der Adressleiste lesen, die Adresse dabei aufräumen und die Route setzen. */
 export function liesAdresse(umg: Umgebung, setRoute: (r: AppRoute) => void): void {
+  wahlUebernehmen(umg.verlauf)
   const neu = routeAusAdresse(umg.ort, umg.base)
   hashAufraeumen(neu, umg)
   setRoute(neu)

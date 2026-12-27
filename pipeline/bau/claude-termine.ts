@@ -1,12 +1,16 @@
-import { readJson, writeJson, log } from '../lib/util.ts'
+import { readJson, writeJson, log, warn } from '../lib/util.ts'
 import { alsTitel, type CartoonEintrag } from '../lib/cartoons.ts'
 import { ohneTote } from '../lib/cartoon-aufnahme.ts'
 import { synonymeJeTitel } from '../lib/sammel-titel.ts'
 import type { NichtZugeordnet } from '../lib/sammel-unzugeordnet.ts'
-import { uebernahmeAus, uebernahmeZeile } from '../lib/anime2you-uebernahme.ts'
+import { riegelWarnung, uebernahmeAus, uebernahmeZeile } from '../lib/anime2you-uebernahme.ts'
 import type { Bestand } from '../lib/anime2you-bestand.ts'
+import { autoDiscsOhneKaufwegZurueckhalten } from '../lib/anime2you-disc-kauf.ts'
+import { discIndexLaden, type DiscIndex } from '../lib/disc-ean.ts'
+import { bekannteDiscSlugs } from '../lib/disc-ohne-produktseite.ts'
 import { ergaenzeProtokoll, LESER_DATEI, leserFuerBau, leserScharf, leserZeile, schattenLauf, type LeserEintrag, type LeserLauf, type LeserProtokoll } from '../lib/anime2you-leser.ts'
 import { istClaudeLesung } from '../lib/claude-lesung.ts'
+import { mitWiderspruechen } from '../lib/anime2you-bestand.ts'
 import { quellenName } from '../lib/meldungen.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { Release, Title } from '../../shared/types.ts'
@@ -24,7 +28,9 @@ export function termineAusClaude(
   lies: typeof readJson = readJson,
   scharf: ReturnType<typeof leserScharf> = leserScharf(),
 ): { releases: Release[]; nichtZugeordnet: NichtZugeordnet[]; leser: LeserLauf } {
-  const bestand = lies<Bestand>('data/proposals/anime2you-extraktion.json', { gelesen: {}, vorschlaege: [] })
+  const gespeichert = lies<Bestand>('data/proposals/anime2you-extraktion.json', { gelesen: {}, vorschlaege: [] })
+  /* Die gespeicherten Uhrzeit-Warnungen stammen vom letzten Lesen neuer Artikel: hier gilt die heutige Regel. */
+  const bestand = { ...gespeichert, vorschlaege: mitWiderspruechen(gespeichert.vorschlaege) }
   const roh = lies<{ aussagen?: LeserEintrag[] }>('data/proposals/aussagen.json', {}).aussagen
   const aussagen = (Array.isArray(roh) ? roh : []).flatMap((e) => (e?.ergebnis?.quelle ? [e.ergebnis] : []))
   const heute = todayIso()
@@ -41,6 +47,8 @@ export function termineAusClaude(
     synonyme: synonymeJeTitel([...titles.keys()], lies),
   })
   log(uebernahmeZeile(erg.gezaehlt))
+  const amRiegel = riegelWarnung(erg.gezaehlt)
+  if (amRiegel) warn(amRiegel)
   if (erg.releases.length) log(`Aus Claude-Vorschlägen übernommen: ${erg.releases.map((r) => `${r.name} (${r.sender ?? r.platform}, ${r.schedule.firstEpisodeDate})`).join(', ')}`)
   const nichtZugeordnet = [
     ...erg.verluste.map(({ v, grund, text }) => ({ titel: v.titel, artikel: v.quelle, tag: v.datum!, anbieter: [v.plattform ?? ''], quelle: v.leser ? 'Leser' : 'Claude-Lesung', grund: `${grund}: ${text}` })),
@@ -70,7 +78,9 @@ export function claudeDiscDoppelteEntfernen(releases: Release[]): Release[] {
     const tag = r.schedule.firstEpisodeDate
     const j = releases.findIndex((o) => o !== r && o.platform === 'disc' && !istClaudeLesung(o) && o.titleId === r.titleId && o.schedule.firstEpisodeDate === tag)
     if (j < 0) continue
-    releases[j] = mitUeberholtenBelegen(releases[j]!, r)
+    const bleibt = mitUeberholtenBelegen(releases[j]!, r)
+    /* Die Feed-Meldung kennt keinen Produktlink, die Lesung schon; ein Handeintrag kann eine andere Ausgabe meinen und behält seinen Stand. */
+    releases[j] = bleibt.automatisch && !bleibt.buyUrl && r.buyUrl ? { ...bleibt, buyUrl: r.buyUrl } : bleibt
     entfernt.push(...releases.splice(i, 1))
   }
   return entfernt
@@ -87,6 +97,24 @@ function mitUeberholtenBelegen(bleibt: Release, lesung: Release): Release {
   const heute = todayIso()
   const bisher = bleibt.quellen ?? bleibt.sources.map((url) => ({ url, name: quellenName(url), gesehenAm: heute, stand: 'aktuell' as const }))
   return { ...bleibt, sources: [...bleibt.sources, ...alt.map((q) => q.url)], quellen: [...bisher, ...alt] }
+}
+
+/**
+ * Der letzte Disc-Schritt von Phase 08: automatische Disc-Termine bekommen die Produktseite ihres Artikels; wer keine hat und neu ist, wird zurückgehalten
+ * (`autoDiscsOhneKaufwegZurueckhalten`) und steht mit Grund in `nicht-zugeordnet.json`. Danach reicht ein Handeintrag mit `buyUrl`.
+ */
+export function discsOhneKaufweg(releases: Release[], lies: typeof readJson = readJson, index: DiscIndex = discIndexLaden()): NichtZugeordnet[] {
+  const { vorschlaege } = lies<Bestand>('data/proposals/anime2you-extraktion.json', { gelesen: {}, vorschlaege: [] })
+  const zurueck = autoDiscsOhneKaufwegZurueckhalten(releases, vorschlaege, index, bekannteDiscSlugs(lies))
+  if (zurueck.length) warn(`${zurueck.length} neue Disc-Termine ohne Produktseite zurückgehalten (Handeintrag mit buyUrl nötig): ${zurueck.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
+  return zurueck.map((r) => ({
+    titel: r.name,
+    artikel: r.sources[0] ?? '',
+    tag: r.schedule.firstEpisodeDate,
+    anbieter: ['disc'],
+    quelle: 'Disc ohne Produktseite',
+    grund: 'ohneKaufweg: Der Artikel nennt keine eindeutige Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin',
+  }))
 }
 
 /** Die Tageszeile des Leser-Schattens in `LESER_DATEI`; ein Fehler beim Schreiben stoppt den Bau nicht (er wird gemeldet), die Datei ist nur Messung. */

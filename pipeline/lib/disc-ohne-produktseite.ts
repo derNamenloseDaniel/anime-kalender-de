@@ -1,5 +1,6 @@
 import type { Release } from '../../shared/types.ts'
 import { amazonLinkArt } from '../../shared/plattform-suche.ts'
+import { readJson } from './util.ts'
 
 /** Eine Disc, deren „Kaufen“ nicht auf eine Produktseite führt. */
 export interface DiscOhneProduktseite {
@@ -28,6 +29,12 @@ export function discOhneProduktseite(releases: readonly Release[]): DiscMessung 
     else if (amazonLinkArt(r.buyUrl) === 'name') treffer.push({ slug: r.slug, name: r.name, art: 'suche', buyUrl: r.buyUrl })
   }
   return { geprueft: discs.length, treffer }
+}
+
+/** Alle Slugs, die der Detektiv (DD-16) oder die offene Liste der Bestandsprüfung schon führt: an ihnen wird die Bestandsprüfung nicht rot. */
+export function bekannteDiscSlugs(lies: typeof readJson = readJson): Set<string> {
+  const detektiv = lies<Record<string, Record<string, unknown>>>('data/detektiv-bekannt.json', {})['DD-16'] ?? {}
+  return new Set([...Object.keys(detektiv), ...Object.keys(lies<Record<string, string>>('tools/disc-ohne-produktseite-offen.json', {}))])
 }
 
 export interface DiscUrteil {

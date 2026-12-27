@@ -4,7 +4,7 @@
  * 1077491 RTL+-Klassiker); die Titel des Bestands sind nachgebaut, damit die Prüfung nicht von `public/data` abhängt.
  */
 import type { Release, Title } from '../shared/types.ts'
-import { alsMeldung, HOECHSTENS_JE_LAUF, unbelastbar, uebernahmeAus, uebernahmeZeile, type UebernahmeEingabe } from './lib/anime2you-uebernahme.ts'
+import { alsMeldung, HOECHSTENS_JE_LAUF, riegelWarnung, unbelastbar, uebernahmeAus, uebernahmeZeile, type UebernahmeEingabe } from './lib/anime2you-uebernahme.ts'
 import { istClaudeLesung } from './lib/claude-lesung.ts'
 import { meintTeil, teilbereich, teilZahlen } from './lib/anime2you-teil.ts'
 import { unbelastbarGrund } from './lib/anime2you-entwurf.ts'
@@ -190,7 +190,8 @@ pruefe('zweite Ausstrahlung desselben Titels und Senders: nur der frühere Termi
 const drei = [1, 2, 3].map((n) => ({ ...basis, titel: `Film ${n}`, zitat: `24. Dezember um 19:55 Uhr: »Film ${n}« Sprache: Deutsch` }))
 const riegel = lauf(drei, { titel: drei.map((v, i) => titel(200 + i, v.titel)), hoechstens: 2 })
 pruefe('Riegel: höchstens N Termine je Lauf, der Rest benannt', riegel.releases.length === 2 && riegel.gezaehlt.riegel === 1 && riegel.verluste.filter((x) => x.grund === 'riegel').length === 1, riegel.gezaehlt)
-pruefe('Riegel-Vorgabe ist 60', HOECHSTENS_JE_LAUF === 60)
+pruefe('Riegel-Vorgabe ist 120', HOECHSTENS_JE_LAUF === 120)
+pruefe('Riegel-Warnung nennt die Zahl; ohne Verlust am Riegel keine', riegelWarnung({ gelesen: 9, riegel: 3 })?.startsWith('3 Termine') === true && riegelWarnung({ gelesen: 9 }) === undefined && riegelWarnung({ riegel: 0 }) === undefined)
 const gemischt = lauf([basis, kaiju, heidi, { ...basis, titel: 'Unbekannt', zitat: '»Unbekannt« um 19:55 Uhr' }, { ...basis, art: 'pause' }, { ...basis, datum: '2026-12-25' }], { titel: [mononoke, titel(2225, 'Heidi', { format: 'TV', jpYear: 1974 })] })
 pruefe('jeder Vorschlag landet in genau einem Weg: Summe = gelesen', summe(gemischt.gezaehlt) === gemischt.gezaehlt.gelesen && gemischt.gezaehlt.gelesen === 6, gemischt.gezaehlt)
 

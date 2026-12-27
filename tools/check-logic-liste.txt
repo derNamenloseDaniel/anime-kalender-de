@@ -80,6 +80,8 @@ pipeline/check-anilist-wertung.ts
 pipeline/check-anime2you-abruf.ts
 pipeline/check-anime2you-bleibt.ts
 pipeline/check-anime2you-blockkopf.ts
+pipeline/check-anime2you-disc-kauf.ts
+pipeline/check-anime2you-disc-zeile.ts
 pipeline/check-anime2you-entwurf.ts
 pipeline/check-anime2you-leicht.ts
 pipeline/check-anime2you-leser.ts
@@ -97,6 +99,7 @@ pipeline/check-anime2you-rhythmus.ts
 pipeline/check-anime2you-sammelartikel.ts
 pipeline/check-anime2you-tagzeile.ts
 pipeline/check-anime2you-vorschlag.ts
+pipeline/check-anime2you-widerspruch.ts
 pipeline/check-anime2you-anbieter-wortgrenze.ts
 pipeline/check-anisearch-archiv-text.ts
 pipeline/check-anisearch-archiv.ts
@@ -1074,6 +1077,7 @@ pipeline/check-urteil-spaet.ts
 pipeline/check-urteile-ablauf.ts
 pipeline/check-us-nein-adresse.ts
 pipeline/check-verlauf-eintrag.ts
+pipeline/check-filter-bleibt.ts
 pipeline/check-vermerk-berliner-tag.ts
 pipeline/check-vermutung-beleg-bau.ts
 pipeline/check-vermutung-beleg.ts

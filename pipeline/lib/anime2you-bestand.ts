@@ -27,6 +27,8 @@ export interface GespeicherterVorschlag extends GepruefterVorschlag {
   leser?: true
   /** Der Prime-Link des Artikels führt auf einen Kanal: dessen Anbieter, aus der Stream-Zeile gelesen (`anime2you-prime-kanal.ts`), nie vom Modell. */
   kanal?: string
+  /** Die Produktseite der Disc aus dem Artikel, ohne Partner-Kennung (`anime2you-disc-kauf.ts`), nie vom Modell. */
+  kauf?: string
   /** Kanal-Link ohne eindeutigen Anbieter daneben: kein Kanal geraten. */
   kanalUnklar?: true
 }
@@ -40,7 +42,7 @@ export interface Bestand {
 export const AUFBEWAHREN_TAGE = 90
 
 const schluessel = (v: GespeicherterVorschlag): string => [v.artikelId, v.titel, v.art, v.datum ?? '', v.plattform ?? v.anbieter ?? ''].join('|')
-const titelSchluessel = (v: GespeicherterVorschlag): string => `${v.titel.toLowerCase().replace(/[^a-z0-9äöü]+/g, '')}|${v.plattform ?? v.sender ?? v.anbieter}`
+export { mitWiderspruechen } from './anime2you-widerspruch.ts'
 
 /** Neue Vorschläge an den Bestand hängen (gleicher Artikel, Titel, Art, Tag und Weg nur einmal) und Altes nach `AUFBEWAHREN_TAGE` entfernen. */
 export function ergaenzeBestand(alt: Bestand, neu: GespeicherterVorschlag[], gelesen: Record<string, GelesenerArtikel>, heute: string): Bestand {
@@ -51,19 +53,4 @@ export function ergaenzeBestand(alt: Bestand, neu: GespeicherterVorschlag[], gel
     gelesen: Object.fromEntries(Object.entries({ ...alt.gelesen, ...gelesen }).filter(([, g]) => g.am >= grenze)),
     vorschlaege: [...alt.vorschlaege, ...dazu].filter((v) => v.gelesenAm >= grenze),
   }
-}
-
-/**
- * Widerspricht sich die Uhrzeit zwischen zwei Artikeln zum selben Titel und Weg (bei gleichem oder fehlendem Tag)? Dann trägt jeder der beiden eine
- * Warnung (YAIBA am 10.10.2026: 18:25 im eigenen Artikel, 18:30 im Schwesterartikel zu One Piece).
- */
-export function mitWiderspruechen(liste: GespeicherterVorschlag[]): GespeicherterVorschlag[] {
-  return liste.map((v) => {
-    if (!v.uhrzeit) return v
-    const andere = liste.filter(
-      (w) => w.artikelId !== v.artikelId && w.uhrzeit && w.uhrzeit !== v.uhrzeit && titelSchluessel(w) === titelSchluessel(v) && (!w.datum || !v.datum || w.datum === v.datum),
-    )
-    const text = `Uhrzeit widerspricht ${andere.map((w) => `${w.uhrzeit} (Artikel ${w.artikelId})`).join(', ')} – gegenlesen`
-    return andere.length && !v.warnungen.includes(text) ? { ...v, warnungen: [...v.warnungen, text] } : v
-  })
 }

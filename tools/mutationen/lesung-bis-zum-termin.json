@@ -1,0 +1,14 @@
+[
+  {"name":"Kontrolle","aenderungen":[],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"alt: Lesungen fallen nach 90 Tagen","aenderungen":[{"datei":"pipeline/lib/anime2you-bestand.ts","suche":" || bleibtBisZumTermin(v.gelesenAm, v.datum, heute)","ersetze":""}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"Lesungen: nur der kommende Tag zählt, frische fallen","aenderungen":[{"datei":"pipeline/lib/anime2you-bestand.ts","suche":"v.gelesenAm >= grenze || bleibt","ersetze":"bleibt"}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"alt: Aussagen fallen nach 60 Tagen","aenderungen":[{"datei":"pipeline/lib/sammelartikel-lauf.ts","suche":" || bleibtBisZumTermin(v.ergebnis.quelle.veroeffentlicht, v.ergebnis.datum, heute)","ersetze":""}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"Aussagen: nur der kommende Tag zählt, frische fallen","aenderungen":[{"datei":"pipeline/lib/sammelartikel-lauf.ts","suche":"v.ergebnis.quelle.veroeffentlicht >= grenze || bleibt","ersetze":"bleibt"}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"Nachfrist 59","aenderungen":[{"datei":"pipeline/lib/aufbewahrung.ts","suche":"NACHFRIST_TAGE = 60","ersetze":"NACHFRIST_TAGE = 59"}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"Nachfrist 61","aenderungen":[{"datei":"pipeline/lib/aufbewahrung.ts","suche":"NACHFRIST_TAGE = 60","ersetze":"NACHFRIST_TAGE = 61"}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"Höchstdauer 539","aenderungen":[{"datei":"pipeline/lib/aufbewahrung.ts","suche":"LAENGSTENS_TAGE = 540","ersetze":"LAENGSTENS_TAGE = 539"}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"Höchstdauer 541","aenderungen":[{"datei":"pipeline/lib/aufbewahrung.ts","suche":"LAENGSTENS_TAGE = 540","ersetze":"LAENGSTENS_TAGE = 541"}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"ohne Höchstdauer","aenderungen":[{"datei":"pipeline/lib/aufbewahrung.ts","suche":" && gelesen >= addDays(heute, -LAENGSTENS_TAGE)","ersetze":""}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"alte Lesung mit vergangenem Tag bleibt","aenderungen":[{"datei":"pipeline/lib/aufbewahrung.ts","suche":" && tag! >= addDays(heute, -NACHFRIST_TAGE)","ersetze":""}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]},
+  {"name":"ein Monat zählt als Tag","aenderungen":[{"datei":"pipeline/lib/aufbewahrung.ts","suche":"Boolean(tag && TAG.test(tag))","ersetze":"Boolean(tag)"}],"tests":["npx tsx pipeline/check-lesung-bis-zum-termin.ts"]}
+]

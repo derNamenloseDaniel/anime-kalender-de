@@ -1,7 +1,7 @@
 import { paketVorab } from '../components/SeitenAnsichtLazy.tsx'
 import { REISE_SCHLUESSEL } from '@shared/entdecken-mosaik.ts'
 import { START_KOEPFE, type KopfAnsicht, type StartKopf } from '@shared/start-koepfe.ts'
-import { baueDataset, loadJson, loadMeta, type Dataset } from './data.ts'
+import { baueDataset, bereiteNewsAuf, loadJson, loadMeta, type Dataset } from './data.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { lesFavoriten } from './favorites.ts'
 import { gemerkt } from './lade-neuversuch.ts'
@@ -35,7 +35,7 @@ export function ladeAnsichtStart(view: KopfAnsicht): Promise<AnsichtStart> {
   return gemerkt(`kopf-${view}`, () => Promise.all([loadJson<StartKopf>(`${START_KOEPFE[view]}.json`), loadMeta()]).then(([k, meta]) => ({
     view,
     stand: '',
-    data: { ...baueDataset(k.titles, k.releases, [], meta), teil: true as const },
+    data: { ...baueDataset(k.titles, k.releases, [], meta), teil: true as const, ...(k.news ? { news: bereiteNewsAuf(k.news) } : {}) },
   })))
 }
 

@@ -315,7 +315,7 @@
     "name": "i18n: Zusatz „noch nicht angekündigt“ fehlt",
     "aenderungen": [
       {
-        "datei": "web/src/lib/i18n-spaet.ts",
+        "datei": "web/src/lib/i18n-spaet-news.ts",
         "suche": "bei {anbieter}, deutsche Fassung noch nicht angekündigt'",
         "ersetze": "bei {anbieter}'"
       }

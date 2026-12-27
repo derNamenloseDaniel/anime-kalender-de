@@ -106,5 +106,27 @@ pruefe('Kontrolle Kollision ohne Pause: Folge 9 rückt auf den 04.10.', datumVon
 pruefe('Kollision mit Pause 04.10.: Folge 9 rückt auf den 11.10.', datumVon(kollision(['2026-10-04']), 9) === '2026-10-11', tage(kollision(['2026-10-04'])))
 pruefe('Kollision mit Pause: am 04.10. keine Folge', !expandEvents(kollision(['2026-10-04'])).some((e) => e.date === '2026-10-04'))
 
+/* Zwei Folgen je Sendetag (One Piece seit 14.12.2026): gesehen bis Folge 4 am Freitag, dahinter gerechnet und geschätzt. */
+const doppelPlan = {
+  ...basis,
+  episodeCount: 9,
+  time: undefined,
+  zeiten: { 1: '18:50', 2: '18:50', 3: '18:30', 4: '18:55' },
+  observed: { 1: '2026-11-11', 2: '2026-11-12', 3: '2026-11-13', 4: '2026-11-13' },
+  skipDates: ['2026-11-17'],
+}
+const doppelt = release({ ...doppelPlan, folgenJeSendetag: 2 })
+const einzeln = release(doppelPlan)
+const folgenTage = (r: Release) => expandEvents(r).filter((e) => e.episode! > 4).map((e) => `${e.episode}:${e.date.slice(8)}`).join(' ')
+pruefe('Doppelfolgen: 5 und 6 am Montag, Pause am Dienstag, 7 und 8 am Mittwoch, 9 allein', folgenTage(doppelt) === '5:16 6:16 7:18 8:18 9:19', folgenTage(doppelt))
+pruefe('ohne die Angabe: eine Folge je Sendetag', folgenTage(einzeln) === '5:16 6:18 7:19 8:20 9:23', folgenTage(einzeln))
+pruefe('Doppelfolgen: Ende stimmt', endeGleich(doppelt) && endeGleich(einzeln), String(lastEpisodeDate(doppelt)))
+const bisTag = (r: Release, tag: string) => folgenTage(release({ ...r.schedule, lastEpisodeDate: tag }))
+pruefe('belegtes Ende am letzten gesehenen Tag: keine weitere Folge', bisTag(doppelt, '2026-11-13') === '', bisTag(doppelt, '2026-11-13'))
+pruefe('belegtes Ende am Montag: ohne die Angabe nur Folge 5', bisTag(einzeln, '2026-11-16') === '5:16', bisTag(einzeln, '2026-11-16'))
+pruefe('gesehene Folgen belegt, gerechnete geschätzt', expandEvents(doppelt).every((e) => Boolean(e.estimated) === e.episode! > 4))
+pruefe('gerechnete Folgen ohne eigene Uhrzeit bleiben ohne', expandEvents(doppelt).every((e) => (e.time === undefined) === e.episode! > 4))
+pruefe('eigene Uhrzeit je Folge bleibt', expandEvents(doppelt).find((e) => e.episode === 4)?.time === '18:55')
+
 if (fehler) process.exit(1)
 console.log(`check-sendepause-folge: ok (${faelle} Fälle)`)

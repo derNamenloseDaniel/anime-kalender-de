@@ -83,7 +83,7 @@ function DbWerkzeug(p: DbKopfProps) {
         <FilterZaehlungsrahmen kern={p.kern}>
           <FilterDetailsFeld meta={p.meta} filters={p.filters} onChange={p.onFiltersChange} showConfidence favoriteCount={p.favoriteCount} />
         </FilterZaehlungsrahmen>
-        <FilterFuss zuruecksetzen={() => p.onFiltersChange({ ...EMPTY_FILTERS, search: p.filters.search })} fertig={zu} />
+        <FilterFuss gefiltert={anzahl > 0} zuruecksetzen={() => p.onFiltersChange({ ...EMPTY_FILTERS, search: p.filters.search })} fertig={zu} />
       </FilterPopover>
     </>
   )

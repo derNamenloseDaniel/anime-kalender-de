@@ -38,16 +38,19 @@ export interface DbKarteProps {
   demnaechst?: { bereich: Bereich; auchDisc?: boolean; zeitraum?: string }
   /** Wann das Cover der Kachel lädt (die ersten Kacheln der Liste sofort, späte erst nach den ersten Bildern); ohne Angabe: lazy. */
   bildPlan?: KachelBildPlan
+  /** Stelle in der Liste, steht als `data-karte` am Element: daran misst `karten-platz.ts` die Höhe. */
+  nr?: number
 }
 
 interface AusgeblendeteKarteProps {
   main: Title
+  nr?: number
   onToggleHidden: (id: number) => void
 }
 
-function AusgeblendeteKarte({ main, onToggleHidden }: AusgeblendeteKarteProps) {
+function AusgeblendeteKarte({ main, nr, onToggleHidden }: AusgeblendeteKarteProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-ak-rand bg-ak-grund p-3 text-center">
+    <div data-karte={nr} className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-ak-rand bg-ak-grund p-3 text-center">
       <span className="line-clamp-3 text-xs italic text-ak-sehr-leise" {...kuerzungsHinweis(anzeigeName(main))}>{anzeigeName(main)}</span>
       <HideEye hidden onToggle={() => onToggleHidden(main.id)} />
     </div>
@@ -79,7 +82,7 @@ function kartenKlassen(keinDub: boolean, favorite: boolean): string {
 }
 
 /** Eine Kachel der Datenbank (oder, ausgeblendet, ihr Platzhalter). */
-export function DbKarte({ main, members, data, today, grouped, favorites, hidden, onToggleFavorite, onToggleHidden, onOpenTitle, share, copiedSlug, gruppe, ab, titelId, staffel, ausgeschlossen, bildPlan, demnaechst }: DbKarteProps) {
+export function DbKarte({ main, members, data, today, grouped, favorites, hidden, onToggleFavorite, onToggleHidden, onOpenTitle, share, copiedSlug, gruppe, ab, titelId, staffel, ausgeschlossen, bildPlan, demnaechst, nr }: DbKarteProps) {
   const { t } = useLang()
   const releases = members.flatMap((m) => data.releasesByTitle.get(m.id) ?? [])
   const status = statusDerKachel(members, data.releasesByTitle, today)
@@ -110,11 +113,11 @@ export function DbKarte({ main, members, data, today, grouped, favorites, hidden
   const keinDub = members.every(istOhneBelegteSynchro)
   const teilbar = teilenZiel(main)
 
-  if (isHidden) return <AusgeblendeteKarte main={main} onToggleHidden={onToggleHidden} />
+  if (isHidden) return <AusgeblendeteKarte main={main} nr={nr} onToggleHidden={onToggleHidden} />
 
   return (
     /* Kein Knopf aus Knöpfen: wie die Kalenderkarte (EventCard, 18.09.2026). */
-    <div onClick={() => onOpenTitle(titelId ?? main.id)} className={kartenKlassen(keinDub, favorite)}>
+    <div data-karte={nr} onClick={() => onOpenTitle(titelId ?? main.id)} className={kartenKlassen(keinDub, favorite)}>
       <button
         type="button"
         className="ak-oeffnen sr-only"

@@ -13,8 +13,9 @@ import { auswahl, bedieneAnsicht, linkUrteil } from './seiten-bedienung/bedienen
 import { ausgenommen, pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { browserPfad, laden, neueSeite, starteBrowser } from './seiten-bedienung/seite.mjs'
 import { gruppen, waehle } from './seiten-bedienung/titel.mjs'
+import { pruefeScrollStelle, urteile } from './seiten-bedienung/scroll-stelle.mjs'
 import { ansichtVon, icsTage, pruefeKalenderZeichen } from './seiten-bedienung/verhalten.mjs'
-import { abarbeiten, bericht, ergebnisDatei, nenne, reihenfolge, sammler, zeitAus } from './seiten-bedienung.mjs'
+import { abarbeiten, auftraege, bericht, ergebnisDatei, nenne, reihenfolge, sammler, zeitAus } from './seiten-bedienung.mjs'
 
 const reine = () => {
   const zeilen = Array.from({ length: 9 }, (_, n) => ({ n, art: 'karte' }))
@@ -70,6 +71,11 @@ const rotation = async () => {
   assert.equal(gelaufen.size, 10)
   assert.deepEqual(reihenfolge(liste, '1970-01-01').map((a) => a.breite), [0, 7, 1, 2, 3, 4, 5, 6, 8, 9])
   assert.deepEqual(reihenfolge(liste, '1970-01-02').map((a) => a.breite), [1, 8, 0, 2, 3, 4, 5, 6, 7, 9])
+  /* Tägliches läuft an jedem Tag zuerst und zählt in keiner Scheibe mit. */
+  const mitTaeglich = [...liste.slice(0, 5), { breite: 99, taeglich: true }, ...liste.slice(5)]
+  assert.deepEqual(reihenfolge(mitTaeglich, '1970-01-02').map((a) => a.breite), [99, 1, 8, 0, 2, 3, 4, 5, 6, 7, 9])
+  const echte = reihenfolge(auftraege({ erledigt: {}, offen: [] }, sammler(), [{ id: 1, gruppe: 'laufend' }], ''), '1970-01-03')
+  assert.deepEqual(echte.slice(0, 3).map((a) => [a.ansicht, a.breite, Boolean(a.taeglich)]), [['Scroll-Stelle', 390, true], ['Scroll-Stelle', 1280, true], ['Saison', 320, false]])
   const offen = [{ ansicht: 'Woche', breite: 1280 }, { ansicht: 'Titelpanel', breite: 390 }, { ansicht: 'Titelpanel', breite: 390 }].map((a) => ({ ...a, lauf: async () => assert.fail('nach dem Ende begonnen') }))
   const ausgelassen = await abarbeiten(offen, 0, sammler())
   assert.equal(nenne(ausgelassen), 'Woche 1280, Titelpanel 390 ×2')
@@ -111,6 +117,52 @@ async function kalender(browser, dist) {
   assert.equal(ladungen, 2)
 }
 
+/* Drei Reiter in einem Fenster: `gut.html` merkt sich Stelle und aufgeklappte Karten, `schlecht.html` lässt alles stehen, wie es kommt. */
+const REITER = (merkt) => `<!doctype html><html lang="de"><meta name="viewport" content="width=device-width"><body style="margin:0">
+<header style="position:sticky;top:0;height:50px;background:#fff"><nav><button>Kalender</button><button>Datenbank</button><button>News</button></nav></header><main></main>
+<script>
+const main = document.querySelector('main'), stelle = {}; let da = 'Datenbank', karten = 20
+const zeichne = () => {
+  main.innerHTML = da === 'Datenbank' ? Array.from({ length: karten }, (_, i) => '<div style="height:200px"><button class="ak-oeffnen">Karte ' + i + '</button></div>').join('') + '<button id="mehr">20 weitere</button>' : '<div style="height:9000px">' + da + '</div>'
+  document.querySelector('#mehr')?.addEventListener('click', () => { karten += 20; zeichne() })
+}
+for (const b of document.querySelectorAll('nav button')) b.onclick = () => {
+  stelle[da] = scrollY; da = b.textContent
+  if (!${merkt}) karten = 20
+  zeichne()
+  if (${merkt}) scrollTo(0, stelle[da] ?? 0)
+}
+zeichne()
+</script></body></html>`
+
+async function scrollStelle(browser, dist) {
+  writeFileSync(join(dist, 'gut.html'), REITER(true))
+  writeFileSync(join(dist, 'schlecht.html'), REITER(false))
+  for (const breite of [390, 1280]) {
+    const { kontext, seite } = await neueSeite(browser, { dist, breite })
+    assert.deepEqual(await pruefeScrollStelle(seite, 'gut.html'), [])
+    const texte = (await pruefeScrollStelle(seite, 'schlecht.html')).map((f) => `${f.art} ${f.text}`)
+    assert.equal(texte.length, 5, texte.join('\n'))
+    assert.match(texte[0], /^Scroll-Stelle Datenbank oben, Kalender, zurück: steht bei 700 statt oben$/)
+    assert.match(texte[2], /20 statt 60 aufgeklappte Karten/)
+    await kontext.close()
+  }
+}
+
+/* Jede Bedingung für sich: Nur die eine Abweichung wird gemeldet, zwei Pixel Spiel nicht. */
+const urteilJeBedingung = () => {
+  const gut = { oben: { y: 0 }, news: { y: 0 }, tief: { y: 9000, karten: 300, karte: 'A', abstand: 40 }, zurueck: { y: 9000, karten: 300, karte: 'A', abstand: 40 }, kalender: { vorher: 700, nachher: 700 } }
+  const texte = (mehr) => urteile({ ...gut, ...mehr }).map((f) => f.text)
+  assert.deepEqual(texte({}), [])
+  assert.deepEqual(texte({ oben: { y: 2 }, news: { y: 2 }, zurueck: { ...gut.tief, abstand: 42 }, kalender: { vorher: 700, nachher: 702 } }), [])
+  assert.deepEqual(texte({ oben: { y: 3 } }), ['Datenbank oben, Kalender, zurück: steht bei 3 statt oben'])
+  assert.deepEqual(texte({ news: { y: 3 } }), ['News beginnt beim ersten Besuch bei 3 statt oben'])
+  assert.deepEqual(texte({ zurueck: { ...gut.tief, karten: 299 } }), ['Datenbank nach den News: 299 statt 300 aufgeklappte Karten'])
+  assert.deepEqual(texte({ zurueck: { ...gut.tief, karte: 'B', y: 9001 } }), ['Datenbank nach den News an anderer Stelle: 9001 statt 9000'])
+  assert.deepEqual(texte({ zurueck: { ...gut.tief, abstand: 37, y: 9003 } }), ['Datenbank nach den News an anderer Stelle: 9003 statt 9000'])
+  assert.deepEqual(texte({ kalender: { vorher: 700, nachher: 703 } }), ['Kalender beim zweiten Besuch bei 703 statt 700'])
+}
+
 async function kulisse() {
   if (!browserDa('seiten-bedienung.test', { executablePath: () => browserPfad() ?? chromium.executablePath() })) return
   const dist = mkdtempSync(join(tmpdir(), 'ak-bedienung-'))
@@ -140,6 +192,7 @@ async function kulisse() {
     assert.match(je, /nicht klickbar button „Unten“/)
     assert.doesNotMatch(je, /Wirkt|Aus|„An“|Außen|Haken|input|„k“|Oben/)
     await kalender(browser, dist)
+    await scrollStelle(browser, dist)
   } finally {
     await browser.close()
     rmSync(dist, { recursive: true, force: true })
@@ -149,6 +202,7 @@ async function kulisse() {
 reine()
 titelGruppen()
 berichtOhneDoppel()
+urteilJeBedingung()
 await rotation()
 await kulisse()
 console.log('ok seiten-bedienung')

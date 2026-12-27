@@ -11,5 +11,5 @@ export const filmKennung = (tmdbId: number): number => -(FILM_BASIS + tmdbId)
 
 export const istFilmKennung = (id: number): boolean => Number.isInteger(id) && id < -FILM_BASIS
 
-/** Unter welcher Kennung Datenbank, Suche und News einen Titel bündeln: seine Reihe, sonst er selbst. */
-export const buendelKennung = (t: { id: number; franchiseId?: number }): number => t.franchiseId ?? t.id
+/** Unter welcher Kennung Datenbank, Suche und News einen Titel bündeln: seine Reihe, sonst er selbst. Ein westlicher Film steht immer für sich, seine Reihe zeigt nur das Panel. */
+export const buendelKennung = (t: { id: number; franchiseId?: number }): number => (istFilmKennung(t.id) ? t.id : (t.franchiseId ?? t.id))

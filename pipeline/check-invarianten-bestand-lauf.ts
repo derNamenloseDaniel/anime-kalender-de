@@ -45,6 +45,7 @@ function lauf(titles: unknown[] | null, releases: unknown[] = []): { status: num
       d('meta.json', { titleCount: titles.length, releaseCount: releases.length, eventCount: 0 })
       d('ohne-synchro.json', [])
       d('cartoons.json', [])
+      d('animationsfilme.json', [])
       d('franchises.json', {})
     }
     const r = spawnSync(process.execPath, [TSX, SKRIPT], { cwd: REPO, encoding: 'utf8', timeout: 120_000, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, AK_ROOT: wurzel } })

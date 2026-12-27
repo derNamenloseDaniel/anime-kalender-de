@@ -12,14 +12,13 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:auto-a2y-1638-aniverse@2026-12-24@anime-kalender-de
-DTSTAMP:20261227T142125Z
+DTSTAMP:20261227T163334Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
-SUMMARY:Peter Pan (neu bei Aniverse) (laut Anime2You)
+SUMMARY:Peter Pan (neu bei Aniverse)
 DESCRIPTION:Plattform: Aniverse\nRelease-Art: Katalogtitel\nIm Angebot seit
-  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nLaut Ani
- me2You\, vom Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätig
- t.\nDetails: https://anime-kalender.de/t/1409/
+  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit 
+ noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/1409/
 CATEGORIES:Aniverse
 END:VEVENT
 END:VCALENDAR

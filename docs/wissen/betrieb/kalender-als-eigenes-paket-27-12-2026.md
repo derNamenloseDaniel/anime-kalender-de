@@ -26,7 +26,7 @@ Befund: Der Kalender steckte mit 16 KB im Start-Bündel. Wer News, „Entdecken�
 | Datenbank | 3,09 → 3,08 |
 | Monat | 4,42 → 4,42 |
 
-**Echte Drosselung** (Pixelbreite 390, CPU vierfach, 1,6 Mbit/s, 150 ms, neun Läufe): erste Karte der Woche 1,79 → 1,73 s, Panel der Titelseite 3,04 → 2,89 s. CLS überall 0.
+**Echte Drosselung** (Pixelbreite 390, CPU vierfach, 1,6 Mbit/s, 150 ms): erste Karte der Woche 1,73 → 1,73 s (elf Läufe), Panel der Titelseite 3,04 → 2,89 s (neun). CLS überall 0.
 
 **Verworfen:** das Vorlade-Skript vor Bündel und Stylesheet stellen. Die Dateien starten dann 0,4 s früher, teilen sich aber die Leitung mit dem Bündel; der Kalender wurde 40 ms langsamer, News und „Entdecken“ blieben im Streubereich.
 

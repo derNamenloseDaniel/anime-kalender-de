@@ -4,7 +4,7 @@
  * Ein Verlaufsspeicher wie im Browser: Hash-Wechsel legt einen Eintrag an und feuert popstate (Chrome/Firefox).
  */
 import assert from 'node:assert/strict'
-import { oeffneVerlaufEintrag, type VerlaufUmgebung } from '../web/src/lib/use-verlauf-eintrag.ts'
+import { nachFensterZu, oeffneVerlaufEintrag, type VerlaufUmgebung } from '../web/src/lib/use-verlauf-eintrag.ts'
 
 function browser(start: string) {
   const eintraege: { state: any; url: string }[] = [{ state: null, url: start }]
@@ -63,6 +63,39 @@ async function main() {
   oeffneVerlaufEintrag(() => zu2++, c.umg)
   await c.zurueck()
   assert.equal(zu2, 1, 'Zurück schließt das Fenster')
+
+  /* Die Rollstelle hält der Browser je Eintrag. Ein Filterfenster rührt sie nicht an: Sein Eintrag bleibt nach „Fertig“ stehen. */
+  for (const [halten, soll] of [[undefined, []], [true, ['manual@0', 'auto@1']]] as const) {
+    const d = browser(ADRESSE)
+    const gesetzt: string[] = []
+    let tiefe = 0
+    const lege = d.umg.history.pushState.bind(d.umg.history)
+    Object.assign(d.umg.history, { pushState: (...a: Parameters<typeof lege>) => (tiefe++, lege(...a)) })
+    Object.defineProperty(d.umg.history, 'scrollRestoration', { get: () => 'auto', set: (w) => gesetzt.push(`${w}@${tiefe}`) })
+    oeffneVerlaufEintrag(() => {}, d.umg, halten)
+    assert.deepEqual(gesetzt, soll, `Rollstelle, halten ${halten}`)
+  }
+
+  /* Nach dem Neuladen bei offenem Fenster steht dessen Zustand noch am Eintrag, ein Fenster gibt es nicht mehr: sofort handeln, nicht zurückgehen. */
+  const e = browser(ADRESSE)
+  const zuE = oeffneVerlaufEintrag(() => {}, e.umg)
+  await e.zurueck()
+  zuE()
+  e.umg.history.pushState({ filter: 1 }, '')
+  let getan = 0
+  nachFensterZu(() => getan++, e.umg)
+  assert.equal(getan, 1, 'ohne Fenster sofort')
+
+  /* Jeder Hörer geht wieder: Sonst käme mit jedem Öffnen einer dazu. */
+  const f = browser(ADRESSE)
+  const hoerer = new Set<() => void>()
+  const umg = { ...f.umg, addEventListener: (_a: 'popstate', h: () => void) => void hoerer.add(h), removeEventListener: (_a: 'popstate', h: () => void) => void hoerer.delete(h) }
+  const ende2 = oeffneVerlaufEintrag(() => {}, umg, true)
+  assert.equal(hoerer.size, 2)
+  umg.history.back()
+  for (const h of [...hoerer]) h()
+  ende2()
+  assert.equal(hoerer.size, 0, 'kein Hörer übrig')
   console.log('check-verlauf-eintrag: ok')
 }
 

@@ -136,6 +136,12 @@ try {
   )
   rot('Ausnahme ohne Treffer', null, /Ausnahme „Messung gegen die eigenen Belege" \(tonspuren-monatlich\.yml\) hat keinen Treffer mehr/)
   zurueck()
+  // Zweiter Versuch (27.12.2026): Fällt er in der Lieferkette weg, bleibt ein gewöhnlicher Checkout; das meldet nur tools/checkout-zweitversuch.mjs.
+  zurueck = aendere('.github/workflows/nacht-merger.yml', (t) =>
+    t.replace(/ {8}id: checkout\n {8}timeout-minutes: 2\n {8}continue-on-error: true\n/, '').replace(/ {6}- name: Reste des ersten Checkouts räumen\n[^]*? {8}timeout-minutes: 5\n(?: {8}.*\n)+/, ''),
+  )
+  rot('Lieferkette: Checkout ohne zweiten Versuch', null, /^✗ nacht-merger\.yml: Job mergen hat 1 Checkout-Schritt\(e\) ohne den zweiten Versuch.*\n\n1 Problem\(e\)/m)
+  zurueck()
   // Workflows ↔ LAUF_ARTEN: Änderung am Text der Arten-Liste, in beide Richtungen.
   const echteArt = /LAUF_ARTEN = \[\s*'([^']+)'/.exec(artenText)[1]
   artenText = artenText.replace(`'${echteArt}',`, '')

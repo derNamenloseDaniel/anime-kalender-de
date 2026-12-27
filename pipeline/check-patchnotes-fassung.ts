@@ -47,7 +47,7 @@ pruefe('Neuladen: danach öffnet der Dialog genau einmal', nachNeuladen('patchno
 await neuLadenAufWunsch(undefined, 0)
 pruefe('Neuladen: der Hinweis „Neue Version“ öffnet danach nichts', neuGeladen === 2 && !nachNeuladen('patchnotes'))
 const quelle = (p: string) => readFileSync(new URL(`../web/src/components/${p}`, import.meta.url), 'utf8')
-pruefe('Verdrahtung: Kasten ruft neuLadenAufWunsch(\'patchnotes\')', /onClick=\{\(\) => void neuLadenAufWunsch\('patchnotes'\)\}/.test(quelle('PatchNeuladenKasten.tsx')))
+pruefe('Verdrahtung: Kasten ruft neuLadenAufWunsch(\'patchnotes\')', /onClick=\{\(\) => nachFensterZu\(\(\) => void neuLadenAufWunsch\('patchnotes'\)\)\}/.test(quelle('PatchNeuladenKasten.tsx')))
 pruefe('Verdrahtung: Knopf öffnet nach nachNeuladen(\'patchnotes\')', /if \(stand && nachNeuladen\('patchnotes'\)\) oeffne\(\)/.test(quelle('PatchnotesKnopf.tsx')))
 pruefe('Verdrahtung: Dialog ist statisch importiert, kein import()', /^import PatchnotesDialog from '\.\/PatchnotesDialog\.tsx'$/m.test(quelle('PatchnotesKnopf.tsx')) && !/import\('\.\/PatchnotesDialog/.test(quelle('PatchnotesKnopf.tsx')))
 

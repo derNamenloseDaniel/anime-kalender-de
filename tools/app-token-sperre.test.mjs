@@ -6,10 +6,16 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { pruefeAppToken, TOKEN_JOBS } from './app-token-sperre.mjs'
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { ladeRepo } from './sammler-pruefschritt-waechter.mjs'
 
 const original = ladeRepo(join(import.meta.dirname, '..'))
-const stand = () => structuredClone({ workflows: original.workflows, aktionen: original.aktionen })
+const standRoh = () => structuredClone({ workflows: original.workflows, aktionen: original.aktionen })
+/** Ein Checkout je Job; die Fälle zum zweiten Versuch stehen am Ende und nehmen `standRoh`. */
+const stand = () => {
+  const s = standRoh()
+  return { ...s, workflows: Object.fromEntries(Object.entries(s.workflows).map(([datei, doc]) => [datei, workflowOhneZweitversuch(doc)])) }
+}
 function mit(aendere) {
   const s = stand()
   aendere(s)
@@ -21,7 +27,7 @@ function erwarte(name, aendere, muster) {
 }
 const erwarteOk = (name, aendere) => assert.deepEqual(mit(aendere), [], name)
 
-assert.deepEqual(pruefeAppToken(stand()), [], 'der Stand des Repos ist in Ordnung')
+assert.deepEqual(pruefeAppToken(standRoh()), [], 'der Stand des Repos ist in Ordnung')
 
 const ARRAY_FORM = `node -e "require('child_process').execFileSync('gh', ['pr', 'merge', '5', '--admin'])"`
 const job = (s, datei, id) => s.workflows[datei].jobs[id]
@@ -205,4 +211,18 @@ erwarte('cloud-abgabe: working-directory', (s) => { schritt(s, ...ABGABE)['worki
 erwarte('cloud-abgabe: permission-issues (Stand vom 27.11.2026)', (s) => { holer(s, 'cloud-abgabe.yml', 'abgeben').with['permission-issues'] = 'write' }, /cloud-abgabe\.yml: Job abgeben: fordert permission-issues an/)
 erwarte('Aktion einreichen: permission-issues', (s) => { s.aktionen.einreichen.runs.steps.find((x) => x.id === 'app').with['permission-issues'] = 'write' }, /actions\/einreichen: fordert permission-issues an/)
 erwarteOk('permission-pull-requests bleibt erlaubt', (s) => { holer(s, 'cloud-abgabe.yml', 'abgeben').with['permission-pull-requests'] = 'write' })
+// Zweiter Versuch (27.12.2026): Das Token sieht er nur mit genau denselben Werten wie der erste.
+const zweiterVersuch = (aendere) => {
+  const s = standRoh()
+  const schritte = job(s, 'bestand-bauen.yml', 'bauen').steps
+  aendere(schritte.findLast((x) => x.with?.token === TOKEN), schritte)
+  return pruefeAppToken(s).join('|')
+}
+assert.equal(zweiterVersuch(() => {}), '')
+for (const [name, aendere] of [
+  ['anderes ref', (z) => { z.with.ref = 'fremd' }],
+  ['läuft immer', (z) => { delete z.if }],
+  ['Repository dazu', (z) => { z.with.repository = 'x/y' }],
+  ['fremdes env', (z) => { z.env = { NODE_OPTIONS: '--require x' } }],
+]) assert.match(zweiterVersuch(aendere), /bestand-bauen\.yml: Job bauen: das App-Token sehen 2 Stellen/, name)
 console.log('app-token-sperre.test: ok')

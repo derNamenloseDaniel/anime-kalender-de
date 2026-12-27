@@ -10,6 +10,7 @@ import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { parse } from 'yaml'
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { dauerVon, langsteZuerst, leseDauern, leseTeil, STANDARD_DAUER, VORN_AB, waehleTeil } from './tests-teil.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
@@ -141,7 +142,7 @@ assert.equal(scripts['check:workflows'], 'npm run check:wachen && node tools/tes
 const vorCommit = scripts['check:vor-commit']
 for (const name of ['check:wachen', 'check:tests-1', 'check:tests-2']) assert.ok(vorCommit.includes(`npm run ${name} `), `check:vor-commit enthält ${name}`)
 assert.ok(!vorCommit.includes('check:workflows'), 'check:vor-commit nennt check:workflows nicht mehr (sonst liefen die Tests doppelt)')
-const jobs = parse(readFileSync(join(WURZEL, '.github/workflows/pr-pruefung.yml'), 'utf8')).jobs
+const { jobs } = workflowOhneZweitversuch(parse(readFileSync(join(WURZEL, '.github/workflows/pr-pruefung.yml'), 'utf8')))
 const laeufe = (id) => (jobs[id]?.steps ?? []).map((s) => s.run).filter(Boolean)
 assert.deepEqual(laeufe('workflows'), ['npm run check:wachen', 'npm run check:tests-1'], 'Job "Kette – Workflows": Wachen und erste Hälfte')
 assert.deepEqual(laeufe('workflows2'), ['npm run check:tests-2'], 'Job "Kette – Workflows 2": zweite Hälfte')

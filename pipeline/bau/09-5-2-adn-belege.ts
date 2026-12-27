@@ -1,5 +1,7 @@
 import { adnFolgenAdresse, beurteileAdnVerweis, type AdnArchiv } from '../lib/adn-sprachen.ts'
-import { log, normSchluessel, readJson } from '../lib/util.ts'
+import { ohneAusreisser } from '../lib/adn-ausreisser.ts'
+import { ungeklaerteKennungen } from '../lib/adn-ungeklaert.ts'
+import { log, normSchluessel, readJson, ROOT } from '../lib/util.ts'
 import { type Title } from '../../shared/types.ts'
 
 export function belegeAdnUeberKatalog({ titles }: {
@@ -30,17 +32,17 @@ export function belegeAdnUeberKatalog({ titles }: {
    * hat bei uns 26 Folgen, der Katalogeintrag 113 — das ist die Sammelserie
    * aller Staffeln und bleibt offen.
    *
+   * Folgen aus einem `vde`-Sprung (`lib/adn-ungeklaert.ts`) zählen hier nicht mit: Sonst gäbe der Katalog das Ja zurück, das das Archiv offen lässt.
+   *
    * Nur Ja: Ein Titel, den der Katalog **nicht** führt, hat dort vielleicht
    * trotzdem etwas — der Katalog ist ein Ausschnitt, keine Gesamtschau.
    */
   {
-    const katalog = readJson<{ shows?: { title?: string; originalTitle?: string; episodes?: unknown[] }[] }>(
-      'data/adn-catalog.json',
-      {},
-    ).shows ?? []
+    const roh = readJson<{ shows?: { title?: string; originalTitle?: string; episodes: { url: string }[] }[] }>('data/adn-catalog.json', {}).shows ?? []
+    const katalog = ohneAusreisser(roh, ungeklaerteKennungen(ROOT))
     const nachName = new Map<string, { titel: string; folgen: number }[]>()
     for (const s of katalog) {
-      const folgen = (s.episodes ?? []).length
+      const folgen = s.episodes.length
       if (!folgen) continue
       for (const n of [s.title, s.originalTitle]) {
         if (!n) continue

@@ -33552,18 +33552,6 @@
       dub: false
   checkedAt: '2026-10-15'
   note: "Folge 1 ohne deutschen Ton — Anbieter zählt durch, hier auf die Staffel umgerechnet — Tonspuren: ja"
-- anilistId: 105228
-  title: "Dorohedoro"
-  platform: adn
-  url: https://animationdigitalnetwork.com/de/video/1375-dorohedoro
-  dub: true
-  dubRanges:
-    - from: 1
-      to: 12
-      dub: true
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-  checkedAt: '2026-12-07'
-  note: "Folgen 1–12 mit deutschem Ton — ADN-API Show 1375 (data/adn-raw/1375.json.gz, Lauf vom 03.12.2026, Katalog data/adn-catalog.json scrapedAt 2026-12-07T05:30Z): ADN-Staffel 1 (Videos 31263–31274) trägt seit dem 03.12.2026 `vde` je Folge, vorher nur `vostde` (Commit 0bf9784514: alle zwölf nur `vostde`; data/adn-vde-historie.json: 31263–31275 am 2026-12-03). Löst die Messung vom 15.10.2026 (ohne deutschen Ton) ab: die deutsche Fassung kam nachträglich. ADN-Staffel 1 und unser Titel zählen gleich (Folge n = Folge n); die OVA (Video 31275) gehört zu 114622, nicht hierher"
 - anilistId: -115577
   title: "Sonic Prime"
   platform: netflix
@@ -39102,14 +39090,14 @@
   title: "Tougen Anki: Nikko Kegon Falls Arc"
   platform: adn
   url: https://animationdigitalnetwork.com/de/video/1311-tougen-anki
-  dub: true
+  dub: false
   dubRanges:
     - from: 1
-      to: 10
-      dub: true
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-  checkedAt: '2026-12-07'
-  note: "Folgen 1–10 mit deutschem Ton — ADN-API Show 1311 (data/adn-catalog.json, scrapedAt 2026-12-07T05:30Z, führt nur Folgen mit vde): ADN-Staffel 2 (seasonReference tougenanki_tv2) Folge 1–10, Videos 32922–32931, 02.10.–04.12.2026; ADN zählt je Staffel neu, Folge n = unsere Folge n. Löst die Messung vom 09.11. (Folgen 1–2 nur ja) ab: die deutsche Fassung kam nachträglich. Folgen 11–12 noch nicht erschienen."
+      to: 1
+      dub: false
+      checked: [1]
+  checkedAt: '2026-12-27'
+  note: "Folge 1 ohne deutschen Ton — am 27.12.2026 im ADN-Player nachgesehen (https://animationdigitalnetwork.com/de/video/1311-tougen-anki/32922-folge-1): Ton nur Japanisch, Untertitel Deutsch. ADNs Schnittstelle nennt für dieselbe Folge seit dem 03.12.2026 vde, die Angabe ist falsch. Folgen 2–12 sind im Player nicht gemessen; ihr vde stammt aus derselben Umstellung oder kam danach und gilt als nicht belegt. Ersetzt das Ja vom 07.12.2026, das nur die Schnittstelle wiedergab."
 - anilistId: -72376
   title: "Bobby und Bill"
   platform: primevideo

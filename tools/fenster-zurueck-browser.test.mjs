@@ -88,7 +88,7 @@ async function seite(browser, { js, css }, breite) {
   const frisch = async () => {
     await s.goto('about:blank')
     await s.goto('http://ak.test/vorher')
-    await s.evaluate(() => (localStorage.clear(), sessionStorage.clear()))
+    await s.evaluate(() => (localStorage.clear(), window.sessionStorage.clear()))
     await s.goto('http://ak.test/seite')
     await menueKnopf.waitFor()
   }
@@ -241,6 +241,19 @@ async function neuLadenUndRollen({ s, breite, handy, tipp, ruhe, pfad, fenster, 
   assert.equal(await fenster(), 0, `${breite}: Rollen schließt das Menü`)
   assert.equal(await s.evaluate(() => window.scrollY), 600, `${breite}: kein Rücksprung`)
   assert.equal(await zurueck(), '/vorher')
+
+  /* Hinter den Dialogen gerollt (Mausrad am Rand): Auch ihr Schließen springt nicht zurück. */
+  for (const name of ['Patch Notes', 'Einstellungen']) {
+    await frisch()
+    await oeffne[name]()
+    await ruhe()
+    await s.evaluate(() => window.scrollTo(0, 60))
+    await ruhe()
+    await s.keyboard.press('Escape')
+    await ruhe()
+    await ruhe()
+    assert.deepEqual([await fenster(), await s.evaluate(() => window.scrollY)], [0, 60], `${breite} ${name}: kein Rücksprung`)
+  }
 }
 
 async function pruefe(browser, gebaut, breite) {

@@ -22,7 +22,7 @@ interface Zeile {
 
 /** Das neue Ende einer Staffel in der Zählung des Anbieters: die letzte Folge, bis zu der die Meldungen lückenlos anschließen. */
 function neuesEnde(s: AnbieterStaffel, gemeldet: ReadonlySet<number>, liste: readonly AnbieterStaffel[]): number {
-  const naechste = liste.filter((x) => x.seq > s.seq && x.erste > s.erste).map((x) => x.erste)
+  const naechste = liste.map((x) => x.erste).filter((erste) => erste > s.erste)
   const grenze = Math.min(...naechste)
   let ende = s.erste + s.folgen - 1
   while (gemeldet.has(ende + 1) && ende + 1 < grenze) ende++

@@ -4,6 +4,12 @@
   Dateien in eigene Sandkästen — dieses Gerüst lädt `kontext.js` zuerst in jeden Sandkasten, dessen Code
   `akKontext` braucht und der es nicht selbst mitbringt.
 */
+/*
+  Feste Zeitzone für alle Tests: Die Erweiterung läuft nur in deutschen Browsern und zeigt Ortszeit. Die PR-Kette prüft in Berlin,
+  Deploy und Bestandsbau in UTC; ein Test mit Uhrzeit war dort erst nach dem Merge rot (27.12.2026, Issue 8428).
+*/
+process.env.TZ = 'Europe/Berlin'
+
 const vm = require('node:vm')
 const { readFileSync } = require('node:fs')
 

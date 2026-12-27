@@ -3,10 +3,11 @@
  * damit mit 918 statt 516 deutschen Folgen im Kalender. Solche Folgen sind weder ja noch nein, sondern **ungeklärt**. Die Rohdaten bleiben unverändert;
  * die Wechsel stehen in `data/adn-ungeklaert.json`, das Urteil fällt erst beim Lesen (`ungeklaerteFolgen`).
  *
- * Ein Sprung: an einem Tag ab `AB_JE_TAG` alte Folgen über alle Reihen, oder ab `AB_JE_REIHE` alte Folgen in einer Reihe, die schon deutsche Folgen
- * hatte. Dann gilt jeder Wechsel dieses Tages (bzw. dieser Reihe) als ungeklärt. Eine neue Reihe, die vollständig deutsch ankommt, ist kein Wechsel.
+ * Ein Sprung: an einem Tag ab `AB_JE_TAG` alte Folgen über alle Reihen, oder ab `AB_JE_REIHE` alte Folgen in einer Reihe. Dann gilt jeder Wechsel
+ * dieses Tages (bzw. dieser Reihe) als ungeklärt, auch wenn die Reihe vorher keine deutsche Folge hatte (27.12.2026: „Kids on the Slope“ sprang am
+ * 29.08. mit allen zwölf). Eine neue Reihe oder Folge, die gleich deutsch ankommt, ist kein Wechsel und zählt.
  * Eine laufende Staffel (eine der betroffenen Folgen höchstens `ALT_AB_TAGEN` alt) behält ihren Termin als „Synchro offen“ (`offen`), sonst fällt
- * die Folge aus den Terminen (`entfaellt`). Ein geprüfter Fehlalarm kommt mit seiner Videokennung nach `freigegeben`.
+ * die Folge aus den Terminen (`entfaellt`). Stützt eine zweite Quelle oder eine Messung im Player den Ton, kommt die Videokennung nach `freigegeben`.
  *
  * Ohne Import aus `util.ts`: `adn-ausreisser.ts` wird von Prüfungen geladen, bevor sie `AK_ROOT` setzen; die Wurzel reicht der Aufrufer herein.
  */
@@ -28,8 +29,6 @@ interface Video {
 }
 
 export interface Wechsel {
-  /** Hatte die Reihe vor diesem Wechsel schon eine deutsche Folge? */
-  vorher: boolean
   /** Videokennung → Veröffentlichungstag laut ADN und ADN-Staffel. */
   folgen: Record<string, { am: string; staffel?: string }>
 }
@@ -59,11 +58,11 @@ const istAlt = (am: string, tag: string) => am < addDays(tag, -ALT_AB_TAGEN)
 
 const alteFolgen = (w: Wechsel, tag: string) => Object.values(w.folgen).filter((f) => istAlt(f.am, tag)).length
 
-/** Die Reihen eines Tages, deren Wechsel ein Sprung sind. */
-function sprungReihen(reihen: Record<string, Wechsel>, tag: string): Wechsel[] {
-  const alle = Object.values(reihen)
-  if (alle.reduce((n, w) => n + alteFolgen(w, tag), 0) >= AB_JE_TAG) return alle
-  return alle.filter((w) => w.vorher && alteFolgen(w, tag) >= AB_JE_REIHE)
+/** Die Reihen eines Tages (Serienkennung, Wechsel), deren Wechsel ein Sprung sind. */
+function sprungReihen(reihen: Record<string, Wechsel>, tag: string): [string, Wechsel][] {
+  const alle = Object.entries(reihen)
+  if (alle.reduce((n, [, w]) => n + alteFolgen(w, tag), 0) >= AB_JE_TAG) return alle
+  return alle.filter(([, w]) => alteFolgen(w, tag) >= AB_JE_REIHE)
 }
 
 /** Die ungeklärten Videos, getrennt nach „Termin fällt“ und „Termin bleibt, Synchro offen“. */
@@ -71,7 +70,7 @@ export function ungeklaerteFolgen(datei: UngeklaertDatei): Ungeklaert {
   const frei = new Set(datei.freigegeben ?? [])
   const aus: Ungeklaert = { entfaellt: new Set(), offen: new Set() }
   for (const [tag, reihen] of Object.entries(datei.tage)) {
-    for (const w of sprungReihen(reihen, tag)) {
+    for (const [, w] of sprungReihen(reihen, tag)) {
       const folgen = Object.entries(w.folgen).filter(([id]) => !frei.has(Number(id)))
       const laufend = new Set(folgen.filter(([, f]) => !istAlt(f.am, tag)).map(([, f]) => f.staffel))
       for (const [id, f] of folgen) (laufend.has(f.staffel) ? aus.offen : aus.entfaellt).add(Number(id))
@@ -82,6 +81,30 @@ export function ungeklaerteFolgen(datei: UngeklaertDatei): Ungeklaert {
 
 export function ladeUngeklaerteFolgen(wurzel: string): Ungeklaert {
   return ungeklaerteFolgen(ladeUngeklaertDatei(wurzel))
+}
+
+/** Alle ungeklärten Videos, gleich ob ihr Termin bleibt: Als Beleg für deutschen Ton zählt keines. */
+export function ungeklaerteKennungen(wurzel: string): Set<number> {
+  const { entfaellt, offen } = ladeUngeklaerteFolgen(wurzel)
+  return new Set([...entfaellt, ...offen])
+}
+
+export interface Sprung {
+  tag: string
+  staffeln: Set<string | undefined>
+}
+
+/** Serienkennung → ihre Sprünge mit den betroffenen ADN-Staffeln; ganz freigegebene Staffeln fehlen. */
+export function sprungJeReihe(datei: UngeklaertDatei): Map<string, Sprung[]> {
+  const frei = new Set(datei.freigegeben ?? [])
+  const aus = new Map<string, Sprung[]>()
+  for (const [tag, reihen] of Object.entries(datei.tage)) {
+    for (const [show, w] of sprungReihen(reihen, tag)) {
+      const staffeln = new Set(Object.entries(w.folgen).filter(([id]) => !frei.has(Number(id))).map(([, f]) => f.staffel))
+      if (staffeln.size) aus.set(show, [...(aus.get(show) ?? []), { tag, staffeln }])
+    }
+  }
+  return aus
 }
 
 /** Die Folgen der bisherigen Archivdatei; ohne lesbare Datei leer (dann gibt es nichts zu vergleichen). */
@@ -102,10 +125,7 @@ export function wechselAufVde(alt: readonly Video[], neu: readonly Video[], beka
   const ohne = new Set(alt.filter((v) => !deutsch(v)).map((v) => v.id))
   const gewechselt = neu.filter((v) => v.id !== undefined && ohne.has(v.id) && deutsch(v) && !bekanntDeutsch[String(v.id)])
   if (!gewechselt.length) return undefined
-  return {
-    vorher: alt.some(deutsch) || alt.some((v) => bekanntDeutsch[String(v.id)]),
-    folgen: Object.fromEntries(gewechselt.map((v) => [String(v.id), { am: (v.releaseDate ?? '').slice(0, 10), staffel: v.season ?? undefined }])),
-  }
+  return { folgen: Object.fromEntries(gewechselt.map((v) => [String(v.id), { am: (v.releaseDate ?? '').slice(0, 10), staffel: v.season ?? undefined }])) }
 }
 
 /** Nimmt die Wechsel einer Reihe in die Datei auf und gibt die dadurch neu ungeklärten Videos zurück (der Alarm der Wache). */
@@ -114,7 +134,7 @@ export function merkeWechsel(showId: number, wechsel: Wechsel, wurzel: string, t
   const bisher = ungeklaerteFolgen(datei)
   const reihen = (datei.tage[tag] ??= {})
   const da = reihen[String(showId)]
-  reihen[String(showId)] = da ? { vorher: da.vorher, folgen: { ...da.folgen, ...wechsel.folgen } } : wechsel
+  reihen[String(showId)] = da ? { ...da, folgen: { ...da.folgen, ...wechsel.folgen } } : wechsel
   writeFileSync(resolve(wurzel, UNGEKLAERT_DATEI), `${JSON.stringify({ hinweis: HINWEIS, ...datei }, null, 1)}\n`)
   const jetzt = ungeklaerteFolgen(datei)
   return [...jetzt.entfaellt, ...jetzt.offen].filter((id) => !bisher.entfaellt.has(id) && !bisher.offen.has(id))

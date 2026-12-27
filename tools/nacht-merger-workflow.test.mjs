@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 
 let fehler = 0
 let anzahl = 0
@@ -20,7 +21,7 @@ function pruefe(name, ok, info = '') {
 }
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
-const wf = parse(readFileSync(join(wurzel, '.github/workflows/nacht-merger.yml'), 'utf8'))
+const wf = workflowOhneZweitversuch(parse(readFileSync(join(wurzel, '.github/workflows/nacht-merger.yml'), 'utf8')))
 const job = wf.jobs.mergen
 const schritt = job.steps.find((s) => s.name === 'Freigegebene PRs mergen')
 

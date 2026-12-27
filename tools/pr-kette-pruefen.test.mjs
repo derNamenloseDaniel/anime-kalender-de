@@ -6,20 +6,24 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { pruefeKette } from './pr-kette-pruefen.mjs'
 import { CLI_VERSION } from './pr-kette-schnellweg.mjs'
 import { SOLL_WAECHTER, pruefeWaechter } from './pr-kette-waechter.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
-const lesen = () => parse(readFileSync(resolve(WURZEL, '.github/workflows/pr-pruefung.yml'), 'utf8'))
+const lesenRoh = () => parse(readFileSync(resolve(WURZEL, '.github/workflows/pr-pruefung.yml'), 'utf8'))
+/** Kette mit einem Checkout je Job; die Fälle zum zweiten Versuch stehen unten und nehmen `lesenRoh`. */
+const lesen = () => workflowOhneZweitversuch(lesenRoh())
 const aktionLesen = () => parse(readFileSync(resolve(WURZEL, '.github/actions/kette-einrichten/action.yml'), 'utf8'))
 const { scripts } = JSON.parse(readFileSync(resolve(WURZEL, 'package.json'), 'utf8'))
 
-assert.deepEqual(pruefeKette(lesen(), scripts, aktionLesen()), [], 'echte Kette muss grün sein')
+assert.deepEqual(pruefeKette(lesenRoh(), scripts, aktionLesen()), [], 'echte Kette muss grün sein')
+assert.deepEqual(pruefeKette(lesen(), scripts, aktionLesen()), [], 'ein Checkout je Job ist ebenso zulässig')
 
 /** Verfälschte Kopie der echten Kette; `aendere` bekommt das Dokument. */
-function fall(beschreibung, aendere, muster, aendereAktion = () => {}) {
-  const doc = lesen()
+function fall(beschreibung, aendere, muster, aendereAktion = () => {}, quelle = lesen) {
+  const doc = quelle()
   const aktion = aktionLesen()
   aendere(doc)
   aendereAktion(aktion)
@@ -101,6 +105,17 @@ fall('Sammeljob env verändert', (d) => { sammler(d).steps[1].env = { NEEDS: '[]
 fall('Checkout mit ref: main', (d) => { d.jobs.logik.steps[0].with = { ref: 'main' } }, /Checkout mit with/)
 fall('Checkout mit repository', (d) => { d.jobs.logik.steps[0].with = { repository: 'x/y' } }, /Checkout mit with/)
 fall('zweiter Checkout mit ref: main', (d) => { d.jobs.logik.steps.splice(2, 0, { uses: 'actions/checkout@v4', with: { ref: 'main' } }) }, /genau ein Checkout/)
+// Zweiter Versuch (27.12.2026, tools/checkout-zweitversuch.mjs): nur mit gleichem `with` und nur nach Fehlschlag des ersten, in jeder Jobform.
+const fallRoh = (name, aendere, muster) => fall(`zweiter Versuch: ${name}`, aendere, muster, undefined, lesenRoh)
+fallRoh('ref: main am zweiten Checkout', (d) => { d.jobs.logik.steps[2].with = { ref: 'main' } }, /Teiljob "logik": genau ein Checkout/)
+fallRoh('läuft auch nach Erfolg', (d) => { delete d.jobs.logik.steps[2].if }, /Teiljob "logik": genau ein Checkout/)
+fallRoh('Räumschritt tut etwas anderes', (d) => { d.jobs.logik.steps[1].run += 'git config --global x y\n' }, /Teiljob "logik": run ist nicht exakt/)
+fallRoh('nur der erste, der scheitern darf', (d) => { d.jobs.logik.steps.splice(1, 2) }, /Teiljob "logik": Schlüssel "continue-on-error"/)
+fallRoh('Umfang: ref am zweiten Checkout', (d) => { d.jobs.scope.steps[2].with.ref = 'main' }, /Job "scope" .* weicht von der Sollfassung/)
+fallRoh('Datenbau: Token bleibt beim zweiten Checkout liegen', (d) => { d.jobs.datenbau.steps[2].with['persist-credentials'] = true }, /Job "datenbau" .* weicht von der Sollfassung/)
+fallRoh('Aussehen: ref am zweiten Checkout', (d) => { d.jobs.aussehen.steps[2].with.ref = 'main' }, /Job "aussehen": Schritte weichen/)
+fallRoh('Aussehen-Bau: andere Tiefe', (d) => { d.jobs['aussehen-bau'].steps[2].with['fetch-depth'] = 1 }, /Job "aussehen-bau" fehlt oder weicht/)
+fallRoh('Sammeljob: ref am zweiten Checkout', (d) => { sammler(d).steps[2].with.ref = 'main' }, /Sammeljob: genau zwei Schritte/)
 fall('kette-einrichten mit fremdem with', (d) => { d.jobs.logik.steps[1].with = { playwright: 'true', x: 1 } }, /erlaubt nur with playwright/)
 fall('with an run-Schritt', (d) => { d.jobs.typen.steps.at(-1).with = { ref: 'main' } }, /with an einem run-Schritt/)
 fall('Checkout nicht mehr erster Schritt', (d) => { d.jobs.logik.steps.reverse() }, /erster Schritt ist nicht/)

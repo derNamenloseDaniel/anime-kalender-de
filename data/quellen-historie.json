@@ -11791,11 +11791,17 @@
   ],
   "auto-177476-netflix": [
     {
+      "url": "https://www.netflix.com/title/82030192",
+      "name": "netflix.com",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-22",
-      "sagt": "2027-01-01",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "sagt": "2027-01-01"
     }
   ],
   "auto-197619-netflix": [
@@ -12996,6 +13002,22 @@
       "gesehenAm": "2026-12-27",
       "stand": "aktuell"
     },
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "pokemon-horizonte-super-rtl-2027-01-02": [
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "pokemon-horizonte-toggo-plus-2027-01-02": [
     {
       "url": "https://www.anime2you.de/news/1088255/",
       "name": "anime2you.de",

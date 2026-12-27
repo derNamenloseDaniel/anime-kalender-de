@@ -142,8 +142,9 @@ function grundZeigen(knopf, gruende) {
 console.log('SPA-Wechsel: Klick')
 const handler = klickHandlerText(quelle)
 
-async function klicken({ eintragTitel, listenKey, seitenTitelWert, verlassen, seitenKennung = A, geladen = 2, wechselt = false, unbekannt = false, tot = false }) {
+async function klicken({ eintragTitel, listenKey, seitenTitelWert, verlassen, seitenKennung = A, geladen = 2, wechselt = false, unbekannt = false, tot = false, knopfVorher = '' }) {
   const knopf = knopfNeu()
+  if (knopfVorher) knopf.textContent = knopfVorher
   if (wechselt) knopf.dataset.wechselt = 'true'
   if (tot) knopf.dataset.tot = 'true'
   const gruende = []
@@ -213,6 +214,12 @@ async function haupt() {
   /* A2: Auf einer unbekannten Seite geht „nicht abrufbar" ohne gelesene Folge nie als „weg" raus; der Prüflisten-Eintrag darf es weiter. */
   const unbekanntTot = await klicken({ eintragTitel: null, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, unbekannt: true, geladen: 0, tot: true })
   pruefe('unbekannte Seite, nicht abrufbar, keine Folge: nichts gesendet, Grund am Knopf', unbekanntTot.gesendet.length === 0 && unbekanntTot.knopfText === '⚠ keine Folge gelesen', unbekanntTot)
+  /* Die Staffelseite zeigt die Regionssperre: nichts geht raus, der Grund nennt sie (Naruto Shippuden, 27.12.2026). */
+  const unbekanntRegion = await klicken({ eintragTitel: null, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, unbekannt: true, geladen: 0, tot: true, knopfVorher: '✕ in dieser Region nicht mehr verfügbar — melden' })
+  pruefe('unbekannte Seite, in der Region gesperrt: nichts gesendet, Grund „in dieser Region gesperrt“', unbekanntRegion.gesendet.length === 0 && unbekanntRegion.knopfText === '⚠ in dieser Region gesperrt', unbekanntRegion)
+  /* Endet ein Lauf, muss die Zeile unter „übersprungen“ landen; derselbe Wortlaut entscheidet dort (`akPrimeEndeDaten`). */
+  const unbekanntWeg = await klicken({ eintragTitel: null, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, unbekannt: true, geladen: 0, tot: true, knopfVorher: '✕ derzeit nicht verfügbar — melden' })
+  pruefe('Kontrolle: anderer toter Knopf behält „keine Folge gelesen“', unbekanntWeg.gesendet.length === 0 && unbekanntWeg.knopfText === '⚠ keine Folge gelesen', unbekanntWeg)
   const bekanntTot = await klicken({ eintragTitel: TITEL_A, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, geladen: 0, tot: true })
   pruefe('Kontrolle: Eintrag der Prüfliste, nicht abrufbar: „weg" geht weiter raus', bekanntTot.gesendet.length === 1 && bekanntTot.gesendet[0].includes('"nein"'), bekanntTot.gesendet[0]?.slice(0, 300))
   if (fehler.length) {

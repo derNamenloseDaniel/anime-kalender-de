@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { PT } from '../lib/patchnotes-texte.ts'
 import { ladePatchnotes, leseGesehen, merkeGesehen } from '../lib/patchnotes.ts'
 import { nachNeuladen } from '../lib/neu-laden.ts'
+import { useVerlaufEintrag } from '../lib/use-verlauf-eintrag.ts'
 import PatchnotesDialog from './PatchnotesDialog.tsx'
 
 /**
@@ -33,13 +34,15 @@ export function PatchnotesKnopf({ stand }: { stand?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- nur beim ersten Zeichnen
   }, [stand])
 
-  if (!stand) return null
-  const neu = gesehen !== stand
-
   const beiZu = () => {
     setOffen(false)
     knopf.current?.focus()
   }
+  /* „Zurück“ schließt den Dialog. */
+  useVerlaufEintrag(offen, beiZu, true)
+
+  if (!stand) return null
+  const neu = gesehen !== stand
 
   return (
     <>

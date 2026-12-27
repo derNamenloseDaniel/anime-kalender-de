@@ -6,8 +6,10 @@
  *  1. Die Secrets DATEN_APP_ID/KEY stehen nur als genauer Wert im `with` eines Schritts `actions/create-github-app-token@v3` (Job aus TOKEN_JOBS)
  *     oder der Aktion `einreichen`; kein `secrets: inherit`, kein `toJSON(secrets)`, kein `secrets[…]`.
  *  2. In einem Token-Job gibt genau ein Schritt das Token weiter (jede Nennung von `steps.<id>` zählt, auch in Job-Outputs), in fester Form je Art.
+ *     Ein Checkout und sein zweiter Versuch zählen als einer, aber nur in der Form aus tools/checkout-zweitversuch.mjs.
  *  3. In der Aktion `einreichen` sieht nur der Schritt `pr` das Token, und er ruft genau `tools/quellen-pr.sh`; keine andere Aktion holt ein App-Token.
  */
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { GIT_FRIST, VOLL_FRIST } from './git-frist.mjs'
 
 const APP_SCHRITT = 'actions/create-github-app-token@v3'
@@ -187,7 +189,7 @@ export function pruefeAppToken({ workflows, aktionen }) {
   return [
     ...Object.entries(workflows).flatMap(([datei, doc]) => [
       ...pruefeSecrets(datei, doc),
-      ...pruefeTokenJobs(datei, doc),
+      ...pruefeTokenJobs(datei, workflowOhneZweitversuch(doc)),
       ...Object.entries(doc.jobs ?? {}).flatMap(([job, j]) => pruefeRechte(`${datei}: Job ${job}`, j.steps ?? [])),
     ]),
     ...pruefeAktionen(aktionen),

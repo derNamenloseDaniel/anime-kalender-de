@@ -26,6 +26,7 @@ import { OHNE_BEFUND } from './oder-true-ausnahmen.mjs'
 import { pruefe as pruefeOderTrue, sammleFunde, zaehleArten } from './oder-true-wache.mjs'
 import { AUSNAHMEN as COE_AUSNAHMEN, pruefeContinueOnError } from './coe-pruefschritt-wache.mjs'
 import { pruefeGitFrist } from './git-frist.mjs'
+import { pruefeZweitversuch } from './checkout-zweitversuch.mjs'
 import { AUSNAHMEN as MELDUNG_AUSNAHMEN, pruefeMeldung } from './coe-meldung-wache.mjs'
 
 const DIR = resolve(process.cwd(), '.github/workflows')
@@ -615,6 +616,11 @@ const gitFrist = pruefeGitFrist(process.cwd())
 gitFrist.meldungen.forEach((meldung) => console.error(meldung))
 fehler += gitFrist.meldungen.length
 console.log(`✓ git-frist: ${gitFrist.geprueft} Workflows mit Checkout geprüft`)
+
+const zweitversuch = pruefeZweitversuch(process.cwd())
+zweitversuch.meldungen.forEach((meldung) => console.error(meldung))
+fehler += zweitversuch.meldungen.length
+console.log(`✓ checkout-zweitversuch: ${zweitversuch.ganze} Checkouts mit zweitem Versuch`)
 
 if (fehler) {
   console.error(`\n${fehler} Problem(e) in den Workflow-Dateien.`)

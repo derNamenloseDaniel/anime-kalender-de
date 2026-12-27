@@ -3,7 +3,9 @@
  * Staffel gefunden haben, und das Abhaken danach. **Abgehakt wird nur, was angekommen ist** (26.08.2026), hier je Meldung statt je Gruppe.
  */
 import type { CartoonStaffel } from '../../shared/cartoon-staffeln-typ.ts'
+import { ohneTote } from './cartoon-aufnahme.ts'
 import { cartoonJeStaffel, passenderSchnitt, type CartoonTitel, type JeStaffel } from './cartoon-je-staffel.ts'
+import type { CartoonEintrag } from './cartoons.ts'
 import { versatzUnbekannt, type DisneyStaffel } from './disney-gesamtnummer.ts'
 import type { Staffeleintrag } from './folgenbereiche.ts'
 import { liegenGeblieben, type OhneZuordnung } from './meldungen-liste.ts'
@@ -28,7 +30,7 @@ interface Seite {
 }
 
 /** TMDBs Staffeln eines Cartoons; sie stehen nur in `data/cartoons.json`. */
-const tmdbStaffeln = (id: number): CartoonStaffel[] | undefined => readJson<Record<string, { staffeln?: CartoonStaffel[] }>>('data/cartoons.json', {})[id]?.staffeln
+const tmdbStaffeln = (id: number): CartoonStaffel[] | undefined => ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))[id]?.staffeln
 
 /** Nur Disney+ zählt je Staffel neu und meldet dabei eine Liste, in der die Größe fehlen kann. */
 export function ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln = [] }: Seite): GruppeJeStaffel {

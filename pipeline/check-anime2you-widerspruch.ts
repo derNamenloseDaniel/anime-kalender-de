@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import type { Title } from '../shared/types.ts'
 import { termineAusClaude } from './bau/claude-termine.ts'
 import { mitWiderspruechen, type GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
+import { hatSendezeit, sendungsSchluessel, widersprechende } from './lib/anime2you-widerspruch.ts'
 import { ROOT, type readJson } from './lib/util.ts'
 
 let verletzt = 0
@@ -108,6 +109,12 @@ const NAME = 'sender „ProSieben MAXX“ steht nur im Artikeltext, nicht im Zit
 gleich('eine überholte fällt weg, die übrigen bleiben', mitWiderspruechen([zeile('900001', '07:30', { warnungen: [NAME, ALT] })])[0]!.warnungen, [NAME])
 const echt = mitWiderspruechen([zeile('900001', '18:25', { warnungen: [ALT, NAME] }), zeile('900002', '18:30')])
 gleich('eine echte steht einmal mit Uhrzeit und Artikel, auch nach dem zweiten Lauf', [echt[0]!.warnungen, mitWiderspruechen(echt)[0]!.warnungen], Array(2).fill([NAME, 'Uhrzeit widerspricht 18:30 (Artikel 900002) – gegenlesen']))
+
+console.log('\nBausteine')
+const prosieben = zeile('900001', '18:25')
+gleich('sendungsSchluessel: Titel, Weg und Sender ohne Schreibweise', [sendungsSchluessel(prosieben), sendungsSchluessel(prime('900001', '18:25'))], ['kikiskleinerlieferservice|tv|prosiebenmaxx', 'kikiskleinerlieferservice|primevideo|'])
+gleich('hatSendezeit: nur Zeilen mit Uhrzeit, keine Disc, keine Aktion', [prosieben, zeile('900001', null), stream('900001', '16:00', { plattform: 'disc' }), stream('900001', '23:59', { art: 'aktion' })].map(hatSendezeit), [true, false, false, false])
+gleich('widersprechende: genau die Zeilen mit anderer Uhrzeit am selben Tag', widersprechende(prosieben, [prosieben, zeile('900002', '18:25'), zeile('900003', '18:30'), zeile('900004', '18:35', { datum: '2027-01-01' })]).map((w) => w.artikelId), ['900003'])
 
 console.log('\nBau')
 const film = { id: 900512, titleDe: 'Kikis kleiner Lieferservice', format: 'MOVIE', jpYear: 1989 } as Title

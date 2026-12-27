@@ -1,5 +1,6 @@
-import '../lib/i18n-spaet.ts' // Texte der nachgeladenen Ansichten
-import { useMemo, useRef, useState } from 'react'
+import '../lib/i18n-spaet-news.ts' // Texte dieser Ansicht
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useKachelBilderFrei } from '../lib/use-kachel-bilder.ts'
 import { useUeberlaeuft } from '../lib/use-ueberlaeuft.ts'
 import { NEWS_TAGE } from '@shared/news-fenster.ts'
 import { type NewsArt } from '@shared/types.ts'
@@ -13,6 +14,7 @@ import { kinoFilme } from '../lib/kino-filme.ts'
 import { PatchnotesKnopf } from './PatchnotesKnopf.tsx'
 import { AELTERE_SCHRITT_TAGE } from '../lib/news-gruppen.ts'
 import { NewsFilterKnoepfe } from './news-eintrag.tsx'
+import { NewsBilderFrei } from './news-kachel.tsx'
 import { NewsTag } from './news-tag.tsx'
 import { useNewsListe } from '../lib/use-news-liste.ts'
 import { useNewsMeldungen } from '../lib/use-news-meldungen.ts'
@@ -27,18 +29,28 @@ import { Ladeplatz } from './Ladeplatz.tsx'
  *
  * Quelle sind die Kino-Releases des Datensatzes. Laufende stehen vorn, dann die
  * kommenden nach Starttermin. Eine Karte öffnet das Detail-Panel.
+ *
+ * Zuerst lädt das vorderste Cover (am Handy das größte Bild der Seite), danach die übrigen und die Bilder der Liste (`beiFrei`): Sonst teilen sich
+ * rund siebzig Bilder die Leitung.
  */
 export function KinoKarussell({
   data,
   oeffne,
+  beiFrei,
 }: {
   data: Dataset
   oeffne: (titelId: number) => void
+  beiFrei?: () => void
 }): React.JSX.Element | null {
   const { t } = useLang()
   const leiste = useRef<HTMLUListElement>(null); const ueberlaeuft = useUeberlaeuft(leiste, data)
   const heute = todayIso()
   const filme = useMemo(() => kinoFilme(data, heute), [data, heute])
+  const frei = useKachelBilderFrei(leiste, true)
+  const erstes = filme.find((f) => data.titleById.get(f.titelId)?.coverImage)
+  useEffect(() => {
+    if (frei || !erstes) beiFrei?.()
+  }, [frei, erstes, beiFrei])
 
   if (!filme.length) return null
 
@@ -76,7 +88,7 @@ export function KinoKarussell({
       </div>
       <ul ref={leiste} data-kino="" className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
         {filme.map((f) => (
-          <KinoKarte key={f.titelId} film={f} data={data} heute={heute} oeffne={oeffne} kurz={kurz} t={t} />
+          <KinoKarte key={f.titelId} film={f} data={data} heute={heute} bild={f === erstes ? 'zuerst' : frei ? 'frei' : 'wartet'} oeffne={oeffne} kurz={kurz} t={t} />
         ))}
       </ul>
     </div>
@@ -130,8 +142,10 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
   const [aeltereTage, setAeltereTage] = useState(0)
   const [gleichOffen, setGleichOffen] = useState<Set<string>>(new Set())
   const grenze = addDays(todayIso(), -NEWS_TAGE - aeltereTage)
+  const [bilderFrei, setBilderFrei] = useState(false)
+  const beiFrei = useCallback(() => setBilderFrei(true), [])
 
-  const meldungen = useNewsMeldungen()
+  const meldungen = useNewsMeldungen(data, aeltereTage > 0)
   const { verlaeufe, jeArt, tage, aeltereGibtEs } = useNewsListe(data, meldungen, grenze, filter)
   const { offen, umschalten } = useNewsAufklappen(oeffne)
 
@@ -148,7 +162,7 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
         </Tooltip>
       </div>
       <PatchnotesKnopf stand={data.meta.patchnotesStand} />
-      <KinoKarussell data={data} oeffne={oeffne} />
+      <KinoKarussell data={data} oeffne={oeffne} beiFrei={beiFrei} />
 
       {/* Filterleiste: nur Arten, die wirklich vorkommen (ein leerer Filter ist eine Sackgasse). py-2.5 fängt die 44-px-Trefferfläche (.ak-tz::after) ein, sonst scrollt die Leiste senkrecht; auf dem Handy eine rollbare Reihe statt vier Zeilen Chips. */}
       {meldungen && meldungen.length > 0 && (
@@ -160,19 +174,21 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
       {!meldungen && <Ladeplatz />}
       {meldungen && !tage.length && <p className="text-sm text-ak-leise">{t('news.leer')}</p>}
 
-      {tage.map(([tag, alle]) => (
-        <NewsTag
-          key={tag}
-          tag={tag}
-          alle={alle}
-          offen={offen}
-          gleichOffen={gleichOffen.has(tag)}
-          schalteGleich={() => setGleichOffen((alt) => { const neu = new Set(alt); if (!neu.delete(tag)) neu.add(tag); return neu })}
-          umschalten={umschalten}
-          oeffne={oeffne}
-          verlaeufe={verlaeufe}
-        />
-      ))}
+      <NewsBilderFrei value={bilderFrei}>
+        {tage.map(([tag, alle]) => (
+          <NewsTag
+            key={tag}
+            tag={tag}
+            alle={alle}
+            offen={offen}
+            gleichOffen={gleichOffen.has(tag)}
+            schalteGleich={() => setGleichOffen((alt) => { const neu = new Set(alt); if (!neu.delete(tag)) neu.add(tag); return neu })}
+            umschalten={umschalten}
+            oeffne={oeffne}
+            verlaeufe={verlaeufe}
+          />
+        ))}
+      </NewsBilderFrei>
 
       {aeltereGibtEs && (
         <button

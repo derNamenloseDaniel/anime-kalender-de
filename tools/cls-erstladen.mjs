@@ -39,7 +39,7 @@ export const DATEIEN_JE_ROUTE = {
   '#/news': [...KERN_DATEIEN, 'news.json', 'NewsView.js'],
   '#/saison': [...KERN_DATEIEN, 'SaisonView.js'],
   '#/verpasst': [...KERN_DATEIEN, 'VerpasstLeer.js'],
-  '#/entdecken': [...KERN_DATEIEN, 'empfehlung.json', 'titles.json', 'EmpfehlungView.js'],
+  '#/entdecken': [...KERN_DATEIEN, 'empfehlung.json', 'titles.json', 'EmpfehlungView.js', 'Schritte.js'],
   '#/abo': SEITEN_DATEIEN,
   '#/newsletter': SEITEN_DATEIEN,
   '#/quellen': SEITEN_DATEIEN,
@@ -175,11 +175,12 @@ export async function erstladenMessen({ dist, profil, routen = ROUTEN, uhr = nul
  */
 export const LADEFAELLE = [
   { name: 'Datenbank lädt', route: '#/datenbank?sort=titel', datei: /datenbank-kacheln\.json/, verhalten: 'haengen', warteMs: 1500, erwartet: 'ladend', hinweis: 0 },
-  { name: 'News lädt', route: '#/news', datei: /news\.json/, verhalten: 'haengen', warteMs: 1500, erwartet: 'ladend', hinweis: 1 },
+  /* „News“ öffnet mit den Meldungen ihrer Kopfdatei; der Platzhalter steht nur, wenn auch die hängt und der volle Weg nach 4 s (`DB_KOPF_FRIST_MS`) auf `news.json` wartet. */
+  { name: 'News lädt', route: '#/news', datei: /news(-kopf)?\.json/, verhalten: 'haengen', warteMs: 1500, erwartet: 'ladend', hinweis: 1 },
   { name: 'Saison lädt', route: '#/saison', datei: /saison\.json/, verhalten: 'haengen', warteMs: 1500, erwartet: 'ladend', hinweis: 1 },
   { name: 'Datenbank-Paket lädt', route: '#/datenbank', datei: /DatenbankBereich-.*\.js/, verhalten: 'verzoegern', ms: 2500, warteMs: 1200, erwartet: 'ladend', hinweis: 1 },
   { name: 'Seiten-Paket lädt', route: '#/quellen', datei: /SeitenAnsicht-.*\.js/, verhalten: 'verzoegern', ms: 2500, warteMs: 1200, erwartet: 'ladend', hinweis: 1 },
-  { name: 'News abgewiesen', route: '#/news', datei: /news\.json/, verhalten: 'abweisen', warteMs: 6500, erwartet: 'frei' },
+  { name: 'News abgewiesen', route: '#/news', datei: /news(-kopf)?\.json/, verhalten: 'abweisen', warteMs: 6500, erwartet: 'frei' },
   { name: 'Saison abgewiesen', route: '#/saison', datei: /saison\.json/, verhalten: 'abweisen', warteMs: 6500, erwartet: 'frei' },
   { name: 'Datenbank hängt', route: '#/datenbank?sort=titel', datei: /datenbank-kacheln\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   { name: 'Datenbank-Vollbestand hängt', route: '#/datenbank', datei: /titles\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
@@ -188,7 +189,7 @@ export const LADEFAELLE = [
   { name: 'Datenbank-Kopf hängt', route: '#/datenbank', datei: /datenbank-kopf\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei', ohnePlatz: true },
   /* Der Reiter „Jetzt“ startet aus der Kopfdatei der Saison (N-750); hängt sie, startet nach 4 s der volle Weg (`DB_KOPF_FRIST_MS`), die Karten stehen und der Fuß ist da. Wie bei der Datenbank-Kopfdatei: bis dahin kein Platzhalter, `ohnePlatz` (N-781). */
   { name: 'Saison-Kopf hängt', route: '#/saison', datei: /saison-kopf\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei', ohnePlatz: true },
-  { name: 'News hängt', route: '#/news', datei: /news\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
+  { name: 'News hängt', route: '#/news', datei: /news(-kopf)?\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   { name: 'Saison hängt', route: '#/saison', datei: /saison\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
 ]
 

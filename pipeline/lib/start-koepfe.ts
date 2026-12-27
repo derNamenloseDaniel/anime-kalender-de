@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { baueEntdeckenKopf, baueNewsKopf, START_KOEPFE, type KopfAnsicht, type StartKopf } from '../../shared/start-koepfe.ts'
 
 const QUELLEN: Record<KopfAnsicht, { dateien: string[]; baue: (...d: never[]) => StartKopf }> = {
-  news: { dateien: ['titles-core', 'releases', 'news'], baue: baueNewsKopf },
+  news: { dateien: ['titles-core', 'releases', 'news', 'meta'], baue: baueNewsKopf },
   entdecken: { dateien: ['titles-core', 'titles', 'empfehlung'], baue: baueEntdeckenKopf },
 }
 

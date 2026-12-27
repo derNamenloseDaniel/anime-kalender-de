@@ -5,6 +5,7 @@
  * 3. „Verpasst?“ ohne Favoriten sieht aus wie bisher; mit Favoriten sagt die Ansicht nie „nichts verpasst“, solange die Termine fehlen.
  * 4. „Entdecken“: Die Einleitung steht vor dem Pool, bleibt beim Nachladen derselbe Knoten, und ein frühes „Los“ geht nicht verloren.
  * 5. Ein vorab geladenes Paket zeichnet ohne Platzhalter.
+ * 6. „News“: Die Meldungen der Kopfdatei stehen sofort, alle übrigen kommen mit dem vollen Datensatz oder auf „Ältere“; zuerst lädt nur das vorderste Kinocover.
  * Schnitt und Vorladen prüft `check-ansicht-start.ts`. Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-ansicht-start-anzeige.ts`.
  */
 import { spawnSync } from 'node:child_process'
@@ -44,13 +45,17 @@ const titel = (id: number) => ({ id, slug: String(id), titleDe: `Titel ${id}`, f
 const EINSTIEGE = Array.from({ length: 48 }, (_, i) => ({ id: 900100 + i, n: `T ${900100 + i}`, f: 'TV', y: 2000 + (i % 20), e: 12, g: [i % 4], k: [i % 4], fsk: 12, v: 70, p: [['netflix']], duell: true }))
 const MOSAIK = EINSTIEGE.filter((_, i) => i % 2 === 0).map((k) => k.id)
 const META = { generatedAt: '2026-12-26T03:00:00Z', genres: ['Action'], keywords: [], titleCount: 7, releaseCount: 1, eventCount: 1, attribution: [], platforms: [] }
+/** Zwei Meldungen im Fenster von 14 Tagen, eine davor; die erste mit Cover von TMDB, die zweite mit gekürzter AniList-Adresse. */
+const MELDUNGEN = [['2026-12-26', 900011, 'https://image.tmdb.org/t/p/w500/m1.jpg'], ['2026-12-20', 900012, 'medium/m2.jpg'], ['2026-11-02', 900013, 'https://image.tmdb.org/t/p/w500/m3.jpg']].map(([am, titelId, cover]) => ({ am, titelId, cover, titel: `Titel ${titelId}`, slug: String(titelId), meldungen: [{ art: 'neu', platform: 'netflix' }] }))
+const spielt = (titleId: number, firstEpisodeDate: string) => ({ slug: `k${titleId}`, titleId, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate } })
 const DATEIEN: Record<string, unknown> = {
   'meta.json': META,
   'titles-core.json': [titel(900001)],
   'releases.json': [],
   'events.json': [{ id: 'e1', releaseSlug: 'r1', titleId: 900001, date: '2026-12-20', platform: 'crunchyroll', releaseType: 'weekly', name: 'Titel 900001', episode: 3 }],
   'titles.json': EINSTIEGE.map((k) => titel(k.id)),
-  'news-kopf.json': { titles: [titel(900001)], releases: [{ slug: 'k', titleId: 900001, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate: '2026-12-20' } }] },
+  'news.json': MELDUNGEN,
+  'news-kopf.json': { news: MELDUNGEN.slice(0, 2), titles: [titel(900001)], releases: [{ slug: 'k', titleId: 900001, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate: '2026-12-20' } }] },
   'entdecken-kopf.json': { titles: MOSAIK.map(titel), releases: [] },
   'saison-kopf.json': { stand: HEUTE, saison: { jahr: 2026, saison: 'FALL' }, titles: [], releases: [] },
   'empfehlung.json': { pool: 48, genres: ['Action', 'Comedy', 'Drama', 'Sport'], keywords: ['a', 'b', 'c', 'd'], einstiege: EINSTIEGE, reihe: {} },
@@ -242,6 +247,67 @@ console.log('\n„Verpasst?“')
   pruefe('mit Favoriten ohne Verpasstes: der Satz wie bisher', zeige(voll, [900077]).includes('<p class="mt-6') && !zeige(voll, [900077]).includes('data-ladeplatz'))
 }
 
+console.log('\n„News“')
+{
+  const { NewsView } = await import('../web/src/components/NewsView.tsx')
+  Object.assign(globalThis, { ResizeObserver: class { observe() {} unobserve() {} disconnect() {} } })
+  const FILME = [titel(900001), titel(900002), titel(900003)]
+  const KINO = [spielt(900001, '2026-12-20'), spielt(900002, '2026-12-28'), spielt(900003, '2027-01-04')]
+  const voll = () => baueDataset(FILME as never, KINO as never, [], META as never)
+  const ausschnitt = (mehr: object = {}) => ({ ...voll(), teil: true as const, news: structuredClone(MELDUNGEN.slice(0, 2)) as never, ...mehr })
+  const bilder = () => dom.wurzel.finde((k) => k.tagName === 'IMG').map((b) => (b.getAttribute('src') ?? '').split('/').pop())
+  const steht = (id: number) => dom.wurzel.textContent.includes(`Titel ${id}`)
+  const zeichne = async (data: Dataset, nachher: (neu: (d: Dataset) => Promise<void>) => Promise<void>) => {
+    gefragt = []
+    takte = []
+    const wurzel = createRoot(dom.wurzel as never)
+    const neu = async (d: Dataset) => { await act(async () => wurzel.render(h(NewsView, { data: d, oeffne() {} }))); await runde() }
+    await neu(data)
+    await nachher(neu)
+    await act(async () => wurzel.unmount())
+  }
+  const aeltere = () => dom.wurzel.finde((k) => k.tagName === 'BUTTON' && k.textContent.includes('Ältere')).at(0) as MiniKnoten | undefined
+  /* Zuerst der Ausfall: `loadNews` merkt sich nur eine gelungene Antwort. */
+  fehlt = 'news.json'
+  const warnung = console.warn
+  console.warn = () => {}
+  await zeichne(ausschnitt(), async (neu) => {
+    await neu(voll())
+    await bis(() => gefragt.includes('news.json'))
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)) })
+    pruefe('scheitert news.json, bleiben die Meldungen der Kopfdatei stehen', gefragt.includes('news.json') && steht(900011) && steht(900012), dom.wurzel.textContent.slice(0, 200))
+  })
+  await zeichne(ausschnitt({ news: structuredClone(MELDUNGEN) as never }), async () => {
+    const vorher = [...gefragt]
+    for (let i = 0; i < 4; i++) await act(async () => klicke(dom.wurzel, aeltere() ?? dom.wurzel))
+    await bis(() => gefragt.includes('news.json'))
+    pruefe('„Ältere“ holt news.json, auch ohne den vollen Datensatz, und zeigt, was schon da ist', vorher.length === 0 && gefragt.includes('news.json') && steht(900013), [vorher, gefragt])
+  })
+  console.warn = warnung
+  fehlt = ''
+  await zeichne(ausschnitt(), async (neu) => {
+    pruefe('die Meldungen der Kopfdatei stehen im ersten Bild, news.json ist nicht angefragt', steht(900011) && steht(900012) && gefragt.length === 0, gefragt)
+    pruefe('zuerst lädt nur das vorderste Kinocover', bilder().join() === '900001.jpg', bilder())
+    const erstes = dom.wurzel.finde((k) => k.tagName === 'IMG')[0]!
+    pruefe('… mit hohem Vorrang, ohne `lazy` und mit dem Merkmal', (erstes.getAttribute('fetchpriority') ?? erstes.getAttribute('fetchPriority')) === 'high' && erstes.getAttribute('loading') === null && erstes.getAttribute('data-kachel-bild') === '')
+    await bilderFertig()
+    pruefe('fertig geladen, aber noch nicht gezeichnet: die übrigen warten eine Prüfung länger', bilder().length === 1, bilder())
+    await bilderFertig()
+    pruefe('danach die übrigen Filme und die Bilder der Liste, alle `lazy`', bilder().join() === '900001.jpg,900002.jpg,900003.jpg,m1.jpg,m2.jpg' && dom.wurzel.finde((k) => k.tagName === 'IMG').slice(1).every((k) => k.getAttribute('loading') === 'lazy' && k.getAttribute('data-kachel-bild') === null), bilder())
+    const zeile = dom.wurzel.finde((k) => k.tagName === 'IMG').at(-1)
+    await neu(voll())
+    await bis(() => aeltere() !== undefined)
+    pruefe('mit dem vollen Datensatz kommen alle Meldungen; was schon stand, bleibt derselbe Knoten', gefragt.join() === 'news.json' && aeltere() !== undefined && !steht(900013) && dom.wurzel.finde((k) => k.tagName === 'IMG').at(-1) === zeile, gefragt)
+  })
+  await zeichne({ ...baueDataset([titel(900001)].map((t) => ({ ...t, coverImage: undefined })) as never, KINO.slice(0, 1) as never, [], META as never), teil: true as const, news: structuredClone(MELDUNGEN.slice(0, 2)) as never }, async () => {
+    pruefe('ohne ein Kinocover warten die Bilder der Liste auf nichts', bilder().join() === 'm1.jpg,m2.jpg', bilder())
+  })
+  await zeichne({ ...voll(), teil: true as const }, async () => {
+    await bis(() => steht(900011))
+    pruefe('trägt die Kopfdatei keine Meldungen (alter Stand), kommen sie aus news.json', steht(900011) && steht(900012), dom.wurzel.textContent.slice(0, 120))
+  })
+}
+
 console.log('\n„Entdecken“')
 {
   const ausschnitt = { ...baueDataset(MOSAIK.map(titel) as never, [], [], META as never), teil: true as const }
@@ -262,8 +328,11 @@ console.log('\n„Entdecken“')
   wahlen.clear()
   await zeichne(async (wurzel) => {
     const zuerst = knopf()
-    pruefe('die Einleitung steht vor dem Pool, nichts ist angefragt', zuerst !== undefined && gefragt.length === 0, [gefragt, dom.wurzel.textContent.slice(0, 80)])
+    pruefe('die Einleitung steht vor dem Pool, nichts ist angefragt, auch nicht das Paket der Schritte', zuerst !== undefined && gefragt.length === 0 && !geladen('empfehlung/Duell.tsx'), [gefragt, dom.wurzel.textContent.slice(0, 80)])
     pruefe('zuerst laden nur die zwei Cover, die am Handy ganz im Bild stehen', bilder().filter(Boolean).join() === `${MOSAIK[6]},${MOSAIK[7]}` && bilder().length === 24, bilder())
+    await bilderFertig()
+    await runde()
+    pruefe('fertig geladen, aber noch nicht gezeichnet: die übrigen warten eine Prüfung länger', bilder().filter(Boolean).length === 2, bilder())
     await bilderFertig()
     await runde()
     pruefe('danach kommt der Pool, der Titelbestand noch nicht', gefragt.join() === 'empfehlung.json', gefragt)
@@ -285,8 +354,8 @@ console.log('\n„Entdecken“')
     await act(async () => klicke(dom.wurzel, knopf()!))
     pruefe('„Los“ vor dem Pool: der Ladehinweis statt der Einleitung', knopf() === undefined && dom.wurzel.textContent.includes('werden vorbereitet'), dom.wurzel.textContent.slice(0, 80))
     await bilderFertig()
-    await runde()
-    pruefe('… und das erste Duell beginnt, sobald er da ist', dom.wurzel.finde((k) => k.getAttribute('data-schritt') !== null).length === 1, dom.wurzel.textContent.slice(0, 80))
+    await bis(() => dom.wurzel.finde((k) => k.getAttribute('data-schritt') !== null).length > 0)
+    pruefe('… und das erste Duell beginnt, sobald er und das Paket der Schritte da sind', dom.wurzel.finde((k) => k.getAttribute('data-schritt') !== null).length === 1, dom.wurzel.textContent.slice(0, 80))
   }, ausschnitt)
   await zeichne(async () => {
     await runde()

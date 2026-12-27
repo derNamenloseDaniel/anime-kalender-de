@@ -113,6 +113,18 @@ console.log('\nbeobachteFruehBilder: prüft im Takt, ruft einmal `frei`, räumt 
   jetzt += 1
   takt?.()
   pruefe('ohne Raster, 3000 ms: frei durch die Frist', frei === 1 && gestoppt.length === 1, [frei, gestoppt])
+  /* `gezeichnet`: fertig geladen ist noch nicht zu sehen; frei erst eine Prüfung später. */
+  frei = 0
+  gestoppt.length = 0
+  beobachteFruehBilder(() => ({ querySelectorAll: () => bilder }), () => void frei++, uhr, true)
+  takt?.()
+  takt?.()
+  pruefe('gezeichnet: solange Bilder offen sind, zählt keine Prüfung', frei === 0 && gestoppt.length === 0)
+  bilder.forEach((b) => (b.complete = true))
+  takt?.()
+  pruefe('gezeichnet: fertig geladen reicht noch nicht', frei === 0 && gestoppt.length === 0, [frei, gestoppt])
+  takt?.()
+  pruefe('gezeichnet: bei der nächsten Prüfung frei, Zeitgeber angehalten', frei === 1 && gestoppt.join() === 'T1', [frei, gestoppt])
 }
 
 console.log('\nDbRaster: der Plan kommt am <img> der Kachel an:')

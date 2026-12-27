@@ -31,6 +31,8 @@ export interface Dataset {
   meta: DataMeta
   /** Nur ein Ausschnitt (Kopfdatei oder `meta.json` allein): Ansichten, die mehr lesen, warten auf den vollen Datensatz. */
   teil?: true
+  /** Nur aus der Kopfdatei der News: die Meldungen, die ihre Seite beim Öffnen zeigt (`shared/news-fenster.ts`). */
+  news?: NewsEintrag[]
   /** Nur im Ausschnitt einer Titelseite (`titel-start-laden.ts`): holt einen Titel, den er nicht kennt. */
   ladeTitel?: (id: number) => Promise<void>
   /** Ebenda: ruft `f` mit dem vollen Datensatz, sobald er da ist. */

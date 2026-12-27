@@ -7,7 +7,7 @@ import { TEXTE_NEWS } from './i18n-spaet-news.ts'
 /**
  * Texte, die nur nachgeladene Ansichten brauchen (Detail-Panel, Datenbank, News, Seiten, Empfehlung, Einstellungen, Filterfeld, Monat).
  * Jede dieser Wurzeln importiert diese Datei als Nebenwirkung; so liegen sie nicht im Start-Chunk (Start-Budget). Schlüssel, die der Start oder
- * Code außerhalb von web/src wörtlich nutzt, bleiben in `i18n.tsx`. Die Texte von „News“ und „Entdecken“ stehen je in einer eigenen Tafel (`i18n-spaet-news.ts`, `i18n-spaet-entdecken.ts`).
+ * Code außerhalb von web/src wörtlich nutzt, bleiben in `i18n.tsx`. „News“ und „Entdecken“ laden nur ihre eigene Tafel (`i18n-spaet-news.ts`, `i18n-spaet-entdecken.ts`).
  */
 export const TEXTE_SPAET = {
   ...TEXTE_ANTWORT,

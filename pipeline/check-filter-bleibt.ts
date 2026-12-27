@@ -1,7 +1,7 @@
 /**
  * Ein im Filterfenster gewählter Filter der Datenbank bleibt nach dem Schließen (27.12.2026): der echte Router (`useRoute`) und der echte
  * Verlaufseintrag (`useVerlaufEintrag`) an einem nachgebauten Verlauf, der wie der Browser Einträge, Marken, `popstate` und `hashchange` führt.
- * Dieselben Wege an der gebauten Seite, mit dem echten Fenster: `tools/seiten-bedienung/filter-bleibt.mjs` (täglich).
+ * Dieselben Wege an der gebauten Seite, mit dem echten Fenster: `tools/seiten-bedienung/filterfenster.mjs` (täglich).
  * Aufruf: `npm run check:logic`.
  */
 import { act, createElement as h, useState } from 'react'

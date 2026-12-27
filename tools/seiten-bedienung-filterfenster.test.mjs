@@ -1,16 +1,16 @@
 /**
- * Test für `tools/seiten-bedienung/filter-bleibt.mjs`: ein Filterfenster als Kulisse, einmal richtig gebaut und einmal so, dass jedes Schließen
+ * Test für `tools/seiten-bedienung/filterfenster.mjs`: ein Filterfenster als Kulisse, einmal richtig gebaut und einmal so, dass jedes Schließen
  * einen Schritt zurückgeht und den Filter verliert (Stand bis 27.12.2026). Echter Browser, ohne Server. Dazu das Urteil je Bedingung und der
  * Aufruf aus `tools/seiten-bedienung.mjs`.
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
-import { pruefeFilterBleibt, urteile } from './seiten-bedienung/filter-bleibt.mjs'
+import { pruefeFilterBleibt, urteile } from './seiten-bedienung/filterfenster.mjs'
 import { browserPfad, starteBrowser } from './seiten-bedienung/seite.mjs'
 
 /* Die Datenbank führt ihren Filter in der Adresse, die Woche nur im Speicher, wie die Seite. */
@@ -71,7 +71,7 @@ function kulisse(wurzel, name, behaelt) {
 }
 
 async function imBrowser() {
-  if (!browserDa('seiten-bedienung-filter-bleibt.test', { executablePath: () => browserPfad() ?? chromium.executablePath() })) return
+  if (!browserDa('seiten-bedienung-filterfenster.test', { executablePath: () => browserPfad() ?? chromium.executablePath() })) return
   const wurzel = mkdtempSync(join(tmpdir(), 'ak-filter-bleibt-'))
   try {
     const browser = await starteBrowser()
@@ -85,12 +85,13 @@ async function imBrowser() {
       await browser.close()
     }
     /* Der echte Aufruf: Verstöße nur in der Datenbank, in der Woche steht der Filter nicht in der Adresse. */
-    const lauf = spawnSync(process.execPath, [join(import.meta.dirname, 'seiten-bedienung.mjs'), '--dist', kulisse(wurzel, 'schlecht', false), '--nur', 'Filterfenster'], { encoding: 'utf8', timeout: 90_000, windowsHide: true })
+    const lauf = spawnSync(process.execPath, [join(import.meta.dirname, 'seiten-bedienung.mjs'), '--dist', kulisse(wurzel, 'schlecht', false), '--nur', 'Filterfenster', '--json', join(wurzel, 'lauf.json')], { encoding: 'utf8', timeout: 90_000, windowsHide: true })
     assert.equal(lauf.status, 1, lauf.stderr)
     const zeilen = lauf.stdout.trim().split('\n')
     assert.equal(zeilen.length, 5, lauf.stdout)
     for (const weg of ['Fertig', 'Tippen daneben', 'Escape', 'Zurück']) assert.ok(zeilen.some((z) => z.startsWith(`Merken: Filterfenster Datenbank: Filter nach ${weg} weg (1 → 0`)), weg)
-    assert.ok(zeilen.some((z) => z.includes('Zurück nach Fertig führt auf')))
+    assert.ok(zeilen.some((z) => z.includes('Zurück nach Fertig führt auf') && z.endsWith('— Filterfenster 390')))
+    assert.deepEqual(JSON.parse(readFileSync(join(wurzel, 'lauf.json'), 'utf8')).zaehler, { 'Filterfenster|390': { geprueft: 1, funde: 5 } })
   } finally {
     rmSync(wurzel, { recursive: true, force: true })
   }
@@ -98,4 +99,4 @@ async function imBrowser() {
 
 urteilJeBedingung()
 await imBrowser()
-console.log('ok seiten-bedienung-filter-bleibt')
+console.log('ok seiten-bedienung-filterfenster')

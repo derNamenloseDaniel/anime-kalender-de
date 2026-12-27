@@ -37,10 +37,14 @@ function neu(state: unknown, url: string): void {
   eintraege.push({ state, url: new URL(url, hier().url) })
   stelle++
 }
+/** Der Browser wirft bei weniger als zwei Angaben. */
+const geprueft = (angaben: unknown[]) => {
+  if (angaben.length < 2) throw new TypeError(`2 Angaben nötig, nur ${angaben.length} da`)
+}
 const verlauf = {
   get state() { return hier().state },
-  pushState: (state: unknown, _t: string, url = '') => neu(state, url || hier().url.href),
-  replaceState: (state: unknown, _t: string, url = '') => void (eintraege[stelle] = { state, url: new URL(url || hier().url.href, hier().url) }),
+  pushState: (...a: [unknown, string, string?]) => (geprueft(a), neu(a[0], a[2] || hier().url.href)),
+  replaceState: (...a: [unknown, string, string?]) => (geprueft(a), void (eintraege[stelle] = { state: a[0], url: new URL(a[2] || hier().url.href, hier().url) })),
   /* Wie im Browser erst nach dem laufenden Schritt. */
   back: () => queueMicrotask(() => springe(-1)),
 }
@@ -112,6 +116,7 @@ const DB = '/datenbank/'
 
 console.log('\nFertig, Schleier, Escape: die Wahl bleibt')
 pruefe('zwei Filter gewählt, Fertig', await lauf([NEWS, DB], auf, waehle('Magie'), waehle('Magie', 'Cartoon'), fertig), { adresse: '/datenbank/#?kw=Magie,Cartoon', kw: ['Magie', 'Cartoon'], offen: false, stelle: 2 })
+pruefe('… der Eintrag gehört danach keinem Fenster mehr', hier().state, null)
 pruefe('… danach nimmt ein Zurück die Wahl zurück und bleibt in der Datenbank', await lauf([NEWS, DB], auf, waehle('Magie'), waehle('Magie', 'Cartoon'), fertig, zurueck), { adresse: DB, kw: [], offen: false, stelle: 1 })
 pruefe('… und Vor holt sie wieder', await lauf([NEWS, DB], auf, waehle('Magie'), fertig, zurueck, vor), { adresse: '/datenbank/#?kw=Magie', kw: ['Magie'], offen: false, stelle: 2 })
 pruefe('geteilter Link mit Filter: Zurück führt auf den Filter des Links', await lauf([NEWS, `${DB}#?kw=Magie`], auf, waehle('Magie', 'Cartoon'), fertig, zurueck), { adresse: '/datenbank/#?kw=Magie', kw: ['Magie'], offen: false, stelle: 1 })

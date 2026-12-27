@@ -10,7 +10,7 @@ export interface VerlaufUmgebung {
 
 let zaehler = 0
 /** Das offene Fenster: seine Marke und die Adresse mit allem, was darin gewählt wurde. */
-let fenster: { marke: number; adresse: () => string } | undefined
+let fenster: { marke: number; adresse: string } | undefined
 
 /**
  * Legt den Verlaufseintrag eines offenen Fensters an und gibt die Rücknahme zurück.
@@ -21,12 +21,12 @@ let fenster: { marke: number; adresse: () => string } | undefined
  * - „Fertig“, Schleier, Escape: Mit neuer Adresse bleibt der Eintrag stehen, das nächste Zurück nimmt die Wahl zurück. Ohne neue Adresse verschwindet er.
  * - Zurück schließt nur: siehe `wahlUebernehmen`.
  */
-export function oeffneVerlaufEintrag(schliessen: () => void, umg: VerlaufUmgebung = window, adresse = () => umg.location.href): () => void {
+export function oeffneVerlaufEintrag(schliessen: () => void, umg: VerlaufUmgebung = window): () => void {
   const marke = ++zaehler
   const vorher = umg.location.href
   umg.history.replaceState({ ...umg.history.state, vorFenster: marke }, '')
   umg.history.pushState({ filter: 1 }, '')
-  fenster = { marke, adresse }
+  fenster = { marke, adresse: vorher }
   const zurueck = () => {
     if (umg.history.state?.vorFenster === marke) schliessen()
   }
@@ -45,7 +45,7 @@ export function oeffneVerlaufEintrag(schliessen: () => void, umg: VerlaufUmgebun
  * Hörer am Fenster käme nach seinem und die Liste rechnete zweimal.
  */
 export function wahlUebernehmen(verlauf: Pick<History, 'state' | 'replaceState'>): void {
-  if (fenster && verlauf.state?.vorFenster === fenster.marke) verlauf.replaceState(verlauf.state, '', fenster.adresse())
+  if (fenster && verlauf.state?.vorFenster === fenster.marke) verlauf.replaceState(verlauf.state, '', fenster.adresse)
 }
 
 /** Solange ein Fenster offen ist, steht dafür ein Verlaufseintrag: „Zurück" schließt es, statt die Seite zu verlassen. */
@@ -53,10 +53,11 @@ export function useVerlaufEintrag(offen: boolean, schliessen: () => void): void 
   const zu = useRef(schliessen)
   zu.current = schliessen
   /* Nach jeder Wahl gemerkt: Beim Zurück steht in der Leiste schon wieder die alte Adresse. */
-  const adresse = useRef('')
-  useEffect(() => void (adresse.current = window.location.href))
+  useEffect(() => {
+    if (fenster) fenster.adresse = window.location.href
+  })
   useEffect(() => {
     if (!offen) return
-    return oeffneVerlaufEintrag(() => zu.current(), window, () => adresse.current)
+    return oeffneVerlaufEintrag(() => zu.current())
   }, [offen])
 }

@@ -4,6 +4,7 @@ import { useEscape } from '../lib/escape.ts'
 import { useLang, type TranslationKey } from '../lib/i18n.tsx'
 import { useThema } from '../lib/thema.ts'
 import { ecchiSetzen, ecchiZeigen } from '../lib/ecchi.ts'
+import { nachFensterZu } from '../lib/use-verlauf-eintrag.ts'
 
 /** Die Einstellungen: ein Zahnrad, ein Dialog. Cartoons werden nur über den Schnellfilter ein- und ausgeblendet. */
 export function EinstellungenDialog({
@@ -73,7 +74,7 @@ function ThemaZeile() {
 }
 
 /** Ecchi-Titel zeigen (Vorgabe aus): Die Listen werden beim Laden gefiltert (`ecchi.ts`), darum lädt die Seite nach dem Umlegen neu. */
-export function EcchiZeile({ neuLaden = () => location.reload() }: { neuLaden?: () => void }) {
+export function EcchiZeile({ neuLaden = () => nachFensterZu(() => location.reload()) }: { neuLaden?: () => void }) {
   const { t } = useLang()
   return (
     <label className="mt-2 flex cursor-pointer items-start gap-3 rounded-2xl border border-ak-rand p-3 transition hover:bg-ak-flaeche-2">

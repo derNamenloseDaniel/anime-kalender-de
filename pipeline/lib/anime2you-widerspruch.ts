@@ -87,8 +87,8 @@ const UHRZEIT_WARNUNG = 'Uhrzeit widerspricht '
 
 /**
  * Geben zwei Artikel derselben Sendung verschiedene Uhrzeiten, trägt jeder der beiden Vorschläge eine Warnung und wird kein Termin (YAIBA am 05.11.2026: 18:25
- * im eigenen Artikel, 18:30 im Schwesterartikel zu One Piece). Gespeicherte Warnungen dieser Art
- * werden neu gerechnet, nicht ergänzt: eine überholte sperrte den Termin sonst, bis der Artikel aus dem Bestand fällt.
+ * im eigenen Artikel, 18:30 im Schwesterartikel zu One Piece). Gespeicherte Warnungen dieser Art werden neu gerechnet,
+ * nicht ergänzt: Eine überholte sperrte den Termin sonst, bis der Artikel aus dem Bestand fällt.
  */
 export function mitWiderspruechen(liste: GespeicherterVorschlag[]): GespeicherterVorschlag[] {
   const jeWeg = new Map<string, GespeicherterVorschlag[]>()

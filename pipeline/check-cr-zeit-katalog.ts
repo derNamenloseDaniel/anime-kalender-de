@@ -128,7 +128,7 @@ pruefe('Start ohne Stempel: Termin bleibt bei 10:30', setzeKatalogZeit(s10, seri
 const s7 = sched()
 pruefe('kein Block (Katalog us): unberührt', setzeKatalogZeit(s7, serie(VM, VM_STEMPEL, 'us'), {}) === false && s7.time === '10:30', s7)
 
-/* Die Bau-Phase: nur der Kalendertermin (`cr-…`) bekommt die Katalogzeit, ein kuratierter Termin bleibt. */
+/* Die Bau-Phase: Kalendertermin (`cr-…`) und Handtermin bekommen die Katalogzeit, jeder nach seiner Regel. */
 const titel = { id: 900001, titleEn: 'The Vermilion Mask', jpYear: 2026, format: 'TV', streams: [{ platform: 'crunchyroll', url: VM, dub: true }] }
 const termin = (slug: string): Release =>
   ({ slug, titleId: 900001, name: 'The Vermilion Mask', platform: 'crunchyroll', platformUrl: VM, releaseType: 'weekly', year: 2026, sources: [VM], schedule: { firstEpisodeDate: '2026-10-31', time: '10:30', episodeCount: 12, observed: { ...VM_TAGE } } }) as never
@@ -159,7 +159,7 @@ try {
   const kuratiert = termin('the-vermilion-mask-crunchyroll')
   const zeilen = phase([kalender, kuratiert])
   pruefe('Phase: Kalendertermin cr-GT00384015 steht auf 11:30, Folge 1 auf 10:30', kalender.schedule.time === '11:30' && gleich(kalender.schedule.zeiten, { 1: '10:30' }), kalender.schedule)
-  pruefe('Phase: kuratierter Termin bleibt bei 10:30 ohne zeiten', kuratiert.schedule.time === '10:30' && !('zeiten' in kuratiert.schedule), kuratiert.schedule)
+  pruefe('Phase: auch der Handtermin folgt den zwei jüngsten Stempeln (`cr-zeit-hand.ts`)', kuratiert.schedule.time === '11:30' && gleich(kuratiert.schedule.zeiten, { 1: '10:30' }), kuratiert.schedule)
   pruefe('Phase: das Log zählt genau einen korrigierten Termin', zeilen.some((z) => /(^|\D)1 Crunchyroll-Wochentermine mit der Uhrzeit aus dem Katalog/.test(z)), zeilen)
   const zweiter = phase([kalender])
   pruefe('Phase, zweiter Lauf: unverändert, keine Zählzeile', kalender.schedule.time === '11:30' && !zweiter.some((z) => z.includes('Uhrzeit aus dem Katalog')), zweiter)
@@ -174,4 +174,4 @@ if (verletzt) {
   console.error(`✖ check-cr-zeit-katalog: ${verletzt} von ${faelle} Fällen verletzt`)
   process.exit(1)
 }
-console.log(`✓ check-cr-zeit-katalog: ${faelle} Fälle (Kalendertermine tragen die Katalogzeit der jüngsten Folge, kuratierte und geschätzte bleiben)`)
+console.log(`✓ check-cr-zeit-katalog: ${faelle} Fälle (Kalendertermine tragen die Katalogzeit der jüngsten Folge, geschätzte bleiben)`)

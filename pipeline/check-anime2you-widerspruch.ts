@@ -81,14 +81,14 @@ gleich('acht Tage danach und einen Tag davor nicht mehr', [gegenGuide('2026-10-2
 
 console.log('\nFolgen')
 const folge = (a: string, b: string, zeit = '18:55'): string[] => streit(zeile('900001', '18:30', { folgen: a }), zeile('900002', zeit, { folgen: b }))
-gleich('andere Folge: zwei Sendungen', [folge('780', '781'), folge('781', '780'), folge('1 bis 3', '4'), folge('8', '6 und 7'), folge('20–24', '25')], [['–', '–'], ['–', '–'], ['–', '–'], ['–', '–'], ['–', '–']])
+gleich('andere Folge: zwei Sendungen', [folge('780', '781'), folge('781', '780'), folge('1 bis 3', '4'), folge('8', '6 und 7'), folge('20–24', '25'), folge('8–9', '7')], [['–', '–'], ['–', '–'], ['–', '–'], ['–', '–'], ['–', '–'], ['–', '–']])
 gleich('gleiche oder unbekannte Folge: gesperrt', [folge('780–877', '780'), folge('1-3', '3'), folge('3', '1-3'), folge('zwölf', '13'), folge('Filme 4-6', '7')], Array(5).fill(['18:55', '18:30']))
 gleich('14 Minuten auseinander ist es dieselbe Sendung, 15 Minuten nicht', [folge('24', '12', '18:44'), folge('24', '12', '18:45')], [['18:44', '18:30'], ['–', '–']])
 
 console.log('\nWiederholung am selben Tag')
 const erneut = (zitat: string, zeit: string, erste = zeile('900001', '09:50')): string[] => streit(erste, zeile('900002', zeit, { zitat }))
 gleich('zwei Stunden später als Wiederholung: zwei Sendungen; knapp darunter gesperrt', [erneut('Um 11:50 Uhr als Wiederholung', '11:50'), erneut('Um 11:49 Uhr als Wiederholung', '11:49')], [['–', '–'], ['11:49', '09:50']])
-gleich('„Wiederholung: 7:30 Uhr“ und „Wiederholung vom … um …“', [erneut('Wiederholung: 7:30 Uhr', '07:30'), erneut('Wiederholung vom 24. Dezember um 09:10 Uhr', '20:15')], [['–', '–'], ['–', '–']])
+gleich('„Wiederholung: 7:30 Uhr“ und „Wiederholung vom … um …“', [erneut('Wiederholung: 7:30 Uhr', '07:30'), erneut('Hinweis: Wiederholung vom 24. Dezember um 09:10 Uhr', '20:15')], [['–', '–'], ['–', '–']])
 gleich('die Wiederholung im Zitat ist eine andere Zeit: die Zeile selbst ist die Erstsendung', erneut('20:15 Uhr: »Kiki« Wiederholung: 1. Januar um 01:50 Uhr', '20:15'), ['20:15', '09:50'])
 gleich('beide Zeilen meinen die Wiederholung', erneut('als Wiederholung', '20:15', zeile('900001', '09:50', { zitat: 'als Wiederholung' })), ['20:15', '09:50'])
 

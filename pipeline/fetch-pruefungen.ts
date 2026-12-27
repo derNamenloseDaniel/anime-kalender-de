@@ -120,9 +120,7 @@ const geerbt = new Set(offene.filter(erbtStaffelliste).map((x) => x.id))
   unabhängig davon, ob die Meldung ein Urteil ergibt; der Bau stellt einen Verweis nur
   um, wenn diese gti mit JustWatchs übereinstimmt.
 */
-{
-  sammleAmazonGti({ pruefungen, TROCKEN })
-}
+sammleAmazonGti({ pruefungen, TROCKEN })
 
 if (!offene.length && !gesperrt.length) {
   log('Keine neuen Prüfungen.')

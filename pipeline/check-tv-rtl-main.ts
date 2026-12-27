@@ -47,7 +47,7 @@ function zustand(): void {
   process.exitCode = 0
 }
 
-function health(quelle = 'tv-programm'): { lastCount?: number; lastError?: string } | undefined {
+function health(quelle = 'tv-programm'): { lastOk?: string; lastCount?: number; lastError?: string } | undefined {
   try {
     return JSON.parse(readFileSync(join(ordner, 'source-' + 'health.json'), 'utf8'))[quelle]
   } catch {
@@ -96,6 +96,16 @@ await main(mitGuide, async () => {}, async () => {})
 const nachGuide = JSON.parse(readFileSync(join(ordner, 'tv-programm.json'), 'utf8')) as { guides?: Record<string, { geaendert: string; eintraege: unknown[] }>; senderGelesen?: Record<string, string> }
 const guideHealth = health('tv-guide')
 
+/* Teilausfall eine Stunde später: Guide 5 liegt gespeichert vor, der jüngere Guide 6 antwortet mit 403. */
+festeUhr(`${HEUTE}T12:00:00Z`)
+const teilausfall = (async (url: string) => {
+  if (!String(url).includes('anime2you.de')) return new Response(gut, { status: 200 })
+  return String(url).includes('/posts/6?') ? new Response('Forbidden', { status: 403 }) : Response.json([{ ...guideKopf, id: 6 }, guideKopf])
+}) as typeof fetch
+await main(teilausfall, async () => {}, async () => {})
+const nachAusfall = JSON.parse(readFileSync(join(ordner, 'tv-programm.json'), 'utf8')) as typeof nachGuide
+const ausfallHealth = health('tv-guide')
+
 console.log = log
 console.warn = warnung
 process.exitCode = 0
@@ -110,6 +120,8 @@ pruefe('Guide: roh gespeichert, Tag aus der Kalenderwoche', JSON.stringify(nachG
 pruefe('Guide: gelesener Stand steht in der Datei', nachGuide.guides?.['5']?.geaendert === 'a')
 pruefe('Guide: ProSieben MAXX zählt als gelesen', nachGuide.senderGelesen?.['ProSieben MAXX'] === HEUTE)
 pruefe('Guide: Gesundheit zählt die Einträge, ohne Fehler', guideHealth?.lastCount === 1 && guideHealth.lastError === undefined)
+pruefe('Guide: Teilausfall steht in der Gesundheit, der letzte Erfolg bleibt der alte', ausfallHealth?.lastError === 'Guide 6: HTTP 403' && ausfallHealth.lastOk === guideHealth?.lastOk && ausfallHealth.lastOk !== undefined)
+pruefe('Guide: Teilausfall lässt die gespeicherte Lesung stehen', JSON.stringify(nachAusfall.guides) === JSON.stringify(nachGuide.guides))
 pruefe('gut: keine Fehlermeldung in der Health', gutHealth !== undefined && gutHealth.lastError === undefined)
 pruefe('Bestand: maskierte Folge im geschriebenen Bestand dekodiert', geschrieben.k1?.folge === 'Spitzen / Laschok')
 pruefe('Bestand: zweite maskierte Folge (\\u00-Zeichen) dekodiert', geschrieben.k2?.folge === 'Café Piñata')
@@ -117,4 +129,4 @@ pruefe('Bestand: das Log nennt die Zahl der dekodierten Sendungen (2)', ausgabe.
 pruefe('Bestand: saubere Folge bleibt', geschrieben.k3?.folge === 'Familienzuwachs!')
 
 if (fehler) process.exit(1)
-console.log('check-tv-rtl-main: 13 Zusicherungen ok')
+console.log('check-tv-rtl-main: 15 Zusicherungen ok')

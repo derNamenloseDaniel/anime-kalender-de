@@ -504,7 +504,8 @@ export async function main(abruf: typeof fetch = fetch, rtlPause?: () => Promise
   log(`tv.de: ${tvdeSeiten} Seiten, ${lauf.tvde} Anime-Sendungen aus dem Bestand.`)
   /* ProSieben MAXX und FUN: die TV-Guides von Anime2You, roh gespeichert; zugeordnet werden sie im Bau (`lib/tv-guide-sendungen.ts`). */
   const guide = await guidesLesen(datei.guides ?? {}, { abruf, heute, pause: guidePause })
-  recordSource('tv-guide', guide.eintraege, guide.fehler)
+  /* Auch ein Teilausfall ist kein Erfolg: Gespeicherte Guides verdeckten sonst den, der nicht zu lesen ist (KW 52, HTTP 403). */
+  recordSource('tv-guide', guide.fehler ? 0 : guide.eintraege, guide.fehler)
 
   const geheilt = bestandEntmaskieren(bestand)
   if (geheilt) log(`${geheilt} maskiert gespeicherte Sendungen dekodiert.`)

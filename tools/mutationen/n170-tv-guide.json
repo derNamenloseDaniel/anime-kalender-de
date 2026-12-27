@@ -254,5 +254,7 @@
   {"name":"Bau: kein Ende aus dem Guide","aenderungen":[{"datei":"pipeline/bau/08-news-tv.ts","suche":"sendungenAnhaengen(releases, tvSendungen,","ersetze":"sendungenAnhaengen(releases, tvZugeordnet,"}],"tests":["npx tsx pipeline/check-tv-guide-bau.ts"]},
   {"name":"Sammler speichert den Guide nicht","aenderungen":[{"datei":"pipeline/fetch-tv-programm.ts","suche":"    guides: guide.guides,","ersetze":""}],"tests":["npx tsx pipeline/check-tv-rtl-main.ts"]},
   {"name":"Sammler: Sender gilt nicht als gelesen","aenderungen":[{"datei":"pipeline/fetch-tv-programm.ts","suche":", ...guide.gelesen]","ersetze":"]"}],"tests":["npx tsx pipeline/check-tv-rtl-main.ts"]},
-  {"name":"Sammler: Gesundheit ohne Zahl","aenderungen":[{"datei":"pipeline/fetch-tv-programm.ts","suche":"recordSource('tv-guide', guide.eintraege, guide.fehler)","ersetze":"recordSource('tv-guide', 0, guide.fehler)"}],"tests":["npx tsx pipeline/check-tv-rtl-main.ts"]}
+  {"name":"Sammler: Gesundheit ohne Zahl","aenderungen":[{"datei":"pipeline/fetch-tv-programm.ts","suche":"guide.fehler ? 0 : guide.eintraege","ersetze":"0"}],"tests":["npx tsx pipeline/check-tv-rtl-main.ts"]},
+  {"name":"Sammler: Teilausfall zählt als Erfolg (alte Fehlerzeile)","aenderungen":[{"datei":"pipeline/fetch-tv-programm.ts","suche":"guide.fehler ? 0 : guide.eintraege","ersetze":"guide.eintraege"}],"tests":["npx tsx pipeline/check-tv-rtl-main.ts"]},
+  {"name":"Sammler: Fehlertext fehlt in der Gesundheit","aenderungen":[{"datei":"pipeline/fetch-tv-programm.ts","suche":"guide.eintraege, guide.fehler)","ersetze":"guide.eintraege)"}],"tests":["npx tsx pipeline/check-tv-rtl-main.ts"]}
 ]

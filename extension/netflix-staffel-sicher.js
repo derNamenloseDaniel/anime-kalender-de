@@ -81,10 +81,10 @@ function akNetflixSichereNummer(gruppe, w) {
 /**
  * Führen wir an der Adresse genau eine Staffel, gilt deren Nummer für jede Netflix-Gruppe, die nur weiterzählt (Naruto).
  * Fängt eine andere geladene Gruppe wieder bei denselben Nummern an oder nennt das Auswahlfeld eine spätere Staffel, die
- * vorn beginnt, ist es nicht dieselbe Staffel.
+ * vorn beginnt, ist es nicht dieselbe Staffel. Ein Platzhalter aus dem Worker-Stand (`nurStand`) nennt keine Staffel, also gilt er nie.
  */
 function akNetflixEinzigeGilt(eigene, gruppe, w) {
-  if (eigene.length !== 1) return false
+  if (eigene.length !== 1 || eigene[0].nurStand) return false
   const [von, bis] = nummernSpanne(gruppe)
   for (const [kennung, andere] of w.gruppen) {
     const [a, b] = nummernSpanne(andere)

@@ -13,3 +13,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Reiter starten aus kleinen Kopfdateien (26.12.2026)](reiter-starten-aus-kopfdateien-26-12-2026.md)
 - [Titel in der Raute startet aus seiner Titelseite (26.12.2026)](titel-in-der-raute-startet-aus-seiner-seite-26-12-2026.md)
 - [Prüfstand: höchstens alle zwei Minuten eine neue Fassung (26.12.2026)](pruefstand-hoechstens-alle-zwei-minuten-neu-26-12-2026.md)
+- [Der Kalender hat sein eigenes Paket (27.12.2026)](kalender-als-eigenes-paket-27-12-2026.md)

@@ -35,9 +35,9 @@ import { DbSchalter } from './web/src/components/db-kopfzeile.tsx'
 const nichts = () => {}
 const meldungen = (n) => ({ titelId: n, titel: 'Titel ' + n, datum: '2026-01-01', teil: '', meldungen: [{ art: 'folge', titelId: n, datum: '2026-01-01' }] })
 const gleich = (n) => ({ ...meldungen(n), meldungen: [{ art: 'neu', weiterer: true, titelId: n, datum: '2026-01-01' }] })
-/* Juni 2026: Der 2. ist leer, der 3. hat ein Cover, der 4. ist voll (fünf Cover, also „+2“) und hat eine TV-Zeile. */
+/* Juni 2026: Der 2. ist leer, der 3. hat ein Cover und eine Disc, der 4. ist voll (fünf Cover, also „+2“) und hat eine TV-Zeile, darunter Discs. */
 const termin = (n, date, platform = 'crunchyroll') => ({ id: 'e' + n, titleId: n, name: 'Titel ' + n, date, releaseSlug: 's' + n, platform, releaseType: 'weekly', episode: 1 })
-const termine = [termin(1, '2026-06-03'), ...[2, 3, 4, 5, 6].map((n) => termin(n, '2026-06-04')), termin(7, '2026-06-04', 'tv')]
+const termine = [termin(1, '2026-06-03'), ...[2, 3, 4, 5, 6].map((n) => termin(n, '2026-06-04')), termin(7, '2026-06-04', 'tv'), ...['2026-06-03', '2026-06-04'].map((tag, i) => ({ ...termin(8 + i, tag, 'disc'), releaseType: 'disc' }))]
 const titel = { id: 1, coverImage: '/c.jpg', titleDe: 'Titel 1', titleRomaji: 'Titel 1' }
 const bestand = { titleById: new Map([1, 2, 3, 4, 5, 6, 7].map((n) => [n, { ...titel, id: n }])), releaseBySlug: new Map(), releasesByTitle: new Map(), titles: [] }
 const karte = (kind, breite) => h('div', { className: 'group relative overflow-hidden rounded-xl', style: { width: breite, aspectRatio: '2 / 3', margin: 20 } }, kind)
@@ -100,7 +100,7 @@ async function stylesheet(html) {
 /* Tablet (820 px): Sollhöhe und -breite je Ziel. Unter 44 nur, wo ein Nachbar enger steht (`tippziele.css`). */
 const TABLET = [
   { seite: 'monat', auswahl: '.ak-tz-tag', zahl: 30, h: () => 44, w: () => 44, links: 10 },
-  { seite: 'monat', auswahl: '.ak-tz-tvzeile', zahl: 1, h: () => 44, w: () => 44 },
+  { seite: 'monat', auswahl: '.ak-tz-tvzeile', zahl: 3, h: () => 44, w: () => 44 },
   { seite: 'monat', auswahl: '[data-monatscover]', zahl: 5, h: () => 44, w: () => 36 },
   { seite: 'kopf', auswahl: 'nav a', zahl: 6, h: () => 44, w: () => 44 },
   { seite: 'kopf', auswahl: 'button[aria-pressed]', zahl: 2, h: () => 44, w: () => 44 },

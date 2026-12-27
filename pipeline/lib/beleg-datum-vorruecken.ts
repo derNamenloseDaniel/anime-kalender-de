@@ -13,6 +13,8 @@
  * Dasselbe gilt für die Fälle, die `verdacht.mjs` aus den Belegen selbst ableitet: JustWatch nennt Deutsch gegen unser Nein, und eine
  * Synchro, die noch läuft (24.12.2026, Descendants: viermal gleich gemeldet, der Beleg blieb auf dem 11.10. stehen).
  *
+ * Ebenso die Staffeln, die ein Disney+-Durchgang nicht fand (`restStaffelnAb`): Nach der Frist bestätigt derselbe Durchgang sie erneut.
+ *
  * **Jeder Grund der Prime-Prüfliste zählt** (Issue 8047, Heidi und Wickie): fällige oder nur gemeldete Termine (`prime-faellig.mjs`) und alle
  * Verdachtsfälle von `verdacht.mjs` ab deren Antworttag. Bis dahin verwarf der Lauf die gleiche Meldung, und der Titel blieb stehen.
  *
@@ -24,6 +26,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import yaml from 'js-yaml'
 import { antwortAb, ladeJwAuskunft, laufendeSynchro, verdachtsfaelle, widerspruchInDaten } from '../../tools/verdacht.mjs'
+import { restStaffelnAb } from '../../tools/offen-erschienen.mjs'
 import { vorRueckkehr } from '../../tools/verdacht-ungemessene-folgen.mjs'
 import { primeFaelligSeit } from '../../tools/prime-faellig.mjs'
 import { todayIso } from '../../shared/time.ts'
@@ -60,9 +63,11 @@ function abgeleiteteFaelle(datenOrdner: string): { id: number; plattform: string
   const daten = <T>(name: string, sonst: T) => oder(() => JSON.parse(readFileSync(join(dirname(datenOrdner), 'public', 'data', name), 'utf8')) as T, sonst)
   const releases = daten('releases.json', [])
   const geschichten = daten('geschichte.json', {})
-  return JW_ABO_PLATTFORMEN.flatMap((plattform) =>
+  const rest = [...restStaffelnAb(belege)].map(([k, seit]) => ({ id: Number(k.split('|')[0]), plattform: k.split('|')[1]!, seit }))
+  const jePlattform = JW_ABO_PLATTFORMEN.flatMap((plattform) =>
     [...widerspruchInDaten(belege, jw, plattform), ...laufendeSynchro(belege, liste, plattform, todayIso()), ...vorRueckkehr(geschichten, releases, belege, plattform, todayIso())].map(([id, fall]) => ({ id, plattform, seit: fall.seit })),
   )
+  return [...jePlattform, ...rest]
 }
 
 /** Alles, was die Prime-Prüfliste vorlegt, je Titel mit dem Tag, ab dem eine Meldung es beantwortet; eine fehlende Datei nimmt nur ihre Quelle weg. */

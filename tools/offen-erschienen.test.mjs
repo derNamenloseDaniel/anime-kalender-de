@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { brauchtUrteil, wartet } from './offen-erschienen.mjs'
+import { brauchtUrteil, restStaffelnAb, restStaffelWartet, wartet } from './offen-erschienen.mjs'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'offen-erschienen-'))
 mkdirSync(join(wurzel, 'public/data'), { recursive: true })
@@ -48,6 +48,26 @@ writeFileSync(
     '',
   ].join('\n'),
 )
+
+/* Staffeln, die ein Disney+-Durchgang nicht fand, warten 180 Tage ab dem jüngsten Beleg, der seine Staffeln nennt (Die Simpsons, 27.12.2026). */
+const durchgang = (anilistId, checkedAt, mehr = {}) => ({ anilistId, platform: 'disneyplus', checkedAt, staffelnGemessen: [1, 2], ...mehr })
+assert.deepEqual(
+  [...restStaffelnAb([null, durchgang(7, '2026-12-26'), durchgang(6, '2026-01-01'), durchgang(6, '2026-03-01'), durchgang(6, '2026-02-01'), durchgang(8, '2026-12-26', { staffelnGemessen: [] }), durchgang(9, undefined), durchgang(7, '2026-01-01', { platform: 'netflix' })])],
+  [['7|disneyplus', '2027-06-24'], ['6|disneyplus', '2026-08-28'], ['7|netflix', '2026-06-30']],
+  'je Titel und Anbieter der jüngste Durchgang plus 180 Tage; ohne Staffeln oder Datum keiner',
+)
+const rest = mkdtempSync(join(tmpdir(), 'offen-rest-'))
+mkdirSync(join(rest, 'public/data'), { recursive: true })
+mkdirSync(join(rest, 'data'), { recursive: true })
+writeFileSync(join(rest, 'public/data/releases.json'), JSON.stringify([woechentlich(7, 'disneyplus', '2026-10-02', 13)]))
+writeFileSync(join(rest, 'data/dub-confirmed.yaml'), "- anilistId: 7\n  platform: disneyplus\n  dub: true\n  staffelnGemessen: [1, 2]\n  checkedAt: '2026-12-26'\n")
+/* Der erste Aufruf je Wurzel bestimmt die Uhr der Zählung: zwei Folgen sind am 11.10. erschienen, nicht dreizehn. */
+assert.equal(restStaffelWartet(rest, { id: 7 }, 'disneyplus', new Date('2026-10-11T12:00:00Z')), true, 'vor der Frist wartet der Rest')
+assert.equal(wartet(rest, { id: 7 }, 'disneyplus', { dubRanges: [{ from: 1, to: 2, dub: true }] }), true, 'dieselbe Uhr für beide Regeln')
+assert.equal(restStaffelWartet(rest, { id: 7 }, 'disneyplus', new Date('2027-06-23T12:00:00Z')), true, 'Tag 179: wartet')
+assert.equal(restStaffelWartet(rest, { id: 7 }, 'disneyplus', new Date('2027-06-24T12:00:00Z')), false, 'Tag 180: wieder offen')
+assert.equal(restStaffelWartet(rest, { id: 7 }, 'netflix', new Date('2026-12-27T12:00:00Z')), false, 'nur bei dem Anbieter, der gemessen wurde')
+assert.equal(restStaffelWartet(rest, { id: 8 }, 'disneyplus', new Date('2026-12-27T12:00:00Z')), false, 'ohne Durchgang bleibt offen, was offen ist')
 
 const jetzt = new Date('2026-10-11T12:00:00Z')
 const pruefe = (id, plattform = 'disneyplus', weg) => wartet(wurzel, { id }, plattform, weg, jetzt)

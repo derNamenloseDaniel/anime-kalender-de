@@ -25,6 +25,19 @@ export type DisneyStaffel = AnbieterStaffel & {
 type Treffer = { staffel: Staffeleintrag; folgeInStaffel: number } | null
 
 /**
+ * Die Seite nannte die Größe dieser Staffel nicht sicher (`gesamt: null`, Erweiterung ab 4.24.15), gemeldet sind mehrere Staffeln, und ihre
+ * Summe geht nicht im Eintrag auf: Ohne Versatz lägen alle Staffeln übereinander (Die Simpsons, 27.12.2026: „Folgen 1–25“ aus 36 Staffeln).
+ * Fehlt das Feld ganz, ist die Meldung älter, und es bleibt beim bisherigen Weg.
+ */
+export function versatzUnbekannt(staffel: number | null | undefined, unsere: Staffeleintrag[], anbieter: DisneyStaffel[]): boolean {
+  const nr = Number(staffel)
+  if (unsere.length !== 1 || anbieter.length < 2 || !Number.isInteger(nr) || nr < 2) return false
+  const eigene = anbieter.find((s) => s.seq === nr)
+  if (eigene?.gesamt !== null) return false
+  return Math.abs(anbieter.reduce((n, a) => n + a.folgen, 0) - unsere[0]!.folgen) > SPIELRAUM
+}
+
+/**
  * Gilt nur, wo ein einziger Eintrag mehrere Disney-Staffeln aufnimmt und die Meldung zu Staffel 2
  * oder später gehört. `undefined` heißt: Fall nicht betroffen, der übliche Weg gilt.
  */
@@ -39,6 +52,7 @@ export function gesamtnummerDisney(
   const davor = eigene?.davor
   const gesamt = eigene?.gesamt
   const eintrag = unsere[0]!
+  if (versatzUnbekannt(nr, unsere, anbieter)) return null
   /* Meldungen vor 4.24.15 kennen die Staffelgröße nicht — für sie bleibt alles wie es war. */
   if (!Number.isFinite(gesamt)) return undefined
   /* Hat der Eintrag so viele Folgen wie diese Staffel, ist er diese Staffel (Yozakura: Staffel 2 = 12) — der übliche Weg gilt. */

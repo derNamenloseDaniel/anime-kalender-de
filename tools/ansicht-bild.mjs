@@ -667,17 +667,17 @@ async function pruefeAnsichten(ansichten, HANDY) {
   return rot
 }
 
-async function main() {
-  if (!distPruefen(WURZEL)) return
-  const gewaehlt = process.argv.slice(2).filter((a) => !a.startsWith('--'))
+/** Der Lauf nach den Aufrufargumenten; `fahre` und `prozess` sind eingespeist, damit der Test Aufgaben und Exit-Code ohne Browser prüft. */
+export async function laufe(argv, { fahre = fahreBahnen, prozess = process, log = console.log } = {}) {
+  const gewaehlt = argv.filter((a) => !a.startsWith('--'))
   const ansichten = gewaehlt.length ? gewaehlt : ALLE
-  const HANDY = process.argv.includes('--handy')
+  const HANDY = argv.includes('--handy')
   const bilder = { name: 'Ansichten', lauf: () => pruefeAnsichten(ansichten, HANDY) }
-  const { rot, fehler } = await fahreBahnen([bilder, ...(HANDY ? [] : rechnerAufgaben(ansichten))])
-  console.log(rot.length ? `\n  ✕ etwas stimmt nicht — siehe oben: ${rot.join(', ')}` : '\n  ok  keine Überbreite, keine Fehler')
-  if (rot.length) process.exitCode = 1
+  const { rot, fehler } = await fahre([bilder, ...(HANDY ? [] : rechnerAufgaben(ansichten))])
+  log(rot.length ? `\n  ✕ etwas stimmt nicht — siehe oben: ${rot.join(', ')}` : '\n  ok  keine Überbreite, keine Fehler')
+  if (rot.length) prozess.exitCode = 1
   /* Der Browser einer abgebrochenen Prüfung ist noch offen und hielte den Prozess am Leben. */
-  if (fehler.length) process.exit(1)
+  if (fehler.length) prozess.exit(1)
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && distPruefen(WURZEL)) await laufe(process.argv.slice(2))

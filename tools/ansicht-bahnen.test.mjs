@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict'
 import { fahreBahnen } from './ansicht-bahnen.mjs'
-import { rechnerAufgaben } from './ansicht-bild.mjs'
+import { laufe, rechnerAufgaben } from './ansicht-bild.mjs'
 
 /** Aufgaben, die erst auf Zuruf enden; `verlauf` hält Start und Ende fest. */
 function attrappe(liste) {
@@ -77,4 +77,23 @@ assert.deepEqual(namen(rechnerAufgaben(['datenbank'])), ['Escape-Stapel', 'Filte
 assert.deepEqual(namen(rechnerAufgaben(['entdecken'])), ['Entdecken', 'Kopfleiste in Entdecken'])
 assert.deepEqual(rechnerAufgaben(['news']), [])
 
-console.log(`ansicht-bahnen.test: ok (zwei Bahnen, allein, rot, abgebrochen, ohne Urteil; ${VORHER.length} Prüfungen am Rechner)`)
+// Der Lauf: welche Aufgaben er übergibt und welchen Exit-Code er aus dem Ergebnis macht (ohne Browser, `fahre` ist eingespeist).
+async function lauf(argv, ergebnis = { rot: [], fehler: [] }) {
+  const prozess = { exitCode: undefined, beendet: [], exit: (code) => prozess.beendet.push(code) }
+  const zeilen = []
+  let aufgaben
+  await laufe(argv, { fahre: async (a) => { aufgaben = a; return ergebnis }, prozess, log: (z) => zeilen.push(z) })
+  return { namen: aufgaben.map((a) => a.name), exitCode: prozess.exitCode, beendet: prozess.beendet, text: zeilen.join('\n') }
+}
+const gruen = await lauf([])
+assert.equal(gruen.namen[0], 'Ansichten')
+assert.deepEqual(gruen.namen.slice(1).sort(), VORHER, 'ohne Angabe laufen alle Ansichten und alle Prüfungen')
+assert.deepEqual([gruen.exitCode, gruen.beendet, gruen.text], [undefined, [], '\n  ok  keine Überbreite, keine Fehler'])
+const rot = await lauf([], { rot: ['Entdecken', 'Filter-Knopf'], fehler: [] })
+assert.deepEqual([rot.exitCode, rot.beendet, rot.text], [1, [], '\n  ✕ etwas stimmt nicht — siehe oben: Entdecken, Filter-Knopf'], 'rot: Exit 1')
+const abbruch = await lauf([], { rot: ['Entdecken'], fehler: [new Error('x')] })
+assert.deepEqual([abbruch.exitCode, abbruch.beendet], [1, [1]], 'abgebrochen: der Prozess endet trotz offenem Browser')
+assert.deepEqual((await lauf(['--handy', 'woche', 'monat', 'datenbank'])).namen, ['Ansichten'], 'am Handy keine Rechner-Prüfungen')
+assert.deepEqual((await lauf(['--docs', 'entdecken'])).namen, ['Ansichten', 'Entdecken', 'Kopfleiste in Entdecken'], 'gewählte Ansicht, Schalter zählen nicht als Ansicht')
+
+console.log(`ansicht-bahnen.test: ok (zwei Bahnen, allein, rot, abgebrochen, ohne Urteil, Exit-Code; ${VORHER.length} Prüfungen am Rechner)`)

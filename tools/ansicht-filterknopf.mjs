@@ -38,7 +38,8 @@ export function dockAbweichung(wo, zu) {
   return mehr > 20 ? [`${wo}: zugeklappt ${Math.round(zu.dockBreite)} px breit statt nur Knopf (${Math.round(zu.width)} px)`] : []
 }
 
-async function pruefeFall(browser, antworte, breite, thema, adresse) {
+/** Ein Fall im Browser: auf, zu, auf, Escape außerhalb, Escape am Knopf, danach `messeEscape`; liefert die Messwerte. */
+export async function pruefeFall(browser, antworte, breite, thema, adresse) {
   const seite = await browser.newPage({ viewport: { width: breite, height: 900 }, colorScheme: thema === 'dunkel' ? 'dark' : 'light' })
   await seite.route('**/*', antworte)
   await seite.goto('about:blank')

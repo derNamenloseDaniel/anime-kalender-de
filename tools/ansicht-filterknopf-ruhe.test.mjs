@@ -4,6 +4,7 @@
  * Aufruf: node tools/ansicht-filterknopf-ruhe.test.mjs
  */
 import assert from 'node:assert/strict'
+import { pruefeFall } from './ansicht-filterknopf.mjs'
 import { knopfRuht, warteAufKnopf } from './ansicht-filterknopf-ruhe.mjs'
 
 const SEL = 'button[data-filter-knopf]'
@@ -64,4 +65,47 @@ await warteAufKnopf(seite(), SEL, false, 300)
 assert.deepEqual(aufrufe[0], [knopfRuht, { sel: SEL, offen: false, ruheMs: 150 }, { timeout: 300 }])
 await warteAufKnopf(seite(Object.assign(new Error('zu spät'), { name: 'TimeoutError' })), SEL, true, 800)
 await assert.rejects(warteAufKnopf(seite(new Error('Seite geschlossen')), SEL, true, 800), /Seite geschlossen/)
+
+// Aufrufstellen: ein Fall mit nachgebauter Seite, die jeden Schritt mitschreibt. „warte auf/zu“ ist das Warten auf den Zustand, „Pause“ eine feste.
+const schritte = []
+const knopfOrt = {
+  first: () => knopfOrt,
+  waitFor: async () => {},
+  click: async () => { schritte.push('Klick') },
+  focus: async () => { schritte.push('Fokus') },
+  fill: async () => { schritte.push('Text') },
+  getAttribute: async () => 'x',
+  evaluate: async () => true,
+  inputValue: async () => '',
+  count: async () => 1,
+}
+const spielSeite = {
+  route: async () => {},
+  goto: async () => { schritte.length = 0 },
+  close: async () => {},
+  evaluate: async () => null,
+  locator: () => knopfOrt,
+  getByPlaceholder: () => ({ ...knopfOrt, click: async () => { schritte.push('Klick ins Eingabefeld') } }),
+  keyboard: { press: async (taste) => { schritte.push(taste) } },
+  waitForTimeout: async (ms) => { schritte.push(`Pause ${ms}`) },
+  waitForFunction: async (fn, { sel, offen }, { timeout }) => {
+    assert.deepEqual([fn, sel], [knopfRuht, SEL])
+    schritte.push(`warte ${offen ? 'auf' : 'zu'} ${timeout}`)
+  },
+}
+await pruefeFall({ newPage: async () => spielSeite }, () => {}, 1366, 'hell', 'http://ak.test/')
+assert.deepEqual(schritte, [
+  'Pause 1500',
+  'Klick', 'warte auf 800',
+  'Klick', 'warte zu 800',
+  'Klick', 'warte auf 500',
+  'Escape', 'Pause 300', // Fokus außerhalb: das Feld muss offen bleiben
+  'Fokus', 'Escape', 'warte zu 500',
+  'Klick', 'warte auf 500',
+  'Klick ins Eingabefeld', 'Escape', 'warte zu 300',
+  'Klick', 'warte auf 500',
+  'Klick', 'Klick ins Eingabefeld', 'Text',
+  'Escape', 'Pause 300', // der erste Escape leert nur die Sprecher-Eingabe
+  'Escape', 'warte zu 300',
+])
 console.log('ansicht-filterknopf-ruhe.test: ok')

@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ladeHandbelege, type DubCheck } from '../../pipeline/lib/dub-confirmed.ts'
 import { ladeYaml } from '../../pipeline/lib/lauf-speicher.ts'
+import { leseZugeordnet } from '../../pipeline/lib/prime-meldung-riegel.ts'
 import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipeline/lib/katalog-belege.ts'
 import { berlinToUtc, toIsoDate, todayIso, utcZeitInBerlin } from '../../shared/time.ts'
 import type { DiscAusgabe, Geschichten } from '../../shared/types.ts'
@@ -64,7 +65,7 @@ export function ladeSeitenBestand(heute = todayIso()): SeitenBestand {
     jetzt: heute === todayIso() ? new Date() : undefined,
     katalogBelege: ladeKatalogBelegEintraege(resolve(WURZEL, 'data/katalog-release-von-hand.yaml')),
     handbelege: ladeHandbelege(),
-    primeMeldungen: JSON.parse(liesWurzel('data/prime-zugeordnet.json') ?? '{}') as Meldungen,
+    primeMeldungen: leseZugeordnet() as unknown as Meldungen,
     belegZeilen: ladeYaml(liesWurzel('data/dub-confirmed.yaml') ?? '[]') as BelegZeile[],
     folgenListe: (id) => liesJson<FolgenListeKurz>(`folgen/${id}.json`),
     discAusgaben: ladeDiscAusgaben(),

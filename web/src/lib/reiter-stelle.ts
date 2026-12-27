@@ -111,7 +111,7 @@ function leseStand(view: ViewId, verlaesst: boolean): Stand {
 function setze(y: number, springt: boolean): void {
   const versuch = () => {
     window.scrollTo({ top: y, behavior: 'auto' })
-    return y === 0 || window.scrollY >= y - 1
+    return window.scrollY >= y - 1
   }
   /* Eine laufende weiche Bewegung schiebt Chrome noch ein Stück nach (gemessen 24 bis 354 px): im nächsten Bild noch einmal setzen. */
   if (springt) window.requestAnimationFrame(versuch)

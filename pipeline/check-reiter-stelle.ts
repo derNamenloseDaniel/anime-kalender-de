@@ -37,7 +37,13 @@ Object.assign(performance, { now: () => jetzt })
 const seite = { y: 0, hoehe: 10_000, laedt: false, tage: true, wuchs: undefined as (() => void) | undefined }
 const gesetzt: ScrollToOptions[] = []
 const hoerer = new Map<string, Set<() => void>>()
-const feuere = (art: string) => [...(hoerer.get(art) ?? [])].forEach((f) => f())
+const einmalig = new Set<string>()
+let gemessen = 0
+const feuere = (art: string) => {
+  const alle = [...(hoerer.get(art) ?? [])]
+  if (einmalig.has(art)) hoerer.delete(art)
+  alle.forEach((f) => f())
+}
 const rolle = (y: number) => void (seite.y = Math.max(0, Math.min(y, seite.hoehe - FENSTER)))
 const speicher = { getItem: () => null, setItem() {}, removeItem() {} }
 const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
@@ -52,7 +58,10 @@ Object.assign(window, {
   requestAnimationFrame: (f: () => void) => uhr.setTimeout(f, 16),
   cancelAnimationFrame: uhr.clearTimeout,
   dispatchEvent: () => true,
-  addEventListener: (a: string, f: () => void) => void hoerer.set(a, (hoerer.get(a) ?? new Set()).add(f)),
+  addEventListener: (a: string, f: () => void, o?: { once?: boolean }) => {
+    hoerer.set(a, (hoerer.get(a) ?? new Set()).add(f))
+    if (o?.once) einmalig.add(a)
+  },
   removeEventListener: (a: string, f: () => void) => void hoerer.get(a)?.delete(f),
 })
 const tagEl = { dataset: { datum: TAG }, isConnected: true, getBoundingClientRect: () => ({ top: HEUTE_Y - seite.y, bottom: HEUTE_Y + 500 - seite.y, height: 500 }), querySelector: () => null, contains: () => false, closest: () => tagEl as unknown }
@@ -64,13 +73,17 @@ Object.assign(document, {
     if (wahl === 'header') return { getBoundingClientRect: () => ({ height: 0 }) }
     return seite.tage && (wahl.startsWith('section[data-datum') || wahl.startsWith('[data-heute')) ? tagEl : null
   },
-  querySelectorAll: (wahl: string) => (wahl === '[data-karte]' ? (dom.wurzel as MiniKnoten).finde((k) => k.hasAttribute('data-karte')) : []),
+  querySelectorAll: (wahl: string) => {
+    if (wahl !== '[data-karte]') return []
+    gemessen++
+    return (dom.wurzel as MiniKnoten).finde((k) => k.hasAttribute('data-karte'))
+  },
 })
 class Groesse {
-  constructor(f: () => void) {
-    seite.wuchs = f
+  constructor(private f: () => void) {}
+  observe(ziel?: unknown) {
+    if (ziel) seite.wuchs = this.f
   }
-  observe() {}
   disconnect() {
     seite.wuchs = undefined
   }
@@ -93,15 +106,16 @@ function Woche({ date }: { date: string }) {
   useSprungZuHeute({ days: [{ date, timed: [], untimed: [] }], today: TAG, monday: startOfWeek(date) })
   return null
 }
-function Huelle({ route, ohne }: { route: AppRoute; ohne: boolean }) {
-  useReiterStelle(route, false, ohne)
+function Huelle({ route, ohne, staffeln }: { route: AppRoute; ohne: boolean; staffeln: boolean }) {
+  useReiterStelle(route, staffeln, ohne)
   return route.view === 'woche' ? h(Woche, { date: route.date }) : null
 }
 
 /** Eine geöffnete Seite: `klick` geht durch den Router, `zurueck` setzt die Route wie `popstate`; beide lassen danach zwei Sekunden vergehen. */
-async function oeffne(erste: AppRoute, zeichne: (route: AppRoute, ohne: boolean) => ReactNode = (route, ohne) => h(Huelle, { route, ohne })) {
+async function oeffne(erste: AppRoute, zeichne: (route: AppRoute, ohne: boolean, staffeln: boolean) => ReactNode = (route, ohne, staffeln) => h(Huelle, { route, ohne, staffeln })) {
   let route = erste
   let ohne = false
+  let staffeln = false
   const ort = { pathname: '/', search: '', hash: `#/${erste.view}` }
   /* Wie der Browser: Pfad und Raute folgen dem geschriebenen Eintrag. */
   const folge = (_s: unknown, _t: string, url: string) => {
@@ -110,7 +124,7 @@ async function oeffne(erste: AppRoute, zeichne: (route: AppRoute, ohne: boolean)
   }
   const verlauf = { state: null, replaceState: folge, pushState: folge, back() {} }
   const wurzel = createRoot(dom.wurzel as unknown as Element)
-  const zeige = () => act(async () => wurzel.render(zeichne(route, ohne)))
+  const zeige = () => act(async () => wurzel.render(zeichne(route, ohne, staffeln)))
   const ruhe = async (ms = 2_000) => {
     jetzt += ms
     await uhr.schiebe(ms, (f) => act(async () => f()))
@@ -134,6 +148,7 @@ async function oeffne(erste: AppRoute, zeichne: (route: AppRoute, ohne: boolean)
       let neu: AppRoute | undefined
       Object.assign(ort, { pathname: '/', hash: '#/vorher' })
       schreiber(route, (r) => (neu = r), () => ({ ort, verlauf, base: '' }) as never).navigate(next)
+      await zeige() // zwischen Klick und Adresswechsel zeichnet React manchmal noch einmal
       route = neu ?? { ...routeAusAdresse(ort, ''), date: next.date ?? route.date }
       await zeige()
       if (warten) await ruhe(warten)
@@ -144,10 +159,11 @@ async function oeffne(erste: AppRoute, zeichne: (route: AppRoute, ohne: boolean)
       await zeige()
       await ruhe()
     },
-    async schalte(an: boolean) {
+    async schalte(an: boolean, welcher: 'ohne' | 'staffeln' = 'ohne') {
       gesetzt.length = 0
-      ohne = an
-      schreiber(route, (r) => (route = r), () => ({ ort, verlauf, base: '' }) as never).ersetze({ ohne: an || undefined })
+      if (welcher === 'ohne') ohne = an
+      else staffeln = an
+      schreiber(route, (r) => (route = r), () => ({ ort, verlauf, base: '' }) as never).ersetze(welcher === 'ohne' ? { ohne: an || undefined } : { staffeln: an })
       await zeige()
     },
     ende: () => act(async () => wurzel.unmount()),
@@ -206,7 +222,9 @@ console.log('\nDatenbank: aufgeklappte Karten und Platzhalter')
   Object.assign(window, { innerWidth: 844 })
   await s.klick({ view: 'datenbank' }, 0)
   pruefe('andere Fensterbreite: keine Platzhalter mit falscher Höhe', karten().length === 180 && platzhalter().length === 0, platzhalter().length)
+  gemessen = 0
   await s.klick({ filters: { ...EMPTY_FILTERS, search: 'neu' } })
+  pruefe('Tippen in der Suche misst keine Karten', gemessen === 0, gemessen)
   pruefe('andere Liste: wieder 60 Karten', karten().length === 60, karten().length)
   await s.zurueck(start('datenbank', { sort: 'titel' }))
   pruefe('Zurück zur alten Liste: wieder 180 Karten, der Browser findet seine Stelle', karten().length === 180, karten().length)
@@ -280,7 +298,7 @@ console.log('\nLogo, Zurück, Verweise')
   await s.klick({ view: 'datenbank' })
   /* Ein Verweis im Fuß geht am Router vorbei: Der Klick kommt am Dokument an, danach wechselt die Adresse. */
   const verweis = (href: string, mehr = {}) => {
-    const ziel = { closest: () => ({ getAttribute: () => href }) }
+    const ziel = { closest: (wahl: string) => (wahl === 'a[href^="#/"]' ? { getAttribute: () => href } : null) }
     for (const x of (document as unknown as MiniKnoten).hoerer.get('click') ?? []) x.f({ target: ziel, ctrlKey: false, metaKey: false, shiftKey: false, ...mehr })
   }
   rolle(2_500)
@@ -296,6 +314,7 @@ console.log('\nLogo, Zurück, Verweise')
   await s.zurueck(start('news'))
   pruefe('Verweis auf die offene Seite, danach Zurück: wir setzen nichts', gesetzt.length === 0, gesetzt)
   await s.ende()
+  pruefe('Seite zu: kein Klick-Hörer und kein Hörer auf das Ende des Scrollens bleibt', !(document as unknown as MiniKnoten).hoerer.get('click')?.some((x) => /meldeWechsel/.test(String(x.f))) && !hoerer.get('scrollend')?.size)
 }
 
 console.log('\nAndere Liste')
@@ -315,6 +334,9 @@ console.log('\nAndere Liste')
   rolle(3_000)
   await s.schalte(true)
   pruefe('Schalter „ohne Synchro“: beginnt oben', seite.y === 0, seite.y)
+  rolle(3_000)
+  await s.schalte(true, 'staffeln')
+  pruefe('Schalter „Staffeln zusammenfassen“: beginnt oben', seite.y === 0, seite.y)
   rolle(3_000)
   await s.klick({ title: 900_001 })
   pruefe('Titel öffnen: die Seite dahinter bleibt stehen', gesetzt.length === 0 && seite.y === 3_000, [gesetzt, seite.y])
@@ -367,6 +389,16 @@ console.log('\nSeite noch zu kurz, Ansicht noch nicht da, Sprung noch unterwegs'
   await s.klick({ view: 'abo' })
   await s.klick({ view: 'news' })
   pruefe('…und seine neue Stelle gilt', seite.y === 100, seite.y)
+  rolle(6_000)
+  await s.klick({ view: 'abo' })
+  await zurKurzenSeite()
+  seite.hoehe = 5_998 + FENSTER
+  seite.wuchs?.()
+  const zweiZuKurz = seite.wuchs !== undefined
+  seite.hoehe = 5_999 + FENSTER
+  seite.wuchs?.()
+  pruefe('ein Pixel Rundung gilt als erreicht, zwei nicht', zweiZuKurz && !seite.wuchs, [zweiZuKurz, seite.y])
+  seite.hoehe = 10_000
   rolle(6_000)
   await s.klick({ view: 'abo' })
   await zurKurzenSeite()
@@ -475,6 +507,12 @@ console.log('\nGemerkte Zahl')
   await act(async () => mehr(1))
   await zeige('a')
   pruefe('ab der 21. fällt die älteste heraus', zahl === 5, zahl)
+  await zeige('n0')
+  await act(async () => mehr(1))
+  await zeige('n20')
+  await act(async () => mehr(1))
+  await zeige('n0')
+  pruefe('eben benutzt zählt als jung: nicht sie fällt heraus, sondern die nächstälteste', zahl === 7, zahl)
   await act(async () => wurzel.unmount())
 }
 

@@ -66,6 +66,15 @@ type AnbieterRoh = {
 type ErledigtPruefung = (url: string, seit?: string) => boolean
 
 /**
+ * **Eine Amazon-Seite hat zwei Adressen** (27.12.2026). Der Durchgang der Erweiterung meldet aus seinen Frames `/dp/<ASIN>`, die Prüfliste
+ * führt `/gp/video/detail/<ASIN>`. Verglichen wurde der Text: Nach einem vollständigen Durchgang standen zehn gemeldete Seiten weiter offen.
+ */
+function schreibweisen(url: string): string[] {
+  const asin = /^https:\/\/www\.amazon\.de\/(?:dp|gp\/video\/detail)\/([A-Z0-9]{10})$/.exec(url)?.[1]
+  return asin ? [`https://www.amazon.de/gp/video/detail/${asin}`, `https://www.amazon.de/dp/${asin}`] : [url]
+}
+
+/**
  * **Dieselbe Regel wie `istErledigt()` in `extension/disney.js`** (11.10.2026). Erledigt ist eine
  * Adresse, unter der seit dem Prüfstand gemeldet wurde, oder die im Briefkasten auf die Übernahme
  * wartet — der Bau kennt diese Meldung noch nicht. Eine Wiedervorlage (`seit`) braucht dagegen eine
@@ -77,8 +86,8 @@ type ErledigtPruefung = (url: string, seit?: string) => boolean
  * Wiedervorlage stand wieder als Ziel da (Daniel: „schon gemeldet“). Ältere wartende Meldungen bleiben ohne Wirkung („7 statt 9“).
  */
 function adresseErledigtRegel(unterwegs: Set<string>, schonGemeldet: Set<string>, zeiten?: Map<string, string>): ErledigtPruefung {
-  const nachSeit = (url: string, seit: string) => (zeiten?.get(url) ?? '') >= seit
-  return (url, seit) => schonGemeldet.has(url) || (unterwegs.has(url) && (!seit || nachSeit(url, seit)))
+  const wartet = (url: string, seit?: string) => unterwegs.has(url) && (!seit || (zeiten?.get(url) ?? '') >= seit)
+  return (url, seit) => schreibweisen(url).some((u) => schonGemeldet.has(u) || wartet(u, seit))
 }
 
 /**
@@ -91,10 +100,7 @@ function offeneTitelseiten(ziele: Ziel[], gemeldet: Gemeldet, adresseErledigt: E
     if (gemeldet.gedeckt?.has(z.url)) return false
     if (!adresseErledigt(z.url, z.seit)) return true
     if (!z.staffeln?.length) return false
-    const gemeldeteStaffeln = [
-      ...(gemeldet.staffeln.get(z.url) ?? []),
-      ...(gemeldet.wartendeStaffeln.get(z.url) ?? []),
-    ]
+    const gemeldeteStaffeln = schreibweisen(z.url).flatMap((u) => [...(gemeldet.staffeln.get(u) ?? []), ...(gemeldet.wartendeStaffeln.get(u) ?? [])])
     return !z.staffeln.every((nr) => gemeldeteStaffeln.includes(nr))
   })
 }

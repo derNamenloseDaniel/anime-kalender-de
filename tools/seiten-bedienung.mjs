@@ -17,6 +17,7 @@ import { pruefeFilterBleibt } from './seiten-bedienung/filterfenster.mjs'
 import { pruefeLayout } from './seiten-bedienung/layout.mjs'
 import { bedieneAnsicht } from './seiten-bedienung/bedienen.mjs'
 import { titelAus } from './seiten-bedienung/titel.mjs'
+import { pruefeReiterZurueck } from './seiten-bedienung/reiter-zurueck.mjs'
 import { pruefeScrollStelle } from './seiten-bedienung/scroll-stelle.mjs'
 import { pruefeEscape, pruefeKalenderZeichen, pruefeMerken, pruefeVerpasstGleich, pruefeZurueck } from './seiten-bedienung/verhalten.mjs'
 
@@ -185,6 +186,7 @@ function verhaltenAuftraege(umfeld, ergebnis, titel) {
   const laufend = titel.filter((t) => t.gruppe === 'laufend')
   return [390, 1280].flatMap((breite) => [
     { ...einer('Scroll-Stelle', breite, (s) => pruefeScrollStelle(s)), taeglich: true },
+    { ...einer('Reiter und Zurück', breite, (s) => pruefeReiterZurueck(s)), taeglich: true },
     einer('Zurück', breite, (s) => pruefeZurueck(s, ['#/woche', '#/monat', '#/datenbank', '#/news', '#/saison', '#/verpasst'])),
     einer('Escape', breite, (s) => pruefeEscape(s, `#/datenbank?t=${titel[0].id}`)),
     einer('Merken', breite, (s) => pruefeMerken(s, (laufend[0] ?? titel[0]).id)),

@@ -241,7 +241,9 @@ const syncEffekt = aufrufeIn('useRoute', 'useEffect').find((e) => e.arguments[0]
 const felder = syncEffekt?.arguments[1] && ts.isArrayLiteralExpression(syncEffekt.arguments[1]) ? syncEffekt.arguments[1].elements.map((e) => e.getText()) : []
 pruefe('… und läuft bei Wechsel von Titel oder Ansicht', felder.includes('route.title') && felder.includes('route.view'), felder)
 
-console.log('\nFilterfenster: Chip-Klicks legen keinen Verlaufseintrag an:')
+/** Genau ein Schreibzugriff dieser Art mit dieser Adresse. */
+const nurNeu = (x: { aufrufe: Aufruf[] }, art: 'neu' | 'ersetzt', adresse: string) => x.aufrufe.length === 1 && x.aufrufe[0]![0] === art && x.aufrufe[0]![1] === adresse
+console.log('\nFilter und Suche legen keinen Verlaufseintrag an:')
 const dbRoute = (filters = EMPTY_FILTERS, titel?: number): AppRoute => ({ ...route(titel), view: 'datenbank', filters }) as AppRoute
 const mitKw = (kw: string[]): typeof EMPTY_FILTERS => ({ ...EMPTY_FILTERS, keywords: kw })
 /* Zwei Chip-Arten (Liste, Schalter), je zwei Klicks nacheinander; nur die Datenbank schreibt ihre Filter in die Adresse. */
@@ -259,16 +261,44 @@ for (const [ansicht, f1, f2] of [['Liste', mitKw(['Cartoon']), mitKw(['Cartoon',
 }
 t = umgebung('/datenbank/', '', null)
 schreiber(dbRoute(), () => {}, () => t.umg).navigate({ filters: mitKw(['Cartoon']) })
-pruefe('ohne offenes Fenster bleibt ein Chip-Klick ein eigener Eintrag (Hash-Wechsel)', t.aufrufe.length === 0 && t.umg.ort.hash.includes('kw='), [t.aufrufe, t.umg.ort.hash])
+pruefe('ohne offenes Fenster ebenso: ein Chip über der Liste ersetzt die Adresse', nurNeu(t, 'ersetzt', '/datenbank/#?kw=Cartoon'), t.aufrufe)
+t = umgebung('/datenbank/', '', null)
+let getippt = dbRoute()
+for (const search of ['o', 'on', 'one']) schreiber(getippt, (r) => void (getippt = r), () => t.umg).navigate({ filters: { ...getippt.filters, search } })
+pruefe('Suche: drei getippte Buchstaben → drei Mal ersetzt, kein Eintrag, die Route trägt das Wort', t.aufrufe.length === 3 && t.aufrufe.every((a) => a[0] === 'ersetzt') && letzteAdresse(t) === '/datenbank/#?q=one' && getippt.filters.search === 'one', [t.aufrufe, getippt.filters.search])
 t = umgebung('/', '#/datenbank', { filter: 1 })
 schreiber(dbRoute(), () => {}, () => t.umg).navigate({ view: 'woche' })
-pruefe('echter Seitenwechsel bei offenem Fenster bleibt ein eigener Eintrag', t.aufrufe.length === 0 && t.umg.ort.hash.startsWith('#/woche'), [t.aufrufe, t.umg.ort.hash])
+pruefe('echter Seitenwechsel bei offenem Fenster bleibt ein eigener Eintrag', nurNeu(t, 'neu', '/#/woche'), t.aufrufe)
 t = umgebung('/', '#/datenbank', { filter: 1 })
 schreiber(dbRoute(), () => {}, () => t.umg).navigate({ title: 15957 })
 pruefe('Titel-Panel öffnen bei offenem Fenster: eigener Eintrag', t.aufrufe[0]?.[0] === 'neu', t.aufrufe)
 t = umgebung('/', '#/datenbank', { filter: 1 })
 schreiber(dbRoute(), () => {}, () => t.umg).navigate({ filters: mitKw(['Cartoon']), view: 'woche' })
-pruefe('Filter und Seitenwechsel zugleich: eigener Eintrag', t.aufrufe.length === 0 && t.umg.ort.hash.startsWith('#/woche'), [t.aufrufe, t.umg.ort.hash])
+pruefe('Filter und Seitenwechsel zugleich: eigener Eintrag', nurNeu(t, 'neu', '/#/woche'), t.aufrufe)
+
+console.log('\nJeder Reiterwechsel ist genau ein neuer Eintrag, der alte bleibt, wie er war (27.12.2026):')
+for (const [name, pfad, raute, von, nach, soll] of [
+  ['Datenbank → News (beide ohne Raute)', '/datenbank/', '', dbRoute(), 'news', '/news/'],
+  ['News → Datenbank', '/news/', '', { ...route(), view: 'news' }, 'datenbank', '/datenbank/'],
+  ['Datenbank mit Filter → Kalender', '/datenbank/', '#?kw=Cartoon', dbRoute(mitKw(['Cartoon'])), 'woche', '/#/woche'],
+  ['Kalender → Monat', '/', '#/woche', route(), 'monat', '/monat/'],
+  ['Startseite ohne Raute → Datenbank', '/', '', route(), 'datenbank', '/datenbank/'],
+] as [string, string, string, AppRoute, AppRoute['view'], string][]) {
+  const gewechselt: AppRoute[] = []
+  t = umgebung(pfad, raute)
+  schreiber(von, (r) => void gewechselt.push(r), () => t.umg).navigate({ view: nach, title: undefined, disc: undefined })
+  pruefe(name, nurNeu(t, 'neu', soll) && gewechselt.length === 1 && gewechselt[0]!.view === nach, [t.aufrufe, gewechselt.map((r) => r.view)])
+}
+t = umgebung('/t/15957/', '#/datenbank', { panel: true })
+schreiber(dbRoute(EMPTY_FILTERS, 15957), () => {}, () => t.umg).navigate({ view: 'news', title: undefined, disc: undefined })
+pruefe('bei offenem Titel: News ist ein neuer Eintrag, Zurück führt wieder auf den Titel', nurNeu(t, 'neu', '/news/'), t.aufrufe)
+t = umgebung('/news/', '')
+schreiber({ ...route(), view: 'news' } as AppRoute, () => {}, () => t.umg).navigate({ view: 'news', title: undefined, disc: undefined })
+pruefe('derselbe Reiter noch einmal: kein Eintrag', t.aufrufe.length === 0, t.aufrufe)
+t = umgebung('/buehne.html', '#/datenbank')
+t.umg.base = '.'
+schreiber(dbRoute(), () => {}, () => t.umg).navigate({ view: 'news' })
+pruefe('Seite außerhalb der Basis: Der Pfad bleibt, die Raute wechselt', t.aufrufe.length === 0 && t.umg.ort.pathname === '/buehne.html' && t.umg.ort.hash === '#/news', [t.aufrufe, t.umg.ort])
 
 /*
   Der Hook selbst läuft nicht ohne React und Vite; seine Zeilen reichen nur durch. Geprüft wird der Syntaxbaum von `useRoute`

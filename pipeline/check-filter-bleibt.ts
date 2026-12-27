@@ -121,7 +121,7 @@ pruefe('… danach nimmt ein Zurück die Wahl zurück und bleibt in der Datenban
 pruefe('… und Vor holt sie wieder', await lauf([NEWS, DB], auf, waehle('Magie'), fertig, zurueck, vor), { adresse: '/datenbank/#?kw=Magie', kw: ['Magie'], offen: false, stelle: 2 })
 pruefe('geteilter Link mit Filter: Zurück führt auf den Filter des Links', await lauf([NEWS, `${DB}#?kw=Magie`], auf, waehle('Magie', 'Cartoon'), fertig, zurueck), { adresse: '/datenbank/#?kw=Magie', kw: ['Magie'], offen: false, stelle: 1 })
 pruefe('zweimal geöffnet: jedes Fenster ist ein Schritt', await lauf([NEWS, DB], auf, waehle('Magie'), fertig, auf, waehle('Magie', 'Cartoon'), fertig, zurueck), { adresse: '/datenbank/#?kw=Magie', kw: ['Magie'], offen: false, stelle: 2 })
-pruefe('ein Chip über der Liste ist danach wieder ein eigener Schritt', await lauf([NEWS, DB], auf, waehle('Magie', 'Cartoon'), fertig, waehle('Magie'), zurueck), { adresse: '/datenbank/#?kw=Magie,Cartoon', kw: ['Magie', 'Cartoon'], offen: false, stelle: 2 })
+pruefe('ein Chip über der Liste legt danach keinen weiteren Schritt an', await lauf([NEWS, DB], auf, waehle('Magie', 'Cartoon'), fertig, waehle('Magie')), { adresse: '/datenbank/#?kw=Magie', kw: ['Magie'], offen: false, stelle: 2 })
 
 console.log('\nNichts gewählt: kein leerer Schritt im Verlauf')
 pruefe('Fertig ohne Wahl', await lauf([NEWS, DB], auf, fertig), { adresse: DB, kw: [], offen: false, stelle: 1 })

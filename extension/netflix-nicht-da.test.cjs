@@ -337,7 +337,7 @@ const probe = async (a, { profilwahl = false, werfen = false } = {}) => {
   const sitzung = { akProtokoll: () => {} }
   new Function('globalThis', lies('netflix-uebernahme.js'))(sitzung)
   sitzung.akNetflixNichtDa().set('5', 'Umleitung auf Startseite')
-  const ende = sitzung.akNetflixEnde('x', new Map(), new Set(), 3, {}, new Set())
+  const ende = sitzung.akNetflixEnde('x', new Map(), new Set(), ['5', '6', '7'], {}, new Set())
   pruefe('akNetflixEnde ohne 8. Argument nimmt die Urteile der Sitzung (nicht rot, nichtDa 1)', ende.zaehlung.nichtDa === 1 && ende.rot === false && /nicht bei Netflix 1/.test(ende.text), ende)
 
   /* --- ohne Tonspur: die Zählung selbst, und die Aufrufstelle im Durchlauf --- */

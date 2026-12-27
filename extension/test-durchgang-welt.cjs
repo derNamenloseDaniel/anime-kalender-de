@@ -123,7 +123,7 @@ function ergebnisAus(k, w, bauteil) {
     postIds: w.posts.map(([id]) => id),
     erledigtIds: k.akNetflixLaufLesen(k.sessionStorage, 'ak-netflix-erledigt'),
     doppelt: Object.entries(proTitel).filter(([, n]) => n > 1).map(([id, n]) => `${id}×${n}`),
-    besucht: k.akNetflixBesuchtStand(),
+    besucht: k.akNetflixBesuchtStand().length,
     gehe: w.gehe,
     gehePlayerBeurteilt: w.gehe.filter((p) => p !== `/title/${FILM_ECHT}`),
     echtGeoeffnet: w.gehe.filter((p) => p === `/title/${FILM_ECHT}`).length,

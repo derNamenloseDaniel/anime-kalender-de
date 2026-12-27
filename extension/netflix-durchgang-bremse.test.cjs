@@ -282,6 +282,8 @@ for (const [name, inhalt] of [['kaputtes JSON', '{{'], ['falsche Form', '{"folge
   k.akNetflixPauseZeigen(() => { throw new Error('kein Kasten') }, 'x')
   pruefe('Pausenzeile: ohne Kasten oder bei Fehler kein Absturz', true)
 
+  /* Die Einordnung der Gründe (`akNetflixIstAuskunft`) steht bei der Zählung. */
+  vm.runInContext(readFileSync(resolve(__dirname, 'netflix-uebernahme.js'), 'utf8'), kontext)
   /* Das Ende geht an den gemeinsamen Endkasten (`durchgang-ende.js`): Kasten und Daten, `null` räumt ihn weg. */
   const gezeigt = []
   k.akDurchgangEndeZeigen = (box, daten) => gezeigt.push({ box, daten })

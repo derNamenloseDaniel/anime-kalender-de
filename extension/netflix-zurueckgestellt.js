@@ -12,7 +12,8 @@
   Ablauf: „Erinnern" mit erkanntem Datum → bis zu diesem Tag (heute: nur 1 Stunde, danach wieder offen; Europe/Berlin; Netflix nennt kein Jahr, ein
   vergangenes Datum ohne Jahr gilt als unlesbar); „Erinnern" ohne (lesbares) Datum → 7 Tage (eine Woche gewählt, nicht gemessen: Netflix nennt dann keinen Termin, und ein Tag wäre mehr Besuche ohne Neues; Grund „Erinnern-Knopf ohne Datum", mit Datum „Erinnern-Knopf mit Datum (19.11.)", 18.11.2026); alles andere (keine
   Folgenliste, nach N Versuchen offen) → 1 Tag; nie mehr als 30 Tage (ein falsch gelesenes Datum sperrt keinen
-  Titel für ein Jahr). Ein Titel, der nach dem Worker-Stand fertig ist, fliegt raus, ebenso ein Eintrag mit dem
+  Titel für ein Jahr). Ausnahme: „Staffel gibt es bei Netflix nicht“ (27.12.2026) gilt, bis sich die Staffelzahl in der Prüfliste
+  ändert (`zurueckMerkmal`), und zählt weder als offen noch als zurückgestellt. Ein Titel, der nach dem Worker-Stand fertig ist, fliegt raus, ebenso ein Eintrag mit dem
   Grund „fertig" und jeder abgelaufene. Seit 15.11.2026 meldet `zurueckMelden` die Menge an den Worker
   (`POST ?zurueck=1`, Tabelle `pruefung_zurueck`), damit der Prüfstand dieselbe Zahl nennt wie die Liste.
 */
@@ -70,6 +71,7 @@ function zurueckDatumBis(text, jetzt) {
  * Nennt „Erinnern" den heutigen Berliner Tag und steht weiter da, ist der Titel nur 1 Stunde zurückgestellt (F135, 14.11.2026).
  */
 function zurueckBis(grund, datum, jetzt) {
+  if (grund === globalThis.AK_NETFLIX_STAFFEL_FEHLT) return jetzt + ZURUECK_HOECHSTENS_TAGE * ZURUECK_TAG_MS
   if (!/^Erinnern/.test(grund)) return jetzt + ZURUECK_TAG_MS
   const tag = zurueckDatumBis(datum, jetzt)
   if (zurueckGleich(zurueckBerlinTag(tag), zurueckBerlinTag(jetzt))) return jetzt + ZURUECK_STUNDE_MS
@@ -84,6 +86,15 @@ function zurueckDatumQuelle(grund, datum) {
   const imGrund = /^Erinnern-Knopf mit Datum \(([^)]*)\)/.exec(grund)
   if (imGrund) return imGrund[1]
   return /^Erinnern/.test(grund) && !/^Erinnern-Knopf ohne Datum/.test(grund) ? datum() : null
+}
+
+/**
+ * Woran das Urteil „Staffel gibt es bei Netflix nicht“ hängt: wie viele Staffeln Netflix laut Prüfliste führt und welche offenen dahinter stehen
+ * (samt Wiedervorlage). Ändert sich das, ist das Urteil hinfällig und der Titel wieder offen.
+ */
+function zurueckMerkmal(eintrag) {
+  const alle = eintrag?.staffeln ?? []
+  return `${alle.filter((st) => !st.ausserhalb).length}|${alle.filter((st) => st.offen && st.ausserhalb).map((st) => `${st.nr}@${st.seit ?? ''}`).join()}`
 }
 
 /** Die Einträge aus dem Speicher (`get(null)`): ein Schlüssel je Titel; `migrieren` = Titel, die nur im alten Sammelschlüssel stehen. */
@@ -147,9 +158,12 @@ globalThis.akNetflixKopfText = (offen) => (offen ? `${offen} Titel zu prüfen` :
  * (der Endbericht zählt es als Urteil, nicht als übersprungen); sonst käme es in jedem Lauf wieder (A3b, PR 4155).
  */
 function zurueckFragen(aktiv, gelistet, istFertig, kennungen, bereit, eintrag, dauerhaft) {
-  const zurueckgestellt = (kennung) => gelistet(String(kennung)) && aktiv(String(kennung))
+  const gilt = (kennung) => gelistet(String(kennung)) && aktiv(String(kennung))
+  const zurueckgestellt = (kennung) => gilt(kennung) && eintrag(String(kennung)).merkmal === undefined
   return {
     zurueckgestellt,
+    /** Netflix führt die offene Staffel nicht (Urteil mit `merkmal`): der Titel steht in keiner Liste und keiner Zahl. */
+    staffelFehlt: (kennung) => gilt(kennung) && !zurueckgestellt(kennung),
     /** Grund, Ablauf und letzte Messung (`am`, fehlt bei alten Einträgen) eines aktiven Eintrags für die Prüfliste, sonst `null`. */
     zurueckInfo: (kennung) => {
       const e = eintrag(String(kennung))
@@ -160,7 +174,7 @@ function zurueckFragen(aktiv, gelistet, istFertig, kennungen, bereit, eintrag, d
         am: e.am,
       }
     },
-    nichtOffen: (kennung) => istFertig(String(kennung)) || zurueckgestellt(kennung),
+    nichtOffen: (kennung) => istFertig(String(kennung)) || gilt(kennung),
     zurueckZahl: () => kennungen().filter(zurueckgestellt).length,
     geladen: () => bereit(),
     dauerhaft,
@@ -257,9 +271,9 @@ function zurueckHoeren(roh, stand, bereit, umgebung) {
 
 /**
  * Die Klasse der Merkliste: die Lauf-Map, deren Einträge überstehen das volle Neuladen jedes Titels (`akNetflixLaufMap`).
- * `k`: `{ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum }` aus `akNetflixZurueckNeu`.
+ * `k`: `{ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum, titel }` aus `akNetflixZurueckNeu`.
  */
-function zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum }) {
+function zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum, titel }) {
   return class Zurueckgestellt extends globalThis.akNetflixLaufMap(umgebung.sitzung ?? globalThis.akNetflixSitzungSpeicher?.(), LAUF_UEBERSPRUNGEN) {
     has(kennung) {
       return super.has(kennung) || aktiv(String(kennung))
@@ -271,7 +285,8 @@ function zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetz
       else {
         const bis = zurueckBis(grund, zurueckDatumQuelle(grund, datum), jetzt())
         const am = jetzt()
-        aendern(k, { grund, bis, am }, 'gesetzt')
+        const urteil = grund === globalThis.AK_NETFLIX_STAFFEL_FEHLT ? { merkmal: zurueckMerkmal(titel[k]) } : {}
+        aendern(k, { grund, bis, am, ...urteil }, 'gesetzt')
       }
       return super.set(kennung, grund)
     }
@@ -284,7 +299,7 @@ function zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetz
 
     /** Zurückgestellte, noch offene Titel der Prüfliste; `neue`: nur die, die dieser Lauf nicht schon selbst nennt. */
     zurueckOffen(neue) {
-      return Object.keys(stand).filter((k) => aktiv(k) && gelistet(k) && !(neue && super.has(k)))
+      return Object.keys(stand).filter((k) => aktiv(k) && gelistet(k) && stand[k].merkmal === undefined && !(neue && super.has(k)))
     }
 
     /** Zahl der Endanzeige (`durchgang-ende.js`): wie viele offene Titel andere Durchgänge zurückgestellt haben. */
@@ -332,6 +347,17 @@ globalThis.akNetflixZurueckNeu = (titel, fertig, roh = {}) => {
   const aktiv = (kennung) => {
     const e = stand[kennung]
     if (!e) return false
+    if (e.merkmal !== undefined && gelistet(kennung)) {
+      if (e.merkmal !== zurueckMerkmal(titel[kennung])) {
+        entfernen(kennung, 'staffelzahl')
+        return false
+      }
+      /* Der Worker nimmt höchstens 30 Tage an: Das Urteil verlängert sich ohne neuen Besuch, also höchstens eine Meldung im Monat. */
+      if (e.bis <= jetzt()) {
+        e.bis = zurueckBis(e.grund, null, jetzt())
+        aendern(kennung, { ...e }, 'verlängert')
+      }
+    }
     /* „Fertig“ löscht nur auf Antwort des Worker-Stands: davor gilt der lokale Rückfall, der offene Titel zu früh als fertig zählt (18.11.2026). */
     if (e.bis <= jetzt() || (standDa() && istFertig(kennung))) {
       entfernen(kennung, e.bis <= jetzt() ? 'abgelaufen' : 'fertig')
@@ -345,7 +371,7 @@ globalThis.akNetflixZurueckNeu = (titel, fertig, roh = {}) => {
     .then(() => umgebung.geaendert?.())
     .catch(() => {})
   zurueckHoeren(roh, stand, () => bereit, umgebung)
-  const Zurueckgestellt = zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum })
+  const Zurueckgestellt = zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum, titel })
   return Object.assign(new Zurueckgestellt(), zurueckFragen(aktiv, gelistet, istFertig, () => Object.keys(stand), () => bereit, (k) => stand[k], (k, grund) => aendern(String(k), zurueckUrteilEintrag(grund, jetzt()), 'gesetzt')))
 }
 

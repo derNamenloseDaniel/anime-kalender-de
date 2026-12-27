@@ -35,7 +35,7 @@ function seiteBauen() {
   vm.runInContext(
     `var DURCHLAUF = {}
 var offeneTitel = {}
-var selbstUebersprungen = { zurueckgestellt: (id) => welt.zurueck.has(id), nichtOffen: (id) => welt.zurueck.has(id) || welt.fertig.has(id) }
+var selbstUebersprungen = { zurueckgestellt: (id) => welt.zurueck.has(id), staffelFehlt: () => false, nichtOffen: (id) => welt.zurueck.has(id) || welt.fertig.has(id) }
 function fertig(id) { return welt.fertig.has(id) }
 ${funktion('offeneTitelZahl')}
 function uebersichtZeigen() { welt.knopf.push(offeneTitelZahl()) }`,

@@ -14,10 +14,14 @@ const pruefe = (name, bedingung, gefunden) => {
 }
 
 const gemerkt = []
-const ctx = { console: { log() {} }, akNetflixFilmVersuchMerken: (r) => gemerkt.push(String(r)) }
+const ctx = { console: { log() {} }, }
 ctx.globalThis = ctx
 vm.createContext(ctx)
-vm.runInContext(readFileSync(resolve(__dirname, 'netflix-selbststart.js'), 'utf8'), ctx)
+const ablage = {}
+ctx.sessionStorage = { getItem: (n) => ablage[n] ?? null, setItem: (n, w) => { ablage[n] = String(w) }, removeItem: (n) => { delete ablage[n] } }
+ctx.akNetflixStaffelUnklar = () => null
+for (const d of ['netflix-durchgang-steuerung.js', 'netflix-selbststart.js']) vm.runInContext(readFileSync(resolve(__dirname, d), 'utf8'), ctx)
+ctx.akNetflixFilmVersuchMerken = (r) => gemerkt.push(String(r)) // nach der Steuerung, die die echte Fassung mitbringt
 
 const hilfe = (opt = {}) => {
   const spuren = []
@@ -25,6 +29,8 @@ const hilfe = (opt = {}) => {
     DURCHLAUF: { folgen: [], alleFolgen: [], gemeldet: new Set(['a', 'b']) },
     offeneTitel: { 7: { titel: 'T' } },
     selbstVersuche: new Map(),
+    gesendet: new Set(opt.gesendet ?? []),
+    netflixStaffelnImMenue: async () => opt.menue ?? [],
     selbstStaffelnGeprueft: new Set(),
     selbstAn: () => opt.an ?? true,
     spur: (was, dazu) => spuren.push([was, dazu]),

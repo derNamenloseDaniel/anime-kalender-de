@@ -69,6 +69,7 @@ globalThis.akNetflixRandVerbuchen = ({ f, staffelDerFolge, gemeldeteStaffel }, a
   const { reihe, durchlauf } = welt
   durchlauf.gemeldet.add(f.videoId)
   welt.frischGemeldet.add(String(reihe))
+  welt.gesendet.add(String(reihe))
   /* Abgeleitet zählt wie gemessen — mit demselben Datum. Gemerkt wird die gemeldete Staffel: eine geschätzte gälte sonst als Beleg. */
   welt.meldungenMerken(reihe, [
     {

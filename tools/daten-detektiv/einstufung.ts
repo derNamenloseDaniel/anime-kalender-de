@@ -62,6 +62,7 @@ export const EINSTUFUNG: Record<string, Einstufung> = {
   'DD-51': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 Funde vor dem Fix (Oshi no Ko Joyn 26.12., Das Band der Unterwelt Netflix 12.12.), 0 danach' },
   'DD-59': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 9 von 25 Wegen, 9/9 an der Belegzeile gegengelesen (Durarara!!, Bleach, Shaman King …)' },
   'DD-58': { wirkung: 3, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '23.12.2026: 9 von 172 Starts, bei allen fehlt die Messung; ob Deutsch fehlt, zeigt erst die Prüfliste' },
+  'DD-64': { wirkung: 3, sicherheit: 0.5, empfehlung: 'nein', stichprobe: '26.12.2026: Altbestand als Messung; ob Deutsch fehlt, zeigt erst die Prüfliste' },
   'DD-55': { wirkung: 2, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 2 von 473 Karten, beide echt (Cross Ange bei Prime Video über Aniverse, Detektiv Conan 484–486 bei Crunchyroll), 0 danach' },
   'DD-53': { wirkung: 2, sicherheit: 0.7, empfehlung: 'nein', stichprobe: '23.12.2026: The Irregular (Prime) als Anlass; Zahl im Sammel-Issue' },
   'DD-52': { wirkung: 3, sicherheit: 1.0, empfehlung: 'nein', stichprobe: '23.12.2026: 123 Termine gemessen (public/data, ohne TV); Kennzahl mit Verlauf im Sammel-Issue' },

@@ -168,3 +168,18 @@
   grund: 'Erste Folge der Seite B0HG69RT1Y, die am Titel steht und Deutsch trägt; doppelter Weg zum selben Angebot'
   beleg: 'https://www.amazon.de/gp/video/detail/B0HG69RT1Y'
   entferntAm: '2026-12-26'
+- anilistId: 152677
+  url: https://www.amazon.de/gp/video/detail/B0HL1WGVTX
+  grund: 'Erste Folge der Seite B0HKK838BT, die am Titel steht: nur im Crunchyroll-Kanal, der Weg ohne Kanal versprach das Prime-Abo'
+  beleg: 'https://www.amazon.de/gp/video/detail/B0HKK838BT'
+  entferntAm: '2026-12-27'
+- anilistId: 166715
+  url: https://www.amazon.de/gp/video/detail/B0D37HZ8YN
+  grund: 'Erste Folge der Seite B0CX261SM2, die am Titel steht: nur im Crunchyroll-Kanal, der Weg ohne Kanal versprach das Prime-Abo'
+  beleg: 'https://www.amazon.de/gp/video/detail/B0CX261SM2'
+  entferntAm: '2026-12-27'
+- anilistId: 179054
+  url: https://www.amazon.de/gp/video/detail/B0DTPMH5QD
+  grund: 'Erste Folge der Seite B0DZ75H7NL, die am Titel steht: nur im Crunchyroll-Kanal, der Weg ohne Kanal versprach das Prime-Abo'
+  beleg: 'https://www.amazon.de/gp/video/detail/B0DZ75H7NL'
+  entferntAm: '2026-12-27'

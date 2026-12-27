@@ -4,7 +4,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101061728
-  satz: "Falter Patrick kann mit nur einem ausgebildeten Flügel nicht fliegen und schleicht sich mit Raupe Marty als blinder Passagier auf die Reise nach Mexiko."
+  satz: "Falter Patrick kann mit nur einem ausgebildeten Flügel nicht fliegen und reist mit Raupe Marty als blinder Passagier im Zug der Monarchfalter nach Mexiko."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101165223
@@ -20,19 +20,23 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100048576
-  satz: "Santa Claus besucht die Erde, um mit allerlei drolligen Gestalten und Tieren Weihnachten zu begehen."
+  satz: "Santa Claus reist zur Erde und trifft dort allerlei lustige Figuren und Tiere, mit denen er Weihnachten feiern will."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100050179
   satz: "Eine Aztekenschale aus dem Museum versetzt die Abrafaxe ins 18. Jahrhundert zu Piratin Anne Bonny und Captain Blackbeard auf Tortuga."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100079596
+  satz: "Ein Junge träumt, seine Spielzeuge würden lebendig und erzählten von einem chinesischen Kaiser, der sich mit einer Nachtigall anfreundet."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100103194
   satz: "In sieben Episoden zeigt Computeranimation, wie Dinosaurier aufwachsen, jagen, kämpfen und ihren Nachwuchs großziehen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100221029
-  satz: "Der Herzog von Sodor will das verfallene Schloss Ulfstead neu errichten, und Thomas und die anderen Loks müssen Hindernisse überwinden."
+  satz: "Der Herzog von Sodor will die Ruine von Schloss Ulfstead für Besucher wieder aufbauen, und Thomas und die anderen Loks müssen Hindernisse überwinden."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100387892
@@ -47,21 +51,37 @@
   satz: "Pettersson verletzt sich beim Baumschlagen den Fuß und will keine Hilfe, sodass Findus um das Weihnachtsfest bangen muss."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100432371
+  satz: "Nach einer persischen Sage versinkt ein König in Gier und Wahn, und unter seinem Nachfolger legt sich Finsternis über die Stadt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -100529221
+  satz: "1965 reist ein junger Baske mit Paraderiesen nach New York, wo zwei schwarze Figuren nicht mitlaufen dürfen, und gerät in eine Zeit des Umbruchs."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101223524
   satz: "Mit neuen großen Lastwagen und Welpenfreund Al rettet die PAW Patrol die Brücke von Adventure Bay und stoppt eine Überschwemmung."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101425816
-  satz: "Teresas Freundinnen helfen ihr, ein beliebtes Tamales-Rezept neu zu erfinden, das bei der Restauranteröffnung ihrer Cousine in Manhattan glänzen soll."
+  satz: "Teresas Freundinnen helfen ihr, ein beliebtes Tamales-Rezept neu zu erfinden, damit es zur Restauranteröffnung ihrer Cousine in New York passt."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100019789
+  satz: "Beim Schmücken für die Frühlingsparade stoßen die Ponys in einer Höhle auf den Drachen Spike, der seit tausend Jahren schläft."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100025396
   satz: "Pfefferminzchen macht die Zuckerstange kaputt, die dem Weihnachtsmann den Weg ins Ponyland weisen soll, und will das Fest doch noch retten."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100034466
-  satz: "Schildkrötenjunge Franklin findet mit Freunden beim Besuch seiner Tante eine Schatzkarte und zieht los, um einen legendären Talisman aufzuspüren."
+  satz: "Schildkrötenjunge Franklin findet mit Freunden beim Besuch seiner Tante eine Schatzkarte und zieht los, um einen sagenumwobenen Talisman zu finden."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100038816
+  satz: "Der Schusterlehrling Lapitch, eine kleine Maus, hat genug von seinem griesgrämigen Meister und sucht in der Welt sein Glück."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100057500
   satz: "Mumin und Muminpapa wandern zum Observatorium in den einsamen Bergen und erfahren dort, dass in zwei Tagen ein Komet im Mumintal einschlägt."
@@ -78,6 +98,10 @@
 - id: -100192173
   satz: "Marie bekommt an Heiligabend einen Nussknacker, in dem ein verzauberter junger Mann steckt, und hilft ihm, den bösen Mausekönig zu besiegen."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100403114
+  satz: "Die junge Dichterin Rosie Ming aus Vancouver wird zu einem Lyrikfestival nach Schiras eingeladen und reist gegen den Willen ihrer Großmutter in den Iran."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100421920
   satz: "Drache Tabaluga, der kein Feuer speien kann, zieht mit Glückskäfer Bully ins Eisland, um den Herrscher Arktos zu stoppen, der Grünland vereisen will."
@@ -99,9 +123,17 @@
   satz: "Nach dem Aus ihrer TV-Show zieht Star Goldlöckchen für eine Reality-Show bei der Bärenfamilie ein, die rund um die Uhr gefilmt wird."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100028816
+  satz: "Nach den Unruhen beim Parteitag 1968 stehen Kriegsgegner wegen Verschwörung vor Gericht; der Film stellt den Prozess in Trickszenen nach."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100029283
-  satz: "Als eine leere Kiste mit dem Wort Panama nach Bananen duftet, brechen Tiger und Bär samt Tigerente ins Land ihrer Träume auf."
+  satz: "Als eine Holzkiste mit der Aufschrift Panama nach Bananen duftet, brechen Tiger und Bär samt Tigerente ins Land ihrer Träume auf."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100064609
+  satz: "Trickfilm nach Lew Wallaces Roman: Ben-Hur lebt zur Zeit Jesu, und sein Weg kreuzt sich mit dem des Mannes aus Nazareth."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100074147
   satz: "Die kleine blaue Lokomotive bringt Spielzeug und Leckereien zu Kindern und wagt sich an einen Berg, vor dem ältere Loks zurückschrecken."
@@ -164,11 +196,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100201207
-  satz: "Topper zeichnet mit einem gefundenen Bleistift ein Nashorn, das lebendig wird und hungrig das verschlafene Küstendorf durcheinanderwirbelt."
+  satz: "Toppers mit einem gefundenen Bleistift gezeichnetes Nashorn wird lebendig, ist hungrig und stellt das verschlafene Küstendorf auf den Kopf."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100595503
-  satz: "Am ersten Frühlingsabend feiern die Supermonster im Park mit Essen und Spielen und lernen ihre neuen Haustiere kennen."
+  satz: "Am ersten Frühlingsabend treffen sich die Supermonster im Park, spielen, essen und lernen ihre neuen Haustiere kennen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101061855
@@ -195,8 +227,12 @@
   satz: "Weil George im Elfenreich einen Zauberkuchen aufisst, dürfen er und Nelly erst nach drei Aufgaben heim und helfen dem Prinzen gegen seinen Zwillingsbruder."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100291309
+  satz: "Eine Schauspielerin auf Jobsuche reist zu einem Filmdreh nach Skull Island und wird dort dem Riesengorilla King Kong geopfert."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100425936
-  satz: "Troll Fenn will seine gemeinen Artgenossen verlassen, doch als der Parkwächter auch Fenns Familie jagt, eilt er ihr zu Hilfe."
+  satz: "Troll Fenn will seine ärgerlichen Artgenossen verlassen, doch dann fängt der Parkwächter auch Fenns Familie, und er eilt ihr zu Hilfe."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100460992
@@ -207,8 +243,12 @@
   satz: "Der sechsjährige Superheld SamSam erkundet mit seinem Kuschelbären die Galaxie und lernt, seine Sorgen zu überwinden."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100913850
+  satz: "Die Doku entstand ganz in VRChat und begleitet Menschen, denen die virtuelle Welt in der Pandemie Liebe, Halt und Gemeinschaft gab."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100970867
-  satz: "Als in Aleppo der Krieg ausbricht, flieht die sechsjährige Dounia mit Oma und Opa in ein anderes Land, begleitet von einer Zauberkraft."
+  satz: "Als in Aleppo der Krieg ausbricht, flieht die sechsjährige Dounia mit den Großeltern und einer besonderen Zauberkraft in ein anderes Land."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100001260
@@ -251,6 +291,10 @@
   satz: "Waisenjunge Jonas hilft unwissentlich, den Zauberkristall vom Nordpol zu stehlen, und muss ihn zurückholen, damit Weihnachten stattfinden kann."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100339549
+  satz: "Auf einem fremden Planeten will ein Schildkrötenkrieger mit einer Cyborg-Gefährtin drei zerstrittene Völker zusammenbringen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100501547
   satz: "Anja Kofmel geht der Frage nach, was ihr Cousin Chris, ein Schweizer Journalist, 1992 im Jugoslawienkrieg suchte, wo er in Söldneruniform starb."
   quellen: [tmdb]
@@ -260,12 +304,16 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100947704
-  satz: "Um ihrer Großmutter vor deren Tod die leuchtende Blume des Himalaya zu schenken, bricht Yuku von zu Hause auf."
+  satz: "Yuku verlässt ihre Familie, um für ihre Großmutter, die bald sterben wird, die leuchtende Blume des Himalaya zu finden."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101065671
   satz: "Teenager Norman verschluckt ein winziges Raumschiff und hört fortan drei Aliens im Kopf, die mit ihm den Fiesling Zolthard stoppen wollen."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100064282
+  satz: "Ein fauler Panda träumt davon, Kampfkunstmeister zu sein, und muss einen bösen Tiger daran hindern, das Königreich zu übernehmen."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100142295
   satz: "Der Weihnachtsmann verschwindet an Heiligabend, und Gummibär und seine Freunde reisen vom Nordpol zum Äquator, um ihn von einem Alien zu befreien."
@@ -279,13 +327,21 @@
   satz: "Lolek und Bolek nehmen an einem Wettlauf um die Welt in 80 Tagen teil und bekommen es mit dem finsteren Jeremias zu tun."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100234305
+  satz: "Die durch ihr Wunderland berühmt gewordene Alice träumt davon, nach Paris zu reisen und mit Madeline Abenteuer zu erleben."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100264646
-  satz: "In ferner Zukunft müssen sich junge Roboter unter Anführer Stormer gegen feindliche Maschinen bewähren, darunter ein alter Bekannter von ihm."
+  satz: "In ferner Zukunft müssen sich unerfahrene Roboter unter Anführer Stormer gegen feindliche Maschinen bewähren, deren Stärkster Stormer bekannt ist."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100362343
-  satz: "Weil Ritter Wertolt seinen Vater in den Kerker werfen ließ, will Bauernsohn Trenk die Familie von diesem Tyrannen befreien."
+  satz: "Bauernsohn Trenk will seine Familie von Ritter Wertolts Joch befreien, der seinen Vater in den Kerker sperren ließ."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100521690
+  satz: "Die Straßenhündin Laika wird gefangen und für einen Raumflug vorbereitet, doch vor dem Start schmuggelt sie ihre Welpen in die Rakete."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100722918
   satz: "Der schüchterne Außenseiter Tiny Tim wird für kurze Zeit zum größten Star der Welt, bevor sein Absturz folgt."
@@ -300,8 +356,12 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101437198
-  satz: "Opapa ist verletzt, und um ihn zu retten, zieht Erdmännchen Tafiti mit Pinselohrschwein Pinsel durch die gefahrvolle Wüste."
+  satz: "Um seinen verletzten Opapa zu retten, zieht Erdmännchen Tafiti mit Pinselohrschwein Pinsel durch die gefahrvolle Wüste."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101517206
+  satz: "Die Filmemacherin Bouchra, eine lesbische Hundedame in Brooklyn, erkundet sich selbst und sehnt sich nach Versöhnung mit der Mutter in Casablanca."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -101543542
   satz: "Lucita Mala will den Schatten-Dschungel erleuchten und vertreibt so die Nachttiere, und Tracker muss seine Angst besiegen, um alle zu retten."
@@ -311,8 +371,12 @@
   satz: "Ein im Busch verirrtes Farmermädchen wird von einer Kängurumutter aufgenommen und versteht dank einer Wurzel die Sprache der Tiere."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -100032393
+  satz: "Ein Dinosaurier will beim Filmdreh nicht wild sein und zeigt seinen Freunden zur Erklärung die Puppentrickfilme von George Pal."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -100038390
-  satz: "Weil Pettersson das Chaos satt hat, bittet Kater Findus den König per Brief um Beistand, und inzwischen kommt allerlei seltsamer Besuch."
+  satz: "Weil Pettersson sein Chaos satt hat, bittet Kater Findus den König per Brief um Hilfe, und inzwischen kommt allerlei seltsamer Besuch."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100050007
@@ -332,7 +396,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100067761
-  satz: "Ein alter Wauzi berichtet den Jüngsten von einem Zauberknochen, mit dem Tiere mit Menschen reden können und den die McScheußlichs seit jeher begehren."
+  satz: "Der alte Wauzi Pfoto erzählt den Kleinen von einem Zauberknochen, mit dem Tiere mit Menschen reden können und nach dem die McScheußlichs seit jeher greifen."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100072870
@@ -360,19 +424,23 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100475351
-  satz: "Trollprinz Trym reist mit Freunden durch das Reich Ervod, um seinen Vater zu retten, den der Geisterwald versteinert hat."
+  satz: "Trollprinz Trym reist mit Freunden durch das Reich Ervod, um seinen Vater zu retten, der im Geisterwald zu Stein geworden ist."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100494092
-  satz: "Nach einem Sieg beim örtlichen Talentwettbewerb machen die Beat Bugs sich auf den weiten Weg zur TV-Gesangsshow „The Bug Factor“."
+  satz: "Nach einem Sieg beim örtlichen Talentwettbewerb machen sich die Beat Bugs auf den weiten Weg zur TV-Gesangsshow „The Bug Factor“."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -100508710
+  satz: "Beim Versuch, den Abriss eines Puppenmuseums zu verhindern, stürzt Hurvínek mit seiner Nachbarin in eine Höhle voller Puppen."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -100532811
   satz: "Damit Findus nicht mehr auf der neuen Matratze hüpft, bekommt er ein eigenes Häuschen, zieht ganz um und macht Pettersson damit traurig."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100587357
-  satz: "Die verwöhnte Katze Miss Moxy verirrt sich im Urlaub und muss sich mit einem ungeschickten Hund und einer betagten Schwalbe durch Südeuropa heimschlagen."
+  satz: "Die verwöhnte Katze Miss Moxy verirrt sich im Urlaub und muss mit einem tollpatschigen Hund und einer alten Schwalbe heim durch Südeuropa."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100947643
@@ -412,11 +480,11 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100837763
-  satz: "In einer Welt, in der jeder das Gesicht unter einer Papiertüte verbirgt, löst ein unscheinbarer Büroangestellter eine Revolte aus."
+  satz: "In einer Welt, in der alle Papiertüten über dem Kopf tragen, löst ein unscheinbarer Büroangestellter eine Revolte aus."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101020905
-  satz: "Als ein ordnungswütiger Kammerjäger den chaotischen Kramladen übernimmt, müssen drei kleine Mucklas für ihren Stamm eine neue Bleibe finden."
+  satz: "Als ein ordnungswütiger Kammerjäger den chaotischen Kramladen übernimmt, suchen die Mucklas Svunja, Tjorben und Smartö ein neues Zuhause."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101572116
@@ -440,7 +508,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100056202
-  satz: "Als an Silvester ein Sturm aufzieht, verschanzen sich Pettersson und Findus im Iglu und vertreiben sich die Zeit mit Erinnerungen ans alte Jahr."
+  satz: "Als an Silvester ein Sturm aufzieht, verschanzen sich Pettersson und Findus im Iglu und erzählen sich Geschichten aus dem vergangenen Jahr."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100185651
@@ -484,7 +552,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100055797
-  satz: "Norman und Derek lösen beim Würstchenbraten im ausgetrockneten Wald einen Brand aus, der Pontypandy bedroht, und Feuerwehrmann Sam muss ran."
+  satz: "Norman und sein Freund lösen beim Würstchenbraten im ausgetrockneten Wald einen Brand aus, der Pontypandy bedroht, und Feuerwehrmann Sam muss ran."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100097316
@@ -508,7 +576,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100156162
-  satz: "Sein Zuhause fällt der Abholzung zum Opfer, und Blinky Bill zieht los, um die vertriebene Mutter zu finden."
+  satz: "Als Abholzung sein Zuhause zerstört, macht sich Blinky Bill auf die Suche nach seiner vertriebenen Mutter."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100292381
@@ -536,7 +604,7 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100490649
-  satz: "Weil er ständig verschläft, fliegt Rettungsboot Elias aus dem neuen Job, und gegen Schmuggler braucht er dann seine alten Freunde."
+  satz: "Weil er im neuen Job ständig verschläft, muss Rettungsboot Elias heim, und erst gegen Schmuggler braucht er die alten Freunde wieder."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101478406
@@ -560,6 +628,6 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -100142638
-  satz: "Der kleine Rabe Socke beschädigt beim Spielen den Staudamm und will das vertuschen, indem er mit Wolle und Eddi die Biber zur Reparatur holt."
+  satz: "Der kleine Rabe Socke beschädigt beim Spielen den Staudamm und will das vertuschen, indem er mit Wolle und Eddi heimlich die Biber um Hilfe bittet."
   quellen: [tmdb]
   geprueftAm: 2026-12-27

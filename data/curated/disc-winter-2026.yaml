@@ -80,8 +80,9 @@
   publisher: "polyband anime"
   edition: "DVD-Box"
   hinweis: "Die Box umfasst die ersten beiden Staffeln."
-  schedule: { firstEpisodeDate: "2026-11-27" }
-  sources: [https://www.anime2you.de/news/1046360/akiba-pass-shop-vier-polyband-neuheiten/]
+  # Erst 27.11. (1046360, 03.09.), neuer 18.12.: 1062901 (21.10., alle acht Generationsboxen) und 1065270 (29.10., „Die Anfänge (Staffel 1 und 2)“).
+  schedule: { firstEpisodeDate: "2026-12-18" }
+  sources: [https://www.anime2you.de/news/1065270/amazon-evangelion-und-mehr-vorbestellbar/]
 
 - slug: pokemon-schwarz-und-weiss-staffel-14-16-dvd
   anilistId: 9107
@@ -92,8 +93,10 @@
   edition: "DVD-Box"
   hinweis: "Die Box umfasst die Staffeln 14 bis 16."
   note: "Die Box umfasst die Staffeln 14 bis 16; der Eintrag hängt an der ersten davon."
-  schedule: { firstEpisodeDate: "2026-11-27" }
-  sources: [https://www.anime2you.de/news/1046360/akiba-pass-shop-vier-polyband-neuheiten/]
+  # Erst 27.11. (1046360), dann verschoben: 1072337 (18.12. → 29.01.), Januar-Übersicht 1086157 nennt den 29.01.
+  schedule: { firstEpisodeDate: "2027-01-29" }
+  buyUrl: https://shop.polyband.de/Pokemon-Die-TV-Serie-Schwarz-und-Weiss-Staffel-14-16-Generation-5-DVD/7777457POY
+  sources: [https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/, https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/]
 
 # Anime2You 1058300 (12.10.2026): „Shin Chan – Vol. 9-12 (Limited Edition) 27.11. DVD“, polyband anime.
 - slug: shin-chan-vol9-12

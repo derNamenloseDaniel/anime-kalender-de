@@ -40,7 +40,6 @@
   "pipeline/check-streaming-kleinfixes.ts": 1,
   "pipeline/check-streaming-zaehlen.ts": 1,
   "pipeline/check-studio-von-hand.ts": 1,
-  "pipeline/check-tv-sender-wache.ts": 1,
   "pipeline/check-vermutung-beleg-bau.ts": 1,
   "pipeline/check-weg-massenabgang.ts": 1,
   "pipeline/check-weg-nein-gti.ts": 1,

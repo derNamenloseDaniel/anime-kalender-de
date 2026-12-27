@@ -1,6 +1,6 @@
 import { baueIstTot, type IstTot } from '../lib/adresse-tot.ts'
 import { type DubCheck } from '../lib/dub-confirmed.ts'
-import { type Title, type Release } from '../../shared/types.ts'
+import { type Title, type Release, type ReleaseEvent } from '../../shared/types.ts'
 import { type EntfernterVerweis } from './grundlagen.ts'
 import { type AnisearchEintrag } from './01-quellen.ts'
 import { fuehreAusgabenZusammen } from './11-4-ausgaben.ts'
@@ -34,6 +34,7 @@ import { entferneBezugswegeTrotzNein } from '../lib/handbeleg-bezugswege.ts'
 import { entferneWegeAndererTitel } from './11-3-4-wege-anderer-titel.ts'
 import { joynAdressenVonJw } from '../lib/handbeleg-weg.ts'
 import { fuehrePrimeSeitenZusammen } from './aniverse-wird-kanal.ts'
+import { richteTermineNachRelease } from './termine-wie-release.ts'
 import { type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
 
 export function schliesseWegeAb({
@@ -115,6 +116,13 @@ export function schliesseWegeAb({
   setzeCoverNachRegel(titles)
   setzeProduktFelder(titles)
   setzeBannerJeStaffel(titles)
+}
+
+/** Der Abschluss der Wege samt Terminen: Was er an der Plattform eines Release ändert, steht danach auch an dessen Terminen. */
+export function schliesseWegeUndTermineAb({ events, ...wege }: Parameters<typeof schliesseWegeAb>[0] & { events: ReleaseEvent[] }): void {
+  schliesseWegeAb(wege)
+  const gerichtet = richteTermineNachRelease(events, wege.releases)
+  if (gerichtet.length) log(`${gerichtet.length} Termine auf die Plattform ihres Release gerichtet: ${gerichtet.join(', ')}`)
 }
 
 /** Wege ohne Beleg und Crunchyroll-Wege ohne Staffel der Serie fliegen hier endgültig raus. */

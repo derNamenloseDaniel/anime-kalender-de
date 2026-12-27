@@ -162,6 +162,14 @@ export function discTerminIstDisc(releases: Release[], events: ReleaseEvent[]): 
   ]
 }
 
+/** Ein Termin nennt dieselbe Plattform wie sein Release; sonst zeigt der Kalender einen anderen Anbieter als das Panel (Peter Pan, 24.12.2026). */
+export function terminPlattformIstRelease(releases: Release[], events: ReleaseEvent[]): string[] {
+  const plattform = new Map(releases.map((r) => [r.slug, r.platform]))
+  return events
+    .filter((e) => plattform.has(e.releaseSlug) && plattform.get(e.releaseSlug) !== e.platform)
+    .map((e) => `"${e.id}": Plattform ${e.platform}, das Release sagt ${plattform.get(e.releaseSlug)}`)
+}
+
 /** Alle Invarianten über Releases und Termine. */
 export function pruefeInvarianten(releases: Release[], events: ReleaseEvent[], titles: Map<number, Title>): Invarianten {
   const verweise = verweiseAufgeloest(releases, events, titles)
@@ -170,7 +178,7 @@ export function pruefeInvarianten(releases: Release[], events: ReleaseEvent[], t
       ...slugsEindeutig(releases), ...folgennummernEindeutig(releases, events), ...verweise.fehler,
       ...folgenDatumSteigt(releases, events), ...filmOhneMehrereFolgen(releases, titles), ...deutschNichtVorJapan(releases, titles),
       ...terminKennungenEindeutig(events), ...widerlegteOhneTermine(releases, events),
-      ...sichtungAlsGesamtzahl(releases, events), ...discTerminIstDisc(releases, events),
+      ...sichtungAlsGesamtzahl(releases, events), ...discTerminIstDisc(releases, events), ...terminPlattformIstRelease(releases, events),
     ],
     warnungen: verweise.warnungen,
   }

@@ -138,7 +138,7 @@ console.log('Ordner und Umgebung des Wächters')
   pruefe('er liest den zusammengeführten Stand und dessen Grenzdatei', s.stand === 'aus dem Zug\n' && s.grenze === true, s)
   pruefe('er läuft im Code von main, ohne Daten und Doku', s.cwd?.join() === '.git,.gitignore,node_modules,package-lock.json,package.json,public,shared,tools', s.cwd)
   pruefe('Grund: höchstens zwei Zeilen mit dem Verstoß, gekürzt auf 600 Zeichen', /^höchstens zwei x+$/.test(rest) && meldung.length === 600, rest)
-  pruefe('schon der Aufruf der Kapsel trägt kein Token', sudo.umgebung().some((z) => z.startsWith('PATH=')) && !sudo.umgebung().some((z) => /TOKEN|SECRET|^GITHUB_/.test(z)), sudo.umgebung())
+  pruefe('schon der Aufruf der Kapsel trägt kein Token', sudo.variablen().includes('PATH') && !sudo.variablen().some((n) => /TOKEN|SECRET|^GITHUB_/.test(n)), sudo.variablen())
   pruefe('er steht im Werk der Kapsel', s.ordner === '/mnt/werk', s.ordner)
   pruefe('Messordner ist weg', !readdirSync(wurzel).some((o) => /^zug-ratschen-(?!test)/.test(o)), readdirSync(wurzel))
 

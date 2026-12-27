@@ -170,7 +170,7 @@ function ordnerVerwaltung(ordner, sudo) {
       try {
         rmSync(pfad, { recursive: true, force: true })
       } catch {
-        const r = spawnSync(sudo, ['-n', 'rm', '-rf', '--', pfad], { encoding: 'utf8', timeout: 60_000 })
+        const r = spawnSync(sudo, ['-n', 'rm', '-rf', '--', pfad], { encoding: 'utf8', timeout: 60_000, env: testUmgebung() })
         if (r.status !== 0) console.warn(`zug-tests: ${pfad} nicht gelöscht (${kurz(r.error?.message ?? r.stderr)})`)
       }
     },

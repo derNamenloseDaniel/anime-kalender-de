@@ -79,7 +79,7 @@ function kulisse(name, still) {
   w.git(['config', 'http.https://github.com/.extraheader', `AUTHORIZATION: basic ${CONFIG_TOKEN}`])
   return { ...w, vorher: w.aufMain({ [GRENZE]: '{ "erlaubt": 1 }\n' }) }
 }
-const umgebung = () => ({ ...process.env, HOME: heim, TMPDIR: wurzel, GH_TOKEN: UMGEBUNG_TOKEN, GITHUB_ENV: path.join(runner, 'env'), RUNNER_TEMP: runner, GITHUB_STEP_SUMMARY: '' })
+const umgebung = () => ({ ...process.env, HOME: heim, TMPDIR: wurzel, GH_TOKEN: UMGEBUNG_TOKEN, GITHUB_ENV: path.join(runner, 'env'), RUNNER_TEMP: runner, GITHUB_STEP_SUMMARY: '', NODE_OPTIONS: '' })
 function fahrt(w) {
   const r = spawnSync(process.execPath, [import.meta.filename, '--fahrt', w.kopf], { cwd: w.klon, encoding: 'utf8', timeout: 120_000, env: umgebung() })
   pruefe('weder Ausgabe noch Log enthalten ein Token', !/attrappe-/.test(r.stdout + r.stderr))

@@ -141,6 +141,8 @@ function leser(): void {
   pruefe('kein Nein (`neinHandbelege`, `maengel-nein`)', neinHandbelege(belege).size === 0 && !baueNeinGilt(belege)(ID, 'primevideo', '2026-01-01'), [...neinHandbelege(belege)])
   const alleinNein = lade([sperre(C)])
   pruefe('auch die Sperre allein ist kein Nein und kein Beleg', alleinNein.length === 0 && gesperrteStaffelseiten(alleinNein).length === 1, alleinNein)
+  const andereStaffel = lade([ja(C, '2026-10-16', 1), sperre(C, '2026-12-27', 2)])
+  pruefe('eine unwirksame Sperre färbt das Ja nicht: es behält Datum und Notiz und trägt kein Sperrzeichen', andereStaffel.length === 1 && andereStaffel[0]!.dub === true && String(andereStaffel[0]!.checkedAt) === '2026-10-16' && !andereStaffel[0]!.staffelseiteGesperrt && Boolean(andereStaffel[0]!.note?.startsWith('Tonspuren: Deutsch')), andereStaffel)
   const altesNein = lade([weg(C, '2026-08-25'), ja(C, '2026-10-16'), sperre(C)])
   pruefe('ein altes, vom Ja überholtes „nicht verfügbar“ derselben Seite lebt nicht wieder auf', altesNein.length === 0 && neinHandbelege(altesNein).size === 0, altesNein)
   const geltendesNein = lade([ja(C, '2026-08-25'), weg(C, '2026-10-16'), sperre(C)])
@@ -264,6 +266,9 @@ function datum(): void {
   pruefe('eine Seite ohne Sperre behält ihr Datum', readFileSync(DATEI, 'utf8').includes("checkedAt: '2026-10-16'"))
   einlesen(ja(C, '2027-01-10'))
   pruefe('eine ältere Meldung rückt nichts vor', gesperrteStaffelseiten(loadDubChecks()).length === 1)
+  einlesen(ja(C, '2027-01-28'))
+  einlesen(ja(C, '2027-01-12'))
+  pruefe('… und nichts zurück: die aufgehobene Sperre bleibt aufgehoben', gesperrteStaffelseiten(loadDubChecks()).length === 0 && readFileSync(DATEI, 'utf8').includes("checkedAt: '2027-01-28'"))
 
   const bestand = [ja(A), sperre(C)].join('')
   const vorgerueckt = rueckeDatumVor(bestand, ja(A, '2027-01-15').split('\n'), new Map([[`${ID}|primevideo`, '2027-01-01']]))

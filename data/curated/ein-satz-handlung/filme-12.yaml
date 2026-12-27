@@ -11,9 +11,17 @@
   satz: "Sieben Geschichten zeigen, was Kinder erleben, die auf der Flucht sind."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -101024604
+  satz: "Nach der Hochzeit von Anna und Kristoff ziehen Anna und Elsa in ein neues Abenteuer, das sie in eine rätselhafte Eiswelt zu einem neuen Gegner führt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101061779
-  satz: "Der Floh Felix hält sich für einen Nashornkäfer und muss sein Zuhause retten, als sein Stamm bedroht wird, wobei er entdeckt, wer er ist."
+  satz: "Der Floh Felix hält sich für einen Nashornkäfer, zieht los, um die Heimat seines bedrohten Stammes zu retten, und findet heraus, wer er ist."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101061799
+  satz: "Julián verbringt den Sommer in Brooklyn bei seiner kaum vertrauten Oma Carmela, die ihm hilft, als Meerjungfrau bei der Parade auf Coney Island mitzugehen."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -101083127
   satz: "Nasreddin Hoca und Keloglan tun sich zusammen, um im Wald wieder für Ordnung zu sorgen."
@@ -23,6 +31,18 @@
   satz: "Der Künstler John Heartfield, früh Kommunist und Vater der politischen Fotomontage, wird für die Nazis rasch zum gefährlichen Gegner."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -101110132
+  satz: "Der Esel aus „Shrek“ rückt in den Mittelpunkt, mit seiner Drachenfrau und den gemeinsamen Kindern, halb Esel, halb Drache."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -101138528
+  satz: "In London brechen böse Feen jede Regel, bis sie versehentlich die junge Fei Chang zur Fee machen und merken, dass die ganze Magie vor dem Kollaps steht."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -101156621
+  satz: "Die Ninja Turtles bekommen es mit einem neuen, tödlichen Gegner zu tun: Shredder."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101182573
   satz: "Nach einem Mittagsschlaf am 24. Dezember erwacht Angelo wieder am Morgen desselben Tages und hängt in einer Zeitschleife fest."
   quellen: [tmdb]
@@ -31,9 +51,17 @@
   satz: "Die Freunde der Rafadan Tayfa erkunden in Gordion, der alten Hauptstadt der Phrygier, die Geheimnisse der Vergangenheit."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -101247047
+  satz: "Ein Hund geht in Kalkutta verloren und bricht mit einem charmanten Straßenhund zu einer Reise quer durch Indien auf."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101307702
   satz: "Als sich Piraten als Filmteam vor der Insel Iloka einschleichen, wollen Flipper und Lopaka verhindern, dass die verfluchte Neptun-Statue Unheil anrichtet."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101308396
+  satz: "Ein Außerirdischer sucht auf der Erde den verschollenen Herrscher seines Planeten, um dort Frieden zu stiften, und ein behinderter Junge hilft mit Freunden."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -101403954
   satz: "Mit Dschungelausrüstung hilft die PAW Patrol Tracker und Carlos, den versteckten Dschungel zu erkunden und zu schützen."
@@ -43,6 +71,10 @@
   satz: "Lindas Urlaub mit ihrem Freund Andy rückt in weite Ferne, als ihre Oma stirbt und Linda unbedingt deren letzten Willen erfüllen will."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -101421434
+  satz: "Ein Geheimdienst wirbt Gummibär an, um Dr. Verde zu stoppen, der alles Grün vom Planeten tilgen will, während Gummibär glaubt, nur Zuckerwatte zu testen."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101448743
   satz: "Ryder und seine Hunde müssen Rettungseinsätze sowohl am Boden als auch aus der Luft stemmen."
   quellen: [tmdb]
@@ -51,6 +83,14 @@
   satz: "Als eine Bande den Geiger Yumi aus dem Singenden Wald entführt, zieht Hase Momo in die Stadt und schmiedet mit neuen Freunden einen Rettungsplan."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -101466230
+  satz: "Am Abend von Helges Beförderung zum Bankchef wird der Tresor geleert, alle halten ihn für den Dieb, und er jagt mit Ratte Dante den wahren Täter."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -101480503
+  satz: "JJs geliebter Teddy ist verschwunden, und er folgt ihm mit seinen Freunden in ein Zauberland, in dem Singen verboten ist."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101497464
   satz: "Der schwarze Kater Nero steht beim Katzen-Mafiaboss Rocco in Venedig tief in der Kreide und muss eine unerwartete Freundschaft eingehen."
   quellen: [tmdb]
@@ -58,6 +98,14 @@
 - id: -101500625
   satz: "Bella, Ruby und ihre Mitschülerinnen reisen in die versteckte Rainbow World und lernen dort, mit ihren Fähigkeiten anderen zu helfen."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101554353
+  satz: "Die Simpsons erfahren, dass ihnen eine wenig erfreuliche Zukunft bevorsteht."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
+- id: -101566727
+  satz: "Weil der junge Topagent Zac leichtsinnig war, erbeutet ein Zauberer eine Waffe, die Erwachsene zu Kleinkindern macht, und Zac muss ihn mit Rivalin Mica stoppen."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -101619903
   satz: "Ein kleines Einhorn, das zu allem Nein sagt, büxt aus der Zuckerwattewelt aus und findet in Waschbär, Wachhund und Prinzessin ebenso sture Gefährten."
@@ -68,12 +116,20 @@
   quellen: [tmdb]
   geprueftAm: 2026-12-27
 - id: -101673194
-  satz: "Für die Louds geht es auf Europareise, von London über Italien und Transsilvanien in die Schweiz und nach Griechenland."
+  satz: "Die Louds reisen quer durch Europa, mit Stationen in London, Italien, Transsilvanien, Griechenland und der Schweiz."
   quellen: [tmdb]
   geprueftAm: 2026-12-27
+- id: -101680650
+  satz: "Dory findet im Meer eine unerwartete Verbündete: eine Plastiktüte, die durchs Wasser treibt."
+  quellen: [Wikipedia]
+  geprueftAm: 2026-12-27
 - id: -101691480
-  satz: "Wo Menschen daheim sind, reicht von warmen Kindheitserinnerungen bis zu kalten Momenten auf der Straße."
+  satz: "Daheim kann vieles heißen: Der Film schaut auf Orte von der warmen Kindheitserinnerung bis zur kalten Zeit auf der Straße."
   quellen: [tmdb]
+  geprueftAm: 2026-12-27
+- id: -101691538
+  satz: "Autor Eddie wird versehentlich ins Land über den Wolken geschleudert und will mit der Witwe des Riesen wiedergutmachen, was Jack dort angerichtet hat."
+  quellen: [Wikipedia]
   geprueftAm: 2026-12-27
 - id: -101718699
   satz: "Der scheue Raketenmechaniker Joe ist lieber mit Werkzeug als mit Menschen zusammen, während Forscherin Fran an einer pflanzenbetriebenen Rakete tüftelt."

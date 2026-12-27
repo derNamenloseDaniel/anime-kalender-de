@@ -5,6 +5,9 @@ import { synonymeJeTitel } from '../lib/sammel-titel.ts'
 import type { NichtZugeordnet } from '../lib/sammel-unzugeordnet.ts'
 import { riegelWarnung, uebernahmeAus, uebernahmeZeile } from '../lib/anime2you-uebernahme.ts'
 import type { Bestand } from '../lib/anime2you-bestand.ts'
+import { autoDiscsOhneKaufwegZurueckhalten } from '../lib/anime2you-disc-kauf.ts'
+import { discIndexLaden, type DiscIndex } from '../lib/disc-ean.ts'
+import { bekannteDiscSlugs } from '../lib/disc-ohne-produktseite.ts'
 import { ergaenzeProtokoll, LESER_DATEI, leserFuerBau, leserScharf, leserZeile, schattenLauf, type LeserEintrag, type LeserLauf, type LeserProtokoll } from '../lib/anime2you-leser.ts'
 import { istClaudeLesung } from '../lib/claude-lesung.ts'
 import { quellenName } from '../lib/meldungen.ts'
@@ -72,7 +75,9 @@ export function claudeDiscDoppelteEntfernen(releases: Release[]): Release[] {
     const tag = r.schedule.firstEpisodeDate
     const j = releases.findIndex((o) => o !== r && o.platform === 'disc' && !istClaudeLesung(o) && o.titleId === r.titleId && o.schedule.firstEpisodeDate === tag)
     if (j < 0) continue
-    releases[j] = mitUeberholtenBelegen(releases[j]!, r)
+    const bleibt = mitUeberholtenBelegen(releases[j]!, r)
+    /* Die Feed-Meldung kennt keinen Produktlink, die Lesung schon; ein Handeintrag kann eine andere Ausgabe meinen und behält seinen Stand. */
+    releases[j] = bleibt.automatisch && !bleibt.buyUrl && r.buyUrl ? { ...bleibt, buyUrl: r.buyUrl } : bleibt
     entfernt.push(...releases.splice(i, 1))
   }
   return entfernt
@@ -89,6 +94,24 @@ function mitUeberholtenBelegen(bleibt: Release, lesung: Release): Release {
   const heute = todayIso()
   const bisher = bleibt.quellen ?? bleibt.sources.map((url) => ({ url, name: quellenName(url), gesehenAm: heute, stand: 'aktuell' as const }))
   return { ...bleibt, sources: [...bleibt.sources, ...alt.map((q) => q.url)], quellen: [...bisher, ...alt] }
+}
+
+/**
+ * Der letzte Disc-Schritt von Phase 08: automatische Disc-Termine bekommen die Produktseite ihres Artikels; wer keine hat und neu ist, wird zurückgehalten
+ * (`autoDiscsOhneKaufwegZurueckhalten`) und steht mit Grund in `nicht-zugeordnet.json`. Danach reicht ein Handeintrag mit `buyUrl`.
+ */
+export function discsOhneKaufweg(releases: Release[], lies: typeof readJson = readJson, index: DiscIndex = discIndexLaden()): NichtZugeordnet[] {
+  const { vorschlaege } = lies<Bestand>('data/proposals/anime2you-extraktion.json', { gelesen: {}, vorschlaege: [] })
+  const zurueck = autoDiscsOhneKaufwegZurueckhalten(releases, vorschlaege, index, bekannteDiscSlugs(lies))
+  if (zurueck.length) warn(`${zurueck.length} neue Disc-Termine ohne Produktseite zurückgehalten (Handeintrag mit buyUrl nötig): ${zurueck.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
+  return zurueck.map((r) => ({
+    titel: r.name,
+    artikel: r.sources[0] ?? '',
+    tag: r.schedule.firstEpisodeDate,
+    anbieter: ['disc'],
+    quelle: 'Disc ohne Produktseite',
+    grund: 'ohneKaufweg: Der Artikel nennt keine eindeutige Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin',
+  }))
 }
 
 /** Die Tageszeile des Leser-Schattens in `LESER_DATEI`; ein Fehler beim Schreiben stoppt den Bau nicht (er wird gemeldet), die Datei ist nur Messung. */

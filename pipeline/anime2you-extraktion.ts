@@ -23,6 +23,7 @@ import { log, readJson, ROOT, sleep, warn, writeJson } from './lib/util.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 import { artikelText, lohntLesung, neueKandidaten, rubrikenAusHtml, type Kandidat } from './lib/anime2you-artikel.ts'
 import { mitPrimeKanal, offenePrimeKanaele, primeKanaeleImArtikel } from './lib/anime2you-prime-kanal.ts'
+import { discLinksImArtikel, mitDiscKauf } from './lib/anime2you-disc-kauf.ts'
 import { beschreibe, pruefeVorschlag, sauber } from './lib/anime2you-vorschlag.ts'
 import { aktionsSignal } from './lib/anime2you-aktion.ts'
 import { ergaenzeBestand, mitWiderspruechen, type Bestand, type GelesenerArtikel, type GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
@@ -99,6 +100,7 @@ async function auswahl(ordner: string): Promise<void> {
     /* Die Links stehen nur im HTML, nicht im Artikeltext: hier gelesen, beim Übernehmen an die Prime-Vorschläge gehängt. */
     const primeKanaele = primeKanaeleImArtikel(html!)
     if (primeKanaele.length) k.primeKanaele = primeKanaele
+    k.discLinks = discLinksImArtikel(html!)
     if ('grund' in antwort) {
       aus.kandidaten.push({ ...k, rubriken: rubrikenAusHtml(html!) })
       continue
@@ -160,7 +162,7 @@ function uebernehmen(ordner: string): void {
       if ('grund' in geprueft) verworfen.push({ artikelId: k.id, titel: k.titel, vorschlag: beschreibe(roh), grund: geprueft.grund })
       else neu.push({ ...geprueft.ok, artikelId: k.id, artikel: k.titel, quelle: k.url, veroeffentlicht: k.veroeffentlicht, gelesenAm: heute, ...(vomLeser ? { leser: true as const } : {}) })
     }
-    for (let i = abArtikel; i < neu.length; i++) neu[i] = mitPrimeKanal(neu[i]!, k.primeKanaele ?? [])
+    neu.push(...mitDiscKauf(neu.splice(abArtikel), k.discLinks).map((v) => mitPrimeKanal(v, k.primeKanaele ?? [])))
     for (const offen of offenePrimeKanaele(k.primeKanaele ?? [], neu.slice(abArtikel))) warn(`Artikel ${k.id}: Prime-Kanal-Link ohne Kanal am Termin – ${offen}`)
     gelesen[k.id] = { am: heute, vorschlaege: antwort.length, ...(vomLeser ? { durch: 'regel' as const } : {}), ...(grund ? { grund } : {}) }
   }

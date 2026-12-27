@@ -35,7 +35,7 @@ import type { AdnData } from '../lib/adn.ts'
 import { quellenHistorieLaden, quellenPflegen } from './nebendateien.ts'
 import { type Title, type Release } from '../../shared/types.ts'
 import { juengereMeldungImBau } from '../lib/disc-juengere-meldung.ts'
-import { claudeDiscDoppelteEntfernen, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
+import { claudeDiscDoppelteEntfernen, discsOhneKaufweg, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
 import { stelleGeschaetzteDoppelstartsEin } from './doppelter-start.ts'
 
 export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
@@ -74,7 +74,6 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   const melde = nurOmu.length > 10 ? warn : log
   melde(`${nurOmu.length} Anime2You-Meldungen nennen nur Originalton mit Untertiteln — kein deutscher Termin daraus${nurOmu.length ? `: ${nurOmu.map((v) => v.articleTitle).join(' | ')}` : ''}`)
   schreibeNurOriginalton(nurOmu)
-  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   const umgehaengt = discAufGeschwisterUmhaengen(releases, titles, discIndexLaden().ausgaben as Record<string, DiscAusgabe[]>)
   if (umgehaengt.length) log(`${umgehaengt.length} Disc-Termine an die Staffel umgehängt, deren Ausgabe sie führt: ${umgehaengt.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   const verschoben = verschiebungenAnwenden(releases, mitHandartikeln(rohVorschlaege.proposals ?? [], verschiebungsArtikelVonHand()), todayIso(), titles, discIndexLaden())
@@ -84,6 +83,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   juengereMeldungImBau(releases, rohVorschlaege.proposals ?? [])
   const claudeDoppelt = claudeDiscDoppelteEntfernen(releases)
   if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
+  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsOhneKaufweg(releases), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   stelleGeschaetzteDoppelstartsEin(releases)
   if (ausMeldungen.length)
     log(

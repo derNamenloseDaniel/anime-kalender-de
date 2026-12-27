@@ -17,6 +17,8 @@
 
 **Was offen bleibt.** Das Netz (`npm ci` und einige Prüfungen brauchen es), Verbrauch von Platte und Speicher (der Job endet nach 20 min) und eine Lücke im Kernel. Ein PR kann sein eigenes Ergebnis fälschen, das kann er in der Kette auch; an andere PRs kommt er nicht.
 
+**Zweiter Nutzer (27.12.2026).** Die Abfahrt des Zugs fährt `npm ci` und die Wächter gesenkter Grenzen in derselben Kapsel ([Abfahrt](zug-abfahrt-gesenkte-grenzen-26-12-2026.md)).
+
 **Handweg.** `pr-mergen.mjs` und `pr-nachrechnen.mjs` nutzen dieselbe Kapsel. Ausnahme ist Windows (Daniels Rechner), dort gibt es sie nicht. Hinnehmbar, weil der Aufruf nichts Neues erlaubt: Hierher kommen nur PRs aus diesem Repo mit grüner Kette und Prüfer-ok (sonst Exit 5), und nach dem Merge holt `git pull` denselben Code in den Hauptordner, dessen Werkzeuge derselbe Benutzer fährt.
 
 **Fallen beim Bau.** Der Runner hat unter `/proc` eine beschreibbare Einhängung (`/proc/sys/fs/binfmt_misc`), die Cloud-Sitzung nicht; die Selbstprobe fand sie in der Kette. Seither fällt das geerbte `/proc` ganz weg, alles andere wird nur lesbar, bevor etwas verdeckt wird, und der Test stellt fremde Einhängungen unter `/proc`, `/sys`, `/mnt` und `/run` nach. Der Übersetzungsspeicher von tsx liegt in `/tmp`: mit frischem `/tmp` je Prüfung schafften es nur 31 von 61 in die Frist, darum gehört `/tmp` zum Werk. Weil Dateien dort nach der Prozessnummer heißen, zählt jede gleichzeitige Kapsel ab einer anderen (`PID_SCHRITT`, 24.12.2026). Und fehlt tsx, ist jede Prüfung rot, auch auf zug allein, und zählte als „schon rot“; jetzt ist das „nicht messbar“.

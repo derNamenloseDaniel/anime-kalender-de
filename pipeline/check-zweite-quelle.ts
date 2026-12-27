@@ -117,6 +117,24 @@ console.log('\nGegenfälle JustWatch (die Seite ist jeweils mit Deutsch gemessen
   pruefe('„offen“: bestätigter deutscher Ton klärt die Sprache', lauf(offen, jw({ staffeln: undefined, angebote: [{ anbieter: 'Crunchyroll', art: 'FLATRATE', audio: ['de'] }] })).length === 1 && offen.sprache === undefined, offen)
 }
 
+console.log('\nKanal in anderer Schreibweise (ProSieben FUN, zehn Ghibli-Filme ab 22.12.2026):')
+{
+  const film = (kanal: string) => rel({ kanal, releaseType: 'movie', dateMeaning: undefined })
+  const fun = jw({ staffeln: undefined, angebote: [{ ...aniverse, anbieter: 'ProSieben Fun Amazon Channel', audio: ['de'] }] })
+  const r = film('ProSieben FUN')
+  pruefe('JustWatch „Fun“, Termin „FUN“, Seite nach dem Start gemessen: „≈“ weg', lauf(r, fun, [messung()]).length === 1 && !r.schedule.estimated, r)
+  const adn = film('ADN')
+  const jwAdn = jw({ staffeln: undefined, angebote: [{ ...aniverse, anbieter: 'Anime Digital Network Amazon Channel' }] })
+  pruefe('JustWatch „Anime Digital Network“, Termin „ADN“: derselbe Kanal', lauf(adn, jwAdn, [messung()]).length === 1 && !adn.schedule.estimated, adn)
+  const nein = (name: string, release: Release, befund: JwBefundKurz, belege = [messung()]) => pruefe(`Gegenfall: ${name}: „≈“ bleibt`, lauf(release, befund, belege).length === 0 && release.schedule.estimated === true, release)
+  nein('Seite nie gemessen', film('ProSieben FUN'), fun, [])
+  nein('Seite nur vor dem Start gemessen', film('ProSieben FUN'), fun, [messung({ checkedAt: '2026-08-25', dub: true, kanalMessung: undefined })])
+  nein('ohne deutschen Ton', film('ProSieben FUN'), { ...fun, angebote: [{ ...fun.angebote![0]!, audio: ['ja'] }] })
+  nein('fremder Kanal (ProSieben MAXX)', film('ProSieben MAXX'), fun)
+  nein('RTL+ ist nicht RTL+ Max', film('RTL+'), { ...fun, angebote: [{ ...aniverse, anbieter: 'RTL+ Max Amazon Channel' }] })
+  nein('gleicher Name ohne Kanal', film('Crunchyroll'), { ...fun, angebote: [{ ...aniverse, anbieter: 'Crunchyroll' }] })
+}
+
 console.log('\nWiderlegen: The Irregular, Staffel 2, bei anderen Anbietern, nicht bei Aniverse:')
 {
   const prime = { anbieter: 'Amazon Prime Video', art: 'FLATRATE', audio: ['de', 'ja'] }
@@ -131,7 +149,9 @@ console.log('\nWiderlegen: The Irregular, Staffel 2, bei anderen Anbietern, nich
   const ohneKanal = (platform: Release['platform']) => irregular({ slug: `auto-7-${platform}`, platform, kanal: undefined })
   nein('Plattform aniverse ohne Kanal: kein bekannter Name bei JustWatch', ohneKanal('aniverse'), einstaffelig)
   nein('RTL+: kein bekannter Name bei JustWatch', ohneKanal('rtlplus'), einstaffelig)
-  nein('Kanal, den JustWatch nirgends so nennt', irregular({ kanal: 'ANIVERSE' }), einstaffelig)
+  nein('Kanal, den JustWatch nirgends so nennt', irregular({ kanal: 'RTL+' }), einstaffelig)
+  const gross = irregular({ kanal: 'ANIVERSE' })
+  pruefe('Kanal nur anders geschrieben: erkannt, also widerlegt', widerlegeDurchZweiteQuelle([gross], { '7': einstaffelig, ...anderer }, HEUTE).length === 1, gross.widerlegt)
   const netflix = ohneKanal('netflix')
   const mitNetflix = { '7': einstaffelig, '9': jw({ staffeln: undefined, angebote: [{ anbieter: 'Netflix', art: 'FLATRATE', audio: ['de'] }] }) }
   pruefe('Netflix ist bekannt und fehlt hier → widerlegt', widerlegeDurchZweiteQuelle([netflix], mitNetflix, HEUTE).length === 1, netflix.widerlegt)

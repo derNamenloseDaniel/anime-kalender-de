@@ -1,6 +1,7 @@
 import type { ReleaseEvent } from '../../shared/types.ts'
 import { formatDate } from '../../shared/time.ts'
 import { SLOGAN } from '../../shared/marke.ts'
+import { titelLink, type HatSeite } from './mail-abschnitte.ts'
 import type { DigestOptions, NeuMitSynchro } from './templates.ts'
 
 /* Teile von `digestMail()`: Betreff, Kopfkästen, Fußzeile. */
@@ -55,12 +56,13 @@ export function digestBetreff({ neu, neuGemerkt, neuAusReihe, auchBei, mine, res
 }
 
 /** Die Kästen ganz oben: neue Synchro, Neues aus Reihen, weitere Anbieter. */
-export function neuBloecke({ neu, neuGemerkt, neuAusReihe, auchBei, siteUrl }: {
+export function neuBloecke({ neu, neuGemerkt, neuAusReihe, auchBei, siteUrl, hatSeite }: {
   neu: NeuMitSynchro[]
   neuGemerkt: NeuMitSynchro[]
   neuAusReihe: NeuMitSynchro[]
   auchBei: NonNullable<DigestOptions['auchBei']>
   siteUrl: string
+  hatSeite?: HatSeite
 }): string {
   /**
    * Die Nachricht ganz oben, in Grün und mit eigenem Kasten.
@@ -83,7 +85,7 @@ export function neuBloecke({ neu, neuGemerkt, neuAusReihe, auchBei, siteUrl }: {
   */
   const eintrag = (n: NeuMitSynchro) =>
     `<p style="margin:0 0 8px;padding:11px 13px;background:#10251d;border-left:3px solid #34d399;border-radius:0 8px 8px 0;">
-       <a href="${siteUrl}#/datenbank?t=${n.id}" style="color:#e2e8f0;font-weight:700;text-decoration:none;font-size:15px;">${n.name}</a><br>
+       <a href="${titelLink(siteUrl, n.id, hatSeite)}" style="color:#e2e8f0;font-weight:700;text-decoration:none;font-size:15px;">${n.name}</a><br>
        <span style="color:#9aa5bd;font-size:13px;">${
          n.termin ? `Erster deutscher Termin: ${formatDate(n.termin)}` : 'Angekündigt — ein Termin steht noch aus.'
        }</span>
@@ -119,7 +121,7 @@ export function neuBloecke({ neu, neuGemerkt, neuAusReihe, auchBei, siteUrl }: {
        ${auchBei
          .map(
            (a) =>
-             `<p style="margin:0 0 6px;color:#cbd5e1;font-size:14px;"><a href="${siteUrl}#/datenbank?t=${a.id}" style="color:#e2e8f0;font-weight:700;text-decoration:none;">${a.name}</a> — jetzt auch auf Deutsch bei ${a.anbieter}</p>`,
+             `<p style="margin:0 0 6px;color:#cbd5e1;font-size:14px;"><a href="${titelLink(siteUrl, a.id, hatSeite)}" style="color:#e2e8f0;font-weight:700;text-decoration:none;">${a.name}</a> — jetzt auch auf Deutsch bei ${a.anbieter}</p>`,
          )
          .join('')}`
     : ''

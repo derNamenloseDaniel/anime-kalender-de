@@ -1,13 +1,17 @@
-import type { Dataset, WochenStart } from './data.ts'
+import type { Dataset, DatenbankStart, WochenStart } from './data.ts'
 import type { AppRoute } from './router.ts'
+import { geholteSeite } from './geholte-titelseite.ts'
 
 /**
  * **Die Titelseite öffnet ihr Panel aus der Seite selbst** (`shared/titel-start.ts`): Das HTML trägt den Titel samt Reihe, das Panel wartet nur auf sein Paket und
  * `meta.json`. Dahinter steht die Woche aus der Wochen-Datei, wenn sie für die Adresse reicht, sonst das Wochen-Skelett, bis der volle Datensatz da ist.
+ * Einen Titel in der Raute (`#/woche?t=`, `#/datenbank?t=`) holt das Skript im Kopf aus dessen Titelseite (`geholte-titelseite.ts`), der Ablauf ist derselbe.
  * Hier liegt nur die Weiche; Lesen und Bauen stehen in `titel-start-laden.ts` (Start-Budget).
  */
 export interface TitelStart {
   id: number
+  /** Die Ansicht, über der das Panel aufging. */
+  view: AppRoute['view']
   /** Datensatz des Panels: der Titel und seine Reihe. */
   data: Dataset
   /** Datensatz der Seite dahinter, solange weder Woche noch voller Datensatz da ist (nur `meta`). */
@@ -17,6 +21,8 @@ export interface TitelStart {
 export interface TitelStartZiel {
   setTitel: (t: TitelStart) => void
   setWoche: (w: WochenStart) => void
+  /** Die erste Seite der Datenbank für die Ansicht hinter dem Panel; fehlt, wenn die Adresse mehr verlangt als ihre Kopfdatei trägt. */
+  setDatenbank?: (k: DatenbankStart) => void
   starteVoll: () => void
   /** Hierhin kommt der Riegel dieses Starts; der volle Datensatz wartet auf ihn (`useStartdaten`). */
   riegel: { current: Riegel | undefined }
@@ -55,9 +61,9 @@ export function neuerRiegel(beiBedienung: (f: () => void) => void): Riegel {
  */
 export const titelNachladen = (): string | null => (panelDecktAlles() && (window as { __akWoche?: boolean }).__akWoche !== false ? null : '[data-panel] img')
 
-/** Ob die Adresse genau den Titel über der Woche öffnet, den die Seite trägt (Marke im Kopf, `pipeline/lib/titel-start-seite.ts`). */
+/** Ob die Adresse über der Woche oder der Datenbank genau den Titel öffnet, den die Seite trägt (Marke im Kopf, `pipeline/lib/titel-start-seite.ts`), oder das Skript im Kopf dessen Seite holt. */
 export const titelStartMoeglich = (route: Pick<AppRoute, 'view' | 'title'>): boolean =>
-  route.view === 'woche' && route.title !== undefined && (window as { __akTitelStart?: number }).__akTitelStart === route.title
+  (route.view === 'woche' || route.view === 'datenbank') && route.title !== undefined && (geholteSeite() !== undefined || (window as { __akTitelStart?: number }).__akTitelStart === route.title)
 
 /** So lange darf der Start aus der Seite dauern (hängendes Paket); danach läuft der volle Weg an. */
 export const TITEL_START_FRIST_MS = 8000
@@ -95,12 +101,12 @@ export const beiVoll = (f: (voll: Dataset) => void): void => void (empfaenger = 
 export const meldeVoll = (voll: Dataset): void => empfaenger?.(voll)
 
 /**
- * Was der Start aus der Seite der App gibt: ob die Adresse noch genau diesen Titel öffnet (`gueltig`), den Datensatz des Panels und den Hintergrund der Woche.
+ * Was der Start aus der Seite der App gibt: ob die Adresse noch genau diesen Titel öffnet (`gueltig`), den Datensatz des Panels und den Hintergrund der Ansicht.
  * Sind die vollen Dateien gescheitert (`fehler`), trägt der Start nur noch den eigenen Titel: Danach zeigt die App ihre Fehleranzeige statt eines ewigen Skeletts.
  */
 export function titelLage(teil: TitelStart | undefined, route: Pick<AppRoute, 'view' | 'title'>, fehler = false): { gueltig: boolean; panel?: Dataset; hintergrund?: Dataset } {
-  const woche = teil !== undefined && route.view === 'woche'
-  const gueltig = woche && route.title === teil.id
+  const dahinter = teil !== undefined && route.view === teil.view
+  const gueltig = dahinter && route.title === teil.id
   if (fehler && !gueltig) return { gueltig }
-  return { gueltig, panel: teil?.data, hintergrund: woche ? teil.hintergrund : undefined }
+  return { gueltig, panel: teil?.data, hintergrund: dahinter ? teil.hintergrund : undefined }
 }

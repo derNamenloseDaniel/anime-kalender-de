@@ -1,7 +1,7 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-preisaktion.ts"]},
   {"name":"alte Fehlerzeile: Art aktion fehlt in ARTEN","aenderungen":[{"datei":"pipeline/lib/anime2you-vorschlag.ts","suche":"'rhythmus', 'aktion'] as const","ersetze":"'rhythmus'] as const"}],"tests":["npx tsx pipeline/check-preisaktion.ts"]},
-  {"name":"aktion: Datum wie bei Terminen geprüft (heute zählt nicht)","aenderungen":[{"datei":"pipeline/lib/anime2you-vorschlag.ts","suche":"(v.art === 'aktion' ? pruefeAktion(v, bezug.veroeffentlicht) : pruefeDatum(v, bezug))","ersetze":"pruefeDatum(v, bezug)"}],"tests":["npx tsx pipeline/check-preisaktion.ts"]},
+  {"name":"aktion: Datum wie bei Terminen geprüft (heute zählt nicht)","aenderungen":[{"datei":"pipeline/lib/anime2you-vorschlag.ts","suche":"(v.art === 'aktion' ? pruefeAktion(v, bezug.veroeffentlicht) : pruefeDatum(v, bezug, Boolean(warnung)))","ersetze":"pruefeDatum(v, bezug, Boolean(warnung))"}],"tests":["npx tsx pipeline/check-preisaktion.ts"]},
   {"name":"aktion: heute gilt für jeden Tag","aenderungen":[{"datei":"pipeline/lib/anime2you-aktion.ts","suche":"const heute = v.datum === veroeffentlicht && HEUTE.test(v.zitat)","ersetze":"const heute = HEUTE.test(v.zitat)"}],"tests":["npx tsx pipeline/check-preisaktion.ts"]},
   {"name":"aktion: Aktionswort nicht verlangt","aenderungen":[{"datei":"pipeline/lib/anime2you-aktion.ts","suche":"if (!AKTION_WORT.test(v.zitat)) return","ersetze":"if (false) return"}],"tests":["npx tsx pipeline/check-preisaktion.ts"]},
   {"name":"aktion: Produkte mit Adresse erlaubt","aenderungen":[{"datei":"pipeline/lib/anime2you-aktion.ts","suche":" && !/https?:|www\\./i.test(x))","ersetze":")"}],"tests":["npx tsx pipeline/check-preisaktion.ts"]},

@@ -1,8 +1,9 @@
 import '../lib/i18n-spaet.ts' // Texte der nachgeladenen Ansichten
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useUeberlaeuft } from '../lib/use-ueberlaeuft.ts'
-import { type NewsArt, type NewsEintrag } from '@shared/types.ts'
-import { feedUrl, loadNews, type Dataset } from '../lib/data.ts'
+import { NEWS_TAGE } from '@shared/news-fenster.ts'
+import { type NewsArt } from '@shared/types.ts'
+import { feedUrl, type Dataset } from '../lib/data.ts'
 import { useLang } from '../lib/i18n.tsx'
 import { datumKurz } from '../lib/news-text.ts'
 import { todayIso, addDays } from '@shared/time.ts'
@@ -14,6 +15,7 @@ import { AELTERE_SCHRITT_TAGE } from '../lib/news-gruppen.ts'
 import { NewsFilterKnoepfe } from './news-eintrag.tsx'
 import { NewsTag } from './news-tag.tsx'
 import { useNewsListe } from '../lib/use-news-liste.ts'
+import { useNewsMeldungen } from '../lib/use-news-meldungen.ts'
 import { useNewsAufklappen } from '../lib/use-news-aufklappen.ts'
 import { Ladeplatz } from './Ladeplatz.tsx'
 
@@ -118,7 +120,6 @@ export function KinoKarussell({
  */
 export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: number) => void }): React.JSX.Element {
   const { t } = useLang()
-  const [meldungen, setMeldungen] = useState<NewsEintrag[] | null>(null)
   const [filter, setFilter] = useState<NewsArt | null>(null)
   /*
     **Vorn stehen die letzten 14 Tage, Älteres auf Knopfdruck** (Daniel,
@@ -128,18 +129,9 @@ export function NewsView({ data, oeffne }: { data: Dataset; oeffne: (titelId: nu
   */
   const [aeltereTage, setAeltereTage] = useState(0)
   const [gleichOffen, setGleichOffen] = useState<Set<string>>(new Set())
-  const grenze = addDays(todayIso(), -14 - aeltereTage)
+  const grenze = addDays(todayIso(), -NEWS_TAGE - aeltereTage)
 
-  useEffect(() => {
-    let abgebrochen = false
-    void loadNews().then((liste) => {
-      if (!abgebrochen) setMeldungen(liste)
-    })
-    return () => {
-      abgebrochen = true
-    }
-  }, [])
-
+  const meldungen = useNewsMeldungen()
   const { verlaeufe, jeArt, tage, aeltereGibtEs } = useNewsListe(data, meldungen, grenze, filter)
   const { offen, umschalten } = useNewsAufklappen(oeffne)
 

@@ -378,13 +378,14 @@ export function loadFranchisesNachTiteln(): Promise<Franchises> {
  * Termine sehen, nicht die Chronik. 275 Meldungen sind rund 60 KB.
  */
 export function loadNews(): Promise<NewsEintrag[]> {
-  return gemerkt('news', () => loadJson<NewsEintrag[]>('news.json')
-    .then((liste) => {
-      for (const m of liste) if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
-      merkeSammelartikel(liste)
-      return liste
-    })
-    , () => [])
+  return gemerkt('news', () => loadJson<NewsEintrag[]>('news.json').then(bereiteNewsAuf), () => [])
+}
+
+/** Ergänzt die gekürzten Cover-Adressen und merkt sich die Sammelartikel der Liste. */
+export function bereiteNewsAuf(liste: NewsEintrag[]): NewsEintrag[] {
+  for (const m of liste) if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
+  merkeSammelartikel(liste)
+  return liste
 }
 
 

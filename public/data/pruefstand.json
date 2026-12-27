@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-12-27T15:43:34.652Z",
+ "erzeugtAm": "2026-12-27T16:34:57.512Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1127,
-   "gesamt": 1165,
+   "gemeldet": 1124,
+   "gesamt": 1162,
    "offen": 38,
    "ohneSeite": 2,
    "suchAdressen": [
@@ -29,11 +29,6 @@
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …ACDL6P",
      "seit": "2026-12-11",
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CKNLVYRH",
-     "titel": "Mushoku Tensei: Jobless Reincarnation - Staffel 2 Cour 2 (Mushoku Tensei: Jobless Reincarnation Season 2 Part 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CM9W8Z9D",
@@ -112,6 +107,11 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CHBSB5JW",
      "titel": "Miss Kobayashi’s Dragon Maid S (Miss Kobayashi's Dragon Maid S)",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CJG2B142",
+     "titel": "Dr. Stone: Stone Wars",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -214,6 +214,7 @@
     "B0CH8VVLKB": 24,
     "B0FX1R3M1K": 37,
     "B0DK9RW8NK": 24,
+    "B0H4NHJPMJ": 25,
     "B00WZUS3EI": 26,
     "B0CHH6TTQ6": 24,
     "B0DJD3V2W9": 12,
@@ -283,6 +284,7 @@
     "B0F14S6334": 12,
     "0GZZW2CDSPJY95EL7FSWFDN6V2": 13,
     "B0GXK7RJFW": 39,
+    "B0F4VGY2QP": 12,
     "B0CH8YTK4T": 12,
     "B0CHH61FPJ": 13,
     "B0GRJ77R15": 13,
@@ -338,6 +340,7 @@
     "B0H348BY3J": 12,
     "B0GFC11F2R": 13,
     "B0B8SLRX6J": 12,
+    "B0CG8Q42RH": 13,
     "0FJOQHOAFIXXM8S33J6VVL4AHQ": 12,
     "B0CH5XV169": 12,
     "B0CWF24FSQ": 12,
@@ -362,6 +365,7 @@
     "B0CLFWXQC4": 28,
     "B0DZ2ZDJNV": 28,
     "B0CVS8488Z": 24,
+    "B0CM966R9V": 24,
     "B0CWKZ91KX": 21,
     "B0DHVD768H": 14,
     "B0CYFKT276": 13,
@@ -379,6 +383,7 @@
     "B0GZD5N2GP": 10,
     "B0DKVR6N6P": 12,
     "B0DZCJFGCL": 12,
+    "B0H61V7KQN": 14,
     "B0DZ75H7NL": 13,
     "B0FMQS7651": 12,
     "B0D8Z7K7Y3": 12,

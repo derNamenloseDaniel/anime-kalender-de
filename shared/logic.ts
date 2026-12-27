@@ -361,9 +361,9 @@ function uhrzeitAusPlan(s: NonNullable<Release['schedule']>) {
   return s.time && s.timeEstimated ? { time: s.time, timeEstimated: true } : { time: s.time }
 }
 
-/** Die Folgenzahl am Termin; steht sie nur für die letzte gesichtete Folge, gibt es keinen Nenner. */
+/** Die Folgenzahl am Termin; ohne belegte Zahl oder mit nur gesichteter gibt es keinen Nenner („1 von 1“, Bride of the Barrier Master). */
 function gesamtzahl(s: NonNullable<Release['schedule']>, letzte: number): { episodeCount?: number } {
-  return s.episodeCountNurGesichtet ? {} : { episodeCount: letzte }
+  return s.episodeCountNurGesichtet || s.episodeCount === undefined ? {} : { episodeCount: letzte }
 }
 
 type Plan = NonNullable<Release['schedule']>

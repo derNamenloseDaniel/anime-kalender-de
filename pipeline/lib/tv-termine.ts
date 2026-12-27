@@ -119,6 +119,7 @@ function spaetereStaffel(
  * Ordnet jede Sendung ab gestern dem TV-Termin gleichen Titels und Senders zu. Gibt es mehrere
  * (Sichtungen vor dem Start plus Handtermin, One Piece/MAXX 10.10.2026), bekommt ihn der mit dem
  * spätesten Start bis zum Sendetag, sonst der früheste — nie beide, sonst liefe zweimal „läuft gerade".
+ * Ein Handtermin für einen einzelnen Tag (`nurEinTag`) bekommt nur die Sendungen dieses Tages.
  */
 function sendungenJeTermin(
   releases: Release[],
@@ -131,6 +132,7 @@ function sendungenJeTermin(
     if (berlinTag(s.ende) < gestern) continue
     const kandidaten = releases
       .filter((r) => r.platform === 'tv' && r.titleId === s.titleId && (r.sender ?? '').toLowerCase() === s.sender.toLowerCase())
+      .filter((r) => !nurEinTag(r) || start(r) === berlinTag(s.start))
       .sort((a, b) => start(a).localeCompare(start(b)))
     const r = kandidaten.filter((k) => start(k) <= berlinTag(s.start)).at(-1) ?? kandidaten[0]
     if (r) jeTermin.set(r, [...(jeTermin.get(r) ?? []), s])
@@ -383,10 +385,23 @@ function zaehleOhneListe(liste: TvSendung[], observed: Record<number, string>, z
   return n
 }
 
+/**
+ * **Ein Handtermin mit genau einer Folge nennt einen Tag, keinen laufenden Sendeplatz** (N162, Pokémon Horizonte am 02.01.2027): Er ersetzt die
+ * Sichtungen nur an diesem Tag, die folgenden Samstage bleiben sichtbar. Filme und gesichtete Reihen (`tvLetzteSichtung`) zählen nicht dazu.
+ */
+const nurEinTag = (r: Release): boolean => r.releaseType === 'weekly' && r.schedule?.episodeCount === 1 && !r.tvLetzteSichtung
+
+/** Die Sendungen ohne die Tage, die ein Ein-Tages-Handtermin belegt. */
+function ohneHandTage(sendungen: TvSendung[], vorhanden: Release[]): TvSendung[] {
+  const schluessel = (titleId: number, sender: string | undefined, tag: string) => `${titleId}|${(sender ?? '').toLowerCase()}|${tag}`
+  const tage = new Set(vorhanden.filter((r) => r.platform === 'tv' && nurEinTag(r)).map((r) => schluessel(r.titleId, r.sender, r.schedule.firstEpisodeDate)))
+  return tage.size ? sendungen.filter((s) => !tage.has(schluessel(s.titleId, s.sender, berlinTag(s.start)))) : sendungen
+}
+
 /** Je Titel und Sender der früheste Starttag eines Handtermins; ohne Starttag gilt er für alle Sichtungen (''). */
 function handStart(vorhanden: Release[]): Map<string, string> {
   const je = new Map<string, string>()
-  for (const r of vorhanden.filter((x) => x.platform === 'tv')) {
+  for (const r of vorhanden.filter((x) => x.platform === 'tv' && !nurEinTag(x))) {
     const k = `${r.titleId}|${(r.sender ?? '').toLowerCase()}`
     const ab = r.schedule?.firstEpisodeDate ?? ''
     if (!je.has(k) || ab < je.get(k)!) je.set(k, ab)
@@ -575,7 +590,7 @@ export function releasesAusTvProgramm(
 ): Release[] {
   sendungen = einzelsendungenBeiSerien(sendungenZuordnen(sendungen, titles, vorhanden, wiki), titles, wiki).behalten
   const belegt = handStart(vorhanden)
-  const gruppen = gruppiereSendungen(sendungen, titles, belegt)
+  const gruppen = gruppiereSendungen(ohneHandTage(sendungen, vorhanden), titles, belegt)
   const aus: Release[] = []
   for (const liste of gruppen.values()) {
     liste.sort((a, b) => a.start.localeCompare(b.start))

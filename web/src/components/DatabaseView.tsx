@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 
 import type { Title } from '@shared/types.ts'
 import { DB_SEITE, type KopfZahlen } from '@shared/datenbank-kopf.ts'
@@ -15,6 +15,8 @@ import { ordneListe } from '../lib/db-liste.ts'
 import { useHinweisInhalt, type HinweisLoesen } from './SuchHinweis.tsx'
 import { useSuchhinweis } from '../lib/use-suchhinweis.ts'
 import { useShare } from '../lib/share.ts'
+import { usePlatzhalter } from '../lib/karten-platz.ts'
+import { dbListe, useGemerkteZahl } from '../lib/reiter-stelle.ts'
 import type { DbSort } from '../lib/router.ts'
 
 /* Genau so viele Karten trägt die Kopfdatei (`shared/datenbank-kopf.ts`): Die erste Seite aus ihr ist so voll wie die aus der ganzen Liste. */
@@ -75,7 +77,10 @@ export function DatabaseView({
 }: DatabaseViewProps) {
   const { share, copiedSlug } = useShare()
   const today = todayIso()
-  const [visible, setVisible] = useState(PAGE_SIZE)
+  /* Je Liste gemerkt: Nach einem Abstecher in einen anderen Reiter reicht die Liste sonst nicht bis zur alten Stelle (`reiter-stelle.ts`). */
+  const kennung = dbListe(filters, gewaehlt, grouped, ohneSynchro)
+  const [visible, zeigeMehr] = useGemerkteZahl(kennung, PAGE_SIZE)
+  const platz = usePlatzhalter(kennung)
   /* Vorgabe ist „Relevanz": mit Suche die Treffergüte, ohne Suche die Gruppen „Läuft jetzt" / „Demnächst" / „Schon erschienen". */
   const sort = gewaehlt ?? 'relevanz'
 
@@ -103,6 +108,7 @@ export function DatabaseView({
       <DbRaster
         liste={liste.slice(0, visible)}
         zahlen={teil?.zahlen ?? zahlen}
+        platz={platz}
         data={data}
         ausgeschlossen={filters.excluded}
         today={today}
@@ -120,7 +126,7 @@ export function DatabaseView({
       {teil && <div className="min-h-[40vh]" aria-busy="true" />}
 
       {liste.length === 0 && !ohneSynchroLaedt && <DbLeer ohneSynchro={ohneSynchro || hinweisDa} onOhneSynchro={() => onOhneSynchroChange(true)} />}
-      {visible < liste.length && <MehrKnopf schritt={PAGE_SIZE * 2} rest={liste.length - visible} onClick={() => setVisible((v) => v + PAGE_SIZE * 2)} />}
+      {visible < liste.length && <MehrKnopf schritt={PAGE_SIZE * 2} rest={liste.length - visible} onClick={() => zeigeMehr(PAGE_SIZE * 2)} />}
     </div>
   )
 }

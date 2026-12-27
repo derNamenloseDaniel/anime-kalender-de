@@ -85,7 +85,7 @@ export type Umgebung = {
   beobachte: (rueck: () => void) => () => void
 }
 
-const BERUEHRUNG = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const
+export const BERUEHRUNG = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const
 
 /** Beim Start: gespeicherte Lesestelle holen und wiederherstellen, sobald ihr Tag gezeichnet ist. Liefert den Abbruch. */
 export function starteWiederherstellung(u: Umgebung, ort: string, frist: (rueck: () => void, ms: number) => () => void): () => void {

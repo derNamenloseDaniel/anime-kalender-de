@@ -1,10 +1,11 @@
 import { leseZugeordnet, adresseFremdBelegt, adresseVerneint } from '../lib/prime-meldung-riegel.ts'
 import { type PlatformId, type Title } from '../../shared/types.ts'
-import { dubKey, adressGleich, type DubCheck } from '../lib/dub-confirmed.ts'
+import { dubKey, adressGleich, adressKern, type DubCheck } from '../lib/dub-confirmed.ts'
 import { germanizeUrl } from '../../shared/mappings-anbieter.ts'
 import { amazonAdresseRichten, amazonTitelAdresse } from '../lib/amazon-adresse.ts'
 import { kanalAdresseGemerkt, kanalSeiteOhneAussage, kanalWissen } from '../lib/kanal-wissen.ts'
-import { rohDeutsch } from '../lib/kanal-titel.ts'
+import { aboKennungen } from '../lib/kanal-namen.ts'
+import { belegSeitenKern, rohDeutsch } from '../lib/kanal-titel.ts'
 import { istSchwaechereSchwester } from '../lib/staerkste-seite.ts'
 import { baueSeitenUrteil } from '../lib/prime-gelesene-seite.ts'
 import type { GtiBelegt } from '../lib/prime-gleiche-gti.ts'
@@ -147,7 +148,7 @@ function verarbeiteMeldung(
   const da = findeVorhandenenVerweis(title, plattform, seite)
   if (da) {
     ergaenzeVerweis(da, belegt, seite, zaehler)
-  } else if (seite) {
+  } else if (seite && !folgeDerKanalSeite(title, alleChecks, eintrag, { gemeldeteAdresse, seite })) {
     legeVerweisAn({ title, plattform, seite, belegt, belegeDerPlattform: checksJePlattform.get(dubKey(eintrag.titleId, plattform)) ?? [] }, zaehler)
   }
 }
@@ -226,6 +227,32 @@ function seiteStattFolge(kontext: Pick<PrimeMeldungenKontext, 'alleChecks' | 'la
   const fremd = adresseFremdBelegt(kanalWissen(kontext.alleChecks), title.id, 'primevideo', gelesen)
   const bezugsweg = title.watchLinks?.some((w) => adressGleich(w.url, gelesen))
   return fremd || bezugsweg || adresseAusgeschieden(kontext, title.id, 'primevideo', gelesen) ? folge : gelesen
+}
+
+/** Was jeder mit Prime sieht, ohne einen Kanal dazuzubuchen. */
+const OHNE_KANAL = new Set(['prime', 'fvod'])
+
+/** Führt die Seite laut Notiz den Titel nur im Abo eines Zusatzkanals, weder im Prime-Abo noch zum Kauf? Ohne beide Angaben ist es nicht gewusst. */
+function nurImKanalAbo(note: string | undefined): boolean {
+  const abos = aboKennungen(note)
+  return abos.length > 0 && !abos.some((a) => OHNE_KANAL.has(a)) && /zugang=abo(?!_)/.test(note ?? '')
+}
+
+/**
+ * **Die erste Folge einer reinen Kanal-Seite ist kein zweites Angebot** (27.12.2026, The Detective Is Already Dead Staffel 2, 152677).
+ *
+ * Kommt die Meldung von der Suche oder einer gti-Adresse und steht die gelesene Seite (oder die aufgerufene Adresse) schon am Titel, wäre ein Weg
+ * auf die erste Folge derselbe noch einmal, nur ohne Kanalnamen: Die Pille verspräche den Titel im Prime-Abo. Ist die Seite auch zu kaufen
+ * (`zugang=abo_und_kauf`), bleibt der zweite Weg: Er steht für den Kauf. Zeigt der neue Weg auf die gelesene Seite selbst, trägt er ihre Kanäle
+ * und bleibt auch (To Love-Ru: Trouble 3455).
+ */
+function folgeDerKanalSeite(title: Title, alleChecks: DubCheck[], eintrag: PrimeMeldung, { gemeldeteAdresse, seite }: { gemeldeteAdresse: string; seite: string }): boolean {
+  if (!eintrag.seite || istTitelseite(gemeldeteAdresse)) return false
+  const gelesen = amazonTitelAdresse(eintrag.seite)
+  if (adressGleich(seite, gelesen)) return false
+  if (!title.streams.some((s) => adressGleich(s.url, gelesen) || adressGleich(s.url, gemeldeteAdresse))) return false
+  const belege = alleChecks.filter((c) => c.anilistId === title.id && belegSeitenKern(c) === adressKern(gelesen))
+  return belege.length > 0 && belege.every((c) => nurImKanalAbo(c.note))
 }
 
 /**

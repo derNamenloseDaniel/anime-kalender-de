@@ -151,13 +151,13 @@ function teilPasst(v: Pick<GespeicherterVorschlag, 'titel' | 'zitat'>, t: Title)
  * Der Titel einer Lesung und ob er die genannte Staffel trägt. Eine Disc-Zeile zählt mit dem Produkt aus dem Zitat (`discZeile`), nicht mit dem ganzen Zitat: in
  * einer Liste gehören die übrigen Staffeln und Filme zu anderen Titeln. Erst wenn das keinen passenden Titel ergibt, sucht `discTitel` in der Reihe.
  */
-function titelUndTeil(v: GespeicherterVorschlag, disc: DiscZeile | undefined, tag: string, index: NamenIndex): { t: Title | 'ohneTitel' | 'mehrdeutig'; passt: boolean; z?: DiscZeile } {
-  const t = zuordnen(disc?.name ?? v.titel, tag, index)
-  const passt = typeof t !== 'string' && teilPasst(disc ? { titel: disc.name, zitat: '' } : v, t)
-  const z = disc ?? (passt ? undefined : streamStaffel(v))
-  const ausReihe = z && !passt ? discTitel(z, tag, (index.serien ??= discSerien(index.titel)), index.genau.get(glatt(z.kopf)) ?? []) : undefined
+function titelUndTeil(v: GespeicherterVorschlag, z: DiscZeile | undefined, tag: string, index: NamenIndex): { t: Title | 'ohneTitel' | 'mehrdeutig'; passt: boolean; zeile?: DiscZeile } {
+  const t = zuordnen(z?.name ?? v.titel, tag, index)
+  const passt = typeof t !== 'string' && teilPasst(z ? { titel: z.name, zitat: '' } : v, t)
+  const zeile = z ?? (passt ? undefined : streamStaffel(v))
+  const ausReihe = zeile && !passt ? discTitel(zeile, tag, (index.serien ??= discSerien(index.titel)), index.genau.get(glatt(zeile.kopf)) ?? []) : undefined
   /* Eine Streaming-Staffel braucht zusätzlich dieselbe Folgenzahl: Anbieter zählen Staffeln oft anders (`anime2you-stream-staffel.ts`). */
-  return ausReihe && (disc || folgenGleich(v, ausReihe)) ? { t: ausReihe, passt: true, z } : { t, passt, z: disc }
+  return ausReihe && (z || folgenGleich(v, ausReihe)) ? { t: ausReihe, passt: true, zeile } : { t, passt, zeile: z }
 }
 
 /** Der genaue Namensindex und der schwächere der zweiten Stufe (nur Filme, `weicheNamen`). */
@@ -261,7 +261,7 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
     }
     const tag = v.datum!
     const verlust = (g: Verlustgrund, text: string): void => void (zaehle(gezaehlt, g), verluste.push({ v, grund: g, text }))
-    const { t, passt, z } = vorab ? { t: vorab, passt: teilPasst(v, vorab), z: undefined } : titelUndTeil(v, discZeile(v), tag, index)
+    const { t, passt, zeile: z } = vorab ? { t: vorab, passt: teilPasst(v, vorab) } : titelUndTeil(v, discZeile(v), tag, index)
     if (typeof t === 'string') {
       verlust(t, t === 'ohneTitel' ? 'Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)' : 'Der Name passt zu mehreren Titeln: keiner wird geraten')
       continue

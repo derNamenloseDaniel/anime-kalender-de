@@ -35,7 +35,7 @@ export type SeitenProps = Omit<ComponentProps<typeof SaisonView>, 'reiter' | 'se
 function ansicht({ route, ersetze, data, favorites, oeffne }: SeitenProps) {
   switch (route.view) {
     case 'news':
-      return <NewsView data={data} oeffne={oeffne} />
+      return <NewsView data={data} favorites={favorites} oeffne={oeffne} />
     case 'saison':
       return <SaisonView data={data} favorites={favorites} oeffne={oeffne} reiter={route.saison ?? 'jetzt'} setReiter={(saison) => ersetze({ saison })} />
     case 'verpasst':

@@ -2,33 +2,6 @@
   "stand": "2026-12-27",
   "eintraege": [
     {
-      "titel": "Berserk",
-      "artikel": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/",
-      "tag": "2026-12-26",
-      "anbieter": [
-        "primevideo"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
-      "artikel": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
-      "tag": "2026-12-26",
-      "anbieter": [
-        "disneyplus"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Naruto Shippuden",
-      "artikel": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
-      "tag": "2027-01-06",
-      "anbieter": [
-        "disneyplus"
-      ],
-      "quelle": "Sammelartikel"
-    },
-    {
       "titel": "Danganronpa 3 – Future & Despair",
       "artikel": "https://www.anime2you.de/news/1035676/aniverse-august-2026-neuzugaenge/",
       "tag": "2026-08-13",
@@ -36,16 +9,6 @@
         "primevideo"
       ],
       "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
-      "artikel": "https://www.anime2you.de/news/1089130/apothekerin-film-titelsong-historischer-rekord/",
-      "tag": "2027-03-30",
-      "anbieter": [
-        "kino"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
       "titel": "Blue Eye Samurai",
@@ -71,46 +34,6 @@
       "titel": "Jujutsu Kaisen: Der versteckte Schatz / Der verdorbene Schatz",
       "artikel": "https://www.anime2you.de/news/1087435/jujutsu-kaisen-staffel-4-start/",
       "tag": "2027-01-15",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
-      "artikel": "https://www.anime2you.de/news/1087320/apothekerin-staffel-3-teil-2-starttermin/",
-      "tag": "2027-03-30",
-      "anbieter": [
-        "kino"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "Die Tagebücher der Apothekerin: Der Schatz einer verstorbenen Dame",
-      "artikel": "https://www.anime2you.de/news/1086498/apothecary-diaries-film-synchronaufnahmen-probleme/",
-      "tag": "2027-03-30",
-      "anbieter": [
-        "kino"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "Attack on Titan: The Last Attack (Standard)",
-      "artikel": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
-      "tag": "2027-03-05",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "Spy x Family – Staffel 1 (Steelbook3)",
-      "artikel": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
-      "tag": "2027-03-05",
       "anbieter": [
         "disc"
       ],
@@ -158,26 +81,6 @@
       "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
     },
     {
-      "titel": "Infinite Stratos – Staffel 2 (Komplettbox)",
-      "artikel": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
-      "tag": "2027-01-29",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
-      "titel": "Prinzessin Mononoke (Limited Mediabook Edition)",
-      "artikel": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
-      "tag": "2027-02-19",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
       "titel": "Cyborg 009: Call of Justice (inklusive Film)",
       "artikel": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
       "tag": "2027-03-25",
@@ -198,44 +101,24 @@
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
-      "titel": "Detektiv Conan Film 27: Das 1-Million-Dollar-Pentagram",
+      "titel": "Kikis kleiner Lieferservice",
       "artikel": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
-      "tag": "2026-12-04",
+      "tag": "2026-12-24",
       "anbieter": [
         "tv"
       ],
       "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+      "grund": "handGewinnt: Handeintrag kikis-kleiner-lieferservice-prosieben-maxx-2026-12-31 nennt 2026-12-31, die Lesung 2026-12-24: der Handeintrag gewinnt"
     },
     {
-      "titel": "Die Tagebücher der Apothekerin",
-      "artikel": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
-      "tag": "2026-12-04",
+      "titel": "Tränen der Erinnerung",
+      "artikel": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
+      "tag": "2026-12-24",
       "anbieter": [
-        "disc"
+        "tv"
       ],
       "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
-      "titel": "Jujutsu Kaisen",
-      "artikel": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
-      "tag": "2026-12-04",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
-      "titel": "Kaiju No. 8",
-      "artikel": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
-      "tag": "2026-12-04",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
+      "grund": "handGewinnt: Handeintrag traenen-der-erinnerung-prosieben-maxx-2026-12-31 nennt 2026-12-31, die Lesung 2026-12-24: der Handeintrag gewinnt"
     },
     {
       "titel": "Miss Kobayashi's Dragon Maid",
@@ -248,59 +131,79 @@
       "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
     },
     {
-      "titel": "Miss Kobayashi's Dragon Maid",
-      "artikel": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
-      "tag": "2026-12-04",
+      "titel": "Die Legende der Prinzessin Kaguya",
+      "artikel": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+      "tag": "2026-12-24",
       "anbieter": [
-        "disc"
+        "tv"
       ],
       "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
+      "grund": "handGewinnt: Handeintrag die-legende-der-prinzessin-kaguya-prosieben-maxx-2026-12-31 nennt 2026-12-31, die Lesung 2026-12-24: der Handeintrag gewinnt"
     },
     {
-      "titel": "As a Reincarnated Aristocrat",
-      "artikel": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
-      "tag": "2027-01-15",
+      "titel": "Tränen der Erinnerung",
+      "artikel": "https://www.anime2you.de/news/1078075/prosieben-maxx-sechs-anime-filmpremieren/",
+      "tag": "2026-12-24",
       "anbieter": [
-        "disc"
+        "tv"
       ],
       "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
+      "grund": "handGewinnt: Handeintrag traenen-der-erinnerung-prosieben-maxx-2026-12-31 nennt 2026-12-31, die Lesung 2026-12-24: der Handeintrag gewinnt"
     },
     {
-      "titel": "Die Tagebücher der Apothekerin",
-      "artikel": "https://www.anime2you.de/news/1079883/crunchyroll-blu-ray-releaseplan-bis-januar-2027/",
-      "tag": "2027-01-15",
+      "titel": "Kikis kleiner Lieferservice",
+      "artikel": "https://www.anime2you.de/news/1077600/prosieben-maxx-weihnachten-2026-filme/",
+      "tag": "2026-12-24",
       "anbieter": [
-        "disc"
+        "tv"
       ],
       "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
+      "grund": "handGewinnt: Handeintrag kikis-kleiner-lieferservice-prosieben-maxx-2026-12-31 nennt 2026-12-31, die Lesung 2026-12-24: der Handeintrag gewinnt"
     },
     {
-      "titel": "Infinite Stratos – Staffel 2",
-      "artikel": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
-      "tag": "2027-01-29",
+      "titel": "Tränen der Erinnerung",
+      "artikel": "https://www.anime2you.de/news/1077600/prosieben-maxx-weihnachten-2026-filme/",
+      "tag": "2026-12-24",
       "anbieter": [
-        "disc"
+        "tv"
       ],
       "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
+      "grund": "handGewinnt: Handeintrag traenen-der-erinnerung-prosieben-maxx-2026-12-31 nennt 2026-12-31, die Lesung 2026-12-24: der Handeintrag gewinnt"
     },
     {
-      "titel": "The Ramparts of Ice",
-      "artikel": "https://www.anime2you.de/news/1074247/the-ramparts-of-ice-staffel-2-episodenanzahl/",
-      "tag": "2026-10-01",
+      "titel": "Die Legende der Prinzessin Kaguya",
+      "artikel": "https://www.anime2you.de/news/1077600/prosieben-maxx-weihnachten-2026-filme/",
+      "tag": "2026-12-24",
       "anbieter": [
-        "netflix"
+        "tv"
       ],
       "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
+      "grund": "handGewinnt: Handeintrag die-legende-der-prinzessin-kaguya-prosieben-maxx-2026-12-31 nennt 2026-12-31, die Lesung 2026-12-24: der Handeintrag gewinnt"
+    },
+    {
+      "titel": "Stimme des Herzens",
+      "artikel": "https://www.anime2you.de/news/1077600/prosieben-maxx-weihnachten-2026-filme/",
+      "tag": "2026-12-24",
+      "anbieter": [
+        "tv"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "handGewinnt: Handeintrag stimme-des-herzens-prosieben-maxx-2026-12-31 nennt 2026-12-31, die Lesung 2026-12-24: der Handeintrag gewinnt"
     },
     {
       "titel": "Chainsaw Man",
       "artikel": "https://www.anime2you.de/news/1074300/prosieben-maxx-wiederholt-chainsaw-man/",
       "tag": "2026-12-18",
+      "anbieter": [
+        "tv"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "tvSerie: Fernsehserie: Sendetakt nicht belegt, den Weg übernimmt das tv.de-Programm"
+    },
+    {
+      "titel": "One Piece",
+      "artikel": "https://www.anime2you.de/news/1074310/prosieben-maxx-one-piece-bald-wieder-in-doppelfolgen/",
+      "tag": "2026-12-14",
       "anbieter": [
         "tv"
       ],
@@ -328,56 +231,6 @@
       "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
     },
     {
-      "titel": "Mushoku Tensei: Jobless Reincarnation",
-      "artikel": "https://www.anime2you.de/news/1073531/akiba-pass-shop-elf-crunchyroll-neuheiten/",
-      "tag": "2027-02-05",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
-    },
-    {
-      "titel": "The 100 Girlfriends",
-      "artikel": "https://www.anime2you.de/news/1073531/akiba-pass-shop-elf-crunchyroll-neuheiten/",
-      "tag": "2027-02-05",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "Campfire Cooking in Another World with My Absurd Skill",
-      "artikel": "https://www.anime2you.de/news/1073531/akiba-pass-shop-elf-crunchyroll-neuheiten/",
-      "tag": "2027-02-19",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
-      "titel": "Spy x Family",
-      "artikel": "https://www.anime2you.de/news/1073531/akiba-pass-shop-elf-crunchyroll-neuheiten/",
-      "tag": "2027-02-19",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
-      "titel": "TSUKIMICHI: Moonlit Fantasy",
-      "artikel": "https://www.anime2you.de/news/1073531/akiba-pass-shop-elf-crunchyroll-neuheiten/",
-      "tag": "2027-02-19",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
-    },
-    {
       "titel": "STEEL BALL RUN: JoJo’s Bizarre Adventure",
       "artikel": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/",
       "tag": "2026-12-04",
@@ -386,76 +239,6 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "Mushoku Tensei: Jobless Reincarnation – Staffel 1 (Gesamtausgabe mit Schuber)",
-      "artikel": "https://www.anime2you.de/news/1073198/amazon-13-crunchyroll-animoon-neuheiten-vorbestellbar/",
-      "tag": "2027-02-05",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
-    },
-    {
-      "titel": "The 100 Girlfriends – Staffel 2 – Vol. 2",
-      "artikel": "https://www.anime2you.de/news/1073198/amazon-13-crunchyroll-animoon-neuheiten-vorbestellbar/",
-      "tag": "2027-02-05",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "BOFURI – Staffel 2 (Gesamtausgabe mit Schuber)",
-      "artikel": "https://www.anime2you.de/news/1073198/amazon-13-crunchyroll-animoon-neuheiten-vorbestellbar/",
-      "tag": "2027-02-05",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "Tsukimichi: Moonlit Fantasy – Staffel 1 (Gesamtausgabe mit Schuber)",
-      "artikel": "https://www.anime2you.de/news/1073198/amazon-13-crunchyroll-animoon-neuheiten-vorbestellbar/",
-      "tag": "2027-02-19",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
-    },
-    {
-      "titel": "2.5 Dimensional Seduction – Vol. 4 (Limited Edition)",
-      "artikel": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
-      "tag": "2026-11-20",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
-    },
-    {
-      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 1 (Limited Edition mit Sammelschuber)",
-      "artikel": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
-      "tag": "2026-11-20",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
-    },
-    {
-      "titel": "Spice and Wolf: Merchant Meets the Wise Wolf – Vol. 2 (Limited Edition)",
-      "artikel": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
-      "tag": "2026-12-18",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
     },
     {
       "titel": "Pokémon – Staffel 14 bis 16 (Limitierte Komplettbox)",
@@ -638,16 +421,6 @@
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
-      "titel": "Goblin Slayer – Staffel 2",
-      "artikel": "https://www.anime2you.de/news/1065256/prime-video-goblin-slayer-staffel-2-und-mehr/",
-      "tag": "2026-11-01",
-      "anbieter": [
-        "primevideo"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
       "titel": "Pokémon: Die Anfänge (Staffel 1 und 2)",
       "artikel": "https://www.anime2you.de/news/1065270/amazon-evangelion-und-mehr-vorbestellbar/",
       "tag": "2026-12-18",
@@ -748,16 +521,6 @@
       "grund": "handGewinnt: Handeintrag adn-1207 nennt 2024-07-04, die Lesung 2026-11-02: der Handeintrag gewinnt"
     },
     {
-      "titel": "As a Reincarnated Aristocrat",
-      "artikel": "https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/",
-      "tag": "2027-01-15",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "mehrdeutig: Der Name passt zu mehreren Titeln: keiner wird geraten"
-    },
-    {
       "titel": "Dragon Ball Z",
       "artikel": "https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/",
       "tag": "2027-01-15",
@@ -788,26 +551,6 @@
       "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
     },
     {
-      "titel": "The Apothecary Diaries",
-      "artikel": "https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/",
-      "tag": "2027-01-15",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
-      "titel": "The Rising of the Shield Hero",
-      "artikel": "https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/",
-      "tag": "2027-01-15",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
       "titel": "Fate/stay night Heaven’s Feel",
       "artikel": "https://www.anime2you.de/news/1058438/akiba-pass-shop-shield-hero-und-mehr/",
       "tag": "2026-12-18",
@@ -848,16 +591,6 @@
       "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
     },
     {
-      "titel": "The Rising of the Shield Hero",
-      "artikel": "https://www.anime2you.de/news/1058438/akiba-pass-shop-shield-hero-und-mehr/",
-      "tag": "2027-01-15",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Claude-Lesung",
-      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
-    },
-    {
       "titel": "Fate/stay night: Heaven’s Feel",
       "artikel": "https://www.anime2you.de/news/1058465/fate-stay-night-heavens-feel-erscheint-als-komplettbox/",
       "tag": "2026-12-18",
@@ -866,6 +599,16 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Virgin Road: Die Henkerin und ihre Art zu leben – Vol. 2",
+      "artikel": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "tag": "2027-01-08",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc ohne Produktseite",
+      "grund": "ohneKaufweg: Der Artikel nennt keine eindeutige Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
     },
     {
       "titel": "One Punch Man",

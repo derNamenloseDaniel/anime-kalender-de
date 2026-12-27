@@ -4,13 +4,14 @@ import { addDays } from './time.ts'
 
 /**
  * **Packform der Kachel-Datei** (`woche-kacheln.json`): verlustfrei kleiner, die App packt beim Laden wieder aus (`entpackeKachel`).
- * Gemessen am Bestand vom 07.11.2026 (gzip): Termine ohne die Felder, die ihr Release schon trägt, 22,1 → 19,2 KB; Folgenreihen
- * (`observed`, `zeiten`) als Läufe weitere 1,3 KB. Der Bau prüft jedes Mal, dass Auspacken die Kachel-Datei Wert für Wert zurückgibt.
+ * Gemessen am Bestand vom 07.11.2026 (gzip): Termine ohne die Felder, die ihr Release schon trägt, 22,1 → 19,2 KB; am 27.12.2026
+ * Folgenreihen (`observed`, `zeiten`, `ersteDeutsch`) als Ketten statt Läufen 15,4 → 13,3 KB. Der Bau prüft jedes Mal, dass Auspacken die Kachel-Datei Wert für Wert zurückgibt.
  *
  * Termin: Felder, die dem Release gleichen (`VOM_RELEASE`), entfallen; fehlt eines im Termin, das das Release trägt, steht `null`.
  * `id` entfällt, wenn sie `<releaseSlug>@<date>` ist, und steht als `#`, wenn sie `<releaseSlug>@<date>#<episode>` ist.
- * `releaseSlug` wird zur Stelle `r` in der Release-Liste. Folgenreihen: Folgen `a`–`b` mit gleichem Wert (oder bei Daten gleichem
- * Abstand in Tagen) werden zu einem Schlüssel `a-b`, Wert `2026-10-03+7` bzw. `16:05`.
+ * `releaseSlug` wird zur Stelle `r` in der Release-Liste. Folgenreihen: aufeinanderfolgende Folgen stehen unter der ersten Nummer als Kette,
+ * je Folge ein Zeichen zur Basis 36: Daten `2026-10-03~0101` (Abstand zur Vorfolge in Tagen), Uhrzeiten `18:25,18:50~0101` (Stelle in der Liste davor).
+ * Gelesen wird auch die Form bis 27.12.2026 (Schlüssel `a-b`, Wert `2026-10-03+7` bzw. `16:05`): Ein Deploy vor dem nächsten Bestandsbau liefert sie noch aus.
  */
 export const VOM_RELEASE = ['name', 'titleId', 'platform', 'releaseType', 'sender'] as const
 
@@ -19,26 +20,73 @@ const TAG = /^(\d{4}-\d\d-\d\d)(?:\+(\d+))?$/
 
 const tage = (von: string, bis: string): number => Math.round((Date.parse(bis) - Date.parse(von)) / 86400000)
 
-/** Läufe aufeinanderfolgender Folgen; `schritt` liefert den Abstand zweier Nachbarn oder `null` (kein Lauf). */
-function packeFolgen(reihe: Record<string, string>, schritt: (a: string, b: string) => number | null): Record<string, string> {
+const UHRZEIT = /^\d\d:\d\d$/
+const KETTE = /^([^~]+)~([0-9a-z]+)$/
+const BASIS = 36
+
+/** Folgen der Reihe in Zahlenfolge; `null`, wenn ein Schlüssel keine Zahl ist (dann bleibt die Reihe, wie sie ist). */
+const folgenDer = (reihe: Record<string, string>): number[] | null => {
   const nummern = Object.keys(reihe)
-  if (!nummern.every((k) => /^\d+$/.test(k))) return reihe
-  const k = nummern.map(Number).sort((a, b) => a - b)
+  return nummern.every((k) => /^\d+$/.test(k)) ? nummern.map(Number).sort((a, b) => a - b) : null
+}
+
+/** Daten als Kette: Eine Lücke in den Nummern, ein Rückschritt oder ein Abstand ab 36 Tagen beginnt eine neue. */
+function packeTage(reihe: Record<string, string>): Record<string, string> {
+  const folgen = folgenDer(reihe)
+  if (!folgen) return reihe
   const aus: Record<string, string> = {}
-  for (let i = 0; i < k.length; ) {
-    let j = i
-    const s = k[i + 1] === k[i] + 1 ? schritt(reihe[k[i]]!, reihe[k[i + 1]!]!) : null
-    while (s !== null && k[j + 1] === k[j]! + 1 && schritt(reihe[k[j]!]!, reihe[k[j + 1]!]!) === s) j++
-    aus[j > i ? `${k[i]}-${k[j]}` : String(k[i])] = j > i && s ? `${reihe[k[i]!]}+${s}` : reihe[k[i]!]!
-    i = j + 1
+  for (let i = 0; i < folgen.length; i++) {
+    const erste = folgen[i]!
+    let kette = ''
+    for (; folgen[i + 1] === folgen[i]! + 1; i++) {
+      const abstand = abstandTage(reihe[folgen[i]!]!, reihe[folgen[i + 1]!]!)
+      if (abstand === null) break
+      kette += abstand.toString(BASIS)
+    }
+    aus[erste] = kette ? `${reihe[erste]}~${kette}` : reihe[erste]!
   }
   return aus
+}
+
+/** Uhrzeiten als Kette: Eine Lücke in den Nummern, ein Wert anderer Form oder die 37. verschiedene Uhrzeit beginnt eine neue. */
+function packeZeiten(reihe: Record<string, string>): Record<string, string> {
+  const folgen = folgenDer(reihe)
+  if (!folgen) return reihe
+  const aus: Record<string, string> = {}
+  for (let i = 0; i < folgen.length; i++) {
+    const erste = folgen[i]!
+    const arten = [reihe[erste]!]
+    let kette = '0'
+    for (; UHRZEIT.test(arten[0]!) && folgen[i + 1] === folgen[i]! + 1; i++) {
+      const wert = reihe[folgen[i + 1]!]!
+      if (!UHRZEIT.test(wert) || (!arten.includes(wert) && arten.push(wert) > BASIS && arten.pop())) break
+      kette += arten.indexOf(wert).toString(BASIS)
+    }
+    aus[erste] = kette.length > 1 ? `${arten.join()}~${kette}` : reihe[erste]!
+  }
+  return aus
+}
+
+/** Schreibt die Folgen einer Kette ab Nummer `erste` nach `aus`. */
+function entpackeKette(aus: Record<string, string>, erste: number, anfang: string, kette: string): void {
+  const stellen = [...kette].map((z) => parseInt(z, BASIS))
+  if (!TAG.test(anfang)) {
+    const arten = anfang.split(',')
+    return stellen.forEach((s, i) => void (aus[erste + i] = arten[s]!))
+  }
+  aus[erste] = anfang
+  stellen.forEach((tage, i) => void (aus[erste + i + 1] = addDays(aus[erste + i]!, tage)))
 }
 
 function entpackeFolgen(reihe: Record<string, string>): Record<string, string> {
   const aus: Record<string, string> = {}
   for (const [schluessel, wert] of Object.entries(reihe)) {
     const lauf = /^(\d+)-(\d+)$/.exec(schluessel)
+    const kette = KETTE.exec(wert)
+    if (kette) {
+      entpackeKette(aus, Number(schluessel), kette[1]!, kette[2]!)
+      continue
+    }
     if (!lauf) {
       aus[schluessel] = wert
       continue
@@ -50,19 +98,20 @@ function entpackeFolgen(reihe: Record<string, string>): Record<string, string> {
   return aus
 }
 
-const gleicheZeit = (a: string, b: string): number | null => (a === b ? 0 : null)
 const abstandTage = (a: string, b: string): number | null => {
   const abstand = a.length === 10 && b.length === 10 && TAG.test(a) && TAG.test(b) ? tage(a, b) : -1
-  return abstand >= 0 ? abstand : null
+  return abstand >= 0 && abstand < BASIS ? abstand : null
 }
 
 function packeRelease(release: Release): Release {
+  const aus = { ...release }
+  if (release.ersteDeutsch) aus.ersteDeutsch = packeTage(release.ersteDeutsch)
   const s = release.schedule
-  if (!s || (!s.observed && !s.zeiten)) return release
-  const schedule = { ...s }
-  if (s.observed) schedule.observed = packeFolgen(s.observed, abstandTage)
-  if (s.zeiten) schedule.zeiten = packeFolgen(s.zeiten, gleicheZeit)
-  return { ...release, schedule }
+  if (!s || (!s.observed && !s.zeiten)) return aus
+  aus.schedule = { ...s }
+  if (s.observed) aus.schedule.observed = packeTage(s.observed)
+  if (s.zeiten) aus.schedule.zeiten = packeZeiten(s.zeiten)
+  return aus
 }
 
 /** Ändert das Release an Ort und Stelle: ein Kopieren (`{ ...release }`) läse jedes Feld, und die Lesepfad-Messung (`tools/kachel-felder-messen.mjs`) hielte es für gelesen. */
@@ -70,6 +119,7 @@ function entpackeRelease(release: Release): void {
   const s = release.schedule
   if (s?.observed) s.observed = entpackeFolgen(s.observed)
   if (s?.zeiten) s.zeiten = entpackeFolgen(s.zeiten)
+  if (release.ersteDeutsch) release.ersteDeutsch = entpackeFolgen(release.ersteDeutsch)
 }
 
 function packeTermin(e: ReleaseEvent, releases: Release[]): Roh {

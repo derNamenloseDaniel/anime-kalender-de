@@ -14,3 +14,7 @@ Teile von `docs/wissen/quellen.md`, neue Abschnitte. Einstieg: [quellen.md](../q
 - [Anime2You: „Staffel 6 (Folge 284 bis 348)“ an einem durchzählenden Titel (25.12.2026)](anime2you-staffel-mit-folgenbereich-25-12-2026.md)
 - [Anime2You: Disc-Zeilen mit Staffel und Ausgabe (27.12.2026, N147)](anime2you-disc-zeilen-mit-staffel-27-12-2026.md)
 - [Anime2You: Der Tag steht über der Programmliste (27.12.2026)](anime2you-tag-ueber-der-programmliste-27-12-2026.md)
+- [Anime2You: Verlag der Disc aus Überschrift und Vorspann (27.12.2026, N164)](anime2you-disc-verlag-27-12-2026.md)
+- [Anime2You-Lesungen bleiben bis zu ihrem Termin (27.12.2026)](anime2you-lesungen-bis-zum-termin-27-12-2026.md)
+- [TV-Guides von Anime2You als Sichtung (27.12.2026, N170)](tv-guides-von-anime2you-als-sichtung-27-12-2026.md)
+- [ADN: `vde` aus einer Umstellung ist kein Beleg, auch nicht im Handbeleg (27.12.2026)](adn-vde-umstellung-kein-beleg-27-12-2026.md)

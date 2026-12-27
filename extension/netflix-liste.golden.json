@@ -227,7 +227,7 @@
             {
              "tagName": "SPAN",
              "className": "ak-stand-text",
-             "textContent": "noch kein Stand"
+             "textContent": "Stand von 13:00"
             },
             {
              "tagName": "BUTTON",
@@ -2554,6 +2554,8 @@
    }
   ],
   "speicher": {
+   "netflixStandSperre": null,
+   "netflixStandVersuch": 1795953600000,
    "zuletztGeoeffnet": {
     "id": "81000007",
     "zeit": 1795953600000,
@@ -2841,7 +2843,7 @@
             {
              "tagName": "SPAN",
              "className": "ak-stand-text",
-             "textContent": "noch kein Stand"
+             "textContent": "Stand von 13:00"
             },
             {
              "tagName": "BUTTON",
@@ -5448,6 +5450,8 @@
     "grund": "x",
     "bis": 9007199254740991
    },
+   "netflixStandSperre": null,
+   "netflixStandVersuch": 1795953600000,
    "netflixZurueckGemeldet": {
     "inhalt": "{\"80243876\":{\"grund\":\"Erinnern\",\"bis\":9007199254740991},\"81000003\":{\"grund\":\"x\",\"bis\":9007199254740991}}",
     "versuch": 1795953600000
@@ -5687,7 +5691,7 @@
             {
              "tagName": "SPAN",
              "className": "ak-stand-text",
-             "textContent": "noch kein Stand"
+             "textContent": "Stand von 13:00"
             },
             {
              "tagName": "BUTTON",
@@ -7802,6 +7806,8 @@
    }
   ],
   "speicher": {
+   "netflixStandSperre": null,
+   "netflixStandVersuch": 1795953600000,
    "zuletztGeoeffnet": {
     "id": "81000007",
     "zeit": 1795953600000,
@@ -8069,7 +8075,7 @@
             {
              "tagName": "SPAN",
              "className": "ak-stand-text",
-             "textContent": "noch kein Stand"
+             "textContent": "Stand von 13:00"
             },
             {
              "tagName": "BUTTON",
@@ -8447,7 +8453,10 @@
    }
   ],
   "aufrufe": [],
-  "speicher": {}
+  "speicher": {
+   "netflixStandSperre": null,
+   "netflixStandVersuch": 1795953600000
+  }
  },
  {
   "name": "offline-mit-knopf",
@@ -8629,7 +8638,10 @@
   "liste": null,
   "klicks": [],
   "aufrufe": [],
-  "speicher": {}
+  "speicher": {
+   "netflixStandSperre": null,
+   "netflixStandVersuch": 1795953600000
+  }
  },
  {
   "name": "offline-ohne-knopf",
@@ -8811,7 +8823,10 @@
   "liste": null,
   "klicks": [],
   "aufrufe": [],
-  "speicher": {}
+  "speicher": {
+   "netflixStandSperre": null,
+   "netflixStandVersuch": 1795953600000
+  }
  },
  {
   "name": "speicher-wirft",
@@ -9041,7 +9056,7 @@
             {
              "tagName": "SPAN",
              "className": "ak-stand-text",
-             "textContent": "noch kein Stand"
+             "textContent": "Stand von 13:00"
             },
             {
              "tagName": "BUTTON",

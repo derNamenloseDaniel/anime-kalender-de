@@ -99,7 +99,7 @@ function nfpKnopfAufzeichnen() {
 /** Woraus die Knopfzahl besteht: je Titel der Liste „offen“, „zurück“ (Merkliste) oder „fertig“ (gemeldet). */
 function nfpZahlLage() {
   return Object.fromEntries(
-    Object.entries(offeneTitel).map(([id, e]) => [id, selbstUebersprungen.zurueckgestellt(id) ? 'zurück' : fertig(id, e) ? 'fertig' : 'offen']),
+    Object.entries(offeneTitel).map(([id, e]) => [id, selbstUebersprungen.zurueckgestellt(id) ? 'zurück' : fertig(id, e) ? 'fertig' : selbstUebersprungen.staffelFehlt(id) ? 'staffel fehlt' : 'offen']),
   )
 }
 

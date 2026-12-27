@@ -1,8 +1,8 @@
 {
   "stand": "2026-12-27",
   "bestand": {
-    "inReihen": 3065,
-    "reihen": 830,
+    "inReihen": 3064,
+    "reihen": 829,
     "pruefliste": [
       {
         "art": "verschmilzt",
@@ -360,23 +360,6 @@
         ],
         "alleinstehende": [],
         "beispiel": "Jantama Pong —?→ Jantama × Gintama Collab Kettei Promotion Anime"
-      },
-      {
-        "art": "verschmilzt",
-        "reihen": [
-          {
-            "id": 187052,
-            "name": "Sylvanian Families: Mini Story",
-            "titel": 11
-          },
-          {
-            "id": 218942,
-            "name": "Sylvanian Families: Freya no Colorful Everyday",
-            "titel": 3
-          }
-        ],
-        "alleinstehende": [],
-        "beispiel": "Sylvanian Families: Freya no Go for Dream! —?→ Sylvanian Families: Freya no Piece of Secret"
       },
       {
         "art": "verschmilzt",
@@ -773,7 +756,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 50
+            "titel": 49
           },
           {
             "id": 10016600,
@@ -1067,7 +1050,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 50
+            "titel": 49
           }
         ],
         "alleinstehende": [],
@@ -1113,7 +1096,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 50
+            "titel": 49
           },
           {
             "id": 10021329,
@@ -1407,7 +1390,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 50
+            "titel": 49
           }
         ],
         "alleinstehende": [],
@@ -1424,7 +1407,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 50
+            "titel": 49
           }
         ],
         "alleinstehende": [],
@@ -1603,8 +1586,8 @@
     ]
   },
   "katalog": {
-    "inReihen": 12119,
-    "reihen": 3084,
+    "inReihen": 12111,
+    "reihen": 3082,
     "pruefliste": [
       {
         "art": "verschmilzt",

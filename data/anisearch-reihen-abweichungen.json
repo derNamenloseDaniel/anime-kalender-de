@@ -1,48 +1,48 @@
 {
   "stand": "2026-12-27",
   "deckung": {
-    "titel": 20813,
-    "mitSeite": 16420,
-    "ohneSeite": 7,
-    "ohneAnisearchKennung": 3104,
+    "titel": 20811,
+    "mitSeite": 16385,
+    "ohneSeite": 31,
+    "ohneAnisearchKennung": 3113,
     "ohneReferenz": 1282,
-    "seitenImArchiv": 17641,
-    "kanten": 18672
+    "seitenImArchiv": 17594,
+    "kanten": 18635
   },
   "gesamt": {
-    "titel": 16420,
-    "gleich": 14054,
-    "fehlen": 944,
-    "zusaetzlich": 1315,
-    "gemischt": 107
+    "titel": 16385,
+    "gleich": 14024,
+    "fehlen": 943,
+    "zusaetzlich": 1310,
+    "gemischt": 108
   },
   "hauptbestand": {
-    "titel": 2889,
-    "gleich": 2304,
+    "titel": 2877,
+    "gleich": 2291,
     "fehlen": 327,
-    "zusaetzlich": 249,
+    "zusaetzlich": 250,
     "gemischt": 9
   },
   "haelfteA": {
-    "titel": 7480,
-    "gleich": 6358,
-    "fehlen": 315,
+    "titel": 7448,
+    "gleich": 6329,
+    "fehlen": 313,
     "zusaetzlich": 707,
-    "gemischt": 100
+    "gemischt": 99
   },
   "haelfteB": {
-    "titel": 8940,
-    "gleich": 7696,
-    "fehlen": 629,
-    "zusaetzlich": 608,
-    "gemischt": 7
+    "titel": 8937,
+    "gleich": 7695,
+    "fehlen": 630,
+    "zusaetzlich": 603,
+    "gemischt": 9
   },
   "cluster": {
-    "einzel": 5790,
-    "gleich": 2455,
-    "zerlegt": 103,
-    "verschmilzt": 105,
-    "gemischt": 9
+    "einzel": 5791,
+    "gleich": 2446,
+    "zerlegt": 102,
+    "verschmilzt": 104,
+    "gemischt": 10
   },
   "beispiele": {
     "zerlegt": [
@@ -333,7 +333,7 @@
       {
         "id": 80,
         "name": "Kidou Senshi Gundam",
-        "titel": 91,
+        "titel": 90,
         "referenz": 12,
         "anisearch": 2
       },
@@ -348,6 +348,13 @@
         "id": 194,
         "name": "Macross Zero",
         "titel": 25,
+        "referenz": 2,
+        "anisearch": 2
+      },
+      {
+        "id": 8644,
+        "name": "Sylvanian Families",
+        "titel": 14,
         "referenz": 2,
         "anisearch": 2
       },

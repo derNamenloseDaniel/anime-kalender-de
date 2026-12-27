@@ -5,7 +5,7 @@
  *   node tools/erneut-melden.mjs 99088 20966:primevideo 196144 --grund "Test 4.21.0"
  *   node tools/erneut-melden.mjs --pruefen      (Teil von check:vor-commit)
  *
- * Eingabe ist nur die Kennung (AniList; bei Cartoons die negative aus `cartoons.json`), wahlweise mit Anbieter. Ohne Anbieter kommt der Titel
+ * Eingabe ist nur die Kennung (AniList; bei Cartoons und westlichen Filmen die negative aus `cartoons.json`, `animationsfilme.json`), wahlweise mit Anbieter. Ohne Anbieter kommt der Titel
  * bei jedem Anbieter mit Prüfliste zurück, bei dem er einen Verweis hat (Netflix, Prime, Disney+).
  *
  * Daniel am 22.09.2026: „vereinfach das, sodass du nur an einer stelle sagen musst welche
@@ -28,6 +28,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import { legeWorktreeAn, restzweigHinweis } from './erneut-melden-worktree.mjs'
+import { istFilmKennung } from '../shared/film-kennung.ts'
 import { VOLLAUF_GRUND, vollaufAnbieter, vollaufBericht, vollaufTrennen, vollaufZiele, zurueckgestelltZeile } from './erneut-melden-vollauf.mjs'
 import { ANBIETER, YAML, ladeTitel, offeneWiedervorlagen, wiedervorlagePruefung, yamlFehler } from './wiedervorlage-luecken.mjs'
 import { LISTEN_DATEIEN } from './zug-bau-dateien.mjs'
@@ -58,7 +59,8 @@ const name = (id) => titel.get(id)?.titleDe ?? titel.get(id)?.titleEn ?? `#${id}
 /* Vollauf ohne `--scharf`: nur zählen und sagen, was passieren würde — nichts schreiben, kein Arbeitsbaum. */
 const heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 const belege = existsSync(resolve(wurzel, 'data/dub-confirmed.yaml')) ? (yaml.load(lies('data/dub-confirmed.yaml')) ?? []) : []
-const vollaufZielListe = vollauf ? vollaufZiele(titel.values(), vollauf) : null
+/* Ohne westliche Filme (27.12.2026): Eine Wiedervorlage je Film überginge die Obergrenze der Liste und „laut JustWatch“ (`pruef-filme.ts`). */
+const vollaufZielListe = vollauf ? vollaufZiele([...titel.values()].filter((t) => !istFilmKennung(t.id)), vollauf) : null
 /* Zurückgestellt: Titel mit Beleg von heute. Sie brechen den Vollauf nicht ab, werden gezählt und benannt (Auflage A5, PR 7560). */
 const vollaufGetrennt = vollaufZielListe ? vollaufTrennen(vollaufZielListe.ziele, belege, heute) : null
 const zurueckgestelltText = vollaufGetrennt ? zurueckgestelltZeile(vollaufGetrennt.zurueckgestellt, name) : null
@@ -97,7 +99,7 @@ if (vollaufGetrennt) neu.push(...vollaufGetrennt.aufnehmen)
 for (const k of nurNeu ? [] : kennungen) {
   const [idText, plattform] = k.split(':')
   const id = Number(idText)
-  if (!titel.has(id)) throw new Error(`${k}: keine Kennung im Bestand (titles.json, cartoons.json)`)
+  if (!titel.has(id)) throw new Error(`${k}: keine Kennung im Bestand (titles.json, cartoons.json, animationsfilme.json)`)
   const moeglich = [...new Set((titel.get(id).streams ?? []).map((s) => s.platform))].filter((p) => ANBIETER[p])
   const ziele = plattform ? [plattform] : moeglich
   if (!ziele.length) throw new Error(`${name(id)} (${id}): kein Verweis bei Netflix, Prime oder Disney+`)

@@ -76,16 +76,16 @@ function stueck(von, bis) {
 
 /** Klick-Handler: `klickBefund` ab `nichtAbrufbar` bis vor sein Ergebnis. Ergebnis 'weiter' = es wird gesendet, null = abgewiesen. */
 const klickCode = stueck("const nichtAbrufbar = knopf.dataset.tot === 'true'", '    return { nichtAbrufbar, sprachen, geladen, deutsch, vollstaendig, gesperrtN }')
-function klick({ tot = 'false', geladen, gesperrt, soll, deutsch = false, regionDom = [] }) {
+function klick({ tot = 'false', geladen, gesperrt, soll, deutsch = false, regionDom = [], eintrag = {} }) {
   const knopf = { dataset: { tot }, textContent: '', title: '' }
   const f = new Function(
-    'knopf', 'sprachenAusFolgen', 'geladeneFolgen', 'deutschInFolgen', 'gesehen', 'seitenLage', 'ueberKanal', 'setTimeout', 'zeichnen', 'abweisen', 'abweisenMitGrund', 'globalThis', 'eintrag',
+    'knopf', 'sprachenAusFolgen', 'geladeneFolgen', 'deutschInFolgen', 'gesehen', 'seitenLage', 'ueberKanal', 'setTimeout', 'zeichnen', 'abweisen', 'abweisenMitGrund', 'globalThis', 'eintrag', 'asin', 'kennungAus',
     `let letzterStand = ''\n${klickCode}\nreturn 'weiter'`,
   )
   const ergebnis = f(
     knopf, () => [], () => geladen, () => deutsch,
     { gesamt: soll, gesperrt: gesperrt ? karte(gesperrt) : undefined },
-    () => ({ folgenLautSeite: 0, regionFolgen: regionDom }), () => false, () => 0, () => {}, () => {}, () => {}, kasten, {},
+    () => ({ folgenLautSeite: 0, regionFolgen: regionDom }), () => false, () => 0, () => {}, () => {}, () => {}, kasten, eintrag, () => 'B0SEITE001', () => null,
   )
   return { ergebnis, text: knopf.textContent }
 }
@@ -100,6 +100,10 @@ function klick({ tot = 'false', geladen, gesperrt, soll, deutsch = false, region
   pruefe('Klick: Sperren aus dem DOM zählen ebenfalls', a4.ergebnis === 'weiter', a4)
   const b = klick({ tot: 'true', geladen: 0, gesperrt: 24, soll: 24 })
   pruefe('Klick B: Knopf stand auf „nicht mehr verfügbar" (tot) → es wird gesendet', b.ergebnis === 'weiter', b)
+  /* Seite außerhalb der Prüfliste (27.12.2026, Naruto Shippuden): die Sperre geht raus, egal woher sie bekannt ist; ohne Sperre bleibt es still. */
+  const unbekannt = { tot: 'true', geladen: 0, soll: 24, eintrag: { unbekannt: true } }
+  const c = [klick({ ...unbekannt, gesperrt: 24 }), klick({ ...unbekannt, regionDom: new Array(24) }), klick(unbekannt)].map((x) => x.ergebnis)
+  pruefe('Klick: unbekannte Seite sendet ihre Sperre (Zählwerk oder DOM), ohne Sperre nichts', c.join() === 'weiter,weiter,', c)
   const b2 = klick({ tot: 'false', geladen: 0, gesperrt: 24, soll: 24 })
   pruefe('Klick: ohne lesbare Folge und ohne tot-Marke bleibt es still (Knopf muss tot setzen)', b2.ergebnis === null && b2.text === '', b2)
 }

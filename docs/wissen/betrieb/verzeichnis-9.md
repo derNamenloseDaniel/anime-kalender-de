@@ -14,3 +14,5 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Titel in der Raute startet aus seiner Titelseite (26.12.2026)](titel-in-der-raute-startet-aus-seiner-seite-26-12-2026.md)
 - [Prüfstand: höchstens alle zwei Minuten eine neue Fassung (26.12.2026)](pruefstand-hoechstens-alle-zwei-minuten-neu-26-12-2026.md)
 - [Der Kalender hat sein eigenes Paket (27.12.2026)](kalender-als-eigenes-paket-27-12-2026.md)
+- [News und Entdecken: das größte Bild zuerst (27.12.2026)](news-und-entdecken-das-groesste-bild-zuerst-27-12-2026.md)
+- [News startet mit dem Anfang: Kopfdatei und Paket geteilt (27.12.2026)](news-startet-mit-dem-anfang-27-12-2026.md)

@@ -28,6 +28,7 @@ export const EINGABEN = [
   ['data', 'belege-entfernt.yaml'],
   ['public', 'data', 'titles.json'],
   ['public', 'data', 'cartoons.json'],
+  ['public', 'data', 'animationsfilme.json'],
   ['public', 'data', 'ohne-synchro.json'],
 ]
 

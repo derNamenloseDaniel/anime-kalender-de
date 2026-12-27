@@ -117,6 +117,15 @@ function standHoeren(kontext, einlesen) {
   })
 }
 
+/** Der erste Takt gleich nach dem Laden: Sonst zeigte eine frisch geöffnete Seite eine Minute lang den alten Stand (27.12.2026: „Stand von 03:17“). */
+function standStarten(stand, o) {
+  void stand
+    .laden()
+    .then(() => (o.takt === 0 ? undefined : stand.takt()))
+    .catch(() => {})
+  if (o.takt !== 0) setInterval(stand.takt, o.takt ?? 60000)
+}
+
 /**
  * `o`: `{ worker, reihen() (Kennungen), merken(reihe, paare), abrufen(reihe) (Einzelweg für einen Worker ohne Sammelroute),
  * geaendert(), uebernahme(Date) → Date, kontext?, jetzt?, tab?, takt? (ms, 0 = keiner), holen? (fetch, nur Tests) }`. Liest den Stand ein, hört auf Änderungen
@@ -196,9 +205,8 @@ function standNeu(o) {
   }
   const laden = async () => einlesen((await kontext.lesen(STAND_SCHLUESSEL))?.[STAND_SCHLUESSEL])
   const stand = { laden, auffrischen, eigene, takt, einlesen, text: () => standText(am, jetzt()), laeuft: () => laeuft }
-  void laden().catch(() => {})
   standHoeren(kontext, einlesen)
-  if (o.takt !== 0) setInterval(takt, o.takt ?? 60000)
+  standStarten(stand, o)
   globalThis.akNetflixStand.aktuell = stand
   return stand
 }

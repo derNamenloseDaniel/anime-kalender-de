@@ -193,10 +193,10 @@ assert.deepEqual(angenommenAbschnitt([]), [])
 {
   const viele = Array.from({ length: HOECHSTENS + 5 }, (_, i) => titel(i + 1, [kanal(i + 1)], { score: i }))
   const { liste, dazu } = mitAngenommenen({ B0VORN0001: { titel: 'vorn' } }, viele, [], {})
-  assert.equal(HOECHSTENS, 25)
+  assert.equal(HOECHSTENS, 150)
   assert.equal(dazu, HOECHSTENS)
   assert.equal(Object.keys(liste).length, HOECHSTENS + 1)
-  assert.deepEqual(Object.keys(liste).slice(0, 2), ['B0VORN0001', 'B0PROBE030'], 'hinten dran, die bestbewerteten zuerst')
+  assert.deepEqual(Object.keys(liste).slice(0, 2), ['B0VORN0001', 'B0PROBE0155'], 'hinten dran, die bestbewerteten zuerst')
   assert.equal(liste.B0PROBE001, undefined)
   const zwei = [titel(1, [kanal(1)]), titel(2, [kanal(2)]), titel(3, [kanal(3)]), titel(4, [joyn(4)])]
   const rest = mitAngenommenen({ B0PROBE001: { titel: 'schon da' } }, zwei, [], {}, { gesehen: new Set(['B0PROBE002']) })

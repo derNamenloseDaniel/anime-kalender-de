@@ -1,6 +1,7 @@
 import { PLATFORM_PRIORITY } from '../../shared/mappings.ts'
 import { ladeTitelDe } from '../lib/titel-de.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
+import { mitGesperrten } from '../lib/staffelseite-gesperrt.ts'
 import { type Title } from '../../shared/types.ts'
 import { type AniListMedia } from '../lib/anilist.ts'
 import { type AnisearchEintrag, type TmdbTitelEintrag } from './01-quellen.ts'
@@ -36,7 +37,7 @@ export function fuehreReihenZusammen({ byAniId, byMal, titles, tmdbTitles, anise
   const handTitel = ladeTitelDe()
 
   const toteAdressen = new Set(
-    loadDubChecks()
+    mitGesperrten(loadDubChecks())
       .filter((c) => c.available === false && c.url)
       .map((c) => c.url!),
   )

@@ -43,6 +43,7 @@ export type PaketGruppe = [ansichten: string[], dateien: string[]]
 /**
  * Die Dateien, die eine Ansicht nach dem Start-Bündel nachlädt, als Adressen für das Vorlade-Skript (`pakete` in `tools/vite-vorladen.ts`): das Paket, seine statischen
  * Importe und ihr CSS, ohne alles, was die Seite schon mit dem Start-Bündel lädt. Ohne sie fände der Browser das Paket erst, wenn das Bündel gelaufen ist und die Daten da sind.
+ * Teilt die Ansicht Module mit einem Paket, das sie selbst nachlädt („Entdecken“), nennt Rollup keine Fassade; dann gilt das nachgeladene Paket, das die Wurzel enthält.
  * Wirft, wenn das Paket einer Ansicht fehlt (umbenannte Datei): Sonst fiele das Vorladen still weg.
  */
 export function ansichtPakete(buendel: Record<string, Paket>, base: string): PaketGruppe[] {

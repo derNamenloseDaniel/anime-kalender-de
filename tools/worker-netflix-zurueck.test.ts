@@ -13,7 +13,7 @@ import { festeUhr } from './feste-uhr.ts'
 import { rechnePruefstand, type Anbieter } from './worker-pruefstand-attrappe.ts'
 import { d1, lies, neueDatenbank, stand, umgebung, type Hilfe } from './worker-titelzeile-hilfe.ts'
 import { handlePruefung } from '../worker/src/pruefung.ts'
-import { leseZurueck, ohneZurueck, pruefeZurueck, speichereZurueck } from '../worker/src/pruefung-zurueck.ts'
+import { GRUND_STAFFEL_FEHLT, leseZurueck, ohneZurueck, pruefeZurueck, speichereZurueck } from '../worker/src/pruefung-zurueck.ts'
 
 festeUhr('2026-11-15T00:30:00Z')
 /* Die Protokollzeilen der Ablehnungen (`wrangler tail`): der Test liest sie, statt sie auszugeben. */
@@ -77,6 +77,24 @@ console.log('Anbieter und Kennungen getrennt')
   pruefe(b.titel === 2 && b.zurueck === 0, 'eine Kennung, die nicht unter den Zielen steht (z. B. schon gemeldet), zählt nicht mit', [b.titel, b.zurueck])
   const c = await einer({ ...netflix([900001]), ziele: [{ url: `${url(900001)}?trackId=1`, titel: 'mit Suchteil' }] }, [zurueckZeile('netflix', [900001])])
   pruefe(c.titel === 0 && c.zurueck === 1, 'die Kennung ist der letzte Pfadabschnitt ohne Suchteil', [c.titel, c.zurueck])
+}
+
+console.log('Urteil „Staffel gibt es bei Netflix nicht“: weder offen noch zurückgestellt')
+{
+  const zeile = { plattform: 'netflix', daten: JSON.stringify({ 900001: { grund: GRUND_STAFFEL_FEHLT, bis: JETZT + TAG }, 900002: { grund: 'Ton nicht lesbar', bis: JETZT + TAG } }) }
+  const vier = netflix([900001, 900002, 900003, 900004], { offen: 6 })
+  vier.ziele = vier.ziele.map((z, i) => ({ ...z, staffeln: i === 0 ? [3, 4] : [1] }))
+  const a = await einer(vier, [zeile])
+  pruefe(a.titel === 2 && a.zurueck === 1, 'vier Ziele, ein Urteil, eine Zurückstellung: titel 2, zurueck 1', [a.titel, a.zurueck])
+  pruefe(a.offen === 4, 'offen zählt Staffeln: 6 minus die zwei fehlenden', a.offen)
+  pruefe(a.ziel === url(900003), 'die Pille führt nie zum Titel mit Urteil', a.ziel)
+  pruefe(a.ziele.length === 4 && a.ziele.find((z) => z.url === url(900001))?.zurueck === true, 'ziele behält ihn (die Erweiterung hält Fehlendes für erledigt und nähme ihr Urteil zurück)', a.ziele)
+  const ohne = await einer(netflix([900001], { offen: 1 }), [zeile])
+  pruefe(ohne.titel === 0 && ohne.zurueck === 0 && ohne.offen === 0, 'ohne Staffelangabe zählt der Titel als eine Staffel: alles 0', [ohne.titel, ohne.zurueck, ohne.offen])
+  const nie = await einer(netflix([900001], { offen: 0 }), [zeile])
+  pruefe(nie.offen === 0, 'offen wird nie negativ', nie.offen)
+  const erweiterung = readFileSync('extension/netflix-durchgang-steuerung.js', 'utf8')
+  pruefe(erweiterung.includes(`globalThis.AK_NETFLIX_STAFFEL_FEHLT = '${GRUND_STAFFEL_FEHLT}'`), 'Erweiterung und Worker nennen den Grund gleich')
 }
 
 console.log('Suchadressen bleiben Arbeit')
@@ -295,7 +313,7 @@ console.log('Migration fehlt: 503 mit Grund, Stand unverändert')
 /* Prime-Ziel in der Übersicht (F177): `ohneZurueck` setzt `ziel` neu und trägt den Zusatz, `ziele` bleibt Schlüssel ohne. */
 {
   const D = 'https://www.amazon.de/gp/video/detail/B09FRLPFK4'
-  const z = ohneZurueck({ plattform: 'prime', titel: 1, ziel: D as string | null, ziele: [{ url: D, titel: 'T' }] }, new Map())
+  const z = ohneZurueck({ plattform: 'prime', offen: 1, titel: 1, ziel: D as string | null, ziele: [{ url: D, titel: 'T' }] }, new Map())
   pruefe(z.ziel === `${D}?autoplay=0` && z.ziele[0]?.url === D, 'ohneZurueck: ziel mit autoplay=0, ziele ohne Zusatz', [z.ziel, z.ziele])
 }
 

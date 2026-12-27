@@ -111,19 +111,19 @@ function teilZaehlmengen() {
   k.akNetflixBesuchtZaehlen(speicher, '5')
   k.akNetflixBesuchtZaehlen(speicher, '5')
   k.akNetflixBesuchtZaehlen(speicher, '6')
-  pruefe('Zählmenge: derselbe Titel zweimal gezählt ist einmal besucht', k.akNetflixBesuchtStand(speicher) === 2, sp)
+  pruefe('Zählmenge: derselbe Titel zweimal gezählt ist einmal besucht', k.akNetflixBesuchtStand(speicher).length === 2, sp)
   k.akNetflixErledigtZaehlen(true, speicher, '5')
   k.akNetflixErledigtZaehlen(true, speicher, '5')
   k.akNetflixErledigtZaehlen(false, speicher, '6')
   pruefe('Zählmenge: ein zurückgegebener Titel zählt einmal, `zaehlen` false zählt nichts', k.akNetflixErledigtStand(speicher) === 1, sp)
   k.akNetflixZaehlerSetze(1, 9, speicher, 'Name', false, '7')
   k.akNetflixZaehlerSetze(2, 9, speicher, 'Name', false, '7')
-  pruefe('Zählmenge: der Sprung zählt unter der Kennung, nicht unter dem Namen', k.akNetflixBesuchtStand(speicher) === 3 && JSON.parse(sp['ak-netflix-besucht']).includes('7'), sp)
+  pruefe('Zählmenge: der Sprung zählt unter der Kennung, nicht unter dem Namen', k.akNetflixBesuchtStand(speicher).length === 3 && JSON.parse(sp['ak-netflix-besucht']).includes('7'), sp)
   k.akNetflixZaehlerSetze(0, 9, speicher)
-  pruefe('Zählmenge: ein neuer Lauf beginnt wieder bei 0', k.akNetflixBesuchtStand(speicher) === 0 && k.akNetflixErledigtStand(speicher) === 0, sp)
+  pruefe('Zählmenge: ein neuer Lauf beginnt wieder bei 0', k.akNetflixBesuchtStand(speicher).length === 0 && k.akNetflixErledigtStand(speicher) === 0, sp)
   k.akNetflixBesuchtZaehlen(speicher)
   k.akNetflixBesuchtZaehlen(speicher)
-  pruefe('Zählmenge: ohne Kennung zählt jeder Aufruf als neuer Titel', k.akNetflixBesuchtStand(speicher) === 2, sp)
+  pruefe('Zählmenge: ohne Kennung zählt jeder Aufruf als neuer Titel', k.akNetflixBesuchtStand(speicher).length === 2, sp)
 }
 
 /** Das Urteil selbst: ein Post je Titel, `unterwegs` bremst den zweiten Aufruf, ein gescheiterter Post gibt den Titel wieder frei. */

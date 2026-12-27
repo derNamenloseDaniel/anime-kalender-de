@@ -9,6 +9,8 @@ interface KinoKarteProps {
   film: KinoFilm
   data: Dataset
   heute: string
+  /** Ob das Cover schon laden darf (`KinoKarussell`). */
+  frei: boolean
   oeffne: (titelId: number) => void
   /** Datum ohne Jahr, solange es das laufende ist. */
   kurz: (iso: string) => string
@@ -16,7 +18,7 @@ interface KinoKarteProps {
 }
 
 /** Eine Karte des Kino-Karussells: Cover mit Plakette, darunter der Name. */
-export function KinoKarte({ film: f, data, heute, oeffne, kurz, t }: KinoKarteProps): React.JSX.Element {
+export function KinoKarte({ film: f, data, heute, frei, oeffne, kurz, t }: KinoKarteProps): React.JSX.Element {
   const titel = data.titleById.get(f.titelId)!
   const name = titel.titleDe ?? titel.titleEn ?? titel.titleRomaji ?? ''
   const kommt = f.start >= heute
@@ -34,7 +36,7 @@ export function KinoKarte({ film: f, data, heute, oeffne, kurz, t }: KinoKartePr
         className="group flex w-full flex-col gap-1 text-left"
       >
         <span className="relative block aspect-[2/3] w-full overflow-hidden rounded bg-ak-flaeche-2">
-          {titel.coverImage && (
+          {titel.coverImage && frei && (
             <img
               {...coverBild(titel.coverImage, KINO_COVER_BREITE)}
               alt=""

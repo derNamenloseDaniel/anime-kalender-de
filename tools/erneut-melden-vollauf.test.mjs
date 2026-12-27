@@ -54,12 +54,16 @@ assert.match(zurueckgestelltZeile(viele, String), /: 12 — .* und 2 weitere$/, 
 const wurzel = mkdtempSync(join(tmpdir(), 'vollauf-'))
 try {
   mkdirSync(join(wurzel, 'tools'))
+  mkdirSync(join(wurzel, 'shared'))
+  copyFileSync(join(tools, '..', 'shared', 'film-kennung.ts'), join(wurzel, 'shared', 'film-kennung.ts'))
   mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
   mkdirSync(join(wurzel, 'data'))
   for (const d of ['erneut-melden.mjs', 'erneut-melden-worktree.mjs', 'erneut-melden-vollauf.mjs', 'wiedervorlage-luecken.mjs', 'zug-bau-dateien.mjs', 'zug-zusammenfuehren.mjs', 'news-historie-zusammenfuehren.mjs', 'pr-nachrechnen-bot-pfade.mjs']) copyFileSync(join(tools, d), join(wurzel, 'tools', d))
   writeFileSync(join(wurzel, 'tools', 'verdacht.mjs'), 'export const verdachtsfaelle = () => []\n')
   writeFileSync(join(wurzel, 'public/data/titles.json'), JSON.stringify([{ id: 1, streams: [{ platform: 'netflix' }] }, { id: 2, streams: [{ platform: 'disneyplus' }, { platform: 'netflix' }] }]))
   writeFileSync(join(wurzel, 'public/data/cartoons.json'), JSON.stringify([{ id: -5, streams: [{ platform: 'primevideo' }] }]))
+  /* Ein westlicher Film kommt nicht in den Vollauf: Die Zahlen unten bleiben ohne ihn. */
+  writeFileSync(join(wurzel, 'public/data/animationsfilme.json'), JSON.stringify([{ id: -100000005, streams: [{ platform: 'netflix' }, { platform: 'primevideo' }] }]))
   writeFileSync(join(wurzel, 'data/erneut-melden.yaml'), '[]\n')
   symlinkSync(join(tools, '..', 'node_modules'), join(wurzel, 'node_modules'), 'junction')
   const lauf = spawnSync(process.execPath, [join(wurzel, 'tools', 'erneut-melden.mjs'), '--vollauf', '--grund', 'egal'], { cwd: wurzel, encoding: 'utf8', timeout: 60000 })

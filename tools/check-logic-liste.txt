@@ -81,6 +81,7 @@ pipeline/check-anime2you-abruf.ts
 pipeline/check-anime2you-bleibt.ts
 pipeline/check-anime2you-blockkopf.ts
 pipeline/check-anime2you-disc-kauf.ts
+pipeline/check-anime2you-disc-verlag.ts
 pipeline/check-anime2you-disc-zeile.ts
 pipeline/check-anime2you-entwurf.ts
 pipeline/check-anime2you-leicht.ts
@@ -290,6 +291,7 @@ pipeline/check-cr-termine-laufend.ts
 pipeline/check-cr-us-nein-adresse.ts
 pipeline/check-cr-zaehlung.ts
 pipeline/check-cr-zeit-katalog.ts
+pipeline/check-cr-zeit-hand.ts
 pipeline/check-cr-zeit-woche.ts
 pipeline/check-cr-zwillingsblock.ts
 pipeline/check-datei-kennungen.ts
@@ -391,6 +393,7 @@ pipeline/check-fetch-pruefungen-laufzeit.ts
 pipeline/check-fetch-pruefungen-nahtstellen.ts
 pipeline/check-fetch-pruefungen-bausteine.ts
 pipeline/check-fetch-pruefungen-seite.ts
+pipeline/check-fetch-pruefungen-staffelseite.ts
 pipeline/check-fetch-pruefungen-staffelzahl.ts
 pipeline/check-fetch-pruefungen-unbekannt.ts
 pipeline/check-meldungen-liegen.ts
@@ -916,6 +919,7 @@ pipeline/check-sprecher-wikipedia-bau.ts
 pipeline/check-sprung-lage.ts
 pipeline/check-sprung-lesestelle.ts
 pipeline/check-staerkste-seite.ts
+pipeline/check-staffelseite-gesperrt.ts
 pipeline/check-staffel-altmeldungen.ts
 pipeline/check-staffel-anzeige-bau.ts
 pipeline/check-staffel-anzeige-panel.ts
@@ -1059,9 +1063,12 @@ pipeline/check-trailer-auswahl.ts
 pipeline/check-trailer-lauf.ts
 pipeline/check-trailer-leerer-name.ts
 pipeline/check-trailer-werk-akzente.ts
+pipeline/check-tv-guide-bau.ts
+pipeline/check-tv-guide.ts
 pipeline/check-tv-hand-belege.ts
 pipeline/check-tv-jetzt.ts
 pipeline/check-tv-luecken-spanne.ts
+pipeline/check-einzeltermin.ts
 pipeline/check-tv-premiere-merker.ts
 pipeline/check-tv-rtl-main.ts
 pipeline/check-tv-rtl-maskierung.ts
@@ -1082,6 +1089,7 @@ pipeline/check-urteile-ablauf.ts
 pipeline/check-us-nein-adresse.ts
 pipeline/check-verlauf-eintrag.ts
 pipeline/check-filter-bleibt.ts
+pipeline/check-kalenderfilter-wirken.ts
 pipeline/check-vermerk-berliner-tag.ts
 pipeline/check-vermutung-beleg-bau.ts
 pipeline/check-vermutung-beleg.ts
@@ -1300,6 +1308,7 @@ pipeline/check-ohne-jeden-beleg-regel.ts
 pipeline/check-geteilt-vermerk-regel.ts
 pipeline/check-einrollen-kern.ts
 pipeline/check-kalender-start-lasten.ts
+pipeline/check-kalender-status-und-disc.ts
 pipeline/check-premiere-grenzen.ts
 pipeline/check-termin-zustand-grenzen.ts
 pipeline/check-toggo-fenster-grenzen.ts
@@ -1348,6 +1357,7 @@ tools/daten-detektiv-regeln-ungemessen.test.ts
 tools/ton-nie-gemessen.test.ts
 tools/daten-detektiv-regeln-vollmeldung.test.ts
 tools/daten-detektiv-seite-laden.test.ts
+tools/daten-detektiv-regeln-skripte.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
 pipeline/check-gesehen-abgleich.ts
@@ -1374,6 +1384,7 @@ pipeline/check-sprache-offen.ts
 pipeline/check-prime-folgentage.ts
 pipeline/check-prime-folgentage-bau.ts
 pipeline/check-adn-ungeklaert.ts
+pipeline/check-handbeleg-adn-sprung.ts
 pipeline/check-anime2you-prime-kanal.ts
 pipeline/check-bestand-verluste.ts
 pipeline/check-wege-gewollt-entfernt.ts
@@ -1385,6 +1396,8 @@ pipeline/check-frueher-deutsch.ts
 pipeline/check-frist-datum.ts
 pipeline/check-weg-folgen-seit.ts
 pipeline/check-news-karte-zurueckgezogen.ts
+pipeline/check-news-ueberblick.ts
+pipeline/check-news-anzeige.ts
 pipeline/check-folgentitel-wikipedia.ts
 pipeline/check-termin-ab-meldung.ts
 pipeline/check-termin-bekannt.ts
@@ -1393,4 +1406,7 @@ pipeline/check-panel-gegen-kalender.ts
 pipeline/check-film-name.ts
 pipeline/check-bereich-begrenzen.ts
 pipeline/check-reiter-stelle.ts
+pipeline/check-lesung-bis-zum-termin.ts
 pipeline/check-termin-nur-katalog.ts
+pipeline/check-pruef-filme.ts
+pipeline/check-pruefliste-filme-lauf.ts

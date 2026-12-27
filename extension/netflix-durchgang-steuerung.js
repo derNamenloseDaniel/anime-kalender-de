@@ -3,6 +3,8 @@
   eigene Datei, weil `melder.js` über der Zeilengrenze liegt (check:umfang). Lädt laut Manifest vor `melder.js`.
 */
 
+/** Urteil „diese Staffel führt die Netflix-Seite nicht“ (`akNetflixStaffelFehlt`): so heißt der Grund in Merkliste, Worker und Endkasten. */
+globalThis.AK_NETFLIX_STAFFEL_FEHLT = 'Staffel gibt es bei Netflix nicht'
 /**
  * Daten des gemeinsamen Endkastens (`durchgang-ende.js`) aus `durchgangEnde` (`akNetflixEnde`).
  * `zurueck`: Zahl der von anderen Durchgängen zurückgestellten Titel; `titelFuer(id)`: `{ titel, grund }` je übersprungenem Titel.
@@ -17,6 +19,7 @@ globalThis.akNetflixEndeDaten = (ende, zurueck, titelFuer) => {
   })
   /* Der Erinnern-Knopf ist eine Auskunft (angekündigt), kein offener Fall: zurückgestellt wie in `akNetflixEnde`. */
   const erinnern = (e) => /^Erinnern-Knopf/.test(String(e.grund))
+  const beantwortet = (e) => !erinnern(e) && globalThis.akNetflixIstAuskunft(e.grund)
   return {
     fertig: ende.grund === 'kein offener Auftrag mehr' || Boolean(bremse),
     grund: ende.grund,
@@ -25,13 +28,16 @@ globalThis.akNetflixEndeDaten = (ende, zurueck, titelFuer) => {
       { n: z.besucht, wort: 'besucht' },
       { n: z.gemessen, wort: 'gemessen' },
       z.nichtDa ? { n: z.nichtDa, wort: 'nicht bei Netflix (gemeldet)' } : null,
+      /* Der Rest der Besuchten, je Grund eine Zahl; nach einer Bremse ist „ohne Ergebnis“ das leere Titelfenster. */
+      ...Object.entries(z.gruende ?? {}).map(([art, n]) => ({ n, wort: bremse && art === globalThis.AK_NETFLIX_OHNE_ERGEBNIS ? 'ohne Inhalt, bleiben offen' : art, achtung: !globalThis.akNetflixIstAuskunft(art) })),
       { n: z.wartend, wort: 'warten auf Übernahme' },
-      bremse ? { n: Number(bremse[1]), wort: 'ohne Inhalt, bleiben offen', achtung: true } : null,
+      bremse && !z.gruende?.[globalThis.AK_NETFLIX_OHNE_ERGEBNIS] ? { n: Number(bremse[1]), wort: 'ohne Inhalt, bleiben offen', achtung: true } : null,
       zurueck ? { n: zurueck, wort: 'aus früheren Durchgängen zurückgestellt' } : null,
     ].filter(Boolean),
     gruppen: [
-      { art: 'uebersprungen', eintraege: titel.filter((e) => !erinnern(e)) },
+      { art: 'uebersprungen', eintraege: titel.filter((e) => !erinnern(e) && !beantwortet(e)) },
       { art: 'zurueck', eintraege: titel.filter(erinnern) },
+      { art: 'gemeldet', eintraege: titel.filter(beantwortet) },
     ],
   }
 }
@@ -363,9 +369,26 @@ globalThis.akNetflixErledigtZaehlen = (zaehlen = true, speicher = sitzungSpeiche
 
 const BESUCHT_SCHLUESSEL = 'ak-netflix-besucht'
 const FILM_SCHLUESSEL = 'ak-netflix-filme'
+const AUSGANG_SCHLUESSEL = 'ak-netflix-ausgang'
 
-/** Titel, die der Lauf angesprungen hat (verschiedene Titel; jeder zählt einmal, auch ein zurückgegebener); steht am Ende für die Endzeile (4060: „besucht 3“ bei fünf Titeln). */
-globalThis.akNetflixBesuchtStand = (speicher = sitzungSpeicher()) => globalThis.akNetflixLaufLesen(speicher, BESUCHT_SCHLUESSEL).length
+/** Kennungen der Titel, die der Lauf angesprungen hat (jeder einmal, auch ein zurückgegebener); steht am Ende für die Endzeile (4060: „besucht 3“ bei fünf Titeln). */
+globalThis.akNetflixBesuchtStand = (speicher = sitzungSpeicher()) => globalThis.akNetflixLaufLesen(speicher, BESUCHT_SCHLUESSEL)
+
+/**
+ * Was die Staffelläufe eines Titels ergaben, je Kennung (`{ laeufe, gelesen, ohneTon, … }`): Zahlen werden addiert, anderes ersetzt.
+ * Überlebt das Neuladen und steht im Diagnosebericht, damit „besucht, aber nichts gesendet“ einen Beleg hat (27.12.2026: Miraculous, Pettersson und Findus).
+ */
+globalThis.akNetflixAusgangMerken = (reihe, teil, speicher = sitzungSpeicher()) => {
+  const liste = globalThis.akNetflixLaufLesen(speicher, AUSGANG_SCHLUESSEL)
+  const alt = liste.find(([id]) => id === String(reihe))?.[1] ?? {}
+  const neu = { ...alt }
+  for (const [k, v] of Object.entries(teil)) neu[k] = typeof v === 'number' ? (alt[k] ?? 0) + v : v
+  globalThis.akNetflixLaufSchreiben(speicher, AUSGANG_SCHLUESSEL, [...liste.filter(([id]) => id !== String(reihe)), [String(reihe), neu]])
+  return neu
+}
+
+/** Die gemerkten Ausgänge dieses Laufs für den Diagnosebericht. */
+globalThis.akNetflixAusgaenge = (speicher = sitzungSpeicher()) => Object.fromEntries(globalThis.akNetflixLaufLesen(speicher, AUSGANG_SCHLUESSEL))
 
 globalThis.akNetflixBesuchtZaehlen = (speicher = sitzungSpeicher(), kennung = null) => titelMerken(speicher, BESUCHT_SCHLUESSEL, kennung)
 
@@ -398,7 +421,7 @@ globalThis.akNetflixFilmGescheitert = (reihe, erledigt, uebersprungen, weiter) =
 /** Merkt Zähler, Nenner und den Titel dazu (`gerade: …` aus demselben Stand; jeder Sprung zählt als besucht, bei Laufbeginn auch der Titel, auf dem er startet: `startTitel`); `null` als Zähler vergisst sie (Ende des Durchgangs), 0 = Laufbeginn (auch die zurückgegebenen und besuchten Titel beginnen bei 0; am Ende bleiben sie für die Endzeile stehen). */
 globalThis.akNetflixZaehlerSetze = (gezaehlt, grenze, speicher = sitzungSpeicher(), titel = null, startTitel = false, kennung = null) => {
   try {
-    if (gezaehlt === 0) for (const s of [ERLEDIGT_SCHLUESSEL, BESUCHT_SCHLUESSEL, FILM_SCHLUESSEL]) speicher?.removeItem(s)
+    if (gezaehlt === 0) for (const s of [ERLEDIGT_SCHLUESSEL, BESUCHT_SCHLUESSEL, FILM_SCHLUESSEL, AUSGANG_SCHLUESSEL]) speicher?.removeItem(s)
     if (gezaehlt === 0) globalThis.akNetflixGesprungenLeeren?.(speicher)
     if (gezaehlt === null) speicher?.removeItem(ZAEHLER_SCHLUESSEL)
     else speicher?.setItem(ZAEHLER_SCHLUESSEL, JSON.stringify({ gezaehlt, grenze, titel }))
@@ -437,26 +460,29 @@ globalThis.akNetflixLaufSchreiben = (speicher, schluessel, eintraege) => {
 
 const FERTIG_SCHLUESSEL = 'ak-netflix-fertig'
 
-/** Die abgeschlossenen Titel des Laufs als `Set`, das sich im `sessionStorage` merkt (`add` und `clear` schreiben). */
-globalThis.akNetflixFertigSet = (speicher = sitzungSpeicher()) => {
+/** Titel des Laufs als `Set`, das sich unter `schluessel` im `sessionStorage` merkt (`add` und `clear` schreiben); Vorgabe: die abgeschlossenen. */
+globalThis.akNetflixFertigSet = (speicher = sitzungSpeicher(), schluessel = FERTIG_SCHLUESSEL) => {
   class Fertig extends Set {
     constructor() {
-      super(globalThis.akNetflixLaufLesen(speicher, FERTIG_SCHLUESSEL))
+      super(globalThis.akNetflixLaufLesen(speicher, schluessel))
     }
 
     add(k) {
       super.add(k)
-      globalThis.akNetflixLaufSchreiben(speicher, FERTIG_SCHLUESSEL, [...this])
+      globalThis.akNetflixLaufSchreiben(speicher, schluessel, [...this])
       return this
     }
 
     clear() {
       super.clear()
-      globalThis.akNetflixLaufSchreiben(speicher, FERTIG_SCHLUESSEL, [])
+      globalThis.akNetflixLaufSchreiben(speicher, schluessel, [])
     }
   }
   return new Fertig()
 }
+
+/** Titel, zu denen der Worker in diesem Lauf eine Meldung angenommen hat: nur sie heißen am Ende „gemessen“. */
+globalThis.akNetflixGesendetSet = (speicher = sitzungSpeicher()) => globalThis.akNetflixFertigSet(speicher, 'ak-netflix-gesendet')
 
 /** Eine `Map` (Kennung → Grund), die sich unter `schluessel` im `sessionStorage` merkt (`set` und `clear` schreiben, der Konstruktor lädt). */
 globalThis.akNetflixLaufMap = (speicher, schluessel) =>
@@ -723,6 +749,7 @@ globalThis.akNetflixSitzungBericht = (titelBericht, bremse, tab, besitzer, jetzt
   besitzer: besitzer === undefined ? 'nicht geladen' : { ...besitzer, urteil: akNetflixBesitzerUrteil(besitzer, tab, jetzt) },
   bremse: bremse.bericht(),
   titel: titelBericht.liste(),
+  ausgaenge: globalThis.akNetflixAusgaenge(),
 })
 
 /**

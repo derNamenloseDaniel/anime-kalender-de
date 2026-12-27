@@ -5,7 +5,9 @@
  * jede Katalogserie ohne aniSearch-Eintrag heraus; `schreibeCartoons` gibt dem Cartoon den ADN-Weg.
  */
 import { alsTitel, type CartoonEintrag } from '../lib/cartoons.ts'
-import { readJson } from '../lib/util.ts'
+import { ohneAusreisser } from '../lib/adn-ausreisser.ts'
+import { ungeklaerteKennungen } from '../lib/adn-ungeklaert.ts'
+import { readJson, ROOT } from '../lib/util.ts'
 import type { AdnData, AdnShow } from '../lib/adn.ts'
 import type { Title } from '../../shared/types.ts'
 
@@ -16,10 +18,11 @@ export function cartoonTitelJeAdn(roh: Record<string, CartoonEintrag>): Map<numb
   return jeAdn
 }
 
-/** Die Serien aus Kalender und Katalog (die Kennung steht in beiden, der Weg braucht nur die erste). */
+/** Die Serien aus Kalender und Katalog (die Kennung steht in beiden, der Weg braucht nur die erste), ohne Folgen, deren `vde` aus einem Sprung stammt. */
 export function adnShowsLesen(): AdnShow[] {
   const leer: AdnData = { scrapedAt: '', window: { from: '', to: '' }, shows: [] }
-  return [...readJson<AdnData>('data/adn.json', leer).shows, ...readJson<AdnData>('data/adn-catalog.json', leer).shows]
+  const shows = [...readJson<AdnData>('data/adn.json', leer).shows, ...readJson<AdnData>('data/adn-catalog.json', leer).shows]
+  return ohneAusreisser(shows, ungeklaerteKennungen(ROOT))
 }
 
 /** Cartoon-Kennung → ADN-Serie, die der Handlisten-Eintrag nennt und die mit Folgen und Adresse im Katalog oder Kalender steht. */

@@ -79,6 +79,14 @@ try {
   writeFileSync(neu, `[n](file:///${tmp}/n.md)\n`)
   lauf({ tool_name: 'Bash', tool_input: { command: 'node x' } })
   assert.equal(readFileSync(neu, 'utf8'), '[n](../n.md)\n', 'neue, ungetrackte Datei wird bearbeitet')
+  // Daniels Ordner steht in .git/info/exclude: per Skript geschriebene Dateien dort zählen trotzdem (F199, 27.12.2026)
+  writeFileSync(tmp + '/.git/info/exclude', 'privat/\n')
+  mkdirSync(tmp + '/privat')
+  const verborgen = tmp + '/privat/f.md'
+  writeFileSync(verborgen, `[v](file:///${tmp}/v.md)\n`)
+  lauf({ tool_name: 'Bash', tool_input: { command: 'node x' } })
+  assert.equal(readFileSync(verborgen, 'utf8'), '[v](../v.md)\n', 'von Git ausgeschlossene Datei wird bearbeitet')
+  assert.equal(readFileSync(sauber, 'utf8'), sauberText, 'saubere Datei bleibt auch dann unberührt')
   // Umbenennung: der neue Pfad zählt; der alte Pfad (ohne Statuspräfix, 'xxx' + echter Pfad) darf keine saubere Datei treffen
   mkdirSync(tmp + '/xxxjetzt')
   const alt = tmp + '/xxxjetzt/q.md'

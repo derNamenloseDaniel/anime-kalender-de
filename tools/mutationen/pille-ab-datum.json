@@ -5473,13 +5473,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:456 Parameter am Aufrufort entfernt (t.watchLinks ?? []).some (1. von 1)",
+    "name": "web/src/lib/filters.ts:465 Parameter am Aufrufort entfernt (t.watchLinks ?? []).some (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "(t.watchLinks ?? []).some((w) => w.kind === 'stream' && !istVorschauFolge(w))",
         "ersetze": "(t.watchLinks ?? []).some()",
-        "zeile": 456
+        "zeile": 465
       }
     ],
     "tests": [
@@ -5491,13 +5491,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:456 && → ||",
+    "name": "web/src/lib/filters.ts:465 && → ||",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "w.kind === 'stream' && !istVorschauFolge(w)",
         "ersetze": "w.kind === 'stream' || !istVorschauFolge(w)",
-        "zeile": 456
+        "zeile": 465
       }
     ],
     "tests": [
@@ -5509,13 +5509,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:456 === → !==",
+    "name": "web/src/lib/filters.ts:465 === → !==",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "w.kind === 'stream'",
         "ersetze": "w.kind !== 'stream'",
-        "zeile": 456
+        "zeile": 465
       }
     ],
     "tests": [
@@ -5527,13 +5527,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:456 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
+    "name": "web/src/lib/filters.ts:465 Parameter am Aufrufort entfernt istVorschauFolge (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "istVorschauFolge(w)",
         "ersetze": "istVorschauFolge()",
-        "zeile": 456
+        "zeile": 465
       }
     ],
     "tests": [
@@ -5563,13 +5563,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-zeilen.ts:30 Objekt-Eigenschaft entfernt 'detail.abVorlesen'",
+    "name": "web/src/lib/i18n-zeilen.ts:29 Objekt-Eigenschaft entfernt 'detail.abVorlesen'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abVorlesen': 'ab {d}'",
         "ersetze": "...{}",
-        "zeile": 30
+        "zeile": 29
       }
     ],
     "tests": [
@@ -5581,13 +5581,13 @@
     ]
   },
   {
-    "name": "web/src/lib/i18n-zeilen.ts:31 Objekt-Eigenschaft entfernt 'detail.abEtwaVorlesen'",
+    "name": "web/src/lib/i18n-zeilen.ts:30 Objekt-Eigenschaft entfernt 'detail.abEtwaVorlesen'",
     "aenderungen": [
       {
         "datei": "web/src/lib/i18n-zeilen.ts",
         "suche": "'detail.abEtwaVorlesen': 'ab etwa {d}'",
         "ersetze": "...{}",
-        "zeile": 31
+        "zeile": 30
       }
     ],
     "tests": [

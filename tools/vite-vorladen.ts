@@ -2,6 +2,7 @@ import { ANSICHT_SEITEN } from '../shared/ansicht-seiten.ts'
 import { DB_KOPF_DATEI } from '../shared/datenbank-kopf.ts'
 import { REISE_SCHLUESSEL } from '../shared/entdecken-mosaik.ts'
 import { SAISON_KOPF_DATEI } from '../shared/saison-kopf.ts'
+import { NEWS_REST } from '../shared/news-teil.ts'
 import { START_KOEPFE, type KopfAnsicht } from '../shared/start-koepfe.ts'
 import { KACHEL_DATEI } from '../shared/wochen-kacheln.ts'
 import { datenAdresse } from '../web/src/lib/daten-adresse.ts'
@@ -37,19 +38,19 @@ const SAISON = ['meta', SAISON_KOPF_DATEI]
 /** Dazu holt der Reiter „Jetzt“ der Saison `saison.json` (Japan-Starttage, Katalog); ohne sie wartet die erste Karte auf einen eigenen Abruf nach dem Bündel. */
 const SAISON_DAZU = ['saison']
 /** Kopfdatei je Ansicht, bei „News“ mit den Meldungen; „Entdecken“ holt seinen Pool selbst, wenn die Einleitung steht. */
-const KOEPFE: Record<KopfAnsicht, string[]> = { news: ['meta', START_KOEPFE.news, 'news'], entdecken: ['meta', START_KOEPFE.entdecken] }
+const KOEPFE: Record<KopfAnsicht, string[]> = { news: ['meta', START_KOEPFE.news], entdecken: ['meta', START_KOEPFE.entdecken] }
 
 type Fenster = { von: string; bis: string }
 export type KopfBild = { src: string; srcSet?: string; sizes?: string }
 /** Das größte Bild einer Ansicht aus der Kopfdatei; mit Tag nur an diesem (`''`: immer). */
 export type KopfBilder = Partial<Record<KopfAnsicht, [tag: string, bild: KopfBild][]>>
-type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: KopfBild[]; bilderMorgen?: KopfBild[]; pakete?: PaketGruppe[]; kopfBilder?: KopfBilder; panel?: string[] }
+type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: KopfBild[]; bilderMorgen?: KopfBild[]; pakete?: PaketGruppe[]; kopfBilder?: KopfBilder; panel?: string[]; newsErst?: Fenster }
 
 export function vorladeSkript(opt: VorladeOptionen): string {
-  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [], pakete = [], kopfBilder = {}, panel = [] } = opt
+  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [], pakete = [], kopfBilder = {}, panel = [], newsErst } = opt
   /* Nur Kopfdateien, die der Bau geschrieben hat: ohne Kennung kein Link (wie bei der Saison). */
   const koepfe = Object.fromEntries(Object.entries(KOEPFE).filter(([a]) => kennungen[`${START_KOEPFE[a as KopfAnsicht]}.json`]))
-  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), CARTOON_SEITEN_MUSTER, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
+  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), ...(newsErst ? [NEWS_REST] : []), CARTOON_SEITEN_MUSTER, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
   if (saison === undefined) delete adressen[SAISON_KOPF_DATEI] // nicht eingecheckt, ohne `schreibeSaisonKopf` keine Kennung: der Ersatz-Stempel fiele in `daten-adressen-pruefen` auf (PR 7442)
   return `<script>
       (function () {
@@ -84,7 +85,7 @@ export function vorladeSkript(opt: VorladeOptionen): string {
             if (${JSON.stringify(NUR_META)}.indexOf(h[0]) >= 0 && (h[0] !== 'verpasst' || !/\\d/.test(localStorage.getItem('favorites') || ''))) nimm = ['meta'];
             else if (koepfe[h[0]] && (h[0] !== 'entdecken' || localStorage.getItem('ecchiZeigen') !== '1' && localStorage.getItem(${JSON.stringify(REISE_SCHLUESSEL)}) === null)) nimm = koepfe[kopf = h[0]];
           }
-          if (!q.get('t')) ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(paket);
+${newsRestSkript(newsErst)}          if (!q.get('t')) ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(paket);
         } catch (e) {}
         window.__akWoche = nimm === teil;
         window.__akDbKopf = nimm === db;
@@ -105,6 +106,14 @@ ${bilderSkript(bilder, bilderMorgen)}        ${titelHolen(base)}
       })();
     </script>`
 }
+
+/**
+ * Mit Favoriten oder an einem Tag, für den die großen Kacheln nicht feststehen, wartet „News“ auf alle Meldungen (`newsZumStart` in `web/src/lib/ansicht-start.ts`):
+ * Dann holt das Skript auch `news-rest.json`. Ohne geteilte Kopfdatei leer.
+ */
+const newsRestSkript = (erst: Fenster | undefined): string =>
+  erst ? `          if (kopf === 'news' && (heute < '${erst.von}' || heute > '${erst.bis}' || /\\d/.test(localStorage.getItem('favorites') || ''))) nimm = nimm.concat('${NEWS_REST}');
+` : ''
 
 /**
  * Das HTML einer Titelseite ohne die Listen der Reiter (Kopfdateien, Bilder, Pakete; rund 2 KB) und ohne das Holen einer fremden Titelseite: Die Seite öffnet ihren Titel

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T08:18:29.402Z",
+  "generatedAt": "2026-12-27T19:24:23.136Z",
   "titleCount": 2945,
-  "belegtCount": 2667,
-  "releaseCount": 1151,
-  "eventCount": 4853,
+  "belegtCount": 2663,
+  "releaseCount": 1171,
+  "eventCount": 4993,
   "genres": [
     "Action",
     "Adventure",
@@ -189,8 +189,8 @@
     "freenet meinVOD",
     "MagentaTV",
     "Videoload",
-    "Amazon Prime (Aniverse)",
     "Ausgabe bei aniSearch",
+    "Amazon Prime (Aniverse)",
     "Akibapass",
     "Amazon (DVD / Blu-ray)",
     "Amazon Video",
@@ -278,7 +278,6 @@
     "Mubi",
     "Mubi Amazon Channel",
     "Pokémon TV",
-    "Redlight Cinema Amazon Channel",
     "Sony Pictures Core Amazon Channel",
     "Sooner",
     "Sun Nxt",
@@ -318,10 +317,29 @@
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
   ],
+  "quarantaene": [
+    {
+      "titleId": 101922,
+      "pruefung": "handbeleg-notizseite",
+      "grund": "Handbeleg-Block an der Seite eines anderen Titels",
+      "releases": [
+        "demon-slayer-s1-steelbook",
+        "demon-slayer-s1-primevideo"
+      ]
+    },
+    {
+      "titleId": 166240,
+      "pruefung": "handbeleg-notizseite",
+      "grund": "Handbeleg-Block an der Seite eines anderen Titels",
+      "releases": [
+        "demon-slayer-hashira-training-arc-primevideo"
+      ]
+    }
+  ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 47,
-      "bestaetigt": 152,
+      "gemeldet": 46,
+      "bestaetigt": 150,
       "widerlegt": 3
     },
     "Manime": {

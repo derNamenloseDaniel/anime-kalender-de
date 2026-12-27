@@ -1,12 +1,12 @@
 [
  {
-  "name": "extension/melder.js:2301 Argumente getauscht akNetflixZurueckNeu",
+  "name": "extension/melder.js:2299 Argumente getauscht akNetflixZurueckNeu",
   "aenderungen": [
    {
     "datei": "extension/melder.js",
     "suche": "akNetflixZurueckNeu(offeneTitel, fertig, { geaendert: () => uebersichtZeigen(), worker: WORKER, standDa:",
     "ersetze": "akNetflixZurueckNeu(fertig, offeneTitel, { geaendert: () => uebersichtZeigen(), worker: WORKER, standDa:",
-    "zeile": 2301
+    "zeile": 2299
    }
   ],
   "tests": [
@@ -15,13 +15,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:24 Zahl 10 → 0",
+  "name": "extension/netflix-zurueckgestellt.js:25 Zahl 10 → 0",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "10",
     "ersetze": "0",
-    "zeile": 24,
+    "zeile": 25,
     "nr": 1
    }
   ],
@@ -31,13 +31,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:24 Zahl 60 → 0",
+  "name": "extension/netflix-zurueckgestellt.js:25 Zahl 60 → 0",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "60",
     "ersetze": "0",
-    "zeile": 24
+    "zeile": 25
    }
   ],
   "tests": [
@@ -46,13 +46,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:24 Zahl 1000 → 0",
+  "name": "extension/netflix-zurueckgestellt.js:25 Zahl 1000 → 0",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "1000",
     "ersetze": "0",
-    "zeile": 24
+    "zeile": 25
    }
   ],
   "tests": [
@@ -61,13 +61,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:178 > → >=",
+  "name": "extension/netflix-zurueckgestellt.js:192 > → >=",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "stand[k].bis > jetzt",
     "ersetze": "stand[k].bis >= jetzt",
-    "zeile": 178
+    "zeile": 192
    }
   ],
   "tests": [
@@ -76,13 +76,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:178 > → <=",
+  "name": "extension/netflix-zurueckgestellt.js:192 > → <=",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "stand[k].bis > jetzt",
     "ersetze": "stand[k].bis <= jetzt",
-    "zeile": 178
+    "zeile": 192
    }
   ],
   "tests": [
@@ -91,13 +91,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:190 Argumente getauscht zurueckEintraege",
+  "name": "extension/netflix-zurueckgestellt.js:204 Argumente getauscht zurueckEintraege",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "zurueckEintraege(o.stand(), o.jetzt())",
     "ersetze": "zurueckEintraege(o.jetzt(), o.stand())",
-    "zeile": 190
+    "zeile": 204
    }
   ],
   "tests": [
@@ -106,13 +106,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:193 || → &&",
+  "name": "extension/netflix-zurueckgestellt.js:207 || → &&",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "letzte.inhalt === inhalt || (letzte.inhalt === undefined && inhalt === '{}')",
     "ersetze": "letzte.inhalt === inhalt && (letzte.inhalt === undefined && inhalt === '{}')",
-    "zeile": 193
+    "zeile": 207
    }
   ],
   "tests": [
@@ -121,13 +121,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:193 === → !==",
+  "name": "extension/netflix-zurueckgestellt.js:207 === → !==",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "letzte.inhalt === inhalt",
     "ersetze": "letzte.inhalt !== inhalt",
-    "zeile": 193
+    "zeile": 207
    }
   ],
   "tests": [
@@ -136,13 +136,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:193 && → ||",
+  "name": "extension/netflix-zurueckgestellt.js:207 && → ||",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "letzte.inhalt === undefined && inhalt === '{}'",
     "ersetze": "letzte.inhalt === undefined || inhalt === '{}'",
-    "zeile": 193
+    "zeile": 207
    }
   ],
   "tests": [
@@ -151,13 +151,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:193 === → !==",
+  "name": "extension/netflix-zurueckgestellt.js:207 === → !==",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "letzte.inhalt === undefined",
     "ersetze": "letzte.inhalt !== undefined",
-    "zeile": 193
+    "zeile": 207
    }
   ],
   "tests": [
@@ -166,13 +166,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:193 === → !==",
+  "name": "extension/netflix-zurueckgestellt.js:207 === → !==",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "inhalt === '{}'",
     "ersetze": "inhalt !== '{}'",
-    "zeile": 193
+    "zeile": 207
    }
   ],
   "tests": [
@@ -181,87 +181,12 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:195 > → >=",
+  "name": "extension/netflix-zurueckgestellt.js:209 > → >=",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "rest > 0",
     "ersetze": "rest >= 0",
-    "zeile": 195
-   }
-  ],
-  "tests": [
-   "node extension/netflix-zurueck-melden.test.cjs",
-   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
-  ]
- },
- {
-  "name": "extension/netflix-zurueckgestellt.js:195 > → <=",
-  "aenderungen": [
-   {
-    "datei": "extension/netflix-zurueckgestellt.js",
-    "suche": "rest > 0",
-    "ersetze": "rest <= 0",
-    "zeile": 195
-   }
-  ],
-  "tests": [
-   "node extension/netflix-zurueck-melden.test.cjs",
-   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
-  ]
- },
- {
-  "name": "extension/netflix-zurueckgestellt.js:195 Zahl 0 → 1",
-  "aenderungen": [
-   {
-    "datei": "extension/netflix-zurueckgestellt.js",
-    "suche": "0",
-    "ersetze": "1",
-    "zeile": 195
-   }
-  ],
-  "tests": [
-   "node extension/netflix-zurueck-melden.test.cjs",
-   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
-  ]
- },
- {
-  "name": "extension/netflix-zurueckgestellt.js:198 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "extension/netflix-zurueckgestellt.js",
-    "suche": "await o.speicher.set({ [ZURUECK_GEMELDET]: { inhalt: letzte.inhalt, versuch: o.jetzt() } })",
-    "ersetze": "void 0",
-    "zeile": 198
-   }
-  ],
-  "tests": [
-   "node extension/netflix-zurueck-melden.test.cjs",
-   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
-  ]
- },
- {
-  "name": "extension/netflix-zurueckgestellt.js:200 Argumente getauscht o.holen",
-  "aenderungen": [
-   {
-    "datei": "extension/netflix-zurueckgestellt.js",
-    "suche": "o.holen(`${o.worker}?zurueck=1`, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },\n      body: JSON.stringify({ plattform: 'netflix', eintraege, version: o.version?.() ?? null }),\n    })",
-    "ersetze": "o.holen({\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },\n      body: JSON.stringify({ plattform: 'netflix', eintraege, version: o.version?.() ?? null }),\n    }, `${o.worker}?zurueck=1`)",
-    "zeile": 200
-   }
-  ],
-  "tests": [
-   "node extension/netflix-zurueck-melden.test.cjs",
-   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
-  ]
- },
- {
-  "name": "extension/netflix-zurueckgestellt.js:209 Aufruf entfernt",
-  "aenderungen": [
-   {
-    "datei": "extension/netflix-zurueckgestellt.js",
-    "suche": "await o.speicher.set({ [ZURUECK_GEMELDET]: { inhalt, versuch: o.jetzt() } })",
-    "ersetze": "void 0",
     "zeile": 209
    }
   ],
@@ -271,13 +196,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:217 Argumente getauscht setTimeout",
+  "name": "extension/netflix-zurueckgestellt.js:209 > → <=",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
-    "suche": "setTimeout(fn, ms)",
-    "ersetze": "setTimeout(ms, fn)",
-    "zeile": 217
+    "suche": "rest > 0",
+    "ersetze": "rest <= 0",
+    "zeile": 209
    }
   ],
   "tests": [
@@ -286,12 +211,57 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:223 Argumente getauscht globalThis.akKontext.lesen",
+  "name": "extension/netflix-zurueckgestellt.js:209 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
-    "suche": "globalThis.akKontext.lesen('token', 'sync')",
-    "ersetze": "globalThis.akKontext.lesen('sync', 'token')",
+    "suche": "0",
+    "ersetze": "1",
+    "zeile": 209
+   }
+  ],
+  "tests": [
+   "node extension/netflix-zurueck-melden.test.cjs",
+   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
+  ]
+ },
+ {
+  "name": "extension/netflix-zurueckgestellt.js:212 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "extension/netflix-zurueckgestellt.js",
+    "suche": "await o.speicher.set({ [ZURUECK_GEMELDET]: { inhalt: letzte.inhalt, versuch: o.jetzt() } })",
+    "ersetze": "void 0",
+    "zeile": 212
+   }
+  ],
+  "tests": [
+   "node extension/netflix-zurueck-melden.test.cjs",
+   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
+  ]
+ },
+ {
+  "name": "extension/netflix-zurueckgestellt.js:214 Argumente getauscht o.holen",
+  "aenderungen": [
+   {
+    "datei": "extension/netflix-zurueckgestellt.js",
+    "suche": "o.holen(`${o.worker}?zurueck=1`, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },\n      body: JSON.stringify({ plattform: 'netflix', eintraege, version: o.version?.() ?? null }),\n    })",
+    "ersetze": "o.holen({\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },\n      body: JSON.stringify({ plattform: 'netflix', eintraege, version: o.version?.() ?? null }),\n    }, `${o.worker}?zurueck=1`)",
+    "zeile": 214
+   }
+  ],
+  "tests": [
+   "node extension/netflix-zurueck-melden.test.cjs",
+   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
+  ]
+ },
+ {
+  "name": "extension/netflix-zurueckgestellt.js:223 Aufruf entfernt",
+  "aenderungen": [
+   {
+    "datei": "extension/netflix-zurueckgestellt.js",
+    "suche": "await o.speicher.set({ [ZURUECK_GEMELDET]: { inhalt, versuch: o.jetzt() } })",
+    "ersetze": "void 0",
     "zeile": 223
    }
   ],
@@ -301,13 +271,43 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:230 || → &&",
+  "name": "extension/netflix-zurueckgestellt.js:231 Argumente getauscht setTimeout",
+  "aenderungen": [
+   {
+    "datei": "extension/netflix-zurueckgestellt.js",
+    "suche": "setTimeout(fn, ms)",
+    "ersetze": "setTimeout(ms, fn)",
+    "zeile": 231
+   }
+  ],
+  "tests": [
+   "node extension/netflix-zurueck-melden.test.cjs",
+   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
+  ]
+ },
+ {
+  "name": "extension/netflix-zurueckgestellt.js:237 Argumente getauscht globalThis.akKontext.lesen",
+  "aenderungen": [
+   {
+    "datei": "extension/netflix-zurueckgestellt.js",
+    "suche": "globalThis.akKontext.lesen('token', 'sync')",
+    "ersetze": "globalThis.akKontext.lesen('sync', 'token')",
+    "zeile": 237
+   }
+  ],
+  "tests": [
+   "node extension/netflix-zurueck-melden.test.cjs",
+   "node --require ./extension/test-kontext.cjs extension/melder-uebersicht.test.cjs"
+  ]
+ },
+ {
+  "name": "extension/netflix-zurueckgestellt.js:244 || → &&",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "e.spaeter === undefined || wartet",
     "ersetze": "e.spaeter === undefined && wartet",
-    "zeile": 230
+    "zeile": 244
    }
   ],
   "tests": [
@@ -316,13 +316,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:230 === → !==",
+  "name": "extension/netflix-zurueckgestellt.js:244 === → !==",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "e.spaeter === undefined",
     "ersetze": "e.spaeter !== undefined",
-    "zeile": 230
+    "zeile": 244
    }
   ],
   "tests": [
@@ -331,13 +331,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:232 Aufruf entfernt",
+  "name": "extension/netflix-zurueckgestellt.js:246 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "warten(() => {\n      wartet = false\n      melde()\n    }, e.spaeter)",
     "ersetze": "void 0",
-    "zeile": 232
+    "zeile": 246
    }
   ],
   "tests": [
@@ -346,13 +346,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:232 Argumente getauscht warten",
+  "name": "extension/netflix-zurueckgestellt.js:246 Argumente getauscht warten",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "warten(() => {\n      wartet = false\n      melde()\n    }, e.spaeter)",
     "ersetze": "warten(e.spaeter, () => {\n      wartet = false\n      melde()\n    })",
-    "zeile": 232
+    "zeile": 246
    }
   ],
   "tests": [
@@ -361,13 +361,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:234 Aufruf entfernt",
+  "name": "extension/netflix-zurueckgestellt.js:248 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "melde()",
     "ersetze": "void 0",
-    "zeile": 234
+    "zeile": 248
    }
   ],
   "tests": [
@@ -376,13 +376,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:245 Aufruf entfernt",
+  "name": "extension/netflix-zurueckgestellt.js:259 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "roh.geaendert?.()",
     "ersetze": "void 0",
-    "zeile": 245
+    "zeile": 259
    }
   ],
   "tests": [
@@ -391,13 +391,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:317 Argumente getauscht zurueckMitMelden",
+  "name": "extension/netflix-zurueckgestellt.js:332 Argumente getauscht zurueckMitMelden",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "zurueckMitMelden(roh, () => stand)",
     "ersetze": "zurueckMitMelden(() => stand, roh)",
-    "zeile": 317
+    "zeile": 332
    }
   ],
   "tests": [
@@ -406,13 +406,13 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:117 Argumente getauscht leseZurueck",
+  "name": "worker/src/pruefung-zurueck.ts:128 Argumente getauscht leseZurueck",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "leseZurueck(env, jetzt)",
     "ersetze": "leseZurueck(jetzt, env)",
-    "zeile": 117
+    "zeile": 128
    }
   ],
   "tests": [
@@ -420,13 +420,13 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:118 Argumente getauscht ohneZurueck",
+  "name": "worker/src/pruefung-zurueck.ts:129 Argumente getauscht ohneZurueck",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "ohneZurueck(rechne(r), zurueck)",
     "ersetze": "ohneZurueck(zurueck, rechne(r))",
-    "zeile": 118
+    "zeile": 129
    }
   ],
   "tests": [
@@ -1164,13 +1164,13 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:105 && → ||",
+  "name": "worker/src/pruefung-zurueck.ts:111 && → ||",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "eintraege !== undefined && Object.hasOwn(eintraege, zurueckKennung(z.url) ?? '')",
     "ersetze": "eintraege !== undefined || Object.hasOwn(eintraege, zurueckKennung(z.url) ?? '')",
-    "zeile": 105
+    "zeile": 111
    }
   ],
   "tests": [
@@ -1178,13 +1178,13 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:105 !== → ===",
+  "name": "worker/src/pruefung-zurueck.ts:111 !== → ===",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "eintraege !== undefined",
     "ersetze": "eintraege === undefined",
-    "zeile": 105
+    "zeile": 111
    }
   ],
   "tests": [
@@ -1192,13 +1192,13 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:105 Argumente getauscht Object.hasOwn",
+  "name": "worker/src/pruefung-zurueck.ts:111 Argumente getauscht Object.hasOwn",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "Object.hasOwn(eintraege, zurueckKennung(z.url) ?? '')",
     "ersetze": "Object.hasOwn(zurueckKennung(z.url) ?? '', eintraege)",
-    "zeile": 105
+    "zeile": 111
    }
   ],
   "tests": [
@@ -1206,13 +1206,13 @@
   ]
  },
  {
-  "name": "worker/src/pruefung-zurueck.ts:107 Argumente getauscht a.ziele.slice",
+  "name": "worker/src/pruefung-zurueck.ts:114 Argumente getauscht a.ziele.slice",
   "aenderungen": [
    {
     "datei": "worker/src/pruefung-zurueck.ts",
     "suche": "a.ziele.slice(0, a.titel)",
     "ersetze": "a.ziele.slice(a.titel, 0)",
-    "zeile": 107
+    "zeile": 114
    }
   ],
   "tests": [

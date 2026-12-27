@@ -73,6 +73,9 @@ function knopfBauen(S, log) {
 /** Die `akPrime*`-Bausteine aus den Hilfsdateien, durch feste Antworten des Zustands ersetzt. */
 function globaleBauen(S, auf, knopf) {
   return {
+    /* Ohne Aufzeichnung: Der Grund steht schon im Aufruf von `abweisenMitGrund` (Wortlaut: amazon-melden-spa-wechsel). */
+    akPrimeLeerGrund: () => 'keine Folge gelesen',
+    akPrimeLeerAbweisen: ({ nichtAbrufbar, eintrag }) => !nichtAbrufbar || Boolean(eintrag.unbekannt),
     akPrimeGrundZeigen: auf('akPrimeGrundZeigen', (k, g) => `GZ:${g}:${k === knopf}`),
     akPrimeMeldungWiderspruch: auf('akPrimeMeldungWiderspruch', () => S.widerspruch),
     akPrimeGesperrteZahl: auf('akPrimeGesperrteZahl', () => S.gesperrtN),

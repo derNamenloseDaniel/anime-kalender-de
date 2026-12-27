@@ -1,13 +1,13 @@
 /**
  * Die Titel, über die die Prüflisten der Erweiterung laufen (Netflix, Disney+, Prime).
  *
- * Zwei Bestände, in dieser Reihenfolge: der Hauptbestand (`titles.json`) und die Cartoons aus TMDB
- * (`cartoons.json`, Kennung negativ). Beide tragen Anbieter-Pillen; bei den Cartoons fehlt jede
+ * Drei Bestände: der Hauptbestand (`titles.json`), die Cartoons aus TMDB (`cartoons.json`, Kennung negativ) und die westlichen
+ * Filme (`animationsfilme.json`, seit 27.12.2026, Regeln in `pipeline/lib/pruef-filme.ts`). Reihenfolge: `rangVon`. Alle tragen Anbieter-Pillen; bei den Cartoons fehlt jede
  * Sprachangabe, die Pillen haben dort weder Haken noch Folgenzahl (Messung 11.10.2026: 557 von 561
  * Netflix-, Prime- und Disney+-Wegen). Ihre Folgenzahl ist TMDBs Gesamtzahl — wie der Anbieter die
  * Staffeln schneidet, wissen wir nicht, daher der Hinweis am Eintrag (`eintragsInfo`).
  *
- * Gesteuert über `data/pruefliste-regeln.json`: `erweitert` schaltet Cartoons, Folgenzahl-Lücken und
+ * Gesteuert über `data/pruefliste-regeln.json`: `erweitert` schaltet Cartoons, Filme, Folgenzahl-Lücken und
  * Rangordnung zu (seit 11.10.2026 an); `vertrauen`/`ausblenden` blenden später Wege aus,
  * deren Angabe aus einer als vertrauenswürdig geprüften Quelle stammt. `PRUEFLISTE_ERWEITERT=1` bzw. `=0` schaltet
  * für eine Messung zu, ohne die Datei zu ändern. Wege der Cartoon-Stichprobe (`cartoon-jw-stichprobe.mjs`) tragen die
@@ -17,7 +17,9 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ladeNeinFaelle } from '../pipeline/lib/nein-wiedervorlage-lesen.ts'
 import { faelligeTermine } from '../pipeline/lib/faellige-termine.ts'
+import { istNeuerFilm, leseFilme, ohneGeteilteAdressen, waehleFilme } from '../pipeline/lib/pruef-filme.ts'
 import { todayIso } from '../shared/time.ts'
+import { PLATFORMS } from '../shared/types.ts'
 import { istErweitert } from './pruef-schaltung.mjs'
 
 export { brauchtUrteil, restStaffelWartet, wartet } from './offen-erschienen.mjs'
@@ -105,6 +107,24 @@ export const ladeBestand = (wurzel) => mitNeinWegen(lies(wurzel, 'titles.json'),
 export const ladeCartoons = (wurzel) =>
   regeln(wurzel).erweitert ? lies(wurzel, 'cartoons.json').map((t) => ({ ...t, cartoon: true })) : []
 
+/**
+ * Die Filme eines Anbieters mit den Wegen, die beantwortet sind oder jetzt gemessen werden sollen; leer, solange die Regeln sie nicht
+ * zuschalten. `andere`: Hauptbestand und Cartoons (eine geteilte Adresse gehört ihnen), `erbeten`: Kennungen mit Wiedervorlage.
+ * Liste und Prüfstand rufen beide hier auf, sonst zählte der Prüfstand wartende Filme als gemeldet.
+ */
+export function ladeFilme(wurzel, plattform, andere, erbeten) {
+  const r = regeln(wurzel)
+  if (!r.erweitert) return []
+  const { filme, geteilt } = ohneGeteilteAdressen(leseFilme(wurzel), andere)
+  const lautQuelle = (t) => r.ausblenden.includes(angabe(t, plattform, {}, r).vertrauen)
+  const { filme: gewaehlt, zahl } = waehleFilme(filme, plattform, { erbeten, lautQuelle })
+  console.log(
+    `Filme ${PLATFORMS[plattform].name}: ${zahl.offen} zu messen, ${zahl.wartend} warten auf einen Platz, ${zahl.lautQuelle} deutsch laut JustWatch (nicht auf der Liste), ` +
+      `${zahl.beantwortet} beantwortet, ${zahl.ohneAdresse} ohne Adresse, ${geteilt.filter((s) => s.platform === plattform).length} an der Adresse eines anderen Titels`,
+  )
+  return gewaehlt
+}
+
 const ANBIETER_NAME = { netflix: /netflix/i, primevideo: /prime|amazon/i, disneyplus: /disney/i }
 
 /**
@@ -114,6 +134,8 @@ const ANBIETER_NAME = { netflix: /netflix/i, primevideo: /prime|amazon/i, disney
  * mit `dubHintOnly` nur Hinweis): `justwatch-regel`. `weg` ist der Weg (`{ dub, dubQuelle }`), auch ein Listeneintrag mit diesen Feldern.
  */
 function quelleVon(t, plattform, weg) {
+  /* Nur der Anbieter selbst: „Amazon Video“ (Kauf) ist eine andere Seite als der Prime-Weg. */
+  if (t.westfilm) return t.dubHinweis?.anbieter.includes(PLATFORMS[plattform].name) ? 'film-justwatch' : 'tmdb'
   if (!t.cartoon) {
     if (weg.dub !== undefined) return 'datensatz'
     return weg.dubQuelle === 'justwatch' ? 'justwatch-regel' : 'keine'
@@ -146,11 +168,11 @@ export function eintragsInfo(t, plattform, weg = {}, r = regeln()) {
   }
 }
 
-/** Soll dieser Weg wegen einer vertrauenswürdigen Quelle nicht auf die Liste? */
-export const ausgeblendet = (t, plattform, weg = {}, r = regeln()) => r.erweitert && r.ausblenden.includes(angabe(t, plattform, weg, r).vertrauen)
+/** Soll dieser Weg wegen einer vertrauenswürdigen Quelle nicht auf die Liste? Für Filme entscheidet das schon `ladeFilme`. */
+export const ausgeblendet = (t, plattform, weg = {}, r = regeln()) => r.erweitert && !t.westfilm && r.ausblenden.includes(angabe(t, plattform, weg, r).vertrauen)
 
 /**
- * Der Rang eines Titels: Hauptbestand vor Cartoons, darin laufende und aktuelle zuerst, dann neuere vor älteren.
+ * Der Rang eines Titels: Hauptbestand, neue Filme (`istNeuerFilm`), Cartoons, ältere Filme; darin laufende und aktuelle zuerst, dann neuere vor älteren.
  * Ohne bekanntes Ende gilt ein Hauptbestandstitel als laufend, ein Cartoon als aktuell ab dem Vorjahr.
  * `vorn` (`zuerst`) steht vor allem anderen, damit Daniel die 100 zuerst abarbeitet.
  */
@@ -158,7 +180,8 @@ export function rangVon(t, heute = todayIso(), vorn = false) {
   if (vorn) return [-1, 0, -(t.jpYear ?? 0)]
   const jahr = Number(heute.slice(0, 4))
   const aktuell = t.jpEnd ? t.jpEnd >= heute : t.cartoon ? (t.jpYear ?? 0) >= jahr - 1 : true
-  return [t.cartoon ? 1 : 0, aktuell ? 0 : 1, -(t.jpYear ?? 0)]
+  const bestand = t.westfilm ? (istNeuerFilm(t, heute) ? 1 : 3) : t.cartoon ? 2 : 0
+  return [bestand, aktuell ? 0 : 1, -(t.jpYear ?? 0)]
 }
 
 const vergleicheRang = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]
@@ -180,6 +203,6 @@ export function sortiereListe(liste, titel, plattform) {
       .map((x) => nachId.get(x.id))
       .filter(Boolean)
       .map((t) => rangVon(t, undefined, zuerst(t, plattform)))
-      .sort(vergleicheRang)[0] ?? [2, 0, 0]
+      .sort(vergleicheRang)[0] ?? [4, 0, 0]
   return [...liste].sort((a, b) => vergleicheRang(rang(a), rang(b)))
 }

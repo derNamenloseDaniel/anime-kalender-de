@@ -1,4 +1,4 @@
-/** Texte des Sprecher-Filters der Datenbank (`components/SprecherFilter.tsx`); `i18n-spaet-tafeln.ts` nimmt sie auf. */
+/** Texte des Sprecher-Filters der Datenbank (`components/SprecherFilter.tsx`); `i18n-spaet.ts` nimmt sie auf (nachgeladen, 27.12.2026). */
 export const TEXTE_SPRECHER = {
   'filter.sprecher': 'Sprecher',
   'filter.sprecher.platzhalter': 'Sprecher suchen …',

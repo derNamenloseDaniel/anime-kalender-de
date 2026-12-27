@@ -1,0 +1,8 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node tools/stand-waechter.test.mjs","node tools/md-links-relativ-hook.test.mjs"]},
+  {"name":"relativ: ausgeschlossene Dateien fehlen","aenderungen":[{"datei":".claude/hooks/md-links-relativ.js","suche":"'--ignored', ","ersetze":""}],"tests":["node tools/md-links-relativ-hook.test.mjs"]},
+  {"name":"waechter: Link-Prüfung nicht verdrahtet","aenderungen":[{"datei":".claude/hooks/stand-waechter.js","suche":"...seiteOhneLink(kennung, zeilen), ","ersetze":""}],"tests":["node tools/stand-waechter.test.mjs"]},
+  {"name":"waechter: Link zählt nicht","aenderungen":[{"datei":".claude/hooks/stand-waechter.js","suche":"if (!inhalt || inhalt.some((z) => z.includes('https://'))) return []","ersetze":"if (!inhalt) return []"}],"tests":["node tools/stand-waechter.test.mjs"]},
+  {"name":"waechter: Handgriff egal","aenderungen":[{"datei":".claude/hooks/stand-waechter.js","suche":"FREMDE_SEITE.test(s) && SEITE_BESUCHEN.test(s)","ersetze":"FREMDE_SEITE.test(s)"}],"tests":["node tools/stand-waechter.test.mjs"]},
+  {"name":"waechter: Webseite egal","aenderungen":[{"datei":".claude/hooks/stand-waechter.js","suche":"FREMDE_SEITE.test(s) && SEITE_BESUCHEN.test(s)","ersetze":"SEITE_BESUCHEN.test(s)"}],"tests":["node tools/stand-waechter.test.mjs"]}
+]

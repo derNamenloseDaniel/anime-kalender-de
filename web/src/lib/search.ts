@@ -337,45 +337,57 @@ export function woerter(value: string): string[] {
     .filter(Boolean)
 }
 
-function bigramme(w: string): Set<string> {
-  const out = new Set<string>()
-  for (let i = 0; i < w.length - 1; i++) out.add(w.slice(i, i + 2))
-  return out
+/** Buchstabenpaare eines Wortes ohne Doppelte, jedes Paar als eine Zahl, in die Liste `raus` geschrieben. */
+function bigramme(w: string, raus: number[]): number[] {
+  raus.length = 0
+  for (let i = 1; i < w.length; i++) {
+    const paar = w.charCodeAt(i - 1) * 65_536 + w.charCodeAt(i)
+    if (!raus.includes(paar)) raus.push(paar)
+  }
+  return raus
 }
 
-/** Dice-Koeffizient über Buchstabenpaare: 0 = nichts gemein, 1 = gleich. */
-/** `A` sind die Buchstabenpaare von `a` — der Aufrufer bildet sie einmal je Suchwort, nicht je Vergleich. */
-function aehnlichkeit(a: string, b: string, A: Set<string> = bigramme(a)): number {
-  const B = bigramme(b)
-  if (!A.size || !B.size) return a === b ? 1 : 0
+/** Paare des gerade verglichenen Wortes: eine Liste für alle Vergleiche, sonst entstünde je Titelwort eine neue. */
+const wortPaare: number[] = []
+
+/** Dice-Koeffizient über Buchstabenpaare: 0 = nichts gemein, 1 = gleich. `A` sind die Paare des Suchworts, der Aufrufer bildet sie einmal. */
+function aehnlichkeit(A: number[], b: string): number {
+  const B = bigramme(b, wortPaare)
   let gemeinsam = 0
-  for (const g of A) if (B.has(g)) gemeinsam++
-  return (2 * gemeinsam) / (A.size + B.size)
+  for (const paar of A) if (B.includes(paar)) gemeinsam++
+  return (2 * gemeinsam) / (A.length + B.length)
 }
+
+/** Die eine Tabellenzeile von `abstand`, für jeden Vergleich wiederverwendet. */
+const zeile: number[] = []
 
 /**
  * Levenshtein-Abstand, abgebrochen sobald `max` überschritten ist.
  *
- * Der Abbruch ist kein Feinschliff: Die Suche läuft bei jedem Tastendruck über
- * 2.753 Titel mit je einem halben Dutzend Namensfeldern. Ohne Obergrenze wären
- * das Millionen voller Matrixdurchläufe.
+ * Der Abbruch ist kein Feinschliff: Die Suche läuft bei jedem Tastendruck über tausende Titel mit je einem halben Dutzend Namensfeldern.
+ * Eine Zeile genügt (27.12.2026): Mit einer neuen Liste je Zeile dauerte dieselbe Suche gut dreimal so lang.
  */
 function abstand(a: string, b: string, max: number): number {
-  if (Math.abs(a.length - b.length) > max) return max + 1
-  let vorige = Array.from({ length: b.length + 1 }, (_, i) => i)
+  const n = b.length
+  if (Math.abs(a.length - n) > max) return max + 1
+  for (let j = 0; j <= n; j++) zeile[j] = j
   for (let i = 1; i <= a.length; i++) {
-    const aktuelle = [i]
+    const zeichen = a.charCodeAt(i - 1)
+    let schraeg = i - 1
+    let links = i
     let zeilenMin = i
-    for (let j = 1; j <= b.length; j++) {
-      const kosten = a[i - 1] === b[j - 1] ? 0 : 1
-      const wert = Math.min(aktuelle[j - 1] + 1, vorige[j] + 1, vorige[j - 1] + kosten)
-      aktuelle.push(wert)
+    zeile[0] = i
+    for (let j = 1; j <= n; j++) {
+      const oben = zeile[j]
+      const wert = Math.min(links + 1, oben + 1, schraeg + (zeichen === b.charCodeAt(j - 1) ? 0 : 1))
+      zeile[j] = wert
+      schraeg = oben
+      links = wert
       if (wert < zeilenMin) zeilenMin = wert
     }
     if (zeilenMin > max) return max + 1
-    vorige = aktuelle
   }
-  return vorige[b.length]
+  return zeile[n]
 }
 
 /** Wie viele Tippfehler ein Wort dieser Länge verzeiht. */
@@ -402,7 +414,7 @@ const PRAEFIX_AB = 4
 function wortTrifftUngefaehr(suchwort: string, heuhaufen: string[]): boolean {
   const tol = toleranz(suchwort.length)
   if (!tol) return false
-  const paare = suchwort.length >= 5 ? bigramme(suchwort) : undefined
+  const paare = suchwort.length >= 5 ? bigramme(suchwort, []) : undefined
   for (const wort of heuhaufen) {
     // Ein gemeinsamer Anfang ist ein starkes Signal: „aesthetic" gegen
     // „aesthetica".
@@ -414,7 +426,7 @@ function wortTrifftUngefaehr(suchwort: string, heuhaufen: string[]): boolean {
       return true
     }
     if (abstand(suchwort, wort, tol) <= tol) return true
-    if (paare && wort.length >= 5 && aehnlichkeit(suchwort, wort, paare) >= AEHNLICH_AB) return true
+    if (paare && wort.length >= 5 && aehnlichkeit(paare, wort) >= AEHNLICH_AB) return true
   }
   return false
 }

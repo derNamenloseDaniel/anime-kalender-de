@@ -63,7 +63,7 @@ const hrefsVon = (h: string): string[] => [...h.matchAll(/<a href="([^"]*)"/g)].
 
 /** Je Bereich die Angaben (eine Rasterzelle je Anbieter) mit ihren Optionen; den Bereich nennt sein Reiter. */
 function bereiche(html: string): Record<string, Angabe[]> {
-  const namen = Object.fromEntries((['abo', 'kauf', 'offen'] as const).map((g) => [translate(`bereich.${g}`), g]))
+  const namen = { ...Object.fromEntries((['abo', 'kauf', 'offen'] as const).map((g) => [translate(`bereich.${g}`), g])), [translate('bereich.offenAllein')]: 'offen' }
   return Object.fromEntries(
     html.split('rounded-br-lg rounded-tl-lg').slice(1).map((teil) => [
       namen[sichtbar(teil.slice(teil.indexOf('</svg>') + 5, teil.indexOf('</span>', teil.indexOf('</svg>'))))] ?? 'sonst',

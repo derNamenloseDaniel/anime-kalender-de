@@ -12,7 +12,7 @@ const kontext = { globalThis: null, console }
 kontext.globalThis = kontext
 vm.createContext(kontext)
 vm.runInContext(lies('netflix-erinnern.js'), kontext)
-vm.runInContext(lies('netflix-durchgang-steuerung.js'), kontext)
+for (const d of ['netflix-uebernahme.js', 'netflix-durchgang-steuerung.js']) vm.runInContext(lies(d), kontext)
 const { akNetflixKnopfSchreiben, akNetflixDatumKurz, akNetflixEndeZeigen } = kontext
 
 const element = (klassen = []) => {

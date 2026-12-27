@@ -8,7 +8,9 @@ import { animeFilmIndex, type AnimeFilme } from '../lib/animationsfilm-zwilling.
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
 import { plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
 import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
+import { gesperrteStaffelseiten } from '../lib/staffelseite-gesperrt.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
+import { ladeTitelDe, type TitelDe } from '../lib/titel-de.ts'
 import { log, readJson, slugify, warn, writeJson } from '../lib/util.ts'
 import { cartoonMitSynchroBeleg } from '../../shared/teilen.ts'
 import { istSuchadresse } from '../../shared/pillen-ziel.ts'
@@ -98,7 +100,7 @@ export function baueFilmTitel(roh: Record<string, FilmRoh>, anime: AnimeFilme, b
   const titel = filme.map((f) => filmTitel(f, heute))
   const eigene = belege.filter((b) => b.anilistId < 0)
   ergaenzeCartoonJwWege(titel, jwForm(filme))
-  wendeCartoonBelegeAn(titel, eigene)
+  wendeCartoonBelegeAn(titel, eigene, gesperrteStaffelseiten(belege))
   const nein = new Set(eigene.filter((b) => b.available === false || b.dub === false).map((b) => `${b.anilistId}|${b.platform}`))
   for (const [i, t] of titel.entries()) tonHinweis(t, filme[i]!, nein)
   return { titel, filme }
@@ -135,9 +137,15 @@ export function filmKinoReleases(filme: FilmRoh[]): Release[] {
   })
 }
 
+/** Ein von Hand geprüfter deutscher Name (`data/titel-de.yaml`) schlägt den von TMDB, wie bei den Anime. */
+export function mitHandTitel(roh: Record<string, FilmRoh>, hand: TitelDe[]): Record<string, FilmRoh> {
+  const name = new Map(hand.map((e) => [e.id, e.titleDe]))
+  return Object.fromEntries(Object.entries(roh).map(([k, f]) => [k, name.has(f.id) ? { ...f, titleDe: name.get(f.id) } : f]))
+}
+
 /** Schreibt die Ausgabedateien und gibt die Kinotermine zurück. Ohne Rohdatei bleibt der letzte Stand stehen. */
 export function schreibeAnimationsfilme(anime: Title[]): Release[] {
-  const roh = readJson<Record<string, FilmRoh>>(FILM_DATEI, {})
+  const roh = mitHandTitel(readJson<Record<string, FilmRoh>>(FILM_DATEI, {}), ladeTitelDe())
   if (!Object.keys(roh).length) {
     warn(`Keine ${FILM_DATEI} — ${FILME_AUSGABE} bleibt auf dem letzten Stand.`)
     return []

@@ -1,4 +1,4 @@
-/** Texte der Anbieterzeilen, ihrer Legende und des Panel-Kopfs (`components/detail/pille.tsx`, `aktionen.tsx`); `i18n-spaet-tafeln.ts` nimmt sie auf. */
+/** Texte der Anbieterzeilen, ihrer Legende und des Panel-Kopfs (`components/detail/pille.tsx`, `aktionen.tsx`); `i18n-spaet.ts` nimmt sie auf (nachgeladen, 27.12.2026). */
 export const TEXTE_ZEILEN = {
   'detail.statusDeutsch': '✓ Deutsch',
   'detail.statusDeutschLeise': 'Deutsche Synchro',
@@ -22,7 +22,6 @@ export const TEXTE_ZEILEN = {
   'detail.statusJustwatch': 'laut JustWatch',
   'detail.statusSchwester': 'laut Schwester-Shop',
   'detail.statusAnnahme': 'Deutsch angenommen',
-  'detail.statusAnbieter': 'Deutsch laut Anbieter',
   'detail.statusOffen': 'Sprache offen',
   'detail.stand': 'Stand {datum}',
   'detail.standJw': 'JustWatch-Stand {datum}',
@@ -43,7 +42,7 @@ export const TEXTE_ZEILEN = {
   'detail.legendeGeschaetzt': '„≈“: Zahl des Werks, beim Anbieter nicht einzeln belegt.',
   'antwort.filmSynchronisiert': 'Deutsch synchronisiert',
   'bereich.offen': 'Weitere Anbieter',
-  'antwort.sprachOffen': 'Anbieter, Sprache offen',
+  'bereich.offenAllein': 'Zu sehen bei',
   'kopf.merken': 'Merken',
   'kopf.gemerkt': 'Gemerkt',
   'kopf.kopiert': 'Kopiert',

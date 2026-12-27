@@ -12,10 +12,10 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 |---|---|---|
 | Clannad: After Story | 4181 | [öffnen](https://www.joyn.de/serien/clannad-dpp0mkvw37d3) |
 | Solo Leveling: Arise from the Shadow | 176496 | [öffnen](https://www.joyn.de/serien/solo-leveling) |
+| The Eminence in Shadow: 2nd Season | 161964 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
 | Chainsaw Man | 127230 | [öffnen](https://www.joyn.de/serien/chainsaw-man) |
 | The Promised Neverland | 101759 | [öffnen](https://www.joyn.de/serien/the-promised-neverland) |
 | Hell’s Paradise: Staffel 2 | 166613 | [öffnen](https://www.joyn.de/serien/hells-paradise) |
-| The Eminence in Shadow: 2nd Season | 161964 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
 | Kanon | 1530 | [öffnen](https://www.joyn.de/serien/kanon) |
 | Detektiv Conan | 235 | [öffnen](https://www.joyn.de/serien/detektiv-conan) |
 | Kaiju No. 8 | 153288 | [öffnen](https://www.joyn.de/serien/kaiju-no-8) |

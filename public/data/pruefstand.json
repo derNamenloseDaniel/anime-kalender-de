@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-27T06:41:32.284Z",
+ "erzeugtAm": "2026-12-27T19:26:01.636Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1092,
-   "gesamt": 1131,
-   "offen": 39,
+   "gemeldet": 1125,
+   "gesamt": 1162,
+   "offen": 37,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
@@ -31,92 +31,123 @@
      "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CLFWXQC4",
-     "titel": "Frieren: Nach dem Ende der Reise (Frieren: Beyond Journey’s End)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CVSFD3C4",
+     "titel": "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 3 (That Time I Got Reincarnated as a Slime Season 3)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHH94HQ2",
-     "titel": "Vinland Saga: Staffel 2 (Vinland Saga Season 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CM9W8Z9D",
+     "titel": "Dan Da Dan",
+     "erneut": "Amazon Prime (ADN): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CZMC5R1R",
+     "titel": "KonoSuba: God’s Blessing on This Wonderful World! 3 (KONOSUBA -God's blessing on this wonderful world! 3)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CM989NDP",
-     "titel": "Die Tagebücher der Apothekerin (The Apothecary Diaries)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CWLDY8GW",
+     "titel": "My Hero Academia: Season 7 (My Hero Academia Season 7)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGYKQHZ6",
-     "titel": "Attack on Titan: Final Season - The Final Chapters (Attack on Titan Final Season THE FINAL CHAPTERS Special 1)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CVLC3Z4R",
+     "titel": "Kaiju No. 8",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CLGRPDKB",
-     "titel": "Jujutsu Kaisen: Staffel 2 (JUJUTSU KAISEN Season 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CQFG2RHB",
+     "titel": "A Sign of Affection",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CG8RL8PS",
-     "titel": "Kaguya-sama: Love Is War - Ultra Romantic (Kaguya-sama: Love is War -Ultra Romantic-)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CKT3LQMV",
+     "titel": "Dr. Stone: New World (Cour 2) (Dr. STONE New World Part 2)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJ52CXGC",
-     "titel": "Attack on Titan: Final Season Part 2 (Attack on Titan Final Season Part 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CJN4QL3P",
+     "titel": "Hell’s Paradise",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH5FJ3RK",
-     "titel": "Demon Slayer: Kimetsu no Yaiba - Entertainment District Arc (Demon Slayer: Kimetsu no Yaiba Entertainment District Arc)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CHKN2HGQ",
+     "titel": "Chainsaw Man",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.4c59c632-1a81-4a20-8dde-ae3b4790a25f",
-     "titel": "Twittering Birds Never Fly: Don’t Stay Gold (Twittering Birds Never Fly: Don't Stay Gold)"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0DCJ6MTPZ",
-     "titel": "86: Eighty Six – Teil 2 (86 EIGHTY-SIX Part 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CHJJQM9V",
+     "titel": "Spy × Family (SPY x FAMILY)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH5XV169",
-     "titel": "Mushoku Tensei: Jobless Reincarnation Cour 2",
+     "url": "https://www.amazon.de/gp/video/detail/B0CJLTMLBT",
+     "titel": "My Hero Academia Staffel 6 (My Hero Academia Season 6)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGM219R1",
-     "titel": "Haikyu!! To the Top Cour 2 (HAIKYU!! TO THE TOP Part 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CJN3VGM7",
+     "titel": "The Case Study of Vanitas – Teil 2 (The Case Study of Vanitas Part 2)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHMJKDF7",
-     "titel": "Kaguya-sama: Love Is War?",
+     "url": "https://www.amazon.de/gp/video/detail/B0CHNGKF68",
+     "titel": "Lycoris Recoil",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHN2GW12",
-     "titel": "Attack on Titan: Staffel 3 – Teil 2 (Attack on Titan Season 3 Part 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CJMN5YCW",
+     "titel": "The Quintessential Quintuplets 2",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHN38LC1",
-     "titel": "Mob Psycho 100 II",
+     "url": "https://www.amazon.de/gp/video/detail/B0CHBNL6F3",
+     "titel": "Ranking of Kings",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0H261QMBD",
-     "titel": "Megalo Box (Megalobox)",
-     "erneut": "Prime Video: „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+     "url": "https://www.amazon.de/gp/video/detail/B0CHBSB5JW",
+     "titel": "Miss Kobayashi’s Dragon Maid S (Miss Kobayashi's Dragon Maid S)",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0DNCJGMDN",
-     "titel": "Aokana: Four Rhythm Across the Blue",
-     "erneut": "Prime Video: „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+     "url": "https://www.amazon.de/gp/video/detail/B0CB1XQZJ2",
+     "titel": "Jujutsu Kaisen",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJJHX83T",
-     "titel": "Haikyu!! Karasuno vs. Shiratorizawa (HAIKYU!! 3rd Season)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CHP61HWP",
+     "titel": "Golden Kamuy 3 (Golden Kamuy Season 3)",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CH1JD76Y",
+     "titel": "Vinland Saga",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CW3QZLSS",
+     "titel": "Rascal Does Not Dream of a Dreaming Girl",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CGXY35K5",
+     "titel": "The Promised Neverland",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CH86XWR9",
+     "titel": "Kaguya-sama: Love Is War",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CH4BJQPQ",
+     "titel": "Given",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CJCL64CK",
+     "titel": "Attack on Titan: Staffel 2 (Attack on Titan Season 2)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -126,9 +157,9 @@
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CW35W8WC",
-     "titel": "Heavy Object",
-     "erneut": "Prime Video: „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+     "url": "https://www.amazon.de/gp/video/detail/B0CGM172YZ",
+     "titel": "One Punch Man (One-Punch Man)",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",
@@ -143,53 +174,12 @@
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B09QFHGS6L",
-     "titel": "Highschool D×D (High School DxD)",
-     "erneut": "Prime Video: „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0GMZ2GY36",
-     "titel": "Naruto Shippuden: The Movie 5 - Blood Prison (Naruto Shippuden the Movie: Blood Prison)",
-     "erneut": "Prime Video: „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/0J2FZPVK0759QCIP23XEVG1GHH",
-     "titel": "Infinite Stratos",
-     "erneut": "Prime Video: „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5",
      "titel": "Black Butler"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGW8Q8VK",
-     "titel": "Code Geass: Lelouch of the Rebellion R2",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0DR8KYZR7",
-     "titel": "Clannad: After Story",
-     "erneut": "Amazon Prime (ADN): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B07Q6VL4QC",
-     "titel": "Naruto Shippuden (Naruto: Shippuden)",
-     "erneut": "Prime Video: „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGPJJH21",
-     "titel": "Code Geass: Lelouch of the Rebellion",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0HKZH6CGM",
-     "titel": "Peter Pan",
-     "seit": "2026-12-24",
-     "erneut": "Seit 24.12. nur laut Anime2You: Aniverse führt den Titel mit deutschem Ton da? Bitte melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
@@ -220,6 +210,7 @@
     "B0CH8VVLKB": 24,
     "B0FX1R3M1K": 37,
     "B0DK9RW8NK": 24,
+    "B0H4NHJPMJ": 25,
     "B00WZUS3EI": 26,
     "B0CHH6TTQ6": 24,
     "B0DJD3V2W9": 12,
@@ -228,6 +219,7 @@
     "B013PQIF2U": 52,
     "B0CC7FXYFQ": 45,
     "B0DWSGKJ5Z": 50,
+    "B0CGW8Q8VK": 25,
     "B0D1XZZH1F": 12,
     "B00ERK3MQ8": 26,
     "B0CHDBLWD1": 12,
@@ -288,6 +280,7 @@
     "B0F14S6334": 12,
     "0GZZW2CDSPJY95EL7FSWFDN6V2": 13,
     "B0GXK7RJFW": 39,
+    "B0F4VGY2QP": 12,
     "B0CH8YTK4T": 12,
     "B0CHH61FPJ": 13,
     "B0GRJ77R15": 13,
@@ -310,6 +303,7 @@
     "B09DBZ7T89": 12,
     "B0CFXJPZ1Q": 13,
     "B0F2JH4Y5M": 13,
+    "B0CHN38LC1": 13,
     "B0B5M7HJ1K": 24,
     "B0CFK9Z37P": 13,
     "B0CW36HBFY": 12,
@@ -330,23 +324,27 @@
     "B09V4N69ZT": 12,
     "B0D8SX7TGW": 12,
     "B0CVG6BDYZ": 13,
+    "B0GXWRQ5TY": 16,
     "B0CVHGSMMX": 12,
     "B09C12DRYV": 12,
     "B0B6GW3NJY": 25,
     "B0GFGTTR3N": 25,
     "B0B8SM98JV": 12,
+    "B0CHMJKDF7": 12,
     "B0F1TJ8PSR": 11,
     "B0BYXM4XD2": 12,
     "B0H348BY3J": 12,
     "B0GFC11F2R": 13,
     "B0B8SLRX6J": 12,
+    "B0CG8Q42RH": 13,
     "0FJOQHOAFIXXM8S33J6VVL4AHQ": 12,
+    "B0CH5XV169": 12,
     "B0CWF24FSQ": 12,
     "B0B6GH3ZK4": 20,
     "B0CJVQXQCS": 12,
     "B0CG8QQV76": 12,
     "B0CJJKGFGW": 24,
-    "B0B8Q3TSS9": 24,
+    "B0CHH94HQ2": 24,
     "B0BZWFR7H1": 24,
     "B0CJLB4CMP": 25,
     "B0CJYLSY3D": 13,
@@ -360,8 +358,10 @@
     "B0H4C7LCXK": 24,
     "B0FTGLMFP3": 12,
     "B08KYJSFPC": 12,
+    "B0CLFWXQC4": 28,
     "B0DZ2ZDJNV": 28,
     "B0CVS8488Z": 24,
+    "B0CM966R9V": 24,
     "B0CWKZ91KX": 21,
     "B0DHVD768H": 14,
     "B0CYFKT276": 13,
@@ -379,6 +379,7 @@
     "B0GZD5N2GP": 10,
     "B0DKVR6N6P": 12,
     "B0DZCJFGCL": 12,
+    "B0H61V7KQN": 14,
     "B0DZ75H7NL": 13,
     "B0FMQS7651": 12,
     "B0D8Z7K7Y3": 12,
@@ -402,8 +403,8 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 831,
-   "gesamt": 968,
+   "gemeldet": 830,
+   "gesamt": 967,
    "offen": 137,
    "ohneSeite": 16,
    "ziel": "https://www.netflix.com/title/81608820",
@@ -1036,144 +1037,19 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 245,
+   "gemeldet": 342,
    "gesamt": 343,
-   "offen": 98,
+   "offen": 1,
    "ohneSeite": 15,
-   "ziel": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
+   "ziel": "https://www.disneyplus.com/browse/entity-b4164759-c6f0-4a75-a66b-ea37ab71ab6a",
    "ziele": [
-    {
-     "url": "https://www.disneyplus.com/browse/entity-27cceaed-30a3-4922-8a7e-36393f00658a",
-     "titel": "Goldie & Bear",
-     "hinweis": "Staffeln unklar: TMDB zählt 49 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-b7115365-988a-4ffc-b4d3-8f4d9f4ea616",
-     "titel": "Randy Cunningham - Der Ninja aus der 9. Klasse",
-     "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-dc471806-a107-436c-9bec-0e4455c7249c",
-     "titel": "Micky Maus Wunderhaus+",
-     "hinweis": "Staffeln unklar: TMDB zählt 40 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-7edca109-0b98-4722-a997-8c5f7db4c747",
-     "titel": "RoboGobo",
-     "hinweis": "Staffeln unklar: TMDB zählt 100 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-330decec-d3f8-4d4e-8f9d-a406e826478b",
-     "titel": "GhostForce",
-     "hinweis": "Staffeln unklar: TMDB zählt 61 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-daa19b2a-6232-4b2e-a703-784dd0d3e408",
-     "titel": "Ahoy Pirates!",
-     "hinweis": "Staffeln unklar: TMDB zählt 75 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-b34deb87-bc07-4888-8302-21b829dca922",
-     "titel": "Gigantosaurus",
-     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
     {
      "url": "https://www.disneyplus.com/browse/entity-b4164759-c6f0-4a75-a66b-ea37ab71ab6a",
      "titel": "Welpen Freunde",
      "hinweis": "Staffeln unklar: TMDB zählt 232 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-76df5563-b3fe-488d-89f9-09808373a01b",
-     "titel": "Fancy Nancy Clancy",
-     "hinweis": "Staffeln unklar: TMDB zählt 123 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-37f02ccf-ad68-4ee1-b5a1-4dc153a39560",
-     "titel": "Muppet Babies",
-     "hinweis": "Staffeln unklar: TMDB zählt 141 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-87e682e6-e581-4971-a19b-a1486a36831f",
-     "titel": "Disney Junior Music Nursery Rhymes",
-     "hinweis": "Staffeln unklar: TMDB zählt 50 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-f8943a45-a9dd-4554-92ba-5c43560ee888",
-     "titel": "Vampirina",
-     "hinweis": "Staffeln unklar: TMDB zählt 147 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-9deca978-0d17-451d-9c8b-673133716a7c",
-     "titel": "PJ Masks: Music Videos",
-     "hinweis": "Staffeln unklar: TMDB zählt 43 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-5a9fbaf9-15a7-4266-94e4-5693883842ab",
-     "titel": "Schlimmer geht’s immer mit Milo Murphy",
-     "hinweis": "Staffeln unklar: TMDB zählt 73 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-8fb5c26f-6d8f-42b3-8967-6eca8b9371d8",
-     "titel": "Robin Hood - Schlitzohr von Sherwood",
-     "hinweis": "Staffeln unklar: TMDB zählt 208 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-d772d3ad-b8d8-4f85-a6a7-ede8452db70b",
-     "titel": "Star gegen die Mächte des Bösen",
-     "hinweis": "Staffeln unklar: TMDB zählt 140 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-29a8b74d-bc37-4a10-842e-420e8eb764ec",
-     "titel": "Sheriff Callie's Wilder Westen",
-     "hinweis": "Staffeln unklar: TMDB zählt 90 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-ed27c1b6-937b-48d8-a086-d7eebf509384",
-     "titel": "Mia and Me - Abenteuer in Centopia",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-40e21824-c423-4293-a524-0a1e77ea7a40",
-     "titel": "Jake und die Nimmerland Piraten",
-     "hinweis": "Staffeln unklar: TMDB zählt 214 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-8eb7e28e-c013-4c11-b355-b8b297d78cb4",
-     "titel": "Star Wars - Clone Wars",
-     "hinweis": "Staffeln unklar: TMDB zählt 25 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-d673a574-2b5f-4565-abe5-32829bc7135d",
-     "titel": "Lauras Stern",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-91862331-d76b-4255-9765-66b58f732226",
-     "titel": "The Book of Pooh",
-     "hinweis": "Staffeln unklar: TMDB zählt 106 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-3c3c0f8b-7366-4d15-88ab-18050285978e",
-     "titel": "Family Guy",
-     "hinweis": "Staffeln unklar: TMDB zählt 460 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-52b8dd8a-eff2-4ed2-9b8d-7c0039df1c53",
-     "titel": "King of the Hill",
-     "hinweis": "Staffeln unklar: TMDB zählt 275 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-cac75c8f-a9e2-4d95-ac73-1cf1cc7b9568",
-     "titel": "Die Simpsons",
-     "hinweis": "Staffeln unklar: TMDB zählt 816 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://www.disneyplus.com/browse/entity-03118541-d264-413f-a5af-1fc0a2b5a2bb",
-     "titel": "Die Ewoks",
-     "hinweis": "Staffeln unklar: TMDB zählt 35 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     }
    ],
-   "naechster": "Goldie & Bear",
+   "naechster": "Welpen Freunde",
    "bekannt": {
     "bc2dae95-23e6-45dc-8177-066425b10fa0": 57,
     "6g48QKlgQdWK": 51,

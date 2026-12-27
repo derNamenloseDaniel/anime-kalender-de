@@ -494,7 +494,7 @@ function paneJetzt(a: Ansicht, d: PaneDaten) {
   return (
     <Box flexDirection="column">
       {kopf('jetzt', 'Jetzt', d.von.jetzt.length)}
-      {istAuf('jetzt') && d.von.jetzt.length === 0 ? <Text dimColor>  nichts</Text> : null}
+      {istAuf('jetzt') && d.von.jetzt.length === 0 ? <Text color="success">✓ Alles erledigt</Text> : null}
       {!istAuf('jetzt') ? null : jetztS.sichtbar.map((z, i) => (
         <Box flexDirection="column" key={`von-${i}`}>
           {zeile(Box, `von-z-${i}`, punkt(`von:${i}`, z.faellig ? '⏰' : DRINGLICH_ICON[z.dringlichkeit ?? 'heute'], 100 + i), jetztTitel(z))}

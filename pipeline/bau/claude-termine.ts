@@ -6,6 +6,7 @@ import type { NichtZugeordnet } from '../lib/sammel-unzugeordnet.ts'
 import { riegelWarnung, uebernahmeAus, uebernahmeZeile } from '../lib/anime2you-uebernahme.ts'
 import type { Bestand } from '../lib/anime2you-bestand.ts'
 import { autoDiscsOhneKaufwegZurueckhalten } from '../lib/anime2you-disc-kauf.ts'
+import { discVerlageSetzen, VERLAGE_DATEI, type VerlagsDatei } from '../lib/anime2you-disc-verlag.ts'
 import { discIndexLaden, type DiscIndex } from '../lib/disc-ean.ts'
 import { bekannteDiscSlugs } from '../lib/disc-ohne-produktseite.ts'
 import { ergaenzeProtokoll, LESER_DATEI, leserFuerBau, leserScharf, leserZeile, schattenLauf, type LeserEintrag, type LeserLauf, type LeserProtokoll } from '../lib/anime2you-leser.ts'
@@ -115,6 +116,19 @@ export function discsOhneKaufweg(releases: Release[], lies: typeof readJson = re
     quelle: 'Disc ohne Produktseite',
     grund: 'ohneKaufweg: Der Artikel nennt keine eindeutige Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin',
   }))
+}
+
+/** Automatische Disc-Termine ohne Verlag bekommen den, den ihr Artikel nennt (`lib/anime2you-disc-verlag.ts`). */
+function discVerlageErgaenzen(releases: Release[], titles: ReadonlyMap<number, Title>, lies: typeof readJson): void {
+  const { vorschlaege } = lies<Pick<Bestand, 'vorschlaege'>>('data/proposals/anime2you-extraktion.json', { vorschlaege: [] })
+  const n = discVerlageSetzen(releases, lies<VerlagsDatei>(VERLAGE_DATEI, {}), titles, vorschlaege)
+  if (n) log(`${n} automatische Disc-Termine mit dem Verlag aus ihrem Artikel`)
+}
+
+/** Phase 08 zum Schluss der Discs: erst der Verlag aus dem Artikel, dann das Zurückhalten ohne Kaufweg. */
+export function discsAbschliessen(releases: Release[], titles: ReadonlyMap<number, Title>, lies: typeof readJson = readJson, index?: DiscIndex): NichtZugeordnet[] {
+  discVerlageErgaenzen(releases, titles, lies)
+  return discsOhneKaufweg(releases, lies, index)
 }
 
 /** Die Tageszeile des Leser-Schattens in `LESER_DATEI`; ein Fehler beim Schreiben stoppt den Bau nicht (er wird gemeldet), die Datei ist nur Messung. */

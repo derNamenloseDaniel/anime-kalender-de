@@ -5,6 +5,7 @@
   "tools/leerlauf-tempo.mjs": "Messung gegen die Live-Seite (ohne --dist)",
   "tools/bereich-auge-messen.mjs": "Messung gegen die Live-Seite (ohne --dist)",
   "tools/leistung-messen.mjs": "Messung gegen die Live-Seite",
+  "tools/seiten-skripte.mjs": "tägliche Messung gegen die Live-Seite (DD-65); der Test legt eine Kulisse ein",
   "tools/panel-stichprobe.mjs": "Stichprobe gegen die Live-Seite",
   "tools/testlink.mjs": "ruft Links von Hand ab",
   "tools/messung-crunchyroll-region.mjs": "Messung gegen Crunchyroll",

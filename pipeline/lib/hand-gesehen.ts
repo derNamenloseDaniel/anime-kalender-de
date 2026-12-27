@@ -5,12 +5,12 @@ import { adressKern } from './dub-confirmed.ts'
  * bestätigten Wege). Gleiche Ausnahme wie `handSticht` im Bau (22.09.2026, Fairy Tail bei Prime).
  */
 export function handGesehenAm(
-  belege: { url?: string; available?: boolean; checkedAt?: string }[],
+  belege: { url?: string; available?: boolean; staffelseiteGesperrt?: boolean; checkedAt?: string }[],
   verweise: { url?: string; belegtAm?: string }[],
 ): Map<string, string> {
   const gesehen = new Map<string, string>()
   for (const b of belege) {
-    if (!b.url || b.available === false) continue
+    if (!b.url || b.available === false || b.staffelseiteGesperrt) continue
     const k = adressKern(b.url)
     if (String(b.checkedAt ?? '') > (gesehen.get(k) ?? '')) gesehen.set(k, String(b.checkedAt ?? ''))
   }

@@ -465,7 +465,7 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
       pruefe(`Stand im Speicher: zehnmal Dialog auf und zu bei ${n} Titeln: 0 Abrufe`, abfragen.length === 0, abfragen.length)
       await oeffnen(seite)
       const knopf = finde(letzter(seite), 'ak-stand-knopf')
-      pruefe(`Dialog bei ${n} Titeln: „Stand“ und ↻ stehen im Kopf, noch ohne Stand`, Boolean(knopf) && finde(letzter(seite), 'ak-stand-text')?.textContent === 'noch kein Stand', finde(letzter(seite), 'ak-stand-text')?.textContent)
+      pruefe(`Dialog bei ${n} Titeln: „Stand“ und ↻ stehen im Kopf, mit dem Stand vom Laden der Seite (27.12.2026)`, Boolean(knopf) && /^Stand von \d\d:\d\d$/.test(String(finde(letzter(seite), 'ak-stand-text')?.textContent)), finde(letzter(seite), 'ak-stand-text')?.textContent)
       const fertige = (el) => alleElemente(el).filter((x) => String(x.className).split(/\s+/).includes('ak-fertig')).length
       const vorher = fertige(letzter(seite))
       klickAuf(seite, knopf)
@@ -484,7 +484,7 @@ pruefe('melder.js läuft auf einer Titelseite durch', !titelseite.fehler, titels
       klickAuf(seite, finde(letzter(seite), 'ak-stand-knopf'))
       await warten()
       const mitten = letzter(seite)
-      pruefe('Abruf läuft: Knopf „…“ und gesperrt, Zeilen und Stand bleiben stehen', finde(mitten, 'ak-stand-knopf')?.textContent === '…' && finde(mitten, 'ak-stand-knopf')?.disabled === true && finde(mitten, 'ak-stand-text')?.textContent === 'noch kein Stand' && alleElemente(mitten).filter((x) => String(x.className).split(/\s+/).includes('ak-zeile')).length === 2, [finde(mitten, 'ak-stand-knopf')?.textContent, abfragen.length])
+      pruefe('Abruf läuft: Knopf „…“ und gesperrt, Zeilen und Stand bleiben stehen', finde(mitten, 'ak-stand-knopf')?.textContent === '…' && finde(mitten, 'ak-stand-knopf')?.disabled === true && /^Stand von \d\d:\d\d$/.test(String(finde(mitten, 'ak-stand-text')?.textContent)) && alleElemente(mitten).filter((x) => String(x.className).split(/\s+/).includes('ak-zeile')).length === 2, [finde(mitten, 'ak-stand-knopf')?.textContent, abfragen.length])
       freigeben()
       await warten()
       pruefe('Abruf fertig: Knopf wieder „↻“', finde(letzter(seite), 'ak-stand-knopf')?.textContent === '↻')

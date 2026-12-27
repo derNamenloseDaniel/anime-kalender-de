@@ -24,6 +24,7 @@ import { addDays, todayIso } from '../shared/time.ts'
 import { artikelText, lohntLesung, neueKandidaten, rubrikenAusHtml, type Kandidat } from './lib/anime2you-artikel.ts'
 import { mitPrimeKanal, offenePrimeKanaele, primeKanaeleImArtikel } from './lib/anime2you-prime-kanal.ts'
 import { discLinksImArtikel, mitDiscKauf } from './lib/anime2you-disc-kauf.ts'
+import { discVerlageImArtikel, merkeDiscVerlage } from './lib/anime2you-disc-verlag.ts'
 import { beschreibe, pruefeVorschlag, sauber } from './lib/anime2you-vorschlag.ts'
 import { aktionsSignal } from './lib/anime2you-aktion.ts'
 import { ergaenzeBestand, mitWiderspruechen, type Bestand, type GelesenerArtikel, type GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
@@ -101,6 +102,7 @@ async function auswahl(ordner: string): Promise<void> {
     const primeKanaele = primeKanaeleImArtikel(html!)
     if (primeKanaele.length) k.primeKanaele = primeKanaele
     k.discLinks = discLinksImArtikel(html!)
+    k.discVerlage = discVerlageImArtikel(html!)
     if ('grund' in antwort) {
       aus.kandidaten.push({ ...k, rubriken: rubrikenAusHtml(html!) })
       continue
@@ -166,6 +168,7 @@ function uebernehmen(ordner: string): void {
     for (const offen of offenePrimeKanaele(k.primeKanaele ?? [], neu.slice(abArtikel))) warn(`Artikel ${k.id}: Prime-Kanal-Link ohne Kanal am Termin – ${offen}`)
     gelesen[k.id] = { am: heute, vorschlaege: antwort.length, ...(vomLeser ? { durch: 'regel' as const } : {}), ...(grund ? { grund } : {}) }
   }
+  merkeDiscVerlage([...plan.kandidaten, ...(plan.regel ?? [])], neu, heute)
   const neuer = ergaenzeBestand(bestand, neu, gelesen, heute)
   writeJson(DATEI, { ...neuer, vorschlaege: mitWiderspruechen(neuer.vorschlaege) }, true)
   const md = zusammenfassung({ neu, verworfen, ungelesen, ohneVorschlag, uebersprungen: plan.uebersprungen.length, regel: [...regelIds].filter((id) => !ungelesen.includes(id)) }, heute)

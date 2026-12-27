@@ -1161,6 +1161,7 @@ function meldungVermerken({ spuren, ohneFolge, deutsch, reihe = gemeinteReihe() 
   gemeldet.add(stand.reihe)
   /* Bis der Worker-Stand die Meldung abbildet, gilt sie hier als erledigt — und er wird gleich neu gefragt. */
   frischGemeldetNetflix.add(String(reihe))
+  if (!ohneFolge) gesendeteTitel.add(String(reihe))
   void standHolen()
   if (stand.folgeNr) {
     meldungenMerken(reihe, [
@@ -2066,7 +2067,7 @@ async function standHolen() {
     offenLautStand = netflix.offen
     /* Die offenen Adressen selbst — `fertig()` fragt sie (14.09.2026). */
     if (Array.isArray(netflix.ziele)) {
-      standZieleNetflix = new Set(netflix.ziele.map((z) => z.url))
+      standZieleNetflix = globalThis.akNetflixStandEinarbeiten(offeneTitel, netflix.ziele)
       for (const id of [...frischGemeldetNetflix]) {
         if (!standZieleNetflix.has(`https://www.netflix.com/title/${id}`)) frischGemeldetNetflix.delete(id)
       }
@@ -2199,21 +2200,17 @@ function laufBeenden(grund) {
     /* Dann endet er spätestens mit dem Tab. */
   }
   console.log(`[Anime-Kalender] Durchgang beendet — ${grund}`)
-  /*
-    **Das Ende gehört in den Kasten**.
-    Der Durchgang war fertig — JoJo übersprungen, danach nichts mehr offen —, sichtbar war nur,
-    dass nichts mehr geschah.
-  */
-  if (grund !== 'von Hand') {
-    durchgangEnde = akNetflixEnde(grund, selbstUebersprungen, fertigeTitel, akNetflixBesuchtStand(), offeneTitel, undefined, vorfallMelden)
+  if (grund !== 'von Hand') { /* Das Ende gehört in den Kasten, sonst sah man nur, dass nichts mehr geschah. */
+    durchgangEnde = akNetflixEnde(grund, selbstUebersprungen, gesendeteTitel, akNetflixBesuchtStand(), offeneTitel, undefined, vorfallMelden)
     durchgangEndeZeigen()
   }
 }
 
 /** Wie der letzte Durchgang endete — steht im Kasten, bis der nächste startet. */
 let durchgangEnde = null
-/** Titel, die der Durchgang abgeschlossen hat (nicht übersprungen). */
+/** Titel, die der Durchgang abgeschlossen hat (nicht mehr offen), und die, zu denen der Worker in diesem Lauf eine Meldung annahm. */
 const fertigeTitel = akNetflixFertigSet()
+const gesendeteTitel = akNetflixGesendetSet()
 
 function durchgangEndeZeigen() {
   akNetflixEndeZeigen(netflixKasten, durchgangEnde, selbstUebersprungen.zurueckAnzahl(), (id) => ({ titel: offeneTitel[id]?.titel, grund: selbstUebersprungen.get(id) }))
@@ -2236,7 +2233,7 @@ function laufStarten() {
   /* Erst den Laufzustand des vorigen Durchgangs verwerfen, dann fragen: sonst sperrt er die Wahl, die der Knopf zählt (17.11.2026). */
   selbstUebersprungen.clear()
   bremse.zuruecksetzen()
-  const hierAuftrag = Boolean(titelDerAdresse()) && offeneTitel[String(gemeinteReihe())] !== undefined && !selbstUebersprungen.zurueckgestellt(gemeinteReihe())
+  const hierAuftrag = Boolean(titelDerAdresse()) && offeneTitel[String(gemeinteReihe())] !== undefined && !selbstUebersprungen.zurueckgestellt(gemeinteReihe()) && !selbstUebersprungen.staffelFehlt(gemeinteReihe())
   if (!hierAuftrag && !naechsterAuftrag()) return false
   selbstAn = true
   akNetflixZaehlerSetze((selbstGezaehlt = 0), (selbstGrenze = akNetflixBericht.offene(offeneTitel, selbstUebersprungen.nichtOffen).length), undefined, null, hierAuftrag, hierAuftrag ? String(gemeinteReihe()) : null)
@@ -2247,6 +2244,7 @@ function laufStarten() {
   selbstSammelStand = null
   durchgangEnde = null
   fertigeTitel.clear()
+  gesendeteTitel.clear()
   durchgangEndeZeigen()
   try {
     sessionStorage.setItem(LAUF_SCHLUESSEL, String(Date.now()))
@@ -2639,6 +2637,8 @@ async function vielleichtSelbstStarten() {
 const selbstStartHelfer = {
   DURCHLAUF,
   offeneTitel,
+  gesendet: gesendeteTitel,
+  netflixStaffelnImMenue,
   selbstVersuche,
   selbstStaffelnGeprueft,
   selbstAn: () => selbstAn,
@@ -2713,18 +2713,16 @@ async function selbstStartenSchritt() {
     return
   }
   DURCHLAUF.mehrfach = null
-  const { nochOffen, versuche } = await akNetflixTitelBilanz(reihe, selbstStartHelfer)
-  /* Ein zweiter Anlauf findet die Staffel nicht eher und spielte die übrigen noch einmal ab. */
-  const unklar = akNetflixStaffelUnklar(DURCHLAUF, reihe)
-  if (nochOffen && !unklar && versuche < SELBST_VERSUCHE) {
+  const { nochOffen, versuche, endgueltig, grund } = await akNetflixTitelBilanz(reihe, selbstStartHelfer)
+  if (nochOffen && !endgueltig && versuche < SELBST_VERSUCHE) {
     /* Die Staffeln dieses Titels wieder öffnen — der nächste Takt kommt zurück. */
     for (const s of [...selbstStaffelnGeprueft]) if (s.startsWith(`${reihe}:g:`)) selbstStaffelnGeprueft.delete(s)
     selbstVersucht = null
     setTimeout(() => void vielleichtSelbstStarten(), 2000)
     return
   }
-  fertigeTitel.add(String(reihe))
-  selbstUebersprungen.set(String(reihe), nochOffen ? (unklar ?? akNetflixGrundOffen(versuche)) : 'fertig')
+  if (!nochOffen) fertigeTitel.add(String(reihe))
+  selbstUebersprungen.set(String(reihe), nochOffen ? (grund ?? akNetflixGrundOffen(versuche)) : 'fertig')
   selbstWeiter()
 }
 
@@ -3618,6 +3616,7 @@ async function folgeMelden(f, echte, deutsch, staffelJetzt, reihe) {
     DURCHLAUF.gemeldet.add(f.videoId)
     /* Kein Stand-Abruf je Folge — der Takt holt ihn; bis dahin überbrückt dieser Vermerk. */
     frischGemeldetNetflix.add(String(reihe))
+    gesendeteTitel.add(String(reihe))
     const { staffel } = meldeZiel(reihe, f)
     meldungenMerken(reihe, [
       {
@@ -3824,6 +3823,7 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
     letztesMenue,
     durchlauf: DURCHLAUF,
     frischGemeldet: frischGemeldetNetflix,
+    gesendet: gesendeteTitel,
     staffelFuerFolge,
     staffelGeprueft,
     meldeZiel: (r, f) => meldeZiel(r, f, kontext),

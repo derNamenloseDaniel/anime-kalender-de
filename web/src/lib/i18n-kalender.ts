@@ -2,15 +2,17 @@
  * Texte der Poster-Gestaltung (26.09.2026): Kopfleiste, Abo-Menü, Kalenderkopf, Filterfeld, Woche
  * und Monat. Eigene Datei, weil `i18n.tsx` über 800 Zeilen liegt; `TEXTE` dort nimmt sie auf.
  */
+
 export const TEXTE_KALENDER = {
+  // Kopf ohne Beleg (`antwort-regeln.ts`): auch der Kalender nennt ihn, die übrigen Texte der Anbieterzeilen lädt erst das Panel (`i18n-zeilen.ts`).
+  'detail.statusAnbieter': 'Deutsch laut Anbieter',
+  'antwort.sprachOffen': 'Anbieter, Sprache offen',
   // Fortsetzung mit eigenem Titel in der Reihenliste, keine Staffel.
   'detail.gruppeEigene': 'Eigene Serien',
   // Neuverfilmung einer Serie der Reihe samt ihren Fortsetzungen; zählt für sich (Yaiba 2025).
   'detail.gruppeNeuverfilmung': 'Neuverfilmung',
   // Unterreihe mit eigener Staffelfolge (Baki Hanma zählt für sich, nicht als Staffel 5 von Baki).
   'detail.gruppeUnterreihe': 'Eigene Staffelfolge',
-  // Der Knopf steht im Panel und bei den Vorschlägen von „Entdecken“: Beide brauchen den Text, deshalb nicht in `i18n-zeilen.ts`.
-  'detail.merkenAnbieter': 'In den Kalender: {anbieter}',
   // Original noch nicht erschienen (Reihenliste, Datenbankkarte).
   'kopf.startseite': 'Anime-Kalender DE — zur aktuellen Woche',
   'kopf.neueVersion': 'Neue Version – hier klicken zum Neuladen',
@@ -38,6 +40,7 @@ export const TEXTE_KALENDER = {
   'kal.einTermin': '1 Termin',
   'kal.termine': '{n} Termine',
   'kal.keinTermin': 'Kein Termin an diesem Tag.',
+  'kal.keinTerminMonat': 'Kein Termin in diesem Monat.',
   'kal.nichtsGefiltert': 'Nichts für diese Filter.',
   'kal.imTv': 'Im Fernsehen',
   'kal.laeuft': 'Läuft',

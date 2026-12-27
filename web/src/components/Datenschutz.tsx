@@ -11,6 +11,33 @@ function Abschnitt({ titel, children }: { titel: string; children: ReactNode }) 
   )
 }
 
+/**
+ * Cloudflare setzt das Skript am Rand ein, im Repo steht es nicht. Jede Aussage folgt der Cloudflare-Doku (Fundstellen, 27.12.2026:
+ * `docs/wissen/daten-detektiv/seiten-detektiv-skripte.md`). DD-65 prüft täglich, dass der Text „Cloudflare Web Analytics“ nennt.
+ */
+function BesucherzaehlerAbschnitt() {
+  return (
+    <Abschnitt titel="Besucherzähler">
+      <p>
+        Mit Cloudflare Web Analytics (Cloudflare, Inc., USA) messen wir, wie oft die Seite aufgerufen wird
+        und wie schnell sie lädt, nicht für Werbung. Dafür lädt dein Browser ein Skript von
+        static.cloudflareinsights.com; dabei wird technisch deine IP-Adresse übertragen. Das Skript meldet
+        die aufgerufene Seite, die Seite, von der du kommst, und Ladezeiten. Auswerten lässt sich das auch
+        nach Land, Browser, Betriebssystem und Gerätetyp.
+      </p>
+      <p className="mt-2">
+        Laut Cloudflare nutzt das Skript weder Cookies noch lokalen Speicher, und deine IP-Adresse wird im
+        nächstgelegenen Rechenzentrum verworfen. Die vollständigen Messdaten bewahrt Cloudflare 7 Tage auf,
+        danach verdichtet auf rund ein Zehntel; eine Frist dafür kennen wir nicht. Rechtsgrundlage ist
+        Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer schnellen, funktionierenden Seite).
+      </p>
+      <p className="mt-2">
+        Du kannst den Zähler mit einem Werbeblocker sperren; die Seite funktioniert auch ohne ihn.
+      </p>
+    </Abschnitt>
+  )
+}
+
 /** Was die Seite im Browser selbst tut: Aufruf, Bilder, Speicher, fremde Hosts. */
 function BrowserAbschnitte() {
   return (
@@ -26,19 +53,21 @@ function BrowserAbschnitte() {
 
       <Abschnitt titel="Aufruf der Seite">
         <p>
-          Diese Seite ist statisch. Sie setzt keine Cookies, kein Tracking, keine Analyse-Werkzeuge und
-          keine Werbenetzwerke ein. Beim Abruf verarbeitet der Hoster GitHub Pages (GitHub Inc., 88
-          Colin P Kelly Jr Street, San Francisco, CA 94107, USA) technisch notwendige Server-Logdaten
-          wie IP-Adresse, Zeitpunkt und aufgerufene Datei. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
-          DSGVO (berechtigtes Interesse am sicheren Betrieb). GitHub ist nach dem EU-US Data Privacy
-          Framework zertifiziert und sichert zusätzlich Standardvertragsklauseln zu, nachzulesen in
-          den{' '}
-          <a className="underline" href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">
-            Datenschutzbestimmungen
+          Diese Seite ist statisch. Sie setzt keine Cookies, kein Tracking zu Werbezwecken und keine
+          Werbenetzwerke ein. Aufrufe und Ladezeiten misst ein Besucherzähler (siehe unten). Beim Abruf verarbeitet der Hoster Cloudflare (Cloudflare, Inc., 101
+          Townsend Street, San Francisco, CA 94107, USA) technisch notwendige Server-Logdaten wie
+          IP-Adresse, Zeitpunkt und aufgerufene Datei. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO
+          (berechtigtes Interesse am sicheren Betrieb). Cloudflare ist nach dem EU-US Data Privacy
+          Framework zertifiziert, es besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
+          Mehr dazu in der{' '}
+          <a className="underline" href="https://www.cloudflare.com/privacypolicy/">
+            Datenschutzerklärung
           </a>{' '}
-          von GitHub.
+          von Cloudflare.
         </p>
       </Abschnitt>
+
+      <BesucherzaehlerAbschnitt />
 
       <Abschnitt titel="Bilder und Inhalte von Drittanbietern">
         <p>

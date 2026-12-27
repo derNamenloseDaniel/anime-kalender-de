@@ -61,7 +61,7 @@ const ERKLAERUNG: Record<string, string> = {
   melden_fehlgeschlagen: 'Die Meldung kam nicht beim Worker an — der Befund ist verloren.',
   ausnahme: 'Ein unerwarteter Fehler in der Erweiterung.',
   'durchgang-zaehlung':
-    'Ende eines Netflix-Durchgangs: besucht, gemessen, wartet auf Übernahme, übersprungen. Misst er viele besuchte Titel nie, steht es hier.',
+    'Ende eines Netflix-Durchgangs: besucht = gemessen (Meldung angenommen) + nicht bei Netflix + je Grund der Rest (`gruende`, Kennungen in `titel`). Misst er viele besuchte Titel nie, steht es hier.',
 }
 
 /** Die Vorfälle vom Worker; `null`, wenn der Abruf scheiterte (Befund steht dann schon in Log und Quellenstand). */

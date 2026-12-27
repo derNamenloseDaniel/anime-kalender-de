@@ -1,10 +1,13 @@
 import { paketVorab } from '../components/SeitenAnsichtLazy.tsx'
 import { REISE_SCHLUESSEL } from '@shared/entdecken-mosaik.ts'
+import { erstReicht } from '@shared/news-teil.ts'
 import { START_KOEPFE, type KopfAnsicht, type StartKopf } from '@shared/start-koepfe.ts'
-import { baueDataset, loadJson, loadMeta, type Dataset } from './data.ts'
+import { todayIso } from '@shared/time.ts'
+import { baueDataset, bereiteNewsAuf, loadJson, loadMeta, type Dataset } from './data.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { lesFavoriten } from './favorites.ts'
 import { gemerkt } from './lade-neuversuch.ts'
+import { ganzeNews } from './news-ganz.ts'
 import type { AppRoute } from './router.ts'
 import { speicherLesen } from './speicher.ts'
 
@@ -30,12 +33,19 @@ export function ansichtStartFuer(route: Adresse): KopfAnsicht | undefined {
   return view === 'news' || entdeckenVonVorn() ? view : undefined
 }
 
+/**
+ * Der Kasten der Favoriten steht über der Liste und liest alle Tage; später als am Tag nach dem Bau kann eine andere Kachel groß sein. Beides käme sonst nachträglich
+ * dazu und schöbe die Seite. Das Skript im Kopf holt `news-rest.json` dann mit (`tools/vite-vorladen.ts`). Fehlt sie, startet die Seite mit dem Anfang.
+ */
+export const newsZumStart = (data: Dataset): Dataset | Promise<Dataset> =>
+  data.newsErst && (lesFavoriten().size > 0 || !erstReicht(data.newsErst, todayIso())) ? ganzeNews(data).catch(() => data) : data
+
 /** Die Kopfdatei und `meta.json` als kleiner Datensatz; `teil`: Was darüber hinausgeht, wartet auf den vollen. */
 export function ladeAnsichtStart(view: KopfAnsicht): Promise<AnsichtStart> {
-  return gemerkt(`kopf-${view}`, () => Promise.all([loadJson<StartKopf>(`${START_KOEPFE[view]}.json`), loadMeta()]).then(([k, meta]) => ({
+  return gemerkt(`kopf-${view}`, () => Promise.all([loadJson<StartKopf>(`${START_KOEPFE[view]}.json`), loadMeta()]).then(async ([k, meta]) => ({
     view,
     stand: '',
-    data: { ...baueDataset(k.titles, k.releases, [], meta), teil: true as const },
+    data: await newsZumStart({ ...baueDataset(k.titles, k.releases, [], meta), teil: true as const, ...(k.news ? { news: bereiteNewsAuf(k.news), newsErst: k.erst } : {}) }),
   })))
 }
 

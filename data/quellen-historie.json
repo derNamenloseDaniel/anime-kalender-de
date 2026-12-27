@@ -2412,7 +2412,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/07/24/parasyte-the-maxim-bei-adn-der-sci-fi-horror-klassiker/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "vermutlich-ueberholt",
+      "stand": "aktuell",
       "sagt": "2026-07-24"
     }
   ],
@@ -7451,6 +7451,18 @@
   ],
   "yaiba-samurai-legend-prosieben-maxx": [
     {
+      "url": "https://www.anime2you.de/news/1075001/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1081768/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.tvspielfilm.de/tv-programm/sendungen/?filter=1&order=time&date=2026-11-13",
       "name": "tvspielfilm.de",
       "gesehenAm": "2026-11-13",
@@ -7575,6 +7587,24 @@
     }
   ],
   "one-piece-whole-cake-island-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1081768/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1084925/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.tvspielfilm.de/tv-programm/sendungen/?filter=1&order=time&date=2026-11-13",
       "name": "tvspielfilm.de",
@@ -7943,10 +7973,22 @@
   ],
   "pokemon-schwarz-und-weiss-staffel-14-16-dvd": [
     {
+      "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1046360/akiba-pass-shop-vier-polyband-neuheiten/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-13",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "shin-chan-vol9-12": [
@@ -8164,10 +8206,16 @@
   ],
   "pokemon-die-anfaenge-staffel-1-2-dvd": [
     {
+      "url": "https://www.anime2you.de/news/1065270/amazon-evangelion-und-mehr-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1046360/akiba-pass-shop-vier-polyband-neuheiten/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-14",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "dragon-ball-z-filmbox-1-die-todeszone-des-garlic-jr": [
@@ -9816,11 +9864,19 @@
   ],
   "virgin-road-vol2": [
     {
+      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-11-25",
+      "sagt": "2027-01-15",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-20",
       "sagt": "2027-01-08",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-01-15"
     },
     {
       "url": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
@@ -9828,15 +9884,7 @@
       "gesehenAm": "2026-12-20",
       "sagt": "2026-12-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-08"
-    },
-    {
-      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
-      "name": "anisearch.de",
-      "gesehenAm": "2026-11-25",
-      "sagt": "2027-01-15",
-      "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-08"
+      "grund": "Termin laut aniSearch: 2027-01-15"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -9844,24 +9892,24 @@
       "gesehenAm": "2026-11-18",
       "sagt": "2026-12-17",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-08"
+      "grund": "Termin laut aniSearch: 2027-01-15"
     }
   ],
   "virgin-road-vol3": [
-    {
-      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-11-18",
-      "stand": "aktuell",
-      "sagt": "2027-01-29"
-    },
     {
       "url": "https://www.anisearch.de/article/198026,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-3-3-limited-mediabook-edition-blu-ray",
       "name": "anisearch.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2027-02-26",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-11-18",
+      "sagt": "2027-01-29",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-29"
+      "grund": "Termin laut aniSearch: 2027-02-26"
     }
   ],
   "auto-176276-disc": [
@@ -11743,11 +11791,17 @@
   ],
   "auto-177476-netflix": [
     {
+      "url": "https://www.netflix.com/title/82030192",
+      "name": "netflix.com",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-22",
-      "sagt": "2027-01-01",
-      "stand": "aktuell"
+      "stand": "aktuell",
+      "sagt": "2027-01-01"
     }
   ],
   "auto-197619-netflix": [
@@ -12610,6 +12664,362 @@
   "call-of-the-night-s2-prosieben-maxx": [
     {
       "url": "https://www.anime2you.de/news/1087061/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "mushoku-tensei-s1-gesamtausgabe": [
+    {
+      "url": "https://www.anime2you.de/news/1073454/mushoku-tensei-staffel-1-blu-ray-gesamtausgabe/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1073198/amazon-13-crunchyroll-animoon-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "bofuri-s2-gesamtausgabe": [
+    {
+      "url": "https://www.anime2you.de/news/1074234/bofuri-staffel-2-blu-ray-gesamtausgabe/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1073198/amazon-13-crunchyroll-animoon-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "the-100-girlfriends-s2-vol2": [
+    {
+      "url": "https://www.anime2you.de/news/1073198/amazon-13-crunchyroll-animoon-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1073531/akiba-pass-shop-elf-crunchyroll-neuheiten/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "tsukimichi-s1-gesamtausgabe": [
+    {
+      "url": "https://www.anime2you.de/news/1073439/tsukimichi-staffel-1-blu-ray-gesamtausgabe/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1073198/amazon-13-crunchyroll-animoon-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "farm-related-skills-komplettbox": [
+    {
+      "url": "https://www.anime2you.de/news/1086234/farm-related-skills-blu-ray-komplettbox/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "pokemon-xy-staffel-17-19-dvd": [
+    {
+      "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "spy-family-s1-steelbook": [
+    {
+      "url": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "dragon-ball-z-movies-box-3": [
+    {
+      "url": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "cyborg-009-call-of-justice-bluray": [
+    {
+      "url": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "pokemon-sonne-mond-staffel-20-22-dvd": [
+    {
+      "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "pokemon-reisen-staffel-23-25-dvd": [
+    {
+      "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "infinite-stratos-s2-komplettbox": [
+    {
+      "url": "https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "pokemon-rubin-und-saphir-staffel-6-9-dvd": [
+    {
+      "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "pokemon-diamant-und-perl-staffel-10-13-dvd": [
+    {
+      "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "apothekerin-film-schatz-kino": [
+    {
+      "url": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1087320/apothekerin-staffel-3-teil-2-starttermin/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1089130/apothekerin-film-titelsong-historischer-rekord/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "black-clover-s4-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1080642/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1079536/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1087072/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "higurashi-gou-prosieben-fun": [
+    {
+      "url": "https://www.anime2you.de/news/1082964/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "the-promised-neverland-prosieben-fun": [
+    {
+      "url": "https://www.anime2you.de/news/1080666/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "akame-ga-kill-prosieben-fun": [
+    {
+      "url": "https://www.anime2you.de/news/1063292/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "elainas-reise-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1080480/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1080994/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1081768/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1084925/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1087072/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "chainsaw-man-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1074300/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1084925/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1087072/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "oshi-no-ko-s1-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1078101/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1087072/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-171630-netflix": [
+    {
+      "url": "https://www.anime2you.de/news/1080122/netflix-one-piece-reboot-termin/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "sagt": "2027-02-04",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-5000004-tv-rtl-zwei": [
+    {
+      "url": "https://www.anime2you.de/news/1088618/das-letzte-einhorn-studio-ghibli-verbindung/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "sagt": "2026-12-24",
+      "stand": "aktuell"
+    }
+  ],
+  "dragon-ball-daima-toggo-plus-2026-12": [
+    {
+      "url": "https://www.anime2you.de/news/1072212/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1081768/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1084925/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "pokemon-horizonte-super-rtl-2027-01-02": [
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-27",
+      "stand": "aktuell"
+    }
+  ],
+  "pokemon-horizonte-toggo-plus-2027-01-02": [
+    {
+      "url": "https://www.anime2you.de/news/1088255/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
       "stand": "aktuell"

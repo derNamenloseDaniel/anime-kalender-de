@@ -126,10 +126,10 @@ const kaputt = termineAusClaude(titles, [], lies({ [EXTRAKTION]: { gelesen: {}, 
 const luecke = termineAusClaude(titles, [], lies({ [EXTRAKTION]: { gelesen: {}, vorschlaege: [] }, [AUSSAGEN]: { aussagen: [null, {}, { ergebnis: aussage() }] } }), ALLE)
 pruefe('Kaputte Aussagen-Datei (kein Array) oder Einträge ohne Ergebnis stoppen den Bau nicht', kaputt.leser.leser === 0 && luecke.leser.leser === 1 && luecke.releases.length === 1)
 pruefe('Riegel gilt auch für Leser: Termine über dem Höchstwert werden gelistet, nicht still gekappt', (() => {
-  const viele = Array.from({ length: 62 }, (_, i) => aussage({ titel: `Serie ${i} Alpha`, zitat: `»Serie ${i} Alpha« Sprache: Deutsch` }))
+  const viele = Array.from({ length: 122 }, (_, i) => aussage({ titel: `Serie ${i} Alpha`, zitat: `»Serie ${i} Alpha« Sprache: Deutsch` }))
   const t = new Map(viele.map((a, i) => [i + 1, { id: i + 1, titleDe: a.titel, format: 'TV', jpYear: 2020 } as Title]))
   const e = termineAusClaude(t, [], welt([], viele), ALLE)
-  return e.releases.length === 60 && e.nichtZugeordnet.length === 2 && e.nichtZugeordnet.every((z) => z.grund!.startsWith('riegel') && z.quelle === 'Leser')
+  return e.releases.length === 120 && e.nichtZugeordnet.length === 2 && e.nichtZugeordnet.every((z) => z.grund!.startsWith('riegel') && z.quelle === 'Leser')
 })())
 
 console.log('\nSchatten: Abgleich gegen Claude')

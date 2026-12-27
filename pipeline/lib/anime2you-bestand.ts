@@ -27,6 +27,8 @@ export interface GespeicherterVorschlag extends GepruefterVorschlag {
   leser?: true
   /** Der Prime-Link des Artikels führt auf einen Kanal: dessen Anbieter, aus der Stream-Zeile gelesen (`anime2you-prime-kanal.ts`), nie vom Modell. */
   kanal?: string
+  /** Die Produktseite der Disc aus dem Artikel, ohne Partner-Kennung (`anime2you-disc-kauf.ts`), nie vom Modell. */
+  kauf?: string
   /** Kanal-Link ohne eindeutigen Anbieter daneben: kein Kanal geraten. */
   kanalUnklar?: true
 }

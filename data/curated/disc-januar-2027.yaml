@@ -1,0 +1,13 @@
+# Disc-Termine Januar 2027, die aus Anime2You-Tabellen nicht automatisch ankamen (N147, gelesen 27.12.2026).
+
+# 1076257 (26.11.2026) und 1082972 (09.12.2026): „Infinite Stratos – Staffel 2 (Komplettbox) 29.01. Blu-ray“. Kaufweg: Produktseite, in 1076257 an der Zeile verlinkt.
+- slug: infinite-stratos-s2-komplettbox
+  anilistId: 18247
+  titleDe: "Infinite Stratos – Staffel 2 (Komplettbox)"
+  platform: disc
+  releaseType: disc
+  publisher: "polyband anime"
+  edition: "Komplettbox, Blu-ray"
+  schedule: { firstEpisodeDate: "2027-01-29" }
+  buyUrl: https://akibapassshop.de/products/26pol058-infinite-stratos-season-2-komplette-staffel-softbox-bluray
+  sources: [https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/, https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/]

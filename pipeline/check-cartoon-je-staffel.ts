@@ -3,6 +3,9 @@
  * Fälle nach Die Simpsons (27.12.2026, ein Titel mit 38 Staffeln), RoboGobo (Halbfolgen: Disney+ 25, wir 50) und Family Guy (Extras als
  * Staffel −1). Der ganze Weg durch den Abholer und die Prüfliste steht in `tools/disney-staffeln-eine-kennung.test.mjs`.
  */
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { cartoonJeStaffel, passenderSchnitt, type AnbieterZahl, type StaffelMeldung } from './lib/cartoon-je-staffel.ts'
 import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
 import { mitNachgelesenen, NACHLESEN, offeneNachlesefaelle, ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
@@ -132,9 +135,43 @@ pruefe('ohne Beleg nichts zu berichtigen', offenFuer({ ...alt, anilistId: -8 }, 
 pruefe('ein Beleg reicht darüber hinaus: fertig', offenFuer(alt, { ...alt, dubRanges: [{ to: 3 }, { to: 26 }] }), 0)
 pruefe('ein Beleg nennt seine Staffeln: fertig', offenFuer(alt, { ...alt, staffelnGemessen: [5] }), 0)
 pruefe('ein Beleg ohne Bereiche gilt der ganzen Serie: fertig', offenFuer({ ...alt, dubRanges: undefined }, alt), 0)
-pruefe('drei Fälle: Simpsons, Futurama, Timon und Pumbaa', NACHLESEN.map((f) => [f.id, f.bis]), [[-456, 25], [-615, 20], [-4429, 39]])
+pruefe('drei Fälle: Simpsons, Futurama, Timon und Pumbaa', NACHLESEN.map((f) => [f.id, f.bis, f.url.slice(-12)]), [[-456, 25, '1cf1cc7b9568'], [-615, 20, '7289217a0b74'], [-4429, 39, '3614583c5706']])
 const offene = [{ id: 1, url: 'https://x' }]
 pruefe('ohne offenen Fall kein Abruf, dieselbe Liste', (await mitNachgelesenen(offene, 'https://nicht.erreichbar', 't', '/gibt/es/nicht')) === offene, true)
+const wurzel = mkdtempSync(join(tmpdir(), 'nachlesen-'))
+mkdirSync(join(wurzel, 'data'))
+const falsch = (kennung: number, bis: number) => `- anilistId: ${kennung}\n  platform: disneyplus\n  dub: true\n  dubRanges:\n    - { from: 1, to: ${bis}, dub: true }\n`
+writeFileSync(join(wurzel, 'data/dub-confirmed.yaml'), falsch(-456, 25) + falsch(-615, 20))
+const [echtesFetch, echtesLog, echtesWarn] = [globalThis.fetch, console.log, console.warn]
+/** Liest mit einem Briefkasten, der auf jede Seite dieselbe Antwort gibt; zurück kommen Liste, Abrufe und Protokoll. */
+async function nachgelesen(antwort: object, status = 200) {
+  const [abrufe, protokoll]: string[][] = [[], []]
+  globalThis.fetch = async (u) => {
+    abrufe.push(String(u))
+    if (abrufe.length > 5) throw new Error('liest endlos')
+    return new Response(JSON.stringify(antwort), { status })
+  }
+  console.log = (...t: string[]) => protokoll.push(`log ${t.join(' ')}`)
+  console.warn = (...t: string[]) => protokoll.push(`warn ${t.join(' ')}`)
+  try {
+    const liste = await mitNachgelesenen([{ id: 5, url: NACHLESEN[1]!.url }], 'https://b/pruefung', 't', wurzel)
+    return { ids: liste.map((m) => m.id), abrufe: abrufe.length, protokoll: protokoll.join() }
+  } finally {
+    globalThis.fetch = echtesFetch
+    console.log = echtesLog
+    console.warn = echtesWarn
+  }
+}
+const seite = [{ id: 5, url: NACHLESEN[1]!.url }, { id: 6, url: NACHLESEN[0]!.url }, { id: 7, url: NACHLESEN[2]!.url }, { id: 8, url: 'https://x' }]
+const gut = await nachgelesen({ pruefungen: seite, weiter: null })
+pruefe('nur die Adressen der offenen Fälle, was schon offen ist nicht doppelt', gut.ids, [5, 6])
+pruefe('das Protokoll nennt Zahl und Titel', gut.protokoll.replace(/^log \S+ /, ''), 'Meldungen nachlesen: 1 schon abgehakte Meldungen zu -456, -615 noch einmal gelesen')
+const leer = await nachgelesen({ pruefungen: [], weiter: 0 })
+pruefe('nichts gefunden: Warnung statt Stille', [leer.ids, leer.abrufe, leer.protokoll.startsWith('warn ')], [[5], 1, true])
+pruefe('eine Marke, die nicht vorrückt, beendet das Lesen', (await nachgelesen({ pruefungen: seite, weiter: 9 })).abrufe, 2)
+const stoerung = await nachgelesen({}, 503)
+pruefe('Störung: die offenen allein, Warnung mit allen Titeln', [stoerung.ids, stoerung.protokoll.includes('-456, -615 bleiben für den nächsten Lauf')], [[5], true])
+rmSync(wurzel, { recursive: true, force: true })
 pruefe('Nachgelesenes wird nicht noch einmal abgehakt', [...ohneNachgelesene(new Set([1, 2, 3]), [{ id: 1, url: 'x' }, { id: 2, url: 'x', nachgelesen: true }, { id: 9, url: 'x', nachgelesen: true }])], [1, 3])
 
 console.log(fehler ? `\n${fehler} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')

@@ -67,7 +67,8 @@ async function leseAlle(adresse: string, token: string, urls: ReadonlySet<string
     if (!r.ok) return null
     const { pruefungen, weiter } = (await r.json()) as Seite
     aus.push(...pruefungen.filter((m) => urls.has(m.url)))
-    nach = pruefungen.length && weiter && weiter > nach ? weiter : null
+    /* Nur vorwärts: Eine Antwort, die auf der Stelle tritt, darf den Lauf nicht festhalten. */
+    nach = weiter && weiter > nach ? weiter : null
   }
   return aus
 }

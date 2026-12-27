@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { expandEvents, istErschienen } from '../shared/logic.ts'
-import { addDays, todayIso } from '../shared/time.ts'
+import { addDays, toIsoDate } from '../shared/time.ts'
 
 /** Zahl der Folgen, die in `bereiche` (`{ from, to }`) stehen; sich überschneidende zählen einmal. */
 function folgenInBereichen(bereiche) {
@@ -67,8 +67,8 @@ export function restStaffelnAb(belege) {
   for (const b of belege) {
     if (!b?.staffelnGemessen?.length || !b.checkedAt) continue
     const schluessel = `${b.anilistId}|${b.platform}`
-    const ab = addDays(String(b.checkedAt), REST_STAFFEL_TAGE)
-    if (ab > (raus.get(schluessel) ?? '')) raus.set(schluessel, ab)
+    const ab = addDays(b.checkedAt, REST_STAFFEL_TAGE)
+    raus.set(schluessel, [raus.get(schluessel) ?? ab, ab].sort().at(-1))
   }
   return raus
 }
@@ -97,9 +97,9 @@ export function wartet(wurzel, t, plattform, weg = {}, jetzt = new Date()) {
 }
 
 /** Hat ein Durchgang die Staffeln dieses Titels gelesen und diese nicht gefunden? Zählt nur für Wege ohne Urteil (`brauchtUrteil`). */
-export function restStaffelWartet(wurzel, t, plattform, heute = todayIso()) {
-  const ab = zaehlungen(wurzel, new Date()).restAb.get(`${t.id}|${plattform}`)
-  return ab !== undefined && heute < ab
+export function restStaffelWartet(wurzel, t, plattform, jetzt = new Date()) {
+  const ab = zaehlungen(wurzel, jetzt).restAb.get(`${t.id}|${plattform}`)
+  return ab !== undefined && toIsoDate(jetzt) < ab
 }
 
 /** Fehlt dem Weg ein Urteil, und gibt es etwas zu prüfen? `e` ist ein Listeneintrag mit `dub` und `wartet`. */

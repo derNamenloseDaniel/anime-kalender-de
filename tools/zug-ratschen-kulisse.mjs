@@ -17,8 +17,8 @@ const PR_KOPF = 'c'.repeat(40)
 const PATH = process.env.PATH
 const sudoGeht = () => spawnSync('sudo', ['-n', 'true'], { timeout: 10_000, env: { ...process.env, PATH } }).status === 0
 /**
- * Test mit echter Kapsel (Linux, `sudo -n`), wie im Job. Fehlt sie unter Linux, ist er rot: Ohne sie fährt der Zug nicht ab, ein grüner Test sagte das Gegenteil.
- * Unter Windows endet er mit einer Warnung und Exit 0.
+ * Test mit echter Kapsel (Linux, `sudo -n`), wie im Job. Fehlt sie in der Kette (`CI`), ist er rot: Ohne sie fährt der Zug nicht ab, ein grüner Test sagte das Gegenteil.
+ * Sonst endet er mit Warnung und Exit 0, wie tools/zug-tests-kapsel.test.mjs: unter Windows und im Nacht-Merger, der jeden Test selbst in der Kapsel fährt (ohne `sudo`).
  */
 export function brauchtKapsel(test) {
   if (process.platform === 'win32') {
@@ -26,8 +26,9 @@ export function brauchtKapsel(test) {
     process.exit(0)
   }
   if (sudoGeht()) return
-  console.error(`${test}: NICHT GEPRÜFT, kein \`sudo -n\` für die Kapsel (tools/zug-tests-kapsel.mjs)`)
-  process.exit(1)
+  const kette = process.env.CI === 'true'
+  console.error(`${kette ? '' : '⚠ WARNUNG '}${test}: NICHT GEPRÜFT, kein \`sudo -n\` für die Kapsel (tools/zug-tests-kapsel.mjs)`)
+  process.exit(kette ? 1 : 0)
 }
 
 /**

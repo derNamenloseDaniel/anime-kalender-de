@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-27T06:21:25.438Z",
+  "generatedAt": "2026-12-27T07:17:15.267Z",
   "titleCount": 2945,
-  "belegtCount": 2666,
+  "belegtCount": 2667,
   "releaseCount": 1151,
   "eventCount": 4853,
   "genres": [
@@ -320,8 +320,8 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 57,
-      "bestaetigt": 142,
+      "gemeldet": 47,
+      "bestaetigt": 152,
       "widerlegt": 3
     },
     "Manime": {

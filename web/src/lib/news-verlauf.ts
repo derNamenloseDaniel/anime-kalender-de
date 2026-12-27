@@ -6,7 +6,7 @@
  * Tagesliste verschwinden sie. Fehlt der Nachfolger in den Daten, bleibt die alte Meldung, wo sie ist.
  * Reine Rechnung — die Darstellung liegt in `components/news-verlauf.tsx`.
  */
-import { newsAussage } from '@shared/news-fenster.ts'
+import { newsAussage } from '../../../shared/news-fenster.ts' // relativ: Der Seitenbau liest diese Datei ohne den Alias
 import type { NewsEintrag, NewsMeldung } from '@shared/types.ts'
 
 export interface Stand {

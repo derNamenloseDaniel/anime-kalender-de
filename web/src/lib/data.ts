@@ -4,6 +4,7 @@ import { DatenLadefehler, gemerkt, holeMitNeuversuch, zusageVon, type Neuversuch
 import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
+import type { NewsErst } from '@shared/news-teil.ts'
 import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
 import { istFilmKennung } from '@shared/film-kennung.ts'
 import { gruppeVon, synopsenDatei } from '@shared/synopsis-gruppe.ts'
@@ -33,6 +34,8 @@ export interface Dataset {
   teil?: true
   /** Nur aus der Kopfdatei der News: die Meldungen, die ihre Seite beim Öffnen zeigt (`shared/news-fenster.ts`). */
   news?: NewsEintrag[]
+  /** Ebenda, solange `news` nur der Anfang ist: was die Seite über den Rest schon weiß (`shared/news-teil.ts`). */
+  newsErst?: NewsErst
   /** Nur im Ausschnitt einer Titelseite (`titel-start-laden.ts`): holt einen Titel, den er nicht kennt. */
   ladeTitel?: (id: number) => Promise<void>
   /** Ebenda: ruft `f` mit dem vollen Datensatz, sobald er da ist. */

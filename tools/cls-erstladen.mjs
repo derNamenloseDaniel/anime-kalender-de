@@ -36,7 +36,7 @@ export const DATEIEN_JE_ROUTE = {
   '#/datenbank': DATENBANK_DATEIEN,
   '#/datenbank?sort=titel': DATENBANK_DATEIEN,
   '#/datenbank?q=wolf': DATENBANK_DATEIEN,
-  '#/news': [...KERN_DATEIEN, 'news.json', 'NewsView.js'],
+  '#/news': [...KERN_DATEIEN, 'news.json', 'NewsView.js', 'news-rest.json', 'news-spaet.js'],
   '#/saison': [...KERN_DATEIEN, 'SaisonView.js'],
   '#/verpasst': [...KERN_DATEIEN, 'VerpasstLeer.js'],
   '#/entdecken': [...KERN_DATEIEN, 'empfehlung.json', 'titles.json', 'EmpfehlungView.js', 'Schritte.js'],

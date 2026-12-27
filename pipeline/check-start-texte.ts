@@ -78,7 +78,7 @@ pruefe('kein Schlüssel steht in zwei späten Tafeln', spaet.size === [...jeTafe
   /* Beide zeigen den Text nur in Ansichten mit der ganzen Tafel (Panel, Filter). Käme eine Datei dazu, die auch neben „News“ steht, fehlte ihr Text dort. */
   pruefe('im Start-Bündel nennen nur die Antwortregeln und die Zahl der Filterpille späte Texte', imStart.join() === 'antwort-regeln.ts,ui.tsx', imStart)
   const schlank = wurzeln.filter((p) => tafelVon(p) && tafelVon(p) !== 'i18n-spaet.ts')
-  pruefe('News, Entdecken und dessen Schritte laden nur ihre eigene Tafel', schlank.map((p) => `${p.split(/[\\/]/).pop()} ${tafelVon(p)}`).join() === 'NewsView.tsx i18n-spaet-news.ts,EmpfehlungView.tsx i18n-spaet-entdecken.ts,Schritte.tsx i18n-spaet-entdecken.ts', schlank.map((p) => tafelVon(p)))
+  pruefe('News, Entdecken und was beide nachladen, holen nur ihre eigene Tafel', schlank.map((p) => `${p.split(/[\\/]/).pop()} ${tafelVon(p)}`).join() === 'NewsView.tsx i18n-spaet-news.ts,EmpfehlungView.tsx i18n-spaet-entdecken.ts,Schritte.tsx i18n-spaet-entdecken.ts,news-spaet.tsx i18n-spaet-news.ts', schlank.map((p) => tafelVon(p)))
   for (const w of schlank) {
     const name = w.split(/[\\/]/).pop()
     const paket = [...paketDateien(w, lies, start)]

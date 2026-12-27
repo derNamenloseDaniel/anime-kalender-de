@@ -73,9 +73,10 @@ const mitTitelseite = (basis) => ({ ...basis, Titelseite: { ...basis.Titel } })
  * (alle fünf warten auf den Datensatz oder Teile davon). SEO 69: die Reiter-Seiten tragen absichtlich `noindex` (`pipeline/lib/ansicht-seiten.ts`).
  * Fängt nur den groben Rückfall (Verdopplung). Nachschärfen nach 7 Tagesläufen (Tabelle „Lighthouse mobil“ im Protokoll des Jobs `live`):
  * LCP = höchster Median × 1,15, Bytes = kleinstes Minimum × 1,1; strenger lässt die Ratsche immer durch.
+ * News, LCP seit 27.12.2026: 3300 = Median des einen Laufs mit der neuen Seite (52166250647: 2796) × 1,15, aufgerundet; vorläufig wie die übrigen.
  */
 const reiter = (lcp, bytes) => ({ lcp, cls: 0.1, ...BAND_DATENBANK, bytes, accessibility: 100, 'best-practices': 96, seo: 69 })
-const BASIS_REITER = { Saison: reiter(11500, 1700000), Entdecken: reiter(12500, 2100000), News: reiter(12000, 2000000), Abo: reiter(5500, 1000000), Verpasst: reiter(11000, 1500000) }
+const BASIS_REITER = { Saison: reiter(11500, 1700000), Entdecken: reiter(12500, 2100000), News: reiter(3300, 2000000), Abo: reiter(5500, 1000000), Verpasst: reiter(11000, 1500000) }
 
 export const GRENZEN = {
   pr: mitTitelseite(BASIS_PR),

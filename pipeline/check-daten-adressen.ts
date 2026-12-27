@@ -121,7 +121,7 @@ for (const [schluessel, datei] of [['meta', 'meta.json'], ['titles-core', 'title
 }
 
 /* Eine geteilte Kopfdatei der News braucht ihren zweiten Teil, im Bau und im Vorlade-Skript. */
-for (const [name, da, vorgeladen, teil] of [['ganz', true, true, ''], ['ohne Datei', false, true, 'data/news-rest.json fehlt'], ['ohne Vorladen', true, false, 'Vorladen: news-rest.json fehlt']] as const) {
+for (const [name, da, vorgeladen, teil] of [['ganz', true, true, ''], ['ohne Datei', false, true, 'news-rest.json fehlt, news-kopf.json trägt nur den Anfang'], ['ohne Vorladen', true, false, 'Vorladen: news-rest.json fehlt']] as const) {
   const geteilt = gut()
   geteilt.nachBau = (d) => {
     const kopf = JSON.parse(readFileSync(join(d, 'news-kopf.json'), 'utf8'))

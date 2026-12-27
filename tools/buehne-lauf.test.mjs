@@ -20,16 +20,23 @@ const crash = () => new Error('locator.evaluate: Page crashed')
  * nachher-375-hell, nachher-375-dunkel. Nachher-Zellen haben einen Kontrastbefund. `bricht(seitenName, variante, schluessel)`
  * sagt, ob die Messung bzw. das Bild dieser Zelle abstürzt.
  */
-function browser({ bricht, fremde = [], appBefund = false, appTipp = false, besucht = [], flackert = false, leer = false }) {
+function browser({ bricht, fremde = [], appBefund = false, appTipp = false, besucht = [], flackert = false, leer = false, zugleich = {} }) {
   const plan = { nr: 0 }
+  /* Wie viele Zellen höchstens gleichzeitig warten (`zugleich.laden`, `.rollen`) und wie oft überhaupt (`.gemessen`). */
+  const offen = { laden: 0, rollen: 0 }
+  const warte = async (art) => {
+    zugleich[art] = Math.max(zugleich[art] ?? 0, ++offen[art])
+    await new Promise((weiter) => setImmediate(weiter))
+    offen[art]--
+  }
   const neueSeite = (name) => {
     const seite = { name, variante: '', teil: '', geschlossen: false }
     const pruefe = () => { if (seite.geschlossen) throw new Error('Target closed') }
     let aufrufe = 0
     const frameVon = (schluessel) => ({
-      waitForLoadState: async () => {},
+      waitForLoadState: () => warte('laden'),
       waitForFunction: async () => {},
-      waitForTimeout: async () => {},
+      waitForTimeout: () => ((zugleich.gemessen = (zugleich.gemessen ?? 0) + 1), warte('rollen')),
       evaluate: async (fn) => {
         if (fn === kontrastImRahmen) {
           if (bricht(seite.name, seite.variante, schluessel)) throw crash()
@@ -100,6 +107,16 @@ async function messeMit({ basis = null, schreibe = null, nurVorher = false, sche
     '    m1/f1 B 375-dunkel: text 2.5:1 (soll 4.5:1)',
   ])
   assert.ok(aus.includes('\n  ✕ 4 neue Befunde:'))
+}
+
+/** Alle Zellen einer Seite warten gleichzeitig, beim Laden wie beim Rollen: Variante A zeigt drei, B zwei. */
+{
+  const zugleich = {}
+  await messeMit({ bricht: () => false, zugleich })
+  assert.deepEqual([zugleich.laden, zugleich.rollen], [3, 3])
+  const nur = {}
+  await messeMit({ bricht: () => false, nurVorher: true, zugleich: nur })
+  assert.equal(nur.gemessen, 1, 'nur Vorher misst keine Nachher-Zelle')
 }
 
 /** Die Scheibe teilt nach Gruppen: die eine Gruppe m1/f1 (A und B) liegt ganz in Scheibe 1/2, Scheibe 2/2 ist leer — grün und sagt es. */

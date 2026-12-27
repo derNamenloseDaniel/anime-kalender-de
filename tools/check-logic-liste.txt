@@ -985,7 +985,9 @@ pipeline/check-teilen-knoepfe-karten.ts
 pipeline/check-teilen-knopf.ts
 pipeline/check-telekom-annahme.ts
 pipeline/check-telekom-pille.ts
-pipeline/check-termin-knopfzahl.ts
+pipeline/check-tv-karte.ts
+pipeline/check-tv-karte-takt.ts
+pipeline/check-tv-termin.ts
 pipeline/check-termin-offen-karte.ts
 pipeline/check-termin-pille.ts
 pipeline/check-termin-ton.ts

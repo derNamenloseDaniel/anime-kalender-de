@@ -10,11 +10,13 @@ import type { Release } from '@shared/types.ts'
 import { expandEvents } from '@shared/logic.ts'
 import { formatDate } from '@shared/time.ts'
 import { zeitMitMarke } from '@shared/zeit-text.ts'
+import type { TvTermin } from './tv-termin.ts'
 
 export interface TvZuletzt {
   release: Release
   /** „Fg. 27 · 08.10.2026 · 11:00" */
   text: string
+  termin: TvTermin
 }
 
 export function tvZuletzt(releases: Release[], heute: string, jetztZeit: string): TvZuletzt[] {
@@ -35,6 +37,8 @@ export function tvZuletzt(releases: Release[], heute: string, jetztZeit: string)
   return mitTermin.flatMap(({ release, termine: [letzter] }) => {
     if (!letzter) return []
     const nr = letzter.e.episode && !letzter.e.sichtung ? letzter.e.episode : release.sendungen?.find((s) => s.start === letzter.start)?.nr
-    return [{ release, text: [nr ? `Fg. ${nr}` : undefined, formatDate(letzter.e.date), zeitMitMarke(letzter.e, '≈ ')].filter(Boolean).join(' · ') }]
+    const was = nr ? `Fg. ${nr}` : ''
+    const zeit = zeitMitMarke(letzter.e, '≈ ')
+    return [{ release, text: [was, formatDate(letzter.e.date), zeit].filter(Boolean).join(' · '), termin: { date: letzter.e.date, zeit, was, rest: '' } }]
   })
 }

@@ -13,6 +13,7 @@ import { istPremiere } from '@shared/tv-signale.ts'
 import { premiereBelegtTv } from '@shared/premiere.ts'
 import { zeitMitMarke } from '@shared/zeit-text.ts'
 import { folgeDesTermins, laufendeSendung, sendungZuTermin } from '@shared/laeuft-jetzt.ts'
+import { begonnenOhneEnde, restBis, type TvTermin } from './tv-termin.ts'
 
 export { istPremiere }
 
@@ -24,8 +25,22 @@ export interface TvLaeuft {
   text: string
   /** 0 … 1, Anteil der verstrichenen Sendezeit laut Programm. */
   anteil: number
-  /** Programmende „HH:MM". */
+  /** Beginn und Ende laut Programm, „HH:MM". */
+  seit: string
   bis: string
+}
+
+/** Was die TV-Karte zeigt. */
+export interface TvAngabe {
+  text: string
+  premiere: boolean
+  laeuft?: TvLaeuft
+  /** Seite der Sendung im Programm. */
+  programm?: string
+  /** Der nächste Termin, sonst der heute begonnene; fehlt, wenn nur noch die laufende Sendung bekannt ist. */
+  termin?: TvTermin
+  /** Nur bei `tvVorbeiPillen`: `termin` ist der letzte, keiner steht mehr aus. */
+  vorbei?: true
 }
 
 /** Minuten seit 1970 für eine Berliner Ortszeit „YYYY-MM-DDTHH:MM" — nur zum Vergleichen. */
@@ -38,6 +53,7 @@ function laeuftAngabe(laufend: Laufend, nr: number | undefined, jetzt: string): 
   return {
     text: [nr ? `Fg. ${nr}` : undefined, laufend.folge].filter(Boolean).join(' · '),
     anteil: Math.min(1, Math.max(0, (minuten(jetzt) - minuten(laufend.start)) / (minuten(laufend.ende) - minuten(laufend.start) || 1))),
+    seit: laufend.start.slice(11, 16),
     bis: laufend.ende.slice(11, 16),
   }
 }
@@ -59,7 +75,7 @@ export function tvAngabe(
   releases: Release[],
   heute: string,
   jetztZeit: string,
-): { text: string; premiere: boolean; laeuft?: TvLaeuft; programm?: string; zeit?: string } | undefined {
+): TvAngabe | undefined {
   if (release.platform !== 'tv') return undefined
   const termine = expandEvents(release)
   const jetzt = `${heute}T${jetztZeit}`
@@ -70,13 +86,13 @@ export function tvAngabe(
   const nummer = (e: ReleaseEvent) => folgeDesTermins(e, sendungZu(e))
   const kommend = termine.find((e) => e.date > heute || (e.date === heute && (e.time ?? '99') > jetztZeit))
   /*
-    **Ohne kommenden Termin gibt es nichts zu sagen**. Vorher nannte die Pille den letzten Termin
-    mit „zuletzt";
-    das beantwortet die Frage „wo kann ich das sehen" nicht. Die Pille entfällt damit ganz —
-    der Aufrufer zeigt einen TV-Weg nur, solange `tvAngabe` etwas liefert.
+    **Ohne kommenden Termin gibt es nichts zu sagen**: der letzte Termin beantwortet die Frage „wo
+    kann ich das sehen" nicht. Die Pille entfällt damit ganz — der Aufrufer zeigt einen TV-Weg nur,
+    solange `tvAngabe` etwas liefert. Ausnahme: heute begonnen, und keine Quelle nennt das Ende.
   */
-  if (!kommend && !laufend) return undefined
-  const e: ReleaseEvent | undefined = kommend
+  const begonnen = kommend || laufend ? undefined : begonnenOhneEnde(termine, sendungen, heute, jetztZeit)
+  const e: ReleaseEvent | undefined = kommend ?? begonnen
+  if (!e && !laufend) return undefined
   const laufEvent = laufend && termine.find((x) => `${x.date}T${x.time ?? ''}` === laufend.start)
   /* Premiere gilt der Folge, von der die Pille zuerst spricht — der laufenden, sonst der nächsten. */
   const bezug = laufEvent || e
@@ -86,41 +102,29 @@ export function tvAngabe(
       : undefined
   const premiere = aussage === true
   let text = ''
-  /*
-    **Tag und Uhrzeit werden farbig hervorgehoben** (Daniel, 22.09.2026, ProSieben-MAXX-Pille).
-    Sie stehen mitten im Text; damit die Oberfläche sie einfärben kann, kommen sie zusätzlich als
-    eigene Angabe zurück. Der Text selbst bleibt unverändert — daran hängen die Zusicherungen.
-  */
-  let zeit: string | undefined
+  let termin: TvTermin | undefined
   if (e) {
     const tag =
       e.date === heute
         ? 'heute'
-        : kommend && Date.parse(e.date) - Date.parse(heute) < 6.5 * 864e5
+        : Date.parse(e.date) - Date.parse(heute) < 6.5 * 864e5
           ? `${TAG[new Date(`${e.date}T12:00:00Z`).getUTCDay()]!} ${e.date.slice(8, 10)}.${e.date.slice(5, 7)}.`
           : `${e.date.slice(8, 10)}.${e.date.slice(5, 7)}.`
     const nr = nummer(e)
-    zeit = [kommend ? '' : 'zuletzt', tag, zeitMitMarke(e, '≈ ')].filter(Boolean).join(' ')
-    const teile = [
-      nr ? `Fg. ${nr}` : undefined,
-      zeit,
-      aussage === false && !laufend ? 'Wiederholung' : undefined,
-      /* Ohne laufende Sendung trägt die Zeile den Folgentitel der nächsten. */
-      !laufend && kommend ? sendungZu(e)?.folge : undefined,
-    ]
-    text = (laufend && kommend ? 'Nächste: ' : '') + teile.filter(Boolean).join(' · ')
+    const zeit = zeitMitMarke(e, '≈ ')
+    const folge = nr ? `Fg. ${nr}` : undefined
+    /* Ohne laufende Sendung trägt die Zeile „Wiederholung" und den Folgentitel der nächsten. */
+    const dazu = laufend ? [] : [aussage === false ? 'Wiederholung' : undefined, sendungZu(e)?.folge]
+    const reihe = (...teile: (string | undefined)[]) => teile.filter(Boolean).join(' · ')
+    text = (laufend ? 'Nächste: ' : '') + reihe(folge, [tag, zeit].filter(Boolean).join(' '), ...dazu)
+    termin = { date: e.date, zeit, was: reihe(folge, ...dazu), rest: restBis(e, heute, jetztZeit), ...(begonnen ? { begonnen: true } : {}) }
   }
-  /* Das Fernseh-Zeichen führt ins Programm, zur laufenden Sendung, sonst zur nächsten (22.09.2026). */
+  /* Die Quelle führt ins Programm, zur laufenden Sendung, sonst zur nächsten (22.09.2026). */
   const programm = (laufend ?? (kommend && sendungZu(kommend)))?.url
-  if (!laufend) return { text, premiere, ...(programm ? { programm } : {}), ...(zeit ? { zeit } : {}) }
+  const angabe: TvAngabe = { text, premiere, ...(programm ? { programm } : {}), ...(termin ? { termin } : {}) }
+  if (!laufend) return angabe
   const nr = laufend.nr ?? (laufEvent ? nummer(laufEvent) : undefined)
-  return {
-    text: kommend ? text : '',
-    premiere,
-    ...(programm ? { programm } : {}),
-    ...(kommend && zeit ? { zeit } : {}),
-    laeuft: laeuftAngabe(laufend, nr, jetzt),
-  }
+  return { ...angabe, laeuft: laeuftAngabe(laufend, nr, jetzt) }
 }
 
 /**

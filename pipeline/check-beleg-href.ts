@@ -38,12 +38,7 @@ const ERLAUBT: Record<string, Record<string, string>> = {
     url: 'Parameter von LiveLink; einziger Aufrufer übergibt liveAdresse().url (feste Tabelle in lib/live-adresse.ts)',
   },
   'web/src/components/detail/folgen-bereich.tsx': { adresse: 'Adresse der Episodenliste bei de.wikipedia, im Bau aus dem Seitennamen gebildet (wikipediaAdresse)' },
-  'web/src/components/detail/termin-zeile.tsx': {
-    href: 'Parameter von ProgrammLink; einziger Aufrufer übergibt tvLink.href (Eintrag daneben)',
-    'tvLink.href': 'aus programmZiel: tvText.programm oder tvQuelle().url',
-    'tvText.programm': 'tv.de-Programmseite',
-    'quelle.url': 'tvQuelle(): nur http(s) und parsbar (istLink), sonst keine Quelle',
-  },
+  'web/src/components/detail/tv-karte.tsx': { 'beleg.url': 'tvBeleg(): tv.de-Programmseite, sonst tvQuelle() (nur http(s) und parsbar)' },
   'web/src/components/detail/vermerk.tsx': {
     'm.quelle.url': 'Nachrichtenartikel (anime2you u. a.), keine Termin-Quelle',
     anbieterUrl: 'Anbieter-Adresse des Vermerks',

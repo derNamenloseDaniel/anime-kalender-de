@@ -3,6 +3,7 @@ import type { Release, Title } from '@shared/types.ts'
 import type { Synopsis } from '../../lib/data.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import type { NewsletterVerbindung } from '../../lib/newsletterSync.ts'
+import { jetztBerlin } from '../../lib/toggo.ts'
 import { useTvVorbei } from './tv-vorbei.tsx'
 import { useTerminReleases } from './termin-releases.ts'
 import { folgenAuskunft } from './folgen-angabe.ts'
@@ -31,7 +32,7 @@ interface PanelAntwortEingabe {
 }
 
 /** Die Sichten auf Titel und Termine, nach denen die Wege des Panels gegliedert sind. */
-function useWegeSichten({ title, releases, nurUntertitel, today }: Pick<PanelAntwortEingabe, 'title' | 'releases' | 'nurUntertitel' | 'today'>) {
+function useWegeSichten({ title, releases, nurUntertitel, today, jetzt }: Pick<PanelAntwortEingabe, 'title' | 'releases' | 'nurUntertitel' | 'today' | 'jetzt'>) {
   /**
    * Streaming, aufgeteilt nach dem, was es kostet.
    *
@@ -59,7 +60,7 @@ function useWegeSichten({ title, releases, nurUntertitel, today }: Pick<PanelAnt
     [alleWege, title, mitUntertitel],
   )
   const { discReleases, releaseJePlattform, kinoRelease } = useReleaseSichten(releases, today)
-  const alleTermine = useTerminReleases(releases, title, kinoRelease?.slug, today)
+  const alleTermine = useTerminReleases(releases, title, kinoRelease?.slug, today, jetztBerlin(jetzt).slice(11, 16))
   const terminReleases = useMemo(() => sichtbareTermine(alleTermine, sortiertNachZugang), [alleTermine, sortiertNachZugang])
   /* Führt der Titel den Anbieter schon als Link, steht dort dessen Pille; der Termin allein erst vor der ersten Folge. */
   const streamReleases = useMemo(() => termineOhneWeg(terminReleases, sortiertNachZugang.flatMap((g) => g.plattformen), today), [terminReleases, sortiertNachZugang, today])

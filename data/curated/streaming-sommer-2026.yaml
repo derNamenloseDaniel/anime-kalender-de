@@ -259,7 +259,10 @@
   # „Heuschrecken") auf Deutsch seit 23.10.2026 17:00 (verfuegbarAb 15:00 UTC).
   schedule:
     firstEpisodeDate: "2026-10-23"
-    time: "17:00"
+    # Regeltermin 16:00 (Wochenprogramm und `verfuegbarAb` der Folgen 7 und 10). `zeiten` sind die Stempel der Folgen, die
+    # zu anderer Zeit kamen; die stündlichen Abrufe bestätigen 17:00 (13.11.) und 17:40 (20.11.).
+    time: "16:00"
+    zeiten: { 1: "17:00", 3: "17:00", 4: "17:00", 5: "17:40", 6: "16:30", 8: "16:10", 9: "16:15" }
   sources:
     - https://www.crunchyroll.com/de/series/G3KHEVDJ7/the-apothecary-diaries
     - https://www.crunchyroll.com/de/news/latest/2026/8/16/die-tagebuecher-der-apothekerin-staffel-3-anime-release-date-trailer-visual

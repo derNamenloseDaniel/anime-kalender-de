@@ -18,7 +18,7 @@ import { inUmstellungswoche } from './cr-zeit-woche.ts'
 /** Ab dieser Abweichung in Minuten gilt ein Stempel als andere Uhrzeit. */
 const AB_MINUTEN = 30
 
-const minuten = (zeit: string) => Number(zeit.slice(0, 2)) * 60 + Number(zeit.slice(3, 5))
+const minuten = (zeit: string) => Number(zeit.slice(0, 2)) * 60 + Number(zeit.slice(3))
 const anders = (a: string, b: string) => Math.abs(minuten(a) - minuten(b)) >= AB_MINUTEN
 
 type Stempel = { datum: string; zeit: string }
@@ -42,7 +42,7 @@ export function stempelJeFolge(serie: CrSerie, events: ReleaseEvent[]): Map<numb
   if (serie.katalog !== 'de') return new Map()
   const tage = new Set(events.map((e) => `${e.episode}@${e.date}`))
   const paarungen = (serie.staffeln ?? []).flatMap((st) => (['nummer', 'laufend'] as const).map((art) => treffer(st, art, tage)))
-  const meiste = Math.max(0, ...paarungen.map((p) => p.size))
+  const meiste = Math.max(...paarungen.map((p) => p.size))
   if (meiste < 2) return new Map()
   const beste = paarungen.filter((p) => p.size === meiste)
   const bild = (p: Map<number, Stempel>) => JSON.stringify([...p].sort(([a], [b]) => a - b))
@@ -52,8 +52,10 @@ export function stempelJeFolge(serie: CrSerie, events: ReleaseEvent[]): Map<numb
 /** Die neue Zeit der kommenden Folgen: Die zwei jüngsten Stempeltage sind sich einig und weichen beide von `bisher` ab. */
 function neueRegelzeit(stempel: Map<number, Stempel>, bisher: string, nach: string): Stempel | undefined {
   const jeTag = new Map<string, Stempel>()
-  for (const [, s] of [...stempel].sort(([a], [b]) => a - b)) if (s.datum > nach) jeTag.set(s.datum, s)
-  const [vorletzter, letzter] = [...jeTag.values()].sort((a, b) => a.datum.localeCompare(b.datum)).slice(-2)
+  /* Nach Tag, am selben Tag nach Nummer: die höchste Folge des Tages gilt. */
+  const geordnet = [...stempel].sort(([a, x], [b, y]) => x.datum.localeCompare(y.datum) || a - b)
+  for (const [, s] of geordnet) if (s.datum > nach) jeTag.set(s.datum, s)
+  const [vorletzter, letzter] = [...jeTag.values()].slice(-2)
   if (!vorletzter || !letzter || anders(vorletzter.zeit, letzter.zeit)) return undefined
   return anders(letzter.zeit, bisher) && anders(vorletzter.zeit, bisher) ? letzter : undefined
 }

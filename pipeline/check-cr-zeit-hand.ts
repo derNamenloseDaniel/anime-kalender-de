@@ -92,6 +92,28 @@ const doppel = termin({ time: '16:00', observed: { 1: TAGE[0]!, 2: TAGE[0]!, 3: 
 const nachholer = [{ laufend: 1, verfuegbarAb: utc(TAGE[0]!, '12:00') }, { laufend: 2, verfuegbarAb: utc(TAGE[0]!, '16:00') }, { laufend: 3, verfuegbarAb: utc(TAGE[1]!, '16:00') }]
 pruefe('Nachholfolge am selben Tag: nur ihre Zeit', [setzeHandZeit(doppel, serie(nachholer)), doppel.schedule.time, doppel.schedule.zeiten], [1, '16:00', { 1: '12:00' }])
 
+/* Stunden zählen zweistellig: 19:50 gegen 20:10 sind 20 Minuten. */
+pruefe('20 Minuten über die volle Zehnerstunde: nichts springt', setzeHandZeit(termin({ time: '19:50' }), serie(folgen('20:10', '20:10'))), 0)
+pruefe('nur der jüngste Stempel liegt 40 Minuten daneben: kommende bleiben', lauf(termin(), serie(folgen('17:20', '17:40'))), [1, ['17:00', '17:40', '17:00', '17:00', '17:00', '17:00']])
+pruefe('unbelegte Folge zwischen zwei Stempeln behält ihre Zeit', lauf(termin(), serie(folgen('16:00', '16:00', undefined, '16:00', '16:00')))[1], ['16:00', '16:00', '17:00', '16:00', '16:00', '16:00'])
+const weit = termin({ zeiten: { 9: '20:00' } })
+setzeHandZeit(weit, serie(folgen('16:00', '16:00')))
+pruefe('Handzeit einer Folge ohne Termin bleibt stehen', weit.schedule.zeiten, { 9: '20:00' })
+pruefe('zwei gleiche Blöcke in umgekehrter Reihenfolge: eine Aussage', bild(serie(folgen('16:00', '16:00'), 'de', [folgen('16:00', '16:00').reverse()])), ['1 16:00', '2 16:00'])
+/* Zwei Folgen am jüngsten Tag, die höhere steht zuerst im Katalog: Sie gibt die Zeit, die frühere am selben Tag ist die Nachholfolge. */
+const hoehere = termin({ observed: { 1: TAGE[0]!, 2: TAGE[1]!, 3: TAGE[1]! } })
+const gemischt = [{ laufend: 3, verfuegbarAb: utc(TAGE[1]!, '16:00') }, { laufend: 2, verfuegbarAb: utc(TAGE[1]!, '12:00') }, { laufend: 1, verfuegbarAb: utc(TAGE[0]!, '16:00') }]
+setzeHandZeit(hoehere, serie(gemischt))
+pruefe('höchste Folge des Tages gibt die Regelzeit', [hoehere.schedule.time, hoehere.schedule.zeiten], ['16:00', { 2: '12:00' }])
+/* Folge 1 erschien erst nach Folge 2 und 3: Geordnet wird nach Tag, nicht nach Nummer. */
+const verdreht = termin({ observed: { 1: TAGE[2]!, 2: TAGE[0]!, 3: TAGE[1]! } })
+setzeHandZeit(verdreht, serie([{ laufend: 1, verfuegbarAb: utc(TAGE[2]!, '16:00') }, { laufend: 2, verfuegbarAb: utc(TAGE[0]!, '18:00') }, { laufend: 3, verfuegbarAb: utc(TAGE[1]!, '16:00') }]))
+pruefe('jüngste Tage, nicht höchste Nummern', verdreht.schedule.time, '16:00')
+/* Am jüngsten Stempeltag ohne eigenen Stempel: Die Folge behält ihre Zeit. */
+const halb = termin({ observed: { 1: TAGE[0]!, 2: TAGE[1]!, 3: TAGE[1]! } })
+setzeHandZeit(halb, serie(folgen('16:00', '16:00')))
+pruefe('zweite Folge des jüngsten Tages ohne Stempel bleibt', expandEvents(halb).find((e) => e.episode === 3)?.time, '17:00')
+
 if (fehler) {
   console.error(`✖ check-cr-zeit-hand: ${fehler} von ${faelle} Fällen verletzt`)
   process.exit(1)

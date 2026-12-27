@@ -167,6 +167,11 @@ try {
   const handZeilen = phase([eigene])
   pruefe('Phase: Handtermin mit eigener Folgenzeit: 11:30, Folge 1 bleibt 09:00', eigene.schedule.time === '11:30' && gleich(eigene.schedule.zeiten, { 1: '09:00' }), eigene.schedule)
   pruefe('Phase: das Log nennt den Handtermin und die Zahl seiner Folgen', handZeilen.some((z) => z.includes('Handeinträge mit der Uhrzeit aus dem Katalog (Folgen): the-vermilion-mask-crunchyroll 11')), handZeilen)
+  const zwei = ['a-crunchyroll', 'b-crunchyroll'].map((slug) => termin(slug))
+  const fremd = { ...termin('c-netflix'), platform: 'netflix' } as Release
+  const beide = phase([...zwei, fremd])
+  pruefe('Phase: zwei Handtermine stehen durch Komma getrennt im Log', beide.some((z) => z.includes('(Folgen): a-crunchyroll 11, b-crunchyroll 11')), beide)
+  pruefe('Phase: ein Termin eines anderen Anbieters bleibt', fremd.schedule.time === '10:30' && !('zeiten' in fremd.schedule), fremd.schedule)
   const zweiter = phase([kalender])
   pruefe('Phase, zweiter Lauf: unverändert, keine Zählzeile', kalender.schedule.time === '11:30' && !zweiter.some((z) => z.includes('Uhrzeit aus dem Katalog')), zweiter)
   const mitBeleg = termin('cr-GT00384015')

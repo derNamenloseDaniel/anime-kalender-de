@@ -9,9 +9,6 @@ export const SEKUNDEN_JE_TITEL = 1.3
 /** Zeitbudget des Wochenlaufs in Minuten (die Schrittgrenze in refresh-weekly.yml liegt 5 Minuten darüber). */
 export const WOCHEN_BUDGET_MINUTEN = 40
 
-/** Tägliche Nachlese der ältesten Befunde (`data:justwatch-nachlese`, Tageslauf außer montags). */
-export const NACHLESE_JE_TAG = 150
-
 /** Wie viele fällige Titel der Lauf holt: alle, soweit das Zeitbudget reicht (älteste zuerst, die Warteschlange ist sortiert). */
 export function limitNachBudget(faellig: number, budgetMinuten: number, sekundenJeTitel = SEKUNDEN_JE_TITEL): number {
   return Math.max(0, Math.min(faellig, Math.floor((budgetMinuten * 60) / sekundenJeTitel)))

@@ -37,6 +37,7 @@ Felder eines Vorschlags (alle müssen vorhanden sein, Unbekanntes ist `null`; `p
 ## Regeln
 
 - Nichts erfinden: Was nicht im Artikel steht, ist `null`. Ein Tag, den du aus „nächste Woche“ rechnen müsstest, ist `null`.
+- **Programmzeilen im Fernsehen** („07:30 Uhr: »Titel«“): Der Tag steht meist darüber („Anime-Filme am 31. Dezember 2026:“) oder in Überschrift oder Einleitung („an Silvester“). Das Zitat beginnt mit der Zeile selbst (`HH:MM Uhr: »Titel«`, mit den Zeilen darunter), `uhrzeit` und `sender` sind gesetzt, `datum` ist dieser Tag. Ist er nicht eindeutig (mehrere Tage, „heute“, „morgen“, Zeile nach Mitternacht), bleibt `datum` `null` – die Zeile trotzdem aufnehmen. Ein Tag aus „Wiederholung …“ ist nie der Sendetag. Das Skript liest den Tag selbst aus der Liste nach.
 - Trägt der Satz Tag oder Uhrzeit nicht selbst, nimm zwei zusammenhängende Sätze als Zitat. Reicht das nicht, bleibt das Feld `null`.
 - Die Sprache nur dann `deutsch`, wenn der Artikel zu **diesem** Titel die deutsche Fassung zusagt. „Nur im japanischen Originalton mit deutschen Untertiteln“ ist `omu`. Sagt der Artikel nichts, ist es `unklar`.
 - Mehrere Aussagen im selben Artikel zu unterschiedlichen Tagen oder Blöcken sind getrennte Vorschläge (z. B. Neustart am 5.11. und Fortsetzung „Frühjahr 2027“ als `ankuendigung`).

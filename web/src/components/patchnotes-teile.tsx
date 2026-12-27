@@ -3,7 +3,7 @@ import type { Patchnote } from '@shared/patchnotes.ts'
 import { weekdayName } from '@shared/time.ts'
 import { PT } from '../lib/patchnotes-texte.ts'
 import type { Filter, PatchTag } from '../lib/patchnotes-tage.ts'
-import { nachFensterZu } from '../lib/use-verlauf-eintrag.ts'
+import { verweisNachFensterZu } from '../lib/use-verlauf-eintrag.ts'
 import { einfacherKlick } from './KopfNavigation.tsx'
 
 /** Bausteine des Dialogs „Neu auf der Webseite“ (siehe `PatchnotesDialog.tsx`). */
@@ -72,7 +72,7 @@ function Ansehen({ n, schliessen }: { n: Patchnote; schliessen: () => void }) {
           /* Neuer Tab (Strg, Mittelklick): Der Dialog hier geht nur zu. */
           if (einfacherKlick(e)) {
             e.preventDefault()
-            nachFensterZu(() => location.assign(n.link!))
+            verweisNachFensterZu(n.link!)
           }
           schliessen()
         }}

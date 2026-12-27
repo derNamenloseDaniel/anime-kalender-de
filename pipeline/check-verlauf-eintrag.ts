@@ -63,6 +63,18 @@ async function main() {
   oeffneVerlaufEintrag(() => zu2++, c.umg)
   await c.zurueck()
   assert.equal(zu2, 1, 'Zurück schließt das Fenster')
+
+  /* Die Rollstelle hält der Browser je Eintrag. Ein Filterfenster rührt sie nicht an: Sein Eintrag bleibt nach „Fertig“ stehen. */
+  for (const [halten, soll] of [[undefined, []], [true, ['manual@0', 'auto@1']]] as const) {
+    const d = browser(ADRESSE)
+    const gesetzt: string[] = []
+    let tiefe = 0
+    const lege = d.umg.history.pushState.bind(d.umg.history)
+    Object.assign(d.umg.history, { pushState: (...a: Parameters<typeof lege>) => (tiefe++, lege(...a)) })
+    Object.defineProperty(d.umg.history, 'scrollRestoration', { get: () => 'auto', set: (w) => gesetzt.push(`${w}@${tiefe}`) })
+    oeffneVerlaufEintrag(() => {}, d.umg, halten)
+    assert.deepEqual(gesetzt, soll, `Rollstelle, halten ${halten}`)
+  }
   console.log('check-verlauf-eintrag: ok')
 }
 

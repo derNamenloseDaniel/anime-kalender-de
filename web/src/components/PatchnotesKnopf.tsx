@@ -39,7 +39,7 @@ export function PatchnotesKnopf({ stand }: { stand?: string }) {
     knopf.current?.focus()
   }
   /* „Zurück“ schließt den Dialog. */
-  useVerlaufEintrag(offen, beiZu)
+  useVerlaufEintrag(offen, beiZu, true)
 
   if (!stand) return null
   const neu = gesehen !== stand

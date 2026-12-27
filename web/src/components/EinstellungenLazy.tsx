@@ -10,7 +10,7 @@ const EinstellungenDialog = lazyMitRueckfall<ComponentProps<typeof import('./Ein
  * „Zurück“ schließt ihn. Der Eintrag entsteht hier und nicht im Dialog: auch bevor dessen Paket da ist.
  */
 export function EinstellungenLazy(props: ComponentProps<typeof EinstellungenDialog>) {
-  useVerlaufEintrag(props.offen, props.schliessen)
+  useVerlaufEintrag(props.offen, props.schliessen, true)
   if (!props.offen) return null
   return (
     <Suspense fallback={null}>

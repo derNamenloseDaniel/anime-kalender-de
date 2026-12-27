@@ -26,6 +26,9 @@ import { AboMenue } from './src/components/kalender/AboMenue.tsx'
 import { PatchnotesKnopf } from './src/components/PatchnotesKnopf.tsx'
 import { EinstellungenLazy } from './src/components/EinstellungenLazy.tsx'
 window.__darunter = 0
+/* Wie in der App: Verweise in der Seite zählen als Wechsel der Seite, wenn ihr Klick ankommt und kein Fenster mehr davor liegt. */
+window.__verweise = []
+document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="#/"]'); if (a) window.__verweise.push([a.getAttribute('href'), Boolean(history.state?.filter)]) }, true)
 function Probe() {
   const [offen, setOffen] = useState(false)
   return h('div', { style: { height: 3000, padding: 8 } },
@@ -129,6 +132,7 @@ async function schliessWege({ s, breite, frisch, oeffne, wege, ruhe, fenster, pf
       await auf()
       await ruhe()
       assert.equal(await fenster(), 1, `${fall}: offen`)
+      assert.equal(await s.evaluate(() => history.scrollRestoration), 'auto', `${fall}: Rollstelle am Eintrag des Fensters unberührt`)
       await zu(name)
       await ruhe()
       await ruhe()
@@ -173,6 +177,9 @@ async function wechselWege({ s, breite, tipp, ruhe, pfad, fenster, frisch, oeffn
   await ruhe()
   await ruhe()
   assert.deepEqual([await fenster(), pfad()], [0, '/seite#/datenbank?t=900001'], `${breite}: Link`)
+  const link = '#/datenbank?t=900001'
+  assert.deepEqual(await s.evaluate(() => window.__verweise), [[link, true], [link, false]], `${breite}: Link nach dem Schließen noch einmal geklickt`)
+  assert.equal(await s.locator('body > a').count(), 0, `${breite}: kein Verweis übrig`)
   assert.equal(await zurueck(), '/seite', `${breite}: Zurück nach dem Link`)
   assert.equal(await fenster(), 0)
   assert.equal(await zurueck(), '/vorher', `${breite}: zweites Zurück nach dem Link`)

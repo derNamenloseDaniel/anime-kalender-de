@@ -14,15 +14,15 @@ let fenster: { marke: number; adresse?: string; geht?: boolean } | undefined
 
 /**
  * Zurück vom Fenster lässt die Seite stehen, wo sie ist. Sonst stellt der Browser die Rollstelle vom Öffnen her: Wer bei offenem Menü
- * weiterrollt (es schließt dabei), spränge zurück (27.12.2026). Gilt, bis der Eintrag unter dem Fenster wieder erreicht ist.
+ * weiterrollt (es schließt dabei), spränge zurück (27.12.2026). Der Browser merkt sich das je Eintrag: Es gilt nur für den Eintrag unter dem
+ * Fenster und nur, bis er wieder erreicht ist. Nicht für Fenster, in denen man die Liste ändert (Filter): Dort bleibt ihr Eintrag nach „Fertig“ stehen.
  */
 function rollstelleHalten(marke: number, umg: VerlaufUmgebung): void {
-  const vorher = umg.history.scrollRestoration
   umg.history.scrollRestoration = 'manual'
   const angekommen = () => {
     if (umg.history.state?.vorFenster !== marke) return
     umg.removeEventListener('popstate', angekommen)
-    umg.history.scrollRestoration = vorher ?? 'auto'
+    umg.history.scrollRestoration = 'auto'
   }
   umg.addEventListener('popstate', angekommen)
 }
@@ -36,12 +36,14 @@ function rollstelleHalten(marke: number, umg: VerlaufUmgebung): void {
  * - „Fertig“, Schleier, Escape: Mit neuer Adresse bleibt der Eintrag stehen, das nächste Zurück nimmt die Wahl zurück. Ohne neue Adresse verschwindet er.
  * - Zurück schließt nur: siehe `wahlUebernehmen`.
  */
-export function oeffneVerlaufEintrag(schliessen: () => void, umg: VerlaufUmgebung = window): () => void {
+export function oeffneVerlaufEintrag(schliessen: () => void, umg: VerlaufUmgebung = window, stelleHalten = false): () => void {
   const marke = ++zaehler
   const vorher = umg.location.href
   umg.history.replaceState({ ...umg.history.state, vorFenster: marke }, '')
-  rollstelleHalten(marke, umg)
+  if (stelleHalten) rollstelleHalten(marke, umg)
   umg.history.pushState({ filter: 1 }, '')
+  /* Der neue Eintrag erbt die Einstellung, und jeder weitere danach. */
+  if (stelleHalten) umg.history.scrollRestoration = 'auto'
   fenster = { marke }
   const zurueck = () => {
     if (umg.history.state?.vorFenster === marke) schliessen()
@@ -75,6 +77,20 @@ export function nachFensterZu(aktion: () => void, umg: VerlaufUmgebung = window)
 }
 
 /**
+ * Wie `nachFensterZu`, für einen Verweis: Er wird danach noch einmal wirklich geklickt. Nur am Klick erkennt die Seite, dass der Wechsel von ihr
+ * kommt und nicht von Zurück/Vor; der Schritt zurück hat den ersten Klick schon verbraucht.
+ */
+export function verweisNachFensterZu(href: string): void {
+  nachFensterZu(() => {
+    const verweis = document.createElement('a')
+    verweis.href = href
+    document.body.append(verweis)
+    verweis.click()
+    verweis.remove()
+  })
+}
+
+/**
  * Zurück bei offenem Fenster: Der Eintrag davor bekommt die Adresse mit der Wahl. Ruft der Router, bevor er die Adresse liest — ein eigener
  * Hörer am Fenster käme nach seinem und die Liste rechnete zweimal.
  */
@@ -82,8 +98,8 @@ export function wahlUebernehmen(verlauf: Pick<History, 'state' | 'replaceState'>
   if (fenster && verlauf.state?.vorFenster === fenster.marke) verlauf.replaceState(verlauf.state, '', fenster.adresse)
 }
 
-/** Solange ein Fenster offen ist, steht dafür ein Verlaufseintrag: „Zurück" schließt es, statt die Seite zu verlassen. */
-export function useVerlaufEintrag(offen: boolean, schliessen: () => void): void {
+/** Solange ein Fenster offen ist, steht dafür ein Verlaufseintrag: „Zurück" schließt es, statt die Seite zu verlassen. `stelleHalten`: siehe `rollstelleHalten`. */
+export function useVerlaufEintrag(offen: boolean, schliessen: () => void, stelleHalten = false): void {
   const zu = useRef(schliessen)
   zu.current = schliessen
   /* Nach jeder Wahl gemerkt: Beim Zurück steht in der Leiste schon wieder die alte Adresse. */
@@ -92,6 +108,6 @@ export function useVerlaufEintrag(offen: boolean, schliessen: () => void): void 
   })
   useEffect(() => {
     if (!offen) return
-    return oeffneVerlaufEintrag(() => zu.current())
-  }, [offen])
+    return oeffneVerlaufEintrag(() => zu.current(), window, stelleHalten)
+  }, [offen, stelleHalten])
 }

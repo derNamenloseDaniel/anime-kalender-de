@@ -14,7 +14,7 @@ import { useVerlaufEintrag } from '../../lib/use-verlauf-eintrag.ts'
  */
 export function Schwebe({ inhalt, children, art = 'zeigen', breite = 320, className = '', label, verlauf = false }: SchwebeProps) {
   const { anker, karte, id, offen, fest, pos, betreten, verlassen, umschalten, schliessen, setOffen } = useSchwebe(art, verlauf)
-  useVerlaufEintrag(verlauf && offen, schliessen)
+  useVerlaufEintrag(verlauf && offen, schliessen, true)
 
   return (
     <span

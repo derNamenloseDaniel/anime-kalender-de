@@ -131,9 +131,9 @@ function pruefeErgaenzeBestand(): void {
   const alteVorschlaege = ergaenzeBestand(
     {
       gelesen: {},
-      vorschlaege: [vorschlag({ artikelId: '1', gelesenAm: '2026-09-08' }), vorschlag({ artikelId: '2', gelesenAm: '2026-09-09' })],
+      vorschlaege: [vorschlag({ artikelId: '1', datum: null, gelesenAm: '2026-09-08' }), vorschlag({ artikelId: '2', datum: null, gelesenAm: '2026-09-09' })],
     },
-    [vorschlag({ artikelId: '3', gelesenAm: '2026-09-08' }), vorschlag({ artikelId: '4', gelesenAm: '2026-09-10' })],
+    [vorschlag({ artikelId: '3', datum: null, gelesenAm: '2026-09-08' }), vorschlag({ artikelId: '4', datum: null, gelesenAm: '2026-09-10' })],
     {},
     heute,
   )

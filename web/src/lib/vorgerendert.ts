@@ -11,13 +11,18 @@ export interface Vorgerendert {
 
 type Seite = Pick<Document, 'querySelector'>
 
-/** Name und Beschreibung der vorgerenderten Titelseite; `undefined` außerhalb von `/t/<id>/` oder ohne Namen im Rohbau. */
+/** Name und Beschreibung aus dem HTML der Titelseite von `id`; `undefined` ohne Namen im Rohbau. */
+export function vorgerendertAus(seite: Seite | undefined, id: number): Vorgerendert | undefined {
+  const name = seite?.querySelector('#root h1')?.textContent?.trim()
+  if (!name) return undefined
+  const beschreibung = seite?.querySelector('meta[name="description"]')?.getAttribute('content')?.trim()
+  return { id, name, ...(beschreibung ? { beschreibung } : {}) }
+}
+
+/** Wie `vorgerendertAus` für die offene Seite; `undefined` außerhalb von `/t/<id>/`. */
 export function liesVorgerendert(seite: Seite | undefined, pfad: string): Vorgerendert | undefined {
   const treffer = /\/t\/(\d+)\/?$/.exec(pfad)
-  const name = seite?.querySelector('#root h1')?.textContent?.trim()
-  if (!treffer || !name) return undefined
-  const beschreibung = seite?.querySelector('meta[name="description"]')?.getAttribute('content')?.trim()
-  return { id: Number(treffer[1]), name, ...(beschreibung ? { beschreibung } : {}) }
+  return treffer ? vorgerendertAus(seite, Number(treffer[1])) : undefined
 }
 
 /** Beim Laden des Moduls gelesen (der Rohbau steht noch); in Node-Tests ohne Dokument leer. */

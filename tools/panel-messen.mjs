@@ -18,6 +18,7 @@ import { readFile } from 'node:fs/promises'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { distPruefen } from './dist-frisch.mjs'
+import { dateiFuer } from './dist-http.mjs'
 import { flaggenOhneLink, kontrast, kopfMasse, schriftgroessen, tippziele, totesBanner } from './panel-messen-browser.mjs'
 import { AUSNAHMEN } from './trefferprobe-ausnahmen.mjs'
 import { trefferprobe } from './trefferprobe-browser.mjs'
@@ -68,8 +69,8 @@ async function beantworte(route) {
     if (MIT('--echte-bilder') && route.request().resourceType() === 'image') return route.continue()
     return route.fulfill({ status: 200, contentType: 'image/png', body: EIN_PUNKT })
   }
-  const datei = path.join(DIST, url.pathname === '/' ? '/index.html' : url.pathname)
-  if (!datei.startsWith(DIST) || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
+  const datei = dateiFuer(DIST, url.pathname)
+  if (!datei || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
   return route.fulfill({ status: 200, contentType: TYPEN[path.extname(datei)] ?? 'application/octet-stream', body: await readFile(datei) })
 }
 

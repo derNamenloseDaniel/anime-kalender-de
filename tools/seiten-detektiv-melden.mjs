@@ -59,7 +59,7 @@ export function issueKoerper(ergebnis, lauf = '', altKoerper = '') {
   const offen = ergebnis.regeln.filter((r) => r.anzahl > 0 && !r.messung)
   const kopf = [`Stand ${ergebnis.stand.slice(0, 16).replace('T', ' ')} UTC, Datensatz vom ${String(ergebnis.datensatz).slice(0, 16).replace('T', ' ')} UTC.${lauf ? ` Lauf: ${lauf}` : ''}`, '', '| Regel | Funde | geprüft |', '|---|---|---|']
   const zeilen = ergebnis.regeln.map((r) => `| ${r.id} ${r.name}${r.messung ? ' (Messung)' : ''} | ${r.anzahl} | ${r.geprueft} |`)
-  const teile = ergebnis.regeln.filter((r) => r.anzahl > 0).map((r) => [`### ${r.id} ${r.name}`, `Folge für Besucher: ${r.folge}.`, '', ...r.treffer.slice(0, ISSUE_JE_REGEL).map((t) => `- ${t.text}${t.ort ? ` (${t.ort})` : ''}`), ...(r.anzahl > ISSUE_JE_REGEL ? [`- … und ${r.anzahl - ISSUE_JE_REGEL} weitere`] : []), ''].join('\n'))
+  const teile = ergebnis.regeln.filter((r) => r.anzahl > 0).map((r) => [`### ${r.id} ${r.name}`, `Folge für Besucher: ${r.folge}.`, '', ...(r.hinweis ? [r.hinweis, ''] : []), ...r.treffer.slice(0, ISSUE_JE_REGEL).map((t) => `- ${t.text}${t.ort ? ` (${t.ort})` : ''}`), ...(r.anzahl > ISSUE_JE_REGEL ? [`- … und ${r.anzahl - ISSUE_JE_REGEL} weitere`] : []), ''].join('\n'))
   const fuss = ['Dieses Issue schreibt der tägliche Lauf `seiten-detektiv.yml` immer wieder neu; es schließt sich, wenn kein Fund (außer Messungen) offen ist.', 'Wie eine Regel arbeitet und eine neue entsteht: `docs/wissen/daten-detektiv/seiten-detektiv.md`.']
   return [offen.length ? `**${offen.length} Regel(n) mit Funden.**` : '**Keine offenen Funde.**', '', ...verlaufTeil(verlaufNach(ergebnis, altKoerper)), ...kopf, ...zeilen, '', ...teile, ...fuss].join('\n')
 }

@@ -34,8 +34,8 @@ function zeige(t, antwortHtml) {
       : '<div role="dialog"><h2>Schlechtfilm</h2><p>Thema: ' + thema + '</p><p>Noch keine deutsche Fassung</p><h3>Keine deutsche Synchro bekannt</h3><div data-kasten><section><h3>Nur Überschrift</h3></section></div></div>'
   }, 1000)
 }
-// Eine unbekannte Adresse muss die Startseite liefern (Rückfall wie bei einer Einzelseiten-App).
-fetch('/irgendwo/anders').then((r) => r.text()).then((h) => zeige(new URLSearchParams(location.hash.split('?')[1] ?? '').get('t'), h))
+// Eine unbekannte Adresse muss die Startseite liefern (Rückfall wie bei einer Einzelseiten-App), ein Ordner seine eigene index.html.
+Promise.all(['/irgendwo/anders', '/t/1/'].map((a) => fetch(a).then((r) => r.text()))).then(([h, titel]) => titel === 'Titelseite' && zeige(new URLSearchParams(location.hash.split('?')[1] ?? '').get('t'), h))
 </script></body></html>`
 
 const wurzel = mkdtempSync(join(tmpdir(), 'kino-kasten-'))
@@ -43,7 +43,7 @@ try {
   mkdirSync(join(wurzel, 'tools'))
   mkdirSync(join(wurzel, 'docs'))
   mkdirSync(join(wurzel, 'data'))
-  for (const d of ['kino-kasten-bild.mjs', 'ak-von.mjs']) copyFileSync(join(ordnerTools, d), join(wurzel, 'tools', d))
+  for (const d of ['kino-kasten-bild.mjs', 'ak-von.mjs', 'dist-http.mjs']) copyFileSync(join(ordnerTools, d), join(wurzel, 'tools', d))
   symlinkSync(join(repo, 'node_modules'), join(wurzel, 'node_modules'), 'dir')
   writeFileSync(join(wurzel, 'data', 'kennungen.json'), JSON.stringify({ titel: [[1, 200929, 'a', 4242], [2, 300300, 'b', 4343], [3, 400400, 'c'], [4, 500500, 'd', 4444], [5, 600600, 'e', 4545], [6, 700700, 'f', 4646]] }))
   const lauf = (...args) => spawnSync(process.execPath, [join(wurzel, 'tools', 'kino-kasten-bild.mjs'), ...args], { cwd: wurzel, encoding: 'utf8', timeout: 90000 })
@@ -58,6 +58,8 @@ try {
 
     mkdirSync(join(wurzel, 'dist'))
     writeFileSync(join(wurzel, 'dist', 'index.html'), SEITE)
+    mkdirSync(join(wurzel, 'dist', 't', '1'), { recursive: true })
+    writeFileSync(join(wurzel, 'dist', 't', '1', 'index.html'), 'Titelseite')
 
     // 2. Vorgabe-Titel 200929 (→ Kennung 4242): guter Kasten, vier Haken, Exit 0, beide Bilder.
     r = lauf()

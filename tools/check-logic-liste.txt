@@ -1000,6 +1000,7 @@ pipeline/check-time-berlin.ts
 pipeline/check-titel-namen.ts
 pipeline/check-titel-start.ts
 pipeline/check-titel-start-seitenbau.ts
+pipeline/check-titel-raute.ts
 pipeline/check-titel-termin-frist.ts
 pipeline/check-titel-vor-eintrag.ts
 pipeline/check-titel-vorschau.ts
@@ -1333,6 +1334,7 @@ tools/daten-detektiv-regeln-faellig.test.ts
 tools/rueckkehr-nachmessen.test.ts
 tools/daten-detektiv-regeln-geschichte.test.ts
 tools/daten-detektiv-regeln-ungemessen.test.ts
+tools/ton-nie-gemessen.test.ts
 tools/daten-detektiv-regeln-vollmeldung.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-entschieden.test.ts

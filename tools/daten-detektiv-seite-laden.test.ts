@@ -16,6 +16,7 @@ try {
   assert.equal(leer.geschichten, undefined)
   assert.equal(leer.aboFeed, undefined)
   assert.equal(leer.aussagen, undefined)
+  assert.deepEqual(leer.primeMeldungen, {})
   assert.deepEqual(leer.belegZeilen, [])
   assert.equal(leer.folgenListe?.(1), undefined)
 
@@ -33,12 +34,15 @@ try {
   mkdirSync(join(wurzel, 'data', 'proposals'), { recursive: true })
   writeFileSync(join(wurzel, 'data', 'proposals', 'aussagen.json'), JSON.stringify({ aussagen: [{ titleId: 1 }] }))
 
+  writeFileSync(join(wurzel, 'data', 'prime-zugeordnet.json'), JSON.stringify({ u: { titleId: 1, plattform: 'primevideo' } }))
+
   const zeile = '- anilistId: 1\n  platform: adn\n  dub: true\n  note: '
   writeFileSync(join(wurzel, 'data', 'dub-confirmed.yaml'), `${zeile}Folge 1 mit deutschem Ton\n${zeile}Folgen 1–2 mit deutschem Ton\n`)
 
   const b = ladeSeitenBestand(HEUTE)
   assert.equal(b.belegZeilen?.length, 2, 'Zeile für Zeile, nicht verschmolzen')
   assert.equal(b.aussagen?.length, 1)
+  assert.equal(b.primeMeldungen?.u?.titleId, 1)
   assert.deepEqual(Object.keys(b.discAusgaben ?? {}), ['1', '34'], 'alle Gruppen zusammen, nur JSON-Dateien')
   assert.equal(b.discAusgaben?.[34]?.[0]?.[3], '2020-01-01')
   assert.deepEqual(b.synonyme, { 1: ['Anderer Name'] })

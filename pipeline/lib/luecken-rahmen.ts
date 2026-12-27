@@ -1,3 +1,4 @@
+import { teilenPfad } from '../../shared/teilen.ts'
 import type { Title } from '../../shared/types.ts'
 import type { TmdbBanner } from './tmdb-banner.ts'
 
@@ -8,7 +9,7 @@ import type { TmdbBanner } from './tmdb-banner.ts'
  */
 export const A_MIN_STIMMEN = 1500
 export const FENSTER_TAGE = { von: -90, bis: 180 }
-export const TITEL_LINK = 'https://anime-kalender.de/#/woche?t='
+export const SEITE = 'https://anime-kalender.de/'
 
 export type Synopse = { satz?: string; satzReihe?: boolean; cg?: string }
 export type Beleg = { quellen: number; mitBild: number }
@@ -84,8 +85,8 @@ function zeileText(z: Zeile, k: Kontext): string {
   const name = zelle(z.t.titleDe ?? z.t.titleEn ?? z.t.titleRomaji ?? String(z.t.id))
   const termin = z.imFenster ? 'ja' : '–'
   const ak = k.ak.get(z.t.id) ?? '–'
-  /* Die Liste führt die eigene Kennung in der Spalte daneben; dieselbe öffnet den Titel. */
-  const verweis = ak === '–' ? name : `[${name}](${TITEL_LINK}${ak})`
+  /* Die Liste führt die eigene Kennung in der Spalte daneben; dieselbe öffnet den Titel. Alle Zeilen stammen aus dem Hauptbestand, jeder hat dort seine Seite. */
+  const verweis = ak === '–' ? name : `[${name}](${SEITE}${teilenPfad(ak)})`
   return `| ${verweis} | ${ak} | ${z.t.jpYear || '–'} | ${z.stimmen} | ${termin} | ${z.grund} | ${z.hinweis} |`
 }
 

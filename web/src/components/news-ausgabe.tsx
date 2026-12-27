@@ -1,5 +1,6 @@
 import { useContext } from 'react'
 import type { NewsEintrag } from '@shared/types.ts'
+import { meldungGilt } from '@shared/news-aufmacher.ts'
 import { addDays, diffDays, todayIso } from '@shared/time.ts'
 import { useLang, type Translate } from '../lib/i18n.tsx'
 import { coverBild } from '../lib/cover.ts'
@@ -104,8 +105,10 @@ function Buendel({ b, auf, schalte, offenZahl, ...zeilen }: ZeilenProps & { b: N
 function Gesicht({ e, offen, umschalten, oeffne, verlaeufe, t }: ZeilenProps & { e: NewsEintrag }) {
   const frei = useContext(NewsBilderFrei)
   const auf = offen.has(schluesselVon(e))
-  const m = erste(e)
-  const kommt = m.datum !== undefined && m.datum.length >= 10 && m.datum.slice(0, 10) >= todayIso()
+  /* Nur eine belegte Meldung trägt eine Frist: Ein geschätzter oder ersetzter Termin ist keine Aussage einer Quelle. */
+  const belegt = nachRang(e).find(meldungGilt)
+  const m = belegt ?? erste(e)
+  const kommt = belegt?.datum !== undefined && belegt.datum.length >= 10 && belegt.datum.slice(0, 10) >= todayIso()
   return (
     <div data-gesicht="" className="col-span-full">
       <button

@@ -52,6 +52,7 @@ export function terminPillen(rs: Release[], title: Title, releases: Release[], t
 
 type Sortiert = ReturnType<typeof sortiereNachZugang>
 type StreamWeg = Sortiert[number]['streamWege'][number]
+type Zugang = Sortiert[number]['art']
 type FolgenAngabeFuer = (s: { platform?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; dub?: boolean; nachzumessen?: true; fenster?: StreamLink['fenster'] } | undefined) => string
 
 /** Die Zeilen unter „Stream" im Antwortkasten (Anbieter, Ausgaben ohne Deutsch, Bezugswege, Termine, TV). */
@@ -243,7 +244,7 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
   t: Translate
   folgenAngabeFuer: FolgenAngabeFuer
 }) {
-  return sortiertNachZugang.flatMap(({ streamWege }) =>
+  return sortiertNachZugang.flatMap(({ art, streamWege }) =>
     streamWege.map((g) => (
       <Pille
         key={`sw-${g.shop}-${g.eintraege[0].url}`}
@@ -295,7 +296,7 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
           gar nichts. Die Angabe steht am Weg, weil sie zu ihm
           gehört, nicht zum Titel.
         */
-        unten={mitQuelle(wegUnten(g, title, t, folgenAngabeFuer), g.eintraege[0], t)}
+        unten={mitQuelle(wegUnten(g, title, t, folgenAngabeFuer, art), g.eintraege[0], t)}
         vollDeutsch={istVollDeutsch(streamWegStatus(g, title))}
         status={<DubStatus art={streamWegStatus(g, title)} />}
       />
@@ -317,13 +318,21 @@ function streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }: {
   Ohne Urteil also keine Zahl — und rechts das Zeichen, das der Kommentar
   darüber schon lange versprach: „DE ?", die ehrliche Antwort.
 */
-function wegUnten(g: StreamWeg, title: Title, t: Translate, folgenAngabeFuer: FolgenAngabeFuer): string | undefined {
+function wegUnten(g: StreamWeg, title: Title, t: Translate, folgenAngabeFuer: FolgenAngabeFuer, art: Zugang): string | undefined {
   if (istToggo(g.eintraege[0].url))
     return toggoAngabe((title.watchLinks ?? []).find((w) => w.url === g.eintraege[0].url)?.toggo)
   if (g.eintraege[0].nurFolge) return t('detail.nurFolge', { n: g.eintraege[0].nurFolge })
   if (g.eintraege[0].dubRanges?.length && !istAnnahme(g.eintraege[0])) return folgenAngabeFuer({ dubRanges: g.eintraege[0].dubRanges, url: g.eintraege[0].url, nurFolge: g.eintraege[0].nurFolge }) || undefined
   const verweis = (title.streams ?? []).find((x) => x.url === g.eintraege[0].url)
-  return verweis?.dub === true ? folgenAngabeFuer(verweis) || undefined : undefined
+  if (verweis?.dub === true) return folgenAngabeFuer(verweis) || undefined
+  return title.westlich && title.format === 'MOVIE' ? zugangText(art, t) : undefined
+}
+
+/** Filme bei Shops ohne Sprachbeleg stehen unter „Weitere Anbieter“: Ob es dort Geld kostet, sagt nur die Pille selbst. */
+function zugangText(zugang: Zugang, t: Translate): string | undefined {
+  if (zugang === 'kauf') return t('bereich.kauf')
+  if (zugang === 'abo') return t('bereich.abo')
+  return zugang === 'kostenlos' ? t('kostenlos.ganz') : undefined
 }
 
 /** Die Kaufweg-Pillen unter „Disc": eine Pille je Shop; die aniSearch-Ausgaben ersetzen die eine aniSearch-Pille, sobald sie geladen sind. */

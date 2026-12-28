@@ -23,4 +23,4 @@ Auftrag: „finde weitere titel die bei uns fehlen und füg alle hinzu“. Kein 
 - Kinotermine erst ab dem 25.12.2026, nie 01.01./31.12.; `sprache: offen`, außer bei deutschem Original.
 - Alter Film in einer Meldung: nur der genaue Name zählt (`alterFilm` in `lib/meldungen.ts`).
 - Invariante DD-62 (`tools/daten-detektiv/regeln-filme.ts`).
-- Offen: Anbieter ohne eigene Plattform (Apple TV, Amazon Video, MagentaTV) fehlen, weil der Sammler deren Adressen nicht speichert.
+- Kauf, Leihe, kleine Abos (28.12.2026): Der Sammler speichert auch die Adressen von Apple TV, Amazon Video, maxdome und anderen (dieselbe JustWatch-Antwort, kein Abruf mehr); sie stehen in `synopses/c<n>.json` (`bau/film-wege.ts`), nicht in `animationsfilme.json`, und kommen mit der Handlung ins offene Panel.

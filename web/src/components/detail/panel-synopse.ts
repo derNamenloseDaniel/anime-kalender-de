@@ -6,17 +6,17 @@ import { loadSynopsis, type Synopsis } from '../../lib/data.ts'
  * die Schlagworte fallen beim Titelwechsel zurück.
  */
 export function usePanelSynopse(titleId: number) {
-  const [synopsis, setSynopsis] = useState<Synopsis | null | undefined>()
+  /* Mit der Kennung gemerkt: Beim Titelwechsel gehören Handlung und Wege des vorigen Titels keinen Durchlauf lang zum neuen. */
+  const [geladen, setGeladen] = useState<{ titleId: number; synopsis: Synopsis | null }>()
   const [allKeywords, setAllKeywords] = useState(false)
   /** Die ersten drei Genres reichen fuer die Frage "ist das meins?". */
   const [genresOffen, setGenresOffen] = useState(false)
 
   useEffect(() => {
     let alive = true
-    setSynopsis(undefined)
     loadSynopsis(titleId)
       .then((s) => {
-        if (alive) setSynopsis(s ?? null)
+        if (alive) setGeladen({ titleId, synopsis: s ?? null })
       })
       .catch(() => {})
     setAllKeywords(false)
@@ -25,5 +25,6 @@ export function usePanelSynopse(titleId: number) {
     }
   }, [titleId])
 
+  const synopsis = geladen?.titleId === titleId ? geladen.synopsis : undefined
   return { synopsis, allKeywords, setAllKeywords, genresOffen, setGenresOffen }
 }

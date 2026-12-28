@@ -9,6 +9,9 @@
  */
 import { fetchJson, sleep } from './util.ts'
 import { plattformVon } from './cartoons.ts'
+import { istAmazonMxPlayer, PHYSISCHE_SHOPS } from '../bau/11-2-2-wege-ohne-weg.ts'
+import { stripAffiliate } from '../../shared/mappings-anbieter.ts'
+import { istSuchadresse } from '../../shared/pillen-ziel.ts'
 
 const ENDPUNKT = 'https://apis.justwatch.com/graphql'
 const UA = 'Mozilla/5.0 (compatible; anime-kalender.de/1.0; +https://anime-kalender.de)'
@@ -19,7 +22,7 @@ const FRAGE = `query Filme($country: Country!, $language: Language!, $after: Str
     edges { node { objectType content(country: $country, language: $language) { externalIds { tmdbId } }
       offers(country: $country, platform: WEB) { monetizationType audioLanguages standardWebURL package { clearName } } } } } }`
 
-/** Ein Angebot je Anbieter und Art; `de` = JustWatch führt eine deutsche Tonspur. */
+/** Ein Angebot je Anbieter und Art; `de` = JustWatch führt eine deutsche Tonspur, `url` = Seite des Films dort (`adresseVon`). */
 export interface FilmAngebot {
   anbieter: string
   art: string
@@ -43,6 +46,30 @@ const ZEITRAEUME: [number, number][] = [
   [2016, 2017], [2018, 2019], [2020, 2021], [2022, 2023], [2024, 2024], [2025, 2025], [2026, 2040],
 ]
 
+type Angebot = NonNullable<Knoten['offers']>[number]
+
+/** Kampagnen- und Partnerkennungen, die JustWatch an Apple TV (`at`, `ct`, `its…`), ZDF und Paramount+ hängt; die übrigen kennt `stripAffiliate`. */
+const KAMPAGNE = ['at', 'ct', 'itscg', 'itsct', 'at_medium', 'at_campaign', 'searchReferral']
+
+function ohneKampagne(url: string): string {
+  const u = new URL(stripAffiliate(url))
+  for (const name of KAMPAGNE) u.searchParams.delete(name)
+  return u.toString()
+}
+
+/**
+ * Die Seite des Films beim Anbieter. Dienste mit eigener Plattform behalten sie, wie JustWatch sie nennt. Bei allen anderen (Kauf, Leihe, kleine
+ * Abos; 28.12.2026) nur, was ein Besucher als Weg brauchen kann: digital (keine Disc-Händler), kein Kino, kein Live-Kanal (`FAST` führt auf das
+ * TV-Programm), keine Suche und keine Fassung, deren Tonspuren JustWatch ohne Deutsch aufzählt. Fehlt die Angabe, bleibt die Adresse.
+ */
+function adresseVon(o: Angebot, anbieter: string): string | undefined {
+  const url = o.standardWebURL
+  if (!url || plattformVon(anbieter)) return url ?? undefined
+  if (o.monetizationType === 'CINEMA' || o.monetizationType === 'FAST' || PHYSISCHE_SHOPS.test(anbieter) || istAmazonMxPlayer(anbieter)) return undefined
+  if (o.audioLanguages?.length && !o.audioLanguages.includes('de')) return undefined
+  return URL.canParse(url) && !istSuchadresse(url) ? ohneKampagne(url) : undefined
+}
+
 /** Je Anbieter und Art eine Zeile; deutsch, wenn irgendeine Auflösung deutschen Ton meldet. */
 export function angeboteVon(offers: Knoten['offers']): FilmAngebot[] {
   const karte = new Map<string, FilmAngebot>()
@@ -50,9 +77,9 @@ export function angeboteVon(offers: Knoten['offers']): FilmAngebot[] {
     const anbieter = o.package?.clearName
     if (!anbieter) continue
     const schluessel = `${anbieter}|${o.monetizationType}`
-    /* Die Adresse nur bei Anbietern, die die Seite als Weg zeigt; alle anderen zählen nur für die Tonspur. */
-    const url = plattformVon(anbieter) ? o.standardWebURL : undefined
-    const a = karte.get(schluessel) ?? { anbieter, art: o.monetizationType, ...(url ? { url } : {}) }
+    const a = karte.get(schluessel) ?? { anbieter, art: o.monetizationType }
+    const url = a.url ?? adresseVon(o, anbieter)
+    if (url) a.url = url
     if (o.audioLanguages?.includes('de')) a.de = true
     karte.set(schluessel, a)
   }

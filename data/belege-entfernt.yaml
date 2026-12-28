@@ -1116,3 +1116,11 @@
   grund: 'Die Seite führt die Serie von 2018 (-89092) mit 8, 9 und 9 Folgen'
   beleg: 'https://www.netflix.com/title/80192734'
   entferntAm: '2026-12-27'
+- anilistId: 166240
+  url: https://www.amazon.de/gp/video/detail/B0HG7S7624
+  grund: 'Die Seite führt 18 Folgen: Mugen Train (129874, 7) und Entertainment District (142329, 11), Amazons Staffel 2; Hashira Training hat 8 und steht auf B0CYGQ9WSF und B0DVL9GK6H'
+  entferntAm: '2026-12-28'
+- anilistId: 101922
+  url: https://www.amazon.de/gp/video/detail/B0HG7S7624
+  grund: 'Die Seite führt 18 Folgen: Mugen Train (129874, 7) und Entertainment District (142329, 11), Amazons Staffel 2; Staffel 1 hat 26 und steht auf B0GR27L6DG'
+  entferntAm: '2026-12-28'

@@ -17,5 +17,6 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [News und Entdecken: das größte Bild zuerst (27.12.2026)](news-und-entdecken-das-groesste-bild-zuerst-27-12-2026.md)
 - [News startet mit dem Anfang: Kopfdatei und Paket geteilt (27.12.2026)](news-startet-mit-dem-anfang-27-12-2026.md)
 - [Startdatei der Woche mit fester Größe (28.12.2026)](startdatei-der-woche-feste-groesse-28-12-2026.md)
+- [Montags früh aus der Startdatei: die Folgewoche liegt bereit (28.12.2026)](montags-frueh-aus-der-startdatei-28-12-2026.md)
 - [Entdecken unter 2,5 s: kleine Cover im Mosaik (28.12.2026)](entdecken-kleine-cover-28-12-2026.md)
 - [Datenbank: erst die Karten, dann Filter und weitere Cover (28.12.2026)](datenbank-erst-die-karten-28-12-2026.md)

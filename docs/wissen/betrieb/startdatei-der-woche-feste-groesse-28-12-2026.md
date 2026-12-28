@@ -22,4 +22,4 @@ Anlass: Am 27.12.2026 wog `woche-kacheln.json` 15,0 KB statt der üblichen 7 bis
 
 **Messung** (Daten vom 27.12.2026, Uhr auf Mittwoch, alt und neu im Wechsel, Median): Woche steht am Handy (CPU 4×, 12 Läufe) nach 1645 statt 2116 ms, montags 1128 statt 1401. Lighthouse LCP 980 statt 993 ms, TBT 281 statt 313 (Läufe 2 bis 4). CLS 0 an Handy und Rechner, auch am Folgetag und bei altem Stand.
 
-**Offen:** Von Montag 0 Uhr bis zum ersten Bestandsbau trägt die Datei noch die alte Woche, der Kalender lädt dann alle vollen Dateien.
+Montag 0 Uhr bis zum ersten Bestandsbau: [montags-frueh-aus-der-startdatei-28-12-2026.md](montags-frueh-aus-der-startdatei-28-12-2026.md).

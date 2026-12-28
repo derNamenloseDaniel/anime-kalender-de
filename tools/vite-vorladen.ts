@@ -4,7 +4,7 @@ import { REISE_SCHLUESSEL } from '../shared/entdecken-mosaik.ts'
 import { SAISON_KOPF_DATEI } from '../shared/saison-kopf.ts'
 import { NEWS_REST } from '../shared/news-teil.ts'
 import { START_KOEPFE, type KopfAnsicht } from '../shared/start-koepfe.ts'
-import { WOCHE_REST, WOCHE_START } from '../shared/wochen-teil.ts'
+import { NAECHSTE_WOCHE, WOCHE_REST, WOCHE_START } from '../shared/wochen-teil.ts'
 import { datenAdresse } from '../web/src/lib/daten-adresse.ts'
 import { NUR_META } from '../web/src/lib/routen-daten.ts'
 import { CARTOON_SEITEN_MUSTER } from '../shared/cartoon-seiten.ts'
@@ -21,6 +21,8 @@ import type { PaketGruppe } from './vite-vorladen-pakete.ts'
  * und die Saison (Reiter „Jetzt“, ohne Titel) aus `saison-kopf.json` samt `saison.json`, solange heute im Fenster der Kopfdatei liegt (`saisonKopfFenster`),
  * und teilt sie der App als `window.__akWoche`, `window.__akDbKopf` bzw. `window.__akSaison` mit — die App holt dann nicht erst die kleine Datei, um festzustellen, dass
  * sie nicht reicht. Fehlt die Angabe (Entwicklungsserver), entscheidet die App selbst.
+ *
+ * Beginnt vor dem nächsten Bau eine neue Woche, gilt ab Montag 0 Uhr das zweite Dateipaar (`NAECHSTE_WOCHE`): `naechsteSkript` tauscht Fenster und Dateien, alle Regeln bleiben.
  *
  * Eine Titelseite, die ihren Titel selbst trägt (`window.__akTitelStart`, `pipeline/lib/titel-start-seite.ts`), holt die vollen Dateien nicht vor: nur `meta.json` und,
  * wenn Datum und heute in der Woche des Baus liegen, die Wochen-Datei für die Ansicht hinter dem Panel (`web/src/lib/titel-start.ts`). Dasselbe gilt für einen Titel
@@ -44,13 +46,13 @@ type Fenster = { von: string; bis: string }
 export type KopfBild = { src: string; srcSet?: string; sizes?: string }
 /** Das größte Bild einer Ansicht aus der Kopfdatei; mit Tag nur an diesem (`''`: immer). */
 export type KopfBilder = Partial<Record<KopfAnsicht, [tag: string, bild: KopfBild][]>>
-type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: KopfBild[]; bilderMorgen?: KopfBild[]; pakete?: PaketGruppe[]; kopfBilder?: KopfBilder; panel?: string[]; newsErst?: Fenster; wocheErst?: Fenster }
+type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: KopfBild[]; bilderMorgen?: KopfBild[]; pakete?: PaketGruppe[]; kopfBilder?: KopfBilder; panel?: string[]; newsErst?: Fenster; wocheErst?: Fenster; wocheNaechste?: Fenster & { erst?: Fenster } }
 
 export function vorladeSkript(opt: VorladeOptionen): string {
-  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [], pakete = [], kopfBilder = {}, panel = [], newsErst, wocheErst } = opt
+  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [], pakete = [], kopfBilder = {}, panel = [], newsErst, wocheErst, wocheNaechste } = opt
   /* Nur Kopfdateien, die der Bau geschrieben hat: ohne Kennung kein Link (wie bei der Saison). */
   const koepfe = Object.fromEntries(Object.entries(KOEPFE).filter(([a]) => kennungen[`${START_KOEPFE[a as KopfAnsicht]}.json`]))
-  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), ...(newsErst ? [NEWS_REST] : []), ...(wocheErst ? [WOCHE_REST] : []), CARTOON_SEITEN_MUSTER, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
+  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), ...(newsErst ? [NEWS_REST] : []), ...(wocheErst ? [WOCHE_REST] : []), ...(wocheNaechste ? [NAECHSTE_WOCHE.start] : []), ...(wocheNaechste?.erst ? [NAECHSTE_WOCHE.rest] : []), CARTOON_SEITEN_MUSTER, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
   if (saison === undefined) delete adressen[SAISON_KOPF_DATEI] // nicht eingecheckt, ohne `schreibeSaisonKopf` keine Kennung: der Ersatz-Stempel fiele in `daten-adressen-pruefen` auf (PR 7442)
   return `<script>
       (function () {
@@ -72,7 +74,7 @@ export function vorladeSkript(opt: VorladeOptionen): string {
           var seite = location.pathname.slice(${base.length}).replace(/\\/$/, '');
           if (!h[0] && ${JSON.stringify(ANSICHT_SEITEN)}.indexOf(seite) >= 0) h[0] = seite;
           var heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }), d = q.get('d') || heute;
-          var eigenerTitel = /\\/t\\/\\d+\\/?$/.test(location.pathname);
+${naechsteSkript(wocheNaechste)}          var eigenerTitel = /\\/t\\/\\d+\\/?$/.test(location.pathname);
           var kalender = ['', 'woche', 'agenda', 'favoriten'].indexOf(h[0]) >= 0;
           var mitPanel = kalender || h[0] === 'datenbank';
           var dabei = mitPanel && window.__akTitelStart && (q.get('t') || eigenerTitel && location.pathname.split('/t/')[1].replace('/', '')) == window.__akTitelStart;
@@ -85,7 +87,7 @@ export function vorladeSkript(opt: VorladeOptionen): string {
             if (${JSON.stringify(NUR_META)}.indexOf(h[0]) >= 0 && (h[0] !== 'verpasst' || !/\\d/.test(localStorage.getItem('favorites') || ''))) nimm = ['meta'];
             else if (koepfe[h[0]] && (h[0] !== 'entdecken' || localStorage.getItem('ecchiZeigen') !== '1' && localStorage.getItem(${JSON.stringify(REISE_SCHLUESSEL)}) === null)) nimm = koepfe[kopf = h[0]];
           }
-${newsRestSkript(newsErst)}${wochenRestSkript(wocheErst)}          if (!q.get('t')) ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(paket);
+${newsRestSkript(newsErst)}${wochenRestSkript(wocheErst, wocheNaechste)}          if (!q.get('t')) ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(paket);
         } catch (e) {}
         window.__akWoche = nimm === teil;
         window.__akDbKopf = nimm === db;
@@ -120,9 +122,25 @@ const newsRestSkript = (erst: Fenster | undefined): string =>
  * Skript auch `woche-rest.json`. Nicht hinter einem Panel, dort zählt dessen Bild zuerst. Ohne geteilte Woche leer. Im Zweifel nimmt der Test zu viel mit, nie zu wenig.
  */
 const FILTER_SPEICHER = ['vorlieben', 'vorlieben.kalender', 'vorlieben.kalender.listen']
-const wochenRestSkript = (erst: Fenster | undefined): string =>
-  erst ? `          if (nimm === teil && !dabei && (heute < '${erst.von}' || heute > '${erst.bis}' || localStorage.getItem('tvAus') === '1' || localStorage.getItem('ecchiZeigen') === '1' || Array.from(q.keys()).some(function (k) { return k !== 'd'; }) || ${JSON.stringify(FILTER_SPEICHER)}.some(function (k) { return /true|\\[["\\d]|"minScore":[1-9]/.test(localStorage.getItem(k) || ''); }))) dazu = ['${WOCHE_REST}'];
+const wochenRestSkript = (erst: Fenster | undefined, naechste: VorladeOptionen['wocheNaechste']): string =>
+  erst || naechste?.erst ? `          var E = ${restWahl(erst, naechste)};
+          if (E && nimm === teil && !dabei && (heute < E[0] || heute > E[1] || localStorage.getItem('tvAus') === '1' || localStorage.getItem('ecchiZeigen') === '1' || Array.from(q.keys()).some(function (k) { return k !== 'd'; }) || ${JSON.stringify(FILTER_SPEICHER)}.some(function (k) { return /true|\\[["\\d]|"minScore":[1-9]/.test(localStorage.getItem(k) || ''); }))) dazu = [E[2]];
 ` : ''
+
+/** Von, bis und Datei des Rests, je nachdem, welche Woche läuft; `null`, wenn sie ganz in ihrer Startdatei steht. */
+function restWahl(erst: Fenster | undefined, naechste: VorladeOptionen['wocheNaechste']): string {
+  const eine = (e: Fenster | undefined, datei: string): string => (e ? JSON.stringify([e.von, e.bis, datei]) : 'null')
+  const jetzt = eine(erst, WOCHE_REST)
+  return naechste ? `heute < '${naechste.von}' ? ${jetzt} : ${eine(naechste.erst, NAECHSTE_WOCHE.rest)}` : jetzt
+}
+
+/** Ab dem Montag nach der Woche des Baus startet der Kalender aus dem zweiten Dateipaar; danach gilt alles wie mit dem ersten. */
+const naechsteSkript = (n: VorladeOptionen['wocheNaechste']): string =>
+  n ? `          if (heute >= '${n.von}') { W = ${JSON.stringify({ von: n.von, bis: n.bis })}; teil = ${JSON.stringify(['meta', NAECHSTE_WOCHE.start])}; }
+` : ''
+
+/** Die Startseite ohne die Kommentare ihres Quelltexts (sie gingen an jeden Besucher und standen in jeder Titelseite); die Marken `social:` braucht `pipeline/build-share-pages.ts`. */
+export const ohneKommentare = (html: string): string => html.replace(/\n *<!--(?! social:)[^]*?-->/g, '')
 
 /**
  * Das HTML einer Titelseite ohne die Listen der Reiter (Kopfdateien, Bilder, Pakete; rund 2 KB) und ohne das Holen einer fremden Titelseite: Die Seite öffnet ihren Titel

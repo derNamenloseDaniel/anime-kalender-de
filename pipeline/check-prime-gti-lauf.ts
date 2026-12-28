@@ -40,6 +40,7 @@ const auftrag = (n: number): string => `https://watch.amazon.de/detail?gti=${gti
 /** Die 26-stellige Kennung, auf die Amazon den Auftrag weiterleitet. */
 const kennung = (n: number): string => `0PROBEPROBEPROBEPROB${n}`
 const seite = (n: number): string => `https://www.amazon.de/dp/${kennung(n)}`
+const detail = (k: string): string => `https://www.amazon.de/gp/video/detail/${k}`
 const filmId = (n: number): number => -(100_000_000 + n)
 
 /** Je Film: was die Meldung sagt. `marke`: Amazons Name trägt „[OV]“. `streit`: „[OV]“ und trotzdem Deutsch. */
@@ -48,6 +49,10 @@ const FILM = { ja: 900301, nein: 900302, marke: 900303, kanal: 900304, streit: 9
 const SERIE = 900311
 /** Ein Anime, dessen Staffel Prime unter zwei Kennungen führt. */
 const ANIME = { id: 900321, weg: 'B0ANIMEWEG', zweite: 'B0ANIMEZWO', gti: 900321 }
+/** Staffel 3 derselben Reihe: Die Zählung kennt sie nicht, die Meldung nennt den Auftrag von Staffel 1 und die zweite Seite von Staffel 3. */
+const STAFFEL = { id: 900323, weg: 'B0STAFF3WG', zweite: 'B0STAFF3ZW', gti: 900323 }
+/** Zwei Titel an derselben Ausgabe: Die gti entscheidet nicht. */
+const GETEILT = { ids: [900324, 900325], neu: 'B0GETEILT1', gti: 900324 }
 
 function rohFilm(n: number): [string, object] {
   const film = { id: filmId(n), tmdbId: n, titleOrig: `Probe ${n}`, titleDe: `Probe ${n}`, sprache: 'en', jahr: 2020, start: '2020-03-01', laufzeit: 90, genres: ['Animation'], land: ['US'], stimmen: 500 }
@@ -56,15 +61,17 @@ function rohFilm(n: number): [string, object] {
 
 function kulisse(): void {
   inDaten('animationsfilme.json', Object.fromEntries(Object.values(FILM).map(rohFilm)))
-  const anime = { id: ANIME.id, titleRomaji: 'Probeanime', format: 'TV', episodes: 12, streams: [{ platform: 'primevideo', url: `https://www.amazon.de/gp/video/detail/${ANIME.weg}` }] }
-  schreibe('public/data/titles.json', [anime])
+  const anime = (id: number, titleRomaji: string, url: string): object => ({ id, titleRomaji, titleDe: titleRomaji, format: 'TV', episodes: 12, streams: [{ platform: 'primevideo', url }] })
+  const geteilt = GETEILT.ids.map((id) => anime(id, `Geteilt ${id}`, auftrag(GETEILT.gti)))
+  schreibe('public/data/titles.json', [anime(ANIME.id, 'Probeanime', detail(ANIME.weg)), anime(STAFFEL.id, 'Der letzte Teil', detail(STAFFEL.weg)), ...geteilt])
   schreibe('public/data/cartoons.json', [{ id: -SERIE, titleDe: 'Probeserie', format: 'TV', episodes: 13, streams: [{ platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B0SERIE0S1' }] }])
   for (const d of ['releases', 'ohne-synchro']) schreibe(`public/data/${d}.json`, [])
-  schreibe('public/data/franchises.json', {})
+  const glied = (id: number, name: string, jpYear: number): object => ({ id, name, format: 'TV', jpYear, jpStart: `${jpYear}-04-01` })
+  schreibe('public/data/franchises.json', { 1: [glied(ANIME.id, 'Probeanime', 2018), glied(900322, 'Probeanime 2', 2019)] })
   for (const d of ['pillen-luecken', 'anbieter-vorschlaege']) inDaten(`${d}.json`, [])
   for (const d of ['link-check', 'anisearch', 'tmdb-titles']) inDaten(`${d}.json`, {})
   inDaten('justwatch-audio.json', { [String(-SERIE)]: { angebote: [{ anbieter: 'Amazon Prime Video', url: auftrag(SERIE) }] } })
-  inDaten('amazon-gti-belegt.json', { [`amazon:${ANIME.weg.toLowerCase()}`]: gti(ANIME.gti) })
+  inDaten('amazon-gti-belegt.json', Object.fromEntries([ANIME, STAFFEL].map((t) => [`amazon:${t.weg.toLowerCase()}`, gti(t.gti)])))
   inDaten('pruefliste-regeln.json', { erweitert: true, vertrauen: {}, ausblenden: [] })
   for (const d of ['kino-ankuendigungen', 'anisearch-ids-hand']) inDaten(`${d}.yaml`, '[]\n')
   inDaten('dub-confirmed.yaml', '# leer\n')
@@ -87,7 +94,7 @@ const offeneFilme = (): number[] =>
 const zielFilme = (): string[] => lies<{ anbieter: Prime[] }>('public/data/pruefstand.json').anbieter.find((a) => a.plattform === 'primevideo')!.ziele.map((z) => z.url).filter((u) => u.includes('gti=')).sort()
 
 let nr = 940000
-function meldung(url: string, seitenKennung: string, gtiNr: number, mehr: { titel: string; befund: string; kanal?: boolean; folgen?: number }): object {
+function meldung(url: string, seitenKennung: string, gtiNr: number, mehr: { titel: string; befund: string; kanal?: boolean; folgen?: number; staffel?: number; titelId?: number }): object {
   const leer = Object.fromEntries(['serientitel', 'folge', 'folge_nr', 'staffel', 'staffeln', 'titel_id', 'teil_von', 'teil_bis'].map((feld) => [feld, null]))
   const abos = mehr.kanal ? 'crunchyrollde, zugang=abo' : 'keine Angabe, zugang=kauf'
   return {
@@ -99,6 +106,8 @@ function meldung(url: string, seitenKennung: string, gtiNr: number, mehr: { tite
     sprachen: JSON.stringify(mehr.befund === 'dub' ? ['Deutsch', 'English'] : ['English']),
     titel: mehr.titel,
     folgen: mehr.folgen ?? null,
+    staffel: mehr.staffel ?? null,
+    titel_id: mehr.titelId ?? null,
     seiten_kennung: seitenKennung,
     notiz: `Amazon-Seite ${seitenKennung}: geprüft, Abos: ${abos}, gti=${gti(gtiNr)}, unbekannt=1${mehr.kanal ? ' — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg' : ''}`,
     gemeldet_am: '2026-12-28T10:00:00.000Z',
@@ -121,7 +130,7 @@ function rohfolge(id: number, url: string, seitenKennung: string, sprachen: stri
   }
 }
 
-const ZWEITE = `https://www.amazon.de/gp/video/detail/${ANIME.zweite}`
+const ZWEITE = detail(ANIME.zweite)
 
 async function holePruefungen(): Promise<string> {
   schreibe('meldungen.json', [
@@ -132,6 +141,8 @@ async function holePruefungen(): Promise<string> {
     filmMeldung(FILM.streit, 'dub', ' [OV]'),
     meldung(auftrag(SERIE), 'B0SERIE0S1', SERIE, { titel: 'Probeserie (Sample)', befund: 'dub', folgen: 13 }),
     meldung(ZWEITE, ANIME.zweite, ANIME.gti, { titel: 'Amazons Animename', befund: 'dub', folgen: 12 }),
+    meldung(detail(ANIME.weg), STAFFEL.zweite, STAFFEL.gti, { titel: 'Probeanime', befund: 'dub', folgen: 12, staffel: 3, titelId: ANIME.id }),
+    meldung(detail(GETEILT.neu), GETEILT.neu, GETEILT.gti, { titel: 'Amazons Name', befund: 'dub' }),
   ])
   return starte(['--import', mock('meldung-unbekannt-mock.mjs'), join(REPO, 'pipeline/fetch-pruefungen.ts')], { AK_MELDUNGEN: join(wurzel, 'meldungen.json') })
 }
@@ -144,25 +155,26 @@ async function holeRohfolgen(): Promise<void> {
     rohfolge(4, auftrag(SERIE), 'B0SERIE0S1', ['Deutsch'], 'Probeserie (Sample)'),
     rohfolge(5, ZWEITE, ANIME.zweite, ['Deutsch'], 'Amazons Animename'),
     rohfolge(6, seite(FILM.kanal), kennung(FILM.kanal), ['Deutsch'], 'Amazon-Name'),
+    rohfolge(7, detail(GETEILT.neu), GETEILT.neu, ['Deutsch'], 'Amazons Name'),
   ])
   await starte(['--import', mock('rohfolgen-ablauf-mock.mjs'), join(REPO, 'pipeline/fetch-rohfolgen.ts')])
 }
 
 function pruefePruefungen(aus: string): void {
-  assert.match(aus, /7 Prüfungen abgeholt, 6 Einträge geschrieben, 6 über die gti der Seite/, aus)
+  assert.match(aus, /9 Prüfungen abgeholt, 7 Einträge geschrieben, 1 von der Meldung selbst benannt, 6 über die gti der Seite, 1 über die Staffelnummer/, aus)
   const belege = [...text('data/dub-confirmed.yaml').matchAll(/- anilistId: (-?\d+)\n[^]*?url: (\S+)/g)].map((m) => [Number(m[1]), m[2]])
-  const detail = (k: string): string => `https://www.amazon.de/gp/video/detail/${k}`
-  assert.deepEqual(belege, [...[FILM.ja, FILM.nein, FILM.marke, FILM.kanal].map((n) => [filmId(n), seite(n)]), [-SERIE, auftrag(SERIE)], [ANIME.id, detail(ANIME.zweite)]].map(([id, url]) => [id, id === -SERIE ? detail('B0SERIE0S1') : url]))
+  assert.deepEqual(belege, [...[FILM.ja, FILM.nein, FILM.marke, FILM.kanal].map((n) => [filmId(n), seite(n)]), [-SERIE, detail('B0SERIE0S1')], [ANIME.id, detail(ANIME.zweite)], [STAFFEL.id, detail(STAFFEL.zweite)]])
   const liegen = text('daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md')
   assert.match(liegen, /Amazon-Name 900305 \[OV\] — gleiche gti wie Titel -100900305, aber Amazon nennt Deutsch, der Name „Amazon-Name 900305 \[OV\]“ sagt Originalton/)
+  assert.match(liegen, new RegExp(`${GETEILT.neu} .*Nicht zugeordnet: 2 Titel teilen diese Ausgabe \\(gleiche gti\\): 900324, 900325`))
 }
 
 function pruefeRohfolgen(): void {
   const zugeordnet = lies<Record<string, { titleId: number }>>('data/prime-zugeordnet.json')
   assert.deepEqual(Object.values(zugeordnet).map((z) => z.titleId).sort((a, b) => a - b), [filmId(FILM.kanal), filmId(FILM.nein), filmId(FILM.ja), -SERIE, ANIME.id])
-  assert.deepEqual(lies<{ url: string }[]>('data/prime-unzugeordnet.json').map((o) => o.url), [seite(FILM.streit)])
+  assert.deepEqual(lies<{ url: string; grund: string }[]>('data/prime-unzugeordnet.json').map((o) => [o.url, o.grund.replace(/,.*/, '')]), [[seite(FILM.streit), `gleiche gti wie Titel ${filmId(FILM.streit)}`], [detail(GETEILT.neu), '2 Titel teilen diese Ausgabe (gleiche gti): 900324']])
   assert.deepEqual(lies<number[]>('data/cache/quittung-offen/rohfolgen-abhaken.json').sort(), [1, 2, 4, 5, 6], 'zugeordnete Zeilen werden abgehakt, die strittige nicht')
-  assert.equal(lies<number[]>('data/cache/quittung-offen/pruefungen-abhaken.json').length, 6, 'sechs Prüfungen werden abgehakt')
+  assert.equal(lies<number[]>('data/cache/quittung-offen/pruefungen-abhaken.json').length, 7, 'sieben Prüfungen werden abgehakt')
 }
 
 function pruefeNachher(): void {
@@ -172,7 +184,7 @@ function pruefeNachher(): void {
   assert.deepEqual(wege(FILM.kanal).map((s) => s.dub), [undefined], 'eine Kanal-Meldung ist kein Beleg für Deutsch')
   assert.deepEqual(wege(FILM.streit), [{ platform: 'primevideo', url: auftrag(FILM.streit) }], '„[OV]“ mit Deutsch ändert nichts')
   assert.deepEqual(offeneFilme(), [FILM.streit, FILM.offen], 'beantwortete Aufträge sind von der Liste')
-  assert.deepEqual(zielFilme(), [FILM.streit, FILM.offen].map(auftrag), '… und aus dem Prüfstand')
+  assert.deepEqual(zielFilme(), [FILM.streit, FILM.offen, GETEILT.gti].map(auftrag), '… und aus dem Prüfstand; die geteilte Ausgabe bleibt offen')
 }
 
 try {

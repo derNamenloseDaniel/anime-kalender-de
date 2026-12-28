@@ -2647,6 +2647,7 @@ const selbstStartHelfer = {
   standHolen,
   folgenJeStaffel,
   staffelnDerGruppe,
+  gruppeOffen,
   durchlaufStarten,
   randPruefungen,
 }

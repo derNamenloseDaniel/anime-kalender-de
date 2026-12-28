@@ -79,6 +79,28 @@ function grundOhneMeldung(reihe, ausgang, w) {
 }
 
 /**
+ * Offen geblieben ohne einen einzigen Lauf (Sword Art Online, 28.12.2026: „nach 2 Versuchen noch offen“ ohne Zähler, Ursache aus dem Bericht
+ * nicht lesbar): Er hält je Titel fest, was die Seite zeigte. Menü-Nummern, offene Staffeln der Liste, je geladener Staffel das Urteil.
+ */
+async function lageOhneLauf(reihe, w) {
+  try {
+    const menue = await w.netflixStaffelnImMenue()
+    const gruppen = [...w.folgenJeStaffel(w.DURCHLAUF.alleFolgen ?? []).values()]
+    return {
+      menue: menue.map((e) => e.nr),
+      offen: (w.offeneTitel[String(reihe)]?.staffeln ?? []).filter((st) => st.offen).map((st) => `${st.nr}${st.ausserhalb ? ' ausserhalb' : ''}`),
+      gruppen: gruppen.map((g) => ({
+        folgen: g.length,
+        offen: w.gruppeOffen(reihe, g),
+        gemeldet: g.filter((f) => w.DURCHLAUF.gemeldet?.has(f.videoId)).length,
+      })),
+    }
+  } catch (e) {
+    return { fehler: String(e?.message ?? e) }
+  }
+}
+
+/**
  * Bilanz nach der letzten Staffel: Stand holen, Versuch zählen, Spur schreiben. `endgueltig`: ein zweiter Anlauf fände nichts anderes
  * (Staffel nicht erkannt oder von Netflix nicht geführt); `grund`: warum der Titel offen bleibt, soweit bekannt.
  */
@@ -94,6 +116,7 @@ globalThis.akNetflixTitelBilanz = async (reihe, w) => {
   const endgueltig = fehlt ? AK_NETFLIX_STAFFEL_FEHLT : nochOffen ? akNetflixStaffelUnklar(DURCHLAUF, reihe) : null
   const grund = nochOffen ? (endgueltig ?? grundOhneMeldung(reihe, akNetflixAusgangMerken(reihe, {}), w)) : null
   const ausgang = akNetflixAusgangMerken(reihe, { gesendet: w.gesendet.has(String(reihe)), grund: grund ?? (nochOffen ? 'noch offen' : 'laut Worker erledigt') })
+  if (nochOffen && !ausgang.laeufe) akNetflixAusgangMerken(reihe, { ohneLauf: await lageOhneLauf(reihe, w) })
   w.spur('Titel fertig', {
     reihe: String(reihe),
     staffeln: [...w.folgenJeStaffel(DURCHLAUF.alleFolgen ?? []).values()].map((g) => g.length),

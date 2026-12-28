@@ -1,5 +1,5 @@
 import { startTransition, useEffect, useState } from 'react'
-import { useAbSm } from './use-breit.ts'
+import { useMobil } from './use-mobil.ts'
 
 /** So viele weitere Kacheln stehen im nächsten Bild: jeweils sechs Reihen, mehr als ein Bildschirm (am Handy zwei Spalten, am Rechner bis zu sechs). Der Rest folgt in Schüben. */
 export const NACHSCHUB_SOFORT = { handy: 12, breit: 36 }
@@ -26,7 +26,7 @@ export const naechsterSchub = (s: Nachschub): Nachschub => ({ ...s, steht: Math.
  * Die Schübe wachsen unter dem Sichtfeld, es springt nichts; jeder zeichnet nachrangig und weicht dem nächsten Tipp.
  */
 export function useNachschub(name: string, ziel: number): number {
-  const sofort = useAbSm() ? NACHSCHUB_SOFORT.breit : NACHSCHUB_SOFORT.handy
+  const sofort = useMobil() ? NACHSCHUB_SOFORT.handy : NACHSCHUB_SOFORT.breit
   const [stand, setStand] = useState<Nachschub>({ name, ziel, steht: ziel })
   const jetzt = neuesZiel(stand, name, ziel, sofort)
   if (jetzt !== stand) setStand(jetzt)

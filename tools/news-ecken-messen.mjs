@@ -95,23 +95,36 @@ async function rolleDurch() {
   await Promise.all([...document.images].filter((b) => b.complete && b.naturalWidth > 0).map((b) => b.decode()))
 }
 
-async function messe(browser, breite, thema, kaputt) {
-  const seite = await browser.newPage({ viewport: { width: breite, height: 800 }, colorScheme: thema === 'dunkel' ? 'dark' : 'light', reducedMotion: 'reduce' })
-  await seite.route('**/*', antworte)
-  await seite.goto('http://ak.test/#/news', { waitUntil: 'networkidle' })
-  await seite.locator('[data-ausgabe]').first().waitFor({ state: 'visible', timeout: 20_000 })
-  await seite.evaluate(rolleDurch)
-  if (kaputt) await seite.addStyleTag({ content: KAPUTT })
+/** Die News-Seite in einer Breite und einem Thema, alle Anfragen beantwortet `antwort`. */
+async function oeffne(browser, breite, thema, antwort) {
+  const seite = await browser.newPage({ viewport: { width: breite, height: 900 }, colorScheme: thema === 'dunkel' ? 'dark' : 'light', reducedMotion: 'reduce' })
+  await seite.route('**/*', antwort)
+  await seite.goto('http://ak.test/#/news')
+  return seite
+}
+
+/** Nimmt ein Bild der Seite auf und liest je Art die Farben ihrer Kacheln. */
+async function lies(seite, liste, fullPage) {
   await seite.evaluate(setzeSichtbarkeitSchwebender, 'hidden')
+  const png = (await seite.screenshot({ fullPage, animations: 'disabled' })).toString('base64')
   const gemessen = []
-  const png = (await seite.screenshot({ fullPage: true, animations: 'disabled' })).toString('base64')
-  for (const art of arten(breite)) {
-    const rechtecke = await seite.locator(art.selektor).evaluateAll((liste, n) => liste.slice(0, n).map((el) => {
+  for (const art of liste) {
+    const rechtecke = await seite.locator(art.selektor).evaluateAll((treffer, n) => treffer.slice(0, n).map((el) => {
       const r = el.getBoundingClientRect()
       return { x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height }
     }), JE_ART)
     gemessen.push({ art, kacheln: await seite.evaluate(lesePixel, { png, stellen: rechtecke.map(punkte) }) })
   }
+  return gemessen
+}
+
+async function messe(browser, breite, thema, kaputt) {
+  const seite = await oeffne(browser, breite, thema, antworte)
+  await seite.waitForLoadState('networkidle')
+  await seite.locator('[data-ausgabe]').first().waitFor({ state: 'visible', timeout: 20_000 })
+  await seite.evaluate(rolleDurch)
+  if (kaputt) await seite.addStyleTag({ content: KAPUTT })
+  const gemessen = await lies(seite, arten(breite), true)
   await seite.close()
   return ergebnis(`${breite} px ${thema}`, gemessen)
 }

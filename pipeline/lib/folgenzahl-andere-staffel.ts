@@ -14,7 +14,7 @@ export function andereStaffel(gemeldet: number, ids: readonly number[], titel: r
   const ziel = ids.map(folgen)
   if (gemeldet < 2 || !ziel.length || ziel.some((e) => !e || gemeldet <= e * 1.5)) return null
   if (ziel.reduce((a, b) => a + b, 0) === gemeldet) return null
-  return reihe.find((r) => !ids.includes(r.id) && folgen(r.id) === gemeldet)?.id ?? null
+  return reihe.find((r) => folgen(r.id) === gemeldet)?.id ?? null
 }
 
 /** `true`: die Gruppe bleibt liegen (Warnung und Liste), der Aufrufer überspringt sie. */
@@ -28,8 +28,8 @@ export function passtZuAndererStaffel(
 ): boolean {
   const p = gruppe[gruppe.length - 1]!
   if (p.plattform !== 'primevideo') return false
-  const gemeldet = Math.max(0, ...gruppe.map((x) => (typeof x.folgen === 'number' ? x.folgen : 0)))
-  const andere = andereStaffel(gemeldet, ids, titel, reiheVon.get(ids[0] ?? -1) ?? [])
+  const gemeldet = Math.max(...gruppe.map((x) => Number(x.folgen) || 0))
+  const andere = andereStaffel(gemeldet, ids, titel, reiheVon.get(ids[0]!) ?? [])
   if (andere === null) return false
   liegenGeblieben(warnungen, liste, p, `Seite nennt ${gemeldet} Folgen, so viele hat in der Reihe nur Titel ${andere}`, [andere], `Seite als Verweis an Titel ${andere} eintragen`)
   return true

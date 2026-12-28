@@ -100,6 +100,12 @@ pruefe('Zieltitel ohne Folgenzahl: kein Urteil', andereStaffel(25, [1, 7], T, R)
 pruefe('eine Folge ist keine Staffel', andereStaffel(1, [1], [titel(1, 0.5), titel(2, 1)], R) === null)
 const netflix = [{ ...zeile(9, 'B0STAFFEL9', 25), plattform: 'netflix' }]
 pruefe('nur Prime', !passtZuAndererStaffel(netflix, [1], T, new Map([[1, R]]), [], []))
+pruefe('zwei Folgen sind die kleinste Staffel', andereStaffel(2, [1], [titel(1, 1), titel(2, 2)], R) === 2)
+/* Die größte Zahl der Gruppe zählt, eine Zeile ohne Folgenzahl stört nicht. */
+const gemischt = [{ ...zeile(10, 'B0STAFFEL9', 25), folgen: null }, zeile(11, 'B0STAFFEL9', 25), zeile(12, 'B0STAFFEL9', 12)]
+const abgelegt: Parameters<typeof passtZuAndererStaffel>[5] = []
+pruefe('Gruppe bleibt liegen', passtZuAndererStaffel(gemischt, [1], T, new Map([[1, R]]), [], abgelegt))
+pruefe('Liste nennt, was zu tun ist', abgelegt[0]?.zuTun === 'Seite als Verweis an Titel 3 eintragen' && abgelegt[0].vorschlag.join() === '3')
 
 if (fehler.length) {
   console.error(`check-fetch-pruefungen-andere-staffel: ${fehler.join('; ')}`)

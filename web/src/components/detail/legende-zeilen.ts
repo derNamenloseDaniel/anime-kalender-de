@@ -9,7 +9,7 @@ import { istToggo } from './pillen.tsx'
 import { legendeFuer, statusArt, type DubStatusArt } from './pille.tsx'
 import { pillenSchluessel } from './wege-sortieren.ts'
 import { seitDatumVon, seitenKern } from './chips-regeln.ts'
-import { anbieterDesShops } from './pille-name.ts'
+import { anbieterDesShops } from '../../lib/anbieter-wegname.ts'
 import type { Gruppe } from './stream-pillen.ts'
 import type { sortiereNachZugang } from './wege-sortieren.ts'
 

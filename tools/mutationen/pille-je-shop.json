@@ -107,7 +107,7 @@
     "name": "Kanal geht am Anbieter verloren",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-wegname.ts",
         "suche": "if (kanal) return { id: 'primevideo', kanal }",
         "ersetze": "if (kanal) return { id: 'primevideo' }"
       }
@@ -120,7 +120,7 @@
     "name": "„Amazon Prime“ ist ein eigener Anbieter",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-wegname.ts",
         "suche": "if (PRIME_NAMEN.test(name))",
         "ersetze": "if (PRIME_NAMEN.test(name) && !name)"
       }
@@ -133,7 +133,7 @@
     "name": "„Amazon Prime Video“ ist ein eigener Anbieter",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-wegname.ts",
         "suche": "Amazon Prime(?: Video)?|",
         "ersetze": "Amazon Prime|"
       }
@@ -146,7 +146,7 @@
     "name": "TMDB-Zusatz trennt die Plattform",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-wegname.ts",
         "suche": "const name = shop.replace(/ \\((?:über|via) TMDB\\)$/, '')",
         "ersetze": "const name = shop"
       }
@@ -159,7 +159,7 @@
     "name": "„über Apple TV“ wird zu Paramount+",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-wegname.ts",
         "suche": "/\\(| über /i.test(name) ?",
         "ersetze": "/\\(/i.test(name) ?"
       }
@@ -172,7 +172,7 @@
     "name": "Zusatz in Klammern wird abgeschnitten",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-wegname.ts",
         "suche": "/\\(| über /i.test(name) ?",
         "ersetze": "/ über /i.test(name) ?"
       }
@@ -185,7 +185,7 @@
     "name": "Plattform nur über Zweitnamen erkannt",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-wegname.ts",
         "suche": "PLATFORMS[p].name.toLowerCase() === name.toLowerCase()",
         "ersetze": "PLATFORMS[p].name === name.toLowerCase()"
       }
@@ -198,7 +198,7 @@
     "name": "Zweitname bleibt eigener Anbieter",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-wegname.ts",
         "suche": ": plattformVonWegName(name)) ?? name",
         "ersetze": ": undefined) ?? name"
       }

@@ -10,6 +10,6 @@ Bis dahin änderten Verschiebungstabellen nur vorhandene Termine, und die Zeilen
 
 **Zweiter stiller Ausfall:** Nannte ein Handeintrag die Übersicht als Quelle, fiel sie nach ihrem letzten Tag aus dem Vorrat (`bleibtImVorrat`), so die vom November mit 48 Zeilen. Sie bleibt jetzt 90 Tage über ihre letzte Zeile hinaus.
 
-**Gemessen am 28.12.2026** (neun Artikel seit 02.10., 214 Zeilen, 128 Ausgaben): 110 gedeckt, 6 an einem anderen Tag, 6 nicht zuzuordnen, 6 neu. Vier davon hatte N185 schon von Hand eingetragen, mit demselben Tag, Verlag und Link; neu sind Bikini Warriors und Peter Pan (beide 10.12.2026, KSM Anime).
+**Gemessen am 28.12.2026** gegen den Bestand vor N185 (neun Artikel seit 02.10., 214 Zeilen, 128 Ausgaben): 110 gedeckt, 6 an einem anderen Tag, 3 mit anderem aniSearch-Tag, 5 ohne genauen Titel, 1 unklar, 3 neu: When Will Ayumu (29.01.2027, von N185 gleich eingetragen), Bikini Warriors und Peter Pan (beide 10.12.2026, KSM Anime). aniSearch nennt für die beiden letzten denselben Tag.
 
 Bündel über mehrere Titel („Magia Record – Staffel 1 bis 3“) bleiben Handarbeit.

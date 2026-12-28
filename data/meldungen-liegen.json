@@ -82,7 +82,8 @@
    8210
   ],
   "Seite B0GGJKGT5P als Verweis an ihren Staffel-Titel eintragen": [
-   8370
+   8370,
+   29307
   ],
   "Staffel 4 prüfen: Folgenzahl passt nicht": [
    8385,
@@ -140,6 +141,8 @@
    27436,
    27706,
    28089,
+   29372,
+   29373,
    4022000000015,
    4022000000023,
    4022000000025,
@@ -752,7 +755,9 @@
    27418
   ],
   "Name stimmt, aber der Titel gehört zu einer Reihe mit 3 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
-   27443
+   27443,
+   29375,
+   29376
   ],
   "Seite B0FX4Q35V2 gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
    27452
@@ -761,7 +766,8 @@
    27467
   ],
   "Seite B0CVF6Q2JS als Verweis an den Titel von Staffel 3 eintragen": [
-   27501
+   27501,
+   29285
   ],
   "nicht zugeordnet: Call of the Night: Season 2 (Call of the Night Season 2)": [
    27511
@@ -968,7 +974,12 @@
   "Kein Treffer im Bestand: Seite öffnen, Titel anlegen oder verwerfen": [
    28117,
    28119,
-   29098
+   29098,
+   29251,
+   29255,
+   29292,
+   29296,
+   29315
   ],
   "Seite B0HNK15V9M als Verweis an den Titel von Staffel 2 eintragen": [
    28136
@@ -1115,6 +1126,12 @@
   ],
   "Seite B0H1FLDMDM als Verweis an ihren Staffel-Titel eintragen": [
    29247
+  ],
+  "Seite B0CGP59XZT als Verweis an ihren Staffel-Titel eintragen": [
+   29286
+  ],
+  "Seite B0HG7S7624 gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+   29314
   ],
   "Staffelaufteilung der Seite prüfen": [
    222000200000,

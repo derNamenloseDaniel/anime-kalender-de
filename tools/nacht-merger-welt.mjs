@@ -170,6 +170,10 @@ export function zugStandVon(welt, gh, repo, pr, git = gitLokal) {
   return { ...pr, kommentare, checks: welt.checksVon(pr.nummer), ...hinterZugFeld(gh, repo, pr, git) }
 }
 
+const KETTE_LAEUFE_JQ = '[.workflow_runs[] | {kopf: .head_sha, status, ergebnis: .conclusion, start: .run_started_at, ende: .updated_at}]'
+/** Läufe der Prüfkette am Kopf eines PR für `ketteLaufUrteil` (1 REST-Abruf); Abruffehler und unlesbares JSON werden geworfen, nie „kein Lauf“. */
+export const ketteLaeufeVon = (gh, repo, pr) => JSON.parse(gh(['api', `repos/${repo}/actions/workflows/pr-pruefung.yml/runs?head_sha=${pr.kopf}&per_page=100`, '--jq', KETTE_LAEUFE_JQ]))
+
 /**
  * Kopf-Stand eines Kandidaten ohne Prüfkette (Nachbesserung C, 07.12.2026; 2 REST-Abrufe): Committer-Datum des Kopfes und das jüngste Wiederöffnen
  * des PR (Ereignis `reopened`, '' = nie). Abruffehler werden geworfen (beim Läufer „vielleicht unterwegs“).
@@ -256,6 +260,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     }),
     details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr, git) }),
     zugStand: (pr) => zugStandVon(welt, gh, repo, pr, git),
+    ketteLaeufe: (pr) => ketteLaeufeVon(gh, repo, pr),
     ketteFehltStand: (pr) => ketteFehltStandVon(gh, repo, pr),
     neuAnstossen: (n) => neuAnstossenVon(gh, repo, n),
     warte: schlafe,

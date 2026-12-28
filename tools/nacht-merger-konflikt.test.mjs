@@ -106,6 +106,7 @@ function welt(prs, o = {}) {
     uebernahmeAnstossen: () => {},
     zugStand: (p) => p,
     checksVon: () => [],
+    ketteLaeufe: () => [],
     ketteFehltStand: () => ({}),
     neuAnstossen: () => {},
     vorgaenger: (p) => o.vorgaenger?.[p.nummer] ?? [],

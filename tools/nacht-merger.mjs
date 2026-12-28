@@ -25,7 +25,7 @@ import { MIN_HASH } from './abnahme-freigabe.mjs'
 import { EXIT_HINTER_ZUG } from './pr-nachrechnen-zug.mjs'
 import { abrufZeile, auswahl, ereignisAus } from './nacht-merger-ereignis.mjs'
 import { konfliktAlarm, konfliktLabelAufraeumen } from './nacht-merger-konflikt.mjs'
-import { MERGER_LABEL, NACHPRUEFUNG_LABEL, brauchtNachpruefung, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
+import { MERGER_LABEL, NACHPRUEFUNG_LABEL, brauchtNachpruefung, fahrtWartetGrund, freigabeVerworfen, kandidat, ketteFehltUrteil, ketteLaufUrteil, nachzugGrund, nurDirty, reihenfolge, unterwegs, vorabGrund } from './nacht-merger-wahl.mjs'
 import { zugTestsFall } from './nacht-merger-zugtests.mjs'
 import { PR_LIMIT_MS, messe, neueZeiten, summeOhneKaltstart, zeitZeile } from './nacht-merger-zeit.mjs'
 import { FAHRT_ZWEIG } from './zug.mjs'
@@ -386,16 +386,20 @@ export function zugNachzugSperre(welt, z, ausser) {
 }
 
 /**
- * Kandidat ohne Lauf „PR-Prüfkette“ am Kopf (Nachbesserung C, 07.12.2026, Anlass PR 6219): Commit-Zeit und Wiederöffnen lesen (2 Abrufe, nur in
- * diesem Fall), `ketteFehltUrteil` entscheidet. 'anstossen': einmal schließen und wieder öffnen (Kopf unverändert), danach unterwegs; scheitert der
- * Anstoß, unterwegs mit Zeile (fail closed, der nächste Lauf versucht es neu). Rückgabe wie `unterwegs`, ggf. mit `zeile`.
+ * Kandidat ohne Check „PR-Prüfkette“ am Kopf (Nachbesserung C, 07.12.2026, Anlass PR 6219): zuerst die Kettenläufe am Kopf (1 Abruf,
+ * `ketteLaufUrteil`: läuft oder wartet einer, bleibt er unangetastet), nur ohne Lauf Commit-Zeit und Wiederöffnen (2 weitere), `ketteFehltUrteil`
+ * entscheidet. 'anstossen': einmal schließen und wieder öffnen (Kopf unverändert), danach unterwegs; scheitert der Anstoß, unterwegs mit Zeile
+ * (fail closed, der nächste Lauf versucht es neu). Unlesbares stößt nie an. Rückgabe wie `unterwegs`, ggf. mit `zeile`.
  */
 function ketteFehltFall(welt, z, pr) {
   let u
+  let was = 'Kettenläufe'
   try {
-    u = ketteFehltUrteil(welt.ketteFehltStand(pr), welt.jetzt(), pr.nummer, pr.kopf)
+    u = ketteLaufUrteil(welt.ketteLaeufe(pr), welt.jetzt(), pr.nummer, pr.kopf)
+    was = 'Kopf-Stand'
+    u ??= ketteFehltUrteil(welt.ketteFehltStand(pr), welt.jetzt(), pr.nummer, pr.kopf)
   } catch (e) {
-    return { art: 'unklar', grund: `Kopf-Stand unlesbar (${ersteZeile(e)})` }
+    return { art: 'unklar', grund: `${was} unlesbar (${ersteZeile(e)})` }
   }
   if (u.art !== 'anstossen') return u
   const wo = `KETTE FEHLT #${pr.nummer} Kopf ${pr.kopf.slice(0, MIN_HASH)}`

@@ -1,0 +1,19 @@
+{
+  "fund": "Wöchentlich — tiefer Durchlauf/crunchyroll/chore(data): Tiefendurchlauf gesammelt (Crunchyroll)",
+  "titel": [
+    {
+      "titleId": 5680,
+      "pruefung": "cr-fremde-serie",
+      "grund": "Crunchyroll-Weg an der Serie eines anderen Titels",
+      "seit": "2026-12-28",
+      "laeufe": 1,
+      "eintraege": [
+        {
+          "datei": "data/crunchyroll-dub.json",
+          "eintrag": "https://www.crunchyroll.com/de/series/GXJHM3N2E/k-on",
+          "weitere": 0
+        }
+      ]
+    }
+  ]
+}

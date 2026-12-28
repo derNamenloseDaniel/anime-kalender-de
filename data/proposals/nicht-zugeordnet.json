@@ -1,6 +1,33 @@
 {
-  "stand": "2026-12-27",
+  "stand": "2026-12-28",
   "eintraege": [
+    {
+      "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
+      "artikel": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
+      "tag": "2026-12-26",
+      "anbieter": [
+        "disneyplus"
+      ],
+      "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Berserk",
+      "artikel": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/",
+      "tag": "2026-12-26",
+      "anbieter": [
+        "primevideo"
+      ],
+      "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Naruto Shippuden",
+      "artikel": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+      "tag": "2027-01-06",
+      "anbieter": [
+        "disneyplus"
+      ],
+      "quelle": "Sammelartikel"
+    },
     {
       "titel": "Danganronpa 3 – Future & Despair",
       "artikel": "https://www.anime2you.de/news/1035676/aniverse-august-2026-neuzugaenge/",
@@ -9,15 +36,6 @@
         "primevideo"
       ],
       "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Crunchyroll ergänzt zwei Anime-Neuzugänge + Synchro",
-      "artikel": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
-      "tag": "2027-01-08",
-      "anbieter": [
-        "crunchyroll"
-      ],
-      "quelle": "Einzelartikel"
     },
     {
       "titel": "Blue Eye Samurai",
@@ -608,26 +626,6 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
-    },
-    {
-      "titel": "Attack on Titan: The Last Attack",
-      "artikel": "https://www.anime2you.de/news/1085611/attack-on-titan-the-last-attack-4k-steelbook/",
-      "tag": "2027-03-05",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Disc ohne Produktseite",
-      "grund": "ohneKaufweg: Der Artikel nennt keine eindeutige Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
-    },
-    {
-      "titel": "Virgin Road: Die Henkerin und ihre Art zu leben – Vol. 2",
-      "artikel": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
-      "tag": "2027-01-08",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Disc ohne Produktseite",
-      "grund": "ohneKaufweg: Der Artikel nennt keine eindeutige Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
     },
     {
       "titel": "One Punch Man",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T03:41:42.748Z",
-  "titleCount": 2945,
-  "belegtCount": 2663,
-  "releaseCount": 1195,
-  "eventCount": 5170,
+  "generatedAt": "2026-12-28T06:29:20.131Z",
+  "titleCount": 2947,
+  "belegtCount": 2665,
+  "releaseCount": 1204,
+  "eventCount": 5180,
   "genres": [
     "Action",
     "Adventure",
@@ -189,8 +189,8 @@
     "freenet meinVOD",
     "MagentaTV",
     "Videoload",
-    "Ausgabe bei aniSearch",
     "Amazon Prime (Aniverse)",
+    "Ausgabe bei aniSearch",
     "Akibapass",
     "Amazon (DVD / Blu-ray)",
     "Amazon Video",
@@ -203,19 +203,19 @@
     "TOGGO",
     "RTL+ Max Amazon Channel",
     "YouTube",
-    "Netflix",
     "ProSieben Fun Amazon Channel",
     "Seven Entertainment Amazon Channel",
     "Aniverse Amazon Channel",
+    "Netflix",
     "Crunchyroll Amazon Channel",
     "Pluto TV",
     "WOW",
     "Anime Digital Network Amazon Channel",
     "Arthouse CNMA",
     "Sky Go",
-    "Crunchyroll",
     "filmfriend",
     "Chili",
+    "Crunchyroll",
     "KIXI Select Amazon Channel",
     "Wow Fiction Amazon Channel",
     "KIXI",
@@ -317,26 +317,10 @@
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
   ],
-  "quarantaene": [
-    {
-      "titleId": 20958,
-      "pruefung": "handbeleg-notizseite",
-      "grund": "Handbeleg-Block an der Seite eines anderen Titels",
-      "releases": []
-    },
-    {
-      "titleId": 97668,
-      "pruefung": "handbeleg-notizseite",
-      "grund": "Handbeleg-Block an der Seite eines anderen Titels",
-      "releases": [
-        "one-punch-man-s2-disneyplus"
-      ]
-    }
-  ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 48,
-      "bestaetigt": 151,
+      "gemeldet": 47,
+      "bestaetigt": 155,
       "widerlegt": 3
     },
     "Manime": {

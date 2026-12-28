@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-27T23:30:35.122Z",
+  "stand": "2026-12-28T06:29:30.995Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -173,7 +173,7 @@
       "url": "http://www.crunchyroll.com/de/dragon-ball-super",
       "seriesId": "GR19V7816",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -349,7 +349,7 @@
       "url": "http://www.crunchyroll.com/de/hunter-x-hunter",
       "seriesId": "GY3VKX1MR",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -360,7 +360,7 @@
       "url": "http://www.crunchyroll.com/de/katsugeki-touken-ranbu",
       "seriesId": "GRE5Z5196",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -437,7 +437,7 @@
       "url": "http://www.crunchyroll.com/de/love-live-sunshine",
       "seriesId": "GRWEX4X8R",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -448,7 +448,7 @@
       "url": "http://www.crunchyroll.com/de/love-live-sunshine",
       "seriesId": "GRWEX4X8R",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -558,7 +558,7 @@
       "url": "http://www.crunchyroll.com/de/puella-magi-madoka-magica",
       "seriesId": "GRDQK39GY",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -649,17 +649,6 @@
       "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
-    },
-    {
-      "titleId": 11763,
-      "titel": "Wanna Be the Strongest in the World!",
-      "plattform": "crunchyroll",
-      "url": "http://www.crunchyroll.com/de/wanna-be-the-strongest-in-the-world",
-      "seriesId": "GRDQVE1ZY",
-      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
-      "entferntAm": "2026-12-28",
-      "letzterWeg": false
     },
     {
       "titleId": 20665,
@@ -910,7 +899,7 @@
       "url": "https://www.crunchyroll.com/de/arifureta-from-commonplace-to-worlds-strongest",
       "seriesId": "G4PH0WXD1",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -921,7 +910,7 @@
       "url": "https://www.crunchyroll.com/de/arifureta-from-commonplace-to-worlds-strongest",
       "seriesId": "G4PH0WXD1",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -1570,7 +1559,7 @@
       "url": "https://www.crunchyroll.com/de/dragon-ball",
       "seriesId": "G8DHV7W21",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -1581,7 +1570,7 @@
       "url": "https://www.crunchyroll.com/de/dragon-ball-gt",
       "seriesId": "G4PH0WXXM",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -1592,7 +1581,7 @@
       "url": "https://www.crunchyroll.com/de/dragon-ball-z",
       "seriesId": "G9VHN9PPW",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -1713,7 +1702,7 @@
       "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
       "seriesId": "GYDKQX9Z6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -1724,7 +1713,7 @@
       "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
       "seriesId": "GYDKQX9Z6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -1735,7 +1724,7 @@
       "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
       "seriesId": "GYDKQX9Z6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -1746,7 +1735,7 @@
       "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
       "seriesId": "GYDKQX9Z6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -1757,7 +1746,7 @@
       "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
       "seriesId": "GYDKQX9Z6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -1768,7 +1757,7 @@
       "url": "https://www.crunchyroll.com/de/ghost-in-the-shell-arise",
       "seriesId": "GYDKQX9Z6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2032,7 +2021,7 @@
       "url": "https://www.crunchyroll.com/de/k",
       "seriesId": "GRJ0X2V5Y",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2043,7 +2032,7 @@
       "url": "https://www.crunchyroll.com/de/k-missing-kings",
       "seriesId": "GRQWDPPER",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2054,7 +2043,7 @@
       "url": "https://www.crunchyroll.com/de/k-seven-stories",
       "seriesId": "GRNVN8MX6",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2065,7 +2054,7 @@
       "url": "https://www.crunchyroll.com/de/k-seven-stories",
       "seriesId": "GRNVN8MX6",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2076,7 +2065,7 @@
       "url": "https://www.crunchyroll.com/de/k-seven-stories",
       "seriesId": "GRNVN8MX6",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2087,7 +2076,7 @@
       "url": "https://www.crunchyroll.com/de/k-seven-stories",
       "seriesId": "GRNVN8MX6",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2098,7 +2087,7 @@
       "url": "https://www.crunchyroll.com/de/k-seven-stories",
       "seriesId": "GRNVN8MX6",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2109,7 +2098,7 @@
       "url": "https://www.crunchyroll.com/de/k-seven-stories",
       "seriesId": "GRNVN8MX6",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2153,7 +2142,7 @@
       "url": "https://www.crunchyroll.com/de/king-of-thorn",
       "seriesId": "GRGGZDV4R",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2241,7 +2230,7 @@
       "url": "https://www.crunchyroll.com/de/liz-and-the-blue-bird",
       "seriesId": "G0XHWM5E2",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2252,7 +2241,7 @@
       "url": "https://www.crunchyroll.com/de/magic-users-club-ova",
       "seriesId": "GYGG2ZDEY",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2263,7 +2252,7 @@
       "url": "https://www.crunchyroll.com/de/maquia-when-the-promised-flower-blooms",
       "seriesId": "G5PHNM731",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2318,7 +2307,7 @@
       "url": "https://www.crunchyroll.com/de/millennium-actress",
       "seriesId": "GDKHZEP05",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2329,7 +2318,7 @@
       "url": "https://www.crunchyroll.com/de/miss-hokusai",
       "seriesId": "GMEHMEJJG",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2340,7 +2329,7 @@
       "url": "https://www.crunchyroll.com/de/mon-colle-knights",
       "seriesId": "GYW47E7N6",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2373,7 +2362,7 @@
       "url": "https://www.crunchyroll.com/de/noir",
       "seriesId": "GR19PXG06",
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2527,7 +2516,7 @@
       "url": "https://www.crunchyroll.com/de/record-of-lodoss-war",
       "seriesId": "G6KE59GE6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2714,7 +2703,7 @@
       "url": "https://www.crunchyroll.com/de/series/G4PH0WJDQ/captain-tsubasa-junior-youth-arc",
       "seriesId": "G4PH0WJDQ",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2725,7 +2714,7 @@
       "url": "https://www.crunchyroll.com/de/series/G5PHNM9ZM/yohane-the-parhelion--sunshine-in-the-mirror",
       "seriesId": "G5PHNM9ZM",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2736,7 +2725,7 @@
       "url": "https://www.crunchyroll.com/de/series/G60X904VR/my-hime",
       "seriesId": "G60X904VR",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2747,7 +2736,7 @@
       "url": "https://www.crunchyroll.com/de/series/G649DWXJY/serial-experiments-lain?srsltid=AfmBOoqy4RNm5F9R6_w2RqfN8fH-pB9qJMPHJcqZaU8eCP5WAWXKHaGe",
       "seriesId": "G649DWXJY",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2758,7 +2747,7 @@
       "url": "https://www.crunchyroll.com/de/series/G6WE0Z9G6/elfen-lied",
       "seriesId": "G6WE0Z9G6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2769,7 +2758,7 @@
       "url": "https://www.crunchyroll.com/de/series/G6WEV3WM6/noragami",
       "seriesId": "G6WEV3WM6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2780,7 +2769,7 @@
       "url": "https://www.crunchyroll.com/de/series/G6WEV3WM6/noragami",
       "seriesId": "G6WEV3WM6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2791,7 +2780,7 @@
       "url": "https://www.crunchyroll.com/de/series/G79H23XJJ/edens-zero",
       "seriesId": "G79H23XJJ",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2802,7 +2791,7 @@
       "url": "https://www.crunchyroll.com/de/series/G8DHV7874/cyber-city-oedo-808",
       "seriesId": "G8DHV7874",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2813,7 +2802,7 @@
       "url": "https://www.crunchyroll.com/de/series/G8DHV78Q4/rainbow",
       "seriesId": "G8DHV78Q4",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2824,7 +2813,7 @@
       "url": "https://www.crunchyroll.com/de/series/G8DHV7E9Q/inuyashiki-last-hero",
       "seriesId": "G8DHV7E9Q",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2835,7 +2824,7 @@
       "url": "https://www.crunchyroll.com/de/series/G9VHN9DXX/",
       "seriesId": "G9VHN9DXX",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2846,7 +2835,7 @@
       "url": "https://www.crunchyroll.com/de/series/G9VHN9DXX/",
       "seriesId": "G9VHN9DXX",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2857,7 +2846,7 @@
       "url": "https://www.crunchyroll.com/de/series/GEXH3W2GK/narenare--cheer-for-you-",
       "seriesId": "GEXH3W2GK",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -2868,7 +2857,7 @@
       "url": "https://www.crunchyroll.com/de/series/GMEHME53W/black-rock-shooter",
       "seriesId": "GMEHME53W",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -2879,7 +2868,7 @@
       "url": "https://www.crunchyroll.com/de/series/GMEHMENP7/ninja-scroll-the-series",
       "seriesId": "GMEHMENP7",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-12-14",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3220,7 +3209,7 @@
       "url": "https://www.crunchyroll.com/de/watch/G3WF2491E/jin-roh",
       "seriesId": "GMTE00111913",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3231,7 +3220,7 @@
       "url": "https://www.crunchyroll.com/de/watch/G7PU3DWNQ/given-the-movie-to-the-sea",
       "seriesId": "GMTE00266947",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3242,7 +3231,7 @@
       "url": "https://www.crunchyroll.com/de/watch/G8WU7P112/dragon-ball-z-battle-of-gods",
       "seriesId": "GMTE00002919",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -3253,7 +3242,7 @@
       "url": "https://www.crunchyroll.com/de/watch/GZ4FVQE90/fantastic-adventures-of-unico",
       "seriesId": "GMTE00192518",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3264,7 +3253,7 @@
       "url": "https://www.crunchyroll.com/de/welcome-to-the-n-h-k",
       "seriesId": "G6MGNDGW6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -3275,7 +3264,7 @@
       "url": "https://www.crunchyroll.com/de/why-the-hell-are-you-here-teacher",
       "seriesId": "G63K9XG96",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3286,7 +3275,7 @@
       "url": "https://www.crunchyroll.com/de/witch-hunter-robin",
       "seriesId": "G1XHJVWK5",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3297,7 +3286,7 @@
       "url": "https://www.crunchyroll.com/de/witchblade",
       "seriesId": "G619MDQ1Y",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3308,18 +3297,7 @@
       "url": "https://www.crunchyroll.com/de/wolf-children",
       "seriesId": "G4PH0WZ1K",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
-      "entferntAm": "2026-12-28",
-      "letzterWeg": false
-    },
-    {
-      "titleId": 202,
-      "titel": "Wolf’s Rain",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/wolfs-rain",
-      "seriesId": "GY1XMV90Y",
-      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -3330,7 +3308,7 @@
       "url": "https://www.crunchyroll.com/de/wz",
       "seriesId": "G60XZ8MER",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -3341,7 +3319,7 @@
       "url": "https://www.crunchyroll.com/de/x",
       "seriesId": "G1XHJVWV5",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3352,7 +3330,7 @@
       "url": "https://www.crunchyroll.com/de/xxxholic",
       "seriesId": "GMEHME89G",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3363,7 +3341,7 @@
       "url": "https://www.crunchyroll.com/de/yamadas-first-time-b-gata-h-kei",
       "seriesId": "GRW4GQK2Y",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3374,7 +3352,7 @@
       "url": "https://www.crunchyroll.com/de/yes-no-or-maybe",
       "seriesId": "G79H23KWW",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -3385,7 +3363,7 @@
       "url": "https://www.crunchyroll.com/de/yu-yu-hakusho",
       "seriesId": "GR9PKENW6",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -3594,7 +3572,7 @@
       "url": "https://www.crunchyroll.com/de/spice-and-wolf",
       "seriesId": "G6GG38246",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3605,7 +3583,7 @@
       "url": "https://www.crunchyroll.com/de/spice-and-wolf",
       "seriesId": "G6GG38246",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3616,7 +3594,7 @@
       "url": "https://www.crunchyroll.com/de/spice-and-wolf",
       "seriesId": "G6GG38246",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3630,17 +3608,6 @@
       "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
-    },
-    {
-      "titleId": 9253,
-      "titel": "Steins;Gate",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/steinsgate",
-      "seriesId": "GYWE7W5GY",
-      "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
-      "entferntAm": "2026-12-28",
-      "letzterWeg": false
     },
     {
       "titleId": 104174,
@@ -3913,7 +3880,7 @@
       "url": "https://www.crunchyroll.com/de/trigun",
       "seriesId": "GYP58QMMY",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -3924,7 +3891,7 @@
       "url": "https://www.crunchyroll.com/de/trigun",
       "seriesId": "GYP58QMMY",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-08-22",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": true
     },
@@ -3946,7 +3913,7 @@
       "url": "https://www.crunchyroll.com/de/undefeated-bahamut-chronicle",
       "seriesId": "GR24V8926",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -3957,7 +3924,7 @@
       "url": "https://www.crunchyroll.com/de/valkyrie-drive-mermaid-",
       "seriesId": "GNVHKDMW8",
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
-      "geprueftAm": "2026-11-29",
+      "geprueftAm": "2026-12-28",
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },
@@ -4732,6 +4699,17 @@
       "letzterWeg": true
     },
     {
+      "titleId": 202,
+      "titel": "Wolf’s Rain",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/wolfs-rain",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
+    },
+    {
       "titleId": 232,
       "titel": "Cardcaptor Sakura",
       "plattform": "adn",
@@ -5486,6 +5464,17 @@
       "url": "https://www.amazon.de/gp/video/detail/B0D169XWP1",
       "seriesId": null,
       "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 11763,
+      "titel": "Wanna Be the Strongest in the World!",
+      "plattform": "crunchyroll",
+      "url": "http://www.crunchyroll.com/de/wanna-be-the-strongest-in-the-world",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-28",
       "letzterWeg": true
@@ -8074,6 +8063,28 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-28",
       "letzterWeg": true
+    },
+    {
+      "titleId": 3092,
+      "titel": "Junjo Romantica",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/series/GRMGM57VR/junjo-romantica",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 4814,
+      "titel": "Junjo Romantica 2",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/series/GRMGM57VR/junjo-romantica",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
     },
     {
       "titleId": 128223,

@@ -2,6 +2,6 @@
   {"name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-anilist-produkt.ts"]},
   {"name": "Wächter: angesehenes AniList-Banner ab 18 gilt als Verstoß (alte Fehlerzeile, PR 8496)", "aenderungen": [{"datei": "pipeline/check-anilist-produkt.ts", "suche": "|| fremd || eigen)", "ersetze": "|| fremd)"}], "tests": ["npx tsx pipeline/check-anilist-produkt.ts"]},
   {"name": "Wächter: ab 18 ist jeder Host erlaubt", "aenderungen": [{"datei": "pipeline/check-anilist-produkt.ts", "suche": "return host(bannerImage) === 's4.anilist.co' && (tmdb", "ersetze": "return eigen || host(bannerImage) === 's4.anilist.co' && (tmdb"}], "tests": ["npx tsx pipeline/check-anilist-produkt.ts"]},
-  {"name": "Liste: tmdb: true zählt nicht", "aenderungen": [{"datei": "pipeline/lib/ab18-bild.ts", "suche": "geprueft.has(id) && !geprueft.get(id)!.tmdb", "ersetze": "geprueft.has(id)"}], "tests": ["npx tsx pipeline/check-anilist-produkt.ts"]},
-  {"name": "Liste: jeder Titel behält sein AniList-Banner", "aenderungen": [{"datei": "pipeline/lib/ab18-bild.ts", "suche": "geprueft.has(id) && !geprueft.get(id)!.tmdb", "ersetze": "!geprueft.get(id)?.tmdb"}], "tests": ["npx tsx pipeline/check-anilist-produkt.ts"]}
+  {"name": "Liste: tmdb: true zählt nicht", "aenderungen": [{"datei": "pipeline/check-anilist-produkt.ts", "suche": "geprueft.has(id) && !geprueft.get(id)!.tmdb", "ersetze": "geprueft.has(id)"}], "tests": ["npx tsx pipeline/check-anilist-produkt.ts"]},
+  {"name": "Liste: jeder Titel behält sein AniList-Banner", "aenderungen": [{"datei": "pipeline/check-anilist-produkt.ts", "suche": "geprueft.has(id) && !geprueft.get(id)!.tmdb", "ersetze": "!geprueft.get(id)?.tmdb"}], "tests": ["npx tsx pipeline/check-anilist-produkt.ts"]}
 ]

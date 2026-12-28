@@ -10,7 +10,7 @@
  * Aufruf: `npx tsx pipeline/check-anilist-produkt.ts` (Einheiten, `check:logic`) und `… --bestand` (gebauter Datensatz, `check:anilist-bestand`)
  */
 import { readJson } from './lib/util.ts'
-import { ladeGeprueft, nurEigenesGeprueft } from './lib/ab18-bild.ts'
+import { ladeGeprueft, type Geprueft } from './lib/ab18-bild.ts'
 import { ladeBewertungen, parseKlarwert, parseSchlagworte, parseStimmen } from './lib/anisearch-bewertung.ts'
 import { MIN_STIMMEN_BEWERTUNG, serienDaten } from './bau/produkt-regel.ts'
 import { serienbildFremd } from './bau/banner-serienbild.ts'
@@ -69,6 +69,9 @@ const host = (u: string): string => {
     return ''
   }
 }
+
+/** Angesehen, aber nur das AniList-Bild (kein `tmdb: true`): dieselbe Bedingung wie `setzeAb18Sperre` im Bau. */
+const nurEigenesGeprueft = (id: number, geprueft: Geprueft): boolean => geprueft.has(id) && !geprueft.get(id)!.tmdb
 
 /** TMDB-Bild nur das gewählte; AniList-Banner nur wo TMDB keins hat oder dessen Serienbild einen anderen Teil zeigt (`serienbildFremd`, `bau/produkt-regel.ts`) oder nur das AniList-Bild angesehen ist (`eigen`). */
 function bannerErlaubt(bannerImage: string, tmdb: string | undefined, fremd: boolean, eigen = false): boolean {

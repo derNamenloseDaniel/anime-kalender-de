@@ -3,8 +3,9 @@ import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import type { DubConfidence, Release, Title } from '../../shared/types.ts'
 import { synchroBelegt } from '../../shared/titles.ts'
+import { todayIso } from '../../shared/time.ts'
 import { loadDubChecks, type DubCheck } from './dub-confirmed.ts'
-import { loadSynchroVonHand } from './curated.ts'
+import { loadCurated, loadSynchroVonHand } from './curated.ts'
 import { anisearchBruecke } from './anisearch-katalog-ids.ts'
 import { hatEigenenBeleg, ladeJustwatchDeutsch, ladeJustwatchDeutschOhneAmazon, sammeleintragTitel } from './anisearch-sammeleintrag.ts'
 import { istClaudeLesung } from './claude-lesung.ts'
@@ -15,6 +16,7 @@ import { ROOT, log } from './util.ts'
  * Stark: Synchronkartei-Eintrag, Anbieter-Tonspur (darin der Handbeleg aus `dub-confirmed.yaml`). Mittel: TV-Programmdaten, aniSearch-Marke
  * „Synchronisiert", Synchron-Forum-Liste (Stand 24.12.2023, 09.10.2026), JustWatch-Deutsch an einem Nicht-Amazon-Streaming-Angebot (titelweit, 05.11.2026; Amazons
  * eigene Sprachangabe zählt nie, und es wird daraus nie ein Weg-`dub: true`). Schwach (MyDubList, AniList-Sprecher, Händler) hebt nie über `low`.
+ * Ausnahme (28.12.2026): eine erschienene Disc, deren Handeintrag die deutsche Tonspur nennt (`discTonTitel`), hebt `low` auf `normal`, nie weiter.
  */
 export type Belegsignale = {
   handbelegt: ReadonlySet<number>
@@ -25,6 +27,8 @@ export type Belegsignale = {
   justwatch?: ReadonlySet<number>
   /** Streams, deren `dub: true` nur aus der Streaming-Availability-API stammt (`motnTonSchluessel`); fehlt = keine. */
   motnTon?: ReadonlySet<string>
+  /** Titel mit erschienener Disc samt deutscher Tonspur (`discTonTitel`); fehlt = keine. */
+  disc?: ReadonlySet<number>
 }
 
 /** Schlüssel eines Streams für `Belegsignale.motnTon`. */
@@ -50,7 +54,17 @@ export function belegstaerke(t: Kette, s: Belegsignale): DubConfidence {
   const mitForum = mittel + Number(s.forum.has(t.id))
   if (stark && stark + mittel > 1) return 'very-high'
   if (stark || mitForum > 1) return 'high'
-  return mitForum ? 'normal' : 'low'
+  return mitForum || s.disc?.has(t.id) ? 'normal' : 'low'
+}
+
+/** Handnotiz am Disc-Eintrag, die die deutsche Tonspur nennt; „Deutsche Tonspur angekündigt“ passt nicht. */
+const DISC_TON = /^Deutsche Tonspur(?: \([^)]*\))?[;,.]/
+
+/** Es zählt der gebaute Tag samt Zweitkandidaten, nicht der Handtag: Eine Verschiebung in die Zukunft nimmt den Beleg zurück. */
+function discTonTitel(releases: Release[], heute: string): Set<number> {
+  const mitTon = new Set(loadCurated().filter((e) => e.releaseType === 'disc' && DISC_TON.test(e.note ?? '')).map((e) => e.slug))
+  const vorbei = (r: Release) => [r.schedule?.firstEpisodeDate, ...(r.disputedDates ?? []).map((d) => d.date)].every((d) => d !== undefined && d < heute)
+  return new Set(releases.filter((r) => mitTon.has(r.slug) && vorbei(r)).map((r) => r.titleId))
 }
 
 /** Die Titel mit einer Synchronkartei-Adresse in den Handdateien (kein Abruf: die Kartei untersagt automatisiertes Auslesen). */
@@ -85,7 +99,7 @@ export function forumTitel(checks: DubCheck[]): Set<number> {
   return new Set(zugelassen)
 }
 
-export function ladeBelegsignale(releases: Release[]): Belegsignale {
+export function ladeBelegsignale(releases: Release[], heute = todayIso()): Belegsignale {
   const checks = loadDubChecks()
   return {
     /* `nichtImBestand`: bewusst nicht geführter Titel, kein Beleg für den Bestand. */
@@ -94,6 +108,7 @@ export function ladeBelegsignale(releases: Release[]): Belegsignale {
     tv: new Set(releases.filter((r) => r.platform === 'tv' && !istClaudeLesung(r)).map((r) => r.titleId)),
     forum: forumTitel(checks),
     justwatch: ladeJustwatchDeutschOhneAmazon(),
+    disc: discTonTitel(releases, heute),
   }
 }
 

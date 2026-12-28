@@ -3,6 +3,8 @@
  * Kanten der News-Kacheln (27.12.2026): große Kachel, kleine Kacheln, Gesicht des Tages und Rahmen der Tagesausgabe, an Pixeln der gebauten Seite bei
  * 360 und 1280 px, dunkel und hell. Alle Bilder sind einfarbig ersetzt, damit eine Lücke zwischen Bild, Verlauf und Rundung auffällt.
  * Je Kachel: Die vier Ecken zeigen den Grund daneben (rund), die unterste Zeile gehört ganz zur Kachel (der Verlauf reicht bis zur Kante), darunter liegt nichts.
+ * Ohne Banner (28.12.2026) liegt über dem leichten Cover der großen Kachel ein scharfes: Dafür werden die News-Dateien im Browser umgeschrieben und beide Stände
+ * gemessen, mit beiden Bildern und nur mit dem leichten (das scharfe scheitert), an der Mitte und unter dem Cover.
  * Aufruf: `node tools/news-ecken-messen.mjs [--kaputt]` nach dem Bau; `--kaputt` macht die Kacheln absichtlich falsch und muss rot enden.
  */
 import { chromium } from 'playwright'
@@ -36,9 +38,35 @@ const arten = (breite) => [
   { name: 'Tagesausgabe', selektor: '[data-ausgabe]', rand: true },
 ]
 
-/** Die gelesenen Punkte einer Kachel: vier Ecken, je der Grund daneben, dann die Mitte der Unterkante von innen nach außen. */
-export function punkte({ x, y, w, h }) {
-  const [l, r, o, u, m] = [Math.round(x), Math.round(x + w) - 1, Math.round(y), Math.round(y + h) - 1, Math.round(x + w / 2)]
+/** Die News-Dateien, aus denen die große Kachel ihr Bild nimmt. */
+const NEWS_DATEI = /^\/data\/news(-kopf|-rest)?\.json$/
+/** Nur TMDB hat die leichte und die scharfe Stufe; das Bild selbst ersetzt `BILD`. */
+const COVER = 'https://image.tmdb.org/t/p/w342/messung.jpg'
+/** Breiter wird das Cover nicht (`max-w-[55%]`); alles darüber ist ein Banner. */
+const COVER_ANTEIL = 0.56
+export const OHNE_BANNER = [
+  { name: 'große Kachel', selektor: '[data-aufmacher]' },
+  { name: 'große Kachel unter dem Cover', selektor: '[data-aufmacher]', spalte: 0.75 },
+]
+export const STAENDE = [{ name: 'beide Bilder', bilder: 2 }, { name: 'nur leichtes Bild', bilder: 1 }]
+
+/** Der Inhalt einer News-Datei an einem Tag ohne Banner: jede Meldung nur mit Cover. */
+export function ohneBanner(daten) {
+  const um = ({ banner: _, ...e }) => ({ ...e, cover: COVER })
+  return Array.isArray(daten) ? daten.map(um) : { ...daten, news: daten.news.map(um) }
+}
+
+/** Fehlertexte, wenn die große Kachel nicht in dem Stand ist, der gemessen werden soll; sonst bliebe der Fall still ungemessen. */
+export function zustandFehler(name, bilder, soll) {
+  const da = bilder.filter((b) => b.sichtbar)
+  const fehler = da.length === soll ? [] : [`${name}: ${da.length} statt ${soll} Bilder in der großen Kachel zu sehen`]
+  if (da.some((b) => b.anteil > COVER_ANTEIL)) fehler.push(`${name}: ein Bild füllt die große Kachel (Banner statt Cover)`)
+  return fehler
+}
+
+/** Die gelesenen Punkte einer Kachel: vier Ecken, je der Grund daneben, dann die Unterkante (bei `spalte` der Breite) von innen nach außen. */
+export function punkte({ x, y, w, h }, spalte = 0.5) {
+  const [l, r, o, u, m] = [Math.round(x), Math.round(x + w) - 1, Math.round(y), Math.round(y + h) - 1, Math.round(x + w * spalte)]
   return [[l, o], [l - 2, o - 2], [r, o], [r + 2, o - 2], [l, u], [l - 2, u + 2], [r, u], [r + 2, u + 2], [m, u - 3], [m, u], [m, u + 1], [m, u + 3]]
 }
 
@@ -56,10 +84,11 @@ export function kantenFehler(farben, rand = false) {
 }
 
 /** Ergebnis einer Breite und eines Themas; eine Art ohne Kachel ist ein Fehler, sonst bliebe sie still ungemessen. */
-export function ergebnis(name, gemessen) {
-  const fehler = gemessen.flatMap(({ art, kacheln }) =>
+export function ergebnis(name, gemessen, vorab = []) {
+  const kanten = gemessen.flatMap(({ art, kacheln }) =>
     kacheln.length ? kacheln.flatMap((farben, i) => kantenFehler(farben, art.rand).map((f) => `${name} ${art.name} ${i + 1}: ${f}`)) : [`${name} ${art.name}: keine gefunden, nichts gemessen`],
   )
+  const fehler = [...vorab, ...kanten]
   const zahlen = gemessen.map(({ art, kacheln }) => `${kacheln.length}x ${art.name}`).join(', ')
   return { fehler, zeile: `News-Kanten ${name}: ${zahlen}, ${fehler.length} Fehler` }
 }
@@ -73,7 +102,38 @@ async function antworte(route) {
   return route.fulfill({ status: 200, contentType: TYPEN[path.extname(datei)] ?? 'application/octet-stream', body: await readFile(datei) })
 }
 
-/** Läuft im Browser: liest Pixel aus dem Bild der ganzen Seite. */
+async function antworteOhneBanner(route) {
+  const url = new URL(route.request().url())
+  if (url.hostname !== 'ak.test' || !NEWS_DATEI.test(url.pathname)) return antworte(route)
+  const daten = JSON.parse(await readFile(dateiFuer(DIST, url.pathname), 'utf8'))
+  return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ohneBanner(daten)) })
+}
+
+/** Läuft im Browser: die Bilder der großen Kachel, ob zu sehen und wie breit gegen die Kachel. */
+function leseBilder() {
+  return [...document.querySelectorAll('[data-aufmacher] img')].map((b) => ({
+    sichtbar: b.checkVisibility() && b.naturalWidth > 0,
+    anteil: b.getBoundingClientRect().width / b.closest('[data-aufmacher]').getBoundingClientRect().width,
+  }))
+}
+
+/** Läuft im Browser: ob das scharfe Bild über dem leichten liegt und beide geladen sind. Nicht `async`: Ein Versprechen zählte sofort als erfüllt. */
+function beideDa() {
+  const bilder = [...document.querySelectorAll('[data-aufmacher] img')]
+  return bilder.length === 2 && bilder.every((b) => b.complete && b.naturalWidth > 0)
+}
+
+/** Läuft im Browser: erst dekodiert ist ein Bild sicher im Bild der Seite. */
+async function dekodiere() {
+  await Promise.all([...document.querySelectorAll('[data-aufmacher] img')].filter((b) => b.complete && b.naturalWidth > 0).map((b) => b.decode()))
+}
+
+/** Läuft im Browser: das scharfe Bild kommt nicht an; die Seite selbst blendet es aus. */
+function scharfScheitert() {
+  document.querySelectorAll('[data-aufmacher] img')[1]?.dispatchEvent(new Event('error'))
+}
+
+/** Läuft im Browser: liest Pixel aus dem Bild der Seite. */
 async function lesePixel({ png, stellen }) {
   const bild = new Image()
   bild.src = `data:image/png;base64,${png}`
@@ -95,25 +155,56 @@ async function rolleDurch() {
   await Promise.all([...document.images].filter((b) => b.complete && b.naturalWidth > 0).map((b) => b.decode()))
 }
 
-async function messe(browser, breite, thema, kaputt) {
-  const seite = await browser.newPage({ viewport: { width: breite, height: 800 }, colorScheme: thema === 'dunkel' ? 'dark' : 'light', reducedMotion: 'reduce' })
-  await seite.route('**/*', antworte)
-  await seite.goto('http://ak.test/#/news', { waitUntil: 'networkidle' })
-  await seite.locator('[data-ausgabe]').first().waitFor({ state: 'visible', timeout: 20_000 })
-  await seite.evaluate(rolleDurch)
-  if (kaputt) await seite.addStyleTag({ content: KAPUTT })
+/** Die News-Seite in einer Breite und einem Thema, alle Anfragen beantwortet `antwort`. */
+async function oeffne(browser, breite, thema, antwort) {
+  const seite = await browser.newPage({ viewport: { width: breite, height: 900 }, colorScheme: thema === 'dunkel' ? 'dark' : 'light', reducedMotion: 'reduce' })
+  await seite.route('**/*', antwort)
+  await seite.goto('http://ak.test/#/news')
+  return seite
+}
+
+/** Nimmt ein Bild der Seite auf und liest je Art die Farben ihrer Kacheln. */
+async function lies(seite, liste, fullPage) {
   await seite.evaluate(setzeSichtbarkeitSchwebender, 'hidden')
+  const png = (await seite.screenshot({ fullPage, animations: 'disabled' })).toString('base64')
   const gemessen = []
-  const png = (await seite.screenshot({ fullPage: true, animations: 'disabled' })).toString('base64')
-  for (const art of arten(breite)) {
-    const rechtecke = await seite.locator(art.selektor).evaluateAll((liste, n) => liste.slice(0, n).map((el) => {
+  for (const art of liste) {
+    const rechtecke = await seite.locator(art.selektor).evaluateAll((treffer, n) => treffer.slice(0, n).map((el) => {
       const r = el.getBoundingClientRect()
       return { x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height }
     }), JE_ART)
-    gemessen.push({ art, kacheln: await seite.evaluate(lesePixel, { png, stellen: rechtecke.map(punkte) }) })
+    gemessen.push({ art, kacheln: await seite.evaluate(lesePixel, { png, stellen: rechtecke.map((r) => punkte(r, art.spalte)) }) })
   }
+  return gemessen
+}
+
+async function messe(browser, breite, thema, kaputt) {
+  const seite = await oeffne(browser, breite, thema, antworte)
+  await seite.waitForLoadState('networkidle')
+  await seite.locator('[data-ausgabe]').first().waitFor({ state: 'visible', timeout: 20_000 })
+  await seite.evaluate(rolleDurch)
+  if (kaputt) await seite.addStyleTag({ content: KAPUTT })
+  const gemessen = await lies(seite, arten(breite), true)
   await seite.close()
   return ergebnis(`${breite} px ${thema}`, gemessen)
+}
+
+/** Die große Kachel ohne Banner, erst mit beiden Bildern, dann nur mit dem leichten; ohne Rollen, sie steht oben. */
+async function messeOhneBanner(browser, breite, thema, kaputt) {
+  const seite = await oeffne(browser, breite, thema, antworteOhneBanner)
+  /* Kommt das zweite Bild nicht, meldet `zustandFehler` es rot. */
+  await seite.waitForFunction(beideDa, null, { timeout: 20_000 }).catch((e) => console.error(`  ${breite} px ${thema}: zweites Bild nicht da (${e.message.split('\n')[0]})`))
+  await seite.evaluate(dekodiere)
+  if (kaputt) await seite.addStyleTag({ content: KAPUTT })
+  const ergebnisse = []
+  for (const stand of STAENDE) {
+    const name = `${breite} px ${thema}, ohne Banner, ${stand.name}`
+    if (stand.bilder === 1) await seite.evaluate(scharfScheitert)
+    const vorab = zustandFehler(name, await seite.evaluate(leseBilder), stand.bilder)
+    ergebnisse.push(ergebnis(name, await lies(seite, OHNE_BANNER, false), vorab))
+  }
+  await seite.close()
+  return ergebnisse
 }
 
 async function main() {
@@ -123,9 +214,13 @@ async function main() {
   try {
     for (const breite of BREITEN) {
       for (const thema of ['dunkel', 'hell']) {
-        const e = await messe(browser, breite, thema, process.argv.includes('--kaputt'))
-        console.log(e.zeile)
-        fehler.push(...e.fehler)
+        const kaputt = process.argv.includes('--kaputt')
+        /* Gleichzeitig: Die zweite Seite kostet so kaum Laufzeit. */
+        const [gebaut, ohne] = await Promise.all([messe(browser, breite, thema, kaputt), messeOhneBanner(browser, breite, thema, kaputt)])
+        for (const e of [gebaut, ...ohne]) {
+          console.log(e.zeile)
+          fehler.push(...e.fehler)
+        }
       }
     }
   } finally {

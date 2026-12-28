@@ -95,13 +95,22 @@ globalThis.akPrimeEndeDaten = (ende) => ({
   gruppen: globalThis.akPrimeEndeGruppen((ende.uebersprungen ?? []).map(globalThis.akPrimeHandEintrag)),
 })
 
-/* „selbst prüfen“ nennt nur, was ein Mensch nachsehen kann: Eine in der Region gesperrte Seite bleibt offen, zu prüfen ist nichts. */
+/*
+  „selbst prüfen“ nennt nur, was ein Mensch tun kann. Ruhig und eingeklappt, mit Zahl und Link, steht: was schon gemeldet ist und auf den
+  Datenbau wartet, eine in der Region gesperrte Seite und eine Staffel ohne Folgen (Amazon führt dort nichts; keine Meldung als „kein
+  Deutsch“ oder toter Link, der nächste Durchgang sieht wieder nach). Fehlen nur einzelne Folgen (Zusatz „von n fehlen …“), bleibt es Handarbeit.
+*/
+const OHNE_FOLGEN = /führt bei Amazon keine Folgen$/
 globalThis.akPrimeEndeGruppen = (eintraege) => {
-  const gesperrt = (e) => /in dieser Region gesperrt$/.test(e.grund ?? '')
-  return [
-    { art: 'pruefen', eintraege: eintraege.filter((e) => !gesperrt(e)) },
-    { art: 'uebersprungen', eintraege: eintraege.filter(gesperrt) },
-  ]
+  const art = (grund) => {
+    if (/^schon gemeldet/.test(grund)) return 'wartet'
+    return OHNE_FOLGEN.test(grund) || /in dieser Region gesperrt$/.test(grund) ? 'zurueck' : 'pruefen'
+  }
+  const kurz = (e) => (OHNE_FOLGEN.test(e.grund ?? '') ? { ...e, grund: 'Amazon zeigt hier keine Folgen, nichts zu melden' } : e)
+  return ['pruefen', 'wartet', 'zurueck'].map((a) => ({
+    art: a,
+    eintraege: eintraege.filter((e) => art(e.grund ?? '') === a).map(kurz),
+  }))
 }
 
 /*

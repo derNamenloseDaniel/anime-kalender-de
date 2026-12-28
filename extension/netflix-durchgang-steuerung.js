@@ -20,6 +20,8 @@ globalThis.akNetflixEndeDaten = (ende, zurueck, titelFuer) => {
   /* Der Erinnern-Knopf ist eine Auskunft (angekündigt), kein offener Fall: zurückgestellt wie in `akNetflixEnde`. */
   const erinnern = (e) => /^Erinnern-Knopf/.test(String(e.grund))
   const beantwortet = (e) => !erinnern(e) && globalThis.akNetflixIstAuskunft(e.grund)
+  /* Gemessen und gemeldet, nur die Prüfliste führt den Titel noch: eigene ruhige Gruppe. */
+  const wartet = (e) => /^schon gemessen/.test(String(e.grund))
   return {
     fertig: ende.grund === 'kein offener Auftrag mehr' || Boolean(bremse),
     grund: ende.grund,
@@ -37,7 +39,8 @@ globalThis.akNetflixEndeDaten = (ende, zurueck, titelFuer) => {
     gruppen: [
       { art: 'uebersprungen', eintraege: titel.filter((e) => !erinnern(e) && !beantwortet(e)) },
       { art: 'zurueck', eintraege: titel.filter(erinnern) },
-      { art: 'gemeldet', eintraege: titel.filter(beantwortet) },
+      { art: 'wartet', eintraege: titel.filter(wartet).map((e) => ({ ...e, grund: 'schon gemeldet, wird noch zugeordnet' })) },
+      { art: 'gemeldet', eintraege: titel.filter((e) => beantwortet(e) && !wartet(e)) },
     ],
   }
 }

@@ -287,7 +287,7 @@ const KENNUNGEN_JE_ANBIETER: [string, string[]][] = [
 function weiterleitungsZiel(url: string): string | undefined {
   if (!/^https?:\/\/(?:[\w-]+\.)*tradedoubler\.com\/click\?/i.test(url)) return undefined
   try {
-    return /url\((https?:\/\/\S+)\)=?$/.exec(decodeURIComponent(url.slice(url.indexOf('?') + 1)))?.[1]
+    return /url\((https?:\/\/\S+)\)=?$/.exec(decodeURIComponent(url))?.[1]
   } catch {
     return undefined
   }

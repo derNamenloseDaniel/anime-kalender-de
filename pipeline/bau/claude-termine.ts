@@ -103,10 +103,18 @@ function mitUeberholtenBelegen(bleibt: Release, lesung: Release): Release {
 /**
  * Der letzte Disc-Schritt von Phase 08: automatische Disc-Termine bekommen die Produktseite ihres Artikels; wer keine hat und neu ist, wird zurückgehalten
  * (`autoDiscsOhneKaufwegZurueckhalten`) und steht mit Grund in `nicht-zugeordnet.json`. Danach reicht ein Handeintrag mit `buyUrl`.
+ * Wird der Ersatz zurückgehalten, für den `claudeDiscDoppelteEntfernen` eine bekannte Lesung gestrichen hat (`entfallen`), kommt die Lesung zurück:
+ * ein neuer Artikel nimmt keinen ausgelieferten Termin mit.
  */
-export function discsOhneKaufweg(releases: Release[], lies: typeof readJson = readJson, index: DiscIndex = discIndexLaden()): NichtZugeordnet[] {
+export function discsOhneKaufweg(releases: Release[], lies: typeof readJson = readJson, index: DiscIndex = discIndexLaden(), entfallen: readonly Release[] = []): NichtZugeordnet[] {
   const { vorschlaege } = lies<Bestand>('data/proposals/anime2you-extraktion.json', { gelesen: {}, vorschlaege: [] })
-  const zurueck = autoDiscsOhneKaufwegZurueckhalten(releases, vorschlaege, index, bekannteDiscSlugs(lies))
+  const bekannt = bekannteDiscSlugs(lies)
+  const zurueck = autoDiscsOhneKaufwegZurueckhalten(releases, vorschlaege, index, bekannt).filter((r) => {
+    const alt = entfallen.find((e) => bekannt.has(e.slug) && e.titleId === r.titleId && e.schedule.firstEpisodeDate === r.schedule.firstEpisodeDate)
+    if (!alt) return true
+    if (!releases.includes(alt)) releases.push(alt)
+    return false
+  })
   if (zurueck.length) warn(`${zurueck.length} neue Disc-Termine ohne Produktseite zurückgehalten (Handeintrag mit buyUrl nötig): ${zurueck.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
   return zurueck.map((r) => ({
     titel: r.name,
@@ -126,9 +134,9 @@ function discVerlageErgaenzen(releases: Release[], titles: ReadonlyMap<number, T
 }
 
 /** Phase 08 zum Schluss der Discs: erst der Verlag aus dem Artikel, dann das Zurückhalten ohne Kaufweg. */
-export function discsAbschliessen(releases: Release[], titles: ReadonlyMap<number, Title>, lies: typeof readJson = readJson, index?: DiscIndex): NichtZugeordnet[] {
-  discVerlageErgaenzen(releases, titles, lies)
-  return discsOhneKaufweg(releases, lies, index)
+export function discsAbschliessen(releases: Release[], titles: ReadonlyMap<number, Title>, lies: typeof readJson = readJson, index?: DiscIndex, entfallen: readonly Release[] = []): NichtZugeordnet[] {
+  discVerlageErgaenzen([...releases, ...entfallen], titles, lies)
+  return discsOhneKaufweg(releases, lies, index, entfallen)
 }
 
 /** Die Tageszeile des Leser-Schattens in `LESER_DATEI`; ein Fehler beim Schreiben stoppt den Bau nicht (er wird gemeldet), die Datei ist nur Messung. */

@@ -78,6 +78,20 @@ try {
   const ohne = releases.filter((r) => r.releaseType === 'disc' && r.schedule && !(r as { buyUrl?: string }).buyUrl)
   pruefe('ohne Kaufweg bleiben genau die Auto-Discs ohne ASIN (ohne Ausgabe, Suche)', ohne.map((r) => r.slug).join() === 'auto-ohne-ausgabe,auto-suche', ohne.map((r) => r.slug))
   pruefe('kein Kauflink ist eine Amazon-Suche', releases.every((r) => !/^(name|ean)$/.test(amazonLinkArt((r as { buyUrl?: string }).buyUrl) ?? '')), releases.map((r) => (r as { buyUrl?: string }).buyUrl))
+
+  /* N184: Ein neuer Artikel zum selben Tag verdrängt die ausgelieferte Lesung und wird selbst zurückgehalten (AoT „The Last Attack“, 05.03.2027). */
+  console.log('\nVerdrängte Lesung (claudeDiscDoppelteEntfernen → discsAbschliessen):')
+  const { claudeDiscDoppelteEntfernen, discsAbschliessen } = await import('./bau/claude-termine.ts')
+  const paar = (nr: number) => [rel(`auto-a2y-90060${nr}-disc-${TAG}`, 900600 + nr), rel(`auto-90060${nr}-disc`, 900600 + nr)]
+  const liste = [1, 2, 3, 4].flatMap(paar)
+  const entfallen = claudeDiscDoppelteEntfernen(liste as never)
+  // 1 und 2 waren bekannt ausgeliefert, 3 und 4 sind neu.
+  const bekannt = Object.fromEntries([1, 2].map((nr) => [`auto-a2y-90060${nr}-disc-${TAG}`, 'bekannt']))
+  const lies = ((pfad: string, vorgabe: unknown) => (pfad === 'tools/disc-ohne-produktseite-offen.json' ? bekannt : vorgabe)) as never
+  const gemeldet = discsAbschliessen(liste as never, new Map(), lies, undefined, entfallen)
+  const slugs = liste.map((r) => r.slug).sort()
+  pruefe('bekannte Lesungen kommen zurück, neue bleiben zurückgehalten', slugs.join() === [1, 2].map((nr) => `auto-a2y-90060${nr}-disc-${TAG}`).join(), slugs)
+  pruefe('gemeldet werden nur die beiden neuen', gemeldet.map((g) => g.titel).sort().join() === 'auto-900603-disc,auto-900604-disc', gemeldet.map((g) => g.titel))
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

@@ -83,7 +83,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   juengereMeldungImBau(releases, rohVorschlaege.proposals ?? [])
   const claudeDoppelt = claudeDiscDoppelteEntfernen(releases)
   if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
-  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
+  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles, undefined, undefined, claudeDoppelt), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   stelleGeschaetzteDoppelstartsEin(releases)
   if (ausMeldungen.length)
     log(

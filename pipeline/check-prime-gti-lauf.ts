@@ -188,6 +188,25 @@ function pruefeNachher(): void {
   assert.deepEqual(zielFilme(), [FILM.streit, FILM.offen, GETEILT.gti].map(auftrag), '… und aus dem Prüfstand; die geteilte Ausgabe bleibt offen')
 }
 
+/** Der Lader liest Tabelle und JustWatch aus der Wurzel; ohne Tabelle warnt er, statt still nichts zu finden. */
+async function pruefeLader(): Promise<void> {
+  process.env.AK_ROOT = wurzel
+  const { ladeGtiLage, titelUeberGti } = await import('./lib/prime-gti-titel.ts')
+  const titel = [{ id: -SERIE }, { id: ANIME.id, streams: [{ platform: 'primevideo', url: detail(ANIME.weg) }] }]
+  const finde = (url: string): unknown => titelUeberGti({ url, deutsch: false }, ladeGtiLage({ titel, belege: [], fuerRohfolgen: true }))
+  assert.deepEqual([finde(auftrag(SERIE)), finde(ZWEITE)], [{ art: 'titel', id: -SERIE }, { art: 'titel', id: ANIME.id }])
+  const warnungen: string[] = []
+  const zuvor = console.warn
+  console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
+  try {
+    inDaten('amazon-gti-belegt.json', {})
+    assert.deepEqual(finde(ZWEITE), { art: 'keiner' })
+  } finally {
+    console.warn = zuvor
+  }
+  assert.match(warnungen.join(), /amazon-gti-belegt\.json fehlt oder ist leer/)
+}
+
 try {
   kulisse()
   await baue()
@@ -199,6 +218,7 @@ try {
   await baue()
   await liste()
   pruefeNachher()
+  await pruefeLader()
   console.log('✓ prime-gti-lauf: umgeleitete Meldungen finden Film, Serie und Anime, werden abgehakt und verlassen die Prüfliste')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

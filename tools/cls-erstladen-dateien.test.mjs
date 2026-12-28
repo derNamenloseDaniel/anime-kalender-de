@@ -22,6 +22,13 @@ assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, dateienFuer(r.route, '/gib
     mkdirSync(path.join(geteilt, 'data'))
     writeFileSync(path.join(geteilt, 'data/woche-rest.json'), '{}')
     assert.deepEqual(['#/woche', '#/monat', '#/news'].map((r) => dateienFuer(r, geteilt).includes('woche-rest.json')), [true, false, false])
+    // Ab dem Montag nach dem Bau (Berliner Zeit) lädt die Woche das andere Dateipaar: Die Messung wartet auf dessen Rest, und nur, wenn es ihn gibt
+    writeFileSync(path.join(geteilt, 'data/woche-start-naechste.json'), JSON.stringify({ von: '2026-12-28' }))
+    const rest = (uhr) => dateienFuer('#/woche', geteilt, Date.parse(uhr)).filter((d) => d.startsWith('woche-'))
+    assert.deepEqual([rest('2026-12-27T22:59:00Z'), rest('2026-12-27T23:00:00Z')], [['woche-rest.json'], []])
+    writeFileSync(path.join(geteilt, 'data/woche-rest-naechste.json'), '{}')
+    assert.deepEqual([rest('2026-12-27T22:59:00Z'), rest('2026-12-27T23:00:00Z')], [['woche-rest.json'], ['woche-rest-naechste.json']])
+    assert.deepEqual(dateienFuer('#/monat', geteilt, Date.parse('2026-12-28T12:00:00Z')), DATEIEN_JE_ROUTE['#/monat'])
   } finally {
     rmSync(geteilt, { recursive: true, force: true })
   }

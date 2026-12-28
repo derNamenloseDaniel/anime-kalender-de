@@ -49,7 +49,7 @@ import { ladeAkVon, umleitungen, type AkVon, type KennungsZeile } from './lib/au
 import { body, head } from './lib/termin-seite.ts'
 import { fuerBesucher } from '../shared/nur-deutsch.ts'
 import { schreibeAnsichtSeiten } from './lib/ansicht-seiten.ts'
-import { schreibeDatenbankRohbau } from './lib/datenbank-rohbau.ts'
+import { schreibeRohbauten } from './lib/rohbauten.ts'
 import { ladeTitelStartBauer, titelStartElement, titelStartMarke } from './lib/titel-start-seite.ts'
 import { ohneReiterListen } from '../tools/vite-vorladen.ts'
 
@@ -127,8 +127,8 @@ async function main(): Promise<void> {
   schreibeUebersicht(releases, titleById, belegteTermine(releases, volleTitel), today, before, after, ROOT_TAG, adresseVon)
   /* Reiter mit eigener Vorschau (`/verpasst/`, `/news/` …): je Reiter ein eigenes Bild (`og/ansicht-<Reiter>.jpg`), Text ohne Nutzerdaten. */
   log(`Reiter-Seiten: ${schreibeAnsichtSeiten(DIST, before, after, SITE, today).join(', ')}`)
-  /* Die ersten Karten der Datenbank schon im HTML: Am Handy stehen sie, bevor das Start-Bündel da ist. */
-  log(`Rohbau der Datenbank: ${await schreibeDatenbankRohbau(DIST, today)}`)
+  /* Die erste Bildschirmseite schon im HTML: Am Handy steht sie, bevor das Start-Bündel da ist. */
+  log(`Rohbauten: ${(await schreibeRohbauten(DIST, today)).join(', ')}`)
   /* Zuerst die Titelseiten samt Verzeichnis: Die Startseite verlinkt dessen Buchstaben. */
   const buchstaben = schreibeAlleTitelSeiten(akVon, kennungsZeilen, { before, after, rootTag: ROOT_TAG, today, synopses, jeTitel, standardKennung, masse: ladeVorschauMasse() })
   const startVorlage = startseiteFuerTag(template, SITE, releases, volleTitel, today, DIST)

@@ -75,8 +75,8 @@
   "tests": ["npx tsx pipeline/check-fsk-tmdb-geteilt.ts"]
  },
  {
-  "name": "shared/empfehlung-pool.ts:123 abgeleiteter Wert wird empfohlen",
-  "aenderungen": [{ "datei": "shared/empfehlung-pool.ts", "suche": " || t.fskQuelle === 'tmdb-geteilt'", "ersetze": "", "zeile": 123 }],
+  "name": "shared/empfehlung-pool.ts:125 abgeleiteter Wert wird empfohlen",
+  "aenderungen": [{ "datei": "shared/empfehlung-pool.ts", "suche": " || t.fskQuelle === 'tmdb-geteilt'", "ersetze": "", "zeile": 125 }],
   "tests": ["npx tsx pipeline/check-fsk-franchise.ts"]
  },
  {

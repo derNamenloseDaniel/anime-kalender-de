@@ -381,6 +381,7 @@ pipeline/check-empfehlung-pool-reihe.ts
 pipeline/check-empfehlung-reise-speicher.ts
 pipeline/check-empfehlung-sichtbar.ts
 pipeline/check-empfehlung-speicher.ts
+pipeline/check-empfehlung-staffelhinweis.ts
 pipeline/check-empfehlung-view-fremder-pool.ts
 pipeline/check-empfehlung.ts
 pipeline/check-episodentitel.ts
@@ -1115,6 +1116,7 @@ pipeline/check-zweite-quelle.ts
 pipeline/check-verpasst-ankuendigung.ts
 pipeline/check-verpasst-beobachtet.ts
 pipeline/check-verpasst-katalog.ts
+pipeline/check-verpasst-katalogtermin.ts
 pipeline/check-verpasst-verdrahtung.ts
 pipeline/check-verteile-folgentitel.ts
 pipeline/check-verweis-grund-region.ts
@@ -1317,6 +1319,7 @@ pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-datenbank-paket.ts
 pipeline/check-datenbank-rohbau.ts
+pipeline/check-news-rohbau.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts

@@ -1,6 +1,7 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useContext, useRef, useState } from 'react'
 import type { DataMeta } from '@shared/types.ts'
 import { activeFilterCount, EMPTY_FILTERS, type FilterState } from '../../lib/filters.ts'
+import { HerkunftZaehlungContext } from '../../lib/herkunft-zaehlung.ts'
 import type { DbSort } from '../../lib/router.ts'
 import { DbSortWahl, DbZaehlzeile } from '../db-bedienung.tsx'
 import { DbKopfzeile, DbSchalter } from '../db-kopfzeile.tsx'
@@ -63,12 +64,25 @@ export function DbKopfbereich(p: DbKopfProps) {
   )
 }
 
+/**
+ * Ob die Zahlen an den Chips noch warten: Kommen sie, während das Fenster schon offen steht (geöffnet, bevor die ganze Liste da war), werden die Chips breiter, brechen um
+ * und rutschen unter dem Finger weg (CLS 0,17). Sie folgen mit der nächsten Wahl oder beim nächsten Öffnen.
+ */
+function useZahlenWarten(offen: boolean, da: boolean, filters: FilterState): boolean {
+  const ohneSeit = useRef<FilterState>(undefined)
+  if (!offen) ohneSeit.current = undefined
+  else if (!da) ohneSeit.current ??= filters
+  return ohneSeit.current === filters
+}
+
 function DbWerkzeug(p: DbKopfProps) {
   const { t } = useLang()
   const [offen, setOffen] = useState(false)
   const pille = useRef<HTMLButtonElement>(null)
   const zu = useCallback(() => setOffen(false), [])
   const anzahl = activeFilterCount(p.filters)
+  const warten = useZahlenWarten(offen, p.kern !== undefined, p.filters)
+  const herkunft = useContext(HerkunftZaehlungContext)
   return (
     <>
       <Werkzeugleiste>
@@ -79,9 +93,11 @@ function DbWerkzeug(p: DbKopfProps) {
         <DbSortWahl sort={p.sort} onChange={p.onSortChange} suche={!!p.suche.trim()} kompakt />
       </Werkzeugleiste>
       <FilterPopover offen={offen} schliessen={zu} ausloeser={pille} label={t('filter.button')}>
-        <FilterZaehlungsrahmen kern={p.kern}>
-          <DbFilterFeldLazy meta={p.meta} filters={p.filters} onChange={p.onFiltersChange} showConfidence favoriteCount={p.favoriteCount} />
-        </FilterZaehlungsrahmen>
+        <HerkunftZaehlungContext.Provider value={warten ? undefined : herkunft}>
+          <FilterZaehlungsrahmen kern={warten ? undefined : p.kern}>
+            <DbFilterFeldLazy meta={p.meta} filters={p.filters} onChange={p.onFiltersChange} showConfidence favoriteCount={p.favoriteCount} />
+          </FilterZaehlungsrahmen>
+        </HerkunftZaehlungContext.Provider>
         <FilterFuss gefiltert={anzahl > 0} zuruecksetzen={() => p.onFiltersChange({ ...EMPTY_FILTERS, search: p.filters.search })} fertig={zu} />
       </FilterPopover>
     </>

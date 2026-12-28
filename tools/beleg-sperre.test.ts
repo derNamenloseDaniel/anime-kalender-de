@@ -73,6 +73,9 @@ const meta = {} as DataMeta
 vermerkeQuarantaene(meta, zurueck)
 assert.equal(meta.quarantaene, undefined)
 assert.deepEqual(meta.belegeZurueckgestellt?.map((e) => `${e.titleId}@${e.beleg}`), [`900031@${SEITE}`, `900033@${SEITE}`])
+const ohne = {} as DataMeta
+vermerkeQuarantaene(ohne, [], [])
+assert.deepEqual(ohne, {}, 'ohne Sperre entsteht kein Feld')
 writeFileSync(pfad('public', 'data', 'meta.json'), JSON.stringify(meta))
 
 const gruen = lauf([tsx, pruefung])

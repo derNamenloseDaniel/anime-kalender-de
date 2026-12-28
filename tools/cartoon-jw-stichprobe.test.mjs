@@ -100,6 +100,20 @@ const gleicheAdresse = [0, 1, 2].map((i) => ({ id: -i, plattform: 'netflix', url
 assert.equal(sollAusPool(gleicheAdresse)['jw-deutsch'], 1, 'Pool zählt Adressen, nicht Titel')
 assert.throws(() => pruefeInvarianten(kleineWahl.slice(1), 'Verlust', sollKlein), /genau/, 'ein verlorener Eintrag fällt auf')
 
+/* Ein Cartoon mit zwei Prime-Adressen (28.12.2026, Bestandsbau rot): der Weg kommt einmal in die Auswahl, das Soll zählt ihn einmal. */
+const zweiAdressen = kandidaten(
+  [{ id: -7003, titleEn: 'C', streams: [7003, 7004].map((i) => ({ platform: 'primevideo', url: ADRESSE.primevideo(i) })) }],
+  { '-7003': { angebote: [{ anbieter: 'Amazon Prime Video', art: 'FLATRATE', audio: ['de'] }] } },
+)
+assert.equal(zweiAdressen.length, 2, 'beide Adressen sind Kandidaten')
+assert.equal(waehleStichprobe(zweiAdressen).length, 1, 'zwei Adressen eines Titels bei einem Anbieter sind ein Weg')
+assert.deepEqual(sollAusPool(zweiAdressen), { 'jw-deutsch': 1, 'jw-ohne-deutsch': 0 }, 'das Soll zählt den Weg einmal')
+pruefeInvarianten(waehleStichprobe(zweiAdressen), 'zwei Adressen, ein Weg', sollAusPool(zweiAdressen))
+/* Derselbe Titel bei zwei Anbietern bleiben zwei Wege. */
+const zweiAnbieter = kandidaten([{ id: -7005, titleEn: 'D', streams: ['primevideo', 'netflix'].map((platform) => ({ platform, url: ADRESSE[platform](7005) })) }], {})
+assert.equal(waehleStichprobe(zweiAnbieter).length, 2, 'zwei Anbieter sind zwei Wege')
+assert.equal(sollAusPool(zweiAnbieter)['jw-ohne-deutsch'], 2, 'das Soll zählt je Anbieter')
+
 /* Neuer Titel mit hohem Schlüssel mischt die übrigen nicht um. */
 const spaeter = waehleStichprobe(kandidaten([...cartoons, { id: -9100, titleEn: 'Neu', streams: [{ platform: 'netflix', url: ADRESSE.netflix(9100) }] }], { ...jw, '-9100': { angebote: [] } }))
 assert.ok(wahl.filter((e) => spaeter.some((s) => s.id === e.id && s.plattform === e.plattform)).length >= 99, 'ein neuer Titel verdrängt höchstens einen')

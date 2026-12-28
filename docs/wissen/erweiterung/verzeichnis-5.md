@@ -36,3 +36,4 @@ Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr 
 - [Westliche Filme auf den Prüflisten (27.12.2026)](westliche-filme-auf-den-prueflisten-27-12-2026.md)
 - [Netflix: Film, den nur der Stand des Workers kennt (28.12.2026)](netflix-film-nur-aus-dem-stand-28-12-2026.md)
 - [Prime: Die Meldung findet ihren Titel über die gti ihrer Seite (28.12.2026)](prime-meldung-ueber-die-gti-ihrer-seite-28-12-2026.md)
+- [Endkasten gelb nur bei Handarbeit (28.12.2026)](endkasten-gelb-nur-mit-handarbeit-28-12-2026.md)

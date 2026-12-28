@@ -38,7 +38,7 @@ import { archivLuecken, verbinde, zurueckgestellt, type Auftrag, type WegListe, 
 import { discFaellig, discTitelMitTermin } from './lib/disc-termin-frische.ts'
 import { discNachlese } from './lib/disc-nachlese.ts'
 import { ohneAbrufAndererSeite } from './lib/anisearch-hand.ts'
-import { geltendeSeiten } from './lib/anisearch-verworfen.ts'
+import { geltendeSeiten, mitHandAbrufen } from './lib/anisearch-verworfen.ts'
 import { todayIso } from '../shared/time.ts'
 import { nachFehlern } from './lib/anisearch-sperre.ts'
 import { decode, extractDescription } from './lib/anisearch-handlung.ts'
@@ -674,11 +674,12 @@ async function main(): Promise<void> {
 
   // Vorrang: Archivlücken des Hauptbestands, dann Auffrischung und Neues der ID-Brücke, mit --katalog zuletzt die Lücken des Katalogs.
   const discTitel = discTitelMitTermin(readJson('data/disc-ausgaben.json', {}), todayIso())
-  const bisher = baueWarteschlange({ ids: bruecke, titles, releases, cache: eigene(), force: FORCE, limit: LIMIT, veraltet, discFaellig: discFaellig(discTitel, todayIso()) })
+  const auffrischen = mitHandAbrufen(bruecke, cache)
+  const bisher = baueWarteschlange({ ids: auffrischen, titles, releases, cache: eigene(), force: FORCE, limit: LIMIT, veraltet, discFaellig: discFaellig(discTitel, todayIso()) })
   const queue = verbinde(
     vorher.haupt,
     discNachlese(discTitel, eigene(), bruecke).auftraege,
-    bisher.map((t) => ({ asId: bruecke[t.id]!, titelIds: [t.id] })),
+    bisher.map((t) => ({ asId: auffrischen[t.id]!, titelIds: [t.id] })),
     args.includes('--katalog') ? vorher.katalog : [],
   )
     .filter((a) => !zurueckgestellt(weg, a.asId, Date.now()))

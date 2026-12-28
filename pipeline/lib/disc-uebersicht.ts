@@ -7,6 +7,7 @@
  * `pipeline/check-disc-uebersicht.ts`.
  */
 import { istKalenderTag } from './kalender-tag.ts'
+import { ersteProduktseite } from './anime2you-disc-kauf.ts'
 
 export interface DiscZeile {
   /** ISO-Tag. */
@@ -18,6 +19,8 @@ export interface DiscZeile {
   format: string
   medium: string
   edition: string
+  /** Produktseite aus den Shop-Knöpfen der Zeile, ohne Partner-Kennung (`disc-aus-uebersicht.ts`). */
+  kauf?: string
 }
 
 /** Adresse einer Monatsübersicht. */
@@ -49,7 +52,8 @@ export function leseDiscUebersicht(html: string): DiscZeile[] {
       const attr = (n: string) => new RegExp(`data-disc-${n}="([^"]*)"`).exec(zeile)?.[1] ?? ''
       const titel = /<span class="disc-title-row__title">([\s\S]*?)<\/span>/.exec(zeile)?.[1]
       if (!titel) continue
-      zeilen.push({ datum, titel: klartext(titel), label: klartext(attr('label')), format: attr('format'), medium: klartext(attr('medium')), edition: klartext(attr('edition')) })
+      const kauf = ersteProduktseite(zeile)
+      zeilen.push({ datum, titel: klartext(titel), label: klartext(attr('label')), format: attr('format'), medium: klartext(attr('medium')), edition: klartext(attr('edition')), ...(kauf ? { kauf } : {}) })
     }
   }
   return zeilen

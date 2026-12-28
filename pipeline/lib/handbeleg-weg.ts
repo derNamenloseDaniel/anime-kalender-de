@@ -1,7 +1,7 @@
 import type { PlatformId, StreamLink, Title } from '../../shared/types.ts'
 import { adressKern, loadDubChecks, type DubCheck } from './dub-confirmed.ts'
 
-const schluessel = (titleId: number, platform: string, url: string | undefined) => `${titleId}|${platform}|${adressKern(url)}`
+export const schluessel = (titleId: number, platform: string, url: string | undefined) => `${titleId}|${platform}|${adressKern(url)}`
 
 /**
  * Die Wege, die ein Handbeleg „deutsch" mit Adresse trägt: Titel, Plattform und Adresse (`09-2` legt sie an, wo der Titel dort keinen hat).
@@ -44,10 +44,9 @@ export function nurVomHandbeleg(titel: Title, s: StreamLink): boolean {
  * Titel nur bei aniSearch tragen keine Wege, die der Name erraten hat (`Title.herkunft`); ein Handbeleg „deutsch" mit Adresse ist das Gegenteil von
  * geraten (Daniel hat die Seite gesehen) und bleibt, mit `herkunft: 'handbeleg'`. Ebenso bleibt ein Joyn-Weg, dessen Adresse JustWatch nennt
  * (`jwJoyn`, dann `herkunft: 'justwatch'`: kein Beginn belegt, keine Meldung „neu“; JustWatch ordnet sie über die TMDB-Kennung zu, nie über den Namen): Happy Fish 2 und drei weitere Filme verloren ihn sonst. Alles
- * andere fällt weg. Verändert `streams`.
+ * andere fällt weg. Verändert `streams`. `belegt` ist die Menge aus `handbelegteWege`, einmal je Lauf gebildet, nicht je Titel.
  */
-export function behalteNurHandbelegteWege(titel: Title, checks: DubCheck[], jwJoyn: Map<string, Set<string>> = new Map()): void {
-  const belegt = handbelegteWege(checks)
+export function behalteNurHandbelegteWege(titel: Title, belegt: ReadonlySet<string>, jwJoyn: Map<string, Set<string>> = new Map()): void {
   const eigene = jwJoyn.get(String(titel.id))
   titel.streams = (titel.streams ?? []).flatMap<StreamLink>((s) => {
     if (belegt.has(schluessel(titel.id, s.platform, s.url))) return [{ ...s, herkunft: 'handbeleg' as const }]

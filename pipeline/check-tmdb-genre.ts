@@ -144,12 +144,12 @@ const tv = (extra: object): object => ({ tmdbId: 138183, kind: 'tv', fetchedAt: 
 function kreislaufGenreFehlt(nachholung: TmdbTitle): void {
   const voll = { 1: tv({ fetchedAt: alt }), 2: tv({ genreIds: [16], fetchedAt: alt }), 3: tv({ genreIds: [], fetchedAt: alt }), 4: tv({ genreIds: [16] }), 5: tv({}), 6: tv({ fetchedAt: alt }) }
   const cache: Record<string, object> = { ...voll }
-  pruefe('ohne genreIds und über der Wiedervorlagefrist ist fällig; mit Genre (auch leerer Liste), frisch gescheitert oder von Hand nicht', faelligIds(cache).join() === '1', faelligIds(cache))
+  pruefe('ohne genreIds und über der Wiedervorlagefrist ist fällig, von Hand wie gefunden; mit Genre (auch leerer Liste) oder frisch gescheitert nicht', faelligIds(cache).join() === '1,6', faelligIds(cache))
   pruefe('Nachsuche-Lauf (nur ohne Eintrag) holt sie nicht', faelligIds(cache, { ...opt, nurOhneEintrag: true }).join() === '', faelligIds(cache, { ...opt, nurOhneEintrag: true }))
   cache[1] = tv({})
-  pruefe('Kreislauf: lookup scheitert wieder (keine genreIds, frischer Abruf): keine Wiederholung vor der Frist', faelligIds(cache).join() === '', faelligIds(cache))
+  pruefe('Kreislauf: lookup scheitert wieder (keine genreIds, frischer Abruf): keine Wiederholung vor der Frist', faelligIds(cache).join() === '6', faelligIds(cache))
   cache[1] = { ...nachholung, fetchedAt: alt }
-  pruefe('Kreislauf: lookup trägt genreIds nach: nicht mehr fällig, auch nach der Frist', faelligIds(cache).join() === '', faelligIds(cache))
+  pruefe('Kreislauf: lookup trägt genreIds nach: nicht mehr fällig, auch nach der Frist', faelligIds(cache).join() === '6', faelligIds(cache))
   const fristen = { ...opt, grenze: '2000-01-01', grenzeFehlschlag: '2500-01-01' }
   const treffer = { 2: tv({ genreIds: [16], fetchedAt: alt }), 4: { kind: 'tv', fetchedAt: alt } }
   pruefe('Fehlschlag wartet kürzer als ein Treffer', faelligIds(treffer, fristen).join() === '1,3,5,4', faelligIds(treffer, fristen))

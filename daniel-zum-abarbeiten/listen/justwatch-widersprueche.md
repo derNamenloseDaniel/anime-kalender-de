@@ -7,7 +7,7 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 57 Wege, nur Hinweis: 1.
+Flagge „Deutsch“: 58 Wege, nur Hinweis: 1.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 23.
 
@@ -16,14 +16,14 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 161 | 0 | 0.0 % | Flagge |
+| primevideo | 162 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (795)
+### Kandidaten für neue Wege (794)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -463,7 +463,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Sakugan (108987) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.8887496c-42eb-406d-a2ed-2fcaccca1108 | nein |
 | Mutafukaz (100356) | Amazon Prime Video | amazon:amzn1.dv.gti.68e09a60-41d1-4e0a-b976-f85e89193c09 | ja |
 | The Magnificent Kotobuki (104253) | Amazon Prime Video | amazon:amzn1.dv.gti.beb99503-2bc2-cc37-6b5c-754dfa29a9d8 | ja |
-| Rascal Does Not Dream of a Dreaming Girl (104157) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.f0b9cb08-1c69-0163-d099-7dd0726e135c | nein |
 | Shikizakura (105119) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.dc808391-6da1-4564-82aa-bb9e4fc5e187 | ja |
 | The Relative Worlds (104562) | Amazon Prime Video | amazon:amzn1.dv.gti.0a286973-21b7-4d9b-afe0-c5e1f020d1d4 | ja |
 | Laidbackers (104721) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.6364cc70-74ea-4084-88ad-ab2953e1484b | nein |
@@ -514,7 +513,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Monster Girl Doctor (113286) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.7738eec0-dc61-49db-a6eb-03da87f75076 | nein |
 | Josie, der Tiger und die Fische (113596) | Crunchyroll | crunchyroll:GEVUZ2K45 | ja |
 | Ranking of Kings (113717) | Crunchyroll | crunchyroll:GQJUG5GW1 | nein |
-| Ranking of Kings (113717) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3c05975-0da9-45b6-9651-3ece6d370ba8 | nein |
+| Ranking of Kings (113717) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3c05975-0da9-45b6-9651-3ece6d370ba8 | ja |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll | crunchyroll:G0DUNDJMP | ja |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0ee3a766-c9d4-4545-8533-200068427531 | nein |
 | Mein Freund Tyrano: Für immer zusammen (111015) | Amazon Prime Video | amazon:amzn1.dv.gti.17b9832e-b798-4ebe-8eb2-c0d71c373160 | ja |
@@ -553,7 +552,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Full Dive: This Ultimate Next-Gen Full Dive RPG Is Even Shittier than Real Life! (126791) | Crunchyroll | crunchyroll:G4VUQ5W12 | ja |
 | Full Dive: This Ultimate Next-Gen Full Dive RPG Is Even Shittier than Real Life! (126791) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3b5910d-e59e-4a08-852b-b31574a0fad2 | ja |
 | Chainsaw Man (127230) | Crunchyroll | crunchyroll:GE00199446PLPL | nein |
-| Chainsaw Man (127230) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.23034565-5cbd-4695-b6d7-5aed0bbd08b6 | nein |
+| Chainsaw Man (127230) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.23034565-5cbd-4695-b6d7-5aed0bbd08b6 | ja |
 | Love of Kill (127050) | Crunchyroll | crunchyroll:GWDU8GPQQ | ja |
 | Love of Kill (127050) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0d438688-3dc5-4fa8-a9b7-d9dd70ab99c7 | nein |
 | Platinum End (127401) | Crunchyroll | crunchyroll:GEVUZGZ03 | nein |
@@ -610,7 +609,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Ayakashi Triangle (142849) | Crunchyroll | crunchyroll:GD9UVXDVJ | nein |
 | Ayakashi Triangle (142849) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0dd46e2d-45e7-41a1-b665-f8ffa219cfc7 | nein |
 | Lycoris Recoil (143270) | Crunchyroll | crunchyroll:GPWU8X3KW | ja |
-| Lycoris Recoil (143270) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.064065de-ddcc-41ef-a1eb-e7d6a29c407d | nein |
+| Lycoris Recoil (143270) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.064065de-ddcc-41ef-a1eb-e7d6a29c407d | ja |
 | Insomniacs after School (143653) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.eefa45cc-f921-4804-83e6-f259301a5dbb | ja |
 | Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:G31UX44DM | nein |
 | Gods’ Games We Play (144176) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4747ce9d-41b9-4a7d-adf8-52e723b438f2 | nein |
@@ -684,7 +683,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Bucchigiri?! (165254) | Crunchyroll | crunchyroll:GN7UNK2EG | nein |
 | Bucchigiri?! (165254) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1ac5d14d-492f-4c26-b816-390d4f267ea9 | nein |
 | A Sign of Affection (166794) | Crunchyroll | crunchyroll:GVWU07DM1 | nein |
-| A Sign of Affection (166794) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4a2ed737-6647-4c04-8e0e-a611b9c5574e | nein |
+| A Sign of Affection (166794) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4a2ed737-6647-4c04-8e0e-a611b9c5574e | ja |
 | 365 Days to the Wedding (165790) | Crunchyroll | crunchyroll:GQJUMNK83 | nein |
 | 365 Days to the Wedding (165790) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0c294ff7-412c-44e9-b3cf-cb875776d88f | nein |
 | Your Forma (167142) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.5607bbcb-9e10-4ea7-ace2-8fcfa5330da7 | ja |

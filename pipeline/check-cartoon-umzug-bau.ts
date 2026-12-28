@@ -100,6 +100,27 @@ try {
   still([{ titleId: 900100, platform: 'disneyplus', sprache: 'offen' }])
   pruefe('… außer alle Termine des Anbieters tragen eine Sprachkennzeichnung', sprachen() === 'disneyplus:undefined,netflix:undefined', sprachen())
 
+  /* Ein Amazon-Kanal des Cartoons (28.12.2026): Hat der Anime den Anbieter dahinter, kommt nichts dazu; sonst behält der Prime-Weg seinen Kanalnamen. */
+  const kanal = { platform: 'primevideo', url: 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.1', kanal: 'RTL+ Max', zugang: 'abo' }
+  const mitKanal = (streams: unknown[]) => {
+    schreibe('public/data/cartoons.json', [{ ...cartoon, streams: [kanal] }])
+    schreibe('data/cartoon-umzug.json', [[-900001, 900100]])
+    schreibe('data/cartoons.json', {})
+    schreibe('public/data/titles.json', [{ ...staffel(900100, 'Zz Insel Probe'), streams }])
+    still()
+    return lies<{ streams: Record<string, string>[] }[]>('public/data/titles.json')[0]!.streams.map((s) => [s.platform, s.kanal, s.zugang].filter(Boolean).join(' '))
+  }
+  const beiRtl = mitKanal([{ platform: 'rtlplus', url: 'https://plus.rtl.de/zz' }])
+  pruefe('Kanal des Anbieters, den der Anime schon hat: kein zweiter Weg', beiRtl.join() === 'rtlplus', beiRtl)
+  const ohneRtl = mitKanal([{ platform: 'netflix', url: '' }])
+  pruefe('Kanal eines Anbieters, der dem Anime fehlt: Prime mit Kanalname', ohneRtl.join() === 'netflix,primevideo RTL+ Max abo', ohneRtl)
+  schreibe('public/data/cartoons.json', [{ ...bleibender, streams: [] }])
+  schreibe('data/cartoons.json', { '-900001': { id: -900001, tmdbId: 900001, titleEn: 'Zz Insel Probe', genres: [], anbieterDe: ['RTL+ Max Amazon Channel'], land: ['US'] } })
+  schreibe('public/data/titles.json', [staffel(900100, 'Zz Insel Probe')])
+  still()
+  const ausRohem = lies<{ streams: Record<string, string>[] }[]>('public/data/titles.json')[0]!.streams.map((s) => [s.platform, s.kanal].join(' '))
+  pruefe('Cartoon nur noch im rohen Stand: sein Kanal heißt auch dann nicht RTL+', ausRohem.join() === 'primevideo RTL+ Max', ausRohem)
+
   /* Der Anime ist zurückgestellt: Der Cartoon kommt nicht wieder hervor, der Umzug bleibt. */
   aufbau()
   schreibe('public/data/titles.json', [{ ...staffel(900101, 'Zz Insel Probe 2'), jpYear: 3005 }]) // wie Miraculous: die zweite Staffel passt nicht, kein Ersatzziel

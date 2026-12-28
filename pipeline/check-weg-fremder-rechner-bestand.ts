@@ -38,7 +38,7 @@ export function main(wurzel: string): number {
   if (!releases.length) leer.push('releases')
   for (const r of releases) if (!passt(r.platformUrl, r.platform)) funde.push({ id: r.titleId, text: `Termin ${r.slug}: ${r.platform} öffnet ${r.platformUrl}` })
 
-  meldeTitel(funde.map((f) => f.id), 'weg-fremder-rechner-bestand', 'Knopf nennt einen Anbieter und öffnet einen anderen')
+  meldeTitel(funde.map((f) => f.id), 'weg-fremder-rechner', 'Knopf nennt einen Anbieter und öffnet einen anderen')
   for (const f of funde.slice(0, 20)) console.error(`  ✖ ${f.text}`)
   for (const name of leer) console.error(`  ✖ public/data/${name}.json ist leer`)
   if (!funde.length && !leer.length) console.log(`  ✓ ${wege} Wege und ${releases.length} Termine öffnen den Anbieter, den sie nennen`)

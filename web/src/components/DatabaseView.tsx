@@ -15,6 +15,7 @@ import { ordneListe } from '../lib/db-liste.ts'
 import { useHinweisInhalt, type HinweisLoesen } from './SuchHinweis.tsx'
 import { useSuchhinweis } from '../lib/use-suchhinweis.ts'
 import { useShare } from '../lib/share.ts'
+import { useStabil } from '../lib/use-stabil.ts'
 import { usePlatzhalter } from '../lib/karten-platz.ts'
 import { dbListe, useGemerkteZahl } from '../lib/reiter-stelle.ts'
 import type { DbSort } from '../lib/router.ts'
@@ -76,6 +77,7 @@ export function DatabaseView({
   kern,
 }: DatabaseViewProps) {
   const { share, copiedSlug } = useShare()
+  const rueckrufe = useStabil({ onToggleFavorite, onToggleHidden, onOpenTitle })
   const today = todayIso()
   /* Je Liste gemerkt: Nach einem Abstecher in einen anderen Reiter reicht die Liste sonst nicht bis zur alten Stelle (`reiter-stelle.ts`). */
   const kennung = dbListe(filters, gewaehlt, grouped, ohneSynchro)
@@ -117,9 +119,7 @@ export function DatabaseView({
         grouped={grouped}
         favorites={favorites}
         hidden={hidden}
-        onToggleFavorite={onToggleFavorite}
-        onToggleHidden={onToggleHidden}
-        onOpenTitle={onOpenTitle}
+        {...rueckrufe}
         share={share}
         copiedSlug={copiedSlug}
       />

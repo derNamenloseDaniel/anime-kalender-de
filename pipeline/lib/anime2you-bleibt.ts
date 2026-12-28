@@ -8,17 +8,23 @@
  */
 import { addDays } from '../../shared/time.ts'
 
+/** So lange nach dem Tag einer Übersichtszeile bleibt ihr Termin im Bau, und so lange bleibt der Artikel dafür im Vorrat. */
+export const ZEILEN_TAGE = 90
+
 export interface VorratKandidat {
   alreadyCurated: boolean
   dates: { iso?: string; month?: string | number }[]
   verschiebungen?: unknown[]
   sammel?: unknown[]
+  discZeilen?: { datum: string }[]
 }
 
 export function bleibtImVorrat(p: VorratKandidat, heute: string): boolean {
   if (!p.alreadyCurated) return true
   if (p.dates.some((d) => (d.iso ?? `${d.month}-31`) >= heute)) return true
   if (p.verschiebungen?.length) return true
+  /* Eine Monatsübersicht trägt Termine von Ausgaben, die sonst nirgends stehen (`disc-aus-uebersicht.ts`): Ein Handeintrag mit ihrer Adresse darf sie nicht verdrängen. */
+  if (p.discZeilen?.some((z) => z.datum >= addDays(heute, -ZEILEN_TAGE))) return true
   return Boolean(p.sammel?.length)
 }
 

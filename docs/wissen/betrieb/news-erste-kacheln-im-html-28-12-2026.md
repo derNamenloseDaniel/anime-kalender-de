@@ -20,6 +20,8 @@ Derselbe Weg wie bei der [Datenbank](datenbank-erste-karten-im-html-28-12-2026.m
 
 CLS 0. HTML gepackt 6,9 → 12,7 KB.
 
+**Nachgemessen auf dem Zug mit PR 8546** (390 px, CPU 4x, 1,6 Mbit/s, sieben Läufe je Stand im Wechsel, der erste verworfen): LCP 1792 → 1368 ms, echte Kacheln bedienbar 1731 → 1896 ms, CLS 0. Die Datenbank bleibt gleich (1344 und 1352 ms).
+
 **Sprung beim frühen Tippen auf „Filter“ (Datenbank, CLS 0,17).** Er hatte mit dem Rohbau nichts zu tun: Wer das Fenster öffnete, bevor die ganze Liste da war, sah die Zahlen an den Chips nachkommen. Die Chips wurden breiter und brachen um. Eine feste Höhe hätte nur das Fenster gehalten, nicht die Chips. Jetzt warten die Zahlen auf die nächste Wahl oder das nächste Öffnen (`useZahlenWarten` in `filter/DbWerkzeug.tsx`): CLS 0.
 
 **Geblieben:** Wer vor dem Start auf die Lupe tippt, öffnet das Suchfeld, und die Seite rückt 56 px nach unten (0,06). Das tut sie bei jedem Tippen auf die Lupe; der Browser rechnet es hier nur an, weil er das nachgeholte Tippen nicht als Eingabe erkennt. Fester Platz dafür wäre eine dauerhafte Lücke im Kopf.

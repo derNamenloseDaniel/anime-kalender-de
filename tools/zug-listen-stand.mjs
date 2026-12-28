@@ -79,7 +79,7 @@ export function listenBeleg({ git, buehne = null }) {
   const gemerkt = new Map()
   let platz = buehne
   const rechne = (lage) => {
-    // Holt den Kopf in den flachen Klon
+    // Holt den Kopf in den flachen Klon; das Tor „zug + PR“ findet ihn danach schon vor
     if (prPfadeSeit(lage.basis, lage.kopf, git) === null) throw new Error('Kopf des PR nicht lesbar')
     platz ??= neueBuehne({ git, ordner: tempLauf().ordner })
     const { befunde, anzahl } = pruefeStand(platz, lage)

@@ -147,11 +147,11 @@ for (const [n, geprueft] of [[8480, 1], [8485, 2]]) {
   pruefe('Stand nicht feststellbar -> Nachzug wie bisher', gleich([r.gemergt, r.nachgezogen], [[], [8480]]) && r.mit('MUTANTENLISTEN')[0]?.includes('nicht feststellbar'), r.alle)
 }
 {
-  // Nach dem dritten Lesen (Einzelprüfung, Beleg, nachrechnen) rückt zug vor: Der Beleg gilt nur für die Spitze, an der er gerechnet ist
+  // Nach dem zweiten Lesen (Einzelprüfung, nachrechnen) rückt zug vor: Der Beleg gilt nur für die Spitze, an der er gerechnet ist
   let ls = 0
   const weiter = k.commit(zug, { 'docs/y.md': 'y\n' })
   const r = fahre([8480], { git: (args) => {
-    if (args[0] === 'ls-tree' && args.includes(LISTE) && ++ls === 3) k.zugAuf(weiter)
+    if (args[0] === 'ls-tree' && args.includes(LISTE) && ++ls === 2) k.zugAuf(weiter)
     return null
   } })
   pruefe('zug rückt nach dem Beleg vor -> kein Merge in diesem Lauf', gleich(r.gemergt, []) && r.mit('ÜBERSPRUNGEN #8480')[0]?.includes('der Merge-Stand ist hier nicht abgeleitet'), r.alle)

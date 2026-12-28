@@ -24,7 +24,7 @@ Von den 13 Ketten nach dem Nachzug waren zwei rot: eine wurde von einem neuen Pu
 
 **Verzeichnisse der Wissensdateien** (`verzeichnis-<n>.md`) sind nicht dabei. Beide Seiten hängen unten an: In allen 6 Fällen, in denen nur ein Verzeichnis im Weg stand, war das für GitHub ein Konflikt. Den löst nur der Union-Nachzug, also ein Push mit neuer Kette.
 
-**Zeit.** Der Beleg rechnet im flachen Klon 1,3 bis 2,8 s. Das Holen des Kopfs davor braucht das Tor „zug + PR“ ohnehin.
+**Zeit.** Der Beleg rechnet im flachen Klon 1,3 bis 2,8 s, ohne REST-Abruf. Den Kopf holt er für das Tor „zug + PR“ mit: Ein flacher Klon lädt schon vorhandene Commits sonst jedes Mal neu (hier 12 bis 13 s), darum holt `prPfadeSeit` nur, was fehlt.
 
 **Lücke, die bleibt.** Ohne gemeinsame Datei rechnet niemand: Schiebt ein PR eine Quelle, auf die eine neue Liste von zug zeigt, wird zug nach dem Merge rot. Das war vorher so.
 

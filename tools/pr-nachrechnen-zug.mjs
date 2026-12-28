@@ -98,15 +98,27 @@ function zugSeite(basis, { gh, git = gitLokal, repoPfad = '{owner}/{repo}' }) {
   }
 }
 
+/** Liegt der Commit schon im Klon? `cat-file -e` sagt „nein“ nur über den Exit-Code. */
+function liegtVor(sha, git) {
+  try {
+    git(['cat-file', '-e', `${sha}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+}
+
 /**
  * Dateien, die der PR seit der Merge-Basis ändert, über git im Klon (Baum-Diff Basis → Kopf, ohne Umbenennungserkennung: beide Namen zählen), für PRs
  * mit 300 und mehr Dateien, deren compare keine Liste liefert (Anlass 18.12.2026: PR 7072, zweimal grundlos nachgezogen). Im flachen Checkout Basis und
- * Kopf mit Tiefe 1 holen. Fehler oder leere Liste = null (unlesbar, fail closed: der Aufrufer behandelt es wie eine mögliche Überschneidung).
+ * Kopf mit Tiefe 1 holen, aber nur, was fehlt: Ein flacher Klon lädt schon Vorhandenes jedes Mal neu (12 s, 28.12.2026). Fehler oder leere Liste = null
+ * (unlesbar, fail closed: der Aufrufer behandelt es wie eine mögliche Überschneidung).
  */
 export function prPfadeSeit(basis, kopf, git = gitLokal) {
   try {
     const flach = git(['rev-parse', '--is-shallow-repository']).trim() === 'true'
-    git(['fetch', '--quiet', '--no-tags', ...(flach ? ['--depth=1'] : []), 'origin', basis, kopf])
+    const fehlt = [basis, kopf].filter((sha) => !liegtVor(sha, git))
+    if (fehlt.length > 0) git(['fetch', '--quiet', '--no-tags', ...(flach ? ['--depth=1'] : []), 'origin', ...fehlt])
     const pfade = zeilenVon(git(['diff', '--name-only', '--no-renames', basis, kopf])).filter((z) => z !== '')
     return pfade.length > 0 ? pfade : null
   } catch (e) {

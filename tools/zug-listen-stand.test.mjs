@@ -122,18 +122,20 @@ for (const [art, datei, name, grund] of [
   const kopf = k.commit(basis, prFilme)
   const [gut, schlecht] = [k.commit(basis, zugAnzeige), k.commit(basis, { ...zugAnzeige, 'tools/mutationen/neu.json': liste([mutant(FILME, 'film-7', 7)]) })]
   const klon = k.klone(gut)
-  let geholt = 0
+  const geholt = []
   const beleg = listenBeleg({ git: (args) => {
-    if (args[0] === 'fetch') geholt += 1
+    if (args[0] === 'fetch') geholt.push(args.slice(args.indexOf('origin') + 1))
     return klon(args)
   } })
   const lage = { basis, kopf, gemeinsam: [LISTE] }
-  pruefe('zweimal gefragt, einmal gerechnet', [beleg(lage).frei, beleg(lage).frei, geholt], [true, true, 1])
+  klon(['fetch', '-q', '--depth=1', 'origin', basis])
+  pruefe('zweimal gefragt, einmal gerechnet; geholt wird nur der Kopf, die Basis liegt schon vor', [beleg(lage).frei, beleg(lage).frei, geholt], [true, true, [[kopf]]])
   pruefe('genannte Spitze, die nicht geholt ist: nicht feststellbar', beleg({ ...lage, spitze: schlecht }).text, /^nicht feststellbar \(git /)
   k.zugAuf(schlecht)
   sh(k.quelle, ['rev-parse', 'zug'])
   klon(['fetch', '-q', '--depth=1', 'origin', '+refs/heads/zug:refs/remotes/origin/zug'])
   pruefe('zug ist weitergerückt: neu gerechnet, das alte „frei“ gilt nicht mehr', beleg(lage), { frei: false, text: '1 Befunde am gemergten Stand: neu.json: 1 verrutschte Anker, erlaubt 0' })
+  pruefe('dafür wird nichts noch einmal geholt', geholt.length, 1)
   pruefe('ein gescheiterter Versuch wird nicht gemerkt', beleg({ ...lage, spitze: schlecht }).text, /^1 Befunde/)
 }
 

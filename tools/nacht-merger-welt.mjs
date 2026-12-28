@@ -149,31 +149,30 @@ export function nachzugWelt(repo, token, anlegen = arbeitsRepoAnlegen) {
  * Tor am PR nach zug (07.12.2026): `hinterZug` = Commits, die zug dem Kopf voraus hat (ein REST-Abruf je geprüftem Kandidaten), nur für Basis zug bei
  * gelegtem Schalter; ein Abruffehler heißt `hinterZug: null` (unlesbar, `kandidat` weist ab). Seit F176 (11.12.2026) dazu `zugUeberschneidung`
  * (`zugStandAmKopf`: Dateien des PR aus demselben compare, die zug-Seite über git im Checkout; null = unlesbar, dann Nachzug wie bisher).
- * Je Kandidat frisch gerechnet: nach einem Merge im selben Lauf gilt die neue Spitze. `beleg`: siehe `listenStandVon`.
+ * Je Kandidat frisch gerechnet: nach einem Merge im selben Lauf gilt die neue Spitze. `zugLage` = was der Beleg braucht (`listenStandVon`).
  */
-export function hinterZugFeld(gh, repo, pr, git = gitLokal, beleg = null) {
+export function hinterZugFeld(gh, repo, pr, git = gitLokal) {
   if (pr.zugAktiv !== true || pr.basis !== ZUG) return {}
   try {
-    const stand = zugStandAmKopf(gh, repo, pr.kopf, git, beleg)
-    return { hinterZug: stand.hinter, zugUeberschneidung: stand.ueberschneidung }
+    let zugLage = null
+    const stand = zugStandAmKopf(gh, repo, pr.kopf, git, (lage) => {
+      zugLage = lage
+      return { frei: false }
+    })
+    return { hinterZug: stand.hinter, zugUeberschneidung: stand.ueberschneidung, zugLage }
   } catch {
     return { hinterZug: null, zugUeberschneidung: null }
   }
 }
 
 /**
- * zug-Stand eines PR, dem nur Mutantenlisten im Weg stehen, mit dem Beleg am gemergten Stand (`zug-listen-stand.mjs`); eine Zeile nennt das Ergebnis. Eigener
- * Schritt, weil er 2 bis 4 s dauert: `details` liest auch PRs, die gar nicht frei sind. Ein REST-Abruf (compare) je Fall, dafür entfällt der Nachzug.
+ * Beleg am gemergten Stand (`zug-listen-stand.mjs`) für einen gelesenen PR, dem nur Mutantenlisten im Weg stehen: Trägt er, gilt die Überschneidung als
+ * keine. Eine Zeile nennt das Ergebnis. Eigener Schritt, weil er den Kopf holt und rechnet: `details` liest auch PRs, die gar nicht frei sind.
  */
-export function listenStandVon(gh, repo, pr, git, beleg, zeile) {
-  let text = 'zug-Stand beim zweiten Lesen anders oder unlesbar'
-  const feld = hinterZugFeld(gh, repo, pr, git, (lage) => {
-    const u = beleg(lage)
-    text = u.text
-    return u
-  })
+export function listenStandVon(pr, beleg, zeile) {
+  const { frei, text } = beleg(pr.zugLage)
   zeile(`MUTANTENLISTEN #${pr.nummer}: ${text}`)
-  return feld
+  return frei ? { zugUeberschneidung: [] } : {}
 }
 
 /**
@@ -275,7 +274,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     }),
     details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr, git) }),
     zugStand: (pr) => zugStandVon(welt, gh, repo, pr, git),
-    listenStand: (pr) => listenStandVon(gh, repo, pr, git, beleg, welt.zeile),
+    listenStand: (pr) => listenStandVon(pr, beleg, welt.zeile),
     ketteLaeufe: (pr) => ketteLaeufeVon(gh, repo, pr),
     ketteFehltStand: (pr) => ketteFehltStandVon(gh, repo, pr),
     neuAnstossen: (n) => neuAnstossenVon(gh, repo, n),

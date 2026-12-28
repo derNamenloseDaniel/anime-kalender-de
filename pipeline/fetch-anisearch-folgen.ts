@@ -45,6 +45,7 @@ import { gzipSync } from 'node:zlib'
 import { log, readJson, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
 import { urteilFolgenliste } from './lib/anisearch-folgen-uebernahme.ts'
+import { folgenReihe } from './lib/anisearch-folgen-faellig.ts'
 import { ausSeite, type AsFolge } from './lib/anisearch-folgen-seite.ts'
 import type { Title } from '../shared/types.ts'
 
@@ -119,30 +120,10 @@ async function main(): Promise<void> {
   const zuordnung = readJson<Record<string, { anisearchId?: number }>>('data/anisearch.json', {})
   const bestand = readJson<Record<string, Eintrag>>(ZIEL, {})
 
-  const grenze = new Date(Date.now() - MAX_AGE_DAYS * 86400_000).toISOString()
-  const dreiTage = new Date(Date.now() - 3 * 86400_000).toISOString()
-
-  /*
-    **Wer zuerst drankommt.** Titel mit Verweis stehen vorn: Für sie kommen
-    Meldungen herein, und dort entscheidet die Zuordnung. Innerhalb dessen
-    zuerst, was noch gar nichts hat.
-  */
-  const mitVerweis = new Set(titles.filter((t) => (t.streams ?? []).length > 0).map((t) => t.id))
-  const queue = titles
+  const mitSeite = titles
     .map((t) => ({ t, asId: zuordnung[String(t.id)]?.anisearchId }))
     .filter((x): x is { t: Title; asId: number } => Number.isFinite(x.asId))
-    .filter((x) => {
-      const da = bestand[String(x.asId)]
-      /* Eine Liste ohne Folgentitel bei einer Serie dieses Jahres füllt aniSearch erst mit der Zeit (Mushoku Tensei S3: 14 Folgen ohne Titel, Daniel 04.10.2026) — sie kommt nach drei Tagen wieder dran. */
-      const wartetAufTitel = da?.folgen.some((f) => !f.de && !f.en && !f.ja) && (x.t.jpYear ?? 0) >= new Date().getFullYear() && da.geholtAm < dreiTage
-      return !da || da.geholtAm < grenze || Boolean(wartetAufTitel)
-    })
-    .sort((a, b) => {
-      const v = Number(mitVerweis.has(b.t.id)) - Number(mitVerweis.has(a.t.id))
-      if (v !== 0) return v
-      return Number(Boolean(bestand[String(a.asId)])) - Number(Boolean(bestand[String(b.asId)]))
-    })
-    .slice(0, LIMIT)
+  const queue = folgenReihe(mitSeite, bestand, new Date(), MAX_AGE_DAYS, LIMIT)
 
   if (!queue.length) {
     log('aniSearch-Folgen: nichts nachzuladen.')

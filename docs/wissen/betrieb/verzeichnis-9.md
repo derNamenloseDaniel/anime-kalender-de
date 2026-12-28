@@ -21,3 +21,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Montags früh aus der Startdatei: die Folgewoche liegt bereit (28.12.2026)](montags-frueh-aus-der-startdatei-28-12-2026.md)
 - [Entdecken unter 2,5 s: kleine Cover im Mosaik (28.12.2026)](entdecken-kleine-cover-28-12-2026.md)
 - [Nur Mutantenlisten im Weg: Der Merger mergt ohne Nachzug, wenn der gemergte Stand belegt ist (28.12.2026)](merger-mutantenlisten-ohne-nachzug-28-12-2026.md)
+- [Terser packt die Skripte statt esbuild (28.12.2026)](terser-packt-die-skripte-28-12-2026.md)

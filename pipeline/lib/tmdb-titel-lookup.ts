@@ -181,6 +181,23 @@ async function leseAnbieter(out: TmdbTitle, apiKey: string, holen: Holen, pause:
   await pause(40)
 }
 
+/**
+ * Angaben zu einer von Hand gesetzten Kennung: ohne Namenssuche, die Kennung steht fest. Scheitert ein Abruf, ist das Ergebnis eine gescheiterte Suche,
+ * damit `nachAbruf` den bisherigen Inhalt stehen lässt statt ihn mit einer halben Antwort zu ersetzen.
+ */
+export async function lookupKennung(apiKey: string, tmdbId: number, kind: 'tv' | 'movie', holen: Holen = fetchJson, pause: Pause = sleep): Promise<TmdbTitle> {
+  const out: TmdbTitle = { tmdbId, kind }
+  try {
+    await leseDetail(out, apiKey, holen, pause)
+    await leseFreigabe(out, apiKey, holen, pause)
+    await leseAnbieter(out, apiKey, holen, pause)
+  } catch (err) {
+    warn(`Details fehlgeschlagen für TMDB ${tmdbId} (von Hand): ${(err as Error).message}`)
+    return { miss: true, suchfehler: true }
+  }
+  return out
+}
+
 export async function lookup(
   apiKey: string,
   title: Title,

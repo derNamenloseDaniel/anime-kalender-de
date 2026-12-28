@@ -2,7 +2,7 @@ import { genreFehlt } from './tmdb-genre.ts'
 import { kinoFehlt } from './tmdb-kino-zuletzt.ts'
 import { neusucheFaellig, type Vermerk404 } from './tmdb-folgen-404.ts'
 
-type Eintrag = { tmdbId?: number; kind?: string; suchfehler?: true; genreIds?: number[]; kinoDe?: string[]; fetchedAt?: string; miss?: true; fehlschlaege?: number }
+type Eintrag = { tmdbId?: number; kind?: string; suchfehler?: true; genreIds?: number[]; kinoDe?: string[]; fetchedAt?: string; miss?: true; fehlschlaege?: number; inhaltAm?: string }
 
 /** Längster Abstand zweier Suchen nach einem Titel, den TMDB nicht kennt. */
 export const FEHLSCHLAG_HOECHSTENS_TAGE = 112
@@ -52,11 +52,12 @@ export function faelligeTitel<T extends { id: number }>(titles: T[], cache: Reco
   const tot = (t: { id: number }): boolean => neusucheFaellig(o.tot?.[String(t.id)], cache[t.id])
   return titles
     .filter((t) => {
-      /* Was von Hand steht, wird nicht neu gesucht — sonst gewinnt der Fehltreffer wieder. */
-      if (o.handIds.has(t.id)) return false
       const e = cache[t.id]
+      const vonHand = o.handIds.has(t.id)
+      /* Eine Handzeile ohne Kennung (`ohne`) wird nie gesucht, sonst gewinnt der Fehltreffer wieder. Mit Kennung läuft der Titel im Takt aller anderen. */
+      if (vonHand && !e?.tmdbId) return false
       if (o.nurOhneEintrag) return !e
-      if (o.force || !e || e.suchfehler || kinoFehlt(e) || tot(t) || filmNeusucheFaellig(t.id, e, o) || nah(t.id)) return true
+      if (o.force || !e || (vonHand && !e.inhaltAm) || e.suchfehler || kinoFehlt(e) || tot(t) || filmNeusucheFaellig(t.id, e, o) || nah(t.id)) return true
       /* Ohne Genre zählt wie ein Fehlschlag: bald wieder, aber nicht in jedem Lauf (dauerhaft scheiternder Detailabruf). */
       return (e.fetchedAt ?? '') < (e.tmdbId && !genreFehlt(e) ? o.grenze : fehlschlagGrenze(t.id, e, o))
     })

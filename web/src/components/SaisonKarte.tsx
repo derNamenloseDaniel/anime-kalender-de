@@ -1,5 +1,6 @@
 import { PLATFORMS } from '@shared/types.ts'
 import { anzeigeName } from '@shared/titles.ts'
+import { staffelZusatz } from '@shared/staffel-zusatz.ts'
 import { todayIso } from '@shared/time.ts'
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
 import { type Dataset } from '../lib/data.ts'
@@ -20,7 +21,19 @@ const STUFE_FARBE: Record<Stufe, string> = {
   offen: 'border-dashed border-ak-leise text-ak-leise',
 }
 
-export const zeilenName = (z: SaisonZeile): string => (z.titel ? anzeigeName(z.titel) : (z.katalog!.titleDe ?? z.katalog!.titleEn ?? z.katalog!.titleRomaji ?? String(z.id)))
+/** Der Name einer Zeile, im Ausblick auch der eines Titels hinter dem Schalter („Season 2“ heißt überall „Staffel 2“). */
+export const zeilenName = (z: SaisonZeile): string => anzeigeName(z.titel ?? z.katalog!)
+
+/** Der Name auf höchstens zwei Zeilen; die Staffel wird nie gekürzt und steht daneben, wo Platz ist, sonst darunter. */
+export function NameMitStaffel({ name }: { name: string }) {
+  const { kopf, zusatz } = staffelZusatz(name)
+  return (
+    <span className="flex min-w-0 flex-wrap gap-x-1">
+      <span className="line-clamp-2 min-w-0" {...kuerzungsHinweis(name)}>{kopf}</span>
+      {zusatz && <span className="shrink-0">{zusatz}</span>}
+    </span>
+  )
+}
 
 export function SaisonKarte({ z, data, favorit, oeffne, ausblick }: { z: SaisonZeile; data: Dataset; favorit: boolean; oeffne: (id: number) => void; ausblick?: boolean }) {
   const { t } = useLang()
@@ -41,7 +54,7 @@ export function SaisonKarte({ z, data, favorit, oeffne, ausblick }: { z: SaisonZ
           <span className="h-[85px] w-[60px] shrink-0 rounded-md bg-ak-flaeche-2" />
         )}
         <span className="flex min-w-0 flex-col gap-1.5">
-          <b className="line-clamp-2 text-sm leading-snug" {...kuerzungsHinweis(name)}>{name}</b>
+          <b className="text-sm leading-snug"><NameMitStaffel name={name} /></b>
           <span className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className={`rounded-full border px-2 py-px font-bold ${STUFE_FARBE[z.stufe]}`}>{t(`saison.stufe.${z.stufe}` as TranslationKey)}</span>
           </span>

@@ -1,4 +1,4 @@
-import type { PlatformId, Release, StreamLink, Title } from './types.ts'
+import type { Release, StreamLink, Title } from './types.ts'
 import { anbieterBelegtKanal } from './kanal-anbieter.ts'
 
 /** Die vier Anime-Saisons Japans; `jpSeason` am Titel nutzt dieselben Namen wie AniList. */
@@ -49,27 +49,8 @@ export const hatDeutsch = (t: Pick<Title, 'streams' | 'deErstausgabe' | 'hasVoic
 export const deutscherTermin = (t: Pick<Title, 'streams' | 'deErstausgabe' | 'hasVoices'>, releases: Release[] | undefined): ReturnType<typeof ersterTermin> =>
   ersterTermin(hatDeutsch(t) ? releases : releases?.filter((r) => !r.sprache))
 
-/**
- * Wo die Synchro läuft — oder, wo sie nur angekündigt ist, der Anbieter der Ankündigung (nicht der des Untertitel-Starts allein).
- * Ein sicherer Termin im Kalender nennt seinen Anbieter auch dort, wo der Titel noch keinen Weg trägt (Tokyo Revengers, Tank Chair; Daniel, 11.10.2026).
- */
-export function anbieterVon(t: Pick<Title, 'streams' | 'ankuendigung'>, releases?: Release[]): PlatformId[] {
-  const angekuendigt = t.ankuendigung?.synchro === 'angekuendigt' ? [t.ankuendigung.platform] : []
-  const ausTermin = (releases ?? []).filter((r) => !r.schedule?.estimated).map((r) => r.platform)
-  return [...new Set([...(t.streams ?? []).filter((s) => s.dub === true).map((s) => s.platform), ...angekuendigt, ...ausTermin])]
-}
+export const gleicheSaison = (a: SaisonTag | undefined, b: SaisonTag): boolean => a?.jahr === b.jahr && a.saison === b.saison
 
 /** Ein Tonspur-Weg, dessen Deutsch nur abgeleitet ist (Joyn pauschal, Prime-Kanal erbt ohne belegten Anbieter-Weg im Titel): „Deutsch laut Anbieter“. Belegt der Anbieter-Weg sein Ja, zeigt der Kanal „Deutsch“ wie er (`anbieterBelegtKanal`). Pille und Chip fragen hier. Ein Termin belegt die Tonspur nicht; nennt ein Artikel die Sprache, wird er als Handbeleg geführt (`data/dub-confirmed.yaml`), und der Weg trägt kein `dubAbgeleitet` mehr. */
 export const istLautAnbieter = (s: Pick<StreamLink, 'dub' | 'dubAbgeleitet'> & Partial<Pick<StreamLink, 'platform' | 'kanal'>>, streams: StreamLink[]): boolean =>
   s.dub === true && Boolean(s.dubAbgeleitet) && !(s.dubAbgeleitet === 'kanal-erbt' && anbieterBelegtKanal(s, streams))
-
-/** Ein Anbieter-Chip; `laut` = Deutsch nur aus abgeleitetem Weg: mindestens ein Tonspur-Weg dieses Anbieters, alle `dubAbgeleitet` (dieselbe Frage wie die Pille am Weg; Termine und Ankündigungen belegen die Tonspur nicht). */
-export type AnbieterChip = { platform: PlatformId; laut: boolean }
-
-export function anbieterChips(t: Pick<Title, 'streams' | 'ankuendigung'>, releases?: Release[]): AnbieterChip[] {
-  const dub = (t.streams ?? []).filter((s) => s.dub === true)
-  return anbieterVon(t, releases).map((platform) => {
-    const wege = dub.filter((s) => s.platform === platform)
-    return { platform, laut: wege.length > 0 && wege.every((s) => istLautAnbieter(s, t.streams ?? [])) }
-  })
-}

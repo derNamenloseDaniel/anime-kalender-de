@@ -1,5 +1,6 @@
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { DataMeta } from '@shared/types.ts'
+import { startOfWeek } from '@shared/time.ts'
 import { wocheDeckt } from '@shared/wochen-datei.ts'
 import { kopfGiltHeute } from '@shared/datenbank-kopf.ts'
 import { saisonKopfGiltHeute } from '@shared/saison-kopf.ts'
@@ -23,8 +24,8 @@ const BEDIENUNG = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const
 /** Ob die Adresse die Wochenansicht meint — nur dann kann die Wochen-Datei reichen (die Woche hat keine Suche mehr). */
 const wochenansicht = (route: AppRoute): boolean => route.view === 'woche'
 
-/** Beim Start zusätzlich ohne Panel: Ein geteilter Link auf einen Titel braucht die vollen Daten sofort. */
-const wochenStartMoeglich = (route: AppRoute): boolean => wochenansicht(route) && route.title === undefined
+/** Beim Start zusätzlich ohne Panel (ein geteilter Link auf einen Titel braucht die vollen Daten sofort) und nur für die Woche von heute: Wechselt sie um Mitternacht, holt eine offene Seite nicht noch deren Startdatei. */
+const wochenStartMoeglich = (route: AppRoute, heute: string): boolean => wochenansicht(route) && route.title === undefined && startOfWeek(route.date) === startOfWeek(heute)
 
 /** Die beiden Schalter der Datenbank, die ihre Vorgabe mitbestimmen (`db-schalter.ts`). */
 export interface DbSchalterLage {
@@ -184,7 +185,7 @@ function useVollenDatensatz(riegel: { current: Riegel | undefined }): { voll?: D
 /**
  * **Die Daten der App: erst die Woche, dann alles.**
  *
- * Die Wochenansicht startet aus `woche-start.json` (höchstens 10 KB gzip, nur Kachelfelder, `shared/wochen-teil.ts`) statt aus den vollen Dateien (≈ 317 KB), holt nach dem ersten Bild den Rest der Woche (`useWochenRest`) und danach im Hintergrund die vollen Dateien (`planeNachladen`).
+ * Die Wochenansicht startet aus `woche-start.json` (höchstens 10 KB gzip, nur Kachelfelder, `shared/wochen-teil.ts`; ab Montag 0 Uhr aus dem Paar der neuen Woche, `wochenPaar`) statt aus den vollen Dateien (≈ 317 KB), holt nach dem ersten Bild den Rest der Woche (`useWochenRest`) und danach im Hintergrund die vollen Dateien (`planeNachladen`).
  * `data` ist die Wochen-Datei nur, solange sie für diese Ansicht reicht (Woche und heute in ihrer Woche, Wochenansicht);
  * jede andere Ansicht und jedes Panel warten auf `voll` und lösen das Laden sofort aus. `voll` kommt als Übergang (`startTransition`): das Neuzeichnen mit allen Daten läuft in Zeitscheiben statt als eine lange Aufgabe. Fehlt oder veraltet die
  * Wochen-Datei, läuft der Start wie vorher.
@@ -219,7 +220,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
     /* Die Titelseite trägt ihren Titel selbst, einem Titel in der Raute holt sie das Skript im Kopf (`titel-start.ts`). */
     if (titelStartMoeglich(erste)) return holeTitelStart(erste, heute, { setTitel: setTitelTeil, setWoche: setTeil, setDatenbank: datenbankVorgabe(erste, startSchalter.current) ? setDbTeil : undefined, starteVoll, riegel, beiBedienung: (f) => planeNachladen(f, null) })
     /* Das Skript im Kopf der Seite hat schon entschieden, welche Dateien vorgeladen sind (`tools/vite-vorladen.ts`). */
-    if (!wochenStartMoeglich(erste) || (window as { __akWoche?: boolean }).__akWoche === false) return starteVoll()
+    if (!wochenStartMoeglich(erste, heute) || (window as { __akWoche?: boolean }).__akWoche === false) return starteVoll()
     ladeWochenStart(erste, heute)
       .then((w) => (wocheDeckt(w, erste.date, heute) ? setTeil(w) : starteVoll()))
       .catch(starteVoll)

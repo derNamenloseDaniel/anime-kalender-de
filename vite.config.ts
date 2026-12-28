@@ -17,7 +17,7 @@ import { kopfSeite } from './shared/datenbank-kopf.ts'
 import { saisonKopfFenster } from './shared/saison-kopf.ts'
 import { START_KOEPFE, type StartKopf } from './shared/start-koepfe.ts'
 import { toIsoDate } from './shared/time.ts'
-import { WOCHE_START, type WochenTeil } from './shared/wochen-teil.ts'
+import { NAECHSTE_WOCHE, WOCHE_START, type WochenTeil } from './shared/wochen-teil.ts'
 
 // Basis-Pfad: die Seite liegt an der Wurzel ihrer Domain (anime-kalender.de); CI baut mit PAGES_BASE=/
 const base = process.env.PAGES_BASE ?? '/'
@@ -57,6 +57,14 @@ const patchnotesKennungen = leseAuslieferbarePatchnotes().map((n) => n.id!)
  */
 const uebersetzt = uebersetzteKopie()
 const kennungen = dateiKennungen(uebersetzt, NACH_DEM_BAU_UMGESCHRIEBEN)
+
+/** Eine Datei der übersetzten Kopie, `undefined`, wenn der Bau sie nicht geschrieben hat. */
+const lies = (name: string) => {
+  const pfad = resolve(uebersetzt, `${name}.json`)
+  return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : undefined
+}
+/** Die Woche nach der des Datenstands (`pipeline/lib/naechste-woche.ts`): Skript im Kopf und App wechseln an ihrem Montag das Dateipaar. */
+const wocheNaechste = lies(NAECHSTE_WOCHE.start) as WochenTeil | undefined
 
 /** Die beiden nach `vite build` umgeschriebenen Dateien wechseln mit jedem Deploy die Adresse (Inhalt vorab nicht bekannt). */
 const adressKennungen = { ...kennungen, 'meta.json': appVersion, 'patchnotes.json': appVersion }
@@ -114,17 +122,13 @@ function datenVorladen() {
         // Ohne Kopfdatei startet die Saison aus den vollen Dateien.
       }
       /* „News“ und „Entdecken“ (`pipeline/lib/start-koepfe.ts`): der Tag aus den Daten, nicht von der Uhr, sonst ergäbe derselbe Stand morgen einen anderen Bau. */
-      const lies = (name: string) => {
-        const pfad = resolve(uebersetzt, `${name}.json`)
-        return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : undefined
-      }
       const news = lies(START_KOEPFE.news) as StartKopf | undefined
       const kopfAnsicht = kopfAnsichtBilder({ news, entdecken: lies(START_KOEPFE.entdecken) }, toIsoDate(new Date(lies('meta').generatedAt)))
       /* Im Entwicklungsserver gibt es kein Bündel. */
       const buendel = ctx.bundle as Record<string, Paket> | undefined
       const pakete = buendel ? ansichtPakete(buendel, base) : []
       const panel = buendel ? panelPakete(buendel, base) : []
-      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht, panel, newsErst: news?.erst, wocheErst: (lies(WOCHE_START) as WochenTeil | undefined)?.erst })}\n  </head>`)
+      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht, panel, newsErst: news?.erst, wocheErst: (lies(WOCHE_START) as WochenTeil | undefined)?.erst, wocheNaechste })}\n  </head>`)
     },
   }
 }
@@ -136,6 +140,7 @@ export default defineConfig({
   define: {
     __BUILD_ID__: JSON.stringify(buildId),
     __DATEI_KENNUNGEN__: JSON.stringify(adressKennungen),
+    __NAECHSTE_WOCHE__: JSON.stringify(wocheNaechste?.von ?? null),
     __APP_VERSION__: JSON.stringify(appVersion),
     __PATCHNOTES_KENNUNGEN__: JSON.stringify(patchnotesKennungen),
   },

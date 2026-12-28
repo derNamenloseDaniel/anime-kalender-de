@@ -134,6 +134,37 @@
   globalThis.akPrimeKnopfVersteckt = ({ listeGeladen, inListe, ausSuche, serieBekannt, seiteGehtUnsAn }) =>
     !inListe && !ausSuche && !serieBekannt() && !(listeGeladen && seiteGehtUnsAn())
 
+  /* Versteckt den Melde-Knopf und merkt, welcher Zweig es war: Der Frame nennt ihn statt nur „kein Knopf“. */
+  globalThis.akPrimeKnopfAus = (knopf, weg) => {
+    knopf.style.display = 'none'
+    if (knopf.dataset) knopf.dataset.weg = weg
+  }
+
+  /* Diese Zweige verstecken den Knopf, weil hier schon gemeldet wurde. */
+  const GEMELDET_WEGE = ['staffel-gemeldet', 'alles-gemeldet', 'seite-gemeldet']
+
+  /*
+    Warum ein Frame nichts sendete: welcher Zweig den Knopf versteckt hat, unter welcher Kennung der lokale Haken steht, wo die Umleitung
+    landete. `schonGemeldet` nur mit Beleg: Der Briefkasten führt genau diese Seite (`seiteGemeldet`) und der Knopf ist deshalb weg.
+  */
+  globalThis.akPrimeOhneKnopf = (knopf, lage) => {
+    try {
+      const { seiteGemeldet, listenId, haken, ziel } = lage()
+      const versteckt = knopf.style.display === 'none'
+      const weg = versteckt ? (knopf.dataset.weg ?? null) : null
+      const gemeldet = versteckt ? GEMELDET_WEGE.includes(weg) : /(?<!nicht )gemeldet/.test(String(knopf.textContent ?? ''))
+      return {
+        weg,
+        schonGemeldet: Boolean(seiteGemeldet && gemeldet),
+        listenId,
+        haken,
+        ziel,
+      }
+    } catch {
+      return null
+    }
+  }
+
   /** Die Kopfzeile „was gemeldet wird“; eine Seite außerhalb der Prüfliste sagt das zuerst. */
   globalThis.akPrimeMeldetZeile = (unbekannt, name, kennung) => {
     const kopf = unbekannt ? 'Nicht auf der Prüfliste:' : 'meldet:'

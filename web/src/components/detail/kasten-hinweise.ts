@@ -1,6 +1,7 @@
 import { PLATFORMS, type Release, type Title } from '@shared/types.ts'
 import { addDays, formatDate } from '@shared/time.ts'
 import { erstausgabeBeimAnbieterVor } from '@shared/verlag-anbieter.ts'
+import { merkbareTermine } from '@shared/logic.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import type { NewsletterVerbindung } from '../../lib/newsletterSync.ts'
 import type { berechneAntwort } from './antwort-berechnen.ts'
@@ -92,6 +93,8 @@ export function kastenNotizVon(releases: Release[], today: string): Release | un
   const mitNotiz = releases.filter(
     (r) =>
       r.hinweis &&
+      /* Ein beendeter TV-Lauf sagt nichts mehr an (Yaiba, 28.12.2026: „Nach der TV-Ausstrahlung …“ zwei Wochen nach dem letzten Termin). */
+      !(r.platform === 'tv' && !merkbareTermine(r, today).length) &&
       /* Der Hinweis des Kinostarts steht im Banner darüber. */
       !(r.platform === 'kino' && (r.cinemaUntil ? r.cinemaUntil >= today : (r.schedule?.firstEpisodeDate ?? '') >= addDays(today, -60))),
   )

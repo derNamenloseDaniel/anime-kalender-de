@@ -24,6 +24,6 @@
   ],
   "shortcuts": [
     { "name": "Diese Woche", "url": "/#/woche", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Datenbank", "url": "/#/datenbank", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Datenbank", "url": "/datenbank/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

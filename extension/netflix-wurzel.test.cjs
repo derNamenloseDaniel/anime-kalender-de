@@ -137,13 +137,13 @@ function welt() {
   )
 }
 
-/* melder.js: Schutzfläche und Prüfliste gehen über dieselbe Funktion; am body bleibt nur der Download-Link. */
+/* melder.js: Schutzfläche und Prüfliste gehen über dieselbe Funktion; am body hängt nichts (der Download-Link liegt in kontext.js). */
 {
   const melder = lies('netflix-leiste-zeigen.js') + lies('melder.js') + lies('netflix-dialog.js')
   const box = lies('box.js')
   const roh = (t) => (t.match(/document\.body\.appendChild\(/g) ?? []).length
   pruefe('box.js hängt nichts mehr am body', roh(box) === 0, roh(box))
-  pruefe('melder.js hängt am body nur den Download-Link (`a`)', roh(melder) === 1 && /document\.body\.appendChild\(a\)/.test(melder), roh(melder))
+  pruefe('melder.js hängt nichts am body', roh(melder) === 0, roh(melder))
   pruefe('die Schutzfläche geht über akWurzelAnhaengen', /akWurzelAnhaengen\(schutzflaeche\)/.test(melder))
   pruefe('die Prüfliste geht über akWurzelAnhaengen', /akWurzelAnhaengen\(dialog\)/.test(melder))
   pruefe(

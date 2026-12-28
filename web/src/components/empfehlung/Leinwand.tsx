@@ -4,7 +4,7 @@ import { PLATFORMS, type Fsk, type PlatformId, type StreamLink, type Title } fro
 import { loadSynopsis, type Synopsis } from '../../lib/data.ts'
 import { belegLink } from '@shared/quelle.ts'
 import { fuehreTasteAus, tasteZuAktion } from '../../lib/empfehlung-bedienung.ts'
-import { metaZeile } from '../../lib/empfehlung-reise.ts'
+import { metaZeile, staffelText } from '../../lib/empfehlung-reise.ts'
 import { useEscape } from '../../lib/escape.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { TrailerKino } from '../detail/kino.tsx'
@@ -124,7 +124,7 @@ export function Leinwand({ k, titel, genres, eigene, zurueck }: {
               <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm text-ak-leise">
                 <span>{metaZeile(k, titel?.runtimeMin)}</span>
                 {nichtBei && <span className="text-xs text-ak-sehr-leise">{t('empf.nichtBeiDeinen')}</span>}
-                {k.ab !== undefined && <span className="w-full text-xs text-ak-warnung-text">{t('empf.staffel', { n: k.ab })}</span>}
+                {k.ab !== undefined && <span className="w-full text-xs text-ak-warnung-text">{t(staffelText(k), { n: k.ab })}</span>}
               </div>
             </div>
           </div>

@@ -13,7 +13,7 @@ function tagText(iso: string, jahr: string): string {
   return iso.startsWith(jahr) ? voll.slice(0, 6) : voll
 }
 
-/** Was offen ist und wann: „Folgen 9–13 · 3 Termine seit 01.11.“, „Kinostart 18.08.“, „Folge 4 · am 02.12.“; ohne Termin nur „Folgen 2–170“. */
+/** Was offen ist und wann: „Folgen 9–13 · 3 Termine seit 01.11.“, „Kinostart 18.08.“, „Folge 4 · am 02.12.“; ohne Termin nur „Folgen 2–170“. Fehlt nur zu einigen Folgen der Termin, steht der letzte Tag da („zuletzt 14.12.“). */
 export function wasUndWann(e: VerpasstEintrag, jahr: string, t: Translate): string {
   const was = e.film ? t('verpasst.film') : e.folgen && folgenText(e.folgen, t)
   const letzter = e.tage.at(-1)
@@ -22,7 +22,9 @@ export function wasUndWann(e: VerpasstEintrag, jahr: string, t: Translate): stri
   if (e.bereich === 'kino') return t('verpasst.kinostart', { d: erster })
   const folgen = was ?? (letzter.episode && letzter.platform === 'tv' ? t('verpasst.folge', { n: letzter.episode }) : undefined)
   /* Mit Folgenspanne trägt die Marke die Anzahl; die Zeile nennt nur Spanne und Beginn („Folgen 1–11 · seit 04.10.“). */
-  const wann = e.tage.length > 1
+  const wann = e.teilsOhneTermin
+    ? t('verpasst.zuletzt', { d: tagText(letzter.date, jahr) })
+    : e.tage.length > 1
     ? t(e.folgen && !e.film ? 'verpasst.seit' : 'verpasst.termineSeit', { n: e.tage.length, d: erster })
     : t('verpasst.am', { d: tagText(letzter.date, jahr) })
   return folgen ? `${folgen} · ${wann}` : wann

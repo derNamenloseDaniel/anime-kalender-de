@@ -7,11 +7,12 @@
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { pathToFileURL } from 'node:url'
 import { adressePasst } from '../shared/adresse-passt.ts'
 import { hatKeineEigeneSeite } from '../shared/kanal-anbieter.ts'
 import type { PlatformId, Release, Title } from '../shared/types.ts'
 import { meldeTitel } from './lib/quarantaene.ts'
+import { ROOT } from './lib/util.ts'
 
 const TITELDATEIEN = ['titles', 'cartoons', 'animationsfilme', 'ohne-synchro']
 
@@ -46,5 +47,5 @@ export function main(wurzel: string): number {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]!).href) {
-  process.exit(main(process.argv[2] ?? fileURLToPath(new URL('..', import.meta.url))))
+  process.exit(main(process.argv[2] ?? ROOT))
 }

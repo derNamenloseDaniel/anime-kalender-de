@@ -17,6 +17,7 @@ import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
 import { gitLokal, zugStandAmKopf } from './pr-nachrechnen-zug.mjs'
 import { ZUG, leseZugAktiv } from './zug-aktiv.mjs'
+import { listenBeleg } from './zug-listen-stand.mjs'
 import { zugTestsTor } from './zug-tests.mjs'
 
 const BAU = 'bestand-bauen.yml'
@@ -148,16 +149,31 @@ export function nachzugWelt(repo, token, anlegen = arbeitsRepoAnlegen) {
  * Tor am PR nach zug (07.12.2026): `hinterZug` = Commits, die zug dem Kopf voraus hat (ein REST-Abruf je geprüftem Kandidaten), nur für Basis zug bei
  * gelegtem Schalter; ein Abruffehler heißt `hinterZug: null` (unlesbar, `kandidat` weist ab). Seit F176 (11.12.2026) dazu `zugUeberschneidung`
  * (`zugStandAmKopf`: Dateien des PR aus demselben compare, die zug-Seite über git im Checkout; null = unlesbar, dann Nachzug wie bisher).
- * Je Kandidat frisch gerechnet: nach einem Merge im selben Lauf gilt die neue Spitze.
+ * Je Kandidat frisch gerechnet: nach einem Merge im selben Lauf gilt die neue Spitze. `beleg`: siehe `listenStandVon`.
  */
-export function hinterZugFeld(gh, repo, pr, git = gitLokal) {
+export function hinterZugFeld(gh, repo, pr, git = gitLokal, beleg = null) {
   if (pr.zugAktiv !== true || pr.basis !== ZUG) return {}
   try {
-    const stand = zugStandAmKopf(gh, repo, pr.kopf, git)
+    const stand = zugStandAmKopf(gh, repo, pr.kopf, git, beleg)
     return { hinterZug: stand.hinter, zugUeberschneidung: stand.ueberschneidung }
   } catch {
     return { hinterZug: null, zugUeberschneidung: null }
   }
+}
+
+/**
+ * zug-Stand eines PR, dem nur Mutantenlisten im Weg stehen, mit dem Beleg am gemergten Stand (`zug-listen-stand.mjs`); eine Zeile nennt das Ergebnis. Eigener
+ * Schritt, weil er 2 bis 4 s dauert: `details` liest auch PRs, die gar nicht frei sind. Ein REST-Abruf (compare) je Fall, dafür entfällt der Nachzug.
+ */
+export function listenStandVon(gh, repo, pr, git, beleg, zeile) {
+  let text = 'zug-Stand beim zweiten Lesen anders oder unlesbar'
+  const feld = hinterZugFeld(gh, repo, pr, git, (lage) => {
+    const u = beleg(lage)
+    text = u.text
+    return u
+  })
+  zeile(`MUTANTENLISTEN #${pr.nummer}: ${text}`)
+  return feld
 }
 
 /**
@@ -213,7 +229,7 @@ export function labelWelt(gh, repo) {
   }
 }
 
-export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN, git = gitLokal, zugTests = zugTestsTor({ gh, repoPfad: repo, git }) } = {}) {
+export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN, git = gitLokal, zugTests = zugTestsTor({ gh, repoPfad: repo, git }), beleg = listenBeleg({ git }) } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
   const zusammenfassung = process.env.GITHUB_STEP_SUMMARY
@@ -247,8 +263,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
       }))
     },
     ...nachzugWelt(repo, gitToken),
-    // `statusCheckRollup` eines PR (alle Läufe am Kopf)
-    checksVon: (n) => JSON.parse(gh(['pr', 'view', String(n), '--json', 'statusCheckRollup', '--jq', '.statusCheckRollup'])),
+    checksVon: (n) => JSON.parse(gh(['pr', 'view', String(n), '--json', 'statusCheckRollup', '--jq', '.statusCheckRollup'])), // alle Läufe am Kopf
     // Kommentare eines PR als { login, assoc, at, body }
     kommentareVon: (n) => zeilen(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`, '--paginate', '--jq', '.[] | {login: .user.login, assoc: .author_association, at: .created_at, body: .body}'])).map((z) => JSON.parse(z)),
     // Ohne Prüfstufe (die startet je PR ein pr-stufe): genügt für die Frage, ob eine verworfene Freigabe zurückgeholt werden soll
@@ -260,6 +275,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     }),
     details: (pr) => ({ ...welt.leicht(pr), stufe: stufeVon(pr.nummer, stufeSkript), ...hinterZugFeld(gh, repo, pr, git) }),
     zugStand: (pr) => zugStandVon(welt, gh, repo, pr, git),
+    listenStand: (pr) => listenStandVon(gh, repo, pr, git, beleg, welt.zeile),
     ketteLaeufe: (pr) => ketteLaeufeVon(gh, repo, pr),
     ketteFehltStand: (pr) => ketteFehltStandVon(gh, repo, pr),
     neuAnstossen: (n) => neuAnstossenVon(gh, repo, n),
@@ -267,13 +283,13 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
     kopfVon: (n) => gh(['pr', 'view', String(n), '--json', 'headRefOid', '--jq', '.headRefOid']).trim(),
     // main (bzw. die Basis) per update-branch in den PR-Zweig; neuer Kopf, null bei 4xx-Abweisung, Fehler bei unklarem Ausgang (nie wiederholen: `pr-nachrechnen-zweig.mjs`)
     nachziehen: (n, kopf) => aktualisiereZweig(gh, n, kopf, schlafe, (t) => welt.zeile(t)),
-    ankerRot: (pr) => ankerRotAmTestMerge(gh, repo, pr, ankerSpeicher, undefined, git), // Mutationsanker gegen den Test-Merge (Basis + PR); der Speicher gilt für den ganzen Lauf
+    ankerRot: (pr) => ankerRotAmTestMerge(gh, repo, pr, ankerSpeicher, undefined, git, beleg), // Mutationsanker gegen den Test-Merge (Basis + PR); der Speicher gilt für den ganzen Lauf
     ankerVorladen: ankerVorlader(gh, repo, ankerSpeicher, (t) => welt.zeile(t)), // Kaltstart der Listen einmal je Lauf, außerhalb der PR-Zeit (N-357)
     mergeStatus: (n) => gh(['pr', 'view', String(n), '--json', 'mergeStateStatus', '--jq', '.mergeStateStatus']).trim(),
     // nachrechnen liest nur (seit 21.11.2026 kein Nachzug bei bewegtem main), darum auch im Trockenlauf ohne Riegel
     nachrechnen: (n) => {
       const meldungen = []
-      const exit = nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t), undefined, git)
+      const exit = nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t), undefined, git, null, beleg)
       return { exit, text: meldungen.join(' | ') }
     },
     zugTests: (pr) => zugTests(pr.kopf, { fremd: pr.fremd }),

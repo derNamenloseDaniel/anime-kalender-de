@@ -121,8 +121,9 @@ export function prPfadeSeit(basis, kopf, git = gitLokal) {
  * sind. Enthält der Kopf die Spitze, wird nichts weiter gelesen.
  * Abrufe: ein compare je Aufruf (wie vorher), git statt REST für die zug-Seite; nur wenn git scheitert, ein zweiter compare. Die PR-Seite kommt aus
  * dem compare, bei Liste unlesbar (300 und mehr Dateien) aus git (`prPfadeSeit`).
+ * `beleg` (`listenBeleg` in `zug-listen-stand.mjs`, nur der Nacht-Merger setzt ihn): Belegt er den gemergten Stand, gilt die Überschneidung als keine.
  */
-export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal) {
+export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal, beleg = null) {
   const a = abstandMitBlobs(gh, repoPfad, kopf)
   if (a.hinter === 0) return { hinter: 0, ueberschneidung: [] }
   const prPfade = a.pfade ?? (a.basis === null ? null : prPfadeSeit(a.basis, kopf, git))
@@ -130,7 +131,9 @@ export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal) {
   const zug = zugSeite(a.basis, { gh, git, repoPfad })
   if (zug.pfade === null) return { hinter: a.hinter, ueberschneidung: null }
   const gemeinsam = ohneUnionDateien(ueberschneidung(prPfade, zug.pfade), git)
-  return { hinter: a.hinter, ueberschneidung: zug.spitzeDa ? ohneGleiche(gemeinsam, a.pfade === null ? kopf : a.blobs, git) : gemeinsam }
+  if (!zug.spitzeDa) return { hinter: a.hinter, ueberschneidung: gemeinsam }
+  const verschieden = ohneGleiche(gemeinsam, a.pfade === null ? kopf : a.blobs, git)
+  return { hinter: a.hinter, ueberschneidung: beleg?.({ basis: a.basis, kopf, gemeinsam: verschieden }).frei === true ? [] : verschieden }
 }
 
 /** Blob je Pfad am Stand `ref` (im Klon vorhanden) als Map; `WEG`, wo es die Datei dort nicht gibt. */
@@ -177,12 +180,12 @@ function ohneUnionDateien(gemeinsam, git) {
  * null = frei, sonst { exit, grund }. Basis zug: `sperrGruende` plus das Tor am PR (`zugTorGruende`, Daniel 07.12.2026, seit F176 11.12.2026: Kopf
  * enthält die zug-Spitze oder liegt ohne Überschneidung dahinter; Prüfkette SUCCESS auf dem Kopf). Abruffehler (Kopfzeit, compare) schlagen durch.
  */
-export function zugSperre(pr, gh, git = gitLokal) {
+export function zugSperre(pr, gh, git = gitLokal, beleg = null) {
   if (pr.baseRefName === ZUG) {
     const sperre = sperrGruende({ ...pr, kopfZeit: kopfZeitVon(gh, pr, new Map()) })
     // Meldet `sperrGruende` die Kette schon (rot/offen), steht sie nicht doppelt da; übersprungen sieht nur `ketteErfolgGrund`
     const kette = sperre.some((g) => g.startsWith('Kette')) ? null : ketteErfolgGrund(pr.statusCheckRollup)
-    const stand = zugStandAmKopf(gh, '{owner}/{repo}', pr.headRefOid, git)
+    const stand = zugStandAmKopf(gh, '{owner}/{repo}', pr.headRefOid, git, beleg)
     const gruende = [...sperre, kette, hinterZugGrund(stand.hinter, stand.ueberschneidung)].filter((g) => g !== null)
     if (gruende.length === 0) return null
     return { exit: nurHinterZug(gruende) ? EXIT_HINTER_ZUG : EXIT_ZUG_SPERRE, grund: `Sammelzug: nicht frei – ${gruende.join('; ')}` }

@@ -10,7 +10,8 @@
  *     alle anderen von der Basis. Das ist genau der Merge-Stand, solange Basis und PR keine gemeinsame Datei ändern, die für die Anker zählt (eine
  *     Mutationsliste oder ein Ziel einer Liste); sonst „unklar“ (kein Merge, im Zweifel nichts tun). Ausnahme (Q9ad): eine gemeinsame Datei, die die
  *     `.gitattributes` der Basis mit `merge=union` führt (check-logic-liste.txt u. a.), ist ableitbar: Zeilen der Basis ohne die vom PR entfernten, plus die
- *     vom PR hinzugefügten (`unionStand`); fehlt der gemeinsame Vorfahr oder die Datei auf einer Seite, bleibt es „unklar“.
+ *     vom PR hinzugefügten (`unionStand`); fehlt der gemeinsame Vorfahr oder die Datei auf einer Seite, bleibt es „unklar“. Zweite Ausnahme (28.12.2026):
+ *     sind es nur Mutantenlisten und belegt `beleg` (`zug-listen-stand.mjs`) genau diesen gemergten Stand, sind die Anker dort schon geprüft.
  *
  * Kosten: Das Verzeichnis `tools/mutationen` wird je PR einmal gelistet (ein Aufruf); der Inhalt einer Liste wird über ihre Blob-Kennung gelesen und im
  * `speicher` (je Lauf) behalten: zwei PRs teilen sich fast alle Listen, die erste Prüfung eines Laufs liest sie einmal. Die Überlagerung braucht je PR einen
@@ -200,13 +201,14 @@ function unionStaende(gh, repo, { basis, kopf, vorfahr }, pfade, speicher) {
 }
 
 /** Ableitung ohne gültigen Test-Merge (siehe Kopfkommentar, Weg 2): { unklar, fehler } wie `ankerRotAmTestMerge`. */
-function ueberlagert(gh, repo, pr, basis, speicher, lokal, git) {
+function ueberlagert(gh, repo, pr, basis, { speicher, lokal, git, beleg }) {
   const aus = basisDateien(gh, repo, pr.kopf, basis, git)
   if (aus === null) return { unklar: `Vergleich Basis gegen PR-Kopf hat ${VERGLEICH_GRENZE} oder mehr Dateien, möglicherweise abgeschnitten`, fehler: [], dauerhaft: true }
   const stand = lieser(gh, repo, { basis, kopf: pr.kopf, pfade: pr.pfade }, speicher, lokal)
   const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.dateien.has(p)), stand)
   const union = relevant.length > 0 ? unionPfade(liesAm(gh, repo, '.gitattributes', basis, speicher) ?? '', relevant) : []
   const unklar = relevant.filter((p) => !union.includes(p))
+  if (unklar.length > 0 && beleg?.({ basis: aus.mergeBasis, kopf: pr.kopf, gemeinsam: unklar, spitze: basis }).frei === true) return { unklar: null, fehler: [] }
   if (unklar.length > 0) return { unklar: `Basis und PR ändern beide ${unklar.slice(0, 3).join(', ')}; der Merge-Stand ist hier nicht abgeleitet`, fehler: [] }
   const s = union.length > 0 ? unionStaende(gh, repo, { basis, kopf: pr.kopf, vorfahr: aus.mergeBasis }, union, speicher) : { texte: new Map() }
   if (s.unklar) return { unklar: `Basis und PR ändern beide ${union.slice(0, 3).join(', ')} (merge=union): ${s.unklar}`, fehler: [] }
@@ -217,10 +219,10 @@ function ueberlagert(gh, repo, pr, basis, speicher, lokal, git) {
  * `welt.ankerRot(pr)`: { unklar: null | Text, fehler: [Zeilen] }. `pr.pfade` sind die Dateien des PR (auch Umbenennungs-Ursprünge), `pr.kopf` sein Kopf.
  * `speicher` = Map, die der Aufrufer je Lauf hält (gleiche Blob-Kennung = gleicher Inhalt).
  */
-export function ankerRotAmTestMerge(gh, repo, pr, speicher = new Map(), lokal = lokalLesen, git = gitLokal) {
+export function ankerRotAmTestMerge(gh, repo, pr, speicher = new Map(), lokal = lokalLesen, git = gitLokal, beleg = null) {
   const t = testMerge(gh, repo, pr.nummer)
   if (t.unklar) return { unklar: t.unklar, fehler: [] }
-  if (!t.sha) return ueberlagert(gh, repo, pr, t.basis, speicher, lokal, git)
+  if (!t.sha) return ueberlagert(gh, repo, pr, t.basis, { speicher, lokal, git, beleg })
   const { lies, listen } = lieser(gh, repo, { basis: t.sha, kopf: t.sha, pfade: [] }, speicher, lokal)
   return { unklar: null, fehler: ankerRot(pr.pfade, lies, listen) }
 }

@@ -98,6 +98,7 @@ const SOLL = [
   ['WÜRDE ÜBERNAHME ANSTOSSEN', 'TROCKENLAUF (x)'],
   ['ZEIT', 'ohne Grundzeile'],
   ['ZUG-TESTS', 'ohne Grundzeile'],
+  ['MUTANTENLISTEN', 'ohne Grundzeile'],
   ['EREIGNIS', 'ohne Grundzeile'],
   ['NACHPRÜFUNG OFFEN', 'ohne Grundzeile'],
   ['KEINE NACHPRÜFUNG', 'ohne Grundzeile'],

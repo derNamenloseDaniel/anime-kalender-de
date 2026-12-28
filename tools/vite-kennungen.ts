@@ -11,6 +11,7 @@ import { uebersetzeVerzeichnis } from '../pipeline/lib/ausgabe-kennung.ts'
 import { ergaenzeFeeds } from '../pipeline/lib/abo-feeds.ts'
 import { ergaenzeNewsGesicht } from '../pipeline/lib/news-gesicht.ts'
 import { ergaenzeCartoonSeiten, ergaenzeStartKoepfe } from '../pipeline/lib/start-koepfe.ts'
+import { ergaenzeWochenTeile, teilungZeile } from '../pipeline/lib/wochen-teilen.ts'
 
 const KENNUNGEN = 'data/kennungen.json'
 const MARKE = '.eigene-kennungen'
@@ -25,6 +26,8 @@ export function uebersetzteKopie(wurzel = process.cwd()): string {
   ergaenzeNewsGesicht(kopie)
   ergaenzeStartKoepfe(kopie)
   ergaenzeCartoonSeiten(kopie)
+  const teilung = ergaenzeWochenTeile(kopie)
+  if (teilung) console.log(teilungZeile(teilung))
   return kopie
 }
 
@@ -47,6 +50,7 @@ export function eigeneKennungen(kopie: string): Plugin {
       ergaenzeNewsGesicht(ziel)
       ergaenzeStartKoepfe(ziel)
       ergaenzeCartoonSeiten(ziel)
+      ergaenzeWochenTeile(ziel)
       writeFileSync(join(ziel, MARKE), '')
     },
   }

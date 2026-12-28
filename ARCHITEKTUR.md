@@ -51,7 +51,7 @@ Dateizahl: <!-- kennzahlen:public-dateien -->6499 Dateien in `public/` (Schwelle
 | `index-*.js` (App) | 210,7 KB |
 | `index-*.css` | 25,7 KB |
 | `meta.json` | <!-- kennzahlen:meta-gzip -->2,5 KB gzip, Stand 12.11.2026<!-- /kennzahlen --> |
-| `woche-kacheln.json` (Wochenansicht, nur Kachelfelder) | <!-- kennzahlen:woche-kacheln-gzip -->10,0 KB gzip (schwankt mit dem Wochenfenster), Stand 12.11.2026<!-- /kennzahlen --> |
+| `woche-kacheln.json` (Wochenansicht, nur Kachelfelder; der Start lädt daraus `woche-start.json`, max. 10 KB) | <!-- kennzahlen:woche-kacheln-gzip -->10,0 KB gzip (schwankt mit dem Wochenfenster), Stand 12.11.2026<!-- /kennzahlen --> |
 | **Summe** | misst `tools/start-budget.mjs` (keine Handzahl) |
 
 Gezählt wird, was der Wächter `tools/start-budget.mjs` misst (Stand 18.10.2026). Die Zeilen für `index-*.js`, `index-*.css` und `index.html` stammen aus dem Bau von `dist` und sind in diesem Stand (25.10.2026) nicht neu gemessen. Ohne Bedienung lädt die Seite danach innerhalb von
@@ -65,7 +65,7 @@ Nachgeladen wird nur, wer es anfordert:
 - Cover-Bilder direkt von AniList, nicht von uns
 
 Diese Trennung ist die wichtigste Architekturentscheidung des Projekts und der Grund, warum
-der Kalender trotz 2.922 Titeln (Stand 25.10.2026) unter der Grenze von 250 KB startet (Messung: `tools/start-budget.mjs`).
+der Kalender trotz 2.922 Titeln unter der Grenze von 190 KB startet (Messung: `tools/start-budget.mjs`).
 
 **Laufzeit-Budgets (18.11.2026):** Neben den Bytes beim Bau wachen zwei Messungen über die laufende Seite — Lighthouse mobil je Seite (LCP, CLS, TBT, Byte-Gewicht mit Covern, vier Kategorien; Grenzen und Basis in `tools/lighthouse-grenzen.mjs`) und der Leerlauf (CPU < 1 %, kein Takt unter 1 s, keine Dauer-Animation, Heap-Wachstum ≤ 1 MB; `tools/leerlauf-urteil.mjs`). Beide in der PR-Kette und täglich gegen live; Messrezept in `docs/wissen/betrieb.md`, „Lighthouse und Leerlauf als Wächter“.
 
@@ -99,7 +99,7 @@ Der Kalender zeigt ohnehin nie mehr als eine Woche gleichzeitig. Aufwand: klein,
 Ladelogik dafür steht bereits.
 
 *Stand 08.10.2026:* Die Summe lag bei ≈ 590 KB (Start, mit Code). Statt der Monatsteilung startet
-die Wochenansicht aus `woche.json` (seit 25.10.2026 `woche-kacheln.json`, Größe siehe Tabelle oben), die vollen Dateien laden danach nach — Zahlen und
+die Wochenansicht aus `woche.json` (heute `woche-start.json`), die vollen Dateien laden danach nach — Zahlen und
 Regeln in `docs/wissen/datensatz.md`, „Wochen-Datei zuerst umgesetzt".
 
 ### 2. Ein Datenfeld interessiert nur eine Minderheit

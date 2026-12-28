@@ -1136,6 +1136,9 @@ pipeline/check-wikipedia-sprecher-sammeln.ts
 pipeline/check-wikipedia-sprecher.ts
 pipeline/check-woche-beleg.ts
 pipeline/check-woche-groesse.ts
+pipeline/check-wochen-rest.ts
+pipeline/check-wochen-start-grenze.ts
+pipeline/check-wochen-teilen.ts
 pipeline/check-woche-jahreswechsel.ts
 pipeline/check-woche-neue-serien.ts
 pipeline/check-woche-vorfaelle.ts

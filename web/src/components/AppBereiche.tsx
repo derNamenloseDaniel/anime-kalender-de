@@ -1,5 +1,6 @@
 import type { ReleaseEvent } from '@shared/types.ts'
 import { todayIso } from '@shared/time.ts'
+import type { WochenErst } from '@shared/wochen-teil.ts'
 import type { DatenbankEingabe } from '../lib/app-ansicht.ts'
 import type { Dataset } from '../lib/data.ts'
 import { toggleValue, type FilterState } from '../lib/filters.ts'
@@ -70,7 +71,7 @@ export interface InhaltProps extends Merkliste {
   events: ReleaseEvent[]
   tvAus: boolean
   setTvAus: (aus: boolean) => void
-  termine: { alle: string[]; sichtbar: string[] }
+  termine: { alle: string[]; sichtbar: string[]; erst?: WochenErst }
   datenbank: DatenbankEingabe
 }
 

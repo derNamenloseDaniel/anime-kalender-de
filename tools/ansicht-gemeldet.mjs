@@ -13,7 +13,7 @@ export const FAELLE = [
   { name: 'Kachel', adresse: 'http://ak.test/', element: 'article:has([data-gemeldet])', cover: 'div.relative > div' },
   { name: 'Monatsliste', adresse: 'http://ak.test/#/monat', element: 'button[data-schliesst]:has([data-gemeldet])', cover: 'span.relative', tag: 'button:has([data-monatspunkt])' },
 ]
-const DATEIEN = /^\/data\/(woche-kacheln|woche|events)\.json$/
+const DATEIEN = /^\/data\/(woche-start|woche-rest|woche|events)\.json$/
 /** Summe der Farbkanal-Unterschiede, ab der zwei Pixel als verschieden gelten. */
 const VERSCHIEDEN = 12
 /** So weit unter die Kachel reicht das Bild: Ist die Marke ihr letztes Element, liegt die Zeile darunter im Abstand zur nächsten. */

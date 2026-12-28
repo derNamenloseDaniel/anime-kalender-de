@@ -12,6 +12,7 @@ import { CARTOON_SEITEN_MUSTER } from '../shared/cartoon-seiten.ts'
 import { NEWS_REST } from '../shared/news-teil.ts'
 import { START_KOEPFE } from '../shared/start-koepfe.ts'
 import { toIsoDate } from '../shared/time.ts'
+import { WOCHE_REST, WOCHE_START } from '../shared/wochen-teil.ts'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen } from './daten-kennungen.ts'
 import { kopfAnsichtBilder } from './vite-vorladen-bilder.ts'
 
@@ -63,6 +64,15 @@ if (kopfVon('news')?.erst) {
   if (!existsSync(join(datenOrdner, `${NEWS_REST}.json`))) fehler.push(`data/${NEWS_REST}.json fehlt, news-kopf.json trägt nur den Anfang`)
   if (!vorgeladeneDateien.includes(`${NEWS_REST}.json`)) fehler.push(`Vorladen: ${NEWS_REST}.json fehlt`)
 }
+
+/* Ebenso die Woche: Ohne `woche-rest.json` blieben die übrigen Tage leere Plätze, bis der volle Datensatz da ist. */
+if (existsSync(join(datenOrdner, `${WOCHE_START}.json`))) {
+  if (!vorgeladeneDateien.includes(`${WOCHE_START}.json`)) fehler.push(`Vorladen: ${WOCHE_START}.json fehlt`)
+  const { erst } = JSON.parse(lies(`data/${WOCHE_START}.json`))
+  const rest = existsSync(join(datenOrdner, `${WOCHE_REST}.json`)) ? JSON.parse(lies(`data/${WOCHE_REST}.json`)) : undefined
+  if (erst?.marke !== rest?.marke) fehler.push(`data/${WOCHE_REST}.json (${rest?.marke ?? 'fehlt'}) gehört nicht zu ${WOCHE_START}.json (${erst?.marke ?? 'ganze Woche'})`)
+  if (erst && !vorgeladeneDateien.includes(`${WOCHE_REST}.json`)) fehler.push(`Vorladen: ${WOCHE_REST}.json fehlt`)
+} else fehler.push(`data/${WOCHE_START}.json fehlt`)
 
 const buendel = readdirSync(join(dist, 'assets')).filter((n) => n.endsWith('.js')).map((n) => lies(join('assets', n))).join('\n')
 for (const [name, kennung] of eintraege) if (!buendel.includes(`"${name}":"${kennung}"`)) fehler.push(`Bündel kennt ${name}:${kennung} nicht`)

@@ -69,6 +69,19 @@ export function meldeSprung(y: number): void {
   window.addEventListener('scrollend', sprungVorbei, { once: true })
 }
 
+/** Ruft `f`, sobald kein weicher Sprung zu „heute“ mehr läuft: Rollte die Seite dazwischen von selbst (`StelleHalten`), bräche er mitten in der Woche ab. */
+export function nachSprung(f: () => void): void {
+  const noch = sprung ? SPRUNG_MS - (performance.now() - sprung.zeit) : 0
+  if (noch <= 0) return f()
+  const los = () => {
+    window.clearTimeout(frist)
+    window.removeEventListener('scrollend', los)
+    f()
+  }
+  const frist = window.setTimeout(los, noch)
+  window.addEventListener('scrollend', los)
+}
+
 /** Das Logo heißt „zu heute“: Der Kalender springt danach wie beim ersten Besuch. */
 export function vergissWoche(): void {
   stellen.delete('woche')

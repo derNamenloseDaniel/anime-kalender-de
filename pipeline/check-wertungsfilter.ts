@@ -116,7 +116,7 @@ const ansichtQuelle = readFileSync(new URL('../web/src/lib/app-ansicht.ts', impo
 const appQuelle = readFileSync(new URL('../web/src/App.tsx', import.meta.url), 'utf8')
 pruefe(
   'app-ansicht.ts: Kalender filtert über wertungNurMitVollenDaten mit dem Ladezustand',
-  ansichtQuelle.includes('eventsFuerAnsichtGen(eingabe[0], wertungNurMitVollenDaten(eingabe[1]!, !!eingabe[2])'),
+  ansichtQuelle.includes('termineGen(eingabe[0], wertungNurMitVollenDaten(eingabe[1]!, !!eingabe[2])'),
   'Aufruf fehlt oder nimmt nicht `!!voll` (eingabe[2])',
 )
 pruefe(

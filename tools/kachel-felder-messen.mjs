@@ -58,7 +58,7 @@ const umhuelle = (objekt, pfad) => {
 const echt = Response.prototype.json
 Response.prototype.json = async function () {
   const d = await echt.call(this)
-  if (!this.url.includes('/data/woche-kacheln')) return d
+  if (!this.url.includes('/data/woche-start')) return d
   return { von: d.von, bis: d.bis, titles: umhuelle(d.titles, 'title'), releases: umhuelle(d.releases, 'release'), events: umhuelle(d.events, 'event') }
 }
 `
@@ -101,7 +101,7 @@ function ausliefern(daten) {
     const url = new URL(route.request().url())
     if (url.hostname !== 'ak.test') return route.fulfill({ status: 200, contentType: 'image/png', body: EIN_PUNKT })
     if (/\/data\/(titles-core|releases|events)\.json$/.test(url.pathname)) await new Promise((fertig) => setTimeout(fertig, 40000))
-    if (/\/data\/woche-kacheln\.json$/.test(url.pathname)) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(daten) })
+    if (/\/data\/woche-start\.json$/.test(url.pathname)) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(daten) })
     const datei = path.join(DIST, url.pathname === '/' ? '/index.html' : url.pathname)
     if (!datei.startsWith(DIST) || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
     let inhalt = await readFile(datei)

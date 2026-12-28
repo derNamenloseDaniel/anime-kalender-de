@@ -930,7 +930,7 @@ for (const [text, teil, ort] of [
 
 /*
   Naruto Shippuden (27.12.2026): Staffel 1, 6, 10 und 12 bis 15 abrufbar, die anderen in der Region gesperrt. Seit dem Beleg je
-  Staffelseite sendet der Klick auch die gesperrten; hier weist er sie ab (Seite ohne Kennung). Jede abgewiesene steht mit wahrem Grund und dem Link ihrer eigenen Staffelseite (samt Query) unter „übersprungen“, nicht unter
+  Staffelseite sendet der Klick auch die gesperrten; hier weist er sie ab (Seite ohne Kennung). Jede abgewiesene steht mit wahrem Grund und dem Link ihrer eigenen Staffelseite (samt Query) unter „zurückgestellt“, nicht unter
   „selbst prüfen“. Staffel 23 und 24 teilen sich eine ASIN.
 */
 {
@@ -956,10 +956,10 @@ for (const [text, teil, ort] of [
   const daten = w.kontext.akPrimeEndeDaten({ grund: 'nichts mehr offen', uebersprungen: [...w.lauf().uebersprungen, 'Bleach – Knopf blieb bei: x', 'Zeile ohne Grund'] })
   const gruppe = (art) => daten.gruppen.find((g) => g.art === art)?.eintraege ?? []
   pruefe('Shippuden: „selbst prüfen“ enthält keine gesperrte Staffel, eine Zeile ohne Grund bleibt dort', gruppe('pruefen').map((e) => e.titel).join() === 'Bleach,Zeile ohne Grund', gruppe('pruefen'))
-  pruefe('Shippuden: die 17 gesperrten stehen unter „übersprungen“', gruppe('uebersprungen').length === 17, gruppe('uebersprungen').length)
-  const s2 = gruppe('uebersprungen').find((e) => e.titel === 'Naruto · Staffel 2')
+  pruefe('Shippuden: die 17 gesperrten stehen unter „zurückgestellt“ (nichts zu tun)', gruppe('zurueck').length === 17, gruppe('zurueck').length)
+  const s2 = gruppe('zurueck').find((e) => e.titel === 'Naruto · Staffel 2')
   pruefe('Shippuden: Link führt auf die Staffelseite, nicht auf die Titelseite', s2?.url === 'https://www.amazon.de/gp/video/detail/B0STAFFEL02', s2)
-  const s24 = gruppe('uebersprungen').find((e) => e.titel === 'Naruto · Staffel 24')
+  const s24 = gruppe('zurueck').find((e) => e.titel === 'Naruto · Staffel 24')
   pruefe('Shippuden: geteilte ASIN behält die Query der Staffel', s24?.url === 'https://www.amazon.de/gp/video/detail/B0STAFFEL23?ref_=atv_dp_season_select_s24', s24)
 }
 

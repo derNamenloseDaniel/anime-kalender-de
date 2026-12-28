@@ -1,5 +1,5 @@
 {
-  "geholtAm": "2026-12-22T19:05:42.250Z",
+  "geholtAm": "2026-12-28T05:06:55.788Z",
   "titel": {
     "16870": {
       "programm": "the-last-naruto-the-movie-p_226250",
@@ -781,6 +781,13 @@
           "ab": "2026-12-18",
           "staffel": 3,
           "folge": 30
+        },
+        {
+          "video": "wenn-die-zukunft-auf-dem-spiel-steht-c_2278655",
+          "titel": "Wenn die Zukunft auf dem Spiel steht",
+          "ab": "2026-12-25",
+          "staffel": 3,
+          "folge": 31
         },
         {
           "video": "unser-versprechen-c_294754",
@@ -1805,6 +1812,13 @@
           "staffel": 3,
           "dt": "Vierte Phasi-wasi",
           "ab": "2026-12-18"
+        },
+        {
+          "nr": 131,
+          "st": 31,
+          "staffel": 3,
+          "dt": "Wenn die Zukunft auf dem Spiel steht",
+          "ab": "2026-12-25"
         }
       ]
     }

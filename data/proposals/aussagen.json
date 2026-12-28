@@ -1,105 +1,18 @@
 {
   "format": 2,
-  "stand": "2026-12-25",
+  "stand": "2026-12-28",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-feld-nicht-gelesen": 4,
-    "stream-anbieter-ohne-plattform": 1,
-    "artikel-mit-einer-aussage-verworfen": 1,
-    "block-ohne-felder-und-tag": 49,
-    "stream-noch-nicht-verfuegbar": 32,
-    "block-datum-nicht-lesbar": 3
+    "tv-zeile-unlesbar": 1,
+    "stream-anbieter-ohne-plattform": 10,
+    "block-ohne-felder-und-tag": 66,
+    "block-feld-nicht-gelesen": 6,
+    "artikel-abgang-uebersprungen": 1,
+    "artikel-mit-einer-aussage-verworfen": 2,
+    "block-datum-nicht-lesbar": 4,
+    "stream-noch-nicht-verfuegbar": 3
   },
   "aussagen": [
-    {
-      "id": "https://www.anime2you.de/news/1064193/crunchyroll-psyren-synchro-und-mehr/|Aoashi|Staffel 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-27",
-      "fingerabdruck": "707e0ef585e3",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1064193/crunchyroll-psyren-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-26",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Aoashi",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-26",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "woechentlich": true,
-        "zeit": "11:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Aoashi« – Staffel 2\nEpisoden: 1 auf Deutsch verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Sonntag um 11:00 Uhr\nStream: Prime Video, Crunchyroll",
-        "offen": {
-          "grund": "Japan-Start passt nicht zum genannten Tag 2026-10-26 (Aoashi Staffel 2: 2026-10-04)",
-          "kandidaten": [
-            {
-              "id": 191788,
-              "name": "Aoashi Staffel 2",
-              "jpStart": "2026-10-04"
-            }
-          ]
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 270
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1064193/crunchyroll-psyren-synchro-und-mehr/|PSYREN||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-27",
-      "fingerabdruck": "40bf517764bc",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1064193/crunchyroll-psyren-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-26",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "PSYREN",
-        "art": "start",
-        "plattformen": [
-          "primevideo",
-          "crunchyroll"
-        ],
-        "datum": "2026-10-26",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "woechentlich": true,
-        "zeit": "16:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»PSYREN«\nEpisoden: 1 auf Deutsch verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Montag um 16:30 Uhr\nStream: Prime Video, Crunchyroll",
-        "zuordnung": {
-          "anilistId": 204011,
-          "name": "Psyren",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "ankuendigung": {
-            "omuAb": "2026-10",
-            "synchro": "angekuendigt"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 308
-      }
-    },
     {
       "id": "https://www.anime2you.de/news/1064806/adn-neuzugaenge-im-november-2026/|I Parry Everything!||start|adn+primevideo",
       "erstGesehen": "2026-10-28",
@@ -331,100 +244,6 @@
         "inhaltZeichen": 231
       },
       "geaendert": "2026-10-29"
-    },
-    {
-      "id": "https://www.anime2you.de/news/1065119/crunchyroll-detective-is-already-dead-synchro-und-mehr/|Magic Knight Rayearth||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-29",
-      "fingerabdruck": "74ca85e5b688",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1065119/crunchyroll-detective-is-already-dead-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-28",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Magic Knight Rayearth",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll",
-          "primevideo"
-        ],
-        "datum": "2026-10-28",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "woechentlich": true,
-        "zeit": "17:15",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Magic Knight Rayearth«\nEpisoden: 1 auf Deutsch verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Mittwoch um 17:15 Uhr\nStream: Crunchyroll, Prime Video",
-        "offen": {
-          "grund": "Japan-Start passt nicht zum genannten Tag 2026-10-28 (Magic Knight Rayearth: 2026-10-07; Magic Knight Rayearth: 1994-10-17)",
-          "kandidaten": [
-            {
-              "id": 178868,
-              "name": "Magic Knight Rayearth",
-              "jpStart": "2026-10-07"
-            },
-            {
-              "id": 435,
-              "name": "Magic Knight Rayearth",
-              "jpStart": "1994-10-17"
-            }
-          ]
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 339
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1065119/crunchyroll-detective-is-already-dead-synchro-und-mehr/|The Detective Is Already Dead|Staffel 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-10-29",
-      "fingerabdruck": "96dc536e5bf0",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1065119/crunchyroll-detective-is-already-dead-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-28",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Detective Is Already Dead",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll",
-          "primevideo"
-        ],
-        "datum": "2026-10-28",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "woechentlich": true,
-        "zeit": "15:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The Detective Is Already Dead« – Staffel 2\nEpisoden: 1 auf Deutsch verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Mittwoch um 15:30 Uhr\nStream: Crunchyroll, Prime Video",
-        "offen": {
-          "grund": "Japan-Start passt nicht zum genannten Tag 2026-10-28 (The Detective Is Already Dead: Staffel 2: 2026-10-07)",
-          "kandidaten": [
-            {
-              "id": 152677,
-              "name": "The Detective Is Already Dead: Staffel 2",
-              "jpStart": "2026-10-07"
-            }
-          ]
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 363
-      }
     },
     {
       "id": "https://www.anime2you.de/news/1065078/aniverse-november-2026-neuzugaenge/|M.A.S.K.||start|primevideo",
@@ -676,175 +495,6 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 277
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1065067/disney-plus-bleach-finale-und-mehr/|Bleach: Thousand-Year Blood War|Finale|start|disneyplus",
-      "erstGesehen": "2026-10-29",
-      "fingerabdruck": "815c0b260a4f",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1065067/disney-plus-bleach-finale-und-mehr/",
-          "veroeffentlicht": "2026-10-28",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Bleach: Thousand-Year Blood War",
-        "zusatz": "Finale",
-        "art": "start",
-        "plattformen": [
-          "disneyplus"
-        ],
-        "datum": "2026-10-28",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "nein",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Bleach: Thousand-Year Blood War« – Finale\nEpisoden: 2 (Episode 9 und 10 von Part 4)\nSprache: Japanisch (UT)\nStream: Disney+",
-        "offen": {
-          "grund": "3 Titel mit diesem Namen",
-          "kandidaten": [
-            {
-              "id": 116674,
-              "name": "Bleach: Thousand-Year Blood War",
-              "jpStart": "2022-10-11"
-            },
-            {
-              "id": 159322,
-              "name": "Bleach: Thousand-Year Blood War",
-              "jpStart": "2023-07-08"
-            },
-            {
-              "id": 169755,
-              "name": "Bleach: Thousand-Year Blood War",
-              "jpStart": "2024-10-05"
-            }
-          ]
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 335
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1065067/disney-plus-bleach-finale-und-mehr/|Yu-Gi-Oh!|Staffel 5|start|disneyplus",
-      "erstGesehen": "2026-10-29",
-      "fingerabdruck": "9492ac0457d2",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1065067/disney-plus-bleach-finale-und-mehr/",
-          "veroeffentlicht": "2026-10-28",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Yu-Gi-Oh!",
-        "zusatz": "Staffel 5",
-        "art": "start",
-        "plattformen": [
-          "disneyplus"
-        ],
-        "datum": "2026-10-28",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 52,
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Yu-Gi-Oh!« – Staffel 5\nEpisoden: 52 (komplett)\nSprache: Deutsch\nStream: Disney+",
-        "offen": {
-          "grund": "16 Titel mit diesem Namen",
-          "kandidaten": [
-            {
-              "id": 859,
-              "name": "Digimon Data Squad",
-              "jpStart": "2006-04-02"
-            },
-            {
-              "id": 20552,
-              "name": "Yu-Gi-Oh! Arc-V",
-              "jpStart": "2014-04-06"
-            },
-            {
-              "id": 132477,
-              "name": "Larva Island Staffel 2",
-              "jpStart": "2019-03-01"
-            },
-            {
-              "id": 154983,
-              "name": "Aggretsuko: Staffel 5",
-              "jpStart": "2023-02-16"
-            },
-            {
-              "id": 185880,
-              "name": "Blue Exorcist: The Blue Night Saga",
-              "jpStart": "2025-01-05"
-            },
-            {
-              "id": 926,
-              "name": "Transformers Victory",
-              "jpStart": "1989-03-14"
-            },
-            {
-              "id": 1068,
-              "name": "Combattler V",
-              "jpStart": "1976-04-17"
-            },
-            {
-              "id": 1069,
-              "name": "VOLTES V",
-              "jpStart": "1977-06-04"
-            },
-            {
-              "id": 5028,
-              "name": "Major S5",
-              "jpStart": "2009-01-10"
-            },
-            {
-              "id": 5233,
-              "name": "The Slayers: Season 5",
-              "jpStart": "2009-01-12"
-            },
-            {
-              "id": 16347,
-              "name": "Usavich V",
-              "jpStart": "2012-12-05"
-            },
-            {
-              "id": 21673,
-              "name": "Symphogear XV",
-              "jpStart": "2019-07-07"
-            },
-            {
-              "id": 142298,
-              "name": "The Outcast: Staffel 5",
-              "jpStart": "2022-12-09"
-            },
-            {
-              "id": 155227,
-              "name": "Kingdom: Staffel 5",
-              "jpStart": "2024-01-14"
-            },
-            {
-              "id": 186834,
-              "name": "Immortality 5",
-              "jpStart": "2025-12-20"
-            },
-            {
-              "id": 10015286,
-              "name": "Ttobot V"
-            }
-          ]
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 402
       }
     },
     {
@@ -5710,7 +5360,11 @@
           "abstandTage": 2254
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "elainas-reise-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-04"
+          }
         }
       }
     },
@@ -5751,7 +5405,11 @@
           "abstandTage": 4529
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "akame-ga-kill-prosieben-fun",
+            "firstEpisodeDate": "2026-11-16"
+          }
         }
       }
     },
@@ -6053,7 +5711,11 @@
           "abstandTage": 4779
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-16664-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-24"
+          }
         },
         "inhaltZeichen": 320
       }
@@ -6212,7 +5874,11 @@
           "wie": "name-teil"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-1029-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-24"
+          }
         },
         "inhaltZeichen": 366
       }
@@ -6294,7 +5960,11 @@
           "abstandTage": 2261
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "elainas-reise-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-04"
+          }
         }
       }
     },
@@ -6335,7 +6005,11 @@
           "abstandTage": 4536
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "akame-ga-kill-prosieben-fun",
+            "firstEpisodeDate": "2026-11-16"
+          }
         }
       }
     },
@@ -6598,7 +6272,11 @@
           "abstandTage": 615
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "yaiba-samurai-legend-prosieben-maxx",
+            "firstEpisodeDate": "2026-11-05"
+          }
         }
       }
     },
@@ -9340,7 +9018,7 @@
       "id": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/|Elainas Reise||tv|tv",
       "erstGesehen": "2026-12-14",
       "fingerabdruck": "83474058b152",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
@@ -9373,7 +9051,11 @@
           "abstandTage": 2268
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "elainas-reise-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-04"
+          }
         }
       }
     },
@@ -9381,7 +9063,7 @@
       "id": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/|Akame ga KILL!||tv|tv",
       "erstGesehen": "2026-12-14",
       "fingerabdruck": "15001ae6b44d",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
@@ -9414,7 +9096,11 @@
           "abstandTage": 4543
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "akame-ga-kill-prosieben-fun",
+            "firstEpisodeDate": "2026-11-16"
+          }
         }
       }
     },
@@ -9599,7 +9285,7 @@
       "id": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/|Chainsaw Man||tv|tv",
       "erstGesehen": "2026-12-14",
       "fingerabdruck": "8d539eff4a31",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
@@ -9631,7 +9317,11 @@
           "abstandTage": 1528
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "chainsaw-man-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-18"
+          }
         }
       }
     },
@@ -9677,7 +9367,7 @@
       "id": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/|Eyeshield 21||tv|tv",
       "erstGesehen": "2026-12-14",
       "fingerabdruck": "c65f140e5fe1",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
@@ -9709,7 +9399,11 @@
           "abstandTage": 7927
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-15-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-09-20"
+          }
         }
       }
     },
@@ -10136,7 +9830,7 @@
       "id": "https://www.anime2you.de/news/1081768/anime-tv-programm-50-2026/|Elainas Reise||tv|tv",
       "erstGesehen": "2026-12-14",
       "fingerabdruck": "c0b1272a744c",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/anime-tv-programm-50-2026/",
@@ -10169,7 +9863,11 @@
           "abstandTage": 2261
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "elainas-reise-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-04"
+          }
         }
       }
     },
@@ -10177,7 +9875,7 @@
       "id": "https://www.anime2you.de/news/1081768/anime-tv-programm-50-2026/|Akame ga KILL!||tv|tv",
       "erstGesehen": "2026-12-14",
       "fingerabdruck": "25d682414f32",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/anime-tv-programm-50-2026/",
@@ -10210,7 +9908,11 @@
           "abstandTage": 4536
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "akame-ga-kill-prosieben-fun",
+            "firstEpisodeDate": "2026-11-16"
+          }
         }
       }
     },
@@ -10441,7 +10143,7 @@
       "id": "https://www.anime2you.de/news/1081768/anime-tv-programm-50-2026/|YAIBA: Samurai Legend||tv|tv",
       "erstGesehen": "2026-12-14",
       "fingerabdruck": "e973f6efc44f",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1081768/anime-tv-programm-50-2026/",
@@ -10473,7 +10175,11 @@
           "abstandTage": 615
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "yaiba-samurai-legend-prosieben-maxx",
+            "firstEpisodeDate": "2026-11-05"
+          }
         }
       }
     },
@@ -15486,7 +15192,7 @@
       "id": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/|Akame ga KILL!||tv|tv",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "4387198904d4",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -15519,7 +15225,11 @@
           "abstandTage": 4550
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "akame-ga-kill-prosieben-fun",
+            "firstEpisodeDate": "2026-11-16"
+          }
         }
       }
     },
@@ -15577,7 +15287,7 @@
       "id": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/|Tränen der Erinnerung||tv|tv",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "9e960bcfe901",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -15607,7 +15317,11 @@
           "wie": "name-teil"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-1029-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-24"
+          }
         }
       }
     },
@@ -15615,7 +15329,7 @@
       "id": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/|Die Legende der Prinzessin Kaguya||tv|tv",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "d7b33d8e4aea",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -15646,7 +15360,11 @@
           "abstandTage": 4779
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-16664-tv-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-24"
+          }
         }
       }
     },
@@ -15877,7 +15595,7 @@
       "id": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/|The Promised Neverland||tv|tv",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "a66547500549",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -15910,7 +15628,11 @@
           "abstandTage": 2902
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "the-promised-neverland-prosieben-fun",
+            "firstEpisodeDate": "2026-12-21"
+          }
         }
       }
     },
@@ -15958,7 +15680,7 @@
       "id": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/|Attack on Titan: The Last Attack|4K-Steelbook|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "6b3269bae1e9",
-      "offenOderUnklar": false,
+      "offenOderUnklar": true,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/",
@@ -15990,11 +15712,7 @@
           "vorbehalt": "Zusatz „4K-Steelbook\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-a2y-10019527-disc-2027-03-05",
-            "firstEpisodeDate": "2027-03-05"
-          }
+          "status": "nicht-abgeglichen"
         }
       }
     },
@@ -16002,7 +15720,7 @@
       "id": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/|Attack on Titan: The Last Attack|Standard|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "4db7f64bdfe2",
-      "offenOderUnklar": false,
+      "offenOderUnklar": true,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/",
@@ -16034,11 +15752,7 @@
           "vorbehalt": "Zusatz „Standard\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-a2y-10019527-disc-2027-03-05",
-            "firstEpisodeDate": "2027-03-05"
-          }
+          "status": "nicht-abgeglichen"
         }
       }
     },
@@ -16086,7 +15800,7 @@
       "id": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/|Dragon Ball Z|Movies Box – Vol. 3|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "e12f909fa60e",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/",
@@ -16118,7 +15832,11 @@
           "vorbehalt": "Zusatz „Movies Box – Vol. 3\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "dragon-ball-z-movies-box-3",
+            "firstEpisodeDate": "2027-03-19"
+          }
         }
       }
     },
@@ -16213,7 +15931,7 @@
       "id": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/|Spy x Family|Staffel 1 (Steelbook)|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "a056185c3e4e",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/",
@@ -16245,7 +15963,11 @@
           "vorbehalt": "Zusatz „Staffel 1 (Steelbook)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "spy-family-s1-steelbook",
+            "firstEpisodeDate": "2027-03-05"
+          }
         }
       }
     },
@@ -16417,7 +16139,7 @@
       "id": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/|Bitte zieh dich an, Takamine!|Vol. 2 (Limited Edition)|disc-verschoben|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "ca15898c97d6",
-      "offenOderUnklar": false,
+      "offenOderUnklar": true,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
@@ -16448,11 +16170,7 @@
           "vorbehalt": "Zusatz „Vol. 2 (Limited Edition)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "please-put-them-on-takamine-vol2",
-            "firstEpisodeDate": "2027-02-19"
-          }
+          "status": "nicht-abgeglichen"
         }
       }
     },
@@ -16460,7 +16178,7 @@
       "id": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/|Bitte zieh dich an, Takamine!|Vol. 3 (Limited Edition)|disc-verschoben|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "982423ab5247",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
@@ -16491,7 +16209,11 @@
           "vorbehalt": "Zusatz „Vol. 3 (Limited Edition)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "please-put-them-on-takamine-vol2",
+            "firstEpisodeDate": "2027-03-19"
+          }
         }
       }
     },
@@ -16928,7 +16650,7 @@
       "id": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/|Virgin Road|Vol. 2 (Limited Edition)|disc-verschoben|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "e90901f4e855",
-      "offenOderUnklar": false,
+      "offenOderUnklar": true,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
@@ -16959,11 +16681,7 @@
           "vorbehalt": "Zusatz „Vol. 2 (Limited Edition)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "virgin-road-vol2",
-            "firstEpisodeDate": "2027-01-08"
-          }
+          "status": "nicht-abgeglichen"
         }
       }
     },
@@ -17815,7 +17533,7 @@
       "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Attack on Titan: The Last Attack|4K-Steelbook|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "14f43b6c6862",
-      "offenOderUnklar": false,
+      "offenOderUnklar": true,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
@@ -17847,11 +17565,7 @@
           "vorbehalt": "Zusatz „4K-Steelbook\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-a2y-10019527-disc-2027-03-05",
-            "firstEpisodeDate": "2027-03-05"
-          }
+          "status": "nicht-abgeglichen"
         }
       }
     },
@@ -17859,7 +17573,7 @@
       "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Attack on Titan: The Last Attack|Standard|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "c312eb50a331",
-      "offenOderUnklar": false,
+      "offenOderUnklar": true,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
@@ -17891,11 +17605,7 @@
           "vorbehalt": "Zusatz „Standard\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-a2y-10019527-disc-2027-03-05",
-            "firstEpisodeDate": "2027-03-05"
-          }
+          "status": "nicht-abgeglichen"
         }
       }
     },
@@ -17943,7 +17653,7 @@
       "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Dragon Ball Z|Movies Box – Vol. 3|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "0b1d6e0a1346",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
@@ -17975,7 +17685,11 @@
           "vorbehalt": "Zusatz „Movies Box – Vol. 3\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "dragon-ball-z-movies-box-3",
+            "firstEpisodeDate": "2027-03-19"
+          }
         }
       }
     },
@@ -18070,7 +17784,7 @@
       "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Spy x Family|Staffel 1 (Steelbook)|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "c23f2cb7b60d",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
@@ -18102,7 +17816,11 @@
           "vorbehalt": "Zusatz „Staffel 1 (Steelbook)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "spy-family-s1-steelbook",
+            "firstEpisodeDate": "2027-03-05"
+          }
         }
       }
     },
@@ -18955,6 +18673,2162 @@
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 322
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/|Akame ga KILL!||tv|tv",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "155cb8401e1e",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Akame ga KILL!",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ProSieben FUN",
+        "folge": "Folge 12-13",
+        "datum": "2026-12-28",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "20:55",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 53/2026 und Montag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Uhrzeit steht mit „ab“",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Akame ga KILL!\nProSieben FUN · Folge 12-13 · Montag ab 20:55 Uhr",
+        "zuordnung": {
+          "anilistId": 20613,
+          "name": "Akame ga Kill: Schwerter der Assassinen",
+          "wie": "name-genau",
+          "abstandTage": 4557
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "akame-ga-kill-prosieben-fun",
+            "firstEpisodeDate": "2026-11-16"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/|Pokémon Horizonte: Wunder in Sicht||tv|tv",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "711c12e2a49a",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Pokémon Horizonte: Wunder in Sicht",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "SUPER RTL",
+        "folge": "Folge 5",
+        "datum": "2027-01-02",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "12:50",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 53/2026 und Samstag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Pokémon Horizonte: Wunder in Sicht\nSUPER RTL · Folge 5 · Samstag um 12:50 Uhr",
+        "zuordnung": {
+          "anilistId": 158871,
+          "name": "Pokémon Horizonte",
+          "wie": "name-teil",
+          "abstandTage": 1359
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "pokemon-horizonte-super-rtl-2027-01-02",
+            "firstEpisodeDate": "2027-01-02"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/|Beyblade X||tv|tv",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "a2db75bc92c0",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Beyblade X",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "TOGGO plus",
+        "folge": "Folge 131",
+        "datum": "2027-01-02",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "20:45",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 53/2026 und Samstag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Beyblade X\nTOGGO plus · Folge 131 · Samstag um 20:45 Uhr",
+        "zuordnung": {
+          "anilistId": 165159,
+          "name": "Beyblade X",
+          "wie": "name-genau",
+          "abstandTage": 1184
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/|Black Clover||tv|tv",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "40aeb9c0217c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Black Clover",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ProSieben MAXX",
+        "folge": "Vierte Staffel ab Folge 155",
+        "datum": "2026-12-28",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "16:45",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 53/2026 und Montag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Black Clover\nProSieben MAXX · Vierte Staffel ab Folge 155 · Montag um 16:45 Uhr",
+        "zuordnung": {
+          "anilistId": 97940,
+          "name": "Black Clover",
+          "wie": "name-genau",
+          "abstandTage": 3373
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "black-clover-s4-prosieben-maxx",
+            "firstEpisodeDate": "2026-12-28"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/|Higurashi: When They Cry – GOU||tv|tv",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "f5b7489fa661",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Higurashi: When They Cry – GOU",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "ProSieben FUN",
+        "folge": "Folge 1-2",
+        "datum": "2026-12-28",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "21:45",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 53/2026 und Montag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Uhrzeit steht mit „ab“",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Higurashi: When They Cry – GOU\nProSieben FUN · Folge 1-2 · Montag ab 21:45 Uhr",
+        "zuordnung": {
+          "anilistId": 114446,
+          "name": "Higurashi: When They Cry Gou",
+          "wie": "name-genau",
+          "abstandTage": 2279
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "higurashi-gou-prosieben-fun",
+            "firstEpisodeDate": "2026-12-28"
+          }
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/|Dragon Ball DAIMA||tv|tv",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "109f06b70910",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-tabelle"
+        },
+        "titel": "Dragon Ball DAIMA",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "sender": "TOGGO plus",
+        "folge": "Letzte Episode",
+        "datum": "2027-01-01",
+        "datumBedeutung": "abgeleitet-kw",
+        "deutsch": "unklar",
+        "zeit": "21:15",
+        "konfidenz": 0.5,
+        "gruende": [
+          "Tag abgeleitet: KW 53/2026 und Freitag",
+          "deutscher Sender, aber keine Fassung genannt",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "Dragon Ball DAIMA\nTOGGO plus · Letzte Episode am Freitag um 21:15 Uhr",
+        "zuordnung": {
+          "anilistId": 170083,
+          "name": "Dragon Ball Daima",
+          "wie": "name-genau",
+          "abstandTage": 812
+        },
+        "bestand": {
+          "status": "nicht-abgeglichen"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|Reborn!|Episode 154 bis 203|start|adn+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "bd0a70de7825",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Reborn!",
+        "zusatz": "Episode 154 bis 203",
+        "art": "start",
+        "plattformen": [
+          "adn",
+          "netflix"
+        ],
+        "datum": "2026-12-28",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "28. Dezember: »Reborn!« – Episode 154 bis 203\nEpisoden: 50 (Episode 154 bis 203)\nSprache: Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 1604,
+          "name": "REBORN!",
+          "wie": "name-genau",
+          "abstandTage": 7387,
+          "vorbehalt": "Zusatz „Episode 154 bis 203\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 356
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|Reborn! Hier kommt eine Klassenfahrt im Vongola-Stil!||start|adn+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "3db867d06b65",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Reborn! Hier kommt eine Klassenfahrt im Vongola-Stil!",
+        "art": "start",
+        "plattformen": [
+          "adn",
+          "netflix"
+        ],
+        "datum": "2026-12-28",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "28. Dezember: »Reborn! Hier kommt eine Klassenfahrt im Vongola-Stil!«\nLaufzeit: 27 Minuten\nSprache: Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 8532,
+          "name": "Reborn! Hier kommt eine Klassenfahrt im Vongola-Stil!",
+          "wie": "name-genau",
+          "abstandTage": 6131
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 357
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|Star Gate||start|crunchyroll+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "fafa1c9e873f",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Star Gate",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "netflix"
+        ],
+        "datum": "2026-12-30",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Chinesisch (UT)"
+        ],
+        "zitat": "30. Dezember: »Star Gate«\nEpisoden: 2 von unbekannt\nSprache: Chinesisch (UT)\nHinweis: Neue Episoden erscheinen mittwochs im Simulcast\nStream: Crunchyroll",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 391
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend||start|crunchyroll+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "7ff9b9ff144b",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "netflix"
+        ],
+        "datum": "2026-12-30",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "30. Dezember: »The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend«\nEpisoden: 1 von unbekannt\nSprache: Japanisch (UT)\nHinweis: Neue Episoden erscheinen mittwochs im Simulcast\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 202503,
+          "name": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 403
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|The Fledgling Demon Lord’s Starter Shop||start|crunchyroll+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "c9ca4cb31139",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Fledgling Demon Lord’s Starter Shop",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "netflix"
+        ],
+        "datum": "2026-12-31",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "31. Dezember: »The Fledgling Demon Lord’s Starter Shop«\nEpisoden: 1 von unbekannt\nSprache: Japanisch (UT)\nHinweis: Neue Episoden erscheinen donnerstags im Simulcast\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 213497,
+          "name": "The Fledgling Demon Lord's Starter Shop",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 373
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|Trinity Blood||start|netflix+primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "d6134bd8a222",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Trinity Blood",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "netflix"
+        ],
+        "kanal": "aniverse",
+        "datum": "2026-12-31",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "31. Dezember: »Trinity Blood«\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 27,
+          "name": "Trinity Blood",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-27-primevideo",
+            "firstEpisodeDate": "2026-12-31"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 367
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|Dragon Ball Super: Super Hero||start|netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "2d9e05a13f27",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Dragon Ball Super: Super Hero",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "anbieterText": "Joyn (nach der TV-Ausstrahlung auf ProSieben MAXX)",
+        "datum": "2026-12-31",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch"
+        ],
+        "zitat": "31. Dezember: »Dragon Ball Super: Super Hero«\nLaufzeit: 99 Minuten\nSprache: Deutsch\nStream: Joyn (nach der TV-Ausstrahlung auf ProSieben MAXX)",
+        "zuordnung": {
+          "anilistId": 133898,
+          "name": "Dragon Ball Super: Super Hero",
+          "wie": "name-genau",
+          "abstandTage": 1664
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 382
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|Mary und die Blume der Hexen||start|netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "c989fe72aac9",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Mary und die Blume der Hexen",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "anbieterText": "Joyn (nach der TV-Ausstrahlung auf ProSieben MAXX)",
+        "datum": "2026-12-31",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch"
+        ],
+        "zitat": "31. Dezember: »Mary und die Blume der Hexen«\nLaufzeit: 103 Minuten\nSprache: Deutsch\nStream: Joyn (nach der TV-Ausstrahlung auf ProSieben MAXX)",
+        "zuordnung": {
+          "anilistId": 97981,
+          "name": "Mary und die Blume der Hexen",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 389
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|Sword of the Demon Hunter||start|netflix+primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "2df67d72e342",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sword of the Demon Hunter",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "netflix"
+        ],
+        "datum": "2027-01-01",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "1. Januar: »Sword of the Demon Hunter«\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 143598,
+          "name": "Sword of the Demon Hunter: Kijin Gentôshô",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 403
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me||start|crunchyroll+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "5982a538f527",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "netflix"
+        ],
+        "datum": "2027-01-01",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "1. Januar: »The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me«\nEpisoden: 1 von unbekannt\nSprache: Japanisch (UT)\nHinweis: Neue Episoden erscheinen freitags im Simulcast\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 207782,
+          "name": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 392
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|YAIBA: Samurai Legend|Staffel 1|start|netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "31004fb1c3b7",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "YAIBA: Samurai Legend",
+        "zusatz": "Staffel 1",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-01",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "1. Januar: »YAIBA: Samurai Legend« – Staffel 1\nEpisoden: 24\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 177476,
+          "name": "Yaiba: Samurai Legend",
+          "wie": "name-genau",
+          "abstandTage": 636
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-177476-netflix",
+            "firstEpisodeDate": "2027-01-01"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 409
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|The Cat and the Dragon|Staffel 2|start|crunchyroll+netflix+primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "222255a82930",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Cat and the Dragon",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo",
+          "netflix"
+        ],
+        "datum": "2027-01-02",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "2. Januar: »The Cat and the Dragon« – Staffel 2\nEpisoden: 1 von unbekannt\nSprache: Japanisch (UT)\nHinweis: Neue Episoden erscheinen samstags im Simulcast\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 217011,
+          "name": "The Cat and the Dragon Season 2",
+          "wie": "name-genau",
+          "abstandTage": 7
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 379
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|My Sword Saint Master Is Too Cute to Live With!||start|crunchyroll+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "5e49b46cee77",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "My Sword Saint Master Is Too Cute to Live With!",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "netflix"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "3. Januar: »My Sword Saint Master Is Too Cute to Live With!«\nEpisoden: 1 von unbekannt\nSprache: Japanisch (UT)\nHinweis: Neue Episoden erscheinen sonntags im Simulcast\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 206798,
+          "name": "My Sword Saint Master Is Too Cute to Live With!",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 414
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|Red Riding Hood: A Detective Story||start|crunchyroll+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "9480fca52eb5",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Red Riding Hood: A Detective Story",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "netflix"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "3. Januar: »Red Riding Hood: A Detective Story«\nEpisoden: 1 von unbekannt\nSprache: Japanisch (UT)\nHinweis: Neue Episoden erscheinen sonntags im Simulcast\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 214969,
+          "name": "Red Riding Hood: A Detective Story",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2027-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 386
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure||start|crunchyroll+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "82e64dd6d603",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "netflix"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "3. Januar: »The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure«\nEpisoden: 1 von unbekannt\nSprache: Japanisch (UT)\nHinweis: Neue Episoden erscheinen sonntags im Simulcast\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 207328,
+          "name": "The Eternal Fool's Words of Wisdom: A Pawsitively Fantastic Adventure",
+          "wie": "name-genau",
+          "abstandTage": 6
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 408
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|The Kept Man of the Princess Knight||start|crunchyroll+netflix",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "919739c47512",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Kept Man of the Princess Knight",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "netflix"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "3. Januar: »The Kept Man of the Princess Knight«\nEpisoden: 1 von 13\nSprache: Japanisch (UT)\nHinweis: Neue Episoden erscheinen sonntags im Simulcast\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 186741,
+          "name": "The Kept Man of the Princess Knight",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 387
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/|Demon Slayer|Staffel 1|start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "5d2799cac683",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Demon Slayer",
+        "zusatz": "Staffel 1",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-12-27",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 26,
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Demon Slayer« – Staffel 1 (Synchro)\n»Demon Slayer« – Staffel 1 (Synchro)\nEpisoden: 26 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Deutsche Synchronfassung wieder verfügbar\nStream: Prime Video, Crunchyroll",
+        "offen": {
+          "grund": "3 Titel mit diesem Namen",
+          "kandidaten": [
+            {
+              "id": 142329,
+              "name": "Demon Slayer: Kimetsu no Yaiba - Entertainment District Arc",
+              "jpStart": "2021-12-05"
+            },
+            {
+              "id": 145139,
+              "name": "Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc",
+              "jpStart": "2023-04-09"
+            },
+            {
+              "id": 166240,
+              "name": "Demon Slayer: Kimetsu no Yaiba - Hashira Training Arc",
+              "jpStart": "2024-05-12"
+            }
+          ]
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 334
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/|Spirit Circle||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "39e80053ed43",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
+          "veroeffentlicht": "2026-12-27",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Spirit Circle",
+        "art": "start",
+        "plattformen": [
+          "primevideo",
+          "crunchyroll"
+        ],
+        "datum": "2026-12-27",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Spirit Circle« (Simulcast)\n»Spirit Circle« (Simulcast)\nEpisoden: 7 von 18 verfügbar\nSprache: Japanisch (UT)\nSimulcast: Ab 8. Januar 2027 jeden Freitag\nStream: Prime Video, Crunchyroll",
+        "zuordnung": {
+          "anilistId": 219548,
+          "name": "Spirit Circle",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 394
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/|Tokyo Revengers|Staffel 4|start|disneyplus",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "a59cbe8f8427",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-12-26",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tokyo Revengers",
+        "zusatz": "Staffel 4",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2026-12-26",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 13,
+        "konfidenz": 0.8,
+        "gruende": [
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Tokyo Revengers« – Staffel 4 (Finale)\n»Tokyo Revengers« – Staffel 4 (Finale)\nEpisoden: 13 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Bei Disney+ als dritte Staffel gelistet\nStream: Disney+",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 315
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/|Disney Twisted-Wonderland: Episode of Savanaclaw||start|disneyplus",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "ec288b9d2301",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089687/disney-plus-twisted-wonderland-staffel-2-und-mehr/",
+          "veroeffentlicht": "2026-12-26",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2026-12-26",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Disney Twisted-Wonderland: Episode of Savanaclaw«\nEpisoden: 1 von 8\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Mittwoch\nStream: Disney+",
+        "zuordnung": {
+          "anilistId": 202282,
+          "name": "Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw",
+          "wie": "name+start",
+          "abstandTage": 3
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "auto-202282-disneyplus",
+            "firstEpisodeDate": "2026-12-23"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 318
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/|Berserk|Part 2|start|primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "f9a87fd8f0d3",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/",
+          "veroeffentlicht": "2026-12-26",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Berserk",
+        "zusatz": "Part 2",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2026-12-26",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 12,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Berserk« – Part 2\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 97643,
+          "name": "Berserk: Staffel 2",
+          "wie": "name-genau",
+          "abstandTage": 3550
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 294
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/|Peter Pan||start|primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "6f93a702e52c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089661/aniverse-berserk-und-mehr-verfuegbar/",
+          "veroeffentlicht": "2026-12-26",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Peter Pan",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2026-12-26",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 41,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Peter Pan«\nEpisoden: 41 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 1638,
+          "name": "Peter Pan",
+          "wie": "name-genau",
+          "abstandTage": 13859
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "auto-1638-primevideo",
+            "firstEpisodeDate": "2026-12-24"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 268
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/|Black Fox||tv|tv",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "ae5e128348c2",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Black Fox",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "anbieterText": "Joyn (nach TV-Ausstrahlung)",
+        "sender": "ProSieben MAXX",
+        "deutsch": "ja",
+        "zeit": "20:15",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "8. Januar: »Black Fox«\n8. Januar: »Black Fox«\nSendezeit: 20:15 Uhr und 00:55 Uhr (am Folgetag)\nLaufzeit: 90 Minuten\nSprache: Deutsch\nStream: Joyn (nach TV-Ausstrahlung)",
+        "datum": "2027-01-08",
+        "datumBedeutung": "genannt",
+        "zuordnung": {
+          "anilistId": 101317,
+          "name": "Black Fox",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-101317-tv-prosieben-maxx",
+            "firstEpisodeDate": "2027-01-08"
+          }
+        },
+        "inhaltZeichen": 350
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/|Patema Inverted||tv|tv",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "f41503a1f520",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Patema Inverted",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "anbieterText": "Joyn (nach TV-Ausstrahlung)",
+        "sender": "ProSieben MAXX",
+        "deutsch": "ja",
+        "zeit": "20:15",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "15. Januar: »Patema Inverted«\n15. Januar: »Patema Inverted«\nSendezeit: 20:15 Uhr und 01:05 Uhr (am Folgetag)\nLaufzeit: 99 Minuten\nSprache: Deutsch\nStream: Joyn (nach TV-Ausstrahlung)\nSendezeit: 20:15 Uhr und 01:20 Uhr (am Folgetag)\nLaufzeit: 117 Minuten\nSprache: Deutsch\nStream: Joyn (nach TV-Ausstrahlung)",
+        "datum": "2027-01-15",
+        "datumBedeutung": "genannt",
+        "zuordnung": {
+          "anilistId": 12477,
+          "name": "Patema Inverted",
+          "wie": "name-genau",
+          "abstandTage": 4815
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-12477-tv-prosieben-maxx",
+            "firstEpisodeDate": "2027-01-15"
+          }
+        },
+        "inhaltZeichen": 735
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/|Penguin Highway||start|",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "7127269f1ed4",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Penguin Highway",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2027-01-22",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "22. Januar: »Penguin Highway«",
+        "zuordnung": {
+          "anilistId": 101249,
+          "name": "Penguin Highway",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/|Das Verschwinden der Haruhi Suzumiya||tv|tv",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "e008b325b0dc",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Das Verschwinden der Haruhi Suzumiya",
+        "art": "tv",
+        "plattformen": [
+          "tv"
+        ],
+        "anbieterText": "Joyn (nach TV-Ausstrahlung)",
+        "sender": "ProSieben MAXX",
+        "deutsch": "ja",
+        "zeit": "20:15",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "29. Januar: »Das Verschwinden der Haruhi Suzumiya«\n29. Januar: »Das Verschwinden der Haruhi Suzumiya«\nSendezeit: 20:15 Uhr und 02:05 Uhr (am Folgetag)\nLaufzeit: 163 Minuten\nSprache: Deutsch\nStream: Joyn (nach TV-Ausstrahlung)",
+        "datum": "2027-01-29",
+        "datumBedeutung": "genannt",
+        "zuordnung": {
+          "anilistId": 7311,
+          "name": "Das Verschwinden der Haruhi Suzumiya",
+          "wie": "name-genau",
+          "abstandTage": 6201
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-7311-tv-prosieben-maxx",
+            "firstEpisodeDate": "2027-01-29"
+          }
+        },
+        "inhaltZeichen": 362
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Beauty Water||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "80c4664a7530",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Beauty Water",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Beauty Water«\nLaufzeit: 85 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 119978,
+          "name": "Beauty Water",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 314
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Die Legende der Prinzessin Kaguya||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "83a57a136d05",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Die Legende der Prinzessin Kaguya",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Die Legende der Prinzessin Kaguya«\nLaufzeit: 137 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 16664,
+          "name": "Die Legende der Prinzessin Kaguya",
+          "wie": "name-genau",
+          "abstandTage": 4780
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 321
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Digimon Adventure tri. Chapter 1 – Reunion||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "11601fafa462",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Digimon Adventure tri. Chapter 1 – Reunion",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Digimon Adventure tri. Chapter 1 – Reunion«\nLaufzeit: 96 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 20802,
+          "name": "Digimon Adventure tri. - Chapter 1: Reunion",
+          "wie": "name-genau",
+          "abstandTage": 4052
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 233
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Digimon Adventure tri. Chapter 2 – Determination||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "5a5402c32d30",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Digimon Adventure tri. Chapter 2 – Determination",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Digimon Adventure tri. Chapter 2 – Determination«\nLaufzeit: 88 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 21500,
+          "name": "Digimon Adventure tri. - Chapter 2: Determination",
+          "wie": "name-genau",
+          "abstandTage": 3940
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 243
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Digimon Adventure tri. Chapter 3 – Confession||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "0ee7cb76d75b",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Digimon Adventure tri. Chapter 3 – Confession",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Digimon Adventure tri. Chapter 3 – Confession«\nLaufzeit: 106 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 21596,
+          "name": "Digimon Adventure tri. - Chapter 3: Confession",
+          "wie": "name-genau",
+          "abstandTage": 3744
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 311
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Digimon Adventure tri. Chapter 4 – Lost||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "8e5e38bdfcf3",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Digimon Adventure tri. Chapter 4 – Lost",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Digimon Adventure tri. Chapter 4 – Lost«\nLaufzeit: 82 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 97734,
+          "name": "Digimon Adventure tri. Chapter 4: Lost",
+          "wie": "name-genau",
+          "abstandTage": 3590
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 330
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Digimon Adventure tri. Chapter 5 – Coexistence||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "efb8eb9021e4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Digimon Adventure tri. Chapter 5 – Coexistence",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Digimon Adventure tri. Chapter 5 – Coexistence«\nLaufzeit: 89 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 98402,
+          "name": "Digimon Adventure tri. Chapter 5: Coexistence",
+          "wie": "name-genau",
+          "abstandTage": 3373
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 231
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Digimon Adventure tri. Chapter 6 – Our Future||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "1fc2a534903d",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Digimon Adventure tri. Chapter 6 – Our Future",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Digimon Adventure tri. Chapter 6 – Our Future«\nLaufzeit: 98 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 100181,
+          "name": "Digimon Adventure tri. - Chapter 6: Our Future",
+          "wie": "name-genau",
+          "abstandTage": 3156
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 246
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Kikis kleiner Lieferservice||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "9c8cb4d9f62a",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Kikis kleiner Lieferservice",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Kikis kleiner Lieferservice«\nLaufzeit: 99 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 512,
+          "name": "Kikis kleiner Lieferservice",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 320
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Ponyo – Das große Abenteuer am Meer||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "0e67d48bc593",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Ponyo – Das große Abenteuer am Meer",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Ponyo – Das große Abenteuer am Meer«\nLaufzeit: 101 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 2890,
+          "name": "Ponyo: Das große Abenteuer am Meer",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 318
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Prinzessin Mononoke||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "ca10ec50c513",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Prinzessin Mononoke",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Prinzessin Mononoke«\nLaufzeit: 134 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 164,
+          "name": "Prinzessin Mononoke",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 309
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Stimme des Herzens||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "a52dec93eacd",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Stimme des Herzens",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Stimme des Herzens«\nLaufzeit: 107 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 585,
+          "name": "Stimme des Herzens: Whisper of the Heart",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 314
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/|Tränen der Erinnerung||start|joyn",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "5d5c3d841f1f",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tränen der Erinnerung",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2026-12-25",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Tränen der Erinnerung«\nLaufzeit: 119 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 1029,
+          "name": "Tränen der Erinnerung: Only Yesterday",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 243
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/|Naruto Shippuden|Staffel 6|start|disneyplus",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "f6f23b7e6151",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Naruto Shippuden",
+        "zusatz": "Staffel 6",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "6. Januar: »Naruto Shippuden« – Staffel 6",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/|Though I Am an Inept Villainess|Part 2|start|disneyplus",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "5c24b893b2a9",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Though I Am an Inept Villainess",
+        "zusatz": "Part 2",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "woechentlich": true,
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "10. Januar: »Though I Am an Inept Villainess« – Part 2 (Simulcast)",
+        "zuordnung": {
+          "anilistId": 217070,
+          "name": "Though I Am an Inept Villainess Part 2",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/|Gachiakuta|Part 2|start|disneyplus",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "8d6ef5dc5ccb",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Gachiakuta",
+        "zusatz": "Part 2",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2027-01-18",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "18. Januar: »Gachiakuta« – Part 2",
+        "zuordnung": {
+          "anilistId": 204436,
+          "name": "Gachiakuta: Staffel 2",
+          "wie": "name-genau",
+          "abstandTage": null
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/|Naruto Shippuden|Staffel 6|start|disneyplus",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "5e2bf056e0bc",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Naruto Shippuden",
+        "zusatz": "Staffel 6",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "6. Januar: »Naruto Shippuden« – Staffel 6\nEpisoden: 65 (Folge 284 bis 348)\nSprache: Deutsch, Japanisch (UT)\nStream: Disney+",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 365
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/|Though I Am an Inept Villainess|Part 2|start|disneyplus",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "dab0f4418647",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Though I Am an Inept Villainess",
+        "zusatz": "Part 2",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "10. Januar: »Though I Am an Inept Villainess« – Part 2\nEpisoden: Noch nicht bekannt\nSprache: Japanisch (UT)\nHinweis: Simulcast am Sonntag\nStream: Disney+",
+        "zuordnung": {
+          "anilistId": 217070,
+          "name": "Though I Am an Inept Villainess Part 2",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 359
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/|Gachiakuta|Part 2|start|disneyplus",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "1290d6153bc4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Gachiakuta",
+        "zusatz": "Part 2",
+        "art": "start",
+        "plattformen": [
+          "disneyplus"
+        ],
+        "datum": "2027-01-18",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "18. Januar: »Gachiakuta« – Part 2\nEpisoden: 13 bis 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Disney+\nEpisoden: Noch nicht bekannt\nSprache: Japanisch (UT)\nHinweis: Deutschland-Start am 9. Januar 2027 noch unbestätigt\nStream: Disney+",
+        "zuordnung": {
+          "anilistId": 204436,
+          "name": "Gachiakuta: Staffel 2",
+          "wie": "name-genau",
+          "abstandTage": null
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 879
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/|Akane-banashi|Staffel 2|start|primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "d3e3f9c0e211",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Akane-banashi",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Akane-banashi« – Staffel 2\nStart: 10. Januar 2027\nSprache: Japanisch (UT)\nHinweis: Zusätzlich bei Netflix im Simulcast\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 213360,
+          "name": "Akane-banashi Season 2",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 232
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/|Aoharu Once More||start|primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "fb8805493d80",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Aoharu Once More",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Aoharu Once More«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 216404,
+          "name": "Aoharu Once More",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 230
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/|Giant Ojosama||start|primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "be7b216925d3",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Giant Ojosama",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-12",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Giant Ojosama«\nStart: 12. Januar 2027\nSprache: Japanisch (UT)\nHinweis: Sublizenz von polyband anime\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 187303,
+          "name": "Giant Ojosama",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 228
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/|MURCIÉLAGO||start|primevideo",
+      "erstGesehen": "2026-12-28",
+      "fingerabdruck": "5e0b85209887",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089400/aniverse-vier-neue-winter-2027-simulcasts/",
+          "veroeffentlicht": "2026-12-25",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "MURCIÉLAGO",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»MURCIÉLAGO«\nStart: 9. Januar 2027\nSprache: Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 213877,
+          "name": "MURCIÉLAGO",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 501
       }
     }
   ]

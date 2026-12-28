@@ -13,6 +13,7 @@
 import { amazonAsin, amazonProduktUrl } from '../../shared/plattform-suche.ts'
 import { readJson } from './util.ts'
 import type { Artikel } from './anisearch-artikel.ts'
+import type { TagStand } from './anisearch-tag-seit.ts'
 
 export interface DiscAusgabeRoh {
   datum: string
@@ -24,7 +25,7 @@ export interface DiscAusgabeRoh {
 }
 export interface DiscIndex {
   ausgaben: Record<string, DiscAusgabeRoh[]>
-  artikel: Record<string, Pick<Artikel, 'ean' | 'publisher' | 'umfang' | 'audio'> & Partial<Pick<Artikel, 'enthalten'>> & { fetchedAt?: string }>
+  artikel: Record<string, Pick<Artikel, 'ean' | 'publisher' | 'umfang' | 'audio'> & Partial<Pick<Artikel, 'enthalten'>> & TagStand & { fetchedAt?: string }>
   /** EAN → ASIN der Produktseite (`data/disc-asin.json`, Feld `zuordnung`). */
   asin?: Record<string, string>
 }

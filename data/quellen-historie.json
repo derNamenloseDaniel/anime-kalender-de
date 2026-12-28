@@ -1141,19 +1141,19 @@
   ],
   "please-put-them-on-takamine-vol2": [
     {
-      "url": "https://www.anisearch.de/article/191370,bitte-zieh-dich-an-takamine-vol-2-3-limited-edition-blu-ray",
-      "name": "anisearch.de",
-      "gesehenAm": "2026-12-06",
-      "sagt": "2027-03-19",
-      "stand": "aktuell"
-    },
-    {
       "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-20",
       "sagt": "2027-02-19",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anisearch.de/article/191370,bitte-zieh-dich-an-takamine-vol-2-3-limited-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-12-06",
+      "sagt": "2027-03-19",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-03-19"
+      "grund": "Termin verschoben auf: 2027-02-19"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -1161,7 +1161,7 @@
       "gesehenAm": "2026-11-07",
       "sagt": "2027-01-15",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-03-19"
+      "grund": "Termin verschoben auf: 2027-02-19"
     },
     {
       "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
@@ -1169,7 +1169,7 @@
       "gesehenAm": "2026-10-03",
       "sagt": "2026-12-18",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-03-19"
+      "grund": "Termin verschoben auf: 2027-02-19"
     },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
@@ -1177,7 +1177,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-11-06",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-03-19"
+      "grund": "Termin verschoben auf: 2027-02-19"
     },
     {
       "url": "https://www.anime2you.de/news/1035909/24-blu-ray-termine-verschoben/",
@@ -1185,7 +1185,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-10-16",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-03-19"
+      "grund": "Termin verschoben auf: 2027-02-19"
     }
   ],
   "im-standing-on-a-million-lives-s2-box": [
@@ -2405,7 +2405,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-07-24"
     },
     {
@@ -2430,7 +2430,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-08-10"
     },
     {
@@ -2455,7 +2455,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-08-17"
     },
     {
@@ -2472,7 +2472,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-09-05"
     }
   ],
@@ -2482,7 +2482,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-07-11"
     }
   ],
@@ -2504,7 +2504,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-10-03"
     },
     {
@@ -2533,7 +2533,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-07-03"
     },
     {
@@ -2550,7 +2550,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-06-29"
     },
     {
@@ -2567,7 +2567,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-06-29"
     },
     {
@@ -2584,7 +2584,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-01-10"
     }
   ],
@@ -2594,7 +2594,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-04-24"
     },
     {
@@ -2611,7 +2611,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-08-21"
     }
   ],
@@ -2621,7 +2621,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-01-24"
     }
   ],
@@ -2649,7 +2649,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-07-15"
     }
   ],
@@ -2659,7 +2659,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-10-13"
     },
     {
@@ -2676,7 +2676,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-01-11"
     },
     {
@@ -2693,7 +2693,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-08-14"
     }
   ],
@@ -2709,7 +2709,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-10-29"
     },
     {
@@ -2732,7 +2732,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-11-26"
     },
     {
@@ -2755,7 +2755,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-12-23"
     },
     {
@@ -2778,7 +2778,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-04-01"
     },
     {
@@ -2801,7 +2801,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-06-01"
     },
     {
@@ -2818,7 +2818,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-11-26"
     }
   ],
@@ -2828,7 +2828,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-06-06"
     }
   ],
@@ -2838,7 +2838,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-03-31"
     }
   ],
@@ -2848,7 +2848,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-09-26"
     }
   ],
@@ -2867,7 +2867,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-07-25"
     }
   ],
@@ -2877,7 +2877,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-07-25"
     }
   ],
@@ -2897,7 +2897,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2907,7 +2907,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2917,7 +2917,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2927,7 +2927,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2937,7 +2937,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -2947,7 +2947,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-06-11"
     }
   ],
@@ -2957,7 +2957,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-06-11"
     }
   ],
@@ -2967,7 +2967,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-07-17"
     }
   ],
@@ -2977,7 +2977,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-07-17"
     }
   ],
@@ -2987,7 +2987,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-07-17"
     }
   ],
@@ -3009,7 +3009,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-01-04"
     },
     {
@@ -3055,7 +3055,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-04-06"
     }
   ],
@@ -3065,7 +3065,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-09-04"
     }
   ],
@@ -3075,7 +3075,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-02-13"
     }
   ],
@@ -3085,7 +3085,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-02-13"
     }
   ],
@@ -3145,7 +3145,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3155,7 +3155,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-12-06"
     },
     {
@@ -3172,7 +3172,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-08-06"
     },
     {
@@ -3189,7 +3189,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-06-13"
     }
   ],
@@ -3199,7 +3199,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-06-13"
     }
   ],
@@ -3209,7 +3209,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-07-29"
     }
   ],
@@ -3219,7 +3219,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-10-15"
     }
   ],
@@ -3229,7 +3229,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-06-13"
     }
   ],
@@ -3239,7 +3239,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-06-05"
     },
     {
@@ -3256,7 +3256,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-06-05"
     },
     {
@@ -3273,7 +3273,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3283,7 +3283,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3293,7 +3293,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3303,7 +3303,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-08-24"
     }
   ],
@@ -3340,7 +3340,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-10-03"
     },
     {
@@ -3357,7 +3357,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-08-16"
     }
   ],
@@ -3367,7 +3367,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-07-29"
     }
   ],
@@ -3377,7 +3377,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-07-18"
     }
   ],
@@ -3387,7 +3387,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-09-11"
     }
   ],
@@ -3397,7 +3397,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-05-10"
     }
   ],
@@ -3407,7 +3407,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-05-10"
     }
   ],
@@ -3426,7 +3426,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-06-01"
     },
     {
@@ -3452,7 +3452,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-02-06"
     }
   ],
@@ -3468,7 +3468,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-01-15"
     }
   ],
@@ -3484,7 +3484,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-01-15"
     }
   ],
@@ -3494,7 +3494,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-10-24"
     }
   ],
@@ -3531,7 +3531,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3541,7 +3541,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3551,7 +3551,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3570,7 +3570,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -3596,7 +3596,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-09-05"
     }
   ],
@@ -3606,7 +3606,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2015-01-12"
     }
   ],
@@ -3616,7 +3616,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2016-01-07"
     }
   ],
@@ -3626,7 +3626,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-08-08"
     }
   ],
@@ -3636,7 +3636,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-03-11"
     }
   ],
@@ -3646,7 +3646,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-03-04"
     }
   ],
@@ -3656,7 +3656,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-07-03"
     }
   ],
@@ -3666,7 +3666,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-01-17"
     }
   ],
@@ -3676,7 +3676,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-06-11"
     }
   ],
@@ -3686,7 +3686,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-04-01"
     },
     {
@@ -3721,7 +3721,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     },
     {
@@ -3738,7 +3738,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-06-11"
     }
   ],
@@ -3748,7 +3748,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-09-23"
     }
   ],
@@ -3758,7 +3758,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -3777,7 +3777,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -3787,7 +3787,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-01-21"
     }
   ],
@@ -3797,7 +3797,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-08-10"
     }
   ],
@@ -3807,7 +3807,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-08-10"
     }
   ],
@@ -3817,7 +3817,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -3827,7 +3827,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-08-10"
     }
   ],
@@ -3843,7 +3843,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-09-14"
     }
   ],
@@ -3853,7 +3853,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2019-05-20"
     },
     {
@@ -3875,7 +3875,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-16"
     },
     {
@@ -3946,7 +3946,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-08-24"
     },
     {
@@ -3972,7 +3972,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-04-10"
     }
   ],
@@ -3982,7 +3982,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-09-24"
     },
     {
@@ -4025,7 +4025,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-04-11"
     },
     {
@@ -4042,7 +4042,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-04-05"
     }
   ],
@@ -4113,7 +4113,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-09-01"
     },
     {
@@ -4130,7 +4130,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-26",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-09-10"
     },
     {
@@ -4156,7 +4156,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-09-17"
     },
     {
@@ -4197,7 +4197,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -4512,6 +4512,12 @@
     }
   ],
   "sailor-moon-super-s-2026-12-04": [
+    {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
       "name": "anime2you.de",
@@ -5369,6 +5375,13 @@
     }
   ],
   "sailor-moon-s-2026-11-06": [
+    {
+      "url": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2026-12-18",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
       "name": "anime2you.de",
@@ -6848,7 +6861,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-10-12"
     },
     {
@@ -6884,7 +6897,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-10-12"
     },
     {
@@ -6920,7 +6933,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-10-12"
     },
     {
@@ -7365,7 +7378,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-29",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-10-12"
     },
     {
@@ -7603,6 +7616,12 @@
   ],
   "fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe": [
     {
+      "url": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1058465/fate-stay-night-heavens-feel-erscheint-als-komplettbox/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-10",
@@ -7610,6 +7629,12 @@
     }
   ],
   "fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe": [
+    {
+      "url": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1058465/fate-stay-night-heavens-feel-erscheint-als-komplettbox/",
       "name": "anime2you.de",
@@ -7619,6 +7644,12 @@
   ],
   "fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe": [
     {
+      "url": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1058465/fate-stay-night-heavens-feel-erscheint-als-komplettbox/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-10",
@@ -7626,6 +7657,12 @@
     }
   ],
   "dr-stone-science-future-part2": [
+    {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1058419/dr-stone-science-future-part-2-disc-termin/",
       "name": "anime2you.de",
@@ -7647,6 +7684,12 @@
   ],
   "shield-hero-s4-vol2": [
     {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-20",
@@ -7660,6 +7703,12 @@
     }
   ],
   "apothecary-diaries-s2-vol2": [
+    {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/",
       "name": "anime2you.de",
@@ -7792,6 +7841,12 @@
     }
   ],
   "auto-153288-disc": [
+    {
+      "url": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1058332/kaiju-no-8-staffel-1-steelbook-edition/",
       "name": "anime2you.de",
@@ -7993,7 +8048,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-07-06"
     }
   ],
@@ -8003,7 +8058,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-19",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2022-08-10"
     }
   ],
@@ -8143,6 +8198,12 @@
   ],
   "as-a-reincarnated-aristocrat-s2-vol2": [
     {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-13",
@@ -8150,6 +8211,12 @@
     }
   ],
   "re-zero-s3-vol3": [
+    {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/",
       "name": "anime2you.de",
@@ -8457,7 +8524,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-10-17"
     },
     {
@@ -8521,7 +8588,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-05",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-10-29"
     },
     {
@@ -8545,7 +8612,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-05",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-10-29"
     },
     {
@@ -8670,7 +8737,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-26",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-01-10"
     }
   ],
@@ -8801,7 +8868,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2020-11-11"
     }
   ],
@@ -8811,7 +8878,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8821,7 +8888,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8831,7 +8898,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8841,7 +8908,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8851,7 +8918,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8861,7 +8928,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8871,7 +8938,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8881,7 +8948,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8891,7 +8958,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-09"
     }
   ],
@@ -8901,7 +8968,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8911,7 +8978,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-09"
     }
   ],
@@ -8921,7 +8988,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8931,7 +8998,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8941,7 +9008,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-10-31",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2021-06-16"
     }
   ],
@@ -8967,7 +9034,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-02",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -8977,7 +9044,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-02",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-09"
     }
   ],
@@ -8987,7 +9054,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-02",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-05-05"
     }
   ],
@@ -9068,7 +9135,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-04",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2021-09-01"
     }
   ],
@@ -9427,7 +9494,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-18",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-11-18"
     },
     {
@@ -9621,7 +9688,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-11-09",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-07-04"
     }
   ],
@@ -10008,19 +10075,11 @@
   ],
   "virgin-road-vol2": [
     {
-      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
-      "name": "anisearch.de",
-      "gesehenAm": "2026-11-25",
-      "sagt": "2027-01-15",
-      "stand": "aktuell"
-    },
-    {
       "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-20",
       "sagt": "2027-01-08",
-      "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-01-15"
+      "stand": "aktuell"
     },
     {
       "url": "https://www.anime2you.de/news/1061001/neun-animoon-crunchyroll-hardball-disc-verschiebungen/",
@@ -10028,7 +10087,15 @@
       "gesehenAm": "2026-12-20",
       "sagt": "2026-12-04",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-01-15"
+      "grund": "Termin verschoben auf: 2027-01-08"
+    },
+    {
+      "url": "https://www.anisearch.de/article/198025,virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2-3-limited-mediabook-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-11-25",
+      "sagt": "2027-01-15",
+      "stand": "ueberholt",
+      "grund": "Termin verschoben auf: 2027-01-08"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -10036,7 +10103,7 @@
       "gesehenAm": "2026-11-18",
       "sagt": "2026-12-17",
       "stand": "ueberholt",
-      "grund": "Termin laut aniSearch: 2027-01-15"
+      "grund": "Termin verschoben auf: 2027-01-08"
     }
   ],
   "virgin-road-vol3": [
@@ -10193,11 +10260,18 @@
   ],
   "auto-27-primevideo": [
     {
+      "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2026-12-31",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-21",
       "sagt": "2026-12-31",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-5231-disc": [
@@ -10431,7 +10505,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-12-23",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-12-05"
     },
     {
@@ -10454,7 +10528,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-12-23",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-12-10"
     },
     {
@@ -10477,7 +10551,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-12-23",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-12-15"
     },
     {
@@ -10500,7 +10574,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-12-23",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-12-21"
     },
     {
@@ -11187,7 +11261,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-12-09",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2025-07-11"
     }
   ],
@@ -11203,7 +11277,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-12-09",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2026-10-02"
     }
   ],
@@ -12016,7 +12090,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-12-24",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2024-08-16"
     }
   ],
@@ -12316,7 +12390,7 @@
       "name": "ADN API",
       "gesehenAm": "2026-12-26",
       "stand": "aktuell",
-      "gelesenAm": "2026-12-22",
+      "gelesenAm": "2026-12-28",
       "bestaetigt": "2023-10-01"
     }
   ],
@@ -13433,6 +13507,13 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-28",
       "sagt": "2026-12-31",
+      "stand": "vermutlich-ueberholt"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1074092/aniverse-dezember-2026-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2026-12-31",
       "stand": "aktuell"
     }
   ],
@@ -13442,6 +13523,105 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-28",
       "sagt": "2026-12-31",
+      "stand": "aktuell"
+    }
+  ],
+  "kino-film-947474": [
+    {
+      "url": "https://www.themoviedb.org/movie/947474",
+      "name": "themoviedb.org",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    }
+  ],
+  "strike-witches-s2-vol3": [
+    {
+      "url": "https://www.anisearch.de/article/197487,strike-witches-staffel-2-vol-3-3-limited-mediabook-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2027-03-05",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2027-02-26",
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-03-05"
+    }
+  ],
+  "please-put-them-on-takamine-vol3": [
+    {
+      "url": "https://www.anisearch.de/article/191371,bitte-zieh-dich-an-takamine-vol-3-3-limited-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2027-05-14",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2027-03-19",
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-05-14"
+    }
+  ],
+  "attack-on-titan-the-last-attack-bluray": [
+    {
+      "url": "https://www.anime2you.de/news/1085611/attack-on-titan-the-last-attack-4k-steelbook/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    }
+  ],
+  "nukitashi-vol2": [
+    {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    }
+  ],
+  "when-will-ayumu-komplettbox-dvd": [
+    {
+      "url": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-133898-joyn": [
+    {
+      "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2026-12-31",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-97981-joyn": [
+    {
+      "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2026-12-31",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-143598-primevideo": [
+    {
+      "url": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2027-01-01",
       "stand": "aktuell"
     }
   ]

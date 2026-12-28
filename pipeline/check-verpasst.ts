@@ -141,15 +141,15 @@ const kurz = (e: VerpasstEintrag | undefined) => e && { bereich: e.bereich, folg
   assert.equal(bei(12, da(12, [])), undefined, 'nur auf Disc, alle gesehen')
   assert.equal(bei(3, () => ({ folgen: 12, wo: [], film: false, imStream: true })), undefined, 'gibt oder gab es einen deutschen Stream, steht die Disc nicht mehr da')
 
-  /* Kalender und Panel: Die Termine gehen vor; sind sie gesehen, zählt, was das Panel darüber hinaus nennt. */
+  /* Kalender und Panel: Kennt das Panel spätere Folgen, zählt es, vor und nach dem letzten Termin (28.12.2026: „1 von 1“ bei elf deutschen Folgen). */
   const stream = [folge(900034, 5, '2026-12-01')]
   const mit = (bis: number) => ordne(stream, { 900034: bis }, JETZT, HEUTE, da(12, ['Netflix'])).get(900034)
-  assert.equal(mit(4)?.bereich, 'einmal', 'offener Termin geht vor')
+  assert.deepEqual([mit(4)?.bereich, mit(4)?.folgen, mit(4)?.anzahl], ['katalog', [5, 12], 8], 'Folge 5 mit Termin offen, Panel nennt 12: alle acht')
   assert.deepEqual([mit(5)?.bereich, mit(5)?.folgen], ['katalog', [6, 12]], 'Termin gesehen, Panel nennt 12')
   const kino = t(900035, '2026-11-12', 'kino', { releaseType: 'movie' })
   assert.equal(ordne([kino], {}, JETZT, HEUTE, da(1, [], true)).get(900035)?.bereich, 'kino', 'im Kino gelaufen, in keinem Stream')
   assert.equal(ordne([kino], {}, JETZT, HEUTE, da(1, ['Netflix'], true)).get(900035)?.bereich, 'katalog', 'Kinofilm, der im Stream liegt')
-  assert.equal(ordne([t(900036, '2026-11-01', 'adn', { releaseType: 'batch', episodeCount: 24, imAngebot: true } as Partial<ReleaseEvent>)], {}, JETZT, HEUTE, da(24, ['ADN'])).size, 0, 'nur „im Angebot seit“: weiter nicht im Reiter')
+  assert.equal(ordne([t(900036, '2026-11-01', 'adn', { releaseType: 'batch', episodeCount: 24, imAngebot: true } as Partial<ReleaseEvent>)], {}, JETZT, HEUTE, da(24, ['ADN'])).get(900036)?.bereich, 'katalog', 'nur „im Angebot seit“: Katalog, ohne Datum')
 
   /* Gefragt wird mit dem Stand des Nutzers, und ohne Datum steht der Titel hinter gleich vielen mit Datum. */
   const gefragt: number[][] = []

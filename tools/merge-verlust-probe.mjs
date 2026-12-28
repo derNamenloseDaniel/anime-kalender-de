@@ -45,9 +45,9 @@ export function istMutationsliste(datei) {
   return /^tools\/mutationen\/[^/]+\.json$/.test(datei)
 }
 
-/** Wert von `"zeile": <n>` durch einen festen Platzhalter ersetzen; alles andere bleibt wörtlich. */
+/** Ort eines Ankers unkenntlich machen: `"zeile": <n>` wird zum festen Platzhalter, ein `zeilentext` dahinter fällt weg; alles andere bleibt wörtlich. */
 export function ohneZeilenwert(text) {
-  return text.replace(/"zeile":\s*\d+/g, '"zeile": #')
+  return text.replace(/"zeile":\s*\d+(?:\s*,\s*"zeilentext":\s*"(?:[^"\\]|\\.)*")?/g, '"zeile": #')
 }
 
 /** Zeilen, deren getrimmter Text nicht als Teilstring im Inhalt steht; mit `zeilenwertEgal` zählt der Wert von `"zeile"` nicht. */

@@ -24,4 +24,6 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Nur Mutantenlisten im Weg: Der Merger mergt ohne Nachzug, wenn der gemergte Stand belegt ist (28.12.2026)](merger-mutantenlisten-ohne-nachzug-28-12-2026.md)
 - [News: das große Cover erst leicht, dann scharf (28.12.2026)](news-grosses-cover-erst-leicht-28-12-2026.md)
 - [Terser packt die Skripte statt esbuild (28.12.2026)](terser-packt-die-skripte-28-12-2026.md)
+- [Wer nur Zeilen verschiebt, ändert keine Mutantenliste mehr (28.12.2026)](mutantenlisten-ohne-zeilenrauschen-28-12-2026.md)
 - [Datenbank: die ersten Karten stehen im HTML (28.12.2026)](datenbank-erste-karten-im-html-28-12-2026.md)
+- [News: die großen Kacheln stehen im HTML (28.12.2026)](news-erste-kacheln-im-html-28-12-2026.md)

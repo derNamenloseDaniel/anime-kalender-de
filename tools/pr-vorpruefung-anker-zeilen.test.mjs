@@ -41,10 +41,11 @@ try {
   } finally {
     rmSync(leer, { recursive: true, force: true })
   }
-  schreibe('q.ts', 'neu\neins\nzwei\ndrei\n') // eine Zeile eingefügt: „drei“ steht auf 4, die Liste sagt 3
+  schreibe('q.ts', 'neu\neins\nzwei\ndrei\n')
   schreibe('tools/mutationen/l.json', text([anker('q.ts', 'drei', 3)]))
   let aufrufe = []
-  const bestand = (rot) => (w, env, optionen) => (aufrufe.push({ w, env, optionen }), { rot })
+  const bestand = (rot) => (w, env, optionen) => (aufrufe.push({ w, env, optionen }), { rot, stellen: rot.length ? [STELLE] : [] })
+  const STELLE = { liste: 'l.json', name: 'm-drei', datei: 'q.ts', soll: 4, ist: 3 }
   const rotZeile = 'l.json: 1 verrutschte Anker, erlaubt 0'
 
   assert.deepEqual(zeilenAnkerRot(['README.md'], { wurzel, basisRef: 'origin/main', bestand: bestand([rotZeile]) }), [], 'unberührt: kein Befund')
@@ -58,8 +59,8 @@ try {
   assert.deepEqual(aufrufe[0].env, {}, 'nie der Merge-Commit des Ereignisses, nur die Basis')
   assert.match(rot[0], /Basis origin\/zug/, 'Befund nennt die Basis')
   assert.match(rot[0], /l\.json: 1 verrutschte Anker, erlaubt 0/, 'Befund nennt die rote Zeile der Ratsche')
-  assert.match(rot[0], /l\.json: „m-drei“: q\.ts: zeile 3, Anker steht auf 4/, 'Befund nennt Liste, Mutant, Datei, Soll und Ist')
-  assert.match(rot[0], /node tools\/mutationsanker\.mjs --schieben q\.ts <ab> <n>/, 'Rezept nennt die angekerte Datei')
+  assert.match(rot[0], /l\.json: „m-drei“: q\.ts: gemeint ist Zeile 4, getroffen wird Zeile 3/, 'Befund nennt Liste, Mutant, Datei, Soll und Ist')
+  assert.match(rot[0], /node tools\/mutationsanker\.mjs --ankern q\.ts\./, 'Rezept nennt die angekerte Datei')
 
   aufrufe = []
   assert.deepEqual(zeilenAnkerRot(['q.ts'], { wurzel, basisRef: 'origin/main', bestand: bestand([]) }), [], 'Bestand grün: kein Befund')
@@ -70,12 +71,11 @@ try {
   assert.match(wirft[0], /nicht lesbar \(kaputt\)/, 'Fehler beim Lesen ist ein Befund, nie still grün')
 
   // Meldung: mehr als 20 Fundstellen werden gekürzt, ohne Fundstelle bleibt das allgemeine Rezept.
-  const viele = text(Array.from({ length: 25 }, (_, i) => anker('q.ts', 'drei', 3)))
-  schreibe('tools/mutationen/viele.json', viele)
-  const lang = zeilenAnkerMeldung(['viele.json: 25 verrutschte Anker, erlaubt 0'], (p) => (p === 'tools/mutationen/viele.json' ? viele : 'neu\neins\nzwei\ndrei\n'), 'origin/main')
+  const lang = zeilenAnkerMeldung(['l.json: 25 verrutschte Anker, erlaubt 0'], Array.from({ length: 25 }, () => STELLE), 'origin/main')
+  assert.equal(lang.split('--ankern q.ts').length, 2, 'je Datei ein Befehl, nicht je Fundstelle')
   assert.match(lang, /… und 5 weitere/, 'Fundstellen über 20 werden gekürzt')
   assert.equal(lang.split('\n').filter((z) => z.includes('„m-drei“')).length, 20, 'genau 20 Fundstellen stehen in der Meldung')
-  assert.match(zeilenAnkerMeldung(['x.json: Datei hebt auf 2, main erlaubt 0'], () => null, 'origin/main'), /--schieben <pfad> <ab> <n>/, 'ohne Fundstelle das allgemeine Rezept')
+  assert.match(zeilenAnkerMeldung(['x.json: Datei hebt auf 2, main erlaubt 0'], [], 'origin/main'), /--ankern <datei>/, 'ohne Fundstelle das allgemeine Rezept')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

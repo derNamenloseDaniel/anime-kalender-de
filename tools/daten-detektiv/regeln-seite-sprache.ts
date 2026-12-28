@@ -7,7 +7,7 @@ import { hatDeutsch } from '../../shared/saison.ts'
 import type { Title } from '../../shared/types.ts'
 import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
-import type { SeitenBestand as Bestand } from './seite-hilfen.ts'
+import { panelTitelAlle, type SeitenBestand as Bestand } from './seite-hilfen.ts'
 import { kastenHtmlVon } from './seite-kasten.ts'
 import { sichtVon } from './seite-sicht.ts'
 
@@ -23,7 +23,7 @@ export function synchroTrotzOffen(b: Bestand, html: (t: Title) => string = kaste
   const s = sichtVon(b)
   const treffer: Treffer[] = []
   let geprueft = 0
-  for (const t of b.titles) {
+  for (const t of panelTitelAlle(b)) {
     const termin = s.releasesVon(t.id).find((r) => r.sprache === 'offen' || r.sprache === 'erwartet')
     if (!termin) continue
     geprueft++

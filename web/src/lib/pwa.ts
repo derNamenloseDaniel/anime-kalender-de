@@ -101,7 +101,7 @@ export function useInstall(): InstallState {
       return () => void hoerer.delete(melden)
     },
     () => stand,
-    () => stand, // der Bau zeichnet die Kopfleiste mit (`pipeline/lib/datenbank-rohbau.ts`)
+    () => stand, // der Bau zeichnet die Kopfleiste mit (`pipeline/lib/ansicht-rohbau.ts`)
   )
   return {
     canPrompt: !installed && hatAngebot,

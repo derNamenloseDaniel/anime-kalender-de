@@ -1,5 +1,8 @@
 /**
- * Zeilen-Hinweise (`zeile`) der Mutationslisten neu verankern, wenn die Abstände je Anker verschieden sind (mehrere Änderungen an einer Datei):
+ * Anker der Mutationslisten neu verankern. Die Kommandozeile fasst nur an, was sonst nicht oder falsch träfe: Bei einer einzigen Fundzeile oder passendem `zeilentext`
+ * ist die Nummer nur ein Hinweis, der Eintrag bleibt samt Namen (28.12.2026: fünf PRs standen gleichzeitig im Konflikt, fast nur wegen nachgezogener Nummern).
+ * Jeder angefasste mehrdeutige Anker bekommt einen `zeilentext` (`zeilentextFuer`) und übersteht damit die nächste Verschiebung. `--umschreiben` (`alles`) zieht zusätzlich
+ * jede Nummer samt Namen nach und gibt allen mehrdeutigen Ankern einen `zeilentext`. Der Rest dieses Texts beschreibt, wie die Ist-Zeile gefunden wird:
  * jeder Anker bekommt die Ist-Zeile, die `findeStelle` (tools/mutationslaeufer.mjs, dieselbe Suche wie Läufer und Wächter) für ihn findet.
  * Nur der Wert von `zeile` wird ersetzt (der Name zieht in ziehNamenNach mit, N-525), der Listentext bleibt sonst byte-gleich. Anker auf der richtigen Zeile oder in
  * anderen Dateien bleiben; nicht gefundene und mehrdeutige Anker (auch ohne `zeile`, N-485) bleiben ebenfalls unberührt und kommen mit je einer Meldung zurück.
@@ -11,8 +14,8 @@
  * verankerten Nachbarankern derselben Datei am besten erhalten bleibt (N-837, waehleNachAbstand); bei Gleichstand oder ohne Nachbarn keine Wahl: Meldung „mehrdeutig: <liste>#<name> Kandidaten Zeile a, b“, der Anker bleibt, Exit 1.
  * Aufruf: node tools/mutationsanker.mjs --ankern [<datei>]   (ohne <datei> alle Anker aller Listen; Exit 1, wenn ein Anker nicht verankert werden kann)
  */
-import { findeStelle, normalisierePfad, trefferZeilen } from './mutationslaeufer.mjs'
-import { objektSpannen, setzeZeile } from './mutationsanker-schieben.mjs'
+import { findeStelle, normalisierePfad, trefferZeilen, zeileVon, zeilentextFuer } from './mutationslaeufer.mjs'
+import { objektSpannen, setzeOrt } from './mutationsanker-schieben.mjs'
 import { REGEL_DATEI, REGEL_MUSTER } from './mutantenname-regelzeile.mjs'
 
 const MEHRDEUTIG = 'mehrdeutig: '
@@ -42,22 +45,31 @@ function stelleDesAnkers(quelle, a) {
 
 /**
  * Stelle eines Ankers samt Bezugsstand (N73, `bezug(anker, quelle)` aus tools/mutationsanker-bezug.mjs): steht der Suchtext auf mehreren Zeilen, folgt der Anker
- * der Zeile, auf der er zuletzt richtig stand, auch wenn die alte Nummer zufällig noch passt. Ist die Nachfolgezeile nicht eindeutig und die alte Nummer
- * passte nur noch zufällig, bleibt er stehen und wird gemeldet (`unklar`); findet schon die übliche Suche die Stelle nicht, gilt deren Regel.
+ * der Zeile, auf der er zuletzt richtig stand, auch wenn die alte Nummer zufällig noch passt. Ist sie geändert oder weg und die Nachfolgezeile nicht eindeutig,
+ * bleibt er stehen und wird gemeldet (`unklar`); die Suche im Umfeld der alten Nummer gilt nur noch ohne Bezug (28.12.2026: sie setzte „1“ aus einer gelöschten
+ * Bedingung still auf einen Kommentar). Ein `zeilentext`, der noch passt, entscheidet allein; passt er nicht mehr, sagt der Verlauf, wohin die Zeile ging.
  */
-function stelleMitBezug(quelle, a, bezug) {
+function stelleMitBezug(quelle, anker, bezug) {
+  if (!brauchtBezug(quelle, anker)) return stelleDesAnkers(quelle, anker)
+  const { zeilentext, ...a } = anker
+  const bewegt = (zeile) => ({ ...findeStelle(quelle, { ...a, zeile }), verrutscht: { ist: zeile } })
   const ueblich = stelleDesAnkers(quelle, a)
-  if (!bezug || a.zeile === undefined || a.suche === '@ENDE' || trefferZeilen(quelle, a).length < 2) return ueblich
-  const b = bezug(a, quelle)
-  if (!b || b.zeile === a.zeile) return ueblich
-  if (b.zeile !== undefined) return { ...findeStelle(quelle, { ...a, zeile: b.zeile }), verrutscht: { ist: b.zeile } }
-  return ueblich.fehler || ueblich.verrutscht ? ueblich : { fehler: 'unklar', unklar: b.unklar }
+  const b = bezug?.(a, quelle)
+  if (!b) return zeilentext === undefined || ueblich.fehler ? ueblich : bewegt(zeileVon(quelle, ueblich.index))
+  if (b.zeile !== undefined) return b.zeile === a.zeile && zeilentext === undefined ? ueblich : bewegt(b.zeile)
+  return { fehler: 'unklar', unklar: b.unklar, zufall: zeilentext === undefined && !ueblich.fehler && !ueblich.verrutscht }
 }
+
+/** Findet die Suche den Anker, ohne dass die Nummer mitentscheidet (eine einzige Fundzeile oder passender `zeilentext`)? */
+const nummerEgal = (quelle, a) => !findeStelle(quelle, a).fehler && (a.zeilentext !== undefined || trefferZeilen(quelle, a).length < 2)
+
+/** Entscheidet die Nummer mit, oder passt der `zeilentext` nicht mehr: Dann sagt erst der Verlauf, welche Fundstelle gemeint war. */
+const brauchtBezug = (quelle, a) => a.zeile !== undefined && a.suche !== '@ENDE' && trefferZeilen(quelle, a).length > 0 && !nummerEgal(quelle, a)
 
 /** Ist `a` (ein JSON-Objekt aus der Liste) ein Anker? */
 const istAnker = (a) => typeof a.datei === 'string' && typeof a.suche === 'string' && typeof a.ersetze === 'string' && (a.zeile === undefined || Number.isInteger(a.zeile))
 
-/** Alle Anker der Listen, die einen Bezugsstand brauchen (Suchtext auf mehreren Zeilen), als [{ liste, a }]: tools/mutationsanker-bezug.mjs holt sie gesammelt. */
+/** Alle Anker der Listen, die einen Bezugsstand brauchen (`brauchtBezug`), als [{ liste, a }]: tools/mutationsanker-bezug.mjs holt sie gesammelt. */
 export function mehrfachAnker(listen, lies, nurDatei = null, cwd = process.cwd()) {
   const nurPfad = nurDatei === null ? null : normalisierePfad(nurDatei, cwd)
   return listen.flatMap((liste) => {
@@ -65,9 +77,9 @@ export function mehrfachAnker(listen, lies, nurDatei = null, cwd = process.cwd()
     if (text === null) return []
     return objektSpannen(text).flatMap(([von, bis]) => {
       const a = JSON.parse(text.slice(von, bis))
-      if (!istAnker(a) || a.zeile === undefined || a.suche === '@ENDE' || (nurPfad !== null && normalisierePfad(a.datei, cwd) !== nurPfad)) return []
+      if (!istAnker(a) || (nurPfad !== null && normalisierePfad(a.datei, cwd) !== nurPfad)) return []
       const quelle = lies(a.datei)
-      return quelle !== null && trefferZeilen(quelle, a).length > 1 ? [{ liste, a }] : []
+      return quelle !== null && brauchtBezug(quelle, a) ? [{ liste, a }] : []
     })
   })
 }
@@ -102,11 +114,20 @@ function waehleNachNachbarn(e, eintraege, cwd, quelle) {
   return { ...findeStelle(quelle, { ...e.a, zeile: w.zeile }), verrutscht: { ist: w.zeile } }
 }
 
+/** Der Eintrag mit neuem Ort oder unverändert: Anker ohne `zeile` und (außer bei `alles`) solche, die ohne ihre Nummer treffen, bleiben. */
+function neuerOrt(quelle, { a, stueck }, stelle, alles) {
+  if (a.zeile === undefined || (!alles && (!stelle.verrutscht || nummerEgal(quelle, a)))) return stueck
+  const zeile = stelle.verrutscht?.ist ?? a.zeile
+  const zeilentext = zeilentextFuer(quelle, a, zeile)
+  return zeile === a.zeile && zeilentext === (a.zeilentext ?? null) ? stueck : setzeOrt(stueck, zeile, zeilentext)
+}
+
 /**
  * Verankert die Anker eines Listentexts neu. `lies(pfad)` liefert den Text der Quelldatei oder null; `nurDatei` (optional) beschränkt auf eine Zieldatei.
- * Rückgabe: { text, geaendert, fehler } mit geaendert = Zahl der Anker mit neuer `zeile` und fehler = eine Zeile je Anker, der nicht verankert werden konnte.
+ * `alles` = auch Anker, die ohne ihre Nummer treffen (`--umschreiben`), sonst bleiben sie unberührt.
+ * Rückgabe: { text, geaendert, fehler } mit geaendert = Zahl der Anker mit neuem Ort (`zeile`, `zeilentext`) und fehler = eine Zeile je Anker, der nicht verankert werden konnte.
  */
-export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.cwd(), bezug = null) {
+export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.cwd(), bezug = null, alles = false) {
   const nurPfad = nurDatei === null ? null : normalisierePfad(nurDatei, cwd)
   const fehler = []
   let geaendert = 0
@@ -131,7 +152,7 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
     let stelle = e.stelle
     if (stelle.unklar) {
       const wohin = stelle.unklar.length ? `Kandidaten Zeile ${stelle.unklar.join(', ')}` : 'keine Nachfolgezeile'
-      fehler.push(`${MEHRDEUTIG}#${mutantName(i)} ${wohin} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, alte zeile ${a.zeile} passt nur noch zufällig: die Zeile von damals ist geändert oder weg)`)
+      fehler.push(`${MEHRDEUTIG}#${mutantName(i)} ${wohin} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, ${stelle.zufall ? `alte zeile ${a.zeile} passt nur noch zufällig: ` : ''}die Zeile von damals ist geändert oder weg)`)
       continue
     }
     if (stelle.kandidaten) stelle = waehleNachNachbarn(e, eintraege, cwd, lies(a.datei)) ?? stelle
@@ -143,23 +164,24 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
       fehler.push(`${a.datei}: Anker „${a.suche.slice(0, 60)}“ (${a.zeile === undefined ? 'ohne zeile' : `zeile ${a.zeile}`}) bleibt: ${stelle.fehler}`)
       continue
     }
-    if (!stelle.verrutscht) continue
+    const neu = neuerOrt(lies(a.datei), e, stelle, alles)
+    if (neu === stueck) continue
     geaendert++
-    ergebnis += listeText.slice(ende, von) + setzeZeile(stueck, stelle.verrutscht.ist)
+    ergebnis += listeText.slice(ende, von) + neu
     ende = bis
   }
   return { text: ergebnis + listeText.slice(ende), geaendert, fehler }
 }
 
 /** Alle Listen außer `ausgelassen` (neue Listen des Zweigs): geänderte schreibt `schreibe(liste, text)`. Rückgabe: { geaendert, fehler (Zeilen mit Listenname), namenMit, namenOhne (Namen mit `datei:zeile`, N-525: ziehNamenNach) }. */
-export function ankereAlle(listen, lies, schreibe, ausgelassen = new Set(), nurDatei = null, bezug = null) {
+export function ankereAlle(listen, lies, schreibe, ausgelassen = new Set(), nurDatei = null, bezug = null, alles = false) {
   let geaendert = 0, namenMit = 0, namenOhne = 0
   const fehler = []
   for (const name of listen) {
     if (ausgelassen.has(name)) continue
     const text = lies(name)
     if (text === null) continue
-    const r = ankereListeText(text, lies, nurDatei, process.cwd(), bezug && ((a, quelle) => bezug(name, a, quelle)))
+    const r = ankereListeText(text, lies, nurDatei, process.cwd(), bezug && ((a, quelle) => bezug(name, a, quelle)), alles)
     const n = ziehNamenNach(text, r.text)
     geaendert += r.geaendert
     namenMit += n.namenMit

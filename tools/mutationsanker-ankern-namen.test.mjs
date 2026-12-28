@@ -6,6 +6,9 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ankereAlle, ankereListeText, ziehNamenMit, ziehNamenNach } from './mutationsanker-ankern.mjs'
 
+// `--umschreiben`: jede Nummer nachziehen. Was die Kommandozeile ohne den Schalter anfasst, steht in mutationsanker-zeilentext.test.mjs.
+const verankere = (text, lies, nurDatei = null, bezug = null) => ankereListeText(text, lies, nurDatei, process.cwd(), bezug, true)
+
 const fehler = []
 const pruefe = (name, ok) => {
   if (ok) return console.log(`  ✓ ${name}`)
@@ -21,7 +24,7 @@ const flach = (name, datei, suche, zeile) => `{"name": ${JSON.stringify(name)}, 
 const mutant = (name, anker) => `{"name": ${JSON.stringify(name)}, "aenderungen": [${anker.map(([d, s, z]) => `{"datei": "${d}", "suche": "${s}", "ersetze": "Y", "zeile": ${z}}`).join(', ')}]}`
 const lauf = (text, nurDatei = null) => {
   const roh = rahmen(text)
-  const z = ankereListeText(roh, lies, nurDatei)
+  const z = verankere(roh, lies, nurDatei)
   return { ...z, ...ziehNamenNach(roh, z.text) }
 }
 
@@ -91,7 +94,7 @@ pruefe('Anker ohne zeile: kein Name wird gezogen', m7.namenMit === 0 && m7.geaen
 
 // ankereAlle summiert über Listen.
 const geschrieben = {}
-const alle = ankereAlle(['l1.json', 'l2.json'], (p) => ({ 'l1.json': rahmen(flach('a.mjs:9 x', 'tools/a.mjs', 'beta', 9)), 'l2.json': rahmen(flach('ohne', 'tools/a.mjs', 'delta', 1)) })[p] ?? lies(p), (n, t) => { geschrieben[n] = t })
+const alle = ankereAlle(['l1.json', 'l2.json'], (p) => ({ 'l1.json': rahmen(flach('a.mjs:9 x', 'tools/a.mjs', 'beta', 9)), 'l2.json': rahmen(flach('ohne', 'tools/a.mjs', 'delta', 1)) })[p] ?? lies(p), (n, t) => { geschrieben[n] = t }, new Set(), null, null, true)
 pruefe('ankereAlle: Summe namenMit 1, namenOhne 1 über zwei Listen', alle.namenMit === 1 && alle.namenOhne === 1 && alle.geaendert === 2 && geschrieben['l1.json'].includes('a.mjs:3 x'))
 
 // Prozess: Wegwerf-Ordner, Ausgabe nennt die Namenszahlen, Exit 0.
@@ -102,7 +105,7 @@ try {
   writeFileSync(join(wurzel, 'tools', 'a.mjs'), A)
   const datei = join(wurzel, 'tools', 'mutationen', 'x.json')
   writeFileSync(datei, rahmen(flach('a.mjs:9 beta', 'tools/a.mjs', 'beta', 9)))
-  const p = spawnSync(process.execPath, [skript, '--ankern'], { cwd: wurzel, encoding: 'utf8', timeout: 60000, windowsHide: true })
+  const p = spawnSync(process.execPath, [skript, '--ankern', '--umschreiben'], { cwd: wurzel, encoding: 'utf8', timeout: 60000, windowsHide: true })
   pruefe('Prozess --ankern: Exit 0, Name und zeile auf 3, Ausgabe „1 Namen mit datei:zeile mitgezogen, 0 Mutanten“', p.status === 0 && readFileSync(datei, 'utf8') === rahmen(flach('a.mjs:3 beta', 'tools/a.mjs', 'beta', 3)) && /1 Namen mit datei:zeile mitgezogen, 0 Mutanten mit verschobenem Anker/.test(p.stdout))
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

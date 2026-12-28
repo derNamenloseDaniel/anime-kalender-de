@@ -3,7 +3,8 @@ import { REISE_SCHLUESSEL } from '@shared/entdecken-mosaik.ts'
 import { erstReicht } from '@shared/news-teil.ts'
 import { START_KOEPFE, type KopfAnsicht, type StartKopf } from '@shared/start-koepfe.ts'
 import { todayIso } from '@shared/time.ts'
-import { baueDataset, bereiteNewsAuf, loadJson, loadMeta, type Dataset } from './data.ts'
+import { loadJson, loadMeta, type Dataset } from './data.ts'
+import { kopfDatensatz } from './kopf-datensatz.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { lesFavoriten } from './favorites.ts'
 import { gemerkt } from './lade-neuversuch.ts'
@@ -40,12 +41,12 @@ export function ansichtStartFuer(route: Adresse): KopfAnsicht | undefined {
 export const newsZumStart = (data: Dataset): Dataset | Promise<Dataset> =>
   data.newsErst && (lesFavoriten().size > 0 || !erstReicht(data.newsErst, todayIso())) ? ganzeNews(data).catch(() => data) : data
 
-/** Die Kopfdatei und `meta.json` als kleiner Datensatz; `teil`: Was darüber hinausgeht, wartet auf den vollen. */
+/** Die Kopfdatei und `meta.json` als kleiner Datensatz (`kopfDatensatz`). */
 export function ladeAnsichtStart(view: KopfAnsicht): Promise<AnsichtStart> {
   return gemerkt(`kopf-${view}`, () => Promise.all([loadJson<StartKopf>(`${START_KOEPFE[view]}.json`), loadMeta()]).then(async ([k, meta]) => ({
     view,
     stand: '',
-    data: await newsZumStart({ ...baueDataset(k.titles, k.releases, [], meta), teil: true as const, ...(k.news ? { news: bereiteNewsAuf(k.news), newsErst: k.erst } : {}) }),
+    data: await newsZumStart(kopfDatensatz(k, meta)),
   })))
 }
 

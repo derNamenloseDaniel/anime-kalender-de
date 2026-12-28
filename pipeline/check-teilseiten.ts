@@ -17,7 +17,7 @@ import { plakatVorschauMaengel, standardTrotzCover, standardTrotzCoverMaengel } 
 import { iconSeitenMaengel } from '../tools/icon-kennung.mjs'
 import { ANSICHT_SEITEN } from '../shared/ansicht-seiten.ts'
 import { ansichtSeitenMaengel } from './lib/ansicht-seiten.ts'
-import { rohbauMaengel } from './lib/datenbank-rohbau.ts'
+import { rohbauMaengel } from './lib/rohbauten.ts'
 import { titelStartMangel, trenneTitelStart } from './lib/titel-start-seite.ts'
 
 const MAX_KLICKS = 3
@@ -178,9 +178,9 @@ function mailLinkMaengel(): string[] {
   return ohne.map((id) => `Mail-Link ohne Seite: ${teilenPfad(id)}`)
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const alle = lies<Title[]>('titles.json')
-  const fehler: string[] = [...reiterSeitenMaengel(), ...rohbauMaengel(DIST, todayIso()), ...startseitenMaengel(), ...erreichbarkeitsMaengel(), ...lastmodMaengel(), ...uebersichtMaengel(), ...iconAdressMaengel(), ...plakatSeitenMaengel(alle), ...coverVorschauMaengel(alle), ...mailLinkMaengel()]
+  const fehler: string[] = [...reiterSeitenMaengel(), ...(await rohbauMaengel(DIST, todayIso())), ...startseitenMaengel(), ...erreichbarkeitsMaengel(), ...lastmodMaengel(), ...uebersichtMaengel(), ...iconAdressMaengel(), ...plakatSeitenMaengel(alle), ...coverVorschauMaengel(alle), ...mailLinkMaengel()]
   for (const [art, titel] of quellen()) {
     const teilbar = new Map(titel.map((t) => [t.id, teilbarerSlug(t)]))
     const mitSlug = [...teilbar].filter((z): z is [number, string] => z[1] !== undefined)
@@ -199,4 +199,4 @@ function main(): void {
   }
 }
 
-main()
+await main()

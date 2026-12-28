@@ -12,7 +12,7 @@ import { anzeigeName } from '../../shared/titles.ts'
 import { anbieterName, type Release, type StreamLink, type Title } from '../../shared/types.ts'
 import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
-import type { SeitenBestand as Bestand } from './seite-hilfen.ts'
+import { panelTitelAlle, type SeitenBestand as Bestand } from './seite-hilfen.ts'
 import { sichtVon, type Antwort } from './seite-sicht.ts'
 
 const fund = (t: Title, schluessel: string, text: string): Treffer => ({ schluessel, text: `${titelName(t)}${text}`, ort: `/t/${t.slug}/` })
@@ -106,7 +106,7 @@ export function pilleMehrAlsKasten(b: Bestand): Regel {
   const s = sichtVon(b)
   const treffer: Treffer[] = []
   let geprueft = 0
-  for (const t of b.titles.map(s.panelTitel)) {
+  for (const t of panelTitelAlle(b).map(s.panelTitel)) {
     const kasten = folgenDesKastens(s.antwortVon(t))
     if (!kasten) continue
     const releases = s.releasesVon(t.id)

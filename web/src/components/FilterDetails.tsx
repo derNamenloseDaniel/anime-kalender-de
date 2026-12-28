@@ -16,6 +16,7 @@ import { FilmSerieChips } from './filter/film-serie-gruppe.tsx'
 import { WertungInhalt, wertungTexte } from './filter/wertung-gruppe.tsx'
 import { filterMode, modusVon, TERMIN_STATUS, type ModusFeld, type FilterState, type ListKey } from '../lib/filters.ts'
 import { nachZahlGeordnet } from '../lib/filter-liste.ts'
+import { JAHRZEHNTE, jahrText } from '../lib/jahr-text.ts'
 import { zyklusFilter } from '../lib/filter-zyklus.ts'
 import { useGenreSicht } from './filter/genre-sicht.tsx'
 import { bereichsSuche, titelWoerter, type BereichsSuche } from '../lib/filter-suche.ts'
@@ -544,6 +545,7 @@ function Grundgruppen({
   const statusListe = kalender ? TERMIN_STATUS : STATUS_OPTIONS
   const fskLabel = t('filter.fsk')
   const jahrLabel = t('filter.year')
+  const jahre = [...meta.years, ...JAHRZEHNTE]
   const filmSerieLabel = t('filter.filmSerie')
   const wertungLabel = t('filter.wertung')
   return (
@@ -574,10 +576,10 @@ function Grundgruppen({
 
       {/* Im Kalender gibt die Woche den Zeitraum vor; ein Jahr widerspräche ihr bei 5 % der Termine (Plan 22.11.2026). */}
       {!kalender && (
-      <Bereich label={jahrLabel} klasse="sm:col-span-2" suche={suche} texte={meta.years.map(String)} modus={modusVon2('years', filters.years.length)}>
-        {meta.years.filter((y) => zeigePille(suche, jahrLabel, String(y))).map((y) => (
+      <Bereich label={jahrLabel} klasse="sm:col-span-2" suche={suche} texte={jahre.map(jahrText)} modus={modusVon2('years', filters.years.length)}>
+        {jahre.filter((y) => zeigePille(suche, jahrLabel, jahrText(y))).map((y) => (
           <Chip key={y} {...chipState('years', y)} onClick={() => pick('years', y)}>
-            {y}
+            {jahrText(y)}
           </Chip>
         ))}
       </Bereich>

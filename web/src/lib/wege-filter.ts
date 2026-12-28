@@ -3,6 +3,7 @@ import { releaseStatus, titleStatus } from '@shared/logic.ts'
 import { erstausgabeIstDiscWeg } from '@shared/verlag-anbieter.ts'
 import { istStreaming } from '@shared/zweitanbieter.ts'
 import type { FilterState, ModusFeld } from './filters.ts'
+import { jahrzehnt } from './jahr-filter.ts'
 
 /**
  * **Weg-Filter: Die Einheit der Entscheidung ist der Weg, nicht der Titel** (Daniel, 22.11.2026: „⊘ Disc" warf
@@ -78,15 +79,18 @@ export function trifftAusschluss(w: Weg, x: FilterState['excluded']): boolean {
 export const bestehendeWege = (wege: Weg[], x: FilterState['excluded']): Weg[] =>
   wege.filter((w) => !trifftAusschluss(w, x))
 
-/** Trägt der Weg das Jahr? Ohne Termin tragen alle Wege das Jahr des Werks, mit Termin nur die Termine das ihre (`wegeVon`). */
-const hatJahr = (w: Weg, y: number) => w.jahr === y
+/**
+ * Trägt der Weg das Jahr? Ohne Termin tragen alle Wege das Jahr des Werks, mit Termin nur die Termine das ihre (`wegeVon`).
+ * Ein Jahrzehnt fragt nach dem Alter des Werks, nicht nach dem Termin: Dragon Ball Z kommt 2027 auf Disc und stammt von 1989.
+ */
+const hatJahr = (t: Title) => (w: Weg, y: number) => w.jahr === y || jahrzehnt(t.jpYear) === y
 
 /** Ausschluss: Ein Titel bleibt, wenn er keinen Weg hat oder mindestens einen, den kein Ausschluss trifft (Regel R3, docs/konzept/filter/umsetzungsplan.md). */
 function passtAusschluss(t: Title, releases: Release[], wege: Weg[], f: FilterState, heute: string): boolean {
   const x = f.excluded
   /* „Film ausschließen" heißt das Werk, nicht nur den Termin (Daniel, 03.09.2026). */
   if (t.format === 'MOVIE' && x.releaseTypes.includes('movie')) return false
-  if (x.years.some((y) => wege.some((w) => hatJahr(w, y)))) return false
+  if (x.years.some((y) => wege.some((w) => hatJahr(t)(w, y)))) return false
   if (x.statuses.includes(titleStatus(releases, heute, t))) return false
   const wegDim = x.platforms.length || x.providers.length || x.releaseTypes.length
   return !wegDim || wege.length === 0 || wege.some((w) => !trifftAusschluss(w, x))
@@ -100,7 +104,7 @@ function dimensionen(t: Title, f: FilterState, modus: ModusVon): Dimension[] {
   const alle: Dimension[] = [
     [f.platforms, hatPlattform, modus('platforms')],
     [f.releaseTypes, (w, a: ReleaseType) => hatArt(w, a) || (a === 'movie' && film), modus('releaseTypes')],
-    [f.years, hatJahr, modus('years')],
+    [f.years, hatJahr(t), modus('years')],
     /* Der Status ist einwertig — ohne Modus, aus demselben Grund wie FSK. */
     [f.statuses, (w, s: ReleaseStatus) => w.status === s, 'oder'],
   ]

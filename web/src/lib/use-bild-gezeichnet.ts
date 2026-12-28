@@ -8,14 +8,14 @@ function nachDemZeichnen(f: () => void): () => void {
 }
 
 /**
- * Ob das erste gemerkte Bild (`KACHEL_BILD_WAHL`) in `wurzel` zu sehen ist (oder gescheitert oder gar nicht da); `bereit`: Der Bereich steht. Früher als `useKachelBilderFrei`, das in Schritten
+ * Ob das erste gemerkte Bild (`KACHEL_BILD_WAHL`; mit `nr` das an dieser Stelle) in `wurzel` zu sehen ist (oder gescheitert oder gar nicht da); `bereit`: Der Bereich steht. Früher als `useKachelBilderFrei`, das in Schritten
  * prüft: Was danach anfragt, liegt noch vor den vollen Dateien in der Leitung und zählt nicht mehr gegen das größte Bild.
  */
-export function useBildGezeichnet(wurzel: RefObject<HTMLElement | null>, bereit: boolean): boolean {
+export function useBildGezeichnet(wurzel: RefObject<HTMLElement | null>, bereit: boolean, nr = 0): boolean {
   const [gezeichnet, setGezeichnet] = useState(false)
   useEffect(() => {
     if (!bereit || gezeichnet) return
-    const bild = fruehBilder(wurzel.current)[0] as HTMLImageElement | undefined
+    const bild = fruehBilder(wurzel.current)[nr] as HTMLImageElement | undefined
     let halt = () => {}
     const los = () => (halt = nachDemZeichnen(() => setGezeichnet(true)))
     if (!bild || bild.complete) los()
@@ -28,6 +28,6 @@ export function useBildGezeichnet(wurzel: RefObject<HTMLElement | null>, bereit:
       bild?.removeEventListener('load', los)
       bild?.removeEventListener('error', los)
     }
-  }, [wurzel, bereit, gezeichnet])
+  }, [wurzel, bereit, gezeichnet, nr])
   return gezeichnet
 }

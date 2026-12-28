@@ -6,8 +6,7 @@ import { DbSortWahl, DbZaehlzeile } from '../db-bedienung.tsx'
 import { DbKopfzeile, DbSchalter } from '../db-kopfzeile.tsx'
 import { SuchHinweis, useHinweisInhalt, type HinweisLoesen } from '../SuchHinweis.tsx'
 import type { Suchhinweis } from '../../lib/suchhinweis.ts'
-import { FilterDetailsFeld } from '../FilterDetails.tsx'
-import { AktiveChips } from './AktiveChips.tsx'
+import { AktiveChipsLazy, DbFilterFeldLazy } from './DbFilterLazy.tsx'
 import { useMobil } from '../../lib/use-mobil.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { FilterFuss } from './filter-abschnitte.tsx'
@@ -44,7 +43,7 @@ export function DbKopfbereich(p: DbKopfProps) {
   const hinweisDa = useHinweisInhalt(hinweis) !== null
   /* Die Schalter und die gesetzten Filter stehen am Handy wie am Rechner über der Liste, nicht mehr im Filterfenster (S5, 23.11.2026). */
   const schalter = <DbSchalter ohneSynchro={p.ohneSynchro} onOhneSynchroChange={p.onOhneSynchroChange} laedt={p.laedt} grouped={p.grouped} onGroupedChange={p.onGroupedChange} />
-  const chips = <AktiveChips filters={p.filters} onChange={p.onFiltersChange} />
+  const chips = <AktiveChipsLazy filters={p.filters} onChange={p.onFiltersChange} />
   if (mobil) {
     return (
       <>
@@ -81,7 +80,7 @@ function DbWerkzeug(p: DbKopfProps) {
       </Werkzeugleiste>
       <FilterPopover offen={offen} schliessen={zu} ausloeser={pille} label={t('filter.button')}>
         <FilterZaehlungsrahmen kern={p.kern}>
-          <FilterDetailsFeld meta={p.meta} filters={p.filters} onChange={p.onFiltersChange} showConfidence favoriteCount={p.favoriteCount} />
+          <DbFilterFeldLazy meta={p.meta} filters={p.filters} onChange={p.onFiltersChange} showConfidence favoriteCount={p.favoriteCount} />
         </FilterZaehlungsrahmen>
         <FilterFuss gefiltert={anzahl > 0} zuruecksetzen={() => p.onFiltersChange({ ...EMPTY_FILTERS, search: p.filters.search })} fertig={zu} />
       </FilterPopover>

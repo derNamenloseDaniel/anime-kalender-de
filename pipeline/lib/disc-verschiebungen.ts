@@ -23,6 +23,9 @@ export interface Verschiebung {
   titel: string
   alt: string
   neu: string
+  /** Produktseite und Verlag der Zeile (`disc-zeilen-zusatz.ts`): nur für Ausgaben gebraucht, die der Kalender noch nicht führt. */
+  kauf?: string
+  verlag?: string
 }
 
 /** Der Vorschlag, wie ihn `scrape-anime2you.ts` speichert — nur, was hier gebraucht wird. */
@@ -240,7 +243,12 @@ export interface VerschiebungsStand {
   /** Abrufe, die keine Zeile lieferten; fehlt bei einer alten leeren Liste (= ein Versuch). */
   verschiebungenVersuche?: number
   verschiebungenGelesen?: string
+  /** Die Zeilen tragen Produktseite und Verlag, soweit die Seite sie nennt; Tabellen von vor dem 28.12.2026 haben das Feld nicht. */
+  verschiebungenMitZusatz?: boolean
 }
+
+/** Eine ältere Tabelle ohne Produktseiten wird einmal nachgelesen, solange der Artikel höchstens so alt ist. */
+export const ZUSATZ_TAGE = 90
 
 /**
  * Muss die Tabelle (wieder) geholt werden? Ohne gespeicherte Liste immer; mit Zeilen nie; mit **leerer** Liste (Seite noch ohne
@@ -248,7 +256,7 @@ export interface VerschiebungsStand {
  */
 export function verschiebungenFaellig(p: VerschiebungsStand, heute: string): boolean {
   if (!p.verschiebungen) return true
-  if (p.verschiebungen.length) return false
+  if (p.verschiebungen.length) return !p.verschiebungenMitZusatz && p.publishedAt >= addDays(heute, -ZUSATZ_TAGE)
   const versuche = p.verschiebungenVersuche ?? 1
   if (p.publishedAt < addDays(heute, -NACHHOL_TAGE) || versuche >= NACHHOL_VERSUCHE) return false
   return versuche < NACHHOL_SOFORT || (p.verschiebungenGelesen ?? '') < heute

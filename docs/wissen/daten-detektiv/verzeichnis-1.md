@@ -38,3 +38,4 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [Anbieter eines gleichnamigen Titels: DD-63 (26.12.2026)](seiten-detektiv-namensvetter.md)
 - [Fremde Skripte und der Datenschutztext: DD-65 (27.12.2026)](seiten-detektiv-skripte.md)
 - [„Verpasst?“ und „Entdecken“: was der Kalender nicht weiß (28.12.2026)](verpasst-katalogtermine-28-12-2026.md)
+- [Abgebrochene Überschrift im Kasten: DD-66 (28.12.2026)](seiten-detektiv-satz.md)

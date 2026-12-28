@@ -266,7 +266,7 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "faelligText(e, rel === T('antwort.relHeute'), T",
+        "suche": "faelligText(e, e.date === today, T",
         "ersetze": "faelligText(e, false, T"
       }
     ],

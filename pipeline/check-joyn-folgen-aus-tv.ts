@@ -45,6 +45,21 @@ const ohnePlan = bestand()
 delete ohnePlan[0]!.schedule.sendeplanBelegt
 pruefe('TV ohne belegten Plan: keine Ableitung, kein Wächter-Alarm', leiteJoynAusTv(ohnePlan).length === 0 && joynHinterTv(ohnePlan, events(ohnePlan), HEUTE).length === 0)
 
+/* Ohne belegten Plan zählt nur die Pause eines Partners mit demselben Start (Oshi no Ko, 28.12.2026). Drei Partner, der passende in der Mitte. */
+const mitPause = (): Release[] => {
+  const [tv, joyn] = bestand()
+  delete tv!.schedule.sendeplanBelegt
+  delete joyn!.schedule.skipDates
+  joyn!.schedule.observed = {}
+  const fremd = (start: string, skip: string, sender = 'ProSieben MAXX'): Release => ({ ...tv!, slug: `tv-${start}-${sender}`, sender, schedule: { ...tv!.schedule, firstEpisodeDate: start, skipDates: [skip] } })
+  return [fremd('2026-11-06', '2026-11-20'), fremd('2026-11-05', '2026-11-12'), fremd('2026-11-05', '2026-11-19', 'RTL'), joyn!]
+}
+const pause = mitPause()
+pruefe('TV-Pause mit demselben Start wird übernommen', leiteJoynAusTv(pause).join() === 'joyn' && pause[3]!.schedule.skipDates?.join() === '2026-11-12', pause[3]!.schedule.skipDates)
+const tage = events([pause[3]!]).map((e) => e.date)
+pruefe('Joyn-Folge 2 fällt in der Pause nicht an und bleibt geschätzt', !tage.includes('2026-11-12') && events([pause[3]!])[1]!.estimated === true, tage.slice(0, 7))
+pruefe('ein belegter Plan ist damit nicht behauptet', pause[3]!.schedule.sendeplanBelegt === undefined)
+
 const andererSender = bestand()
 andererSender[0]!.sender = 'RTL'
 pruefe('Sender ohne Joyn-Muster: keine Ableitung', leiteJoynAusTv(andererSender).length === 0)

@@ -41,8 +41,9 @@ function pruefe(name: string, ist: unknown, soll: unknown): void {
 }
 
 const titel = (o: Partial<Title> = {}): Title => ({ id: FILM, slug: 'x', format: 'MOVIE', westlich: true, tmdbId: 900001, genres: [], keywords: [], dubConfidence: 'low', streams: [], ...o }) as unknown as Title
-const HINWEIS = { dubHinweis: { quelle: 'justwatch' as const, anbieter: ['Netflix', 'WOW'] } }
 const WEG = { streams: [{ platform: 'netflix', url: '' }] as Title['streams'] }
+const WEGE_MIT_ADRESSE = [{ platform: 'netflix', url: 'https://www.netflix.com/title/1' }, { platform: 'wow', url: 'https://www.wowtv.de/x' }] as Title['streams']
+const HINWEIS = { dubHinweis: { quelle: 'justwatch' as const, anbieter: ['Netflix', 'WOW'] }, streams: WEGE_MIT_ADRESSE }
 
 console.log('Antwortkasten:')
 const kasten = (art: 'film' | 'ohne', o: Partial<Title>, hatSynchro = false): unknown[] => {
@@ -55,8 +56,23 @@ pruefe('erschienener Film ohne Hinweis: offen, nicht „keine deutsche Fassung�
 pruefe('ein Anime-Film behält seine Zeile', kasten('film', { westlich: undefined })[0], translate('antwort.filmOhneTitel'))
 pruefe('belegte Fassung schlägt den Hinweis', kasten('film', HINWEIS, true)[0], translate('antwort.filmTitel'))
 pruefe('deutsches Original', kasten('ohne', { originalDeutsch: true, ...WEG })[0], 'Deutsches Original')
-pruefe('ohne Antwort, mit Hinweis: Film ohne den Serien-Zusatz', kasten('ohne', { ...HINWEIS, ...WEG }), ['Deutsche Fassung laut JustWatch', 'Bei Netflix, WOW'])
+pruefe('ohne Antwort, mit Hinweis: Film ohne den Serien-Zusatz', kasten('ohne', HINWEIS), ['Deutsche Fassung laut JustWatch', 'Bei Netflix, WOW'])
 pruefe('dieselbe Lage bei einer Serie nennt die Serie', kasten('ohne', { ...HINWEIS, format: 'TV' })[1], 'Für die Serie, nicht je Folge: Netflix, WOW')
+
+console.log('Oben nur, wer unten mit Link steht (N205):')
+const coco: Partial<Title> = {
+  dubHinweis: { quelle: 'justwatch', anbieter: ['Apple TV Store', 'Disney+', 'maxdome Store', 'YouTube'] },
+  streams: [{ platform: 'disneyplus', url: 'https://www.disneyplus.com/x' }, { platform: 'youtube', url: '' }] as Title['streams'],
+}
+pruefe('Anbieter ohne Weg und Weg ohne Adresse fallen aus der Zeile', [kasten('film', coco)[1], kasten('ohne', coco)[1]], ['Bei Disney+', 'Bei Disney+'])
+const KAUF = [{ name: 'Apple TV', url: 'https://tv.apple.com/x', kind: 'buy' }, { name: 'ZDF Select Amazon Channel', url: 'https://www.amazon.de/x', kind: 'stream' }] as Title['watchLinks']
+pruefe(
+  'ein Bezugsweg zählt, auch mit anderem Verkaufszusatz im Namen',
+  kasten('film', { dubHinweis: { quelle: 'justwatch', anbieter: ['Apple TV Store', 'ZDF Select Amazon Channel ', 'Rakuten TV'] }, watchLinks: KAUF })[1],
+  'Bei Apple TV Store, ZDF Select Amazon Channel ',
+)
+const ohneLink: Partial<Title> = { dubHinweis: { quelle: 'justwatch', anbieter: ['maxdome Store'] } }
+pruefe('steht keiner unten, bleibt die Aussage ohne Anbieterzeile', [kasten('film', ohneLink), kasten('ohne', ohneLink)], [['Deutsche Fassung laut JustWatch', ''], ['Deutsche Fassung laut JustWatch', '']])
 pruefe('mit Weg, ohne Hinweis: verfügbar; ohne beides: offen', [kasten('ohne', WEG)[0], kasten('ohne', {})[0]], ['In Deutschland verfügbar', translate('antwort.synchroOffen')])
 
 console.log('Verweis:')

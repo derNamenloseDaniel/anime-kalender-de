@@ -39,6 +39,29 @@ pruefe('kein Disc-Termin: bleibt', discSchaetzungBestaetigen(stream, u, '2026-12
 discSchaetzungBestaetigen(mitQuellen, u, '2026-12-28')
 pruefe('vorhandene Quellenliste bekommt den Beleg mit Tag', mitQuellen[0]!.quellen?.find((q) => q.url === URL)?.sagt === '2027-01-15', mitQuellen[0]!.quellen)
 
+pruefe('der kürzere Name darf unserer sein', !nach('Shield Hero – Vol. 2', 'The Rising of the Shield Hero (Staffel 4) – Vol. 2').schedule.estimated)
+pruefe('ein einziges tragendes Wort genügt, wenn es passt', !nach('Bocchi', 'Bocchi').schedule.estimated)
+pruefe('Zeile ohne tragendes Wort trifft nichts', geschaetzt('Shield Hero', 'Komplettbox'))
+pruefe('Name und Slug bleiben', ja.name === 'The Rising of the Shield Hero – Staffel 4 – Vol. 2' && ja.slug === ja.name && ja.releaseType === 'disc' && !('quellen' in ja), ja)
+
+const zeilen: string[] = []
+const echtesLog = console.log
+console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
+const gemeldet = discSchaetzungBestaetigen([disc('Shield Hero'), disc('Bocchi')], [{ articleUrl: URL, discZeilen: [zeile('Shield Hero'), zeile('Bocchi')] }], '2026-12-28')
+const nichts = discSchaetzungBestaetigen([disc('Shield Hero')], [], '2026-12-28')
+console.log = echtesLog
+pruefe('gibt die bestätigten Namen zurück', gemeldet.join() === 'Shield Hero,Bocchi' && nichts.length === 0, gemeldet)
+pruefe('eine Logzeile mit Zahl und Namen, ohne Treffer keine', zeilen.length === 1 && zeilen[0]!.endsWith('2 geschätzte Disc-Termine laut Monatsübersicht bestätigt: Shield Hero, Bocchi'), zeilen)
+
+const neu = mitQuellen[0]!.quellen!
+pruefe('der neue Beleg ist vollständig, der alte bleibt', JSON.stringify(neu) === JSON.stringify([
+  { url: 'https://x.example/a', name: 'x', gesehenAm: '2026-10-01', stand: 'aktuell' },
+  { url: URL, name: 'anime2you.de', gesehenAm: '2026-12-28', sagt: '2027-01-15', stand: 'aktuell' },
+]), neu)
+const schon = [disc('Shield Hero', { quellen: [{ url: URL, name: 'x', gesehenAm: '2026-10-01', stand: 'aktuell' }] } as Partial<Release>)]
+discSchaetzungBestaetigen(schon, u, '2026-12-28')
+pruefe('steht die Übersicht schon bei den Quellen, kommt sie nicht doppelt', schon[0]!.quellen!.length === 1, schon[0]!.quellen)
+
 const bau = readFileSync('pipeline/bau/08-news-tv.ts', 'utf8')
 pruefe('Phase 08 ruft es nach den Disc-Terminen', bau.indexOf('juengereMeldungImBau(releases') < bau.indexOf('discSchaetzungBestaetigen(releases'))
 

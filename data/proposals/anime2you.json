@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-27T21:04:46.715Z",
+  "scrapedAt": "2026-12-28T01:03:09.457Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
@@ -886,12 +886,7 @@
         "disneyplus",
         "adn"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-27",
-          "context": "22 Neuzugänge bei Netflix und Co. in KW 52/2026 Zwischen dem 21. und 27. Dezember 2026 erweitern insgesamt sieben Streaming-Anbieter ihr Pr"
-        }
-      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": true,
       "sammel": [

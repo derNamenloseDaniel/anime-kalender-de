@@ -216,7 +216,7 @@ console.log('Fracht nur Erweiterung: zählt nicht und wartet nicht auf die Grenz
   const git = (a) => (a.at(-1) === 'e1' && a.at(-2) === 'e1^' ? 'extension/amazon.js\0' : 'web/src/x.ts\0')
   const z = erweiterungsZeile({ gh, git }, new Date('2026-12-01T23:30:00Z'), 'ausnahme', 3)
   pruefe('Erweiterungs-Merges auf main: nach Dateien geprüft, getrennt von den Fahrten', z === 'Nicht gezählt heute: Fahrten nur mit Erweiterung: 3; Erweiterungs-PRs direkt auf main: 1 (#900041)', z)
-  pruefe('Abfrage ohne Daten-Bot und ohne Label ausnahme, seit Berliner Mitternacht', aufrufe[0][aufrufe[0].indexOf('--search') + 1] === 'merged:>=2026-12-02T00:00:00+01:00 -author:app/anime-kalender-daten -label:ausnahme', aufrufe[0])
+  pruefe('Abfrage ohne Daten-Bot, Fahrt und Label ausnahme, seit Berliner Mitternacht', aufrufe[0][aufrufe[0].indexOf('--search') + 1] === 'merged:>=2026-12-02T00:00:00+01:00 -author:app/anime-kalender-daten -head:zug-fahrt -label:ausnahme', aufrufe[0])
   const kaputt = erweiterungsZeile({ gh: () => { throw new Error('HTTP 502\nmehr') }, git }, new Date('2026-12-01T10:00:00Z'), 'ausnahme', 0)
   pruefe('Lesefehler: Zeile nennt ihn, kein Abbruch', kaputt === 'Nicht gezählt heute: Fahrten nur mit Erweiterung: 0; Erweiterungs-PRs direkt auf main: nicht lesbar: HTTP 502', kaputt)
 }

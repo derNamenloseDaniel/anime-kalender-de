@@ -110,7 +110,7 @@ const fehlerText = (e) => String(e?.stderr || e?.message || e).trim().split('\n'
 export function erweiterungsZeile({ gh, git }, jetzt, label, fahrten) {
   let merges
   try {
-    const suche = `merged:>=${berlinTagesanfang(jetzt)} -author:app/anime-kalender-daten -label:${label}`
+    const suche = `merged:>=${berlinTagesanfang(jetzt)} -author:app/anime-kalender-daten -head:zug-fahrt -label:${label}`
     const liste = JSON.parse(gh(['pr', 'list', '--base', 'main', '--state', 'merged', '--search', suche, '--limit', '100', '--json', 'number,mergeCommit']))
     const nummern = liste.filter((p) => p.mergeCommit?.oid && nurErweiterungGit(git, `${p.mergeCommit.oid}^`, p.mergeCommit.oid).ja).map((p) => `#${p.number}`)
     merges = `${nummern.length}${nummern.length > 0 ? ` (${nummern.join(', ')})` : ''}`

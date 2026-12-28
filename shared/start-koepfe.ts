@@ -30,7 +30,7 @@ const nurCover = (id: number, coverImage: string | undefined): Title => ({ id, s
 const nurSpielzeit = ({ slug, titleId, name, year, platform, releaseType, schedule, cinemaUntil, sprache }: Release): Release => ({ slug, titleId, name, year, platform, releaseType, sources: [], schedule, cinemaUntil, sprache })
 
 /** Ein Titel für das Karussell: Cover und Name, dazu die Genres (Ecchi ist ausgeblendet). */
-const nurKarte = ({ id, slug, coverImage, titleDe, titleEn, titleRomaji, genres }: Title): Title => ({ ...nurCover(id, coverImage), slug, titleDe, titleEn, titleRomaji, genres })
+const nurKarte = ({ id, slug, coverImage, titleDe, namensZusatz, titleEn, titleRomaji, genres }: Title): Title => ({ ...nurCover(id, coverImage), slug, titleDe, namensZusatz, titleEn, titleRomaji, genres })
 
 /**
  * Von den Belegen nur, was Text und Link brauchen; Bild und Prüfdaten zeigt erst der Quellen-Dialog, sie kommen mit `news.json` (gemessen am 27.12.2026: ein

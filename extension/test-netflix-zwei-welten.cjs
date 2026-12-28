@@ -85,16 +85,16 @@ const workerFetch = (posts, ziele) => async (url, opt) => {
 /**
  * Die Staffelauswahl: Ein Klick auf einen Eintrag ändert sofort die Beschriftung und `verzug` ms später die Folgentitel auf der
  * Seite (`sichtbar`: Menütext → Titel; ohne Angabe bleibt die Seite leer). `starr`: Die Beschriftung bleibt stehen. `gewaehlt`
- * sammelt die Klicks.
+ * sammelt die Klicks. `feld`: Was das Auswahlfeld nach der Wahl eines Eintrags zeigt (ohne Angabe sein Text ohne Folgenzahl).
  */
-function auswahlBauen(dokument, uhr, { kopf, eintraege, sichtbar = {}, verzug = 0, starr = false, gewaehlt = [] }) {
+function auswahlBauen(dokument, uhr, { kopf, eintraege, sichtbar = {}, verzug = 0, starr = false, gewaehlt = [], feld }) {
   const ohneZahl = (text) => text.replace(/\s*\(\d+ Folgen\)$/, '')
   const titel = (text) => (sichtbar[eintraege.find((e) => ohneZahl(e) === ohneZahl(text))] ?? []).join('\n')
   const knopf = { textContent: kopf, getAttribute: () => 'false', click() {} }
   dokument.body.innerText = titel(kopf)
   const klick = (text) => {
     gewaehlt.push(text)
-    if (!starr) knopf.textContent = ohneZahl(text)
+    if (!starr) knopf.textContent = (feld ?? ohneZahl)(text)
     uhr.griffe.setTimeout(() => (dokument.body.innerText = titel(text)), verzug)
   }
   const original = dokument.querySelector.bind(dokument)

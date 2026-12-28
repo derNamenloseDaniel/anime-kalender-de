@@ -1,3 +1,4 @@
+import { anzeigeName } from '@shared/titles.ts'
 import { type Dataset } from '../lib/data.ts'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
 import { type Translate } from '../lib/i18n.tsx'
@@ -20,7 +21,7 @@ interface KinoKarteProps {
 /** Eine Karte des Kino-Karussells: Cover mit Plakette, darunter der Name. */
 export function KinoKarte({ film: f, data, heute, frei, oeffne, kurz, t }: KinoKarteProps): React.JSX.Element {
   const titel = data.titleById.get(f.titelId)!
-  const name = titel.titleDe ?? titel.titleEn ?? titel.titleRomaji ?? ''
+  const name = anzeigeName(titel)
   const kommt = f.start >= heute
   /* Eine Einzelvorstellung (letzter Spieltag = Start) läuft „am", nicht „ab" (Your Name, CineAnime). */
   const zeile = kommt

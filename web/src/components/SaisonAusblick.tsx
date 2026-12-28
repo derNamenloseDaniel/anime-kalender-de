@@ -5,7 +5,8 @@ import { loadJson, type Dataset } from '../lib/data.ts'
 import { useLang } from '../lib/i18n.tsx'
 import type { SaisonDatei, SaisonKatalogTitel } from '../lib/saison.ts'
 import { ausblickGruppen, type AusblickGruppe } from '../lib/saison-ausblick.ts'
-import { NameMitStaffel, SaisonKarte, zeilenName } from './SaisonKarte.tsx'
+import { NameMitStaffel } from './NameMitStaffel.tsx'
+import { SaisonKarte, zeilenName } from './SaisonKarte.tsx'
 
 /**
  * **Der Ausblick** (Daniel, 09.10.2026): alle kommenden Saisons mit Karten, Japan-Start und deutscher Termin so genau wie bekannt. Die erste Gruppe steht offen, die

@@ -9,6 +9,7 @@ import type { ReleaseEvent } from '../shared/types.ts'
 import { kuerzungsHinweis, istGekuerzt, type KuerzbaresElement } from '../web/src/lib/titel-bei-kuerzung.ts'
 import { KuerzungsHinweisFlaeche } from '../web/src/components/hinweis-flaeche.tsx'
 import { TooltipBlase } from '../web/src/components/tooltip-blase.tsx'
+import { KachelName } from '../web/src/components/NameMitStaffel.tsx'
 import { PosterKarte } from '../web/src/components/kalender/PosterKarte.tsx'
 
 const NAME = 'Rascal Does Not Dream of Bunny Girl Senpai'
@@ -162,7 +163,9 @@ function zeichnePoster(p: Record<string, unknown>): unknown {
 const event = { name: NAME, titleId: 1, platform: 'netflix', releaseSlug: 's', date: '2026-12-06', sources: [] } as unknown as ReleaseEvent
 for (const hidden of [false, true]) {
   const baum = zeichnePoster({ event, favorite: false, hidden, onOpen: () => {} })
-  const geklemmt = alle(baum).filter((k) => String(k.props?.className).includes('line-clamp'))
+  /* Der Name steht im Kindbauteil `KachelName`: ausführen, wie oben die ausgeblendete Karte. */
+  const knoten = alle(baum).flatMap((k) => (k.type === KachelName ? alle(KachelName(k.props as { name: string })) : [k]))
+  const geklemmt = knoten.filter((k) => String(k.props?.className).includes('line-clamp'))
   assert.equal(geklemmt.length, 1, `PosterKarte (hidden=${hidden}): genau ein gekürzter Titel`)
   assert.equal(geklemmt[0].props!['data-hinweis'], NAME, `PosterKarte (hidden=${hidden}): voller Name als data-hinweis`)
   assert.equal(geklemmt[0].props!['data-hinweis-kuerzung'], '', `PosterKarte (hidden=${hidden}): Kürzungs-Marke`)
@@ -171,11 +174,9 @@ for (const hidden of [false, true]) {
 
 // Verdrahtung aller übrigen Stellen: jedes Element mit `line-clamp` trägt `{...kuerzungsHinweis(…)}` (Syntaxbaum, ohne Rendern).
 const STELLEN: Record<string, number> = {
-  'kalender/PosterKarte.tsx': 2,
-  'db-karte-teile.tsx': 1,
+  'NameMitStaffel.tsx': 2,
+  'kalender/PosterKarte.tsx': 1,
   'db-karte.tsx': 1,
-  'MonthView.tsx': 1,
-  'SaisonKarte.tsx': 1,
   'kino-karte.tsx': 1,
   'detail/weitere.tsx': 1,
   'empfehlung/Vorschlaege.tsx': 1,
@@ -201,6 +202,10 @@ for (const [datei, erwartet] of Object.entries(STELLEN)) {
   assert.equal(geklemmt, erwartet, `${datei}: ${erwartet} gekürzte Elemente erwartet, ${geklemmt} gefunden`)
   assert.equal(verdrahtet, geklemmt, `${datei}: jedes gekürzte Element braucht kuerzungsHinweis`)
 }
+
+// Wer den Namen über das gemeinsame Bauteil zeigt, klemmt ihn nicht noch einmal selbst.
+for (const [datei, bauteil] of [['kalender/PosterKarte.tsx', 'KachelName'], ['db-karte-teile.tsx', 'KachelName'], ['MonthView.tsx', 'KachelName'], ['SaisonKarte.tsx', 'NameMitStaffel']] as const)
+  assert.match(readFileSync(new URL(datei, wurzelPfad), 'utf8'), new RegExp(`<${bauteil} name=`), `${datei}: der Name läuft über ${bauteil}`)
 
 // Die Fläche muss in der App stehen, sonst bleibt jeder Hinweis stumm; die Wurzel bleibt ein `div` (Issue 4072: eine
 // Komponentengrenze an der Wurzel nahm dem Suchfeld den Fokus, Check „PR-Aussehen – Ansichten“ 06.12.2026).

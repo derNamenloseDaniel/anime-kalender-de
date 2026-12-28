@@ -269,7 +269,7 @@ export interface StreamLink extends Meldungsstand {
 /** Ein Anime (genauer: ein AniList-Eintrag) mit belegter deutscher Synchro. */
 export type { FolgenFenster }
 
-export interface Title {
+export interface Title extends GleichnamigerTitel {
   id: number; al?: number // `id`: in der Ausgabe unsere Kennung `ak`, in der Pipeline AniList; `al`: AniList, nur für den Quellenverweis
   malId?: number
   slug: string
@@ -523,13 +523,14 @@ export interface Title {
   angebotSeit?: { platform: PlatformId; date: string }
 }
 import type { Meldungsstand, MeldungsstandRelease } from './meldungsstand-typ.ts'
+import type { GleichnamigerTermin, GleichnamigerTitel } from './namens-typ.ts'
 export type { Quelle } from './quelle-typ.ts'
 export type { Meldung } from './meldung-typ.ts'
 export type { WatchLink } from './watchlink-typ.ts'
 export type { VermerkAusgeblieben } from './vermerk-typ.ts'
 
 /** Eine konkrete deutsche Veröffentlichung — das, was im Kalender steht. */
-export interface Release extends MeldungsstandRelease {
+export interface Release extends MeldungsstandRelease, GleichnamigerTermin {
   slug: string; kanal?: string // kanal: Prime-Zusatzkanal (z. B. Aniverse), nur wo die Quelle genau einen nennt
   titleId: number
   /** Anzeigename inklusive Staffel- oder Volume-Angabe. */

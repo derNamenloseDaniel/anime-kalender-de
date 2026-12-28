@@ -1,5 +1,5 @@
 import type { Title } from '../../shared/types.ts'
-import { anzeigeName } from '../../shared/titles.ts'
+import { grundName } from '../../shared/titles.ts'
 import { crunchyrollSeriesId } from '../lib/crunchyroll.ts'
 import { staffelStandVon } from '../../shared/staffel-zaehlung.ts'
 import { einzigeStaffelDerLinie, remakeVonDerReihe } from './remake-von.ts'
@@ -19,7 +19,7 @@ export function staffelDesTitels(t: Title, titles: Iterable<Title>, remakeQuelle
     remakeVon: remakeVon.get(x.id),
     neueZaehlung: beginne.has(x.id),
     id: x.id,
-    name: anzeigeName(x),
+    name: grundName(x),
     format: x.format,
     episodes: x.episodes,
     jpYear: x.jpYear,

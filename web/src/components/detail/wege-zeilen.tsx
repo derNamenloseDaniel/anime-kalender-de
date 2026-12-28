@@ -1,6 +1,6 @@
 import { PLATFORMS, type Release, type Title, type DiscAusgabe, type StreamLink } from '@shared/types.ts'
 import type { ReactNode } from 'react'
-import { anzeigeName } from '@shared/titles.ts'
+import { grundName } from '@shared/titles.ts'
 import { farbeZuAnbieter, istToggo } from './pillen.tsx'
 import { DiscBereich } from './disc-bereich.tsx'
 import { TerminZeile } from './termin-zeile.tsx'
@@ -42,7 +42,7 @@ export function terminPillen(rs: Release[], title: Title, releases: Release[], t
       <TerminZeile
         key={r.slug}
         release={r}
-        titel={anzeigeName(title)}
+        titel={grundName(title)}
         today={today}
         tvText={tvAngabe(r, title, releases, today, jetzt.slice(11, 16))}
         deutsch={quelle ? { folgen: folgenAngabeFuer(quelle) } : undefined}
@@ -109,7 +109,7 @@ export function streamZeilen({ sortiertNachZugang, title, t, today, folgenAngabe
     .concat(streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }))
     .concat(
       terminPillen(streamReleases, title, releases, today, folgenAngabeFuer, jetzt),
-    ).concat(tvVorbeiPillen(tvVorbei, anzeigeName(title), today, t('detail.tvNurVorbei')))
+    ).concat(tvVorbeiPillen(tvVorbei, grundName(title), today, t('detail.tvNurVorbei')))
 }
 
 /** Eine Pille je Anbieter mit deutscher Fassung, nach Zugangsart sortiert. */

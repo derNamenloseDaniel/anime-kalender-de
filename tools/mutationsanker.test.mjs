@@ -151,7 +151,7 @@ try {
   const skriptF = fileURLToPath(new URL('./mutationsanker.mjs', import.meta.url))
   const lauf = (...args) => spawnSync(process.execPath, [skriptF, ...args], { cwd: leerDir, encoding: 'utf8', timeout: 60000, windowsHide: true })
   const hilfe = lauf('--help')
-  pruefe('--help: Exit 0, Nutzung nennt --mit-neuen', hilfe.status === 0 && hilfe.stdout.includes('--ankern [<datei>] [--mit-neuen] | --schieben <datei> <ab-zeile> <n> [--mit-neuen]'))
+  pruefe('--help: Exit 0, Nutzung nennt --mit-neuen', hilfe.status === 0 && hilfe.stdout.includes('--ankern [<datei>] [--umschreiben] [--mit-neuen] | --schieben <datei> <ab-zeile> <n> [--mit-neuen]'))
   for (const flag of ['--diff', '--ankern', '--umhaengen', '--alle', '--mit-neuen']) {
     const f = lauf(flag, '--quatsch')
     pruefe(`${flag} ist bekannt und nimmt keinen Wert: das folgende --quatsch wird abgelehnt (Exit 2)`, f.status === 2 && f.stderr.includes('unbekanntes Flag --quatsch'))

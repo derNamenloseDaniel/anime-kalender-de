@@ -286,15 +286,19 @@ function namen(title: Title | undefined): string[] {
  * Genre". Deshalb steht hier nicht mehr nur der Text, sondern auch, wozu er gehört — und die
  * Liste deckt sich mit `SUCHFELD_ARTEN` in `search.ts`, die das Info-Symbol am Suchfeld zeigt
  * (Zusicherung in `check:logic`).
+ *
+ * Ein Termin bringt seine Ausgabe mit; ein Titel der Datenbank Verlag und Ausgabe aller seiner Termine („Steelbook“, „KSM“), die ohnehin geladen sind.
  */
-function suchfelder(release: Release | undefined, title: Title | undefined): Suchfeld[] {
+function suchfelder(title: Title | undefined, releases: Release[], ausgabe?: Release): Suchfeld[] {
   const raus: Suchfeld[] = []
   const dazu = (art: FundstelleArt, text?: string | null) => {
     if (text) raus.push({ art, text })
   }
-  dazu('release', release?.name)
-  dazu('verlag', release?.publisher)
-  dazu('ausgabe', release?.edition)
+  dazu('release', ausgabe?.name)
+  for (const release of releases) {
+    dazu('verlag', release.publisher)
+    dazu('ausgabe', release.edition)
+  }
   for (const n of title ? eigeneNamen(title) : []) dazu('titel', n)
   for (const s of title ? synonymeFuer(title.id) : []) dazu('synonym', s)
   for (const s of title?.studios ?? []) dazu('studio', s)
@@ -385,9 +389,10 @@ export function* filterEventsGen(
   const gesucht = yield* sucheGen(
     passend,
     f.search,
-    (r) => suchfelder(r, data.titleById.get(r.titleId)),
+    (r) => suchfelder(data.titleById.get(r.titleId), [r], r),
     (r) => [r.name, ...namen(data.titleById.get(r.titleId))],
     (r) => r.name,
+    (r) => data.titleById.get(r.titleId)?.format,
   )
   merkeFundstellen(gesucht, (r) => r.slug, fundstellen)
 
@@ -425,9 +430,10 @@ export function* filterTitlesGen(
   const gesucht = yield* sucheGen(
     vorgefiltert,
     f.search,
-    (t) => suchfelder(undefined, t),
+    (t) => suchfelder(t, data.releasesByTitle.get(t.id) ?? []),
     (t) => namen(t),
     sichtbarerName ?? ((t) => anzeigeName(t)),
+    (t) => t.format,
   )
   merkeFundstellen(gesucht, (t) => String(t.id), fundstellen)
   return gesucht.map((t) => t.item)

@@ -1,22 +1,276 @@
 [
-  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts", "npx tsx pipeline/check-kalender-listen-speicher.ts"] },
-  { "name": "web/src/components/FilterDetails.tsx:672 „Bezugsquelle“ wieder im Kalender (alte Fehlerzeile)", "aenderungen": [{ "datei": "web/src/components/FilterDetails.tsx", "suche": "{showConfidence && bezugsquellen.length > 0 && (", "ersetze": "{bezugsquellen.length > 0 && (", "zeile": 672 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/lib/filters.ts:322 immer alle (alte Fehlerzeile)", "aenderungen": [{ "datei": "web/src/lib/filters.ts", "suche": "return modus === 'und' ? gewaehlt.every(hat) : gewaehlt.some(hat)", "ersetze": "return gewaehlt.every(hat)", "zeile": 322 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/lib/filters.ts:322 immer egal", "aenderungen": [{ "datei": "web/src/lib/filters.ts", "suche": "return modus === 'und' ? gewaehlt.every(hat) : gewaehlt.some(hat)", "ersetze": "return gewaehlt.some(hat)", "zeile": 322 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/lib/filters.ts:360 Genre nicht geprüft", "aenderungen": [{ "datei": "web/src/lib/filters.ts", "suche": "!traegt(f.genres, genres, modusVon(f, 'genres')) || ", "ersetze": "", "zeile": 360 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/lib/filters.ts:360 Keywords nicht geprüft", "aenderungen": [{ "datei": "web/src/lib/filters.ts", "suche": " || !traegt(f.keywords, keywords, modusVon(f, 'keywords'))", "ersetze": "", "zeile": 360 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/lib/filters.ts:360 Keywords folgen dem Schalter der Genres", "aenderungen": [{ "datei": "web/src/lib/filters.ts", "suche": "modusVon(f, 'keywords')", "ersetze": "modusVon(f, 'genres')", "zeile": 360 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/lib/filters.ts:396 Plattform und Art nicht geprüft", "aenderungen": [{ "datei": "web/src/lib/filters.ts", "suche": " && passtAmTermin(e.platform, e.releaseType, f)", "ersetze": "", "zeile": 396 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/lib/filters.ts:396 Plattform des Release (alte Fehlerzeile)", "aenderungen": [{ "datei": "web/src/lib/filters.ts", "suche": "passtAmTermin(e.platform, e.releaseType, f)", "ersetze": "passtAmTermin(data.releases.find((r) => r.slug === e.releaseSlug)!.platform, e.releaseType, f)", "zeile": 396 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/FilterDetails.tsx:383 Schalter bei Plattform im Kalender", "aenderungen": [{ "datei": "web/src/components/FilterDetails.tsx", "suche": "modus={p.setTvAn ? undefined", "ersetze": "modus={false ? undefined", "zeile": 383 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/FilterDetails.tsx:617 Schalter bei Art im Kalender", "aenderungen": [{ "datei": "web/src/components/FilterDetails.tsx", "suche": "modus={kalender ? undefined", "ersetze": "modus={false ? undefined", "zeile": 617 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/filter/filter-abschnitte.tsx:10 „Alle zurücksetzen“ immer", "aenderungen": [{ "datei": "web/src/components/filter/filter-abschnitte.tsx", "suche": "{gefiltert && (", "ersetze": "{true && (", "zeile": 10 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/filter/AktiveChips.tsx:39 „Alle zurücksetzen“ neben der Suche", "aenderungen": [{ "datei": "web/src/components/filter/AktiveChips.tsx", "suche": "{isFilterActive(filters) && (", "ersetze": "{true && (", "zeile": 39 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/filter/AktiveChips.tsx:39 „Alle zurücksetzen“ nie", "aenderungen": [{ "datei": "web/src/components/filter/AktiveChips.tsx", "suche": "{isFilterActive(filters) && (", "ersetze": "{false && (", "zeile": 39 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/MonthView.tsx:74 leerer Monat ohne Satz", "aenderungen": [{ "datei": "web/src/components/MonthView.tsx", "suche": "{tage.every((tag) => !tag.stream.length && !tag.tv.length && !tag.disc.length) && (", "ersetze": "{false && (", "zeile": 74 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/MonthView.tsx:74 Discs zählen als leer", "aenderungen": [{ "datei": "web/src/components/MonthView.tsx", "suche": " && !tag.disc.length", "ersetze": "", "zeile": 74 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/kalender/KalenderBereich.tsx:103 Fernsehen zählt nicht als Filter", "aenderungen": [{ "datei": "web/src/components/kalender/KalenderBereich.tsx", "suche": "zuruecksetzen={gefiltert || !p.tvAn ? ", "ersetze": "zuruecksetzen={gefiltert ? ", "zeile": 103 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/kalender/KalenderBereich.tsx:103 Weg zum Zurücksetzen auch ohne Filter", "aenderungen": [{ "datei": "web/src/components/kalender/KalenderBereich.tsx", "suche": "zuruecksetzen={gefiltert || !p.tvAn ? zuruecksetzen : undefined}", "ersetze": "zuruecksetzen={zuruecksetzen}", "zeile": 103 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/components/kalender/KalenderBereich.tsx:79 Fernsehen bleibt aus", "aenderungen": [{ "datei": "web/src/components/kalender/KalenderBereich.tsx", "suche": "    p.setTvAn(true)", "ersetze": "", "zeile": 79 }], "tests": ["npx tsx pipeline/check-kalenderfilter-wirken.ts"] },
-  { "name": "web/src/lib/kalender-listen-speicher.ts:14 gespeicherte Bezugsquelle zählt wieder", "aenderungen": [{ "datei": "web/src/lib/kalender-listen-speicher.ts", "suche": "LIST_KEYS.filter((k) => k !== 'providers')", "ersetze": "LIST_KEYS", "zeile": 14 }], "tests": ["npx tsx pipeline/check-kalender-listen-speicher.ts"] }
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts",
+      "npx tsx pipeline/check-kalender-listen-speicher.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/FilterDetails.tsx:672 „Bezugsquelle“ wieder im Kalender (alte Fehlerzeile)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/FilterDetails.tsx",
+        "suche": "{showConfidence && bezugsquellen.length > 0 && (",
+        "ersetze": "{bezugsquellen.length > 0 && (",
+        "zeile": 672
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/lib/filters.ts:322 immer alle (alte Fehlerzeile)",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/filters.ts",
+        "suche": "return modus === 'und' ? gewaehlt.every(hat) : gewaehlt.some(hat)",
+        "ersetze": "return gewaehlt.every(hat)",
+        "zeile": 322
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/lib/filters.ts:322 immer egal",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/filters.ts",
+        "suche": "return modus === 'und' ? gewaehlt.every(hat) : gewaehlt.some(hat)",
+        "ersetze": "return gewaehlt.some(hat)",
+        "zeile": 322
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/lib/filters.ts:360 Genre nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/filters.ts",
+        "suche": "!traegt(f.genres, genres, modusVon(f, 'genres')) || ",
+        "ersetze": "",
+        "zeile": 360
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/lib/filters.ts:360 Keywords nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/filters.ts",
+        "suche": " || !traegt(f.keywords, keywords, modusVon(f, 'keywords'))",
+        "ersetze": "",
+        "zeile": 360
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/lib/filters.ts:360 Keywords folgen dem Schalter der Genres",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/filters.ts",
+        "suche": "modusVon(f, 'keywords')",
+        "ersetze": "modusVon(f, 'genres')",
+        "zeile": 360
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/lib/filters.ts:396 Plattform und Art nicht geprüft",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/filters.ts",
+        "suche": " && passtAmTermin(e.platform, e.releaseType, f)",
+        "ersetze": "",
+        "zeile": 396
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/lib/filters.ts:396 Plattform des Release (alte Fehlerzeile)",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/filters.ts",
+        "suche": "passtAmTermin(e.platform, e.releaseType, f)",
+        "ersetze": "passtAmTermin(data.releases.find((r) => r.slug === e.releaseSlug)!.platform, e.releaseType, f)",
+        "zeile": 396
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/FilterDetails.tsx:383 Schalter bei Plattform im Kalender",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/FilterDetails.tsx",
+        "suche": "modus={p.setTvAn ? undefined",
+        "ersetze": "modus={false ? undefined",
+        "zeile": 383
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/FilterDetails.tsx:617 Schalter bei Art im Kalender",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/FilterDetails.tsx",
+        "suche": "modus={kalender ? undefined",
+        "ersetze": "modus={false ? undefined",
+        "zeile": 617
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/filter/filter-abschnitte.tsx:10 „Alle zurücksetzen“ immer",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/filter/filter-abschnitte.tsx",
+        "suche": "{gefiltert && (",
+        "ersetze": "{true && (",
+        "zeile": 10
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/filter/AktiveChips.tsx:39 „Alle zurücksetzen“ neben der Suche",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/filter/AktiveChips.tsx",
+        "suche": "{isFilterActive(filters) && (",
+        "ersetze": "{true && (",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/filter/AktiveChips.tsx:39 „Alle zurücksetzen“ nie",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/filter/AktiveChips.tsx",
+        "suche": "{isFilterActive(filters) && (",
+        "ersetze": "{false && (",
+        "zeile": 39
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/MonthView.tsx:74 leerer Monat ohne Satz",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/MonthView.tsx",
+        "suche": "{tage.every((tag) => !tag.stream.length && !tag.tv.length && !tag.disc.length) && (",
+        "ersetze": "{false && (",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/MonthView.tsx:74 Discs zählen als leer",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/MonthView.tsx",
+        "suche": " && !tag.disc.length",
+        "ersetze": "",
+        "zeile": 74
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/kalender/KalenderBereich.tsx:103 Fernsehen zählt nicht als Filter",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/kalender/KalenderBereich.tsx",
+        "suche": "zuruecksetzen={gefiltert || !p.tvAn ? ",
+        "ersetze": "zuruecksetzen={gefiltert ? ",
+        "zeile": 103
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/kalender/KalenderBereich.tsx:103 Weg zum Zurücksetzen auch ohne Filter",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/kalender/KalenderBereich.tsx",
+        "suche": "zuruecksetzen={gefiltert || !p.tvAn ? zuruecksetzen : undefined}",
+        "ersetze": "zuruecksetzen={zuruecksetzen}",
+        "zeile": 103
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/components/kalender/KalenderBereich.tsx:79 Fernsehen bleibt aus",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/kalender/KalenderBereich.tsx",
+        "suche": "    p.setTvAn(true)",
+        "ersetze": "",
+        "zeile": 79
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalenderfilter-wirken.ts"
+    ]
+  },
+  {
+    "name": "web/src/lib/kalender-listen-speicher.ts:14 gespeicherte Bezugsquelle zählt wieder",
+    "aenderungen": [
+      {
+        "datei": "web/src/lib/kalender-listen-speicher.ts",
+        "suche": "LIST_KEYS.filter((k) => k !== 'providers')",
+        "ersetze": "LIST_KEYS",
+        "zeile": 14
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-kalender-listen-speicher.ts"
+    ]
+  }
 ]

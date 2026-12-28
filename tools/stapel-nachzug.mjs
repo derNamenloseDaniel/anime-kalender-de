@@ -163,7 +163,7 @@ function echterLauf(git, opt, pr, commits) {
   const rot = ankerBefunde(git, opt.wurzel)
   if (rot.length) {
     berichte('Aufgelegt, aber Mutationsanker tot:', rot)
-    console.log('Anker nachziehen (`node tools/mutationsanker.mjs --ankern`), dann prüfen, `git commit` (Merge-Commit) und normal pushen. Nichts committed.')
+    console.log('Tote oder falsch treffende Anker setzen (`node tools/mutationsanker.mjs --ankern`), dann prüfen, `git commit` (Merge-Commit) und normal pushen. Nichts committed.')
     return 1
   }
   console.log('Alles aufgelöst. Nichts committed: prüfen, dann `git commit` (Merge-Commit) und normal pushen.')

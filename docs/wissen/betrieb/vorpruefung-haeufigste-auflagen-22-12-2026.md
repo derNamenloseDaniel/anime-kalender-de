@@ -20,7 +20,7 @@
 **Neu in `tools/pr-vorpruefung.mjs`:**
 
 - **Rot-Beleg** (`tools/pr-vorpruefung-rotbeleg.mjs`): neuer oder erweiterter Test, Prüfling im Diff, im PR-Text weder „an der Basis rot“ noch „N Mutanten, alle rot“ → rot. Nur Mutantenbeleg oder neuer Aufruf ohne Mutant → Hinweis.
-- **Ankerziel** (`tools/pr-vorpruefung-ankerziel.mjs`): der Anker zeigt nach dem PR auf eine andere Quellzeile als vorher → rot mit der richtigen Zeile. Absicht: Zeile „Anker: absichtlich – Grund“ im PR-Text.
+- **Ankerziel** (`tools/pr-vorpruefung-ankerziel.mjs`): der Anker trifft nach dem PR eine andere Quellzeile als vorher (die Nummer allein zählt nicht, 28.12.2026) → rot mit der richtigen Zeile. Absicht: Zeile „Anker: absichtlich – Grund“ im PR-Text.
 - **Diff-Größe** (`tools/pr-vorpruefung-diffgroesse.mjs`): dieselbe Rechnung wie der Prüfer (`baueDiff`) → rot mit den fünf größten Dateien.
 - **Betroffene Prüfungen** (`tools/pr-vorpruefung-betroffen.mjs`): feste Wächter je Pfad und Tests, die eine geänderte Datei nennen, bis zur Restzeit (110 s für die ganze Vorprüfung). Rot auch auf der Basis → nur Hinweis. Abschalten: `VORPRUEFUNG_TESTS=aus`.
 

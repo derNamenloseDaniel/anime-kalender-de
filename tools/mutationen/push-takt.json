@@ -341,5 +341,57 @@
       }
     ],
     "tests": ["npx tsx tools/worker-push-takt.test.ts"]
+  },
+  {
+    "name": "pushVersand: alte „Jetzt auch bei“-Meldung geht hinaus (Alter nicht geprüft)",
+    "aenderungen": [
+      {
+        "datei": "worker/src/push.ts",
+        "suche": "istFrisch(w, jetzt) && !marke",
+        "ersetze": "!marke"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-push-versand.test.ts"
+    ]
+  },
+  {
+    "name": "istFrisch: Frist zu lang",
+    "aenderungen": [
+      {
+        "datei": "worker/src/push.ts",
+        "suche": "7 * 86_400_000",
+        "ersetze": "9 * 86_400_000"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-push-versand.test.ts"
+    ]
+  },
+  {
+    "name": "istFrisch: Frist zu kurz",
+    "aenderungen": [
+      {
+        "datei": "worker/src/push.ts",
+        "suche": "7 * 86_400_000",
+        "ersetze": "5 * 86_400_000"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-push-versand.test.ts"
+    ]
+  },
+  {
+    "name": "istFrisch: Meldung ohne Tag gilt als alt",
+    "aenderungen": [
+      {
+        "datei": "worker/src/push.ts",
+        "suche": "!w.am || jetzt",
+        "ersetze": "!!w.am && jetzt"
+      }
+    ],
+    "tests": [
+      "npx tsx tools/worker-push-versand.test.ts"
+    ]
   }
 ]

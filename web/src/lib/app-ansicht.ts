@@ -15,6 +15,7 @@ import { wertungNurMitVollenDaten } from './filter-wertung.ts'
 import { useSprecherAuswahl } from './sprecher.ts'
 import { stabileQuelle, titelQuelle } from './titel-quelle.ts'
 import { leeresErgebnis, useZeitscheibe } from './use-zeitscheibe.ts'
+import { useSuchVarianten } from './use-such-varianten.ts'
 import { cacheCoversForOffline } from './pwa.ts'
 import { coverBild, KACHEL_DICHTE } from './cover.ts'
 import type { AppRoute, DbSort } from './router.ts'
@@ -150,9 +151,10 @@ export function useTitelAnsicht(e: TitelAnsichtEingabe): DatenbankEingabe {
   const letzteQuelle = useRef<Title[] | undefined>(undefined)
   const quelle = stabileQuelle(letzteQuelle.current, neueQuelle, filters.search.trim() !== '')
   letzteQuelle.current = quelle
+  const varianten = useSuchVarianten(filters.search)
   const { wert: titles, laeuft: titelRechnet, veraltet } = useZeitscheibe(
     () => (data ? titelFuerAnsichtGen(quelle, data, filters, today, favorites, grouped, sprecher.auswahl) : leeresErgebnis(LEERE_ANSICHT)),
-    [data, quelle, filters, today, favorites, grouped, sprecher.auswahl],
+    [data, quelle, filters, today, favorites, grouped, sprecher.auswahl, varianten],
     LEERE_ANSICHT,
   )
   /* Die Liste steht erst mit dem ersten Ergebnis aus den geladenen Titeln: Davor ist `titles` noch aus dem Kern gerechnet, und dessen Karten sprängen beim Tausch
@@ -196,9 +198,10 @@ export function useKalenderTermine(data: Dataset | undefined, voll: Dataset | un
   const letzte = useRef<TerminEingabe>(KEINE_TERMIN_EINGABE)
   if (aktiv) letzte.current = [data, kalenderFilters, voll, today, favorites, tvAus]
   const eingabe = letzte.current
+  const varianten = useSuchVarianten(kalenderFilters.search)
   const { wert: events, veraltet: eventsVeraltet } = useZeitscheibe(
     () => (eingabe[0] ? termineGen(eingabe[0], wertungNurMitVollenDaten(eingabe[1]!, !!eingabe[2]), eingabe[3]!, eingabe[4]!, eingabe[5]!) : leeresErgebnis(LEERE_TERMINE)),
-    eingabe,
+    [...eingabe, varianten],
     LEERE_TERMINE,
   )
   const { liste: eventListe, erst } = events

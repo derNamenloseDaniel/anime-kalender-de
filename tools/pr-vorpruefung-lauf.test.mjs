@@ -213,15 +213,21 @@ try {
   assert.equal(leckSauber.status, 0, `Diff und Text ohne Treffer bleiben grün: ${leckSauber.text}`)
   const leckOhneOrdner = lauf('leckohne', SORTIERT, undefined, 0, { env: { PR_PRIVAT_ORDNER: join(wurzel, 'gibt-es-nicht') }, extra: { 'docs/notiz-leck.md': `${GEHEIM[3]}\n` }, zusatz: ' docs/notiz-leck.md' })
   assert.equal(leckOhneOrdner.status, 0, `fehlender privater Ordner: Prüfung läuft still durch: ${leckOhneOrdner.text}`)
-  // Verrutschte Anker (16.12.2026, PR 6983): Zeile in eine angekerte Datei eingefügt, Liste nicht nachgezogen = rot mit Rezept; nachgezogen = grün; ohne berührte angekerte Datei läuft die Prüfung nicht.
-  const ANKER_BASIS = { 'q.ts': 'eins\nzwei\ndrei\n', 'tools/mutationsanker-verrutscht-bekannt.json': '{}\n', 'tools/mutationen/l.json': JSON.stringify([{ name: 'e', datei: 'q.ts', suche: 'drei', ersetze: 'X', zeile: 3 }]) }
-  const ANKER_NEU = 'neu\neins\nzwei\ndrei\n'
+  // Verrutschte Anker (16.12.2026, PR 6983; 28.12.2026): Zeilen nur verschoben = grün ohne Änderung der Liste; trifft die alte Nummer danach den Nachbarn = rot mit Rezept, neu gesetzt = grün;
+  // liegt auf ihr kein Treffer mehr = toter Anker mit demselben Rezept; ohne berührte angekerte Datei läuft die Prüfung nicht.
+  const ANKER_BASIS = { 'q.ts': 'eins\ndrei\nx\ndrei\n', 'tools/mutationsanker-verrutscht-bekannt.json': '{}\n', 'tools/mutationen/l.json': JSON.stringify([{ name: 'e', datei: 'q.ts', suche: 'drei', ersetze: 'X', zeile: 4 }, { name: 'f', datei: 'q.ts', suche: 'eins', ersetze: 'X', zeile: 1 }]) }
+  const ANKER_NEU = 'neu\nneu\neins\ndrei\nx\ndrei\n'
+  const verschoben = lauf('verschoben', SORTIERT, undefined, 0, { basis: { ...ANKER_BASIS, 'q.ts': 'eins\ndrei\nx\n' }, extra: { 'q.ts': 'neu\neins\ndrei\nx\n' }, zusatz: ' q.ts' })
+  assert.equal(verschoben.status, 0, `Zeile eingefügt, Suchtexte eindeutig, Liste unberührt bleibt grün: ${verschoben.text}`)
+  const tot = lauf('ankertot', SORTIERT, undefined, 0, { basis: ANKER_BASIS, extra: { 'q.ts': `neu\n${ANKER_BASIS['q.ts']}` }, zusatz: ' q.ts' })
+  assert.equal(tot.status, 1, `mehrdeutiger Anker ohne Treffer auf seiner Nummer macht die Vorprüfung rot: ${tot.text}`)
+  assert.match(tot.text, /„e“: nicht gefunden \(q\.ts: nicht gefunden auf Zeile 4\); nachziehen: node tools\/mutationsanker\.mjs --ankern <datei>/, 'toter Anker nennt das Rezept')
   const verrutscht = lauf('verrutscht', SORTIERT, undefined, 0, { basis: ANKER_BASIS, extra: { 'q.ts': ANKER_NEU }, zusatz: ' q.ts' })
-  assert.equal(verrutscht.status, 1, `Zeile in angekerte Datei eingefügt, Liste nicht nachgezogen macht die Vorprüfung rot: ${verrutscht.text}`)
-  assert.match(verrutscht.text, /✖ Vorprüfung: Verrutschte Mutationsanker über der Basis origin\/main.*l\.json: 1 verrutschte Anker, erlaubt 0/, 'Meldung nennt Liste und Zahl')
-  assert.match(verrutscht.text, /l\.json: „e“: q\.ts: zeile 3, Anker steht auf 4/, 'Meldung nennt die Fundstelle')
-  assert.match(verrutscht.text, /node tools\/mutationsanker\.mjs --schieben q\.ts <ab> <n>/, 'Meldung nennt das Rezept')
-  const nachgezogen = lauf('nachgezogen', SORTIERT, undefined, 0, { basis: ANKER_BASIS, extra: { 'q.ts': ANKER_NEU, 'tools/mutationen/l.json': JSON.stringify([{ name: 'e', datei: 'q.ts', suche: 'drei', ersetze: 'X', zeile: 4 }]) }, zusatz: ' q.ts tools/mutationen/l.json' })
+  assert.equal(verrutscht.status, 1, `alte Nummer trifft den Nachbarn macht die Vorprüfung rot: ${verrutscht.text}`)
+  assert.match(verrutscht.text, /✖ Vorprüfung: Mutationsanker treffen eine andere Stelle als auf der Basis origin\/main.*l\.json: 1 verrutschte Anker, erlaubt 0/, 'Meldung nennt Liste und Zahl')
+  assert.match(verrutscht.text, /l\.json: „e“: q\.ts: gemeint ist Zeile 6, getroffen wird Zeile 4/, 'Meldung nennt die Fundstelle')
+  assert.match(verrutscht.text, /node tools\/mutationsanker\.mjs --ankern q\.ts\./, 'Meldung nennt das Rezept')
+  const nachgezogen = lauf('nachgezogen', SORTIERT, undefined, 0, { basis: ANKER_BASIS, extra: { 'q.ts': ANKER_NEU, 'tools/mutationen/l.json': JSON.stringify([{ name: 'e', datei: 'q.ts', suche: 'drei', ersetze: 'X', zeile: 6, zeilentext: 'x\ndrei' }, { name: 'f', datei: 'q.ts', suche: 'eins', ersetze: 'X', zeile: 1 }]) }, zusatz: ' q.ts tools/mutationen/l.json' })
   assert.equal(nachgezogen.status, 0, `Liste nachgezogen bleibt grün: ${nachgezogen.text}`)
   const unberuehrt = lauf('unberuehrt', SORTIERT, undefined, 0, { nurReadme: true, readme: 'k\na b\nc\n', basis: { ...ANKER_BASIS, 'q.ts': ANKER_NEU } })
   assert.equal(unberuehrt.status, 0, `ohne berührte angekerte Datei läuft die Bestandsprüfung nicht (Basis hat selbst verrutschte Anker): ${unberuehrt.text}`)

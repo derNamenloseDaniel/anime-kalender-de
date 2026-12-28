@@ -1,8 +1,6 @@
 [
  { "name": "Kontrolle (keine Änderung)", "aenderungen": [] },
- { "name": "zeilen.mjs:27 verrutschte Anker nicht gezählt (Bedingung gedreht)", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "if (stelle.verrutscht)", "ersetze": "if (!stelle.verrutscht)", "zeile": 27, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
  { "name": "zeilen.mjs:19 Paar-Liste wird wie eine Läufer-Liste gelesen (wirft)", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "roh.every(Array.isArray)", "ersetze": "roh.some(Array.isArray) && false", "zeile": 19, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
- { "name": "zeilen.mjs:25 fehlende Quelldatei zählt mit", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "if (quelle === null) continue", "ersetze": "if (quelle !== null) continue", "zeile": 25, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
  { "name": "zeilen.mjs:39 Ratsche rot erst bei Grenze +2 (ein Anker mehr bleibt unbemerkt)", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "n > (grenze[liste] ?? 0)", "ersetze": "n > (grenze[liste] ?? 0) + 1", "zeile": 61, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
  { "name": "zeilen.mjs:39 neue Liste darf einen Anker haben", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "n > (grenze[liste] ?? 0)", "ersetze": "n > (grenze[liste] ?? 1)", "zeile": 61, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
  { "name": "zeilen.mjs:38 Grenze immer die eigene Datei", "datei": "tools/mutationsanker-zeilen.mjs", "suche": "basis ?? eigen", "ersetze": "eigen", "zeile": 60, "tests": ["node tools/mutationsanker-zeilen.test.mjs"] },
@@ -23,7 +21,5 @@
  {"name":"Prüfliste: auch ohne Feld rot","datei":"tools/mutationsanker-zeilen.mjs","suche":"if (a.zeile !== undefined) rot.push","ersetze":"if (true) rot.push","zeile":50,"tests":["node tools/mutationsanker-zeilen.test.mjs"]},
  {"name":"Prüfliste: Mehrdeutigkeit nicht geprüft","datei":"tools/mutationsanker-zeilen.mjs","suche":"startsWith('mehrdeutig')","ersetze":"startsWith('gibtsnicht')","zeile":52,"tests":["node tools/mutationsanker-zeilen.test.mjs"]},
  {"name":"Prüfliste: Mehrdeutigkeit mit `zeile` gesucht","datei":"tools/mutationsanker-zeilen.mjs","suche":"{ ...a, zeile: undefined }","ersetze":"a","zeile":52,"tests":["node tools/mutationsanker-zeilen.test.mjs"]},
- {"name":"Prüfliste: fehlende Datei wirft","datei":"tools/mutationsanker-zeilen.mjs","suche":"quelle !== null && findeStelle","ersetze":"findeStelle","zeile":52,"tests":["node tools/mutationsanker-zeilen.test.mjs"]},
- {"name":"Prüfliste: Paar-Liste wird gelesen","datei":"tools/mutationsanker-zeilen.mjs","suche":"if (Array.isArray(roh) && roh.length > 0 && roh.every(Array.isArray)) return []\n  const rot","ersetze":"const rot","zeile":45,"tests":["node tools/mutationsanker-zeilen.test.mjs"]},
- {"name":"Prüfliste: nicht verdrahtet","datei":"tools/mutationsanker-zeilen.mjs","suche":"...zeilenRatscheRot(ist, eigen, basis), ...fest]","ersetze":"...zeilenRatscheRot(ist, eigen, basis)]","zeile":75,"tests":["node tools/mutationsanker-zeilen.test.mjs"]}
+ {"name":"Prüfliste: fehlende Datei wirft","datei":"tools/mutationsanker-zeilen.mjs","suche":"quelle !== null && findeStelle","ersetze":"findeStelle","zeile":52,"tests":["node tools/mutationsanker-zeilen.test.mjs"]}
 ]

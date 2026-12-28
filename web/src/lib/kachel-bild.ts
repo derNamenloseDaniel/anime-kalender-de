@@ -47,7 +47,7 @@ export function kachelBildPlan(index: number | undefined, bilderFrei: boolean, f
   return { fetchPriority: undefined, loading: 'lazy', mitQuelle, wartet }
 }
 
-/** Das Merkmal, an dem das Cover-`<img>` einer Kachel im Raster zu finden ist (`KartenCover` setzt es). */
+/** Das Merkmal, an dem das Cover-`<img>` einer Kachel im Raster zu finden ist (`KachelBild` setzt es). */
 export const KACHEL_BILD_WAHL = 'img[data-kachel-bild]'
 
 /** Die frühen Cover-Bilder (die ersten `KACHEL_BILD_FRUEH`, in Reihenfolge) im Raster `wurzel`; ohne Raster keine. */

@@ -10,8 +10,14 @@ import type { Title } from '../../shared/types.ts'
 import { addDays, startOfWeek } from '../../shared/time.ts'
 import { staffelReihe } from './staffel-reihe.ts'
 
-/** Die Sender ohne andere Quelle. Der Disney Channel fehlt: Seine einzige Serie zählt der Guide anders als tv.de, und ihre Staffel ist damit offen. */
-export const GUIDE_SENDER = ['ProSieben MAXX', 'ProSieben FUN']
+/**
+ * Die gelesenen Sender, geschrieben wie im Bestand. ProSieben MAXX und FUN haben keine andere Quelle; Super RTL und TOGGO plus führt das Programm von RTL+
+ * nur wenige Tage voraus und mit Lücken (Beyblade X fehlte dort am 19. und 26.12.2026), der Guide füllt sie. Der Disney Channel fehlt: Seine einzige
+ * Serie zählt der Guide anders als tv.de, und ihre Staffel ist damit offen.
+ */
+export const GUIDE_SENDER = ['ProSieben MAXX', 'ProSieben FUN', 'Super RTL', 'TOGGO plus']
+/** Erhöhen, wenn aus demselben Guide mehr oder anderes gelesen wird: Der nächste Lauf liest dann auch die unveränderten Guides neu (`guidesLesen`). */
+export const LESART = 2
 
 const WOCHENTAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
 /** „Nacht von Freitag auf Samstag“ beginnt um 20:15 Uhr; was vor dem Mittag steht, läuft schon am zweiten Tag. */
@@ -140,8 +146,9 @@ export function guideEintraege(html: string, woche: { jahr: number; kw: number }
   const aus: GuideLesung = { eintraege: [], sender: [], unklar: [] }
   const montag = wochenMontag(woche.jahr, woche.kw)
   for (const karte of html.split(/(?=<h2 class="sender-card__title">)/)) {
-    const sender = klartext(/^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(karte)?.[1] ?? '')
-    if (!GUIDE_SENDER.includes(sender)) continue
+    const kopf = klartext(/^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(karte)?.[1] ?? '').toLowerCase()
+    const sender = GUIDE_SENDER.find((s) => s.toLowerCase() === kopf) // der Guide schreibt „SUPER RTL“
+    if (!sender) continue
     aus.sender.push(sender)
     for (const block of karte.split(/(?=<h3 class="day-title">)/).slice(1)) {
       ausBlock(sender, klartext(/^<h3[^>]*>([\s\S]*?)<\/h3>/.exec(block)?.[1] ?? ''), blockZeilen(block), montag, aus)

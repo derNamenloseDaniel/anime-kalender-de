@@ -1,4 +1,5 @@
 import { GENRE_DE } from '@shared/mappings.ts'
+import { RELEASE_TYPES } from '@shared/anzeige-konstanten.ts'
 import type { ReleaseType } from '@shared/types.ts'
 import { TEXTE_SEITEN } from './i18n-seiten.ts'
 import { TEXTE_KALENDER } from './i18n-kalender.ts'
@@ -77,18 +78,6 @@ const TEXTE = {
   'sprung.letzterTitel': 'Zum spätesten Termin',
   'nav.forward': 'vor',
 
-  'release.weekly': 'Wöchentlich (Simuldub)',
-  'release.weekly.short': 'Wöchentlich',
-  'release.weekly.hint': 'Folge für Folge, fester Wochentag',
-  'release.batch': 'Katalogtitel',
-  'release.batch.short': 'Katalog',
-  'release.batch.hint': 'Ganze Staffel auf einen Schlag',
-  'release.movie': 'Film',
-  'release.movie.short': 'Film',
-  'release.movie.hint': 'Filmstart (Stream oder Kino)',
-  'release.disc': 'DVD / Blu-ray',
-  'release.disc.short': 'Disc',
-  'release.disc.hint': 'Kaufbarer Datenträger',
 
   // **Die Legende bekommt zwei Wörter, die Erklärung den Tooltip** — wie bei
   // jedem anderen Eintrag daneben. Der volle Satz stand am 03.09.2026
@@ -257,8 +246,7 @@ const VALUE: LanguageValue = {
   t: (key, params) => translate(key, params),
   tGenre: (name) => GENRE_DE[name] ?? name,
   tKeyword: (name) => SCHLAGWORTE[name] ?? name,
-  tRelease: (type, variant = 'name') =>
-    translate((variant === 'name' ? `release.${type}` : `release.${type}.${variant}`) as TranslationKey),
+  tRelease: (type, variant = 'name') => RELEASE_TYPES[type][variant],
 }
 
 export function useLang(): LanguageValue {

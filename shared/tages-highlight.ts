@@ -29,7 +29,7 @@ export interface Tageshighlight {
 const DUB_RANG: Record<DubConfidence, number> = { low: 0, normal: 1, high: 2, 'very-high': 3 }
 
 function zaehlbar(e: ReleaseEvent): boolean {
-  return !e.estimated && !e.sichtung && !istAusgeblieben(e)
+  return !e.estimated && !e.sichtung && !e.sprache && !istAusgeblieben(e)
 }
 
 function rangVon(release: Release, e: ReleaseEvent): number {

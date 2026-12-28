@@ -53,6 +53,9 @@ export function ersetzeVorschlag(gezeigt: number[], entfernt: number, rang: Kand
   return gezeigt.filter((id) => id !== entfernt)
 }
 
+/** Hinweis an einem Vorschlag, der nicht mit Staffel 1 beginnt. Eine Aussage zu Staffel 1 nur, wenn uns dazu keine deutsche Fassung bekannt ist. */
+export const staffelText = (k: Pick<Kandidat, 'ohne1'>) => (k.ohne1 ? 'empf.staffelOhne1' : 'empf.staffel')
+
 export const artWort = (k: Pick<Kandidat, 'f'>): string => (k.f === 'MOVIE' ? 'Film' : 'Serie')
 
 /** „Film · 1997 · 133 Min“ bzw. „Serie · 2023 · 28 Folgen · ca. 24 Min“; Fehlendes entfällt, nichts wird erfunden. */

@@ -12,7 +12,9 @@ import { gezaehlteFolgen, zaehltSchon } from './gesehen.ts'
  *   `mehrmals`: an mehreren Tagen. Je Folge zählt ihr erster Tag, ein zweiter Anbieter macht keinen zweiten Termin.
  * - Hat ein Titel Ungesehenes im Stream, steht er dort, auch wenn er zugleich im Fernsehen läuft: Nur der Stream hat
  *   die Folgennummern von „gesehen bis“. Der Kalender kennt nicht jede Stream-Folge; nennt das Panel mehr, als gesehen ist (`Verfuegbar`), steht der
- *   Titel unter `katalog`, ohne Datum (Daniel, 23.12.2026: Black Clover verschwand bei 1 von 170, weil nur eine Disc einen Termin hatte).
+ *   Titel unter `katalog`, ohne Datum (Daniel, 23.12.2026: Black Clover verschwand bei 1 von 170, weil nur eine Disc einen Termin hatte). Das gilt auch,
+ *   wenn sein einziger Termin nur „im Angebot seit“ sagt (28.12.2026, One Punch Man): Der Tag sagt nicht, wann es erschien, und steht nicht da.
+ * - Reicht der Kalender so weit wie das Panel, fehlt aber einer früheren Folge der Termin, zählt sie mit (`teilsOhneTermin`, Ranma 1/2 Staffel 3).
  * - Sonst `kino` (Kinostart, noch nichts als gesehen eingetragen), sonst `tvHandel` (Fernsehen oder Disc; Daniel, 23.12.2026: nur, solange es
  *   auf Deutsch keinen Stream gibt und nie einen gab; Nummer ist die Folge im Fernsehen, ohne Nummer 1).
  * - Jeder Titel bleibt stehen, bis „gesehen bis“ die Zahl des Panels erreicht. Titel ganz ohne erschienenen Termin stehen hier nicht.
@@ -22,8 +24,9 @@ export type VerpasstBereich = 'einmal' | 'mehrmals' | 'katalog' | 'kino' | 'tvHa
 export const VERPASST_BEREICHE: readonly VerpasstBereich[] = ['einmal', 'mehrmals', 'katalog', 'kino', 'tvHandel']
 
 /** Bis zu welcher Folge das Panel eine deutsche Fassung nennt und wo es die Folgen nach `bis` gibt (`wo` leer: in keinem Stream);
- * `imStream`: Ein Stream führt oder führte den Titel auf Deutsch. `undefined`, wenn beides fehlt. */
-export type Verfuegbar = (titelId: number, bis: number) => { folgen: number; wo: string[]; film: boolean; imStream?: boolean } | undefined
+ * `ab`: erste Folge nach `bis`, für die ein Weg Deutsch nennt (fehlt: ab der ersten); `imStream`: Ein Stream führt oder führte den Titel auf Deutsch.
+ * `undefined`, wenn beides fehlt. */
+export type Verfuegbar = (titelId: number, bis: number) => { folgen: number; wo: string[]; film: boolean; ab?: number; imStream?: boolean } | undefined
 
 export interface VerpasstEintrag {
   titelId: number
@@ -36,6 +39,8 @@ export interface VerpasstEintrag {
   film: boolean
   /** Je Erscheinungstag ein Termin, ältester zuerst; leer unter `katalog`. */
   tage: ReleaseEvent[]
+  /** Zu einigen Folgen aus `folgen` kennt der Kalender keinen Termin: `tage` sagt dann nicht, seit wann es losging. */
+  teilsOhneTermin?: true
   /** Wo das Ungesehene erschien (Anbieter, Sender, „DVD / Blu-ray“). */
   wo: string[]
   /** Dieser Stand von „gesehen bis“ heißt: alles gesehen. */
@@ -117,15 +122,10 @@ function einordnen(titelId: number, s: Sammlung, bis: number, verfuegbar: Verfue
     neueste = Math.max(neueste, n)
     if (n > bis) offen.push(n)
   }
-  if (offen.length) {
-    offen.sort((a, b) => a - b)
-    const tage = jeTag(offen.map((n) => s.ersterTermin.get(n)!))
-    const wo = anbieterVon(s.stream.filter((e) => gezaehlteFolgen(e)![1] > bis))
-    return { titelId, bereich: tage.length === 1 ? 'einmal' : 'mehrmals', folgen: [offen[0]!, offen.at(-1)!], anzahl: offen.length, film: nurFilm(tage), tage, wo, allesGesehen: neueste, angefangen: bis > 0 }
-  }
-  if (!s.stream.length && !s.kino.length && !s.tvHandel.length) return undefined
   const da = verfuegbar(titelId, bis)
   const bisDa = da?.folgen ?? 0
+  /* Kennt das Panel spätere Folgen als der Kalender, stimmt kein Termin für den Rest: dann der Katalog ohne Datum (Oshi no Ko: Folge 1 neu bei Joyn, alle 11 bei Crunchyroll). */
+  if (offen.length && !(da?.wo.length && bisDa > neueste)) return ausTerminen(titelId, s, bis, offen, neueste, da)
   if (da?.wo.length && bisDa > bis) {
     return { titelId, bereich: 'katalog', folgen: [bis + 1, bisDa], anzahl: bisDa - bis, film: da.film, tage: [], wo: da.wo, allesGesehen: bisDa, angefangen: bis > 0 }
   }
@@ -135,6 +135,28 @@ function einordnen(titelId: number, s: Sammlung, bis: number, verfuegbar: Verfue
   if (neueste > 0 || da?.imStream || !tvHandel.length) return undefined
   const allesGesehen = Math.max(bisDa, ...tvHandel.map(tvHandelNummer))
   return { titelId, bereich: 'tvHandel', film: nurFilm(tvHandel), tage: jeTag(tvHandel), wo: anbieterVon(tvHandel), allesGesehen, angefangen: bis > 0 }
+}
+
+/** Ungesehene Folgen mit Termin, dazu die früheren, die das Panel nennt, ohne dass der Kalender einen Termin dafür hat. */
+function ausTerminen(titelId: number, s: Sammlung, bis: number, mitTermin: number[], neueste: number, da: ReturnType<Verfuegbar>): VerpasstEintrag {
+  const offen = [...mitTermin]
+  if (da?.wo.length) for (let n = da.ab ?? bis + 1; n <= da.folgen; n++) if (!s.ersterTermin.has(n)) offen.push(n)
+  offen.sort((a, b) => a - b)
+  const ohneTermin = offen.length > mitTermin.length
+  const tage = jeTag(mitTermin.map((n) => s.ersterTermin.get(n)!))
+  const wo = anbieterVon(s.stream.filter((e) => gezaehlteFolgen(e)![1] > bis))
+  return {
+    titelId,
+    bereich: tage.length === 1 && !ohneTermin ? 'einmal' : 'mehrmals',
+    folgen: [offen[0]!, offen.at(-1)!],
+    anzahl: offen.length,
+    film: nurFilm(tage),
+    tage,
+    ...(ohneTermin && { teilsOhneTermin: true }),
+    wo: ohneTermin ? [...new Set([...wo, ...da!.wo])] : wo,
+    allesGesehen: neueste,
+    angefangen: bis > 0,
+  }
 }
 
 /** Je Tag der späteste Termin, ältester Tag zuerst. */

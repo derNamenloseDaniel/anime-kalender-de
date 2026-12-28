@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 import type { Kandidat } from '@shared/empfehlung-pool.ts'
 import type { Kontext } from '@shared/empfehlung-vektor.ts'
 import type { Title } from '@shared/types.ts'
-import { artWort, type Stand } from '../../lib/empfehlung-reise.ts'
+import { artWort, staffelText, type Stand } from '../../lib/empfehlung-reise.ts'
 import { kuerzungsHinweis } from '../../lib/titel-bei-kuerzung.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { anbieterName } from '@shared/types.ts'
@@ -39,7 +39,7 @@ function Vorschlag({ k, titel, istFavorit, aktionen }: { k: Kandidat; titel?: Ti
             ★
           </span>
         )}
-        {k.ab !== undefined && <span className="empf-name absolute inset-x-0 bottom-0 px-2 pb-1.5 pt-5 text-left text-[11px] leading-tight">{t('empf.staffel', { n: k.ab })}</span>}
+        {k.ab !== undefined && <span className="empf-name absolute inset-x-0 bottom-0 px-2 pb-1.5 pt-5 text-left text-[11px] leading-tight">{t(staffelText(k), { n: k.ab })}</span>}
       </button>
       <div className="empf-aktionen flex flex-col gap-1">
         <Tooltip text={t('empf.favorit')} seite="unten" fuellend className="empf-huelle-schmal">

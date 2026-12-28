@@ -18,7 +18,7 @@ import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 /** Unser Anbietername; wo er nur aus Großbuchstaben am Wortanfang besteht („Kika“, „Mgm Plus“), gilt die Schreibweise von JustWatch. */
 function schreibweise(roh: string): string {
   const name = providerName(roh)
-  return name.toLowerCase() === roh.toLowerCase() && name === roh.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) ? roh : name
+  return name === roh.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) ? roh : name
 }
 
 /** Der Name nennt, wen der Weg öffnet: Ein Kanal bei Amazon oder Apple TV ist nie der Anbieter selbst („Apple TV Amazon Channel“ führt zu Amazon). */

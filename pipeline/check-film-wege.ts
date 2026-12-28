@@ -162,6 +162,7 @@ pruefe('die Gruppe trägt die übrigen Wege neben der Handlung', [gruppe[FILM]!.
 pruefe('ein Film ohne Angebote bekommt kein Feld, einer ohne Handlung trotzdem seine Wege', [Object.keys(gruppe[ZWEITER]!), gruppe[OHNE_TEXT]], [['de', 'deSource'], { wege: SOLL.slice(3) }])
 pruefe('das Protokoll nennt die Zahl', ausgabe.includes('2 Filme mit Kauf-, Leih- und Abo-Adressen'), true)
 const vorher = structuredClone(liste)
+const film1 = liste.find((t) => t.id === FILM)!
 const mitWeg = { ...liste.find((t) => t.id === FILM)!, watchLinks: [{ name: 'maxdome', url: 'https://store.maxdome.de/von-hand', kind: 'stream' as const }] }
 let doppelt: string[] = []
 let fremd = 0
@@ -174,13 +175,18 @@ pruefe('was der Titel schon führt, kommt nicht doppelt', doppelt, ['Amazon Prim
 pruefe('eine Serie und ein Film ohne Rohdaten bleiben ohne Wege', fremd, 0)
 pruefe('die Titel selbst bleiben unverändert', liste, vorher)
 pruefe('der Name nennt, wen der Weg öffnet', [
-  wegName('Amazon Video', AMAZON), wegName(' Kinderwelt Amazon Channel', AMAZON), wegName('Amazon Arthaus Channel', AMAZON), wegName('Die Biene Maja & Friends', AMAZON), wegName('ARD Plus Apple TV channel ', APPLE), wegName('maxdome Store', MAXDOME),
-], ['Amazon Video', 'Amazon Prime (Kinderwelt)', 'Amazon Prime (Arthaus)', 'Amazon Prime (Die Biene Maja & Friends)', 'ARD Plus über Apple TV', 'maxdome'])
-pruefe('Schreibweise des Anbieters, wo unsere Tabelle keine führt', [wegName('KiKA', 'https://www.kika.de/x'), wegName('MGM Plus Amazon Channel', AMAZON), wegName('Kixi Select Amazon Channel', AMAZON), wegName('Magenta TV+', 'https://www.magenta.tv/x')], ['KiKA', 'Amazon Prime (MGM Plus)', 'Amazon Prime (KIXI)', 'MagentaTV'])
+  wegName('Amazon Video', AMAZON), wegName(' Kinderwelt Amazon Channel', AMAZON), wegName('Amazon Arthaus Channel', AMAZON), wegName('Die Biene Maja & Friends', AMAZON), wegName('ZDFtivi Amazon channel ', AMAZON), wegName('ARD Plus Apple TV channel ', APPLE), wegName('maxdome Store', MAXDOME),
+], ['Amazon Video', 'Amazon Prime (Kinderwelt)', 'Amazon Prime (Arthaus)', 'Amazon Prime (Die Biene Maja & Friends)', 'Amazon Prime (ZDFtivi)', 'ARD Plus über Apple TV', 'maxdome'])
+pruefe('Schreibweise des Anbieters, wo unsere Tabelle keine führt', [wegName('KiKA', 'https://www.kika.de/x'), wegName('MGM Plus Amazon Channel', AMAZON), wegName('Kixi Select Amazon Channel', AMAZON), wegName('Kixi', 'https://kixi.de/x'), wegName('Magenta TV+', 'https://www.magenta.tv/x')], ['KiKA', 'Amazon Prime (MGM Plus)', 'Amazon Prime (KIXI)', 'KIXI', 'MagentaTV'])
 const kanaele = ['A', 'B', 'C', 'D', 'E'].map((n) => ({ anbieter: `Kanal ${n} Amazon Channel`, art: 'FLATRATE', url: `${AMAZON}${n}` }))
 let alleKanaele: string[] = []
 await still(() => void (alleKanaele = filmWege(liste.slice(0, 1), { [liste[0]!.id]: film(liste[0]!.id, { jw: kanaele }) }).get(liste[0]!.id)!.map((w) => w.name)))
 pruefe('mehr als vier Wege: keiner fällt weg', alleKanaele, ['A', 'B', 'C', 'D', 'E'].map((n) => `Amazon Prime (Kanal ${n})`))
+schreibe('data/verweise-entfernt.json', { verweise: [{ titleId: FILM, plattform: 'primevideo' }] })
+let ohneEntfernte: string[] = []
+await still(() => void (ohneEntfernte = filmWege([film1], { [FILM]: roh[0]! }).get(FILM)!.map((w) => w.name)))
+pruefe('ein früher entfernter Amazon-Weg kommt nicht über den Kauf zurück', ohneEntfernte, ['Amazon Prime (Apple TV)', 'Apple TV', 'maxdome'])
+rmSync(join(wurzel, 'data/verweise-entfernt.json'))
 rmSync(join(wurzel, 'data/animationsfilme.json'))
 const eintraege = { [FILM]: { satz: 'Bleibt.' } }
 const stumm = await still(() => ergaenzeFilmWege(eintraege, liste))
@@ -238,7 +244,6 @@ async function stufe(t: Title): Promise<string> {
   await ruhig()
   return zuletzt
 }
-const film1 = liste.find((t) => t.id === FILM)!
 pruefe('solange die Gruppe fehlt, steht der Kasten eines Films nicht fest; bei Serie und Anime-Film schon', [await stufe(film1), await stufe({ ...film1, format: 'TV' }), await stufe({ ...film1, westlich: undefined })], ['offen', 'kasten', 'kasten'])
 pruefe('die Hülle darunter ist so lange unsichtbar', ruheKlasse('offen', 'kasten'), 'invisible contents')
 const text = (): MiniKnoten | undefined => dom.wurzel.finde((k: MiniKnoten) => k.getAttribute('data-ohne-adresse') !== null)[0]

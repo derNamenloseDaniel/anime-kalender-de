@@ -1,7 +1,8 @@
 import { type FranchiseMember, type Title } from '@shared/types.ts'
 import { reihenOrdnungVon } from '@shared/film-reihe.ts'
+import { todayIso } from '@shared/time.ts'
 import { hauptstaffeln, staffelBeschriftungen, staffelStaende } from '@shared/titles.ts'
-import { angabenZeile, kuenftig as istKuenftig, teilNamen } from './reihen-teil.ts'
+import { angabenZeile, nochNichtErschienen, teilNamen } from './reihen-teil.ts'
 import { ReihenCover } from './reihen-cover.tsx'
 import { doppelteZusaetzeDerReihe, type FolgenText } from './reihen-doppelt.ts'
 import { ReihenSpur } from './reihen-spur.tsx'
@@ -30,8 +31,9 @@ export type ReihenListeProps = {
 
 /** Wie die Reihe geordnet wird: Hauptstaffeln, Gruppen (ohne die Teile in `ohne`), Staffelnummern. */
 export function reihenOrdnung(reihenTeile: FranchiseMember[], reihenName: string, t: Translate, ohne: ReadonlySet<number> = new Set()) {
-  const jahr = new Date().getFullYear()
-  const kuenftig = (m: FranchiseMember) => istKuenftig(m, jahr)
+  /* Mit dem Starttag, nicht nur dem Jahr: Am 01.01.2027 verlor „The One Piece“ sonst sein „ab 04.02.2027“. */
+  const heute = todayIso()
+  const kuenftig = (m: FranchiseMember) => nochNichtErschienen(m, heute)
   /* Ein Titel ohne Jahr gehört ans Ende: `?? 0` stellte undatierte Kurzformate vor die Serie von 1999 (One Piece, 03.09.2026). */
   const nachJahr = reihenOrdnungVon(reihenTeile)
 

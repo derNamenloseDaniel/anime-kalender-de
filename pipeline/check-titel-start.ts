@@ -183,6 +183,7 @@ Object.assign(Object.getPrototypeOf(dom.wurzel), { classList: klassen, dataset: 
 
 const { holeTitelStart, meldeVoll, neuerRiegel, titelLage, titelNachladen, titelStartMoeglich, TITEL_START_FRIST_MS } = await import('../web/src/lib/titel-start.ts')
 const { ergaenzeTitel, ladeTitelStart, liesTitelStart, titelDataset } = await import('../web/src/lib/titel-start-laden.ts')
+const { kalenderVorab } = await import('../web/src/components/kalender/KalenderBereichLazy.tsx')
 const { baueDataset, ladeTitelBestand, loadAllTitles, loadCartoons, loadOhneSynchro } = await import('../web/src/lib/data.ts')
 const { kopfBildFertig } = await import('../web/src/lib/kopf-bild-signal.ts')
 type Datensatz = ReturnType<typeof baueDataset>
@@ -280,6 +281,9 @@ console.log('\nLaden: erst das Panel, dann die Woche')
     return folge.join('; ')
   }
   const TITEL_ZUERST = 'titel 900003 0 4'
+  for (let i = 0; i < 400 && !module.some((u) => u.includes('/kalender/KalenderBereich.tsx')); i++) await kurz()
+  pruefe('das Paket des Kalenders lädt mit dem Panel, nicht erst beim Schließen', module.some((u) => u.includes('/kalender/KalenderBereich.tsx')))
+  await kalenderVorab()
   pruefe('Datum in der Woche der Datei: Panel, dann Woche', (await lauf(route('woche', 900003))) === `${TITEL_ZUERST}; woche 2026-12-21`)
   pruefe('Datum außerhalb: nur das Panel', (await lauf(route('woche', 900003, '2027-02-05'))) === TITEL_ZUERST)
   pruefe('solange der Riegel zu ist, wartet die Woche', (await lauf(route('woche', 900003), new Promise<void>(() => {}))) === TITEL_ZUERST && (await lauf(route('woche', 900003), Promise.resolve())) === `${TITEL_ZUERST}; woche 2026-12-21`)

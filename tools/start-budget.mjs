@@ -3,7 +3,7 @@
  * Start-Budget (Leitziel Mobile Performance, ZIELE.md): Was ein Erstbesuch der Startseite lädt, gzip-Summe, darf die Grenze nicht
  * überschreiten. Gemessen nach dem Web-Bau an `dist/`: index.html, jedes Skript und jedes `modulepreload`/`stylesheet`/`preload` daraus
  * (Einstieg plus statisch vorgeladene Chunks), die Dateien, die das Vorlade-Skript der Wochenansicht (`teil = [...]`,
- * tools/vite-vorladen.ts) anfordert. Webschriften gibt es seit Schrift E (25.10.2026) nicht mehr; eine woff2 im Start-CSS ergibt Exit 1, damit keine ungezählte Schrift hineinwächst.
+ * tools/vite-vorladen.ts) anfordert, und das Paket des Kalenders, das es dort neben dem Bündel lädt. Webschriften gibt es seit Schrift E (25.10.2026) nicht mehr; eine woff2 im Start-CSS ergibt Exit 1, damit keine ungezählte Schrift hineinwächst.
  * Nicht gezählt: dynamisch geladene Chunks, Bilder, die vollen Dateien der Nicht-Wochen-Ansichten, das Nachladen nach dem Start.
  * **Zwei feste Teile** (27.12.2026): Code (samt `meta.json`) höchstens 180 KB, Startdatei der Woche höchstens 10 KB, zusammen 190 KB. Die Startdatei hält ihre Grenze durch Bauart
  * (`pipeline/lib/wochen-teilen.ts`); eine volle Woche macht den Bau also nicht mehr rot, nur eigener Code.
@@ -37,6 +37,12 @@ function attribute(text) {
   return attr
 }
 
+/** Das Paket des Kalenders aus der Liste des Vorlade-Skripts (`pakete`, tools/vite-vorladen-pakete.ts). Ohne Eintrag steckt er im Bündel und ist mit ihm gezählt. */
+function kalenderPaket(html) {
+  const gruppen = JSON.parse(/ pakete = (\[.*?\]), nimm = /.exec(html)?.[1] ?? '[]')
+  return gruppen.filter(([ansichten]) => ansichten.includes('')).flatMap(([, dateien]) => dateien.map((d) => d.replace(/^\//, '')))
+}
+
 /** Dateien, die der Erstbesuch lädt, als Pfade relativ zu `dist/`; `fehler` mit Grund, wenn die HTML nicht eindeutig lesbar ist. */
 export function startDateien(html) {
   const bundel = []
@@ -67,7 +73,7 @@ export function startDateien(html) {
   if (!teil) return { fehler: 'Vorlade-Skript (teil = [...]) fehlt in index.html' }
   const daten = JSON.parse(teil[1]).map((n) => `data/${n}.json`)
   /* Was neben `meta.json` steht, ist die Woche, auch unter ihrem alten Namen (Basis eines PR). */
-  return { dateien: ['index.html', ...bundel, ...vorab, ...css, ...daten], css, woche: daten.filter((d) => d !== 'data/meta.json') }
+  return { dateien: ['index.html', ...bundel, ...vorab, ...kalenderPaket(html), ...css, ...daten], css, woche: daten.filter((d) => d !== 'data/meta.json') }
 }
 
 /** gzip-Größe je Datei; fehlt eine Datei, steht sie in `fehlt`. */

@@ -1,13 +1,14 @@
 /**
  * Zusicherungen (19.12.2026, Analyse Service-Worker-Install): Der Erstbesuch zahlt in den ersten Sekunden nicht für das Einrichten des Workers.
  *  1. Der echte `public/sw.js` legt beim Einrichten keine Datei unter `/data/` ab und kein `icon-512` (Kulisse mit aufgezeichneten `add`/`addAll`),
- *     Shell, Bündel und `icon-192` bleiben (Offline-Kaltstart der Bündel).
+ *     Shell, Bündel und `icon-192` bleiben (Offline-Kaltstart der Bündel), dazu das Paket des Kalenders aus dem echten Vorlade-Skript.
  *  2. `dataFirst` legt eine Daten-Antwort mit Kennung zur Laufzeit ab und bedient offline die letzte Fassung (`ignoreSearch`).
  *  3. `planeAnmeldung` (`web/src/lib/sw-anmeldung.ts`, von `pwa.ts` genutzt): nach `load` im Leerlauf, ohne feste Wartezeit.
  * Aufruf: `npm run check:logic`.
  */
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
+import { vorladeSkript } from '../tools/vite-vorladen.ts'
 import { planeAnmeldung, REGISTRIERUNG_LEERLAUF_FRIST_MS } from '../web/src/lib/sw-anmeldung.ts'
 
 let verletzt = 0
@@ -18,7 +19,10 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 const quelltext = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8')
-const SHELL_HTML = '<script src="/assets/index-abc.js"></script><link href="/assets/index-abc.css">'
+/* Mit den Bildern von „Entdecken“: Auch deren Liste beginnt mit einem leeren Namen und steht vor den Paketen. */
+const MOSAIK = { entdecken: [['', { src: 'https://x/7.jpg' }], ['', { src: 'https://x/8.jpg' }]] as [string, { src: string }][] }
+const VORLADEN = vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', kopfBilder: MOSAIK, pakete: [[['', 'woche', 'monat'], ['/assets/KalenderBereich-k.js', '/assets/Werkzeug-w.js']], [['news'], ['/assets/NewsView-n.js']]], panel: ['/assets/DetailPanel-d.js'] })
+const SHELL_HTML = `<script src="/assets/index-abc.js"></script><link href="/assets/index-abc.css">${VORLADEN}`
 
 /** Läuft den echten Worker in einer Kulisse; liefert, was er an Adressen abgelegt hat, je Cache. */
 function kulisse(vorbelegt: Record<string, Record<string, unknown>> = {}) {
@@ -68,6 +72,8 @@ const alle = Object.values(abgelegt).flat()
 pruefe('Einrichten legt keine Datei unter /data/ ab', !alle.some((u) => u.includes('/data/')), alle.filter((u) => u.includes('/data/')))
 pruefe('Einrichten legt icon-512 nicht ab', !alle.some((u) => u.includes('icon-512')), alle)
 pruefe('Einrichten legt das Bündel aus der Startseite ab', alle.includes('/assets/index-abc.js') && alle.includes('/assets/index-abc.css'), alle)
+pruefe('Einrichten legt den Kalender ab, sonst bliebe die Startseite offline leer', alle.includes('/assets/KalenderBereich-k.js') && alle.includes('/assets/Werkzeug-w.js'), alle)
+pruefe('… aber kein Paket einer anderen Ansicht und keins des Panels', !alle.some((u) => /NewsView|DetailPanel/.test(u)), alle)
 pruefe('Einrichten legt Startseite und Manifest ab', alle.includes('/') && alle.includes('/manifest.webmanifest'), alle)
 pruefe('Einrichten legt icon-192 ab', alle.includes('/icons/icon-192.png'), alle)
 

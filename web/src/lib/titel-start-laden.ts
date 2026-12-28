@@ -2,6 +2,7 @@ import './i18n-spaet.ts' // Texte der nachgeladenen Ansichten
 import { startTransition } from 'react'
 import type { DataMeta } from '@shared/types.ts'
 import { datenbankVorab } from '../components/DatenbankBereichLazy.tsx'
+import { kalenderVorab } from '../components/kalender/KalenderBereichLazy.tsx'
 import { reihenWurzel, TITEL_START_ELEMENT, type TitelStartDaten } from '@shared/titel-start.ts'
 import { wocheDeckt } from '@shared/wochen-datei.ts'
 import { baueDataset, ergaenzeReihenCover, ladeTitelBestand, loadMeta, type Dataset, type WochenStart } from './data.ts'
@@ -54,7 +55,7 @@ async function ladeWoche(route: AppRoute, heute: string): Promise<WochenStart | 
 
 /** Zeigt die Woche hinter dem Panel: am Handy erst, wenn der Riegel offen ist. */
 async function zeigeWoche(woche: Promise<WochenStart | undefined>, ziel: TitelStartZiel): Promise<void> {
-  const w = await woche
+  const [w] = await Promise.all([woche, kalenderVorab()])
   if (!w) return
   await ziel.riegel.current?.frei
   startTransition(() => ziel.setWoche(w))

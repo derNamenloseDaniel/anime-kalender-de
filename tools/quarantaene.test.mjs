@@ -8,7 +8,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { OBERGRENZE, entscheide, liesMarken, markenZeile, warnText } from './quarantaene.mjs'
+import { BELEG_OBERGRENZE, OBERGRENZE, entscheide, liesMarken, markenZeile, warnText } from './quarantaene.mjs'
 
 const SKRIPT = join(dirname(fileURLToPath(import.meta.url)), 'quarantaene.mjs')
 const m = (titleId, pruefung = 'p') => ({ titleId, pruefung, grund: `g${titleId}` })
@@ -57,6 +57,21 @@ assert.deepEqual(entscheide([m(11), m(22)], [m(33), m(44)]), { sperre: '4 Titel 
 assert.deepEqual(entscheide([m(11), m(22)], [m(33)]), { liste: [m(11), m(22), m(33)] })
 
 assert.equal(warnText([m(11, 'a'), m(22, 'b')]), '2 Titel zurückgestellt: 11 (a), 22 (b)')
+
+// Beleg-Einträge (27.12.2026): je Titel und Seite einer, eigene Obergrenze, auch für Cartoons; sie zählen nicht als Titel.
+const b = (titleId, beleg = 'B0SEITE001') => ({ ...m(titleId), beleg })
+assert.equal(BELEG_OBERGRENZE, 10)
+assert.deepEqual(liesMarken(markenZeile(11, 'p', 'g11', { beleg: 'B0SEITE001' })), [{ titleId: 11, pruefung: 'p', grund: 'g11', beleg: 'B0SEITE001' }])
+assert.deepEqual(entscheide([], [b(11), b(11), b(11, 'B0SEITE002'), b(-5)]), { liste: [b(11), b(11, 'B0SEITE002'), b(-5)] })
+// Bleibt ein Titel nach dem Aussetzen rot, wird er als Titel zurückgestellt.
+assert.deepEqual(entscheide([b(11)], [m(11)]), { liste: [b(11), m(11)] })
+assert.deepEqual(entscheide([b(11)], [b(11)]), { sperre: 'die Fehler tragen keine neue Titel-Kennung' })
+assert.deepEqual(entscheide([m(11), m(22), m(33)], [b(44)]), { liste: [m(11), m(22), m(33), b(44)] })
+const zehn = Array.from({ length: 10 }, (_, i) => b(100 + i))
+assert.deepEqual(entscheide([], zehn), { liste: zehn })
+assert.deepEqual(entscheide([m(11)], [...zehn, b(200)]), { sperre: '11 Handbelege betroffen, ausgesetzt werden höchstens 10' })
+assert.equal(warnText([b(11)]), '1 Handbeleg(e) nicht verwendet: 11 an B0SEITE001 (p)')
+assert.equal(warnText([m(22, 'a'), b(11)]), '1 Titel zurückgestellt: 22 (a) · 1 Handbeleg(e) nicht verwendet: 11 an B0SEITE001 (p)')
 
 /** Ein Befehl als eigener Prozess: Exit-Code und Ausgabe; ein Absturz (Ausgabe auf stderr) ist nie das erwartete Ergebnis. */
 function lauf(...args) {

@@ -48653,7 +48653,6 @@
   dub: false
   checkedAt: '2026-12-27'
   note: "Amazon-Seite B0FVJQW4CK: alle 4 Folgen geprüft, 24 in der Region gesperrt, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, gti=amzn1.dv.gti.ccb709d2-9069-d846-880a-4aa0f5b9163b, regionsperre=laut Seite nicht mehr im Abo"
-
 - anilistId: -100940009
   title: "Ray Gunn"
   platform: netflix
@@ -48705,3 +48704,517 @@
   dub: true
   checkedAt: '2026-12-26'
   note: "Tonspuren: Deutsch, English, English Dialogue Boost: Medium, English Dialogue Boost: High — Amazon-Seite B0HKCX6TVD: alle 26 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.0e8f8f52-ee16-498d-ac07-497db90bf597"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-28 ---
+
+- anilistId: -205783
+  title: "Bee and PuppyCat"
+  platform: netflix
+  url: https://www.netflix.com/title/81245457
+  dub: true
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–16 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 16, dazwischen nicht geprüft — Folge 16: Ich lasse dich nicht allein"
+- anilistId: 166240
+  title: "Demon Slayer: Kimetsu no Yaiba - Hashira Training Arc"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DTQDMQSS
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-24'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil) — Amazon-Seite B0DTQDMQSS: alle 8 Folgen geprüft, Abos: FVOD, aniversede, rtlde, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.7ece0c30-e175-4c2e-bf0c-22f7d4eea348 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 166240
+  title: "Demon Slayer: Kimetsu no Yaiba - Hashira Training Arc"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0DTQDMQSS
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil) — Amazon-Seite B0DTQDMQSS: alle 8 Folgen geprüft, Abos: FVOD, aniversede, rtlde, crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.7ece0c30-e175-4c2e-bf0c-22f7d4eea348 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 166794
+  title: "A Sign of Affection"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CQFG2RHB
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0CQFG2RHB: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.1068e09a-4b29-4cfe-a015-eaa50581fd55 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 20958
+  title: "Attack on Titan: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJCL64CK
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), Русский, 日本語, Polski [Opis audio] — Amazon-Seite B0CJCL64CK: alle 12 Folgen geprüft, Abos: rtlde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.c2d29c51-c7ea-424a-b2cf-8cc39d21e6e6 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 20958
+  title: "Attack on Titan: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HRF8J31P
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), Русский, 日本語, Polski [Opis audio] — Amazon-Seite B0HRF8J31P: alle 12 Folgen geprüft, Abos: rtlde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.c2d29c51-c7ea-424a-b2cf-8cc39d21e6e6 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 99147
+  title: "Attack on Titan: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HLSJNZNQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0HLSJNZNQ: alle 22 Folgen geprüft, Abos: rtlde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.0213efe4-3107-4f61-8791-22da9d1f3e53 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 104578
+  title: "Attack on Titan: Staffel 3 – Teil 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HLSJNZNQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0HLSJNZNQ: alle 22 Folgen geprüft, Abos: rtlde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.0213efe4-3107-4f61-8791-22da9d1f3e53 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 110277
+  title: "Attack on Titan: Final Season"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GXWRQ5TY
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0GXWRQ5TY: alle 28 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.a1d760fb-8984-423d-82c6-3b532620e7ca — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 127230
+  title: "Chainsaw Man"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHKN2HGQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0CHKN2HGQ: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.11858204-192f-4716-82d8-e476ec501052 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 127230
+  title: "Chainsaw Man"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GZ4QWK44
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0GZ4QWK44: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.11858204-192f-4716-82d8-e476ec501052 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 171018
+  title: "Dan Da Dan"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CM9W8Z9D
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CM9W8Z9D: alle 12 Folgen geprüft, Abos: Prime, aniversede, animedigitalde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.d2ff3130-0e62-4957-86fd-8f618b639c23"
+- anilistId: 185660
+  title: "Dan Da Dan: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FCB29BTX
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0FCB29BTX: alle 12 Folgen geprüft, Abos: aniversede, animedigitalde, crunchyrollde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.902205db-d275-46cd-8feb-47051172ca41 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 171018
+  title: "Dan Da Dan"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DJ9MDZPG
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0DJ9MDZPG: alle 12 Folgen geprüft, Abos: Prime, aniversede, animedigitalde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.d2ff3130-0e62-4957-86fd-8f618b639c23"
+- anilistId: 162670
+  title: "Dr. Stone: New World (Cour 2)"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CKT3LQMV
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), 日本語 — Amazon-Seite B0CKT3LQMV: alle 22 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.8457a130-83eb-4442-932f-11509ca11f17 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 162670
+  title: "Dr. Stone: New World (Cour 2)"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GYQ526HQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), 日本語 — Amazon-Seite B0GYQ526HQ: alle 22 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.8457a130-83eb-4442-932f-11509ca11f17 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 113936
+  title: "Dr. Stone: Stone Wars"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FR8DKMP5
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), Русский, 日本語 — Amazon-Seite B0FR8DKMP5: alle 11 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.2bcd0b47-5df7-470e-a7af-851452abf5ea — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 108430
+  title: "Given"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CH4BJQPQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), Русский, 日本語 — Amazon-Seite B0CH4BJQPQ: nur 11 von 11 Folgen geladen — Rest ungeprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.72b39618-5076-4b45-aea2-3538cd966d72 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 108430
+  title: "Given"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0H31SRTYQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), Русский, 日本語 — Amazon-Seite B0H31SRTYQ: nur 11 von 11 Folgen geladen — Rest ungeprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.72b39618-5076-4b45-aea2-3538cd966d72 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 110355
+  title: "Golden Kamuy 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHP61HWP
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Русский, 日本語 — Amazon-Seite B0CHP61HWP: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.ab5c4c4d-0a6c-4255-a735-960fdb56eea0 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 128893
+  title: "Hell’s Paradise"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJN4QL3P
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), 日本語 — Amazon-Seite B0CJN4QL3P: alle 13 Folgen geprüft, Abos: prosiebenfun, prosiebende, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.a325fca6-7248-46fe-a6f3-dd050dfa2909 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 166613
+  title: "Hell’s Paradise: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GHY12W9T
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, English [Audio Description], Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), 日本語, Deutsch [Audiobeschreibung], Español (España) [descripción de audio], Español (Latinoamérica) [descripción de audio], Français [Audiodescription], Italiano [descrizione audio], Português (Brasil) [Descrição do áudio] — Amazon-Seite B0GHY12W9T: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.e4dc8135-7dee-4e54-8ba5-92e577b2f134 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 128893
+  title: "Hell’s Paradise"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DXV8Q1CP
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), 日本語 — Amazon-Seite B0DXV8Q1CP: alle 13 Folgen geprüft, Abos: prosiebenfun, prosiebende, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.a325fca6-7248-46fe-a6f3-dd050dfa2909 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 113415
+  title: "Jujutsu Kaisen"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CB1XQZJ2
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CB1XQZJ2: alle 24 Folgen geprüft, Abos: Prime, rtlde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.46410e2c-4d17-469a-ab1f-fae20a101ccd"
+- anilistId: 172463
+  title: "Jujutsu Kaisen: Staffel 3 – Teil 1"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0H8NJSHG8
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), ไทย, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0H8NJSHG8: alle 12 Folgen geprüft, Abos: Prime, crunchyrollde, FVOD, zugang=abo, gti=amzn1.dv.gti.df1f66d5-9d0c-4a7a-bcfa-c1d843c8ce6c"
+- anilistId: 145064
+  title: "Jujutsu Kaisen: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DPHL6D5Z
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), 日本語 — Amazon-Seite B0DPHL6D5Z: alle 23 Folgen geprüft, Abos: Prime, rtlde, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.6da279d7-2084-467a-9afe-ff74bc12b9e5"
+- anilistId: 113415
+  title: "Jujutsu Kaisen"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0D49CTCW9
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0D49CTCW9: alle 24 Folgen geprüft, Abos: Prime, rtlde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.46410e2c-4d17-469a-ab1f-fae20a101ccd"
+- anilistId: 112641
+  title: "Kaguya-sama: Love Is War?"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHMJKDF7
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0CHMJKDF7: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.31914ada-2bfc-48e0-8007-093d2f36fbad — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 125367
+  title: "Kaguya-sama: Love Is War - Ultra Romantic"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CG8Q42RH
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0CG8Q42RH: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.d73a72b2-3e7d-42d4-997e-8a3ea4674f8e — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 153288
+  title: "Kaiju No. 8"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CVLC3Z4R
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語 — Amazon-Seite B0CVLC3Z4R: alle 12 Folgen geprüft, Abos: crunchyrollde, prosiebenfun, prosiebende, zugang=abo, gti=amzn1.dv.gti.d2a0d67b-d7cc-499e-81b0-ad5a379bd651 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 178754
+  title: "Kaiju No. 8: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FF9V23Y4
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 1
+      dub: false
+      checked: [1]
+    - from: 2
+      to: 12
+      dub: true
+      checked: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Folge 1 ohne deutschen Ton, Folgen 2–12 mit deutschem Ton — Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Français, Français [Audiodescription], Italiano, Italiano [descrizione audio], Polski, Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0FF9V23Y4: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.dd180fad-8b62-4a38-8b87-11959f340d9b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 153288
+  title: "Kaiju No. 8"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HCDFWTJB
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語 — Amazon-Seite B0HCDFWTJB: alle 12 Folgen geprüft, Abos: crunchyrollde, prosiebenfun, prosiebende, zugang=abo, gti=amzn1.dv.gti.d2a0d67b-d7cc-499e-81b0-ad5a379bd651 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 21699
+  title: "KonoSuba: God’s Blessing on This Wonderful World! 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DJBNCNYG
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0DJBNCNYG: alle 10 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.820b2908-ed2b-43c5-b1f8-9eb240d56066 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 143270
+  title: "Lycoris Recoil"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHNGKF68
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0CHNGKF68: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.12e16881-4aef-4f90-b3a2-ce290369591c — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 143270
+  title: "Lycoris Recoil"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHNG6BCQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0CHNG6BCQ: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.12e16881-4aef-4f90-b3a2-ce290369591c — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 156822
+  title: "Meine Wiedergeburt als Schleim in einer anderen Welt: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CVSFD3C4
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), 日本語 — Amazon-Seite B0CVSFD3C4: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.2138a7da-f72f-4a2e-82d7-085254cf3ed8 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 107717
+  title: "Miss Kobayashi’s Dragon Maid S"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHBSB5JW
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語, Русский — Amazon-Seite B0CHBSB5JW: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.b082162d-be98-4aa9-abc2-abfdb76c2880 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 107717
+  title: "Miss Kobayashi’s Dragon Maid S"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHBRMHF2
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語, Русский — Amazon-Seite B0CHBRMHF2: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.b082162d-be98-4aa9-abc2-abfdb76c2880 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 139630
+  title: "My Hero Academia Staffel 6"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJLTMLBT
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, English [Audio Description], Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語 — Amazon-Seite B0CJLTMLBT: alle 25 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.95b9e8dd-ec86-49ae-a057-3b3e35718582 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 100166
+  title: "My Hero Academia 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0BX3C8VSL
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), 日本語 — Amazon-Seite B0BX3C8VSL: alle 25 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.5cae6ec8-933d-5f61-49d8-ee8bf277d777 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 104276
+  title: "My Hero Academia 4"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0B7KCL86P
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, English [Audio Description], Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0B7KCL86P: alle 25 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.63179b02-ed92-441d-b534-250473cdee7d — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 117193
+  title: "My Hero Academia 5"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0BXP5XZTC
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0BXP5XZTC: alle 25 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.be145712-94b1-4c8a-bde1-8f45a4268bda — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 139630
+  title: "My Hero Academia Staffel 6"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJLB4CMP
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, English [Audio Description], Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語 — Amazon-Seite B0CJLB4CMP: alle 25 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.95b9e8dd-ec86-49ae-a057-3b3e35718582 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 182896
+  title: "My Hero Academia: Final Season"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0B8L3RX1J
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Français, Français [Audiodescription], Italiano, Italiano [descrizione audio], Polski, Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0B8L3RX1J: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.a816aed4-e8e0-4fa8-b937-ea9dff200cc0 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 163139
+  title: "My Hero Academia: Season 7"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CWLDY8GW
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語 — Amazon-Seite B0CWLDY8GW: alle 21 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.dcad0caa-9067-40cb-889c-e1d5fa580137 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 21087
+  title: "One Punch Man"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CGM172YZ
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 4
+      dub: true
+      checked: [1, 2, 3, 4]
+    - from: 5
+      to: 5
+      dub: false
+      checked: [5]
+    - from: 6
+      to: 7
+      dub: true
+      checked: [6, 7]
+    - from: 8
+      to: 9
+      dub: false
+      checked: [8, 9]
+    - from: 10
+      to: 12
+      dub: true
+      checked: [10, 11, 12]
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Folgen 1–4 mit deutschem Ton, Folge 5 ohne deutschen Ton, Folgen 6–7 mit deutschem Ton, Folgen 8–9 ohne deutschen Ton, Folgen 10–12 mit deutschem Ton — Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CGM172YZ: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.13d13480-2245-453b-93cb-c86c1d5e5a34 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 97668
+  title: "One Punch Man 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CM1BNF13
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, English [Audio Description], Español (España), Español (España) [descripción de audio], Français, Italiano, 日本語 — Amazon-Seite B0CM1BNF13: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.0ed73254-439e-41cc-a9b9-1e8d745a134a — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 153800
+  title: "One-Punch Man: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FTGLMFP3
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Français, Français [Audiodescription], Italiano, Italiano [descrizione audio], 日本語 — Amazon-Seite B0FTGLMFP3: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.0e49c3a7-6a8c-4201-9b45-780ee260bad4 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 113717
+  title: "Ranking of Kings"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHBNL6F3
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Português (Brasil), Русский, 日本語 — Amazon-Seite B0CHBNL6F3: alle 23 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.8129082e-30f7-4bf2-9c55-6869bc3a1b3e — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 104157
+  title: "Rascal Does Not Dream of a Dreaming Girl"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CW3QZLSS
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, 日本語 — Amazon-Seite B0CW3QZLSS: alle 1 Folge geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.f0b9cb08-1c69-0163-d099-7dd0726e135c — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 140960
+  title: "Spy × Family"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHJJQM9V
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0CHJJQM9V: alle 25 Folgen geprüft, Abos: rtlde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.6550f697-9126-49e6-a4c4-f2eee9d5c02e — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 177937
+  title: "Spy × Family: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FTFLF774
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Français, Français [Audiodescription], Italiano, Italiano [descrizione audio], Polski, Polski [Opis audio], Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0FTFLF774: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.6d16f185-f8c4-4b87-ace6-d1bedbf47921 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 158927
+  title: "Spy × Family: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0DS2SMQ79
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0DS2SMQ79: alle 12 Folgen geprüft, Abos: crunchyrollde, rtlde, zugang=abo, gti=amzn1.dv.gti.768a8c4a-231e-4bff-b9e2-b6442a01b3fe — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 140960
+  title: "Spy × Family"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0D935TPLJ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0D935TPLJ: alle 25 Folgen geprüft, Abos: rtlde, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.6550f697-9126-49e6-a4c4-f2eee9d5c02e — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 135136
+  title: "The Case Study of Vanitas – Teil 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJN3VGM7
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: English, 日本語 — Amazon-Seite B0CJN3VGM7: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.e9b8024b-defd-4978-b03d-493ef1788196 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 101759
+  title: "The Promised Neverland"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CGXY35K5
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CGXY35K5: alle 12 Folgen geprüft, Abos: FVOD, prosiebenfun, prosiebende, aniversede, midnightfactoryde, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.e5924567-2a71-417e-973b-3f6aaba86f41 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 101759
+  title: "The Promised Neverland"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CX8P2X35
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CX8P2X35: alle 12 Folgen geprüft, Abos: FVOD, prosiebenfun, prosiebende, aniversede, midnightfactoryde, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.e5924567-2a71-417e-973b-3f6aaba86f41 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 109261
+  title: "The Quintessential Quintuplets 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJMN5YCW
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), Русский, 日本語 — Amazon-Seite B0CJMN5YCW: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.45da415c-a944-4420-8b3d-db45b36d01ef — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 109261
+  title: "The Quintessential Quintuplets 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GZWS98BB
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), Русский, 日本語 — Amazon-Seite B0GZWS98BB: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.45da415c-a944-4420-8b3d-db45b36d01ef — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 101348
+  title: "Vinland Saga"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CH1JD76Y
+  dub: false
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CH1JD76Y: alle 24 Folgen geprüft, Abos: Prime, crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.28dcdb64-3efe-403e-af16-eb617948d933"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-28 ---
+
+- anilistId: 139630
+  title: "My Hero Academia Staffel 6"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CWKZ91KX
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch, English, Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語 — Amazon-Seite B0CWKZ91KX: alle 21 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.dcad0caa-9067-40cb-889c-e1d5fa580137 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

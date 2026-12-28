@@ -8,11 +8,14 @@ export interface QuarantaeneEintrag {
   namen?: string[]
   /** Die aniSearch-Seite des Titels und alle Titel, die sie tragen. */
   seite?: { id: number; titel: number[] }
+  /** Gesetzt: Nicht der Titel fällt aus, nur sein Handbeleg an dieser Seite. */
+  beleg?: string
 }
+export declare const BELEG_OBERGRENZE: number
 export declare const MARKE: string
 export declare const WAHL: string
 export declare const OBERGRENZE: number
-export declare function markenZeile(titleId: number, pruefung: string, grund: string, kennzeichen?: { adressen: Record<string, number>; namen: string[]; seite?: { id: number; titel: number[] } }): string
+export declare function markenZeile(titleId: number, pruefung: string, grund: string, kennzeichen?: { adressen?: Record<string, number>; namen?: string[]; seite?: { id: number; titel: number[] }; beleg?: string }): string
 export declare function liesMarken(text: string, vorsatz?: string): QuarantaeneEintrag[]
 export declare function entscheide(alt: QuarantaeneEintrag[], marken: QuarantaeneEintrag[], optionen?: { cartoons?: boolean }): { liste: QuarantaeneEintrag[]; sperre?: undefined } | { sperre: string; liste?: undefined }
 export declare function warnText(liste: QuarantaeneEintrag[]): string

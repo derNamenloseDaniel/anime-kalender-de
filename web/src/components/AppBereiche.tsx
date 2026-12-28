@@ -7,7 +7,7 @@ import { toggleValue, type FilterState } from '../lib/filters.ts'
 import { buildHash, reiterHref, type AppRoute, type ViewId } from '../lib/router.ts'
 import { useReiterStelle, vergissWoche } from '../lib/reiter-stelle.ts'
 import { Header } from './Header.tsx'
-import { KalenderBereich } from './kalender/KalenderBereich.tsx'
+import { KalenderBereichLazy } from './kalender/KalenderBereichLazy.tsx'
 import { DatenbankBereichLazy } from './DatenbankBereichLazy.tsx'
 import { DetailPanelLazy } from './DetailPanelLazy.tsx'
 import { SeitenAnsichtLazy } from './SeitenAnsichtLazy.tsx'
@@ -84,7 +84,7 @@ export function AppInhalt(p: InhaltProps) {
     <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-10">
       {(p.nurGeruest || (kalender && !p.kalenderBereit)) && <WochenSkelett />}
       {kalender && p.kalenderBereit && (
-        <KalenderBereich
+        <KalenderBereichLazy
           data={data}
           route={{ ...route, filters: p.kalenderFilters }}
           navigate={p.kalenderNavigate}

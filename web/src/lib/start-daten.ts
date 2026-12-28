@@ -10,8 +10,9 @@ import { ansichtLage, ansichtStartFuer, ladeAnsichtStart, listeBrauchtVoll, mitP
 import { istVorgabe } from './datenbank-kopf-start.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { setzeTabTitelQuelle, type AppRoute } from './router.ts'
-import { tabTitelFuerId } from '../components/detail/titelwechsel.ts'
+import { tabTitelFuerId } from './tab-titel.ts'
 import { nachladeVorwaermen } from './nachlade-vorwaermen.ts'
+import { kalenderVorab } from '../components/kalender/KalenderBereichLazy.tsx'
 import { brauchtNurMeta, metaDataset } from './routen-daten.ts'
 import { holeTitelStart, meldeVoll, titelLage, titelNachladen, titelStartMoeglich, type Riegel, type TitelStart } from './titel-start.ts'
 
@@ -159,6 +160,8 @@ function useVollenDatensatz(riegel: { current: Riegel | undefined }): { voll?: D
   const starteVoll = useCallback(() => {
     if (geladen.current) return
     geladen.current = true
+    /* Hier hat die Leitung Platz (oder jemand wechselt gerade die Ansicht): Der Kalender geht vor, dann steht er beim ersten Wechsel sofort da. */
+    void kalenderVorab()
     loadDataset()
       .then(async (d) => {
         meldeVoll(d)
@@ -220,7 +223,7 @@ export function useStartdaten(route: AppRoute, heute: string, schalter: DbSchalt
     if (titelStartMoeglich(erste)) return holeTitelStart(erste, heute, { setTitel: setTitelTeil, setWoche: setTeil, setDatenbank: datenbankVorgabe(erste, startSchalter.current) ? setDbTeil : undefined, starteVoll, riegel, beiBedienung: (f) => planeNachladen(f, null) })
     /* Das Skript im Kopf der Seite hat schon entschieden, welche Dateien vorgeladen sind (`tools/vite-vorladen.ts`). */
     if (!wochenStartMoeglich(erste) || (window as { __akWoche?: boolean }).__akWoche === false) return starteVoll()
-    ladeWochenStart(erste, heute)
+    mitPaket(() => ladeWochenStart(erste, heute), 'woche')()
       .then((w) => (wocheDeckt(w, erste.date, heute) ? setTeil(w) : starteVoll()))
       .catch(starteVoll)
   }, [heute, starteVoll])

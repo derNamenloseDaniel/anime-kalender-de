@@ -562,6 +562,7 @@ pipeline/check-kachel-katalog.ts
 pipeline/check-kachel-toggo.ts
 pipeline/check-kalender-filter.ts
 pipeline/check-kalender-listen-speicher.ts
+pipeline/check-kalender-paket.ts
 pipeline/check-kalender-plausibilitaet-kanal.ts
 pipeline/check-kalender-plausibilitaet.ts
 pipeline/check-kalender-tasten.ts
@@ -1199,6 +1200,7 @@ tools/news-historie-hand.mjs
 tools/neuigkeiten-ueberholt.test.tsx
 tools/panel-reiter-sofort.test.tsx
 tools/quarantaene-pruefungen.test.ts
+tools/beleg-sperre.test.ts
 tools/quellen-gesperrt.test.ts
 tools/quellen-gesundheit.test.ts
 tools/quellen-leer.test.ts

@@ -1,12 +1,12 @@
 [
   {
     "name": "pipeline/bau/05-releases.ts: Aufruf mitCoursZahl weg (Cours zählt nicht mehr)",
-    "aenderungen": [{ "datei": "pipeline/bau/05-releases.ts", "suche": "  mitCoursZahl(schedule, title?.id)", "ersetze": "  void [schedule, title?.id]" }],
+    "aenderungen": [{ "datei": "pipeline/bau/05-releases.ts", "suche": "  mitCoursZahl(schedule, titleId)", "ersetze": "  void [schedule, title?.id]" }],
     "tests": ["npx tsx pipeline/check-cours-bau.ts"]
   },
   {
     "name": "pipeline/bau/05-releases.ts: Aufruf mit falscher Titelnummer",
-    "aenderungen": [{ "datei": "pipeline/bau/05-releases.ts", "suche": "mitCoursZahl(schedule, title?.id)", "ersetze": "mitCoursZahl(schedule, undefined)" }],
+    "aenderungen": [{ "datei": "pipeline/bau/05-releases.ts", "suche": "mitCoursZahl(schedule, titleId)", "ersetze": "mitCoursZahl(schedule, undefined)" }],
     "tests": ["npx tsx pipeline/check-cours-bau.ts"]
   },
   {

@@ -18,6 +18,7 @@ for (const ordner of ['data/curated', 'public/data']) mkdirSync(join(wurzel, ord
 for (const name of ['data/kino-ankuendigungen.yaml', 'data/anisearch-ids-hand.yaml']) schreibeDatei(name, '[]')
 
 const { baueFilmTitel, filmKinoReleases, filmTitel, mitGefuehrtemStart, schreibeAnimationsfilme, vergibSeiten } = await import('./bau/animationsfilme.ts')
+const { setzeCartoonErstausgabe } = await import('./bau/cartoon-belege.ts')
 const { lagereCartoonHandlungenAus } = await import('./bau/cartoon-handlungen.ts')
 const { synopsenDatei } = await import('../shared/synopsis-gruppe.ts')
 const { animeFilmIndex } = await import('./lib/animationsfilm-zwilling.ts')
@@ -147,6 +148,8 @@ function pruefeTerminUndSeite(): void {
       sprache: 'offen',
     },
   ])
+  const wieder = (belegt?: number[]) => filmKinoReleases([film({ kinoDe: ['2027-03-04'] })], belegt && new Set(belegt))[0]!.sprache ?? null
+  pruefe('belegte deutsche Fassung: kein „Synchro offen“, nur an diesem Film', [wieder([id(900001)]), wieder([id(900002)]), wieder()], [null, 'offen', 'offen'])
   pruefe('ein Kinostart am Stichtag zählt', filmKinoReleases([film({ kinoDe: ['2026-12-25'] })]).length, 1)
   const imKino: FilmRoh['jw'] = [{ anbieter: 'Netflix', art: 'FLATRATE' }, { anbieter: 'Cinestar', art: 'CINEMA' }]
   const tag = (o: Partial<FilmRoh>): string | null => filmKinoReleases([film(o)])[0]?.schedule.firstEpisodeDate ?? null
@@ -227,6 +230,25 @@ async function pruefeSchreiber(): Promise<void> {
   rmSync(join(wurzel, 'public/data/releases.json'))
 }
 
+/** Asterix, 14.01.2027: Der Handeintrag belegt die Fassung am Film, der Kinotermin sagt nicht mehr „Synchro offen“. */
+async function pruefeWiederauffuehrung(): Promise<void> {
+  console.log('Wiederaufführung:')
+  let termine: unknown = null
+  const kino = (tmdbId: number): FilmRoh => film({ tmdbId, jahr: 1967 + tmdbId, titleDe: `Klassiker ${tmdbId}`, titleOrig: `Classic ${tmdbId}`, kinoDe: ['2099-03-04'] })
+  schreibeDatei('data/animationsfilme.json', { a: kino(31), b: kino(33), c: kino(35) })
+  const quelle = '  sources:\n    - https://de.wikipedia.org/wiki/Erfunden\n'
+  schreibeDatei('data/erstausgabe-von-hand.yaml', `- anilistId: ${id(33)}\n  zeitraum: '1970'\n${quelle}- anilistId: -44\n  von: '1990-01-01'\n${quelle}- anilistId: 45\n  von: '1990-01-01'\n${quelle}${[37, 39].map((n) => `- anilistId: ${id(n)}\n  zeitraum: '1970'\n${quelle}`).join('')}`)
+  const aus = await mitAusgabe(() => (termine = schreibeAnimationsfilme([])))
+  pruefe('nur der belegte Film verliert „offen“', (termine as { titleId: number; sprache?: string }[]).map((r) => [r.titleId, r.sprache ?? null]), [[id(31), 'offen'], [id(33), null], [id(35), 'offen']])
+  pruefe('der Film trägt die Erstausgabe, die Nachbarn nicht', lies<Title[]>('public/data/animationsfilme.json').map((t) => [t.tmdbId, t.deErstausgabe ?? null]).sort((a, b) => Number(a[0]) - Number(b[0])), [
+    [31, null],
+    [33, { quelle: 'wikipedia', zeitraum: '1970', synchro: true, beleg: 'https://de.wikipedia.org/wiki/Erfunden' }],
+    [35, null],
+  ])
+  pruefe('gewarnt wird nur für die fehlenden Filme, nicht für Serie und Anime', /2 Film-Erstausgaben nicht gesetzt.*: -100000037, -100000039$/m.test(aus), true)
+  pruefe('die Serien sehen nur ihren Eintrag', setzeCartoonErstausgabe([]), { gesetzt: 0, uebersprungen: [-44] })
+}
+
 function pruefeRegel(): void {
   console.log('DD-62:')
   const bestand = { heute: HEUTE, titles: [], ohneSynchro: [] }
@@ -254,6 +276,7 @@ try {
   pruefeWege()
   pruefeTerminUndSeite()
   await pruefeSchreiber()
+  await pruefeWiederauffuehrung()
   pruefeRegel()
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

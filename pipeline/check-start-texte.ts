@@ -3,6 +3,7 @@
  * `import('…')` nachlädt, muss sie importieren (sonst zeigt die Ansicht rohe Schlüssel), und kein Schlüssel steht in beiden Tafeln.
  * „News“ und „Entdecken“ laden seit 27.12.2026 nur ihre eigene Tafel (`i18n-spaet-<name>.ts`): Dann muss sie jeden späten Schlüssel tragen, den eine Datei ihres
  * Pakets nennt, und niemand im Paket holt die ganze Tafel.
+ * Der Kalender ist ausgenommen: Er nennt nur frühe Texte (`check-kalender-paket.ts`), die Tafel wäre schwerer als er selbst.
  * Seit 25.12.2026 (N58) kommen auch die deutschen Schlagwort-Namen (3 KB gzip) erst mit ihnen.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
@@ -60,7 +61,7 @@ export function genannteSchluessel(text: string, spaete: ReadonlySet<string>): s
 }
 
 const quellen = new Map(dateien(SRC).map((p) => [p, readFileSync(p, 'utf8')] as const))
-const wurzeln = nachgeladeneWurzeln(quellen)
+const wurzeln = nachgeladeneWurzeln(quellen).filter((p) => !p.endsWith('KalenderBereich.tsx'))
 /* 7 seit 16.12.2026: der Patch-Notes-Dialog liegt statisch im Bündel, damit ein alter Tab ihn noch öffnet (PR 6983). */
 pruefe('es gibt nachgeladene Wurzeln', wurzeln.length >= 7, wurzeln.length)
 const tafelVon = (p: string) => TAFEL.exec(quellen.get(p) ?? '')?.[1]?.split('/').pop()
@@ -75,8 +76,8 @@ pruefe('kein Schlüssel steht in zwei späten Tafeln', spaet.size === [...jeTafe
   const lies = (p: string) => (existsSync(p) ? readFileSync(p, 'utf8') : undefined)
   const start = paketDateien(join(SRC, 'main.tsx'), lies)
   const imStart = [...start].filter((p) => genannteSchluessel(lies(p) ?? '', spaet).length > 0).map((p) => p.split(/[\\/]/).pop()).sort()
-  /* Beide zeigen den Text nur in Ansichten mit der ganzen Tafel (Panel, Filter). Käme eine Datei dazu, die auch neben „News“ steht, fehlte ihr Text dort. */
-  pruefe('im Start-Bündel nennen nur die Antwortregeln und die Zahl der Filterpille späte Texte', imStart.join() === 'antwort-regeln.ts,ui.tsx', imStart)
+  /* Sie zeigt den Text nur im Filterfeld, das die ganze Tafel mitbringt. Käme eine Datei dazu, die auch neben „News“ steht, fehlte ihr Text dort. */
+  pruefe('im Start-Bündel nennt nur die Zahl der Filterpille späte Texte', imStart.join() === 'ui.tsx', imStart)
   const schlank = wurzeln.filter((p) => tafelVon(p) && tafelVon(p) !== 'i18n-spaet.ts')
   pruefe('News, Entdecken und was beide nachladen, holen nur ihre eigene Tafel', schlank.map((p) => `${p.split(/[\\/]/).pop()} ${tafelVon(p)}`).join() === 'NewsView.tsx i18n-spaet-news.ts,EmpfehlungView.tsx i18n-spaet-entdecken.ts,Schritte.tsx i18n-spaet-entdecken.ts,news-spaet.tsx i18n-spaet-news.ts', schlank.map((p) => tafelVon(p)))
   for (const w of schlank) {
@@ -98,6 +99,13 @@ pruefe('kein Schlüssel steht in zwei späten Tafeln', spaet.size === [...jeTafe
   pruefe('Fall: Schlüssel in jeder Anführung und über den Anfang einer Vorlage', genannteSchluessel("t('a.b') + t(\"a.c\") + t(`news.art.${x}`) + t('fremd.wort')", s).join() === 'a.b,a.c,news.art.neu,news.art.disc', genannteSchluessel("t('a.b') + t(`news.art.${x}`)", s))
 }
 const frueh = readdirSync(LIB).filter((n) => /^i18n(-[a-z]+)?\.tsx?$/.test(n) && !/spaet|knoten|antwort|filter|herkunft|sprecher|tv|zeilen/.test(n)).flatMap((n) => schluessel(quellen.get(join(LIB, n)) ?? ''))
+{
+  /* `T` im Panel nimmt jeden String, der Typ fängt einen verlorenen Text dort nicht. */
+  const bekannt = new Set([...frueh, ...spaet])
+  const benannt = [...quellen].filter(([p]) => !/[\\/]i18n[^\\/]*$/.test(p)).flatMap(([p, t]) => [...t.matchAll(/'((?:antwort|detail|kostenlos)\.\w+)'/g)].map((m) => [m[1]!, p.replace(SRC, '')] as const))
+  const ohneText = benannt.filter(([k]) => !bekannt.has(k))
+  pruefe('jeder Text, den das Panel beim Namen nennt, steht in einer Tafel', benannt.length > 150 && ohneText.length === 0, [benannt.length, ohneText])
+}
 pruefe('die späten Texte sind nicht leer', spaet.size > 400, spaet.size)
 pruefe('kein Schlüssel steht in der frühen und der späten Tafel', frueh.every((k) => !spaet.has(k)), frueh.filter((k) => spaet.has(k)))
 pruefe('Fall: Wurzel ohne Import wird erkannt', nachgeladeneWurzeln(new Map([['/x/a.tsx', "x(() => import('./B.tsx'))"]])).join() === resolve('/x/B.tsx'))

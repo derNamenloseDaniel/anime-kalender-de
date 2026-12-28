@@ -279,7 +279,7 @@
     "name": "faellig: Nachweis in der Hauptzeile",
     "aenderungen": [
       {
-        "datei": "web/src/lib/i18n.tsx",
+        "datei": "web/src/lib/i18n-antwort.ts",
         "suche": "'antwort.faellig': 'Folge {n} seit {wann}'",
         "ersetze": "'antwort.faellig': 'Folge {n} seit {wann}, noch nicht gesehen'"
       }

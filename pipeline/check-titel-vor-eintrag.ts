@@ -6,7 +6,8 @@
  */
 import { EMPTY_FILTERS } from '../web/src/lib/filters.ts'
 import { schreiber, setzeTabTitelQuelle, type AppRoute, type Umgebung } from '../web/src/lib/router.ts'
-import { GRUNDTITEL, tabTitelFuerId } from '../web/src/components/detail/titelwechsel.ts'
+import { panelTitel } from '../web/src/components/detail/titelwechsel.ts'
+import { GRUNDTITEL, tabTitel, tabTitelFuerId } from '../web/src/lib/tab-titel.ts'
 import type { Title } from '../shared/types.ts'
 
 let verletzt = 0
@@ -89,6 +90,14 @@ const daten = { titleById: new Map([[16013, katalog]]), releasesByTitle: new Map
 const ist = tabTitelFuerId(daten as never, 16013)
 pruefe('Name steht im Tab-Titel', typeof ist === 'string' && ist.includes('Rayearth'), ist)
 pruefe('unbekannte Kennung: nichts', tabTitelFuerId(daten as never, 7) === undefined)
+{
+  /* Zwei Titel mit einem Weg, nur 900102 hat eine Veröffentlichung; die Liste von 900101 ist leer. */
+  const mitWeg = (id: number) => ({ id, titleDe: `Titel ${id}`, dubConfidence: 'very-high', streams: [{ platform: 'netflix', dub: true, dubRanges: [{ from: 1, to: 3, dub: true }] }] }) as unknown as Title
+  const zwei = { titleById: new Map([[900101, mitWeg(900101)], [900102, mitWeg(900102)]]), releasesByTitle: new Map([[900101, []], [900102, [{ slug: 'r', platform: 'netflix', releaseType: 'weekly', schedule: { firstEpisodeDate: '2026-11-01', episodeCount: 12 } }]]]) } as never
+  pruefe('„Termine“ nur, wo der Titel welche hat', tabTitelFuerId(zwei, 900101) === 'Titel 900101 auf Deutsch: Synchro und Streaming' && tabTitelFuerId(zwei, 900102) === 'Titel 900102 auf Deutsch: Synchro, Streaming und Termine', [tabTitelFuerId(zwei, 900101), tabTitelFuerId(zwei, 900102)])
+  const imPanel = (id: number) => { const p = panelTitel(zwei, id); return tabTitel(p.title!, p.mitTermin) }
+  pruefe('derselbe Name wie im Panel, obwohl dieses die Folgenbereiche dazurechnet', panelTitel(zwei, 900102).title !== mitWeg(900102) && [900101, 900102].every((id) => imPanel(id) === tabTitelFuerId(zwei, id)), [900101, 900102].map(imPanel))
+}
 
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : '\nTitel nach Eintrag: alle Zusicherungen halten.')
 process.exit(verletzt ? 1 : 0)

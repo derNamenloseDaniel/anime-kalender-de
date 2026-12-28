@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { bewerte, GRENZE, messe, startDateien, startSchriften, WARNLUFT } from './start-budget.mjs'
 
 // Je Gruppe drei Kandidaten, der geprüfte in der Mitte (Bundler legt mehrere Skripte, Vorab-Chunks und Stylesheets an).
+const KALENDER = '[["","woche","monat"],["/assets/Kalender-K.js","/assets/Werkzeug-W.js"]]'
 const html = (teil = '["meta","woche-kacheln"]') => `<html><head>
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/icons/apple.png" />
@@ -22,7 +23,7 @@ const html = (teil = '["meta","woche-kacheln"]') => `<html><head>
 <link rel="stylesheet" crossorigin href="/assets/index-F.css">
 <link rel="stylesheet" crossorigin href="/assets/index-G.css">
 <link rel="stylesheet" crossorigin href="/assets/index-H.css">
-<script>var voll = ["meta","titles-core"], teil = ${teil}, nimm = voll;</script></head></html>`
+<script>var voll = ["meta","titles-core"], teil = ${teil}, pakete = [[["saison"],["/assets/Saison-S.js"]],${KALENDER},[["news"],["/assets/News-N.js"]]], nimm = voll;</script></head></html>`
 
 const face = (datei) => `@font-face{font-family:F;src:url(/${datei}) format("woff2")}`
 // Schriften gibt es im Start nicht mehr (Schrift E): Stylesheets ohne woff2; die Fälle mit Schrift stehen unten.
@@ -48,6 +49,8 @@ const alle = {
   'assets/vendor-C.js': 2000,
   'assets/vendor-D.js': 2500,
   'assets/vendor-E.js': 3000,
+  'assets/Kalender-K.js': 1200,
+  'assets/Werkzeug-W.js': 800,
   'assets/index-F.css': 3000,
   'assets/index-G.css': 3500,
   'assets/index-H.css': 4000,
@@ -56,14 +59,20 @@ const alle = {
 
   'data/titles-core.json': 400000, // volle Ansicht, nicht Teil des Wochenstarts
   'assets/Dialog-D.js': 400000, // dynamisch geladen
+  'assets/News-N.js': 400000, // Paket eines anderen Reiters
+  'assets/Saison-S.js': 400000,
 }
 const lauf = (dist, cwd) => spawnSync(process.execPath, [join(import.meta.dirname, 'start-budget.mjs'), ...(cwd ? [] : [dist])], { encoding: 'utf8', cwd })
 const aufraeumen = (dist) => rmSync(join(dist, '..'), { recursive: true, force: true })
-const IMMER = ['index.html', 'assets/index-A.js', 'assets/index-B.js', 'assets/vendor-C.js', 'assets/vendor-D.js', 'assets/vendor-E.js', 'assets/index-F.css', 'assets/index-G.css', 'assets/index-H.css', 'data/meta.json', 'data/woche-kacheln.json']
+const IMMER = ['index.html', 'assets/index-A.js', 'assets/index-B.js', 'assets/vendor-C.js', 'assets/vendor-D.js', 'assets/vendor-E.js', 'assets/Kalender-K.js', 'assets/Werkzeug-W.js', 'assets/index-F.css', 'assets/index-G.css', 'assets/index-H.css', 'data/meta.json', 'data/woche-kacheln.json']
 
 // Dateiauswahl: alle Skripte, alle Vorab-Chunks, alle Stylesheets, Wochendaten, index.html — Icons, Manifest, Feed, Canonical nicht.
 const start = startDateien(html())
 assert.deepEqual(start.dateien, IMMER)
+// Ohne eigenes Paket (Bau vor dem 27.12.2026, Basis eines PR) steckt der Kalender im Bündel: dieselbe Liste ohne seine Dateien.
+const OHNE_KALENDER = IMMER.filter((d) => !/Kalender|Werkzeug/.test(d))
+assert.deepEqual(startDateien(html().replace(`${KALENDER},`, '')).dateien, OHNE_KALENDER)
+assert.deepEqual(startDateien(html().replace(/ pakete = .*\]\], nimm/, ' nimm')).dateien, OHNE_KALENDER)
 assert.match(startDateien('<html></html>').fehler, /Einstiegsskript/)
 assert.match(startDateien(html().replace(/<link rel="stylesheet"[^>]*>/g, '')).fehler, /Stylesheet/)
 assert.match(startDateien(html().replace(/teil = \[[^\]]*\]/, '')).fehler, /Vorlade-Skript/)
@@ -118,10 +127,10 @@ aufraeumen(dist)
 dist = kulisse(alle)
 const { zeilen: gemessen } = messe(dist, start.dateien)
 const codeBytes = gemessen.reduce((s, z) => s + z.bytes, 0)
-assert.ok(codeBytes > 30000 && codeBytes < 31000, `Code und Daten ${codeBytes}`)
+assert.ok(codeBytes > 32000 && codeBytes < 33000, `Code und Daten ${codeBytes}`)
 let r = lauf(dist)
 assert.equal(r.status, 0)
-assert.match(r.stdout, /^start-budget: 29\.\d KB gzip von 190[.]0 KB, 16\d\.\d KB Luft \(Code und Daten 29\.\d KB\)$/m)
+assert.match(r.stdout, /^start-budget: 31\.\d KB gzip von 190[.]0 KB, 158\.\d KB Luft \(Code und Daten 31\.\d KB\)$/m)
 // Grenzwert: genau die Summe besteht, ein Byte weniger nicht.
 const summe = codeBytes
 assert.equal(bewerte(dist, summe).code, 0)
@@ -140,7 +149,7 @@ assert.doesNotMatch(knapp.text, /::warning::/)
 // Ohne Argument misst der Lauf `dist` im aktuellen Ordner.
 r = lauf(dist, join(dist, '..'))
 assert.equal(r.status, 0)
-assert.match(r.stdout, /^start-budget: 29\.\d KB gzip von 190[.]0 KB/m)
+assert.match(r.stdout, /^start-budget: 31\.\d KB gzip von 190[.]0 KB/m)
 aufraeumen(dist)
 
 // Über der Grenze: Exit 1, Aufschlüsselung mit jeder Startdatei auf eigener Zeile.

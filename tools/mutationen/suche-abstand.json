@@ -1,9 +1,9 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-search.ts"]},
-  {"name":"web/src/lib/search.ts:346 bigramme: Doppelte bleiben","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":346,"suche":"if (!raus.includes(paar)) raus.push(paar)","ersetze":"raus.push(paar)"}],"tests":["npx tsx pipeline/check-search.ts"]},
-  {"name":"web/src/lib/search.ts:343 bigramme: Liste wird nicht geleert","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":343,"suche":"raus.length = 0","ersetze":"raus.length = raus.length"}],"tests":["npx tsx pipeline/check-search.ts"]},
-  {"name":"web/src/lib/search.ts:383 abstand: Einfügen kostet nichts","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":383,"suche":"Math.min(links + 1,","ersetze":"Math.min(links,"}],"tests":["npx tsx pipeline/check-search.ts"]},
-  {"name":"web/src/lib/search.ts:383 abstand: Löschen kostet nichts","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":383,"suche":"oben + 1,","ersetze":"oben,"}],"tests":["npx tsx pipeline/check-search.ts"]},
-  {"name":"web/src/lib/search.ts:383 abstand: Tausch kostet immer","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":383,"suche":"(zeichen === b.charCodeAt(j - 1) ? 0 : 1)","ersetze":"1"}],"tests":["npx tsx pipeline/check-search.ts"]},
-  {"name":"web/src/lib/search.ts:385 abstand: schräger Wert bleibt stehen","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":385,"suche":"schraeg = oben","ersetze":"schraeg = schraeg"}],"tests":["npx tsx pipeline/check-search.ts"]}
+  {"name":"web/src/lib/search.ts:300 bigramme: Doppelte bleiben","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":300,"suche":"if (!raus.includes(paar)) raus.push(paar)","ersetze":"raus.push(paar)"}],"tests":["npx tsx pipeline/check-search.ts"]},
+  {"name":"web/src/lib/search.ts:297 bigramme: Liste wird nicht geleert","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":297,"suche":"raus.length = 0","ersetze":"raus.length = raus.length"}],"tests":["npx tsx pipeline/check-search.ts"]},
+  {"name":"web/src/lib/search.ts:337 abstand: Einfügen kostet nichts","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":337,"suche":"Math.min(links + 1,","ersetze":"Math.min(links,"}],"tests":["npx tsx pipeline/check-search.ts"]},
+  {"name":"web/src/lib/search.ts:337 abstand: Löschen kostet nichts","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":337,"suche":"oben + 1,","ersetze":"oben,"}],"tests":["npx tsx pipeline/check-search.ts"]},
+  {"name":"web/src/lib/search.ts:337 abstand: Tausch kostet immer","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":337,"suche":"(zeichen === b.charCodeAt(j - 1) ? 0 : 1)","ersetze":"1"}],"tests":["npx tsx pipeline/check-search.ts"]},
+  {"name":"web/src/lib/search.ts:339 abstand: schräger Wert bleibt stehen","aenderungen":[{"datei":"web/src/lib/search.ts","zeile":339,"suche":"schraeg = oben","ersetze":"schraeg = schraeg"}],"tests":["npx tsx pipeline/check-search.ts"]}
 ]

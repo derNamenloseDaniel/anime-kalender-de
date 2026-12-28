@@ -2754,7 +2754,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       am 25.08.2026, und auch `typeof` hilft nicht — darum der `try`.
     */
     try {
-      knopf.style.display = 'none'
+      globalThis.akPrimeKnopfAus(knopf, 'falsche-staffel')
     } catch {
       /* Der Knopf existiert noch nicht; er wird beim Aufbau ohnehin gezeichnet. */
     }
@@ -5910,7 +5910,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       `amazon-uebersicht.test.cjs` zaehlt sie deshalb.
     */
     if (imPlayer() || !seiteGehtUnsAn()) {
-      knopf.style.display = 'none'
+      globalThis.akPrimeKnopfAus(knopf, 'kein-prime')
       uebersichtKnopf.style.display = 'none'
       document.querySelector('.ak-amazon-suchhinweis')?.remove()
       schutzflaecheZeigen(false)
@@ -6686,7 +6686,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       sessionStorage.removeItem(PRIME_LAUF)
       sessionStorage.setItem(
         PRIME_LAUF_ENDE,
-        JSON.stringify({ grund, uebersprungen: globalThis.akPrimeEndeZeilen(lauf, grund, liste, fertig), erledigt: lauf.fertig.length, seiten: lauf.seiten, spur: lauf.spur }),
+        JSON.stringify({ grund, uebersprungen: globalThis.akPrimeEndeZeilen(lauf, grund, liste, fertig), erledigt: lauf.fertig.length, seiten: lauf.seiten, ohne: lauf.ohne, spur: lauf.spur }),
       )
     } catch {
       /* Ohne Speicher endet er trotzdem — der Takt findet keinen Lauf mehr. */
@@ -6858,7 +6858,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       .filter((s) => s?.kennung)
       .map((s) => ({ kennung: String(s.kennung), nummer: s.nummer ?? null, name: s.name ?? null, link: s.link ?? null, gewaehlt: Boolean(s.gewaehlt) }))
     window.parent.postMessage(
-      { marke: 'ak-prime-frame', ok, grund, gesendet, hier: String(asin() ?? ''), staffeln, abschnitte: ok ? null : globalThis.akPrimeAbschnittSpur(gesehen?.abschnitte), limit: globalThis.AK_TAGESLIMIT?.rest() ?? null, tagebuch: ok ? undefined : frameZustand.tagebuch },
+      { marke: 'ak-prime-frame', ok, grund, gesendet, hier: String(asin() ?? ''), staffeln, abschnitte: ok ? null : globalThis.akPrimeAbschnittSpur(gesehen?.abschnitte), limit: globalThis.AK_TAGESLIMIT?.rest() ?? null, tagebuch: ok ? undefined : frameZustand.tagebuch, ohne: gesendet ? undefined : globalThis.akPrimeOhneKnopf?.(knopf, () => ({ seiteGemeldet: !seiteOffen(), listenId, haken: Object.keys(erledigt[listenId]?.staffeln ?? {}), ziel: location.pathname })) },
       location.origin,
     )
   }

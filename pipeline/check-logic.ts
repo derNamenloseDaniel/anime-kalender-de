@@ -133,6 +133,7 @@ import { newsRss } from './lib/news-rss.ts'
 import {
   type Fundstelle,
   type FundstelleArt,
+  ladeSuchVarianten,
   schluesselVergleich,
   sucheMitFundstellen,
   sucheZweistufig,
@@ -237,6 +238,9 @@ import { deutscheFolgenTage, loeseGeteilteWegeVonWiderlegten, sammleWiderlegunge
 import { istUnplausibel } from './lib/justwatch-plausibel.ts'
 import { kennungAusPfad, kennungMitAdressgedaechtnis } from './lib/cr-kennung-gedaechtnis.ts'
 import { baldImTv, namensKern, sendungenAusSeite, titelZuordnen, tvDeSendungen } from './fetch-tv-programm.ts'
+
+/* Tippfehler, Kürzel und Zusatzwörter der Suche liegen in einem Nachlade-Paket. */
+await ladeSuchVarianten()
 
 const verletzt: string[] = []
 function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {

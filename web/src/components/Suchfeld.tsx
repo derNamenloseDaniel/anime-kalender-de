@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Ref } from 'react'
-import { SUCHFELD_ARTEN } from '../lib/search.ts'
+import { ladeSuchVarianten, SUCHFELD_ARTEN } from '../lib/search.ts'
 import { translate } from '../lib/i18n.tsx'
 import { Fragezeichen, Tooltip } from './ui.tsx'
 
@@ -67,6 +67,8 @@ export function Suchfeld({
         type="search"
         value={getippt}
         onChange={(e) => setGetippt(e.target.value)}
+        /* Beim Antippen des Feldes, damit das Paket vor dem ersten Ergebnis da ist. */
+        onFocus={ladeSuchVarianten}
         placeholder={platzhalter}
         aria-label={platzhalter}
         className={`${className} [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none`}

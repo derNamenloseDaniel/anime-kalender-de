@@ -3,7 +3,7 @@
 import { CoverStreifen } from './cover-streifen.tsx'
 import type { PlatformId, ReleaseStatus, Title } from '@shared/types.ts'
 import { useLang, type Translate } from '../lib/i18n.tsx'
-import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
+import { KachelName } from './NameMitStaffel.tsx'
 import { FskBadge, Tooltip, FavoriteStar, HideEye, ShareIcon, StatusBadge, PlatformBadge } from './ui.tsx'
 import { KachelBild } from './kachel-bild.tsx'
 import { titelSynchroAngekuendigt } from '@shared/ankuendigung.ts'
@@ -27,8 +27,8 @@ export function KartenText({ main, t, keinDub, favorite, statusZeigen, status, s
   return (
     <>
       <span className="flex items-start gap-0.5">
-        <span className="line-clamp-2 text-[13px] font-medium leading-snug text-ak-text" {...kuerzungsHinweis(anzeigeName(main))}>
-          <TrefferName text={anzeigeName(main)} schluessel={String(main.id)} />
+        <span className="min-w-0 text-[13px] font-medium leading-snug text-ak-text">
+          <KachelName name={anzeigeName(main)} zeige={(text) => <TrefferName text={text} schluessel={String(main.id)} />} />
         </span>
         <FundstellenZeichen text={anzeigeName(main)} schluessel={String(main.id)} />
       </span>
@@ -108,7 +108,7 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
         favorite={favorite}
         onToggleFavorite={() => onToggleFavorite(main.id)}
         onToggleHidden={() => onToggleHidden(main.id)}
-        onShare={() => share(teilbar, main.titleDe ?? main.titleEn ?? main.titleRomaji ?? '')}
+        onShare={() => share(teilbar, anzeigeName(main))}
         copied={copiedSlug === teilbar}
       />
       {grouped && members.length > 1 && (

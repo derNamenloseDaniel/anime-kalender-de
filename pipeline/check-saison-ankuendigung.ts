@@ -26,7 +26,8 @@ import { baueSaisonDateien } from './bau/saison-datei.ts'
 import { releasesNachTitel } from './bau/saison-deutsch.ts'
 import { fortsetzungsName, stammNamen } from './bau/saison-namen.ts'
 ignoriereCss()
-const { NameMitStaffel, zeilenName } = await import('../web/src/components/SaisonKarte.tsx')
+const { zeilenName } = await import('../web/src/components/SaisonKarte.tsx')
+const { NameMitStaffel } = await import('../web/src/components/NameMitStaffel.tsx')
 
 let verletzt = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {

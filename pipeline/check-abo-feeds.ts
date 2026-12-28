@@ -48,7 +48,7 @@ pruefe('jede Plattform hat eine gültige Datei, auch ohne Termin', fehlend.lengt
 pruefe('die Liste umfasst jede bekannte Plattform', Object.keys(PLATFORMS).filter((p) => p !== 'unbekannt').sort().join() === [...DAUERHAFT].sort().join(), Object.keys(PLATFORMS))
 pruefe('„unbekannt“ bekommt ohne Angebot keine Datei', !existsSync(join(feeds, 'platform-unbekannt.ics')))
 const leer = lies(feeds, 'platform-aniverse.ics')
-pruefe('leerer Feed: Name bleibt, kein Termin, eine Zeitzone', leer.includes('X-WR-CALNAME:Anime-Kalender DE – aniverse\r\n') && zeilen(leer, 'BEGIN:VEVENT') === 0 && zeilen(leer, 'BEGIN:VTIMEZONE') === 1 && leer.includes('TZID:Europe/Berlin\r\n'), leer)
+pruefe('leerer Feed: Name bleibt, kein Termin, eine Zeitzone', leer.includes('X-WR-CALNAME:Anime-Kalender DE – Aniverse\r\n') && zeilen(leer, 'BEGIN:VEVENT') === 0 && zeilen(leer, 'BEGIN:VTIMEZONE') === 1 && leer.includes('TZID:Europe/Berlin\r\n'), leer)
 pruefe('Zeitzone nennt Sommer- und Winterzeit', zeilen(leer, 'BEGIN:DAYLIGHT') === 1 && zeilen(leer, 'BEGIN:STANDARD') === 1 && leer.includes('TZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200') && leer.includes('TZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100'))
 const cr = lies(feeds, 'platform-crunchyroll.ics')
 const flach = cr.replaceAll('\r\n ', '')
@@ -68,7 +68,7 @@ pruefe('buildIcs: nur der Abo-Kalender ohne Termine trägt die Zeitzone', guelti
 /* Seitenbau: Daten aus einem früheren Bau kennen die leeren Feeds nicht; die ausgelieferten Daten bekommen sie trotzdem. */
 const { ergaenzeFeeds, feedPlattformen, plattformFeed, plattformKalender } = await import('./lib/abo-feeds.ts')
 pruefe('die Liste nennt Angebotenes einmal und dazu', feedPlattformen(['netflix', 'unbekannt']).join() === [...feedPlattformen([]), 'unbekannt'].join() && feedPlattformen([]).length === 15, feedPlattformen(['netflix', 'unbekannt']))
-pruefe('Dateiname und Kalendername', plattformFeed('tv') === 'platform-tv.ics' && plattformKalender('tv') === 'Anime-Kalender DE – tv')
+pruefe('Dateiname bleibt die Kennung, der Kalender trägt den Anzeigenamen', plattformFeed('primevideo') === 'platform-primevideo.ics' && plattformKalender('primevideo') === 'Anime-Kalender DE – Prime Video', [plattformFeed('primevideo'), plattformKalender('primevideo')])
 pruefe('ohne Feed-Ordner und meta.json: alle bekannten entstehen', ergaenzeFeeds(join(wurzel, 'leer')) === 15)
 const daten = join(wurzel, 'daten')
 const imDist = join(daten, 'feeds')
@@ -77,7 +77,7 @@ writeFileSync(join(daten, 'meta.json'), JSON.stringify({ platforms: ['netflix', 
 writeFileSync(join(imDist, 'platform-netflix.ics'), 'vorhanden')
 const neu = ergaenzeFeeds(daten)
 pruefe('fehlende Feeds entstehen, auch der angebotene', [...DAUERHAFT.filter((p) => p !== 'netflix'), 'unbekannt'].every((p) => gueltig(lies(imDist, `platform-${p}.ics`))))
-pruefe('die neue Datei heißt wie im Datenbau', lies(imDist, 'platform-aniverse.ics').includes('X-WR-CALNAME:Anime-Kalender DE – aniverse\r\n'))
+pruefe('die neue Datei heißt wie im Datenbau', lies(imDist, 'platform-aniverse.ics').includes('X-WR-CALNAME:Anime-Kalender DE – Aniverse\r\n'))
 pruefe('vorhandene Datei bleibt unberührt', lies(imDist, 'platform-netflix.ics') === 'vorhanden')
 pruefe('meldet genau die 15 neuen', neu === 15, neu)
 

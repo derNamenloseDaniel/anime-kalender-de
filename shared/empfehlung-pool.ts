@@ -1,4 +1,4 @@
-import { anzeigeName, ausstrahlungsZeit, hauptstaffeln, nachJahrUndId, staffelStaende } from './titles.ts'
+import { anzeigeName, grundName, ausstrahlungsZeit, hauptstaffeln, nachJahrUndId, staffelStaende } from './titles.ts'
 import type { FranchiseMember, Franchises } from './franchise-typ.ts'
 import type { Title } from './types.ts'
 
@@ -69,7 +69,7 @@ export function ersterTeil(teile: FranchiseMember[]): FranchiseMember | undefine
 
 /** Staffelnummer des Einstiegs, wie das Panel sie zählt; leer bei Einzelstaffel, Film oder Beiwerk. */
 function staffelNummer(einstieg: Title, teile: FranchiseMember[], kopf: Title | undefined): number | undefined {
-  const name = anzeigeName(kopf ?? einstieg)
+  const name = grundName(kopf ?? einstieg)
   return staffelStaende(hauptstaffeln(teile), name).get(einstieg.id)?.staffel
 }
 

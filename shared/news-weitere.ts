@@ -8,7 +8,7 @@ export function weitereAusNews(eintraege: NewsEintrag[]): { id: number; name: st
       .filter((m) => m.art === 'neu' && m.weiterer && m.platform)
       .map((m) => ({
         id: m.teilId ?? e.titelId,
-        name: m.teil ? `${e.titel} – ${m.teil}` : e.titel,
+        name: !m.teil ? e.titel : m.teil.startsWith(`${e.titel} (`) ? m.teil : `${e.titel} – ${m.teil}`,
         anbieter: anbieterName(m.platform as PlatformId),
         am: e.am.slice(0, 10),
       })),

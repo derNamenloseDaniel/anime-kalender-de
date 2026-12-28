@@ -1,10 +1,9 @@
 import { PLATFORMS } from '@shared/types.ts'
 import { anzeigeName } from '@shared/titles.ts'
-import { staffelZusatz } from '@shared/staffel-zusatz.ts'
+import { NameMitStaffel } from './NameMitStaffel.tsx'
 import { todayIso } from '@shared/time.ts'
 import { ANILIST_COVER_BASIS } from '@shared/mappings.ts'
 import { type Dataset } from '../lib/data.ts'
-import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
 import { coverBild } from '../lib/cover.ts'
 import { useLang, type TranslationKey } from '../lib/i18n.tsx'
 import { anbieterChips, type SaisonZeile, type Stufe } from '../lib/saison.ts'
@@ -23,17 +22,6 @@ const STUFE_FARBE: Record<Stufe, string> = {
 
 /** Der Name einer Zeile, im Ausblick auch der eines Titels hinter dem Schalter („Season 2“ heißt überall „Staffel 2“). */
 export const zeilenName = (z: SaisonZeile): string => anzeigeName(z.titel ?? z.katalog!)
-
-/** Der Name auf höchstens zwei Zeilen; die Staffel wird nie gekürzt und steht daneben, wo Platz ist, sonst darunter. */
-export function NameMitStaffel({ name }: { name: string }) {
-  const { kopf, zusatz } = staffelZusatz(name)
-  return (
-    <span className="flex min-w-0 flex-wrap gap-x-1">
-      <span className="line-clamp-2 min-w-0" {...kuerzungsHinweis(name)}>{kopf}</span>
-      {zusatz && <span className="shrink-0">{zusatz}</span>}
-    </span>
-  )
-}
 
 export function SaisonKarte({ z, data, favorit, oeffne, ausblick }: { z: SaisonZeile; data: Dataset; favorit: boolean; oeffne: (id: number) => void; ausblick?: boolean }) {
   const { t } = useLang()

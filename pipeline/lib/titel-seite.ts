@@ -34,7 +34,7 @@ export function esc(value: string): string {
 }
 
 export function titelName(t: Title): string {
-  return t.titleDe ?? t.titleEn ?? t.titleRomaji ?? t.slug
+  return (t.titleDe ?? t.titleEn ?? t.titleRomaji ?? t.slug) + (t.namensZusatz ?? '')
 }
 
 /** Die erste Aussage der Beschreibung. Bei Cartoons ist die deutsche Fassung nicht belegt (`dubConfidence: low`): Dort steht nur, wo sie läuft. */
@@ -159,3 +159,6 @@ export function titelInhalt(t: Title, synopsis: SynopsenText | undefined, eigene
       <p><a href="${esc(SITE + titelAdresse(t.id, t.slug))}" style="color:#7dd3fc;">Im Kalender ansehen</a></p>
     </article>`
 }
+
+/** Die Releases so benannt, wie der Kalender sie zeigt: für die vorgerenderten Seiten, die `name` lesen. */
+export const wieImKalender = (releases: Release[]): Release[] => releases.map((r) => (r.anzeige ? { ...r, name: r.anzeige } : r))

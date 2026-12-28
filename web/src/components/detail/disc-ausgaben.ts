@@ -1,5 +1,5 @@
 import type { DiscAusgabe, Release } from '@shared/types.ts'
-import { anzeigeName } from '@shared/titles.ts'
+import { grundName } from '@shared/titles.ts'
 import { kurzeAusgabe } from './disc-ausgabe.ts'
 
 /*
@@ -140,8 +140,8 @@ function mitTerminen(liste: Ausgabe[], releases: Release[], titel: string): Ausg
 }
 
 /** Alle Ausgaben eines Titels, älteste zuerst; ohne Datum ans Ende. */
-export function discAusgabenVon(discAusgaben: DiscAusgabe[], discReleases: Release[], title: Parameters<typeof anzeigeName>[0]): Ausgabe[] {
-  return mitTerminen(ausgabenVonAniSearch(discAusgaben), discReleases, anzeigeName(title)).sort(
+export function discAusgabenVon(discAusgaben: DiscAusgabe[], discReleases: Release[], title: Parameters<typeof grundName>[0]): Ausgabe[] {
+  return mitTerminen(ausgabenVonAniSearch(discAusgaben), discReleases, grundName(title)).sort(
     (a, b) => (a.datum || '9999').localeCompare(b.datum || '9999') || a.name.localeCompare(b.name),
   )
 }

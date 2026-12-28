@@ -1,5 +1,5 @@
 import type { Release, Title } from '../../shared/types.ts'
-import { anzeigeName } from '../../shared/titles.ts'
+import { grundName } from '../../shared/titles.ts'
 import { primeVideoSearchUrl } from '../../shared/plattform-suche.ts'
 import { istKeineTitelseite } from './11-7-wege-aus-terminen.ts'
 import { adresseDesWegs } from './13-1-termin-adressen.ts'
@@ -18,7 +18,7 @@ export function offeneTerminSuchen(releases: Release[], titles: Title[]): Offene
     if (r.platformUrl && !istKeineTitelseite(r.platformUrl)) continue
     const titel = titelNachId.get(r.titleId)
     if (!titel || je.has(r.titleId)) continue
-    const name = anzeigeName(titel)
+    const name = grundName(titel)
     je.set(r.titleId, { id: r.titleId, titel: name, plattform: 'primevideo', url: r.platformUrl ?? primeVideoSearchUrl(name), termin: true })
   }
   return [...je.values()]

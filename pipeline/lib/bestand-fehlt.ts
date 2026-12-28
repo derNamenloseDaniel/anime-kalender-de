@@ -54,7 +54,8 @@ export function ausHead<T>(wurzel: string, datei: 'titles' | 'releases'): T[] {
   try {
     const text = execFileSync('git', ['show', `HEAD:public/data/${datei}.json`], { cwd: wurzel, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 60000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] })
     return JSON.parse(text) as T[]
-  } catch {
+  } catch (fehler) {
+    console.warn(`[historie] ${datei}.json aus HEAD nicht lesbar, Verschwundenes daraus wird nicht genannt: ${String(fehler).split('\n')[0]}`)
     return []
   }
 }

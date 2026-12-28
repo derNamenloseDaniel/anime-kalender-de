@@ -115,7 +115,12 @@ bau([auto])
 pruefe('Ein Auto-Termin (Kennung „auto-…“) wird nicht als Handtermin behandelt', auto.folgenBelegt === undefined && Object.keys(auto.schedule.observed ?? {}).length === 0, auto.schedule)
 const eigene = handtermin({ observed: { 1: '2026-11-05' } })
 bau([eigene])
-pruefe('Handtermin mit eigener Beobachtung bleibt, wie er ist', JSON.stringify(eigene.schedule.observed) === JSON.stringify({ 1: '2026-11-05' }) && eigene.folgenBelegt === undefined, eigene.schedule)
+pruefe(
+  'Handtermin mit eigener Beobachtung bekommt nur die übrigen Folgen und die Uhrzeit, die vom Plan abweicht',
+  JSON.stringify([eigene.schedule.observed, eigene.schedule.zeiten]) ===
+    JSON.stringify([{ 1: '2026-11-05', 2: '2026-11-06', 3: '2026-11-09', 4: '2026-11-10', 5: '2026-11-11', 6: '2026-11-12' }, { 2: '18:20' }]) && eigene.folgenBelegt === undefined,
+  eigene.schedule,
+)
 const spaet = handtermin({ firstEpisodeDate: '2026-11-09' })
 bau([spaet])
 pruefe('Sichtungen vor dem Start des Handtermins zählen nicht', Object.keys(spaet.schedule.observed ?? {}).join() === '3,4,5,6', spaet.schedule.observed)

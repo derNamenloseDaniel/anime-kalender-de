@@ -47,6 +47,10 @@ const teileVon = (teilTitel: string): (string | undefined)[] =>
 pruefe('baueNews: Teil „Reihe Teil: Untertitel“ bleibt voll', teileVon('Reihe Teil: Untertitel').includes('Reihe Teil: Untertitel'), teileVon('Reihe Teil: Untertitel'))
 pruefe('baueNews: Teil „Reihe: Staffel 2“ ohne weiteren Doppelpunkt wird gekürzt', teileVon('Reihe: Staffel 2').includes('Staffel 2'), teileVon('Reihe: Staffel 2'))
 
+pruefe('baueNews: Teil „Reihe?“ trägt kein Schild (nie „?“)', teileVon('Reihe?').length === 0, teileVon('Reihe?'))
+pruefe('baueNews: Teil „Reihe 2“ behält seine Zahl', teileVon('Reihe 2').join() === '2', teileVon('Reihe 2'))
+pruefe('baueNews: Teil „Reihe Ω?“ behält Buchstaben und Zeichen', teileVon('Reihe Ω?').join() === 'Ω?', teileVon('Reihe Ω?'))
+
 const rss = newsRss(
   [{ am: '2026-11-20', titelId: 527, titel: 'Pokémon', slug: 'p', meldungen: [{ art: 'neu', platform: 'rtlplus', teil: 'Pokémon Horizonte: Die Serie', teilId: 158871 }] }] as unknown as Parameters<typeof newsRss>[0],
   'https://anime-kalender.de/',

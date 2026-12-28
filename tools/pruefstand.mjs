@@ -58,7 +58,7 @@ function faelligSeit(wert) {
 }
 
 /** Ein Ziel der Prüfliste; die Warnung bei unklaren Staffeln reist mit (Statusanzeige, Erweiterung). */
-function zielVon(url, wert, staffeln, seit) {
+function zielVon(url, wert, staffeln, seit, film) {
   return {
     url,
     titel: wert?.titel ?? null,
@@ -68,6 +68,7 @@ function zielVon(url, wert, staffeln, seit) {
     /* Der Grund einer Wiedervorlage reist mit: kennt das Paket der Erweiterung den Eintrag noch nicht, stand er ohne Grund da (07.12.2026). */
     ...(wert?.erneut ? { erneut: wert.erneut } : {}),
     ...(staffeln.length ? { staffeln } : {}),
+    ...(film === undefined ? {} : { film }),
   }
 }
 
@@ -144,6 +145,8 @@ const ANBIETER = [
       liegt. Nur das **Ziel des Klicks** wird auf die Titelseite gezogen.
     */
     ziel: (schluessel) => `https://www.netflix.com/title/${schluessel}`,
+    /* Ein Film hat keine Folgenliste; ohne die Angabe wartete der Durchgang bei Titeln, die nur der Stand kennt, 20 s darauf (28.12.2026). */
+    film: (wert) => wert.staffeln.length === 1 && Boolean(wert.staffeln[0].film),
     /* Dieselbe Regel wie in `extension-offene-liste.mjs`. */
     /*
       **`/watch/` ist eine Kennung, keine Lücke.**
@@ -224,7 +227,7 @@ function zieleVon(a, liste) {
         NETFLIX_ZAEHLUNG.has(wert?.laut)
           ? [...new Set((wert.staffeln ?? []).filter((st) => st.offen && !st.film).map((st) => Number(st.nr)))].filter(Number.isFinite)
           : []
-      return zielVon(a.ziel(schluessel, wert), wert, staffeln, (a.seit ?? faelligSeit)(wert))
+      return zielVon(a.ziel(schluessel, wert), wert, staffeln, (a.seit ?? faelligSeit)(wert), a.film?.(wert))
     })
     .filter((z) => z.url), a.kennung)
 }

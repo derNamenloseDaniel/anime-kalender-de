@@ -534,6 +534,8 @@ function teilName(teil: Title, kopfName: string): string {
   const rest = voll.toLowerCase().startsWith(kopfName.toLowerCase())
     ? voll.slice(kopfName.length).replace(/^[\s:–—-]+/, '').trim()
     : voll
+  /* „Kaguya-sama: Love Is War?“ unterscheidet sich vom Kopf nur im Fragezeichen: „?“ ist kein Teilname, das Schild entfällt (`teilFelder`). */
+  if (rest && !/[\p{L}\p{N}]/u.test(rest)) return kopfName
   /* Trägt der Rest selbst einen Doppelpunkt („Horizonte: Die Serie“), bleibt der volle Name: „Pokémon: Horizonte: Die Serie“ wäre ein falscher Titel. */
   return rest && !rest.includes(': ') ? rest : voll
 }

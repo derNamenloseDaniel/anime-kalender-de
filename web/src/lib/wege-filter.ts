@@ -3,6 +3,7 @@ import { releaseStatus, titleStatus } from '@shared/logic.ts'
 import { erstausgabeIstDiscWeg } from '@shared/verlag-anbieter.ts'
 import { istStreaming } from '@shared/zweitanbieter.ts'
 import type { FilterState, ModusFeld } from './filters.ts'
+import { jahrzehnt } from './jahr-filter.ts'
 
 /**
  * **Weg-Filter: Die Einheit der Entscheidung ist der Weg, nicht der Titel** (Daniel, 22.11.2026: „⊘ Disc" warf
@@ -78,36 +79,36 @@ export function trifftAusschluss(w: Weg, x: FilterState['excluded']): boolean {
 export const bestehendeWege = (wege: Weg[], x: FilterState['excluded']): Weg[] =>
   wege.filter((w) => !trifftAusschluss(w, x))
 
-const jahreVon = (t: Title, releases: Release[]) => (releases.length ? releases.map((r) => r.year) : t.jpYear ? [t.jpYear] : [])
+/**
+ * Trägt der Weg das Jahr? Ohne Termin tragen alle Wege das Jahr des Werks, mit Termin nur die Termine das ihre (`wegeVon`).
+ * Ein Jahrzehnt fragt nach dem Alter des Werks, nicht nach dem Termin: Dragon Ball Z kommt 2027 auf Disc und stammt von 1989.
+ */
+const hatJahr = (t: Title) => (w: Weg, y: number) => w.jahr === y || jahrzehnt(t.jpYear) === y
 
 /** Ausschluss: Ein Titel bleibt, wenn er keinen Weg hat oder mindestens einen, den kein Ausschluss trifft (Regel R3, docs/konzept/filter/umsetzungsplan.md). */
 function passtAusschluss(t: Title, releases: Release[], wege: Weg[], f: FilterState, heute: string): boolean {
   const x = f.excluded
   /* „Film ausschließen" heißt das Werk, nicht nur den Termin (Daniel, 03.09.2026). */
   if (t.format === 'MOVIE' && x.releaseTypes.includes('movie')) return false
-  if (x.years.some((y) => jahreVon(t, releases).includes(y))) return false
+  if (x.years.some((y) => wege.some((w) => hatJahr(t)(w, y)))) return false
   if (x.statuses.includes(titleStatus(releases, heute, t))) return false
   const wegDim = x.platforms.length || x.providers.length || x.releaseTypes.length
   return !wegDim || wege.length === 0 || wege.some((w) => !trifftAusschluss(w, x))
 }
 
-interface Dimension {
-  werte: readonly unknown[]
-  hat: (w: Weg, v: never) => boolean
-  modus: 'und' | 'oder'
-}
+type Dimension = [werte: readonly unknown[], hat: (w: Weg, v: never) => boolean, modus: 'und' | 'oder']
 
 /** Die gewählten Weg-Dimensionen des Einschlusses (Anbieter bleiben Titel-Eigenschaft: Kauflinks sind kein Weg). */
 function dimensionen(t: Title, f: FilterState, modus: ModusVon): Dimension[] {
   const film = t.format === 'MOVIE'
-  const alle: [readonly unknown[], Dimension['hat'], 'und' | 'oder'][] = [
+  const alle: Dimension[] = [
     [f.platforms, hatPlattform, modus('platforms')],
     [f.releaseTypes, (w, a: ReleaseType) => hatArt(w, a) || (a === 'movie' && film), modus('releaseTypes')],
-    [f.years, (w, y: number) => w.jahr === y, modus('years')],
+    [f.years, hatJahr(t), modus('years')],
     /* Der Status ist einwertig — ohne Modus, aus demselben Grund wie FSK. */
     [f.statuses, (w, s: ReleaseStatus) => w.status === s, 'oder'],
   ]
-  return alle.filter(([werte]) => werte.length > 0).map(([werte, hat, m]) => ({ werte, hat, modus: m }))
+  return alle.filter(([werte]) => werte.length > 0)
 }
 
 /**
@@ -122,10 +123,10 @@ function passtEinschluss(t: Title, wege: Weg[], f: FilterState, modus: ModusVon)
   const kandidaten = bestehendeWege(wege, f.excluded).filter(
     (w) =>
       (!frei || w.frei === true) &&
-      dims.every((d) => d.modus === 'und' || d.werte.some((v) => d.hat(w, v as never))),
+      dims.every(([werte, hat, m]) => m === 'und' || werte.some((v) => hat(w, v as never))),
   )
   return dims.every(
-    (d) => (d.modus === 'oder' ? kandidaten.length > 0 : d.werte.every((v) => kandidaten.some((w) => d.hat(w, v as never)))),
+    ([werte, hat, m]) => (m === 'oder' ? kandidaten.length > 0 : werte.every((v) => kandidaten.some((w) => hat(w, v as never)))),
   )
 }
 

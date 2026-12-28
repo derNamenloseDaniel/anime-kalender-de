@@ -24,7 +24,8 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[], ges
     const t = nachId.get(b.anilistId)
     if (!t || b.available === false || b.dub === false) continue
     if (b.dub !== true && !b.url) continue
-    let s = t.streams.find((x) => x.platform === b.platform)
+    /* Ein Kanal ist ein eigener Weg: Der Beleg zu Prime selbst gilt ihm nicht (`westlich-adressen.ts`). */
+    let s = t.streams.find((x) => x.platform === b.platform && !x.kanal)
     if (!s) {
       s = { platform: b.platform as PlatformId, url: '' }
       t.streams.push(s)

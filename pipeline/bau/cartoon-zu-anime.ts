@@ -2,7 +2,7 @@ import type { Release, StreamLink, Title } from '../../shared/types.ts'
 import { readJson, writeJson, log, warn } from '../lib/util.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import { findeZwillinge, HERKUNFT_GEPRUEFT, ohneKandidat, tmdbJeAnimeAus, ZWILLING_AUSNAHMEN } from '../lib/cartoon-zwilling.ts'
-import { alsTitel, type CartoonEintrag } from '../lib/cartoons.ts'
+import { alsTitel, plattformVon, type CartoonEintrag } from '../lib/cartoons.ts'
 import { ohneTote, SERIE_VON_HAND } from '../lib/cartoon-aufnahme.ts'
 import { loadDubChecks, neinHandbelege, wegVerneint } from '../lib/dub-confirmed.ts'
 import { ladeGeteilteFilme } from '../lib/tmdb-eindeutig.ts'
@@ -12,6 +12,7 @@ import { ladeKanalWissen } from '../lib/kanal-wissen.ts'
 import { ladeQuarantaene } from '../lib/quarantaene.ts'
 import { fuelleWegAdressen } from './11-2-8-weg-adresse-aus-jw.ts'
 import { OUT } from './grundlagen.ts'
+import { adressenAusJustwatch, kanalStattAnbieter } from './westlich-adressen.ts'
 import { urteilJaJeWeg, urteilSchliesstSpaeteLuecken } from './urteil-schliesst-luecken.ts'
 
 /** Gedächtnis der umgezogenen Cartoons als `[Cartoon-Kennung, Anime-Kennung]` (bei `SERIE_VON_HAND` die Kennung des bleibenden Cartoons); es wächst nur, damit gemerkte Titel auch nach einem Abruf ohne den Cartoon umziehen. */
@@ -23,11 +24,27 @@ const ANIME_DATEIEN = ['titles.json', 'ohne-synchro.json', 'titles-core.json']
 /**
  * Die Anbieter des Cartoons (TMDB, Deutschland), die dem Anime-Zwilling fehlen, als Weg ohne Sprachangabe: Der Cartoon nannte nur den Dienst,
  * ob dort Deutsch läuft, sagt allein der Dub-Stand des Anime-Titels. Hat der Anime den Anbieter schon (auch als „nicht mehr im Katalog"), bleibt er unberührt;
- * einen Anbieter, den ein Nein-Handbeleg des Anime-Titels verneint (`wegVerneint`), legt er nicht neu an.
+ * einen Anbieter, den ein Nein-Handbeleg des Anime-Titels verneint (`wegVerneint`), legt er nicht neu an. Ein Kanal-Weg (`westlich-adressen.ts`) behält
+ * seinen Kanalnamen und entfällt, wenn der Anime den Anbieter hinter dem Kanal schon hat (Bakugan: Battle Planet bei RTL+).
  */
 export function fehlendeAnbieter(cartoon: Pick<Title, 'streams'>, anime: Partial<Pick<Title, 'streams'>> & Pick<Title, 'id'>, handNein: ReadonlySet<string>): StreamLink[] {
   const hat = new Set((anime.streams ?? []).map((s) => s.platform))
-  return cartoon.streams.filter((s) => !hat.has(s.platform) && !wegVerneint(handNein, anime.id, s.platform, s.url)).map((s) => ({ platform: s.platform, url: s.url, herkunft: 'tmdb' as const, zugang: 'unbekannt' as const }))
+  const hinterKanal = (s: StreamLink) => (s.kanal ? plattformVon(s.kanal) : undefined)
+  return cartoon.streams
+    .filter((s) => !hat.has(s.platform) && !hat.has(hinterKanal(s)!) && !wegVerneint(handNein, anime.id, s.platform, s.url))
+    .map((s) => ({ platform: s.platform, url: s.url, herkunft: 'tmdb' as const, zugang: s.kanal ? ('abo' as const) : ('unbekannt' as const), ...(s.kanal ? { kanal: s.kanal } : {}) }))
+}
+
+/** Die Cartoons aus dem rohen TMDB-Stand, ein Amazon-Kanal schon als Prime-Weg benannt (`check-cartoon-zwilling-bestand.ts` misst mit denselben). */
+export function cartoonsAusRoh(roh: Record<string, CartoonEintrag>, jw: AdressQuellen['jw']): Title[] {
+  const titel = Object.values(roh).map(alsTitel)
+  /* Wie `schreibeCartoons`: Hat der Anbieter selbst eine Adresse, bleibt sein Kanal weg (Knights of the Zodiac und Afro Samurai, 28.12.2026: die Prüfung
+     erwartete einen Prime-Weg, den der Bau nicht anlegt). Die Adresse wählt danach `fuelleWegAdressen` für den Anime. */
+  const leer = titel.flatMap((t) => t.streams.filter((s) => !s.url))
+  adressenAusJustwatch(titel, jw)
+  kanalStattAnbieter(titel, (t) => roh[String(t.id)]?.anbieterDe ?? [], (t) => jw[String(t.id)]?.angebote ?? [])
+  for (const s of leer) s.url = ''
+  return titel
 }
 
 /** Umzüge, deren Cartoon tot ist (`tmdbTot`, kein ADN): `ohneTote` hält seine Anbieter vom Anime-Titel fern, der Umzug selbst bleibt. */
@@ -136,8 +153,9 @@ export function ordneCartoonsZuAnime(istTot: AdressQuellen['istTot'], releases: 
   const tot = umzuegeMitTotemCartoon(umzug, rohAlle)
   if (tot.length) warn(`Umzug: Cartoon mit toter TMDB-Kennung, seine Anbieter kommen nicht an den Anime-Titel: ${tot.map(([c, a]) => `${c}→${a}`).join(', ')}`)
   const roh = ohneTote(rohAlle)
-  const quellen = new Map<number, Title>(Object.values(roh).map((e) => [e.id, alsTitel(e)]))
+  const jw = readJson<AdressQuellen['jw']>('data/justwatch-audio.json', {})
+  const quellen = new Map<number, Title>(cartoonsAusRoh(roh, jw).map((t) => [t.id, t]))
   for (const c of cartoons) quellen.set(c.id, c)
-  const mitAnbieter = uebernehmeAnbieter(umzug, quellen, OUT, { jw: readJson('data/justwatch-audio.json', {}), tmdbMehrdeutig: ladeGeteilteFilme(tmdbTitel), istTot, handVerweise: handVerweisSchluessel() }, belegeAusUrteil(releases))
+  const mitAnbieter = uebernehmeAnbieter(umzug, quellen, OUT, { jw, tmdbMehrdeutig: ladeGeteilteFilme(tmdbTitel), istTot, handVerweise: handVerweisSchluessel() }, belegeAusUrteil(releases))
   if (weg.size) log(`${weg.size} Cartoons sind auch Anime und stehen dort: ${zwillinge.map((z) => `${z.cartoonId}→${z.zwilling}`).join(', ')}; ${mitAnbieter} Anime-Titel bekamen Anbieter des Cartoons dazu`)
 }

@@ -16,7 +16,6 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | The Promised Neverland | 101759 | [öffnen](https://www.joyn.de/serien/the-promised-neverland) |
 | Hell’s Paradise: Staffel 2 | 166613 | [öffnen](https://www.joyn.de/serien/hells-paradise) |
 | The Eminence in Shadow: 2nd Season | 161964 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
-| Kanon | 1530 | [öffnen](https://www.joyn.de/serien/kanon) |
 | Kaiju No. 8 | 153288 | [öffnen](https://www.joyn.de/serien/kaiju-no-8) |
 | The Eminence in Shadow | 130298 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
 | Fairy Tail | 6702 | [öffnen](https://www.joyn.de/serien/fairy-fails) |
@@ -29,11 +28,13 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Kaiju No. 8: Staffel 2 | 178754 | [öffnen](https://www.joyn.de/serien/kaiju-no-8) |
 | Terror in Tokio | 20661 | [öffnen](https://www.joyn.de/serien/terror-in-tokio) |
 | Arrietty: Die wundersame Welt der Borger | 7711 | [öffnen](https://www.joyn.de/filme/arrietty-die-wundersame-welt-der-borger-bp0op42zcgpe) |
+| Dragon Ball | 223 | [öffnen](https://www.joyn.de/serien/dragonball) |
 | Das Schloss im Himmel | 513 | [öffnen](https://www.joyn.de/filme/das-schloss-im-himmel-bp8ftbuuy6fy) |
 | Clannad: OVA - Das Tomoyo Kapitel | 4059 | [öffnen](https://www.joyn.de/serien/clannad-dpp0mkvw37d3/1-24-ova-das-tomoyo-kapitel) |
 | Stimme des Herzens: Whisper of the Heart | 585 | [öffnen](https://www.joyn.de/filme/stimme-des-herzens) |
 | Girls & Panzer: This Is the Real Anzio Battle! | 18619 | [öffnen](https://www.joyn.de/filme/girls-und-panzer-ova-this-is-the-real-anzio-battle) |
 | Der Mohnblumenberg | 10029 | [öffnen](https://www.joyn.de/filme/der-mohnblumenberg) |
+| Kanon | 1530 | [öffnen](https://www.joyn.de/serien/kanon) |
 | Eyeshield 21 | 15 | [öffnen](https://www.joyn.de/serien/eyeshield-21) |
 | Tokyo Revengers: Christmas Showdown | 142853 | [öffnen](https://www.joyn.de/serien/tokyo-revengers) |
 | Clannad: After Story - Das Kyou-Kapitel | 6351 | [öffnen](https://www.joyn.de/serien/clannad-dpp0mkvw37d3/2-25-das-kyou-kapitel) |
@@ -45,7 +46,6 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Tada Never Falls in Love | 100179 | [öffnen](https://www.joyn.de/serien/tada-never-falls-in-love) |
 | Star Blazers 2199: Space Battleship Yamato - Odyssey of the Celestial Arc | 20690 | [öffnen](https://www.joyn.de/filme/star-blazers-2199-space-battleship-yamato-odyssey-of-the-celestial-arc) |
 | Hyouka OVA | 13469 | [öffnen](https://www.joyn.de/serien/hyouka/1-13-ova) |
-| Dragon Ball | 223 | [öffnen](https://www.joyn.de/serien/dragonball) |
 | To Love Ru: Darkness 2nd | 20995 | [öffnen](https://www.joyn.de/serien/to-love-ru-darkness) |
 | To Love Ru: Darkness | 13663 | [öffnen](https://www.joyn.de/serien/to-love-ru-darkness) |
 | Higurashi: When They Cry Gou | 114446 | [öffnen](https://www.joyn.de/serien/higurashi-when-they-cry-gou) |

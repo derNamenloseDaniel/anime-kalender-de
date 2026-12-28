@@ -5,7 +5,7 @@ import type { PlatformId, ReleaseStatus, Title } from '@shared/types.ts'
 import { useLang, type Translate } from '../lib/i18n.tsx'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
 import { FskBadge, Tooltip, FavoriteStar, HideEye, ShareIcon, StatusBadge, PlatformBadge } from './ui.tsx'
-import { kachelCover, kachelBildPlan, type KachelBildPlan } from '../lib/kachel-bild.ts'
+import { KachelBild } from './kachel-bild.tsx'
 import { titelSynchroAngekuendigt } from '@shared/ankuendigung.ts'
 import { erscheintErst } from '@shared/logic.ts'
 import { TrefferName, FundstellenZeichen } from './Suchtreffer.tsx'
@@ -69,7 +69,7 @@ function StaffelMarke({ staffel }: { staffel: string }) {
   return <span className="text-[11px] font-semibold leading-none text-ak-leise">{staffel}</span>
 }
 
-export function KartenCover({ main, keinDub, members, t, today, favorite, onToggleFavorite, onToggleHidden, teilbar, share, copiedSlug, grouped, bildPlan, abzeichen, angekuendigtOhneTermin }: {
+export function KartenCover({ main, keinDub, members, t, today, favorite, onToggleFavorite, onToggleHidden, teilbar, share, copiedSlug, grouped, nr, abzeichen, angekuendigtOhneTermin }: {
   main: Title
   keinDub: boolean
   members: Title[]
@@ -82,32 +82,16 @@ export function KartenCover({ main, keinDub, members, t, today, favorite, onTogg
   share: (ziel: string, title: string) => Promise<void>
   copiedSlug: string | undefined
   grouped: boolean
-  /** Wann das Cover lädt (`kachel-bild.ts`); ohne Angabe: lazy, mit Quelle. */
-  bildPlan?: KachelBildPlan
+  /** Stelle in der Liste: Danach lädt das Cover (`kachel-bild.tsx`). */
+  nr?: number
   /** Unter „Demnächst“: Datum groß, Staffel klein darüber, unten links. */
   abzeichen?: { haupt: string; klein?: string }
   /** Unter „Ohne Termin“: der Streifen sagt „Synchro angekündigt“, die Marke oben links entfällt. */
   angekuendigtOhneTermin?: boolean
 }) {
-  const plan = bildPlan ?? kachelBildPlan(undefined, true)
   return (
     <>
-      {main.coverImage && (
-        <img
-          {...(plan.mitQuelle ? kachelCover(main.coverImage) : {})}
-          data-kachel-bild=""
-          alt=""
-          loading={plan.loading}
-          fetchPriority={plan.fetchPriority}
-          className={[
-            'h-full w-full object-cover transition group-hover:scale-105',
-            // Entsättigt statt blass: Ein blasses Bild sieht nach
-            // Ladefehler aus, ein graues nach Absicht. Beim Zeigen
-            // kommt die Farbe zurück — dann schaut jemand genau hin.
-            keinDub ? 'opacity-80 grayscale group-hover:opacity-100 group-hover:grayscale-0' : '',
-          ].join(' ')}
-        />
-      )}
+      {main.coverImage && <KachelBild cover={main.coverImage} nr={nr} keinDub={keinDub} />}
       {/*
         **Ein Cartoon sagt, dass er einer ist.**
 

@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-28T12:20:04.396Z",
+ "erzeugtAm": "2026-12-28T13:41:31.880Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1192,
-   "gesamt": 1380,
-   "offen": 188,
+   "gemeldet": 1360,
+   "gesamt": 1477,
+   "offen": 117,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
@@ -36,63 +36,13 @@
      "erneut": "Zuordnung: Der Beleg nennt Folgen bis 12, unser Titel hat 11 — bitte die Folgen hier melden, damit ihre Titel zeigen, welche Folge wohin gehört"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0FSDF11HQ",
-     "titel": "My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I’m Out for Revenge! (My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!)",
-     "erneut": "Amazon Prime (ADN): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0F1KVL71K",
-     "titel": "Witch Watch",
-     "erneut": "Amazon Prime (ADN): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0DVCHQHBJ",
      "titel": "Super Cube",
      "erneut": "Amazon Prime (ADN): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJVS46KK",
-     "titel": "NieR:Automata Ver1.1a (Cour 2) (NieR:Automata Ver1.1a Cour 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CWYT5TPR",
-     "titel": "Spice and Wolf: Merchant Meets the Wise Wolf",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D8LN42WL",
-     "titel": "Wistoria: Wand and Sword",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CNVSQF44",
-     "titel": "Tsukimichi: Moonlit Fantasy (TSUKIMICHI -Moonlit Fantasy- Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CP3RJC44",
-     "titel": "Mashle: Magic and Muscles - The Divine Visionary Candidate Exam Arc (MASHLE: MAGIC AND MUSCLES Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CZCZT8HD",
-     "titel": "Wind Breaker",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CNS2LR78",
-     "titel": "The Weakest Tamer Began a Journey to Pick Up Trash",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0D72JZL6K",
      "titel": "The Café Terrace and Its Goddesses (The Café Terrace and Its Goddesses Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CZDKGGC1",
-     "titel": "Viral Hit",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -136,93 +86,23 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CKM66C9G",
-     "titel": "Shangri-La Frontier",
+     "url": "https://www.amazon.de/gp/video/detail/B0CWB5CDLS",
+     "titel": "Gods’ Games We Play (Gods' Games We Play)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJ5P7PRX",
-     "titel": "Spy × Family: Staffel 2 (SPY x FAMILY Season 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0D3WNYCXZ",
+     "titel": "Bye Bye, Earth",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CKRZ97HT",
-     "titel": "The Ancient Magus’ Bride Staffel 2 (Cour 2) (The Ancient Magus' Bride Season 2 Part 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CQ831TFL",
+     "titel": "Tales of Wedding Rings",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGZWVSN5",
-     "titel": "Sacrificial Princess and the King of Beasts",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CKHPSM81",
-     "titel": "Tonikawa: Over the Moon for You (TONIKAWA: Over The Moon For You Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH7M21TC",
-     "titel": "Trigun Stampede",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH7KMSDY",
-     "titel": "Mashle: Magic and Muscles",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGTTHKBN",
-     "titel": "Tomo-chan Is a Girl!",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJG3W6R5",
-     "titel": "Zom 100: Bucket List of the Dead",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CK51HQCM",
-     "titel": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJP8Z668",
-     "titel": "Raeliana: Warum sie die Verlobte des Dukes wurde (Why Raeliana Ended Up at the Duke’s Mansion)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CL9PP3R3",
-     "titel": "Ranking of Kings: The Treasure Chest of Courage",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CLWYMBKB",
-     "titel": "Meisterdetektiv Ron Kamonohashi (Ron Kamonohashi's Forbidden Deductions)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJK48P97",
-     "titel": "The Faraway Paladin: The Lord of Rust Mountains",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJVR9C7Z",
-     "titel": "NieR:Automata Ver1.1a",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGTWV5G4",
-     "titel": "Masamune-kun’s Revenge R (Masamune-kun's Revenge R)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH9DQJSX",
-     "titel": "The Café Terrace and Its Goddesses",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGMKP4B3",
-     "titel": "The Great Cleric",
+     "url": "https://www.amazon.de/gp/video/detail/B0CQJW39ND",
+     "titel": "Metallic Rouge",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -256,58 +136,33 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH1MS9R3",
-     "titel": "My Dress-Up Darling",
+     "url": "https://www.amazon.de/gp/video/detail/B0CBHSQF5C",
+     "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH3D7TB3",
-     "titel": "To Your Eternity: Staffel 2 (To Your Eternity Season 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CHQ5K74Z",
+     "titel": "In Another World with My Smartphone 2",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHK764MZ",
-     "titel": "Welcome to Demon School! Iruma-kun: Staffel 3 (Welcome to Demon School! Iruma-kun Season 3)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CBNKJQJV",
+     "titel": "Reborn as a Vending Machine, Now I Wander the Dungeon (Reborn as a Vending Machine, I Now Wander the Dungeon)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGXBG9KL",
-     "titel": "Mushoku Tensei: Jobless Reincarnation - Eris auf Goblinjagd (Mushoku Tensei: Jobless Reincarnation Cour 2 - Eris the Goblin Slayer)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CBFVX3X1",
+     "titel": "Ayakashi Triangle",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJRJHFRZ",
-     "titel": "Tonikawa: Over the Moon for You - Uniform (TONIKAWA: Over The Moon For You ~Uniform~)",
+     "url": "https://www.amazon.de/gp/video/detail/B0B8QB9YVD",
+     "titel": "My Unique Skill Makes Me OP Even at Level 1",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHQ53547",
-     "titel": "More than a Married Couple, but Not Lovers.",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0B6SVRZSS",
-     "titel": "Shikimori’s Not Just a Cutie (Shikimori's Not Just a Cutie)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CBMH26KX",
-     "titel": "Parallel World Pharmacy",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH87WH9X",
-     "titel": "Uzaki-chan Wants to Hang Out! Staffel 2 (Uzaki-chan Wants to Hang Out! Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHQH5HYX",
-     "titel": "Skeleton Knight in Another World",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGMVN3VK",
-     "titel": "Orient Cour 2 (ORIENT Part 2)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CKPJTPCQ",
+     "titel": "My One-Hit Kill Sister",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -341,58 +196,18 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH9ZP9PQ",
-     "titel": "To Your Eternity",
+     "url": "https://www.amazon.de/gp/video/detail/B0CHF9WWWM",
+     "titel": "The Maid I Hired Recently Is Mysterious",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHQ4LRQ3",
-     "titel": "Tokyo Revengers",
+     "url": "https://www.amazon.de/gp/video/detail/B0CG8R9PCH",
+     "titel": "The Dawn of the Witch",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGRKLF7N",
-     "titel": "Welcome to Demon-School! Iruma-kun: Staffel 2 (Welcome to Demon School! Iruma-kun Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CKNP585D",
-     "titel": "Tonikawa: Over the Moon for You - Social Media (TONIKAWA: Over The Moon For You ~SNS~)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH5ZHMLK",
-     "titel": "Tsukimichi: Moonlit Fantasy (TSUKIMICHI -Moonlit Fantasy-)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHVZ3R1Y",
-     "titel": "My Hero Academia 5 (My Hero Academia Season 5)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0C9THMX4D",
-     "titel": "The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat (The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJRYSM4P",
-     "titel": "My Next Life as a Villainess: Wie überlebe ich in einem Dating-Game? X (My Next Life as a Villainess: All Routes Lead to Doom! X)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH7KYKTZ",
-     "titel": "The Dungeon of Black Company",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHQ1N24P",
-     "titel": "Log Horizon: Destruction of the Round Table",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJM5SV2R",
-     "titel": "Seirei Gensouki: Spirit Chronicles",
+     "url": "https://www.amazon.de/gp/video/detail/B0C9SXGFM3",
+     "titel": "Shinobi no Ittoki",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -436,33 +251,8 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CKNMRSZY",
-     "titel": "Psycho-Pass 3: First Inspector",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH272JYX",
-     "titel": "Tower of God",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CK7J2ZFZ",
-     "titel": "The God of High School",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CK5QPP1M",
-     "titel": "My Hero Academia: Das todesmutige Überlebenstraining (My Hero Academia: Make It! Do-or-Die Survival Training)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGML7Y3R",
-     "titel": "No Guns Life (No Guns Life Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJG4BM63",
-     "titel": "Monster Girl Doctor",
+     "url": "https://www.amazon.de/gp/video/detail/B0CGMW43B7",
+     "titel": "Deep Insanity: The Lost Child (Deep Insanity THE LOST CHILD)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -486,43 +276,13 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/B0CGQL44GZ",
+     "titel": "I’m Standing on a Million Lives (I'm Standing on a Million Lives)",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
      "url": "https://www.amazon.de/gp/video/detail/B0CH86XWR9",
      "titel": "Kaguya-sama: Love Is War",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJCZYJWZ",
-     "titel": "Sword Art Online: Alicization - War of Underworld",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH88N6HB",
-     "titel": "The Quintessential Quintuplets",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHLFHVZJ",
-     "titel": "The Rising of the Shield Hero",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJK363HZ",
-     "titel": "Welcome to Demon School! Iruma-kun",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJDDKM3T",
-     "titel": "Mob Psycho 100 II OVA: Der erste superbillige Ausflug des PS-Büros (Mob Psycho 100 II: The First Spirits and Such Company Trip ~A Journey that Mends the Heart and Heals the Soul~)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH8S3X8J",
-     "titel": "One Punch Man 2 (One-Punch Man Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CKM5PMH9",
-     "titel": "Psycho-Pass 3",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -536,38 +296,8 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH7JXCRT",
-     "titel": "Rascal Does Not Dream of Bunny Girl Senpai",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGGMH67R",
-     "titel": "Sword Art Online: Alicization",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CK62BZY3",
-     "titel": "Re:Zero - Starting Life in Another World: Memory Snow (Re:ZERO -Starting Life in Another World- OVAs)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJSKC636",
-     "titel": "Kase-san and Morning Glories",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHNFVDKD",
-     "titel": "Sword Art Online Alternative: Gun Gale Online",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHC6YB67",
-     "titel": "Mob Psycho 100 Reigen: Der Unbekannte Typ mit Kräften (Mob Psycho 100 REIGEN The Miraculous Unknown Psychic)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGX92PCG",
-     "titel": "Record of Grancrest War",
+     "url": "https://www.amazon.de/gp/video/detail/B0B8RZ77M4",
+     "titel": "Kandagawa Jet Girls",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -581,33 +311,8 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHKNKQK5",
-     "titel": "Saga of Tanya the Evil",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJPBLQ4Q",
-     "titel": "KonoSuba: God’s Blessing on This Wonderful World! 2 (KONOSUBA -God's blessing on this wonderful world! 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHWMQ1CJ",
-     "titel": "The Ancient Magus’ Bride (The Ancient Magus' Bride)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHLHTT1W",
-     "titel": "Miss Kobayashi’s Dragon Maid (Miss Kobayashi's Dragon Maid)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH8Y33YD",
-     "titel": "WorldEnd: What Do You Do at the End of the World? Are You Busy? Will You Save Us? (WorldEnd: What are you doing at the end of the world? Are you busy? Will you save us?)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CM44XM2C",
-     "titel": "Princess Principal",
+     "url": "https://www.amazon.de/gp/video/detail/B0CGQMBJ7C",
+     "titel": "Doreiku: The Animation (Dorei-ku The Animation)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -621,18 +326,13 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH26JDHP",
-     "titel": "My Hero Academia",
+     "url": "https://www.amazon.de/gp/video/detail/B0B8PKTVLD",
+     "titel": "In Another World with My Smartphone",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJ7BT6KM",
-     "titel": "Yuri!!! on Ice",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHQJ1TMK",
-     "titel": "Küss ihn, nicht mich! (Kiss Him, Not Me)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CHG2BMHJ",
+     "titel": "Seven Mortal Sins",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -646,25 +346,15 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/B0CJM1DN61",
+     "titel": "Schwarzesmarken (Schwarzes Marken)",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",
      "titel": "Kuroko’s Basketball: 3rd Season (Kuroko's Basketball 3)",
      "seit": "2026-10-13",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH4WG3W1",
-     "titel": "Plastic Memories",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0HC9SJ4BB",
-     "titel": "Prison School",
-     "erneut": "Amazon Prime (ADN): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJMTGX97",
-     "titel": "Shimoneta: A Boring World Where the Concept of Dirty Jokes Doesn’t Exist",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CH5Y7YDV",
@@ -687,44 +377,14 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHQFTP1B",
-     "titel": "Fairy Tail"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH88PCPB",
-     "titel": "Space Dandy",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHN32WSN",
-     "titel": "Log Horizon Season 2 (Log Horizon 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH5VT86J",
-     "titel": "Sword Art Online II",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGPKNK59",
-     "titel": "Love Stage!!",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGQ4M1SF",
-     "titel": "Psycho-Pass 2",
+     "url": "https://www.amazon.de/gp/video/detail/B0CJPMS39M",
+     "titel": "Typhoon Noruda",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CZM9P2SK",
      "titel": "Invaders of the Rokujyoma!? (Invaders of the Rokujoma!?)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH75NHLQ",
-     "titel": "Highschool D×D New",
-     "seit": "2026-11-06",
-     "erneut": "Seit 06.11. als deutsch gemeldet, Ton nie an der Seite geprüft. Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",
@@ -739,43 +399,18 @@
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CG8YLC3X",
-     "titel": "Log Horizon",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGPX21F3",
-     "titel": "Strike the Blood",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0CJK1QBV3",
      "titel": "Aku no Hana: Die Blumen des Bösen (Flowers of Evil)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJM4QKV4",
-     "titel": "Sword Art Online",
+     "url": "https://www.amazon.de/gp/video/detail/B0C8X9NYNX",
+     "titel": "Dog & Scissors",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHFBCK3X",
-     "titel": "Psycho-Pass",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH1KS1R4",
-     "titel": "Kokoro Connect",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHNCTS9X",
-     "titel": "Lupin III.: The Woman Called Fujiko Mine (Lupin the Third: The Woman Called Fujiko Mine)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJN36MLF",
-     "titel": "Lupin III. vs Detektiv Conan: The Special (Lupin the 3rd Vs Detective Conan)",
+     "url": "https://www.amazon.de/gp/video/detail/B0CH3DKBLV",
+     "titel": "Coppelion",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -783,9 +418,9 @@
      "titel": "Black Butler"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHDV2G6Q",
-     "titel": "Michiko & Hatchin",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+     "url": "https://www.amazon.de/gp/video/detail/B0B8PBJNWM",
+     "titel": "To Love-Ru: Trouble (To Love Ru)",
+     "erneut": "Prime Video: „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CGW4KF1K",
@@ -798,8 +433,18 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/B0DXCMLM5M",
+     "titel": "Vampire Knight",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CJHN6RSV",
+     "titel": "Peace Maker Kurogane (Peacemaker)",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CJN4BN1T",
@@ -957,11 +602,13 @@
     "B00ERK3MQ8": 26,
     "B0CHDBLWD1": 12,
     "B0GPD6QY37": 11,
+    "B0CHDV2G6Q": 22,
     "B0CWCSDVF5": 13,
     "B0DD79RP8J": 12,
     "B0DRF2D2L7": 24,
     "B00VQUZDQE": 11,
     "B00ERN39B8": 51,
+    "B0CJ5RGS26": 24,
     "B011JHONQE": 12,
     "B013FNV7BE": 12,
     "B00USID4J8": 12,
@@ -977,15 +624,20 @@
     "B0FS8918NY": 12,
     "B0DNDNHXWX": 8,
     "B0CV4FG2NV": 12,
+    "B0CJ1LT3M1": 12,
+    "B0CJLR6JZR": 25,
     "B09P9P9YG6": 25,
+    "B0CHNCTS9X": 13,
     "B0H3MCKPBX": 12,
     "B0C8TKFF2J": 13,
     "B0B5PTK4ML": 12,
+    "B0CH75NHLQ": 12,
     "B0H298L2X9": 73,
     "B0CB1X24TG": 13,
     "B0CVFNLP9D": 24,
     "B0CJJZ65V5": 13,
     "B09ZJW8HGH": 25,
+    "B0CG8YLC3X": 25,
     "B0C8X5XW5H": 12,
     "B0CH8XZTL7": 12,
     "B0GX19XQ9J": 12,
@@ -994,21 +646,26 @@
     "B0CGS3NC7T": 25,
     "B0GTQ6D142": 12,
     "B0D6ZSNNM5": 12,
+    "B0CH5VT86J": 23,
     "B0DGWVM9ZT": 12,
+    "B0CHN32WSN": 25,
     "B0HB4LWHTH": 12,
+    "B0CJQDS7KZ": 12,
     "B0FX5S5ZV1": 12,
     "B0DMDWHYBC": 24,
     "B0GZ5Q2Z5F": 12,
     "B0DHCNTKCR": 12,
+    "B0CH4WG3W1": 13,
     "B0883CSMBB": 13,
     "B0FW93J46S": 24,
     "B0FDRC8B5Q": 12,
     "B0CHKG67BC": 12,
     "B0DNDCFJ4N": 12,
+    "B0CJMTGX97": 12,
     "B0DN482ZYY": 13,
     "B0DNG8BDW3": 12,
     "B0CH5G91JZ": 12,
-    "B0CGM172YZ": 12,
+    "B0DF46YJR9": 12,
     "B0DP6T4SHX": 131,
     "B0DJB5HLCV": 131,
     "B0DNC27MBN": 13,
@@ -1019,26 +676,35 @@
     "B0GXK7RJFW": 39,
     "B0F4VGY2QP": 12,
     "B0CH8YTK4T": 12,
-    "B0CHH61FPJ": 13,
-    "B0GRJ77R15": 13,
+    "B0CGZYFTW2": 13,
+    "B0CHQJ1TMK": 12,
     "B0CGLYLYFZ": 10,
     "B0CJJHX83T": 10,
     "B0F5J5JTSL": 10,
     "B0B8Q9YCN5": 12,
     "B0CH9ZGF93": 13,
+    "B0CJ7BT6KM": 12,
     "0O7N0W14A4OMCE7NS7M57PFOI1": 12,
     "B0D19WGZ6Z": 12,
     "B08HSHY3QF": 13,
+    "B0CH8Y33YD": 12,
+    "B0CH9DBWF7": 12,
+    "B0CJDQNM6S": 12,
+    "B0CGX92PCG": 24,
     "B0CHJL15DV": 12,
     "B0CHPNCXVH": 12,
+    "B0CHWLLMNL": 24,
     "B0B8T48JNZ": 13,
     "B0FV2DT45Q": 12,
     "B0DFH48ZSP": 12,
     "B0CH3V1LLS": 24,
+    "B0CH889WXL": 12,
+    "B0FY44LDNK": 1,
     "B0D4Z3Z5N1": 12,
     "B0BX3C8VSL": 25,
     "B0CHPLJ3QX": 25,
     "B09WR1P8JS": 13,
+    "B0CGGMH67R": 23,
     "B0CW5WH6XZ": 12,
     "B0CWDYRF36": 12,
     "B0CJK3GVR1": 12,
@@ -1053,86 +719,143 @@
     "B0CW36HBFY": 12,
     "0JGAZGWGB8P5U7ATA79IKTYIF8": 12,
     "B0D112TDDV": 12,
+    "B0CGQ5FNDY": 24,
     "B0CGH5WTP4": 12,
+    "B0CH88N6HB": 12,
     "B0D2D9Z3NR": 13,
     "B0C7NSMB25": 12,
     "B07XYDCVFK": 12,
     "B0G29XKNY3": 1,
     "B0CJN3VCHV": 12,
+    "B0FMCMTZWL": 24,
+    "B0G3Z412JP": 24,
     "B0DZCL6XMM": 24,
     "B0CP7P8QCY": 12,
     "B0CHQGCNZB": 11,
     "0ST5YU69NBGTLE16XV4G99HZNC": 12,
     "B0CYSWYH7J": 12,
+    "B0DKJB226Z": 23,
     "B0B6VQDB6D": 12,
+    "B0CKM5PMH9": 8,
     "B0H31SRTYQ": 11,
+    "B0CJJG7KJX": 1,
     "B0B5HRCG7M": 12,
     "B09V4N69ZT": 12,
+    "B0CJCZYJWZ": 12,
     "B0GZWS98BB": 12,
     "B0D8SX7TGW": 12,
+    "B0CJPKQQNL": 12,
     "B0CVG6BDYZ": 13,
     "B0GXWRQ5TY": 16,
     "B0CVHGSMMX": 12,
     "B09C12DRYV": 12,
+    "B0CK74YGLB": 12,
     "B0B6GW3NJY": 25,
     "B0GFGTTR3N": 25,
     "B0B8SM98JV": 12,
+    "B0CGML7Y3R": 12,
+    "B0C9VSH4XP": 12,
     "B0CHMJKDF7": 12,
-    "B0FR8DKMP5": 11,
+    "B0CJG4BM63": 12,
+    "B0CJG2B142": 11,
+    "B0CJ528TGP": 13,
+    "B0CH9WLNGV": 24,
+    "B0CHQ1N24P": 12,
+    "B0CK7J2ZFZ": 13,
     "B0BYXM4XD2": 12,
+    "B0CGRKLF7N": 21,
     "B0H348BY3J": 12,
     "B0CGVTMXJL": 13,
     "B0GFC11F2R": 13,
+    "B0FQM5DN5P": 24,
+    "B0CH7KYKTZ": 12,
+    "B0CK5QPP1M": 2,
     "B0B8SLRX6J": 12,
     "B0CG8Q42RH": 13,
     "B0CGLZSG1P": 12,
     "0FJOQHOAFIXXM8S33J6VVL4AHQ": 12,
     "B0GZ4QWK44": 12,
     "B0CH5XV169": 12,
+    "B0B6SVRZSS": 12,
     "B0CWF24FSQ": 12,
+    "B0CGZWVSN5": 24,
+    "B0C9THMX4D": 12,
     "B0B6GH3ZK4": 20,
     "B0CJVQXQCS": 12,
     "B0F2NQFW8N": 11,
     "B0CG8QQV76": 12,
     "B0CJJKGFGW": 24,
     "B0CHH94HQ2": 24,
+    "B0CBMH26KX": 12,
     "B0BZWFR7H1": 24,
-    "B0CWKZ91KX": 25,
+    "B0CH3D7TB3": 20,
+    "B0CHK764MZ": 21,
+    "B0D88C7894": 25,
     "B0CJLB4CMP": 25,
+    "B0CKHPSM81": 12,
+    "B0CGXBG9KL": 1,
+    "B0CHQ53547": 12,
     "B0CJYLSY3D": 13,
+    "B0DPDSTC9W": 12,
+    "B0CJK48P97": 12,
     "B0CHNG6BCQ": 13,
     "B0H45KB3MK": 23,
     "B0H2NR6TYH": 23,
     "B0CKL9J95C": 24,
+    "B0CWYT5TPR": 25,
     "B0CQ748BQ3": 13,
     "0GEKDMWNS2NDILGKJP0T7BHI3E": 12,
+    "B0G9LMKRCN": 12,
+    "B0CH7M21TC": 12,
+    "B0DQ6P53CN": 12,
     "B0FFRD3ZRL": 13,
+    "B0CGTTHKBN": 13,
+    "B0CJP8Z668": 12,
+    "B0DHKSQW3Z": 25,
     "B0CK2PTL73": 25,
     "B0H4C7LCXK": 24,
     "B0FTGLMFP3": 12,
+    "B0CKRXJ6P6": 12,
     "B08KYJSFPC": 12,
+    "B0GKWX1YRT": 12,
     "B0CLFWXQC4": 28,
     "B0DZ2ZDJNV": 28,
+    "B0CGMKP4B3": 12,
     "B0CKNVB7L8": 12,
+    "B0CTXKDYVY": 12,
     "B0CVSFD3C4": 24,
+    "B0CNS2LR78": 12,
+    "B0CG88BR31": 12,
+    "B0CKC2M8TX": 13,
+    "B0CJG3W6R5": 12,
     "B0CM966R9V": 24,
+    "B0FT6TQQ55": 22,
+    "B0CK74F583": 12,
     "B0CGRZ8QVL": 12,
     "B0D1TGPGCD": 12,
     "B0CWLDY8GW": 21,
     "B0DHVD768H": 14,
-    "B0CYFKT276": 13,
+    "B0DSBSPR1Y": 13,
     "B0CYKF28KJ": 12,
     "B0GYQ526HQ": 11,
+    "B0CKRZ97HT": 12,
     "B0D8FH5NC6": 13,
+    "B0CP3RJC44": 12,
     "B0GHY12W9T": 12,
     "B0CWD34LX8": 11,
     "B0CQFG2RHB": 12,
     "B0FX17N29N": 13,
+    "B0CJVS46KK": 12,
     "B0GPKQ8QW9": 14,
     "B0CW872C45": 12,
     "B0FY4BV379": 12,
     "B0DDJ1CH7R": 12,
+    "B0DT45QZPM": 12,
+    "B0DLRHNXBR": 13,
     "B0H8NJSHG8": 12,
+    "B0FL5GYN1Z": 12,
+    "B0DP5SRNXN": 12,
+    "B0CZDKGGC1": 12,
     "B0DMGBPB65": 12,
     "B0DQTBWY5K": 13,
     "B0DCNKVZ43": 25,
@@ -1140,7 +863,9 @@
     "B0FZLQTT9W": 13,
     "B0GZD5N2GP": 10,
     "B0FTFLF774": 13,
+    "B0FGJFH55Y": 12,
     "B0DKVR6N6P": 12,
+    "B0F1FPCLNM": 12,
     "B0DZCJFGCL": 12,
     "B0FF9V23Y4": 11,
     "B0H61V7KQN": 14,
@@ -1152,6 +877,7 @@
     "B0F2GXP162": 13,
     "B0GDGLLYLS": 24,
     "B0FJ7GC6S6": 10,
+    "B0GW4MLQ2Q": 12,
     "B0B8L3RX1J": 11,
     "B0DJWXLZ55": 12,
     "B0HJ82WR5Z": 11,
@@ -1160,6 +886,7 @@
     "B0DQ6SDQL2": 12,
     "B0H1QXQL33": 12,
     "B0FYR51RQJ": 8,
+    "B0HC399JMG": 12,
     "B0GKYCLCZQ": 12,
     "B0HKCYH1C6": 1
    }

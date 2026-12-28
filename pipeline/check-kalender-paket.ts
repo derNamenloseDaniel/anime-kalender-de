@@ -77,6 +77,14 @@ const kalender = huelle(graph, `${SRC}/components/kalender/KalenderBereich.tsx`)
   pruefe('der Graph sieht den Start wirklich', start.size > 80 && ['App.tsx', 'components/AppBereiche.tsx', 'components/kalender/KalenderBereichLazy.tsx', 'lib/start-daten.ts'].every((d) => start.has(`${SRC}/${d}`)), start.size)
 }
 
+console.log('\nPaket der Datenbank: Filter und Kopf des Kalenders liegen nicht darin')
+{
+  const datenbank = huelle(graph, `${SRC}/components/DatenbankBereich.tsx`)
+  const filter = huelle(graph, `${SRC}/components/filter/DbFilter.tsx`)
+  for (const d of ['components/FilterDetails.tsx', 'components/SprecherFilter.tsx', 'components/filter/AktiveChips.tsx', 'lib/i18n-spaet.ts']) pruefe(`${d} lädt erst mit ihrem Filterpaket`, filter.has(`${SRC}/${d}`) && !datenbank.has(`${SRC}/${d}`), wegZu(datenbank, `${SRC}/${d}`))
+  for (const d of ['components/kalender/KalenderKopf.tsx', 'components/DatumSprung.tsx']) pruefe(`${d} lädt sie nicht mit`, kalender.has(`${SRC}/${d}`) && !datenbank.has(`${SRC}/${d}`), wegZu(datenbank, `${SRC}/${d}`))
+}
+
 console.log('\nSchnitt an den echten Quellen')
 {
   const ziel = buendelSchnitt(graph)
@@ -92,6 +100,7 @@ console.log('\nSchnitt an einem gebauten Graphen')
 {
   const K = '/x/web/src/components/kalender/KalenderBereich.tsx'
   const D = '/x/web/src/components/DatenbankBereich.tsx'
+  const F = '/x/web/src/components/filter/DbFilter.tsx'
   type Zeile = [id: string, importe: string[], nachgeladenVon?: string[], laenge?: number]
   const baue = (zeilen: Zeile[], einstieg = '/main'): Graph => {
     const m = new Map(zeilen.map(([id, importedIds, dynamicImporters = [], laenge = 10]) => [id, { isEntry: id === einstieg, importedIds, dynamicImporters, code: 'x'.repeat(laenge) }]))
@@ -100,8 +109,9 @@ console.log('\nSchnitt an einem gebauten Graphen')
   const VORWAERMEN = '/x/web/src/lib/nachlade-vorwaermen.ts'
   const zeilen: Zeile[] = [
     ['/main', ['/kern', VORWAERMEN]], ['/kern', ['/main']], [VORWAERMEN, []],
-    [K, ['/nur-kalender', '/kern', '/mit-datenbank', '/mit-news-klein', '/mit-news-gross', '/mit-monat', '/mit-beiden'], ['/main']], ['/nur-kalender', ['/tief', K]], ['/tief', []],
-    [D, ['/mit-datenbank', '/mit-beiden', '/nur-datenbank'], ['/main']], ['/nur-datenbank', []], ['/mit-datenbank', []], ['/mit-beiden', []],
+    [K, ['/nur-kalender', '/kern', '/mit-datenbank', '/mit-news-klein', '/mit-news-gross', '/mit-monat', '/mit-beiden', '/mit-filter', '/mit-datenbank-und-filter'], ['/main']], ['/nur-kalender', ['/tief', K]], ['/tief', []],
+    [F, ['/mit-filter', '/mit-datenbank-und-filter'], [D]], ['/mit-filter', []], ['/mit-datenbank-und-filter', []],
+    [D, ['/mit-datenbank', '/mit-beiden', '/nur-datenbank', '/mit-datenbank-und-filter'], ['/main']], ['/nur-datenbank', []], ['/mit-datenbank', []], ['/mit-beiden', []],
     ['/news', ['/mit-news-klein', '/mit-news-gross', '/mit-beiden', '/nur-news'], ['/main']], ['/mit-news-klein', [], [], KLEIN], ['/mit-news-gross', [], [], KLEIN + 1], ['/nur-news', []],
     ['/monat', ['/mit-monat', '/nur-monat'], ['/nur-kalender', VORWAERMEN]], ['/mit-monat', []], ['/nur-monat', []],
   ]
@@ -109,6 +119,7 @@ console.log('\nSchnitt an einem gebauten Graphen')
   const soll: [string, string | undefined, string][] = [
     ['/tief', 'KalenderBereich', 'nur vom Kalender gebraucht, auch mittelbar und im Kreis'], [K, 'KalenderBereich', 'die Wurzel selbst'],
     ['/mit-monat', 'KalenderBereich', 'mit dem Monat geteilt, den nur der Kalender nachlädt'], ['/mit-datenbank', 'Werkzeug', 'nur mit der Datenbank geteilt'],
+    ['/mit-filter', 'Werkzeug', 'nur mit deren Filterpaket geteilt'], ['/mit-datenbank-und-filter', 'Werkzeug', 'mit Datenbank und Filterpaket geteilt'],
     ['/mit-news-klein', 'index', 'mit einer anderen Ansicht geteilt und klein'], ['/mit-beiden', 'index', 'mit Datenbank und News geteilt'], ['/mit-news-gross', undefined, 'mit einer anderen Ansicht geteilt und groß: Rollup entscheidet'],
     ['/kern', 'index', 'aus dem Start'], ['/nur-news', undefined, 'ohne Bezug zum Kalender'], ['/nur-datenbank', undefined, 'nur in der Datenbank'], ['/nur-monat', undefined, 'nur im Monat'],
   ]

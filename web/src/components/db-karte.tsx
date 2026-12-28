@@ -10,7 +10,6 @@ import { istOhneBelegteSynchro } from '../lib/titel-sortierung.ts'
 import { teilenZiel } from '@shared/teilen.ts'
 import { HideEye } from './ui.tsx'
 import { KartenCover, KartenText } from './db-karte-teile.tsx'
-import type { KachelBildPlan } from '../lib/kachel-bild.ts'
 import { abzeichenVon, terminPlattform, type Bereich } from '../lib/db-demnaechst.ts'
 
 export interface DbKarteProps {
@@ -36,9 +35,7 @@ export interface DbKarteProps {
   staffel?: string
   /** Unter „Demnächst“: der Bereich der Kachel (Abzeichen im Cover statt Pille „ab …“, Anbieter zum gezeigten Termin). */
   demnaechst?: { bereich: Bereich; auchDisc?: boolean; zeitraum?: string }
-  /** Wann das Cover der Kachel lädt (die ersten Kacheln der Liste sofort, späte erst nach den ersten Bildern); ohne Angabe: lazy. */
-  bildPlan?: KachelBildPlan
-  /** Stelle in der Liste, steht als `data-karte` am Element: daran misst `karten-platz.ts` die Höhe. */
+  /** Stelle in der Liste, steht als `data-karte` am Element: daran misst `karten-platz.ts` die Höhe, danach lädt das Cover (`kachel-bild.tsx`). */
   nr?: number
 }
 
@@ -82,7 +79,7 @@ function kartenKlassen(keinDub: boolean, favorite: boolean): string {
 }
 
 /** Eine Kachel der Datenbank (oder, ausgeblendet, ihr Platzhalter). */
-export function DbKarte({ main, members, data, today, grouped, favorites, hidden, onToggleFavorite, onToggleHidden, onOpenTitle, share, copiedSlug, gruppe, ab, titelId, staffel, ausgeschlossen, bildPlan, demnaechst, nr }: DbKarteProps) {
+export function DbKarte({ main, members, data, today, grouped, favorites, hidden, onToggleFavorite, onToggleHidden, onOpenTitle, share, copiedSlug, gruppe, ab, titelId, staffel, ausgeschlossen, demnaechst, nr }: DbKarteProps) {
   const { t } = useLang()
   const releases = members.flatMap((m) => data.releasesByTitle.get(m.id) ?? [])
   const status = statusDerKachel(members, data.releasesByTitle, today)
@@ -142,7 +139,7 @@ export function DbKarte({ main, members, data, today, grouped, favorites, hidden
           share={share}
           copiedSlug={copiedSlug}
           grouped={grouped}
-          bildPlan={bildPlan}
+          nr={nr}
           abzeichen={abzeichen}
           angekuendigtOhneTermin={demnaechst?.bereich === 'angekuendigt'}
         />

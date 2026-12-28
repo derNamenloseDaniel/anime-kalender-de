@@ -563,6 +563,7 @@ export const TEXTE_SPAET = {
   'verpasst.am': 'am {d}',
   'verpasst.termineSeit': '{n} Termine seit {d}',
   'verpasst.seit': 'seit {d}',
+  'verpasst.zuletzt': 'zuletzt {d}',
   'verpasst.anzahlEins': 'Folge verpasst',
   'verpasst.anzahlMehr': 'Folgen verpasst',
   'verpasst.vonGesamt': 'von {n}',

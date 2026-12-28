@@ -4697,11 +4697,6 @@
       "am": "2026-12-28",
       "vorschlaege": 8
     },
-    "1089878": {
-      "am": "2026-12-28",
-      "vorschlaege": 0,
-      "grund": "Merchandise/Tour-News ohne Start- oder Kinotermin"
-    },
     "1089880": {
       "am": "2026-12-28",
       "vorschlaege": 0,
@@ -4711,15 +4706,6 @@
       "am": "2026-12-28",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
-    },
-    "1089884": {
-      "am": "2026-12-28",
-      "vorschlaege": 0,
-      "grund": "nur Interview zu Japan, kein Deutschlandbezug"
-    },
-    "1089930": {
-      "am": "2026-12-28",
-      "vorschlaege": 7
     },
     "1089932": {
       "am": "2026-12-28",
@@ -34253,174 +34239,6 @@
       "artikelId": "1089971",
       "artikel": "»Dragon Ball Super: Beerus« legt Pause vor Episode 13 ein",
       "quelle": "https://www.anime2you.de/news/1089971/dragon-ball-super-beerus-pause-vor-episode-13/",
-      "veroeffentlicht": "2026-12-28",
-      "gelesenAm": "2026-12-28"
-    },
-    {
-      "titel": "ARCANADEA",
-      "zitat": "»ARCANADEA« Start: 9. Januar 2027 Sprache: Japanisch (UT)",
-      "art": "start",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": "2027-01-09",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": "Laut Artikel ist der Stream noch nicht verfügbar.",
-      "wochentag": "Samstag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089930",
-      "artikel": "24 neue Fantasy- und Isekai-Anime, die im Winter 2027 starten",
-      "quelle": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
-      "veroeffentlicht": "2026-12-28",
-      "gelesenAm": "2026-12-28"
-    },
-    {
-      "titel": "Because I, the True Saint, Was Banished, That Country Is Done For!",
-      "zitat": "»Because I, the True Saint, Was Banished, That Country Is Done For!« Start: 10. Januar 2027 Sprache: Japanisch (UT)",
-      "art": "start",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": "2027-01-10",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": "Laut Artikel ist der Stream noch nicht verfügbar.",
-      "wochentag": "Sonntag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089930",
-      "artikel": "24 neue Fantasy- und Isekai-Anime, die im Winter 2027 starten",
-      "quelle": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
-      "veroeffentlicht": "2026-12-28",
-      "gelesenAm": "2026-12-28"
-    },
-    {
-      "titel": "Bride of the Barrier Master",
-      "zitat": "»Bride of the Barrier Master« Start: 6. Januar 2027 Sprache: Deutsch, Japanisch (UT)",
-      "art": "start",
-      "sprache": "deutsch+omu",
-      "plattform": "netflix",
-      "datum": "2027-01-06",
-      "uhrzeit": null,
-      "anbieter": "Netflix",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Mittwoch",
-      "warnungen": [
-        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089930",
-      "artikel": "24 neue Fantasy- und Isekai-Anime, die im Winter 2027 starten",
-      "quelle": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
-      "veroeffentlicht": "2026-12-28",
-      "gelesenAm": "2026-12-28"
-    },
-    {
-      "titel": "Gacha Girls Corps",
-      "zitat": "»Gacha Girls Corps« Start: 7. Januar 2027 Sprache: Japanisch (UT)",
-      "art": "start",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": "2027-01-07",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Donnerstag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089930",
-      "artikel": "24 neue Fantasy- und Isekai-Anime, die im Winter 2027 starten",
-      "quelle": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
-      "veroeffentlicht": "2026-12-28",
-      "gelesenAm": "2026-12-28"
-    },
-    {
-      "titel": "I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now",
-      "zitat": "»I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now« Start: 7. Januar 2027 Sprache: Japanisch (UT)",
-      "art": "start",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": "2027-01-07",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Donnerstag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089930",
-      "artikel": "24 neue Fantasy- und Isekai-Anime, die im Winter 2027 starten",
-      "quelle": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
-      "veroeffentlicht": "2026-12-28",
-      "gelesenAm": "2026-12-28"
-    },
-    {
-      "titel": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
-      "zitat": "»Magical Buffs: The Support Caster Is Stronger Than He Realized!« Start: 4. Januar 2027 (OmU) Sprache: Deutsch, Japanisch (UT) Hinweis: Termin der deutschen Synchronfassung noch offen",
-      "art": "start",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": "2027-01-04",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": "Starttermin gilt laut Artikel nur für die OmU-Fassung; der Termin der deutschen Synchronfassung ist noch offen.",
-      "wochentag": "Montag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089930",
-      "artikel": "24 neue Fantasy- und Isekai-Anime, die im Winter 2027 starten",
-      "quelle": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
-      "veroeffentlicht": "2026-12-28",
-      "gelesenAm": "2026-12-28"
-    },
-    {
-      "titel": "Mercedes and the Waning Moon",
-      "zitat": "»Mercedes and the Waning Moon« Start: 10. Januar 2027 Sprache: Japanisch (UT)",
-      "art": "start",
-      "sprache": "omu",
-      "plattform": "crunchyroll",
-      "datum": "2027-01-10",
-      "uhrzeit": null,
-      "anbieter": "Crunchyroll",
-      "sender": null,
-      "wochentage": null,
-      "folgen": null,
-      "unsicher": null,
-      "wochentag": "Sonntag",
-      "warnungen": [
-        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
-        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
-      ],
-      "artikelId": "1089930",
-      "artikel": "24 neue Fantasy- und Isekai-Anime, die im Winter 2027 starten",
-      "quelle": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
       "veroeffentlicht": "2026-12-28",
       "gelesenAm": "2026-12-28"
     }

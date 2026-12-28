@@ -4,7 +4,7 @@ Befund: Auch nach [erst die Karten, dann Filter und weitere Cover](datenbank-ers
 
 **Was kleinere Dateien gebracht hätten** (an den Artefakten nachgerechnet, `LCP` 2641 ms): Bündel −16 KB nichts, −20 KB 150 ms; Kopfdatei −8 KB allein nichts, mit −12 KB am Bündel 100 bis 120 ms. Darum der andere Weg.
 
-**Änderung** (`pipeline/lib/datenbank-rohbau.ts`, `rohbau-skript.ts`)
+**Änderung** (`pipeline/lib/datenbank-rohbau.ts`; der gemeinsame Teil in `ansicht-rohbau.ts` und `rohbau-skript.ts`)
 
 - **Rohbau:** Der Bau zeichnet Kopfleiste, Werkzeugleiste und die ersten vier Karten mit den echten Bausteinen und der echten Kopfdatei und legt sie über den Ladeschirm von `/datenbank/` (HTML 6,8 → 11,8 KB gepackt, passt noch in die erste Runde der Leitung).
 - **Er gilt nur, wo er dasselbe ist:** unter 640 px Breite, bis 960 px Höhe, am Tag des Baus, beim ersten Aufruf, ohne gemerkte Listen, Filter oder Ecchi. Sonst bleibt es beim Gerüst.
@@ -30,6 +30,6 @@ CLS bleibt 0. Kalender, News, Entdecken und Saison unverändert. Preis: 5 KB meh
 
 **Falle: Zeichnen im Bau.** `renderToStaticMarkup` kennt keine Portale und braucht bei `useSyncExternalStore` den dritten Wert. React stellt jedem Bild mit hohem Vorrang ein Vorladen voran; es fällt heraus, sonst lüde das Cover auch, wenn der Rohbau nicht gilt.
 
-**Wächter:** `pipeline/check-datenbank-rohbau.ts` (Bau, Seite und Skript im nachgebauten Browser), `rohbauMaengel` in `check-teilseiten.ts` (nach jedem Bau), Mutanten `datenbank-rohbau.json`.
+**Wächter:** `pipeline/check-datenbank-rohbau.ts` (Bau, Seite und Skript im nachgebauten Browser), `rohbauMaengel` (`rohbauten.ts`) in `check-teilseiten.ts` (nach jedem Bau), Mutanten `datenbank-rohbau.json`.
 
-**Offen:** Derselbe Weg für News (2,9 s, jetzt die langsamste Ansicht). Vor dem ersten Cover nur 12 statt 60 Karten zeichnen verkürzt nur noch die Zeit, bis die Karten bedienbar sind (vorher gemessen: 80 ms).
+**Seit demselben Tag auch für die [News](news-erste-kacheln-im-html-28-12-2026.md).** Offen: Vor dem ersten Cover nur 12 statt 60 Karten zeichnen verkürzt nur noch die Zeit, bis die Karten bedienbar sind (vorher gemessen: 80 ms).

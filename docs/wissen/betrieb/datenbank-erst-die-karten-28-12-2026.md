@@ -17,9 +17,9 @@ Befund: Live war die Datenbank die langsamste Ansicht (Lauf 52198379280, Lightho
 | Basis | 3225 | 2872 |
 | + Paket neben dem Bündel | 3224 | 2756 |
 | + Filter danach, eigene Tafel | 2927 | 2608 |
-| + ein Cover statt zwei, ohne Kopf des Kalenders | 2622 | 2244 |
+| + ein Cover zuerst, ohne Kopf des Kalenders | 2622 | 2244 |
 
-Endstand im gedrosselten Browser (390 px, 1,6 Mbit/s, 150 ms, CPU vierfach): Karten 2,72 → 2,16 s, erstes Cover zu sehen 2,90 → 2,28 s, zweites 2,87 → 2,70 s, alle im Bild 3,99 → 3,89 s, ganze Liste 5,59 → 5,69 s. CLS 0.
+Endstand im gedrosselten Browser (390 px, 1,6 Mbit/s, 150 ms, CPU vierfach): Karten 2,63 → 2,05 s, erstes Cover zu sehen 2,76 → 2,18 s, zweites 2,75 → 2,60 s, alle im Bild 3,89 → 3,79 s, ganze Liste 5,48 → 5,29 s, Blockierzeit gleich, CLS 0. Lighthouse am selben Stand: 3084 → 2631 ms.
 
 **Preis:** Wer im selben Moment, in dem die Karten kommen, auf „Filter“ tippt, wartet 0,5 statt 0,1 s. Ab dem Aufruf steht das Feld trotzdem früher da (2,86 statt 2,99 s). Danach gleich schnell.
 

@@ -26,6 +26,8 @@ CLS bleibt 0. Kalender, News, Entdecken und Saison unverändert. Preis: 5 KB meh
 
 **Falle: Warum das Bündel warten muss.** Lighthouse rechnet jedes Skript mit, das vor dem größten Bild **lief**, nicht jedes, das vor ihm geladen war. Ohne das Warten lief das Bündel auf dem schnellen Rechner vor dem ersten Zeichnen, der Wert blieb bei 2620 ms. Zwei `requestAnimationFrame` reichen dafür nicht, sie laufen auch, bevor das erste Bild am Schirm ist; erst der Eintrag `largest-contentful-paint` belegt es.
 
+**Falle: Fehler vor dem Körper.** Fehlt das Bündel im Netz, meldet das Vorladen im Kopf den Fehler, bevor der Ladeschirm gelesen ist. `melden` in `web/index.html` fand dann keinen Platz, und das Gerüst blieb für immer; jetzt wartet die Meldung auf den Körper (`tools/ladeausfall.test.mjs`).
+
 **Falle: Zeichnen im Bau.** `renderToStaticMarkup` kennt keine Portale und braucht bei `useSyncExternalStore` den dritten Wert. React stellt jedem Bild mit hohem Vorrang ein Vorladen voran; es fällt heraus, sonst lüde das Cover auch, wenn der Rohbau nicht gilt.
 
 **Wächter:** `pipeline/check-datenbank-rohbau.ts` (Bau, Seite und Skript im nachgebauten Browser), `rohbauMaengel` in `check-teilseiten.ts` (nach jedem Bau), Mutanten `datenbank-rohbau.json`.

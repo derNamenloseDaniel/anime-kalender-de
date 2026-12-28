@@ -440,8 +440,7 @@ function wortTrifftUngefaehr(suchwort: string, heuhaufen: string[]): boolean {
  */
 export function trifftGenau(suchwoerter: string[], felder: string[]): boolean {
   if (!suchwoerter.length) return true
-  const heu = felder.map(normalize)
-  return suchwoerter.every((w) => heu.some((h) => h.includes(w)) || felder.some((f) => ohneSatzzeichen(f).includes(w)))
+  return suchwoerter.every((w) => felder.some((f) => normalize(f).includes(w) || ohneSatzzeichen(f).includes(w)))
 }
 
 /** Stufe 2: Jedes Suchwort muss einem Titelwort ähneln. */
@@ -539,6 +538,8 @@ function mische<T>(a: Bewertet<T>[], b: Bewertet<T>[]): Bewertet<T>[] {
   return aus
 }
 
+const BEGINNT_MIT_BUCHSTABE = /^[\p{L}\p{N}]/u
+
 /** Was der strenge Durchgang über die Namen ergibt: die Titeltreffer (Stufen 0 bis 2) und der Rest für `zusatzStufen`. */
 interface Titelstufe<T> {
   suchwoerter: string[]
@@ -558,6 +559,8 @@ function* titelStufen<T>(quelle: T[], suchwoerter: string[], titel: (item: T) =>
   const kompakt = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, '')
   const ganzKompakt = suchwoerter.join('')
   const kompaktZaehlt = ganzKompakt.length >= 4
+  /* Das Umformen ist teuer: Ein Name, der mit einem anderen Buchstaben beginnt als die Eingabe, beginnt auch zusammengeschrieben nicht mit ihr. */
+  const kannBeginnen = (n: string) => n[0] === ganzKompakt[0] || !BEGINNT_MIT_BUCHSTABE.test(n)
   const sicher: Bewertet<T>[] = []
   const uebrig: { item: T; pos: number }[] = []
   let marke = performance.now()
@@ -566,7 +569,7 @@ function* titelStufen<T>(quelle: T[], suchwoerter: string[], titel: (item: T) =>
     const item = quelle[pos]!
     const felder = titel(item)
     const namen = felder.map(normalize)
-    const namenKompakt = kompaktZaehlt ? namen.map(kompakt) : []
+    const namenKompakt = kompaktZaehlt ? namen.filter(kannBeginnen).map(kompakt) : []
     if (namen.some((n) => n === ganz) || namenKompakt.some((n) => n === ganzKompakt)) sicher.push({ item, rang: 0, abstand: 0, pos })
     else if (namen.some((n) => n.startsWith(ganz)) || namenKompakt.some((n) => n.startsWith(ganzKompakt))) sicher.push({ item, rang: 1, abstand: 0, pos })
     else if (trifftGenau(suchwoerter, felder)) sicher.push({ item, rang: 2, abstand: keinWortanfang(suchwoerter, felder) * 1000 + kuerzesterName(suchwoerter, felder), pos })

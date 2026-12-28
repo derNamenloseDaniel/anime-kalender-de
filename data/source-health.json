@@ -5,8 +5,8 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2026-12-28T10:02:38.449Z",
-    "lastRun": "2026-12-28T10:02:38.449Z",
+    "lastOk": "2026-12-28T12:02:48.943Z",
+    "lastRun": "2026-12-28T12:02:48.943Z",
     "lastCount": 42
   },
   "anisearch": {
@@ -118,8 +118,8 @@
     "leerSeit": "2026-12-28T10:59:51.827Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-28T10:02:13.216Z",
-    "lastRun": "2026-12-28T10:02:13.216Z",
+    "lastOk": "2026-12-28T12:02:21.094Z",
+    "lastRun": "2026-12-28T12:02:21.094Z",
     "lastCount": 268
   },
   "cartoons": {
@@ -138,8 +138,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2026-12-28T10:02:42.055Z",
-    "lastRun": "2026-12-28T10:02:42.055Z",
+    "lastOk": "2026-12-28T12:02:52.631Z",
+    "lastRun": "2026-12-28T12:02:52.631Z",
     "lastCount": 288
   },
   "tv-de": {
@@ -174,10 +174,9 @@
     "lastCount": 3
   },
   "crunchyroll-woche": {
-    "lastOk": "2026-12-28T09:01:44.502Z",
-    "lastRun": "2026-12-28T10:02:11.128Z",
-    "lastCount": 0,
-    "lastError": "Kein Wochenprogramm-Artikel in der Kategorie gefunden"
+    "lastOk": "2026-12-28T12:02:19.470Z",
+    "lastRun": "2026-12-28T12:02:19.470Z",
+    "lastCount": 46
   },
   "adn-news": {
     "lastOk": "2026-12-28T02:01:19.968Z",
@@ -185,8 +184,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2026-12-28T10:02:40.760Z",
-    "lastRun": "2026-12-28T10:02:40.760Z",
+    "lastOk": "2026-12-28T12:02:51.242Z",
+    "lastRun": "2026-12-28T12:02:51.242Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -256,8 +255,8 @@
     "lastCount": 5
   },
   "tv-guide": {
-    "lastOk": "2026-12-28T10:02:42.047Z",
-    "lastRun": "2026-12-28T10:02:42.047Z",
+    "lastOk": "2026-12-28T12:02:52.622Z",
+    "lastRun": "2026-12-28T12:02:52.622Z",
     "lastCount": 372
   }
 }

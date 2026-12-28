@@ -13,6 +13,7 @@
 import { artikelAus, type Artikel } from './lib/anisearch-artikel.ts'
 import { todayIso } from '../shared/time.ts'
 import { artikelFaellig } from './lib/anisearch-faellig.ts'
+import { tageFortschreiben, type TagStand } from './lib/anisearch-tag-seit.ts'
 import { KENNUNG } from './lib/kennung.ts'
 import { log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 
@@ -27,7 +28,7 @@ const START = Date.now()
 const GRENZE = Number(/--limit[= ](\d+)/.exec(process.argv.join(' '))?.[1] ?? 400)
 const ZIEL = 'data/anisearch-artikel.json'
 
-interface Eintrag extends Artikel {
+interface Eintrag extends Artikel, TagStand {
   fetchedAt: string
   stand: number
 }
@@ -73,6 +74,7 @@ const warteschlange = [...artikel.entries()]
 
 log(`${warteschlange.length} von ${artikel.size} Artikelseiten offen, davon kommen ${Math.min(GRENZE, warteschlange.length)} dran`)
 
+const vorher = { ...bestand }
 let geholt = 0
 let fehlerInFolge = 0
 for (const [nr, { url }] of warteschlange.slice(0, GRENZE)) {
@@ -114,5 +116,6 @@ for (const [nr, { url }] of warteschlange.slice(0, GRENZE)) {
   await sleep(TAKT_MS)
 }
 
+log(`${tageFortschreiben(vorher, bestand, artikel, todayIso())} Ausgaben mit neuem Tag`)
 writeJson(ZIEL, bestand, true)
 log(`${geholt} Seiten geholt, ${Object.keys(bestand).length} insgesamt`)

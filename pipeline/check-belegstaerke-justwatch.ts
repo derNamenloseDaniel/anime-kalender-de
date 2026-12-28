@@ -75,7 +75,7 @@ try {
   const stufe = (t: Title, releases: Release[] = []) => mitBelegstaerke([t], releases, new Set())[0]?.dubConfidence
 
   console.log('\nBelegstärke: Welche JustWatch-Angebote zählen (Kulisse)')
-  const jw = ladeBelegsignale([]).justwatch
+  const jw = ladeBelegsignale([], '2026-12-28').justwatch
   const gefunden = [...(jw ?? [])]
   pruefe('Deutsch an Apple TV: zählt', jw?.has(APPLE) === true, gefunden)
   pruefe('MagentaTV mit Deutsch und Japanisch: zählt', jw?.has(APPLE_OHNE_MARKE) === true, gefunden)
@@ -108,7 +108,7 @@ try {
   pruefe('Kanal-Titel mit Amazons Angabe plus Marke: normal, nicht high', stufe(titel(AMAZON_UND_MARKE, marke)) === 'normal', stufe(titel(AMAZON_UND_MARKE, marke)))
   const mitTon = titel(APPLE_MIT_TON, { streams: [{ platform: 'netflix', url: 'x', dub: true }] as never })
   pruefe('Anbieter-Tonspur plus JustWatch am selben Titel: high, nicht very-high (dieselbe Aussage)', stufe(mitTon) === 'high', stufe(mitTon))
-  const kartei = { ...ladeBelegsignale([]), kartei: new Set([APPLE_MIT_TON]) }
+  const kartei = { ...ladeBelegsignale([], '2026-12-28'), kartei: new Set([APPLE_MIT_TON]) }
   pruefe('Synchronkartei plus JustWatch (ohne Tonspur): very-high', belegstaerke(titel(APPLE_MIT_TON), kartei) === 'very-high')
   pruefe('JustWatch zählt in belegstaerke() nur über das Signal', belegstaerke(titel(APPLE, marke), { ...kartei, kartei: new Set(), justwatch: undefined }) === 'normal')
   const nein = [{ platform: 'netflix', url: 'x', dub: false }]

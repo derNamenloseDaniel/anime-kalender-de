@@ -1,28 +1,35 @@
 import { readFileSync } from 'node:fs'
-import { gzipSync } from 'node:zlib'
-
-const KB = 1024
+import { isDeepStrictEqual } from 'node:util'
+import { addDays } from '../../shared/time.ts'
+import type { WochenDatei } from '../../shared/wochen-datei.ts'
+import { entpackeKachel } from '../../shared/wochen-packen.ts'
+import { fuegeWoche, WOCHE_START_GRENZE, type WochenRest } from '../../shared/wochen-teil.ts'
+import { gzipGroesse, teileWoche } from './wochen-teilen.ts'
 
 /**
- * Grenze für `woche-kacheln.json` (gzip, 25.10.2026): Die Datei zählt voll zum Start-Budget (`tools/start-budget.mjs`) und schwankt mit dem Inhalt
- * der Woche (+1,4 KB in einem Bau, 23.10.2026; +3 KB durch Toggo-Fensterblöcke, 07.11.2026). Stand 07.11.2026: 21,1 KB im Bestand, nach der
- * Kachel-Form der Toggo-Fenster (`shared/toggo-fenster.ts`) deutlich darunter; mit 22 KB bleibt der Bestandsbau rot, bevor ein Deploy am Budget scheitert.
+ * Urteil über `woche-kacheln.json` am Bestand (`{ code, text }`): Der Seitenbau teilt sie in eine Startdatei fester Größe und einen Rest (`shared/wochen-teil.ts`), auf
+ * ihre eigene Größe kommt es seit dem 27.12.2026 nicht mehr an (davor 22 KB; eine volle Woche hielt hier und am Start-Budget alles an). Rot ist nur, was die Bauart bricht:
+ * unlesbar, eine Startdatei über der Grenze oder Teile, die zusammen nicht die Woche ergeben. Warnung (Exit 0), wenn ein einzelner Tag die Startdatei sprengt.
  */
-export const WOCHE_GRENZE = 22 * KB
-
-/** Ab hier warnt der Bestandsbau (`⚠ WARNUNG`, Exit 0). 13 KB seit 27.12.2026: Mit 14,8 KB riss die Datei das Start-Budget (190 KB) um 1,3 KB, die alte Schwelle von 20 KB schwieg dazu. */
-export const WOCHE_WARNUNG = 13 * KB
-
-/** `{ code, text }` zur Größe einer Wochen-Datei; fehlende oder unlesbare Datei ist ein Fehler, kein Freibrief. */
-export function bewerteWocheGroesse(pfad: string, grenze: number = WOCHE_GRENZE, warnung: number = WOCHE_WARNUNG): { code: number; text: string } {
-  let bytes: number
+export function bewerteWocheGroesse(pfad: string, grenze: number = WOCHE_START_GRENZE): { code: number; text: string } {
+  let woche: WochenDatei
   try {
-    bytes = gzipSync(readFileSync(pfad), { level: 9 }).length
+    woche = entpackeKachel(JSON.parse(readFileSync(pfad, 'utf8')) as WochenDatei)
   } catch {
     return { code: 1, text: `woche-kacheln.json nicht lesbar: ${pfad}` }
   }
-  const kb = (b: number) => (b / KB).toFixed(1)
-  if (bytes > grenze) return { code: 1, text: `woche-kacheln.json ${kb(bytes)} KB gzip, ${kb(bytes - grenze)} KB über der Grenze von ${kb(grenze)} KB (Start-Budget)` }
-  if (bytes > warnung) return { code: 0, text: `⚠ WARNUNG woche-kacheln.json ${kb(bytes)} KB gzip, nur ${kb(grenze - bytes)} KB Luft zur Grenze von ${kb(grenze)} KB (Warnung ab ${kb(warnung)} KB)` }
-  return { code: 0, text: `woche-kacheln.json ${kb(bytes)} KB gzip von ${kb(grenze)} KB, ${kb(grenze - bytes)} KB Luft` }
+  const groessen: number[] = []
+  const angeschnitten: string[] = []
+  for (let i = 0; i < 7; i++) {
+    const tag = addDays(woche.von, i)
+    const t = teileWoche(woche, tag, grenze)
+    groessen.push(gzipGroesse(t.start))
+    if (t.angeschnitten) angeschnitten.push(tag)
+    if (groessen[i]! > grenze) return { code: 1, text: `Startdatei der Woche am ${tag}: ${groessen[i]} Byte gzip, erlaubt ${grenze}` }
+    const [start, rest] = [t.start, t.rest].map((teil) => teil && entpackeKachel(structuredClone(teil)))
+    if (!isDeepStrictEqual(rest ? fuegeWoche(start!, rest as WochenRest) : start, woche)) return { code: 1, text: `Start und Rest der Woche ergeben am ${tag} nicht woche-kacheln.json` }
+  }
+  const kb = (b: number) => (b / 1024).toFixed(1)
+  const text = `Startdatei der Woche ${kb(Math.min(...groessen))} bis ${kb(Math.max(...groessen))} KB gzip je nach Wochentag, Grenze ${kb(grenze)} KB`
+  return { code: 0, text: angeschnitten.length ? `⚠ WARNUNG ${text}; allein zu groß: ${angeschnitten.join(', ')} (die Seite wartet dann auf beide Teile)` : text }
 }

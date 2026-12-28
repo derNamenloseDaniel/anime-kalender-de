@@ -1,7 +1,9 @@
 import { useMemo } from 'react'
 import type { ReleaseEvent } from '@shared/types.ts'
+import type { TagZahlen, WochenErst } from '@shared/wochen-teil.ts'
 import type { Dataset } from '../lib/data.ts'
 import { istStaffelstart } from '../lib/staffelstart.ts'
+import { terminSorte } from '@shared/termin-sorte.ts'
 import { addDays, formatDate, nowHhMm, startOfWeek, todayIso, weekdayName } from '@shared/time.ts'
 import { fruehesteKommende, kachelAngabe } from '@shared/laeuft-jetzt.ts'
 import { useLang } from '../lib/i18n.tsx'
@@ -12,6 +14,7 @@ import { kartenArt } from '../lib/kachel-folgen.ts'
 import { eigenstaendigBeiAnbietern, kanalAnbieterVon, kanalStartVon, vereineAnbieter } from '../lib/anbieter-kachel.ts'
 import { gesehenLesen, useFremdesGesehen, neuAnKarte } from '../lib/gesehen.ts'
 import { PosterKarte } from './kalender/PosterKarte.tsx'
+import { StelleHalten, TagPlatz } from './kalender/TagPlatz.tsx'
 import { useHoverCover } from './kalender/HoverCover.tsx'
 import { TvKasten } from './kalender/TvKasten.tsx'
 import { ZweitanbieterZeilen } from './kalender/ZweitanbieterZeilen.tsx'
@@ -46,15 +49,13 @@ export function tageDerWoche(events: ReleaseEvent[], monday: string): Tag[] {
   return Array.from({ length: 7 }, (_, i) => {
     const date = addDays(monday, i)
     const alle = (byDate.get(date) ?? []).slice().sort(nachZeit)
-    /* Disc-Termine sind eine eigene Sorte: weniger interessant, gehören nicht in den Stream-Zähler. */
-    const disc = alle.filter((e) => e.releaseType === 'disc')
-    const stream = alle.filter((e) => e.platform !== 'tv' && e.releaseType !== 'disc')
+    const stream = alle.filter((e) => terminSorte(e) === 'stream')
     const imRaster = stream.filter((e) => !e.zweitanbieter)
     return {
       date,
       stream,
-      disc,
-      tv: alle.filter((e) => e.platform === 'tv'),
+      disc: alle.filter((e) => terminSorte(e) === 'disc'),
+      tv: alle.filter((e) => terminSorte(e) === 'tv'),
       zweit: stream.filter((e) => e.zweitanbieter),
       timed: imRaster.filter((e) => e.time),
       untimed: imRaster.filter((e) => !e.time),
@@ -65,6 +66,8 @@ export function tageDerWoche(events: ReleaseEvent[], monday: string): Tag[] {
 export interface WocheProps {
   data: Dataset
   events: ReleaseEvent[]
+  /** Gesetzt, solange `events` nur der Anfang der Woche ist (`shared/wochen-teil.ts`). */
+  erst?: WochenErst
   anchorDate: string
   favorites: Set<number>
   hidden: Set<number>
@@ -88,19 +91,48 @@ export function WeekView(p: WocheProps) {
   const today = todayIso()
   const monday = startOfWeek(p.anchorDate)
   const days = useMemo(() => tageDerWoche(p.events, monday), [p.events, monday])
+  const { erst } = p
   const { landingId, landingRef, now } = useSprungZuHeute({ days, today, monday })
   useZielTag(days.map((d) => d.date))
   const total = days.reduce((s, d) => s + d.stream.length + d.tv.length, 0)
 
   return (
-    <div className="flex flex-col">
-      {days.map((tag) => (
-        <TagZeile key={tag.date} tag={tag} p={p} today={today} now={now} landingId={landingId} landingRef={landingRef} />
-      ))}
-      {total === 0 && (
-        <p className="rounded-2xl border border-dashed border-ak-rand p-8 text-center text-sm text-ak-leise">{t('week.empty')}</p>
-      )}
-    </div>
+    <StelleHalten laedt={!!erst}>
+      <div className="flex flex-col">
+        {days.map((tag) =>
+          erst?.zahlen[tag.date] ? (
+            <TagUnterwegs key={tag.date} date={tag.date} zahlen={erst.zahlen[tag.date]!} p={p} today={today} />
+          ) : (
+            <TagZeile key={tag.date} tag={tag} p={p} today={today} now={now} landingId={landingId} landingRef={landingRef} />
+          ),
+        )}
+        {total === 0 && !erst && (
+          <p className="rounded-2xl border border-dashed border-ak-rand p-8 text-center text-sm text-ak-leise">{t('week.empty')}</p>
+        )}
+      </div>
+    </StelleHalten>
+  )
+}
+
+/** Der Rahmen eines Tages: Kopf, Karten und, wenn gezeigt, die Spalte „Im Fernsehen“. */
+const tagRahmen = (mitTv: boolean, vorbei: boolean): string =>
+  [
+    'grid grid-cols-1 gap-x-6 gap-y-3 border-t border-ak-linie py-5 lg:py-6',
+    mitTv ? 'lg:grid-cols-[110px_minmax(0,1fr)_300px]' : 'lg:grid-cols-[110px_minmax(0,1fr)]',
+    vorbei ? 'ak-vorbei' : '',
+  ].join(' ')
+
+const RASTER = 'grid grid-cols-2 content-start gap-x-3 gap-y-5 sm:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] sm:gap-x-3.5 lg:min-h-[250px]'
+
+/** Ein Tag aus `woche-rest.json`, solange die Datei unterwegs ist. Seine Zahl gilt für die Vorgabe; filtert jemand vorher, bleibt sie weg, bis sie stimmt. */
+function TagUnterwegs({ date, zahlen, p, today }: { date: string; zahlen: TagZahlen; p: WocheProps; today: string }) {
+  const { t } = useLang()
+  const heute = date === today
+  return (
+    <section data-datum={date} data-heute={heute ? '1' : undefined} aria-busy="true" aria-label={`${weekdayName(date)}, ${formatDate(date)}`} className={tagRahmen(p.tvAn, date < today)}>
+      <TagKopf date={date} heute={heute} zahl={p.gefiltert || !p.tvAn ? '' : zaehlung(...zahlen, t)} />
+      <TagPlatz zahlen={zahlen} raster={RASTER} mitTv={p.tvAn} />
+    </section>
   )
 }
 
@@ -119,6 +151,7 @@ function TagZeile({
   landingId?: string
   landingRef: React.RefObject<HTMLDivElement | null>
 }) {
+  const { t } = useLang()
   const heute = tag.date === today
   const vorbei = tag.date < today
   /* Ausgeschaltet bleibt der Kasten mit dem Auge stehen, solange der Tag Fernsehtermine hat — gezeigt werden dann nur Premieren. */
@@ -132,13 +165,9 @@ function TagZeile({
       data-datum={tag.date}
       data-heute={heute ? '1' : undefined}
       aria-label={`${weekdayName(tag.date)}, ${formatDate(tag.date)}`}
-      className={[
-        'grid grid-cols-1 gap-x-6 gap-y-3 border-t border-ak-linie py-5 lg:py-6',
-        zeigeTv ? 'lg:grid-cols-[110px_minmax(0,1fr)_300px]' : 'lg:grid-cols-[110px_minmax(0,1fr)]',
-        vorbei ? 'ak-vorbei' : '',
-      ].join(' ')}
+      className={tagRahmen(zeigeTv, vorbei)}
     >
-      <TagKopf tag={tag} heute={heute} tvAn={p.tvAn} />
+      <TagKopf date={tag.date} heute={heute} zahl={zaehlung(tag.stream.length, p.tvAn ? tag.tv.length : 0, tag.disc.length, t)} />
       <div className={['flex min-w-0 flex-col gap-4', rasterLeer && zeigeTv ? 'lg:min-h-[250px]' : ''].join(' ')}>
         {!rasterLeer && <PosterRaster tag={tag} p={p} heute={heute} now={now} landingId={landingId} landingRef={landingRef} />}
         <ZweitanbieterZeilen termine={tag.zweit} data={p.data} hidden={p.hidden} vorbeiBis={vorbeiBis} onOpen={p.onOpen} />
@@ -169,21 +198,19 @@ function TvSpalte({ tag, p, vorbeiBis, jetzt }: { tag: Tag; p: WocheProps; vorbe
   )
 }
 
-function TagKopf({ tag, heute, tvAn }: { tag: Tag; heute: boolean; tvAn: boolean }) {
+function TagKopf({ date, heute, zahl }: { date: string; heute: boolean; zahl: string }) {
   const { t } = useLang()
   const farbe = heute ? 'text-ak-akzent-text' : 'ak-titel text-ak-text'
   return (
     <div className="flex items-baseline gap-3 lg:flex-col lg:items-start lg:gap-1">
       <h2 className={`text-[13px] font-bold uppercase tracking-[0.12em] ${farbe}`}>
-        {weekdayName(tag.date, true)}
+        {weekdayName(date, true)}
         {heute && <span> · {t('week.today')}</span>}
       </h2>
       <span className={`order-first font-display text-3xl leading-none font-bold lg:order-none lg:text-[44px] ${farbe}`}>
-        {Number(tag.date.slice(8))}
+        {Number(date.slice(8))}
       </span>
-      <span className="ml-auto text-xs text-ak-leise lg:ml-0">
-          {zaehlung(tag.stream.length, tvAn ? tag.tv.length : 0, tag.disc.length, t)}
-      </span>
+      <span className="ml-auto text-xs text-ak-leise lg:ml-0">{zahl}</span>
     </div>
   )
 }
@@ -210,12 +237,7 @@ export function PosterRaster({
   const gruppen = buendeleKacheln(tag.stream.filter((e) => !e.zweitanbieter), (ev) => istStaffelstart(ev, p.data), (ev) => !!ev.premiere)
   const kacheln = vereineAnbieter(gruppen, eigenstaendigBeiAnbietern, kanalAnbieterVon(p.data.releaseBySlug))
   return (
-    <div
-      className={[
-        'grid grid-cols-2 content-start gap-x-3 gap-y-5 sm:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] sm:gap-x-3.5',
-        'lg:min-h-[250px]',
-      ].join(' ')}
-    >
+    <div className={RASTER}>
       {tag.stream.length === 0 && tag.disc.length === 0 && (p.gefiltert || !tag.tv.length) && (
         <p className="col-span-full pt-1 text-sm text-ak-sehr-leise">{t(p.gefiltert ? 'kal.nichtsGefiltert' : 'kal.keinTermin')}</p>
       )}

@@ -144,10 +144,11 @@ function useSprungBeiAnkunft(
       document.addEventListener('visibilitychange', onVisible)
       return () => document.removeEventListener('visibilitychange', onVisible)
     }
-    // Erst nach dem ersten Zeichnen: Die Höhe der Kopfleiste zu lesen erzwingt sonst die ganze Layoutberechnung der frisch
+    // Erst im nächsten Frame: Die Höhe der Kopfleiste zu lesen erzwingt sonst die ganze Layoutberechnung der frisch
     // gezeichneten Woche mitten im Effekt (Handy, CPU 4×: 67–318 ms, ein Block mit dem React-Zeichnen). Der Frame rechnet
-    // sie ohnehin; danach ist das Lesen billig. Der Sprung beginnt dadurch einen Frame später.
-    window.requestAnimationFrame(() => window.setTimeout(jump, 0))
+    // sie ohnehin, hier nur etwas früher. Bis 27.12.2026 wartete der Sprung noch das Ende des Frames ab; gemessen am 28.12.2026
+    // (CPU 4×, 14 Läufe) blockiert der Hauptfaden ohne das Warten nicht länger (457 statt 484 ms), und die Bewegung beginnt mit dem ersten Bild.
+    window.requestAnimationFrame(jump)
   }, [days, monday, today, landingId, landingRef, jumpedFor])
 }
 

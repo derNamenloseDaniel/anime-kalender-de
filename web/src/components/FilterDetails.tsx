@@ -545,7 +545,7 @@ function Grundgruppen({
   const statusListe = kalender ? TERMIN_STATUS : STATUS_OPTIONS
   const fskLabel = t('filter.fsk')
   const jahrLabel = t('filter.year')
-  const jahre = [...meta.years, ...JAHRZEHNTE]
+  const jahre = kalender ? [] : [...meta.years, ...JAHRZEHNTE]
   const filmSerieLabel = t('filter.filmSerie')
   const wertungLabel = t('filter.wertung')
   return (

@@ -35,7 +35,7 @@ const kurz = () => new Promise<void>((f) => setTimeout(f, 10))
 
 /* ---------- 1. Skript im Kopf ---------- */
 type Seite = { status?: number; start?: boolean; canonical?: string; bilder?: string[]; url: string }
-const NAMEN = ['meta', 'titles-core', 'releases', 'events', 'ak-umleitung', 'woche-kacheln']
+const NAMEN = ['meta', 'titles-core', 'releases', 'events', 'ak-umleitung', 'woche-start']
 const PANEL = ['/assets/Panel.js', '/assets/Panel.css']
 const VOLL = ['meta', 'titles-core', 'releases', 'events']
 const skript = vorladeSkript({ base: '/', kennungen: { ...Object.fromEntries(NAMEN.map((n) => [`${n}.json`, 'k'])), 'cartoon-seiten/': 'o' }, ersatz: 'e', woche: { von: '2026-12-21', bis: '2026-12-27' }, panel: PANEL }).replace(/^<script>/, '').replace(/<\/script>$/, '')
@@ -94,7 +94,7 @@ console.log('\nSkript im Kopf: der Titel kommt aus seiner Seite')
   pruefe('Datenbank: `meta.json` und das Paket des Panels statt der vollen Dateien, die Bilder der Seite folgen', db.vorab === `ak-umleitung,meta,${PAKET}` && db.danach === `hole /t/21/,${BILDER}`, db)
   pruefe('die App bekommt die gelesene Seite', db.seite === '/t/21/' && db.gescheitert === false && db.woche === false, db)
   const woche = await kopf('#/woche?t=21')
-  pruefe('Woche: dazu die Wochen-Datei', woche.vorab === `ak-umleitung,meta,woche-kacheln,${PAKET}` && woche.woche === true && woche.seite === '/t/21/', woche)
+  pruefe('Woche: dazu die Wochen-Datei', woche.vorab === `ak-umleitung,meta,woche-start,${PAKET}` && woche.woche === true && woche.seite === '/t/21/', woche)
   const spaeter = await kopf('#/woche?d=2027-02-05&t=21')
   pruefe('Woche mit späterem Datum: ohne sie', spaeter.vorab === `ak-umleitung,meta,${PAKET}` && spaeter.woche === false, spaeter)
   pruefe('leere Raute mit Titel (`#?t=`) ist die Woche, `/datenbank/#?t=` die Datenbank', (await kopf('#?t=21')).seite === '/t/21/' && (await kopf('#?t=21', '/datenbank/')).vorab === `ak-umleitung,meta,${PAKET}`)
@@ -127,7 +127,7 @@ const RELEASES = [{ slug: 'r-1', titleId: 900001, name: 'Titel 900001', platform
 const EVENTS = [{ id: 'r-1@2026-12-23', releaseSlug: 'r-1', titleId: 900001, date: '2026-12-23', name: 'Titel 900001', platform: 'netflix', releaseType: 'weekly', episode: 1 }] as unknown as ReleaseEvent[]
 const META = { generatedAt: '2026-12-25T03:00:00Z', genres: ['Action'], keywords: [], titleCount: 2, releaseCount: 1, eventCount: 1, attribution: [], platforms: [] }
 const DB_KOPF = { stand: HEUTE, titles: KERN, releases: RELEASES, events: EVENTS, gesamt: { ergebnisse: 2, mitSynchro: 2, zahlen: {} } }
-const INHALT: Record<string, unknown> = { 'meta.json': META, 'titles-core.json': KERN, 'releases.json': RELEASES, 'events.json': EVENTS, 'titles.json': TITEL, 'woche-kacheln.json': { von: '2026-12-21', bis: '2026-12-27', titles: [KERN[0]], releases: RELEASES, events: EVENTS }, 'datenbank-kopf.json': DB_KOPF, 'franchises.json': {}, 'cartoons.json': [] }
+const INHALT: Record<string, unknown> = { 'meta.json': META, 'titles-core.json': KERN, 'releases.json': RELEASES, 'events.json': EVENTS, 'titles.json': TITEL, 'woche-start.json': { von: '2026-12-21', bis: '2026-12-27', titles: [KERN[0]], releases: RELEASES, events: EVENTS }, 'datenbank-kopf.json': DB_KOPF, 'franchises.json': {}, 'cartoons.json': [] }
 const VOLLE = ['titles-core.json', 'releases.json', 'events.json']
 const daten = titelStartBauer({ kern: KERN, titles: TITEL, cartoons: [], reihen: {}, releases: RELEASES, events: EVENTS })(900003)!
 /** Die geholte Seite, soweit die App sie liest. */

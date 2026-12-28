@@ -89,7 +89,7 @@ const heikel: TitelStartDaten = { ...drei, titles: drei.titles.map((t) => ({ ...
 
 console.log('\nVorladen: die Titelseite holt nur, was sie braucht')
 {
-  const namen = ['meta', 'titles-core', 'releases', 'events', 'ak-umleitung', 'woche-kacheln']
+  const namen = ['meta', 'titles-core', 'releases', 'events', 'ak-umleitung', 'woche-start']
   /* Mit dem Schnitt, den der Seitenbau an jeder Titelseite macht. */
   const skript = ohneReiterListen(vorladeSkript({ base: '/', kennungen: Object.fromEntries(namen.map((n) => [`${n}.json`, 'k'])), ersatz: 'e', woche: { von: '2026-12-21', bis: '2026-12-27' } })).replace(/^<script>/, '').replace(/<\/script>$/, '')
   const lauf = (pathname: string, hash: string, marke?: number, heute = HEUTE) => {
@@ -101,11 +101,11 @@ console.log('\nVorladen: die Titelseite holt nur, was sie braucht')
   }
   const gleich = (name: string, ist: { links: string; woche?: boolean }, links: string, woche: boolean) => pruefe(name, ist.links === links && ist.woche === woche, ist)
   const VOLL = 'ak-umleitung,meta,titles-core,releases,events'
-  gleich('Titel ohne Datum: die Woche', lauf('/t/21/', '#/woche', 21), 'ak-umleitung,meta,woche-kacheln', true)
-  gleich('Titel mit Termin in dieser Woche: die Woche', lauf('/t/21/', '#/woche?d=2026-12-27', 21), 'ak-umleitung,meta,woche-kacheln', true)
+  gleich('Titel ohne Datum: die Woche', lauf('/t/21/', '#/woche', 21), 'ak-umleitung,meta,woche-start', true)
+  gleich('Titel mit Termin in dieser Woche: die Woche', lauf('/t/21/', '#/woche?d=2026-12-27', 21), 'ak-umleitung,meta,woche-start', true)
   gleich('Titel mit späterem Termin: nur meta, keine vollen Dateien', lauf('/t/21/', '#/woche?d=2027-02-05', 21), 'ak-umleitung,meta', false)
   gleich('Seite aus einer alten Woche: nur meta', lauf('/t/21/', '#/woche', 21, '2026-12-28'), 'ak-umleitung,meta', false)
-  gleich('Cartoon (Name im Pfad, Kennung im Hash)', lauf('/t/ein-name-5/', '#/woche?t=-5', -5), 'ak-umleitung,meta,woche-kacheln', true)
+  gleich('Cartoon (Name im Pfad, Kennung im Hash)', lauf('/t/ein-name-5/', '#/woche?t=-5', -5), 'ak-umleitung,meta,woche-start', true)
   gleich('anderer Titel im Hash: volle Dateien', lauf('/t/21/', '#/woche?t=22', 21), VOLL, false)
   gleich('Titelseite mit Datenbank dahinter: nur meta', lauf('/t/21/', '#/datenbank', 21), 'ak-umleitung,meta', false)
   gleich('Titelseite mit einer anderen Ansicht dahinter: volle Dateien', lauf('/t/21/', '#/monat', 21), VOLL, false)
@@ -114,7 +114,7 @@ console.log('\nVorladen: die Titelseite holt nur, was sie braucht')
 
 /* Netz: jede Datei wartet, bis der Test sie freigibt; ohne Eintrag kommt 404. */
 const META = { generatedAt: '2026-12-25T03:00:00Z', genres: ['Action'], keywords: [], titleCount: 1, releaseCount: 1, eventCount: 1, attribution: [], platforms: [] }
-const INHALT: Record<string, unknown> = { 'meta.json': META, 'titles-core.json': KERN, 'releases.json': RELEASES, 'events.json': EVENTS, 'titles.json': TITEL, 'woche-kacheln.json': { von: '2026-12-21', bis: '2026-12-27', titles: [KERN[1]], releases: [RELEASES[0]], events: [EVENTS[2]] }, 'news.json': [], 'franchises.json': REIHEN, 'index.json': [], 'cartoons.json': CARTOONS, 'ohne-synchro.json': [{ id: 900030, titleDe: 'Titel 900030', format: 'TV', genres: ['Action'], coverImage: 'dreissig.jpg' }] }
+const INHALT: Record<string, unknown> = { 'meta.json': META, 'titles-core.json': KERN, 'releases.json': RELEASES, 'events.json': EVENTS, 'titles.json': TITEL, 'woche-start.json': { von: '2026-12-21', bis: '2026-12-27', titles: [KERN[1]], releases: [RELEASES[0]], events: [EVENTS[2]] }, 'news.json': [], 'franchises.json': REIHEN, 'index.json': [], 'cartoons.json': CARTOONS, 'ohne-synchro.json': [{ id: 900030, titleDe: 'Titel 900030', format: 'TV', genres: ['Action'], coverImage: 'dreissig.jpg' }] }
 const VOLLE = ['titles-core.json', 'releases.json', 'events.json']
 let gefragt: string[] = []
 let gesperrt: string[] = []

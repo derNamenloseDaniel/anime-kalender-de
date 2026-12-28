@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import { vorladeSkript } from './vite-vorladen.ts'
 
-const KENNUNGEN = { 'meta.json': 'mmmmmmmm', 'titles-core.json': 'tttttttt', 'releases.json': 'rrrrrrrr', 'events.json': 'eeeeeeee', 'ak-umleitung.json': 'uuuuuuuu', 'woche-kacheln.json': 'kkkkkkkk' }
+const KENNUNGEN = { 'meta.json': 'mmmmmmmm', 'titles-core.json': 'tttttttt', 'releases.json': 'rrrrrrrr', 'events.json': 'eeeeeeee', 'ak-umleitung.json': 'uuuuuuuu', 'woche-start.json': 'kkkkkkkk' }
 const WOCHE = { von: '2026-12-14', bis: '2026-12-20' }
 const FEST = '2026-12-16'
 const skript = vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'ersatz', woche: WOCHE }).replace(/^<script>/, '').replace(/<\/script>$/, '')
@@ -16,7 +16,7 @@ const skript = vorladeSkript({ base: '/', kennungen: KENNUNGEN, ersatz: 'ersatz'
 const UM = '/data/ak-umleitung.json?v=uuuuuuuu'
 const VOLL = ['/data/meta.json?v=mmmmmmmm', '/data/titles-core.json?v=tttttttt', '/data/releases.json?v=rrrrrrrr', '/data/events.json?v=eeeeeeee']
 const META = VOLL[0]
-const TEIL = ['/data/meta.json?v=mmmmmmmm', '/data/woche-kacheln.json?v=kkkkkkkk']
+const TEIL = ['/data/meta.json?v=mmmmmmmm', '/data/woche-start.json?v=kkkkkkkk']
 
 /** Führt das Skript mit Adresse und Speicher aus und gibt die Adressen der Vorlade-Links in ihrer Reihenfolge zurück. `speicher === null`: gesperrt. */
 function lauf(pfad, hash, speicher = {}) {

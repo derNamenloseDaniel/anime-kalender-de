@@ -62,7 +62,7 @@ const DATEIEN: Record<string, unknown> = {
   'news-kopf.json': { news: MELDUNGEN.slice(0, 2), titles: [titel(900001)], releases: [{ slug: 'k', titleId: 900001, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate: '2026-12-20' } }] },
   'entdecken-kopf.json': { titles: MOSAIK.map(titel), releases: [] },
   'saison-kopf.json': { stand: HEUTE, saison: { jahr: 2026, saison: 'FALL' }, titles: [], releases: [] },
-  'woche-kacheln.json': { von: '2026-12-21', bis: '2026-12-27', titles: [titel(900001)], releases: [], events: [] },
+  'woche-start.json': { von: '2026-12-21', bis: '2026-12-27', titles: [titel(900001)], releases: [], events: [] },
   'empfehlung.json': { pool: 48, genres: ['Action', 'Comedy', 'Drama', 'Sport'], keywords: ['a', 'b', 'c', 'd'], einstiege: EINSTIEGE, reihe: {} },
 }
 const VOLLE = ['titles-core.json', 'releases.json', 'events.json']
@@ -142,7 +142,7 @@ if (process.argv[2]?.startsWith('kalender')) {
     console.log(`KALENDER ${JSON.stringify({ skelett: ohne.includes(renderToStaticMarkup(h(WochenSkelett))), danach: mit.includes('animate-pulse'), woche: mit.includes(`data-datum="${HEUTE}"`) })}`)
     process.exit(0)
   }
-  if (process.argv[2] === 'kalender-ohne-woche') fehlt = 'woche-kacheln.json'
+  if (process.argv[2] === 'kalender-ohne-woche') fehlt = 'woche-start.json'
   const vorher = da()
   let stand: ReturnType<typeof useStartdaten> | undefined
   let zuerst: boolean | undefined

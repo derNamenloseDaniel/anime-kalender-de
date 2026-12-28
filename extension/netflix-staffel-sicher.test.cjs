@@ -91,6 +91,25 @@ async function ganzeReihe(fall, name) {
   return w
 }
 
+/**
+ * Der Serienname steht im Menü vor der Nummer (80227705, Bericht vom 28.12.2026). Was das Auswahlfeld nach der Wahl zeigt, ist nicht
+ * gemessen, also gelten beide Formen; einmal steht es schon zu Beginn auf Staffel 1.
+ */
+async function nameVorDerNummer() {
+  const FINDUS = { reihe: '80227705', eintrag: eintrag('Pettersson und Findus', undefined, [[1, -65740, 52, undefined]]), laengen: [13, 13], beginn: [1, 1] }
+  const name = (n) => `Pettersson und Findus, Staffel ${n} `
+  const kurz = (text) => (text === ALLE ? ALLE : /Staffel \d/.exec(text)[0])
+  for (const [form, feld, kopf] of [
+    ['voller Name', undefined, ALLE],
+    ['nur „Staffel N“', kurz, ALLE],
+    ['voller Name, Beginn auf Staffel 1', undefined, 'Pettersson und Findus, Staffel 1'],
+  ]) {
+    const w = await klick(await seite(FINDUS, { name, kopf, menue: { feld } }))
+    pruefe(`80227705, Auswahlfeld zeigt ${form}: 26 Folgen, jede mit ihrer Staffel`, w.posts.length === 26 && falsche(w.posts).length === 0 && stellen(w.posts) === 26, [w.posts.length, falsche(w.posts).slice(0, 3)])
+    pruefe('… die Auswahl steht danach wieder wie vorher', w.run('angezeigterNetflixName()') === kopf && w.gewaehlt.length > 0, [w.run('angezeigterNetflixName()'), w.gewaehlt])
+  }
+}
+
 /** 1b. Einzelmeldung (voller Lauf): dieselbe Staffel, ohne dass der Player sie nennt. */
 async function einzeln(fall, s, name) {
   const w = await seite(fall)
@@ -433,6 +452,7 @@ async function sammeldurchgang() {
 async function alles() {
   console.log('Netflix: Staffel ohne die Liste des Players\n')
   await auftragsFaelle()
+  await nameVorDerNummer()
   await gezeigteStaffel()
   await eineOffeneFolge()
   await ohneEintrag()

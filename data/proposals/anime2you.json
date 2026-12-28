@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-27T20:02:30.584Z",
+  "scrapedAt": "2026-12-28T00:01:51.480Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 18,
     "schon in einem Rubrik-Feed gelesen": 5,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -59,6 +59,48 @@
         {
           "month": "2027-04",
           "context": "Serie verkündet. Einen ersten Trailer findet ihr weiter unten. Start im April 2027 »Millennium Family« startet demzufolge im April 2027 im"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Streaming-Guide: 16 Neuzugänge bei Netflix und Co. in KW 53/2026",
+      "articleUrl": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/",
+      "publishedAt": "2026-12-27",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll",
+        "netflix",
+        "adn"
+      ],
+      "dates": [
+        {
+          "iso": "2026-12-28",
+          "context": "g-Guide: 16 Neuzugänge bei Netflix und Co. in KW 53/2026 Zwischen dem 28. Dezember 2026 und dem 3. Januar 2027 erweitern sechs Streaming-Anb"
+        },
+        {
+          "iso": "2027-01-03",
+          "context": "Netflix und Co. in KW 53/2026 Zwischen dem 28. Dezember 2026 und dem 3. Januar 2027 erweitern sechs Streaming-Anbieter ihr Programm um insg"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 53/2026",
+      "articleUrl": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+      "publishedAt": "2026-12-27",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2026-12-28",
+          "context": "ender, damit ihr keine Sendung verpasst! Premieren und Highlights Vom 28. Dezember 2026 bis 3. Januar 2027 erwarten euch wieder zahlreiche A"
+        },
+        {
+          "iso": "2027-01-03",
+          "context": "Sendung verpasst! Premieren und Highlights Vom 28. Dezember 2026 bis 3. Januar 2027 erwarten euch wieder zahlreiche Anime-Highlights im Fer"
         }
       ],
       "dub": "unklar",
@@ -844,12 +886,7 @@
         "disneyplus",
         "adn"
       ],
-      "dates": [
-        {
-          "iso": "2026-12-27",
-          "context": "22 Neuzugänge bei Netflix und Co. in KW 52/2026 Zwischen dem 21. und 27. Dezember 2026 erweitern insgesamt sieben Streaming-Anbieter ihr Pr"
-        }
-      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": true,
       "sammel": [

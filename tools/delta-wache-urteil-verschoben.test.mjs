@@ -202,9 +202,11 @@ try {
   assert.equal(rb.auffaellig, undefined, 'Rückfall: beide Titel erklärt')
   assert.deepEqual(rb.erklaert.slice(0, 2), ['1 Titel verschoben nach ohne-synchro: Nach ohne-synchro', '1 Titel zusammengelegt (zuAk): Zusammengelegt'])
   assert.deepEqual(rb.titelWeg, [900301, 900302])
-  assert.deepEqual(titelRot('nur-ohne-synchro', ohneSynchro).auffaellig, ['1 Titel weniger'])
-  assert.deepEqual(titelRot('nur-zuak', kennungen).auffaellig, ['1 Titel weniger'])
-  assert.deepEqual(titelRot('keine', {}).auffaellig, ['2 Titel weniger'])
+  // Seit N184 nennt die Zeile den Titel dazu (`lib/bestand-fehlt.ts`), auch wenn nur die Summe rot ist.
+  const weg = (name, id) => `Titel von der Seite verschwunden: ${name} (${id}) – ohne erkennbaren Grund`
+  assert.deepEqual(titelRot('nur-ohne-synchro', ohneSynchro).auffaellig, ['1 Titel weniger', weg('Zusammengelegt', 900302)])
+  assert.deepEqual(titelRot('nur-zuak', kennungen).auffaellig, ['1 Titel weniger', weg('Nach ohne-synchro', 900301)])
+  assert.deepEqual(titelRot('keine', {}).auffaellig, ['2 Titel weniger', weg('Nach ohne-synchro', 900301), weg('Zusammengelegt', 900302)])
 
   // Grenze des Rückfalls: Bleibt die Summe gleich, liest er keine Erklärung. Er bleibt dann rot und nennt keine Kennung; nie umgekehrt.
   const netflix = { platform: 'netflix', url: 'https://www.netflix.com/title/900303', dub: true }

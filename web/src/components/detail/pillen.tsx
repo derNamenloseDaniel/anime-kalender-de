@@ -129,7 +129,12 @@ export function farbeZuAnbieter(voll: string): string | undefined {
 }
 
 /** Was die Oberfläche je Weg einer Pille braucht. */
-type Eintrag = Pick<WatchLink, 'url' | 'nurFolge' | 'dubRanges' | 'dubAbgeleitet' | 'gemeldet'> & { label?: string }
+type Eintrag = Pick<WatchLink, 'url' | 'nurFolge' | 'dubRanges' | 'dubAbgeleitet' | 'gemeldet'> & {
+  /** Der Zusatz neben dem gemeinsamen Namen der Gruppe. */
+  label?: string
+  /** Der eigene Name, wo die Gruppe keinen gemeinsamen hat: Ihr `shop` ist dann nur der des ersten Wegs. */
+  name?: string
+}
 
 const eintragVon = (l: WatchLink): Eintrag => ({
   url: l.url,
@@ -178,7 +183,7 @@ export function gruppiereKaufwege(links: WatchLink[]): { shop: string; eintraege
       /* Die Adresse ist TMDBs Übersicht, nicht der Anbieter — das steht an der Pille. */
       return {
         shop: liste[0].ueberTmdb ? translate('detail.ueberTmdb', { name: liste[0].name }) : liste[0].name,
-        eintraege: liste.map(eintragVon),
+        eintraege: liste.map((l) => (liste.length > 1 && !l.ueberTmdb ? { name: l.name, ...eintragVon(l) } : eintragVon(l))),
       }
     }
     return {

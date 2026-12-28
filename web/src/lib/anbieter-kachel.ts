@@ -1,7 +1,7 @@
 import { zeitMitMarke } from '@shared/zeit-text.ts'
 import type { Release, ReleaseEvent, Title } from '@shared/types.ts'
 import { kanalStartBeiKaufweg } from '@shared/kanal-start.ts'
-import { anbieterDesKanals } from '@shared/kanal-anbieter.ts'
+import { anbieterDesKanals } from '@shared/kanal-tabelle.ts'
 
 /**
  * Eine Kachel mit allen Anbietern eines Titels an einem Tag: je Anbieter ein Bündel (`buendeleKacheln`), das erste

@@ -7870,7 +7870,8 @@ console.log('\nOmU-Meldung:')
   const m = omuMeldungen([titel, monat], [])
   pruefe('OmU: ein Start mit Tag wird Meldung am Tag der Quelle, mit Beleg und Kennzeichen „Synchro angekündigt"', m.length === 2 && m[0]!.fallback === '2026-09-15' && m[0]!.datum === '2026-10-11' && m[0]!.belege?.length === 1 && m[0]!.omu === 'synchro-angekuendigt', m)
   /* PSYREN (10.10.2026): Die Quelle nennt nur „Oktober" — „Synchro angekündigt" hat trotzdem seinen Beleg und seinen Tag. */
-  const { omuStartText, omuLetzterTag, streamNurOmu } = await import('../shared/ankuendigung.ts')
+  const { omuStartText, omuLetzterTag } = await import('../shared/ankuendigung.ts')
+  const { streamNurOmu } = await import('../shared/nur-deutsch.ts')
   pruefe('OmU: nennt die Quelle nur den Monat, wird es eine Meldung am Tag der Quelle mit dem Monat', m[1]!.datum === '2026-10' && m[1]!.fallback === '2026-09-15' && m[1]!.belege?.length === 1, m[1])
   pruefe('OmU: „am 11.10.2026" mit Tag, „im Oktober 2026" mit Monat; der Monat bevorsteht bis zu seinem Ende', omuStartText('2026-10-11') === 'am 11.10.2026' && omuStartText('2026-10') === 'im Oktober 2026' && omuLetzterTag('2026-10') === '2026-10-31' && omuLetzterTag('2026-10-11') === '2026-10-11')
   /* Die Pille beim Anbieter des Simulcasts sagt „OmU", solange dort keine deutsche Fassung belegt ist. */

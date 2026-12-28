@@ -68,7 +68,7 @@ export function DatenbankBereich(p: DatenbankBereichProps) {
     if (!teilweise) void dbFilterVorab()
   }, [teilweise])
   const herkunftZaehlung = useMemo(() => (teilweise ? undefined : zaehleHerkunft(p.quelle)), [p.quelle, teilweise])
-  const kern = useMemo(() => (teilweise ? undefined : { titel: p.quelle, releasesByTitle: data.releasesByTitle, gruppiert: p.grouped, sort: route.sort ?? 'relevanz', suche: route.filters.search }), [teilweise, p.quelle, data.releasesByTitle, p.grouped, route.sort, route.filters.search])
+  const kern = useMemo(() => (teilweise ? undefined : { titel: p.quelle, releasesByTitle: data.releasesByTitle, nurUntertitelByTitle: data.nurUntertitelByTitle, gruppiert: p.grouped, sort: route.sort ?? 'relevanz', suche: route.filters.search }), [teilweise, p.quelle, data.releasesByTitle, data.nurUntertitelByTitle, p.grouped, route.sort, route.filters.search])
   const ansicht = (
     <>
       {p.geladen ? (

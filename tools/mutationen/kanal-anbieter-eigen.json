@@ -10,10 +10,10 @@
     "name": "shared/kanal-anbieter.ts:28 Eigen-Prüfung entfernt (alter Fehler)",
     "aenderungen": [
       {
-        "datei": "shared/kanal-anbieter.ts",
+        "datei": "shared/kanal-tabelle.ts",
         "suche": "Object.hasOwn(KANAL_ANBIETER, schluessel)",
         "ersetze": "true",
-        "zeile": 28
+        "zeile": 22
       }
     ],
     "tests": [
@@ -24,10 +24,10 @@
     "name": "shared/kanal-anbieter.ts:28 Eigen-Prüfung umgekehrt",
     "aenderungen": [
       {
-        "datei": "shared/kanal-anbieter.ts",
+        "datei": "shared/kanal-tabelle.ts",
         "suche": "Object.hasOwn(KANAL_ANBIETER, schluessel)",
         "ersetze": "!Object.hasOwn(KANAL_ANBIETER, schluessel)",
-        "zeile": 28
+        "zeile": 22
       }
     ],
     "tests": [
@@ -38,10 +38,10 @@
     "name": "shared/kanal-anbieter.ts:28 Eigen-Prüfung immer falsch",
     "aenderungen": [
       {
-        "datei": "shared/kanal-anbieter.ts",
+        "datei": "shared/kanal-tabelle.ts",
         "suche": "Object.hasOwn(KANAL_ANBIETER, schluessel)",
         "ersetze": "false",
-        "zeile": 28
+        "zeile": 22
       }
     ],
     "tests": [
@@ -52,10 +52,10 @@
     "name": "shared/kanal-anbieter.ts:27 Kleinschreibung entfernt",
     "aenderungen": [
       {
-        "datei": "shared/kanal-anbieter.ts",
+        "datei": "shared/kanal-tabelle.ts",
         "suche": ".toLowerCase()",
         "ersetze": "",
-        "zeile": 27
+        "zeile": 21
       }
     ],
     "tests": [
@@ -66,10 +66,10 @@
     "name": "shared/kanal-anbieter.ts:27 undefined wird nicht zu leerem Text",
     "aenderungen": [
       {
-        "datei": "shared/kanal-anbieter.ts",
+        "datei": "shared/kanal-tabelle.ts",
         "suche": "(kanal ?? '')",
         "ersetze": "(kanal ?? 'adn')",
-        "zeile": 27
+        "zeile": 21
       }
     ],
     "tests": [
@@ -80,10 +80,10 @@
     "name": "shared/kanal-anbieter.ts:21 Tabelle: crunchyroll zeigt auf adn",
     "aenderungen": [
       {
-        "datei": "shared/kanal-anbieter.ts",
+        "datei": "shared/kanal-tabelle.ts",
         "suche": "crunchyroll: 'crunchyroll'",
         "ersetze": "crunchyroll: 'adn'",
-        "zeile": 21
+        "zeile": 15
       }
     ],
     "tests": [

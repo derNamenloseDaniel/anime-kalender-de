@@ -124,6 +124,8 @@ for (const status of ['queued', 'pending', 'waiting', 'requested']) {
 {
   const u = wahl.ketteLaufUrteil?.([echterLauf({ start: vor(3600) })], JETZT, 8354, KOPF)
   pruefe('ketteLaufUrteil: hängender Lauf nennt den Grund', u?.art === 'nein' && u.grund === 'Prüfkette seit 60 min offen', u)
+  const s = wahl.ketteLaufUrteil?.([echterLauf({ start: 'x' })], JETZT, 8354, KOPF)
+  pruefe('ketteLaufUrteil: Startzeit unlesbar ist „unklar“', s?.art === 'unklar', s)
 }
 
 console.log(fehler === 0 ? `nacht-merger-laufende-kette.test: ${anzahl} Fälle grün` : `nacht-merger-laufende-kette.test: ${fehler} von ${anzahl} rot`)

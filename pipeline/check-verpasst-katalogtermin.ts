@@ -106,6 +106,7 @@ const kurz = (e: VerpasstEintrag | undefined) => e && [e.bereich, e.folgen, e.an
   assert.equal(frage([weg('netflix', [[4, 12, true]]), weg('crunchyroll')])?.ab, 1, 'ein Weg ohne Bereiche führt den ganzen Titel')
   assert.equal(frage([weg('netflix', [[4, 12, true]]), weg('crunchyroll', [[2, 12, true]])])?.ab, 2, 'der früheste zählt')
   assert.equal(frage([weg('netflix', [[1, 3, true], [6, 12, true]])], 3)?.ab, 6, 'nach Folge 3 geht es mit 6 weiter')
+  assert.equal(frage([weg('netflix', [[4, 12, true]])], 5)?.ab, 6, 'mitten im Bereich: ab der ersten ungesehenen')
   assert.equal(frage([{ ...weg('netflix', [[4, 12, true]]) }, { ...weg('youtube'), dub: false }])?.ab, 4, 'ein Weg ohne Deutsch zählt nicht')
 
   /* Gemerkt wird je Titel, Minute und Releases: Eine Folge, die gerade erscheint, steht in der nächsten Minute da. */

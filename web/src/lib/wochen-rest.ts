@@ -41,8 +41,9 @@ export async function ladeWochenStart(route: Pick<AppRoute, 'date' | 'filters'>,
 
 /** So lange wartet der Rest höchstens auf das erste Bild. */
 export const ERSTES_BILD_FRIST_MS = 1500
+const BILD_FERTIG = ['load', 'error'] as const
 
-/** Ruft `los` einmal: bei Bedienung sofort, sonst zwei Bilder des Browsers, nachdem das erste Kartenbild geladen ist (dann ist es zu sehen), spätestens nach der Frist. */
+/** Ruft `los` einmal: bei Bedienung sofort, sonst zwei Bilder des Browsers, nachdem das erste Kartenbild geladen (dann ist es zu sehen) oder gescheitert ist, spätestens nach der Frist. */
 export function nachErstemBild(los: () => void, nurBedienung = false): () => void {
   let marke = 0
   const abbau: (() => void)[] = []
@@ -57,11 +58,14 @@ export function nachErstemBild(los: () => void, nurBedienung = false): () => voi
   }
   if (nurBedienung) return halt
   const gezeichnet = () => (marke ||= requestAnimationFrame(() => (marke = requestAnimationFrame(jetzt))))
-  /* `load` steigt nicht auf, wird aber eingefangen. */
+  /* `load` und `error` steigen nicht auf, werden aber eingefangen. */
   const beiBild = (e: Event) => (e.target as Element).matches?.('article img') && gezeichnet()
-  document.addEventListener('load', beiBild, true)
+  for (const art of BILD_FERTIG) {
+    document.addEventListener(art, beiBild, true)
+    abbau.push(() => document.removeEventListener(art, beiBild, true))
+  }
   const frist = window.setTimeout(jetzt, ERSTES_BILD_FRIST_MS)
-  abbau.push(() => document.removeEventListener('load', beiBild, true), () => window.clearTimeout(frist), () => cancelAnimationFrame(marke))
+  abbau.push(() => window.clearTimeout(frist), () => cancelAnimationFrame(marke))
   if ([...document.querySelectorAll<HTMLImageElement>('article img')].some((b) => b.complete)) gezeichnet()
   return halt
 }

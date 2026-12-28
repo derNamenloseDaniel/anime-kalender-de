@@ -92,7 +92,7 @@ Object.assign(MiniKnoten.prototype, {
   getBoundingClientRect(this: MiniKnoten) {
     const alle = sektionen()
     const i = alle.indexOf(this)
-    const top = alle.slice(0, Math.max(0, i)).reduce((s, x) => s + hoehe(x), 0) - 780
+    const top = alle.slice(0, Math.max(0, i)).reduce((s, x) => s + hoehe(x), 0) - window.scrollY
     return { top, bottom: top + hoehe(this), height: hoehe(this), left: 0, right: 0, width: 0 }
   },
 })
@@ -101,7 +101,7 @@ Object.assign(document, {
   querySelectorAll: (wahl: string) => (wahl === 'section[data-datum]' ? sektionen() : []),
 })
 const dokument = document as unknown as MiniKnoten
-const bildDa = () => dokument.hoerer.get('load')?.forEach((x) => x.f({ target: { matches: (w: string) => w === 'article img' } }))
+const bildDa = (art = 'load') => dokument.hoerer.get(art)?.forEach((x) => x.f({ target: { matches: (w: string) => w === 'article img' } }))
 const zeichne = () => { const jetzt = bilder; bilder = []; for (const f of jetzt) f() }
 /** Das erste Bild ist geladen und, zwei Bilder des Browsers später, zu sehen. */
 const bildZuSehen = () => {
@@ -213,6 +213,23 @@ console.log('\nDie nächste Bedienung')
 }
 await act(async () => wurzel.unmount())
 
+console.log('\nWer ganz oben steht, bleibt oben')
+{
+  const { StelleHalten } = await import('../web/src/components/kalender/TagPlatz.tsx')
+  const probe = createRoot(dom.wurzel as never)
+  const woche = (laedt: boolean) => h(StelleHalten, { laedt, children: [h('section', { key: 1, 'data-datum': TAGE[0], 'aria-busy': laedt || undefined }), h('section', { key: 2, 'data-datum': TAGE[1] })] })
+  const wachse = async (scrollY: number) => {
+    Object.assign(window, { scrollY })
+    gerollt.length = 0
+    await act(async () => probe.render(woche(true)))
+    await act(async () => probe.render(woche(false)))
+    return gerollt.map((g) => g.top).join()
+  }
+  const ergebnis = [await wachse(0), await wachse(60)]
+  pruefe('der Montag wächst um 100: ganz oben rollt nichts, etwas tiefer hält die Seite den fertigen Tag darunter', ergebnis.join('|') === '|100', ergebnis)
+  await act(async () => probe.unmount())
+}
+
 console.log('\nWann der Anfang reicht')
 {
   const mit = (k: string, w: string) => { speicher.clear(); speicher.set(k, w); const r = erstReicht(erst, HEUTE, EMPTY_FILTERS); speicher.clear(); return r }
@@ -252,20 +269,25 @@ console.log('\nDas erste Bild')
   pruefe('ohne Bild nach der Frist, einmal', vorher === 0 && los === 1, [vorher, los])
   tippe()
   pruefe('danach ist abgebaut', los === 1)
+  neu()
+  bildDa('error')
+  zeichne()
+  zeichne()
+  pruefe('ein gescheitertes Bild zählt wie ein geladenes', los === 2)
   neu()()
   bildZuSehen()
   tippe()
   await uhr.schiebe(2000, async (f) => f())
-  pruefe('wer abbricht, hört nichts mehr', los === 1)
+  pruefe('wer abbricht, hört nichts mehr', los === 2)
   neu()
   tippe()
-  pruefe('Bedienung geht vor', los === 2)
+  pruefe('Bedienung geht vor', los === 3)
   neu(true)
   bildZuSehen()
   await uhr.schiebe(2000, async (f) => f())
-  pruefe('nur bei Bedienung: Bild und Frist zählen nicht', los === 2)
+  pruefe('nur bei Bedienung: Bild und Frist zählen nicht', los === 3)
   tippe()
-  pruefe('… sie selbst schon', los === 3)
+  pruefe('… sie selbst schon', los === 4)
 }
 
 console.log('\nDas Skript im Kopf der Seite')

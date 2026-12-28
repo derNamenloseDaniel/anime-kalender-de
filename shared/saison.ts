@@ -1,21 +1,10 @@
 import type { PlatformId, Release, StreamLink, Title } from './types.ts'
 import { anbieterBelegtKanal } from './kanal-anbieter.ts'
+import { FOLGE, type Saison, type SaisonTag } from './saison-tag.ts'
 
-/** Die vier Anime-Saisons Japans; `jpSeason` am Titel nutzt dieselben Namen wie AniList. */
-export type Saison = 'WINTER' | 'SPRING' | 'SUMMER' | 'FALL'
-export interface SaisonTag {
-  jahr: number
-  saison: Saison
-}
+export { istSerie, saisonVon, type Saison, type SaisonTag } from './saison-tag.ts'
 
-const FOLGE: Saison[] = ['WINTER', 'SPRING', 'SUMMER', 'FALL']
 export const SAISON_NAME: Record<Saison, string> = { WINTER: 'Winter', SPRING: 'Frühling', SUMMER: 'Sommer', FALL: 'Herbst' }
-
-/** Die Saison eines Datums (`JJJJ-MM-TT`): Januar bis März Winter, April bis Juni Frühling, Juli bis September Sommer, Rest Herbst. */
-export function saisonVon(datum: string): SaisonTag {
-  const monat = Number(datum.slice(5, 7))
-  return { jahr: Number(datum.slice(0, 4)), saison: FOLGE[Math.min(3, Math.floor((monat - 1) / 3))]! }
-}
 
 /** Die Saison davor (`-1`) oder danach (`+1`). */
 export function versetzt(s: SaisonTag, schritt: -1 | 1): SaisonTag {
@@ -31,9 +20,6 @@ export function saisonZeitraum(s: SaisonTag): [string, string] {
   const tag = (m: number) => String(m).padStart(2, '0')
   return [`${s.jahr}-${tag(von)}-01`, `${s.jahr}-${tag(von + 2)}-31`]
 }
-
-/** Fernseh- und Web-Serien — Filme, OVAs und Specials gehören nicht in den Saison-Überblick. */
-export const istSerie = (format: string | undefined): boolean => format === 'TV' || format === 'ONA'
 
 /** Der erste Termin je Titel und ob er geschätzt ist. */
 export function ersterTermin(releases: Release[] | undefined): { datum: string; geschaetzt: boolean } | undefined {

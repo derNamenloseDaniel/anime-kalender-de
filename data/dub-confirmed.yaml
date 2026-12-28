@@ -48241,6 +48241,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-12-27'
+  zweiteQuelle: "Anime2You 2024-04-24: Die zwölfteilige Sci-Fi-Serie »Aokana« steht ab sofort mit deutscher Sprachfassung bei Prime Video auf Abruf. — https://www.anime2you.de/news/786654/"
   note: "Tonspuren: Deutsch — Amazon-Seite B0DNCJGMDN: alle 12 Folgen geprüft, Abos: aniversede — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo_und_kauf, gti=amzn1.dv.gti.5aa85358-2d3e-465d-b556-9260dd8d90bc — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 146984
   title: "Attack on Titan: Final Season - The Final Chapters"
@@ -48404,6 +48405,7 @@
   dub: true
   kanalMessung: ja
   checkedAt: '2026-12-27'
+  zweiteQuelle: "Anime2You 2022-02-23: »Heavy Object« kann seit Kurzem mit deutscher Vertonung … auf Amazon angesehen werden. — https://www.anime2you.de/news/547645/heavy-object-auf-prime-video/"
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0CW35W8WC: alle 24 Folgen geprüft, Abos: aniversede — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo_und_kauf, gti=amzn1.dv.gti.f4b713b1-9bb9-46de-3636-e2256d514080 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
 - anilistId: 11617
   title: "Highschool D×D"
@@ -49183,3 +49185,23 @@
   kanalMessung: ja
   checkedAt: '2026-12-27'
   note: "Tonspuren: Deutsch, English, Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語 — Amazon-Seite B0CWKZ91KX: alle 21 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.dcad0caa-9067-40cb-889c-e1d5fa580137 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+# 28.12.2026 (N203): aniverse bei Prime ohne deutschen Ton. Quellen nach Datum: Ankündigung Anime2You 1037014 (02.08., „Synchro“, Deutsch) und Messung 31.08. (Deutsch) sind älter
+# als die Messungen 13.10. und 21.12. (nur Japanisch, alle 17 Folgen) und Anime2You 1043903 (24.08.) und 1068225 (05.11.), die für aniverse nur Japanisch nennen. Die jüngeren gelten.
+- anilistId: 184591
+  title: "There’s No Freaking Way I’ll Be Your Lover! Unless…"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0F5HDQBTM
+  dub: false
+  checkedAt: '2026-12-28'
+  zweiteQuelle: "Anime2You 2026-11-05: Der Streaming-Channel aniverse bietet alle Episoden bereits in der japanischen Originalvertonung mit deutschen Untertiteln auf Abruf an. — https://www.anime2you.de/news/1068225/"
+  note: "Messungen 13.10. und 21.12. nur Japanisch, Anime2You 05.11. ebenso."
+
+- anilistId: 199112
+  title: "There’s No Freaking Way I’ll Be Your Lover! Unless… (Episoden 13-17)"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0F5HDQBTM
+  dub: false
+  checkedAt: '2026-12-28'
+  zweiteQuelle: "Anime2You 2026-11-05: Der Streaming-Channel aniverse bietet alle Episoden bereits in der japanischen Originalvertonung mit deutschen Untertiteln auf Abruf an. — https://www.anime2you.de/news/1068225/"
+  note: "Messung 21.12. nur Japanisch (kanalMessung nein), Anime2You 05.11. ebenso."

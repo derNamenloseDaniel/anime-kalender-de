@@ -52,10 +52,10 @@ function karte<K>(alle: BestandTitel[], schluessel: (t: BestandTitel) => (K | un
 /** Titel an der Adresse oder mit der gemeldeten Kennung; ohne sie die mit genau diesem Namen. */
 function baueTreffer(alle: BestandTitel[]): (a: NetflixAbzug) => BestandTitel[] {
   const jeAdresse = karte(alle, kennungen)
-  const jeId = karte(alle, (t) => [t.id])
+  const jeId = karte<number | null>(alle, (t) => [t.id])
   const jeName = karte(alle, (t) => [t.titleDe, t.titleEn, t.titleRomaji].map((n) => titelSchluessel(n ?? '')))
   return (a) => {
-    const direkt = [...new Set([...(jeAdresse.get(a.reihe) ?? []), ...(jeId.get(a.titelId ?? 0) ?? [])])]
+    const direkt = [...new Set([...(jeAdresse.get(a.reihe) ?? []), ...(jeId.get(a.titelId) ?? [])])]
     return direkt.length ? direkt : (jeName.get(titelSchluessel(a.serientitel ?? '')) ?? [])
   }
 }

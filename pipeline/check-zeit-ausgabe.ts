@@ -16,6 +16,7 @@ const AUSNAHMEN: Record<string, string> = {
   'pipeline/fetch-adn.ts': 'Logzeile des Sammlers',
   'pipeline/lib/beleg-api.ts': 'nennt die Zeit nur, wenn nicht geschätzt',
   'pipeline/lib/sichtungsfenster.ts': 'Prüftext für Handpfleger',
+  'pipeline/lib/tv-zeit-abgleich.ts': 'Meldung der Bestandsprüfung check-tv-zeiten-bestand.ts, nie an Besucher',
 }
 
 const AUSGABE = /\.time\}|\bUhr\b.*\.time\b|\.time\b.*\bUhr\b|\.time\]\.filter|\.time \?\? '–'|(const|let) \w+ = .*\?\.time$/

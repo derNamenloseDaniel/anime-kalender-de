@@ -194,7 +194,7 @@ export const warAbgenommen = (kommentare) =>
  * Ist ein offener PR auf zug „unterwegs“: abgenommen, die zug-Spitze im Kopf oder ohne Überschneidung dahinter (`hinterZugGrund`) und wartet auf
  * seine Prüfkette (läuft, wartet) oder auf das Prüfer-Urteil zum Kopf (Kette SUCCESS, kein Urteil, höchstens `URTEIL_FRIST_MS` nach dem Kettenende, gemessen an `jetzt`)? Rote Kette,
  * übersprungene Kette oder ein Urteil zum Kopf, das nicht „ok“ ist: nicht unterwegs. zug-Stand unlesbar: 'unklar' (der Läufer zieht dann nicht nach,
- * fail closed). Fehlt die Kette am Kopf ganz: 'fehlt' (Fristen in `ketteFehltUrteil`). Rückgabe { art: 'ja' | 'nein' | 'unklar' | 'fehlt', grund, zeile? }.
+ * fail closed). Fehlt der Check am Kopf ganz: 'fehlt' (`ketteLaufUrteil`, dann Fristen in `ketteFehltUrteil`). Rückgabe { art: 'ja' | 'nein' | 'unklar' | 'fehlt', grund, zeile? }.
  */
 export function unterwegs(pr, jetzt) {
   const nein = (grund) => ({ art: 'nein', grund })
@@ -230,7 +230,34 @@ function urteilWartet(checks, jetzt, pr) {
 }
 
 /**
- * Kandidat ohne Lauf „PR-Prüfkette“ am Kopf (`unterwegs` → art 'fehlt'). `kopfZeit` = Committer-Datum des Kopfes (der Nachzug-Commit), `angestossen` =
+ * So lange nach seinem Start hält ein offener Kettenlauf den Zug an, wie `URTEIL_FRIST_MS`. Gemessen 28.12.2026 an 178 grünen Ketten in 32 h: Median
+ * 20 min, drei über 60 min (längste 84 min). Danach dürfen andere nachziehen; abgebrochen oder neu angestoßen wird der Lauf auch dann nicht.
+ */
+export const KETTE_LAEUFT_FRIST_MS = 60 * 60 * 1000
+
+/**
+ * Fehlt der Check „PR-Prüfkette“ wirklich (art 'fehlt'), oder läuft die Kette noch? Der Sammeljob entsteht erst, wenn alle Teiljobs fertig sind
+ * (27.12.2026, PR 8354: Lauf 52094158870 lief seit 16 min, galt als fehlend, der Neuanstoß brach zwölf Jobs ab). `laeufe` = Läufe von pr-pruefung.yml
+ * als [{ kopf, status, ergebnis, start, ende }]. Offen (alles außer `completed`, auch in der Warteschlange): 'ja' bis `KETTE_LAEUFT_FRIST_MS`, dann
+ * 'nein' mit Zeile. Eben erst fertig (die Checks wurden davor gelesen): 'ja', nächster Lauf. null = kein solcher Lauf, `ketteFehltUrteil` entscheidet.
+ * Keine Liste: Fehler (nie „kein Lauf“).
+ */
+export function ketteLaufUrteil(laeufe, jetzt, nummer, kopf) {
+  if (!Array.isArray(laeufe)) throw new Error('keine Liste')
+  const amKopf = laeufe.filter((l) => l.kopf === kopf)
+  const offen = amKopf.filter((l) => l.status !== 'completed')
+  if (offen.length > 0) {
+    const alter = jetzt - Math.max(...offen.map((l) => Date.parse(l.start ?? '')))
+    if (!Number.isFinite(alter)) return { art: 'unklar', grund: 'Startzeit des Kettenlaufs unlesbar' }
+    if (alter < KETTE_LAEUFT_FRIST_MS) return { art: 'ja', grund: 'Prüfkette läuft oder wartet, Sammel-Check noch nicht da' }
+    return { art: 'nein', grund: 'Prüfkette seit 60 min offen', zeile: `KETTE HÄNGT #${nummer} Kopf ${String(kopf).slice(0, 9)}: läuft oder wartet seit 60 min oder länger; nicht mehr unterwegs, kein Neuanstoß` }
+  }
+  const ebenFertig = amKopf.some((l) => ['success', 'failure'].includes(l.ergebnis) && jetzt - Date.parse(l.ende ?? '') < KETTE_FEHLT_FRIST_MS)
+  return ebenFertig ? { art: 'ja', grund: 'Prüfkette eben fertig, Ergebnis liest der nächste Lauf' } : null
+}
+
+/**
+ * Kandidat ohne Lauf „PR-Prüfkette“ am Kopf (`unterwegs` → art 'fehlt', und `ketteLaufUrteil` fand keinen). `kopfZeit` = Committer-Datum des Kopfes (der Nachzug-Commit), `angestossen` =
  * jüngstes Wiederöffnen des PR (zählt nur ab `kopfZeit`). Kopf jünger als 15 min: 'ja'. Danach einmal 'anstossen' (der Läufer schließt und öffnet den
  * PR, Typ reopened in pr-pruefung.yml); 15 min nach dem Anstoß ohne Lauf: 'nein' (der nächste Kandidat darf nachziehen, der PR bleibt offen und
  * unvermergt). Kopf-Zeit unlesbar: 'unklar'.

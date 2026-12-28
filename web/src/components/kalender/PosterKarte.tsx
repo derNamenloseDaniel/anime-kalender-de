@@ -17,6 +17,7 @@ import { PremiereMarke } from './PremiereMarke.tsx'
 import { ART_STIL, artHinweis, artName, istBreit, randKlassen, type KartenArt } from '../../lib/kachel-folgen.ts'
 import type { Dataset } from '../../lib/data.ts'
 import { istKinoSaal, KinoBuehne, SAAL_FENSTER, SAAL_KNOEPFE, SAAL_MARKEN, SAAL_STERN } from './KinoBuehne.tsx'
+import { KachelName } from '../NameMitStaffel.tsx'
 import { FundstellenZeichen, TrefferName } from '../Suchtreffer.tsx'
 
 const KNOPF_GRUND = 'flex items-center gap-0.5 rounded-full bg-[rgba(13,15,20,.72)] px-0.5 text-ak-text ak-immer-dunkel'
@@ -91,9 +92,7 @@ export function PosterKarte(p: PosterKarteProps) {
           ueberholt ? 'text-ak-sehr-leise line-through decoration-ak-fehler/60' : 'text-ak-text',
         ].join(' ')}
       >
-        <span className="line-clamp-2" {...kuerzungsHinweis(p.event.name)}>
-          <TrefferName text={p.event.name} schluessel={p.event.releaseSlug} />
-        </span>
+        <KachelName name={p.event.name} zeige={(text) => <TrefferName text={text} schluessel={p.event.releaseSlug} />} />
         <FundstellenZeichen text={p.event.name} schluessel={p.event.releaseSlug} />
       </span>
       <Unterzeile {...p} saal={saal} />

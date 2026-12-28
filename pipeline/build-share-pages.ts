@@ -37,7 +37,7 @@ import { umfeldFuer, type UmfeldRahmen } from './lib/titel-umfeld.ts'
 import { titelAenderung } from './lib/sitemap-datum.ts'
 import { cartoonMitSynchroBeleg, teilenPfad } from '../shared/teilen.ts'
 import { liesWestliche } from './bau/westliche.ts'
-import { synchroBelegt } from '../shared/titles.ts'
+import { anzeigeName, synchroBelegt } from '../shared/titles.ts'
 import { ogBildAdresse } from './lib/og-kennung.ts'
 import type { PlakatMasse } from './lib/titel-vorschau.ts'
 import { ladeVorschauMasse } from './lib/vorschau-masse.ts'
@@ -228,7 +228,7 @@ export function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: stri
   eigene Bilder für 2.774 Titel wären rund 170 MB im Repo.
 */
 function terminZeile(release: Release, titel: Title | undefined, adresse: string): string {
-  const name = esc(release.name || titel?.titleDe || titel?.titleEn || release.slug)
+  const name = esc(release.anzeige || release.name || titel?.titleDe || titel?.titleEn || release.slug)
   const datum = release.schedule.firstEpisodeDate.split('-').reverse().join('.')
   const anbieter = esc(anbieterName(release.platform, release.sender))
   return (
@@ -280,12 +280,15 @@ function uebersichtListenDaten(texte: UebersichtTexte, anzahl: number, naechsteZ
     name: texte.listenName,
     description: texte.stand,
     numberOfItems: anzahl,
-    itemListElement: naechsteZwanzig.map((r, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      url: `${SITE}${teilenPfad(nachschlag.adresseVon(r.titleId))}`,
-      name: nachschlag.titleById.get(r.titleId)?.titleDe ?? r.name,
-    })),
+    itemListElement: naechsteZwanzig.map((r, i) => {
+      const titel = nachschlag.titleById.get(r.titleId)
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE}${teilenPfad(nachschlag.adresseVon(r.titleId))}`,
+        name: titel?.titleDe ? anzeigeName(titel) : r.name,
+      }
+    }),
   }
 }
 

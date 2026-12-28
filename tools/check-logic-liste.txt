@@ -740,6 +740,7 @@ pipeline/check-news-cr-zuordnung.ts
 pipeline/check-news-einfrieren.ts
 pipeline/check-news-felder-bestand-ablauf.ts
 pipeline/check-news-felder-fest.ts
+pipeline/check-namens-zusatz.ts
 pipeline/check-news-name.ts
 pipeline/check-news-offiziell.ts
 pipeline/check-preisaktion-fehler.ts

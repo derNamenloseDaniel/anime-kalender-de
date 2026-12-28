@@ -34,7 +34,7 @@ export function esc(value: string): string {
 }
 
 export function titelName(t: Title): string {
-  return t.titleDe ?? t.titleEn ?? t.titleRomaji ?? t.slug
+  return (t.titleDe ?? t.titleEn ?? t.titleRomaji ?? t.slug) + (t.namensZusatz ?? '')
 }
 
 /** Die erste Aussage der Beschreibung. Bei Cartoons ist die deutsche Fassung nicht belegt (`dubConfidence: low`): Dort steht nur, wo sie läuft. */

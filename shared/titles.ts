@@ -70,9 +70,9 @@ export function eindeutschenStaffel(name: string): string {
     .trim()
 }
 
-/** Der Name, unter dem ein Titel angezeigt wird — deutsch, wo vorhanden. */
-export function anzeigeName(title: Namensfeld): string {
-  return grundName(title)
+/** Der Name, unter dem ein Titel angezeigt wird — deutsch, wo vorhanden; heißen Teile einer Reihe gleich, mit Staffel oder Jahr (`namensZusatz`, vom Bau). */
+export function anzeigeName(title: Namensfeld & Pick<Title, 'namensZusatz'>): string {
+  return grundName(title) + (title.namensZusatz ?? '')
 }
 
 /**

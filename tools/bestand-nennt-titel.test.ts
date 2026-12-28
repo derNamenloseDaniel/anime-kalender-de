@@ -213,6 +213,19 @@ const mitTon = { streams: [weg('netflix', { dub: true, dubRanges: [deutsch(1, 3)
 
 const ANIME: Fall[] = [
   {
+    /* Ein Partner-Link am Kaufweg und am Termin; Awin für bücher.de nennt kein Ziel und zählt nur. */
+    pruefung: 'pipeline/check-partner-links-bestand.ts',
+    dateien: {
+      [`${D}titles.json`]: [titel(900001, { watchLinks: [{ url: 'https://www.awin1.com/pclick.php?p=1&m=14584' }] }), titel(900002, { watchLinks: [{ url: 'https://pdt.tradedoubler.com/click?a(1)' }] })],
+      [`${D}titles-core.json`]: [titel(900001)],
+      [`${D}cartoons.json`]: [titel(-900003)],
+      [`${D}animationsfilme.json`]: [titel(-900005)],
+      [`${D}ohne-synchro.json`]: [titel(900006)],
+      [`${D}releases.json`]: [release(900007, 'r7', { platformUrl: 'https://www.netflix.com/title/1' }), release(900008, 'r8', { platformUrl: 'https://ad.zanox.com/ppc/?1' })],
+    },
+    marken: [900002, 900008],
+  },
+  {
     pruefung: 'pipeline/check-adn-film-bestand.ts',
     dateien: { [`${D}titles.json`]: [titel(900001, { format: 'MOVIE', titleEn: 'Alpha' }), titel(900002, { format: 'MOVIE', titleEn: 'Beta', titleNative: 'Beta Movie 2' }), titel(900003, { format: 'TV', titleEn: 'Gamma' })] },
     marken: [900002],

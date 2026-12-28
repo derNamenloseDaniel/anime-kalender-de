@@ -281,6 +281,19 @@ const KENNUNGEN_JE_ANBIETER: [string, string[]][] = [
 ]
 
 /**
+ * Das Ziel einer Tradedoubler-Weiterleitung, die es selbst nennt (`…/click?a(…)url(<Ziel>)`, JustWatch bei Hugendubel; 28.12.2026). Auch die Form, die ein
+ * früherer Durchlauf neu kodiert hat (`url%28…%29=`). Awin (`pclick.php?p=…`, bücher.de) nennt kein Ziel und bleibt, wie es ist.
+ */
+function weiterleitungsZiel(url: string): string | undefined {
+  if (!/^https?:\/\/(?:[\w-]+\.)*tradedoubler\.com\/click\?/i.test(url)) return undefined
+  try {
+    return /url\((https?:\/\/\S+)\)=?$/.exec(decodeURIComponent(url.slice(url.indexOf('?') + 1)))?.[1]
+  } catch {
+    return undefined
+  }
+}
+
+/**
  * Entfernt fremde Partner-Kennungen aus einer Adresse.
  *
  * aniSearch hängt an seine Amazon-Links ein `?tag=anisearch.de`. Diesen Link
@@ -300,6 +313,8 @@ const KENNUNGEN_JE_ANBIETER: [string, string[]][] = [
  * 2000ern und leitet nur noch weiter.
  */
 export function stripAffiliate(url: string): string {
+  const ziel = weiterleitungsZiel(url)
+  if (ziel) return stripAffiliate(ziel)
   /* aniSearch führt `amazon.de/dpB0FF89XLBR` — ohne Schrägstrich nach `dp` (21.09.2026, ein Fall). */
   url = url.replace(/(amazon\.[a-z.]+\/dp)([A-Z0-9]{10})(?=[/?#]|$)/i, '$1/$2')
   const obidos = /^https?:\/\/(?:www\.)?amazon\.([a-z.]+)\/exec\/obidos\/ASIN\/([A-Z0-9]{10})/i.exec(url)

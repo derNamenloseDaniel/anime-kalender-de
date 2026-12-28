@@ -1,8 +1,8 @@
 {
   "stand": "2026-12-28",
   "bestand": {
-    "inReihen": 3068,
-    "reihen": 831,
+    "inReihen": 3066,
+    "reihen": 830,
     "pruefliste": [
       {
         "art": "verschmilzt",
@@ -360,6 +360,23 @@
         ],
         "alleinstehende": [],
         "beispiel": "Jantama Pong —?→ Jantama × Gintama Collab Kettei Promotion Anime"
+      },
+      {
+        "art": "verschmilzt",
+        "reihen": [
+          {
+            "id": 187052,
+            "name": "Sylvanian Families: Mini Story",
+            "titel": 11
+          },
+          {
+            "id": 218942,
+            "name": "Sylvanian Families: Freya no Colorful Everyday",
+            "titel": 3
+          }
+        ],
+        "alleinstehende": [],
+        "beispiel": "Sylvanian Families: Freya no Go for Dream! —?→ Sylvanian Families: Freya no Piece of Secret"
       },
       {
         "art": "verschmilzt",
@@ -756,7 +773,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           },
           {
             "id": 10016600,
@@ -1050,7 +1067,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           }
         ],
         "alleinstehende": [],
@@ -1096,7 +1113,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           },
           {
             "id": 10021329,
@@ -1390,7 +1407,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           }
         ],
         "alleinstehende": [],
@@ -1407,7 +1424,7 @@
           {
             "id": 105595,
             "name": "Kidou Senshi Gundam: Senkou no Hathaway",
-            "titel": 49
+            "titel": 50
           }
         ],
         "alleinstehende": [],
@@ -1586,8 +1603,8 @@
     ]
   },
   "katalog": {
-    "inReihen": 12107,
-    "reihen": 3081,
+    "inReihen": 12120,
+    "reihen": 3084,
     "pruefliste": [
       {
         "art": "verschmilzt",
@@ -3550,7 +3567,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 20756,
@@ -4311,7 +4328,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 21268,
@@ -5195,7 +5212,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 95,
@@ -5399,7 +5416,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 93,
@@ -5586,7 +5603,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 3288,
@@ -5654,7 +5671,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 96,
@@ -5994,7 +6011,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 8839,
@@ -6113,7 +6130,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 92,
@@ -6385,7 +6402,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 20658,
@@ -6402,7 +6419,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 19319,
@@ -6419,7 +6436,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 10808,
@@ -6436,7 +6453,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 2581,
@@ -6453,7 +6470,7 @@
           {
             "id": 80,
             "name": "Kidou Senshi Gundam",
-            "titel": 51
+            "titel": 52
           },
           {
             "id": 90,

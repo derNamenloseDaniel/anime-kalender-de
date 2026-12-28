@@ -7,7 +7,7 @@ import type { Release, Title } from '../shared/types.ts'
 import type { TvSendung } from './fetch-tv-programm.ts'
 import { blockTage, folgenNummern, guideEintraege, guideWoche, staffelDerNummer, wochenMontag, type GuideEintrag } from './lib/tv-guide-anime2you.ts'
 import { guidesLesen, type Guides, type GuideUmfeld } from './lib/tv-guide-abruf.ts'
-import { GUIDE_NAMEN, guideSendungen } from './lib/tv-guide-sendungen.ts'
+import { GUIDE_NAMEN, GUIDE_STAFFELN, guideSendungen } from './lib/tv-guide-sendungen.ts'
 import { mitGuideTerminen } from './lib/tv-guide-termine.ts'
 import { staffelReihe } from './lib/staffel-reihe.ts'
 import { baueNews } from './lib/news.ts'
@@ -63,7 +63,10 @@ const seite =
   ) +
   /* Doppelfolge in einer Zeile: beide tragen den Blockbeginn. Gleiche Uhrzeit ist kein Rücksprung. */
   karte('ProSieben FUN', block('Montag', ['20:55', 'Hell&#8217;s &amp; Heaven', 'Folge 10-11'], ['20:55', 'Dragon Ball', 'Folge 11'])) +
-  karte('TOGGO plus', block('Montag', ['21:15', 'Dragon Ball', 'Folge 99']))
+  /* Der Guide schreibt den Sender groß, der Bestand nicht; ein Sender außerhalb der Liste wird nicht gelesen. */
+  karte('SUPER RTL', block('Samstag', ['12:30', 'Pokémon', 'Folge 4', 'repeat'], ['12:50', 'Pokémon', 'Folge 5'])) +
+  karte('TOGGO plus', block('Montag', ['21:15', 'Dragon Ball', 'Folge 99'])) +
+  karte('ORF 1', block('Montag', ['06:05', 'Nils', 'Folge 28']))
 
 const lesung = guideEintraege(seite, KW52)
 /* Eine Zeile ohne Titel oder ohne Uhrzeit ist keine Sendung. */
@@ -90,8 +93,10 @@ assert.deepEqual(kurz, [
   'FUN Hell’s & Heaven 10 2026-12-21 20:55-21. 20:55',
   'FUN Hell’s & Heaven 11 2026-12-21 20:55-21. 20:55',
   'FUN Dragon Ball 11 2026-12-21 20:55-offen',
+  'RTL Pokémon 5 2026-12-26 12:50-offen',
+  'plus Dragon Ball 99 2026-12-21 21:15-offen',
 ])
-assert.deepEqual(lesung.sender, ['ProSieben MAXX', 'ProSieben FUN'])
+assert.deepEqual(lesung.sender, ['ProSieben MAXX', 'ProSieben FUN', 'Super RTL', 'TOGGO plus'])
 assert.deepEqual(lesung.unklar, ['ProSieben MAXX Montag bis Mittwoch 18:00 Detektiv Conan: Folge 1-2', 'ProSieben MAXX Samstag 00:50 Hero: Spezial'], 'kein Tag geraten, nichts still verworfen')
 
 const titel = (id: number, episodes: number | undefined, franchiseId: number, jpYear: number, name: string): Title =>
@@ -137,7 +142,7 @@ const maxx = (...z: Zeile[]) => karte('ProSieben MAXX', block('Mittwoch', ...z))
 const db = { sender: 'ProSieben MAXX', titel: 'Dragon Ball', tag: '2026-12-23', zeit: '17:15', ende: { tag: '2026-12-23', zeit: '18:00' }, nr: 125 }
 const aufrufe: string[] = []
 const erst = await guidesLesen({}, umfeld(guide(maxx(['17:15', 'Dragon Ball', 'Folge 125'], ['18:00', 'Kein Anime']), 'a'), aufrufe))
-assert.deepEqual(erst.guides, { 7: { geaendert: 'a', gelesenAm: '2026-12-22', montag: '2026-12-21', link: G, sender: ['ProSieben MAXX'], eintraege: [db] } })
+assert.deepEqual(erst.guides, { 7: { geaendert: 'a', gelesenAm: '2026-12-22', lesart: 2, montag: '2026-12-21', link: G, sender: ['ProSieben MAXX'], eintraege: [db] } })
 assert.equal(erst.eintraege, 1)
 assert.equal(erst.fehler, undefined)
 assert.deepEqual(erst.gelesen, ['ProSieben MAXX'])
@@ -148,6 +153,11 @@ for (const [heute, gelesen] of [['2026-12-20', []], ['2026-12-21', ['ProSieben M
 aufrufe.length = 0
 assert.deepEqual((await guidesLesen(erst.guides, umfeld(guide('', 'a'), aufrufe))).guides, erst.guides)
 assert.equal(aufrufe.length, 1, 'unveränderter Guide wird nicht erneut geholt')
+/* Lesen wir mehr aus dem Guide als früher, wird auch ein unveränderter neu gelesen, einmal. */
+const alteLesart = { 7: { ...erst.guides['7']!, lesart: undefined, sender: [], eintraege: [] } } as unknown as Guides
+aufrufe.length = 0
+const neuGelesen = await guidesLesen(alteLesart, umfeld(guide(maxx(['17:15', 'Dragon Ball', 'Folge 125'], ['18:00', 'Kein Anime']), 'a'), aufrufe))
+assert.deepEqual([neuGelesen.guides, aufrufe.length], [erst.guides, 2])
 const gesperrt = await guidesLesen(erst.guides, umfeld(guide('', 'b'), [], { status: 403 }))
 assert.match(gesperrt.fehler!, /Guide 7: HTTP 403/)
 assert.deepEqual(gesperrt.guides, erst.guides, 'alter Stand bleibt, der nächste Lauf liest wieder')
@@ -187,13 +197,21 @@ assert.deepEqual(knapp(fremd), [])
 assert.deepEqual(fremd.meldungen, ['TV-Guide: 3 Titel ohne Eintrag im Bestand: Unbekannt, Fuchs, Dragon Ball', 'TV-Guide: 1 Folgen jenseits der letzten Staffel: Hero 64 (ProSieben MAXX 2026-12-23 20:00)'])
 assert.deepEqual(knapp(ordne(ein(e('Yashahime: Princess Half-Demon', '2026-12-23', '16:45', 25)))), ['131264/1 2026-12-23T16:45'], 'Name zweier Staffeln: durchgezählt ab der ersten')
 
+/* Staffelnamen zählen im Guide wieder ab 1, unser Titel zählt durch: „Wunder in Sicht“ 5 ist Folge 141 (Super RTL, 02.01.2027). */
+for (const [name, id, nr, soll] of [['Pokémon Horizonte: Gute Aussichten', 158871, 45, 134], ['Pokémon Horizonte: Wunder in Sicht', 158871, 5, 141], ['Pokémon Meister-Reisen', 112153, 7, 55]] as [string, number, number, number][]) {
+  const t = titel(id, 162, id, 2023, 'Anders geschrieben')
+  const r = guideSendungen(ein(e(name, '2026-12-23', '17:15', nr)), [], { titles: new Map([[id, t]]), wiki: {}, zuordnen: () => undefined })
+  assert.deepEqual(knapp(r), [`${id}/${soll} 2026-12-23T17:15`], name)
+}
+assert.equal(Object.keys(GUIDE_STAFFELN).length, 3, 'jeder Staffelname hat oben seinen Fall')
+
 /* Jeder Name in GUIDE_NAMEN führt zu seinem Titel, so geschrieben wie im Guide. */
-for (const [name, id, nr] of [['Yashahime: Princess Half-Demon', 118399, 1], ['Frieren: Nach dem Ende der Reise', 154587, 1], ['Magical Girl Special Ops Asuka', 103222, 1], ['Tränen der Erinnerung', 1029], ['Stimme des Herzens', 585], ['Detektiv Conan: Das 1-Million-Dollar-Pentagram', 169754]] as [string, number, number?][]) {
+for (const [name, id, nr] of [['Yashahime: Princess Half-Demon', 118399, 1], ['Frieren: Nach dem Ende der Reise', 154587, 1], ['Magical Girl Special Ops Asuka', 103222, 1], ['Tränen der Erinnerung', 1029], ['Stimme des Herzens', 585], ['Detektiv Conan: Das 1-Million-Dollar-Pentagram', 169754], ['Oshi no Ko: Mein Star', 150672, 1], ['Pokémon Reisen', 112153, 1]] as [string, number, number?][]) {
   const t = { ...titel(id, 99, id, 2000, 'Anders geschrieben'), format: nr ? 'TV' : 'MOVIE' } as Title
   const r = guideSendungen(ein(e(name, '2026-12-23', '17:15', nr)), [], { titles: new Map([[id, t]]), wiki: {}, zuordnen: () => undefined })
   assert.deepEqual(r.sendungen.map((s) => s.titleId), [id], name)
 }
-assert.equal(Object.keys(GUIDE_NAMEN).length, 6, 'jeder Name hat oben seinen Fall')
+assert.equal(Object.keys(GUIDE_NAMEN).length, 8, 'jeder Name hat oben seinen Fall')
 
 /* Die Programmseite geht auf ihrem Sendeplatz vor: gleicher Platz bis 10 Minuten, eigener Sender. */
 const dbFolgen = liste(2, 'Erster Teil', 'Zweiter Teil', 'Dritter Teil', 'Vierter Teil')

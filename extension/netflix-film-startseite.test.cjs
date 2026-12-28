@@ -25,7 +25,7 @@ process.on('unhandledRejection', (e) => {
 const k = { globalThis: null, console, AbortController, URL, setTimeout, clearTimeout, JSON, Math, Date, Map, Set, Promise }
 k.globalThis = k
 vm.createContext(k)
-for (const datei of ['netflix-erinnern.js', 'netflix-uebernahme.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js']) vm.runInContext(lies(datei), k)
+for (const datei of ['netflix-titelfenster.js', 'netflix-erinnern.js', 'netflix-uebernahme.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js']) vm.runInContext(lies(datei), k)
 
 /** Ein Speicher wie `sessionStorage`. */
 const speicherNeu = () => {
@@ -184,6 +184,7 @@ const verdrahtung = async () => {
       selbstGesammelt: new Set(),
       SELBST_LISTE_WARTEN: 20000,
       akNetflixListeWarten: k.akNetflixListeWarten,
+      akNetflixTitelArt: k.akNetflixTitelArt,
       akNetflixBericht: { seitenmerkmale: () => merkmale },
       spur: () => {},
       selbstUebersprungen: new Map(),

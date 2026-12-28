@@ -131,11 +131,16 @@ function summaryBasis(ev: ReleaseEvent, bis?: number): string {
   return ev.name
 }
 
+/** Fernsehen ist kein Simuldub: Der Sendeplatz sagt nichts über das Erscheinen, und oft ist es eine Wiederholung. Sonst behauptet „Simuldub“ eine Synchro; bei gesetzter Sprache (offen) gilt die Kurzform. */
+function releaseArt(ev: ReleaseEvent): string {
+  if (ev.platform === 'tv' && ev.releaseType === 'weekly') return ev.tvPremiere === false ? 'TV-Wiederholung' : 'TV-Ausstrahlung'
+  return ev.sprache ? RELEASE_TYPES[ev.releaseType].short : RELEASE_TYPES[ev.releaseType].name
+}
+
 export function eventDescription(ev: ReleaseEvent, opts: IcsOptions = {}): string {
   const lines = [
     `Plattform: ${anbieterName(ev.platform, ev.sender)}`,
-    // „Simuldub“ im Namen der Art behauptet eine Synchro; bei gesetzter Sprache (offen) gilt die Kurzform.
-    `Release-Art: ${ev.sprache ? RELEASE_TYPES[ev.releaseType].short : RELEASE_TYPES[ev.releaseType].name}`,
+    `Release-Art: ${releaseArt(ev)}`,
   ]
   if (ev.rueckkehr) lines.push(RUECKKEHR_HINWEIS)
   else if (ev.imAngebot) lines.push(ev.releaseType === 'movie' ? IM_ANGEBOT_FILM_HINWEIS : IM_ANGEBOT_HINWEIS)

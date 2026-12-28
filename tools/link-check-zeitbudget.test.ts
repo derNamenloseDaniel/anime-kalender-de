@@ -36,7 +36,8 @@ mkdirSync(join(tmp, 'public', 'data'), { recursive: true })
 mkdirSync(join(tmp, 'data'))
 writeFileSync(join(tmp, 'public', 'data', 'titles.json'), JSON.stringify([{ streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1' }] }]))
 const stub = join(tmp, 'fetch-stub.mjs')
-writeFileSync(stub, `globalThis.fetch = async () => new Response('', { status: 404 })\n`)
+/* Die Uhr rückt je Abfrage 2 ms vor: Fallen Start und erste Prüfung in dieselbe Millisekunde, wäre das Budget von 1 ms noch nicht aufgebraucht (28.12.2026, 2 von 15 Läufen rot). */
+writeFileSync(stub, `let jetzt = Date.now(); Date.now = () => (jetzt += 2)\nglobalThis.fetch = async () => new Response('', { status: 404 })\n`)
 const knapp = spawnSync(
   process.execPath,
   ['--import', pathToFileURL(join(wurzel, 'node_modules/tsx/dist/esm/index.mjs')).href, '--import', pathToFileURL(stub).href, join(wurzel, 'pipeline/check-links.ts'), '--abrufen', '--pause', '1', '--zeitbudget', '0.001'],

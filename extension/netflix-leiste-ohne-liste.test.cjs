@@ -35,7 +35,7 @@ async function haupt() {
   const leiste = suche(titel.body, 'ak-durchlauf-leiste')
   assert.ok(leiste, 'Leiste bleibt auf einer Titelseite ohne Folgenliste')
   assert.equal(titel.im('DURCHLAUF.knopf.disabled'), true)
-  assert.match(titel.im('DURCHLAUF.knopf.textContent'), /^Keine Folgenliste/)
+  assert.equal(titel.im('DURCHLAUF.knopf.textContent'), 'Nichts zu prüfen', 'unbekannter Titel: keine Behauptung über eine Folgenliste')
   assert.equal(titel.im('DURCHLAUF.nochmalKnopf.hidden'), true)
   assert.equal(titel.im('DURCHLAUF.knopf.classList.contains("ak-fertig")'), false)
   assert.equal(titel.im('schutzflaeche'), null, 'keine Schutzfläche ohne Lauf (der Sandkasten räumt Elemente nie aus dem body)')
@@ -52,7 +52,7 @@ async function haupt() {
   k.globalThis = k
   vm.createContext(k)
   vm.runInContext(readFileSync(resolve(__dirname, 'netflix-durchgang-steuerung.js'), 'utf8'), k)
-  const fall = (d, anderswo = false) => {
+  const fall = (d, anderswo = false, art = 'serie') => {
     let gebaut = 0
     const el0 = () => ({ hidden: false, disabled: false, textContent: '', title: '', parentElement: null, classList: { remove() {} }, appendChild() {} })
     /* Die Helfer von `melder.js`, die die Funktion über den Seitenbereich aufruft. */
@@ -60,11 +60,17 @@ async function haupt() {
     k.schutzflaecheZeigen = () => {}
     k.netflixKasten = () => ({ querySelector: () => null })
     const D = { laeuft: false, mehrfach: null, folgen: [], knopf: null, leiste: null, nochmalKnopf: null, ...d }
-    const ergebnis = k.akNetflixLeisteOhneListe(D, anderswo)
+    const ergebnis = k.akNetflixLeisteOhneListe(D, anderswo, () => art)
     return { ergebnis, gebaut, D }
   }
   assert.equal(fall({}).ergebnis, true, 'Grundfall')
   assert.equal(fall({}).gebaut, 1)
+  assert.equal(fall({}).D.knopf.textContent, 'Keine Folgenliste — nichts zu prüfen', 'Serie')
+  for (const art of ['film', 'offen']) {
+    const { knopf } = fall({}, false, art).D
+    assert.doesNotMatch(knopf.textContent + knopf.title, /Folgenliste/, `${art}: kein Wort von einer Folgenliste`)
+    assert.ok(knopf.textContent && knopf.title, `${art}: Text und Tooltip da`)
+  }
   assert.equal(fall({ folgen: [{ nummer: 1 }] }).ergebnis, false, 'mit Folgenliste zeichnet der Rest')
   assert.equal(fall({ folgen: [{ nummer: 1 }] }).gebaut, 0)
   assert.equal(fall({ laeuft: true }).ergebnis, false, 'im Lauf')

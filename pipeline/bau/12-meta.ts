@@ -13,6 +13,12 @@ export function jahreOhneLuecke(jahre: number[]): number[] {
   return Array.from({ length: bis - von + 1 }, (_, i) => bis - i)
 }
 
+/** Ab hier zählt der Filter einzeln, davor stehen Jahrzehnte (`web/src/lib/jahr-filter.ts`). */
+const ERSTES_EINZELJAHR = 2000
+
+/** Die einzelnen Jahre des Filters: immer bis 2000 zurück, auch wenn der älteste Termin jünger oder älter ist. */
+export const jahreImFilter = (termine: number[]): number[] => jahreOhneLuecke([ERSTES_EINZELJAHR, ...termine]).filter((j) => j >= ERSTES_EINZELJAHR)
+
 export function baueMeta({ titles, releases, events, motnBelege }: {
   titles: Map<number, Title>
   releases: Release[]
@@ -25,7 +31,7 @@ export function baueMeta({ titles, releases, events, motnBelege }: {
   const genres = [...new Set(allTitles.flatMap((t) => t.genres))].sort((a, b) => a.localeCompare(b, 'de'))
   const keywords = [...new Set([...allTitles.flatMap((t) => t.keywords), 'Cartoon'])].sort((a, b) => a.localeCompare(b, 'de'))
   const platforms = [...new Set(releases.map((r) => r.platform))] as PlatformId[]
-  const years = jahreOhneLuecke(releases.map((r) => r.year))
+  const years = jahreImFilter(releases.map((r) => r.year))
 
   // Bezugsquellen jenseits der neun bekannten Plattformen — maxdome, Apple TV,
   // Videobuster und die Prime-Video-Kanäle. Nach Häufigkeit sortiert, nicht

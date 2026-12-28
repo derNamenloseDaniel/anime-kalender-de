@@ -34,6 +34,7 @@ import { mitArtikeldaten, type BelegGedaechtnis } from '../lib/beleg-lesung.ts'
 import { mitUeberholtDurchTermin, sagtFolgtAusgabe } from '../lib/quelle-ueberholt.ts'
 import { behalteLesetag, ladeAdnLesetage, mitLesetag, ohneFehlzuordnung } from './adn-lesetag.ts'
 import { keinAnimeFehler, keinAnimeVonHand } from './ohne-beleg.ts'
+import { adressenAusJustwatch, kanalStattAnbieter } from './westlich-adressen.ts'
 import { ordneCartoonReihen } from './cartoon-reihen.ts'
 import { markiereCartoonReihenteile } from './reihenteil-markierung.ts'
 import { adnShowsLesen, ergaenzeAdnWege } from './cartoon-adn.ts'
@@ -181,20 +182,7 @@ export function schreibeCartoons(): void {
     Tonspur-Angabe bleibt unbenutzt (CLAUDE.md, JustWatch gilt der Serie).
     Abonnement vor Kauf, wenn beide dasselbe Ziel haben.
   */
-  let jwAdressen = 0
-  for (const t of titel) {
-    const angebote = [...(jw[String(t.id)]?.angebote ?? [])].sort(
-      (a, b) => Number(b.art === 'FLATRATE') - Number(a.art === 'FLATRATE'),
-    )
-    for (const s of t.streams) {
-      if (s.url) continue
-      const a = angebote.find((x) => x.url && plattformVon(x.anbieter ?? '') === s.platform)
-      if (a?.url) {
-        s.url = a.url
-        jwAdressen++
-      }
-    }
-  }
+  const jwAdressen = adressenAusJustwatch(titel, jw)
   if (jwAdressen) log(`${jwAdressen} Cartoon-Verweise mit Adresse von JustWatch`)
   const adnWege = ergaenzeAdnWege(titel, roh, adnShowsLesen())
   if (adnWege) log(`${adnWege} Cartoon-Verweise zu ADN (Handliste, deutscher Ton)`)
@@ -204,6 +192,8 @@ export function schreibeCartoons(): void {
   if (joynNeu) log(`${joynNeu} Cartoon-Joyn-Verweise aus JustWatch ergänzt`)
   const jwWege = ergaenzeCartoonJwWege(titel, jw)
   if (jwWege) log(`${jwWege} Cartoon-Bezugswege (Kauf, Leihe, Abo) aus JustWatch ergänzt`)
+  const kanalWege = kanalStattAnbieter(titel, (t) => roh[String(t.id)]?.anbieterDe ?? [], (t) => jw[String(t.id)]?.angebote ?? [])
+  if (kanalWege) log(`${kanalWege} Cartoons mit Amazon-Kanal statt Anbieter (Prime Video mit Kanalname)`)
   const handWege = ergaenzeCartoonHandWege(titel)
   if (handWege) log(`${handWege} Cartoon-Wege von Hand (watch-links.yaml)`)
   const belegt = wendeCartoonBelegeAn(titel, belege, gesperrteStaffelseiten(alleBelege))
@@ -235,7 +225,7 @@ function setzeTonHinweise(
   let hinweise = 0
   for (const t of titel) {
     const roh = jwTonAnbieter(jw[String(t.id)]?.angebote).filter((n) => !hand.has(`${t.id}|${plattformVon(n)}`))
-    const anbieter = tonAnbieterNamen(roh)
+    const anbieter = tonAnbieterNamen(roh, jw[String(t.id)]?.angebote?.map((a) => a.anbieter ?? ''))
     if (!anbieter.length) continue
     t.dubHinweis = { quelle: 'justwatch', anbieter }
     hinweise++

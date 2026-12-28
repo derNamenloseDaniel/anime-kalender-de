@@ -1,0 +1,327 @@
+[
+  {
+    "name": "Dateiname wieder diagnose",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon-bericht.js",
+        "suche": "berichtLaden('amazon', bericht())",
+        "ersetze": "berichtLaden('diagnose', bericht())"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/bericht-anbieter.test.cjs"
+    ]
+  },
+  {
+    "name": "Amazon ohne Feld",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon-bericht.js",
+        "suche": "      anbieter: 'amazon',\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/bericht-anbieter.test.cjs"
+    ]
+  },
+  {
+    "name": "Netflix-Name falsch",
+    "aenderungen": [
+      {
+        "datei": "extension/melder.js",
+        "suche": "berichtLaden('netflix', nfBericht())",
+        "ersetze": "berichtLaden('nf', nfBericht())"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/bericht-anbieter.test.cjs"
+    ]
+  },
+  {
+    "name": "Disney-Feld fehlt",
+    "aenderungen": [
+      {
+        "datei": "extension/disney.js",
+        "suche": "      anbieter: 'disney',\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/bericht-anbieter.test.cjs"
+    ]
+  },
+  {
+    "name": "ADN-Name falsch",
+    "aenderungen": [
+      {
+        "datei": "extension/adn.js",
+        "suche": "berichtLaden('adn', bericht())",
+        "ersetze": "berichtLaden('a', bericht())"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/bericht-anbieter.test.cjs"
+    ]
+  },
+  {
+    "name": "Netflix-Leser ohne Feld",
+    "aenderungen": [
+      {
+        "datei": "extension/leser.js",
+        "suche": "{ anbieter: 'netflix', ...raus }",
+        "ersetze": "raus"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/bericht-anbieter.test.cjs"
+    ]
+  },
+  {
+    "name": "ohne Beleg schon gemeldet",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-region.js",
+        "suche": "Boolean(seiteGemeldet && gemeldet)",
+        "ersetze": "Boolean(gemeldet)"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "jeder Zweig belegt",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-region.js",
+        "suche": "versteckt ? GEMELDET_WEGE.includes(weg) :",
+        "ersetze": "versteckt ? true :"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "alles-gemeldet fehlt",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-region.js",
+        "suche": "'staffel-gemeldet', 'alles-gemeldet', 'seite-gemeldet'",
+        "ersetze": "'staffel-gemeldet', 'seite-gemeldet'"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Zweig nicht gemerkt",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-region.js",
+        "suche": "knopf.dataset.weg = weg",
+        "ersetze": "void weg"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Wortlaut ohne Ursache",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "WEG_WORTE[daten.ohne?.weg] ?? ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Angaben nicht gesammelt",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "if (daten.ohne) (lauf.ohne",
+        "ersetze": "if (false) (lauf.ohne"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Ende ohne Angaben",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon.js",
+        "suche": "ohne: lauf.ohne, spur",
+        "ersetze": "spur"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Stillstand 0",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "stillMs >= 5000",
+        "ersetze": "stillMs >= 0"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Stillstand groesser",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "stillMs >= 5000",
+        "ersetze": "stillMs > 5000"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Wartendes bleibt Handarbeit",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "return 'wartet'",
+        "ersetze": "return 'pruefen'"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/endkasten-ruhig.test.cjs"
+    ]
+  },
+  {
+    "name": "leere Staffel mit Luecke ruhig",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "/führt bei Amazon keine Folgen$/\nglobalThis",
+        "ersetze": "/führt bei Amazon keine Folgen/\nglobalThis"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/endkasten-ruhig.test.cjs"
+    ]
+  },
+  {
+    "name": "gesperrt wieder Handarbeit",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "|| /in dieser Region gesperrt$/.test(grund)",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/endkasten-ruhig.test.cjs"
+    ]
+  },
+  {
+    "name": "wartet macht gelb",
+    "aenderungen": [
+      {
+        "datei": "extension/durchgang-ende.js",
+        "suche": "g.art === 'pruefen' || g.art === 'uebersprungen') || (",
+        "ersetze": "g.art !== 'gemeldet') || ("
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/endkasten-ruhig.test.cjs"
+    ]
+  },
+  {
+    "name": "kein Hinweis",
+    "aenderungen": [
+      {
+        "datei": "extension/durchgang-ende.js",
+        "suche": "if (TUN[g.art]) ",
+        "ersetze": "if (false) "
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/endkasten-ruhig.test.cjs"
+    ]
+  },
+  {
+    "name": "Netflix wartet unter gemeldet",
+    "aenderungen": [
+      {
+        "datei": "extension/netflix-durchgang-steuerung.js",
+        "suche": "/^schon gemessen/.test",
+        "ersetze": "/^nie/.test"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/endkasten-ruhig.test.cjs"
+    ]
+  },
+  {
+    "name": "Netflix doppelt",
+    "aenderungen": [
+      {
+        "datei": "extension/netflix-durchgang-steuerung.js",
+        "suche": "beantwortet(e) && !wartet(e)",
+        "ersetze": "beantwortet(e)"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/endkasten-ruhig.test.cjs"
+    ]
+  },
+  {
+    "name": "Diagnose trotz Lauf",
+    "aenderungen": [
+      {
+        "datei": "extension/netflix-selbststart.js",
+        "suche": "if (nochOffen && !ausgang.laeufe)",
+        "ersetze": "if (nochOffen)"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/netflix-ohne-lauf.test.cjs"
+    ]
+  },
+  {
+    "name": "Diagnose bei erledigt",
+    "aenderungen": [
+      {
+        "datei": "extension/netflix-selbststart.js",
+        "suche": "if (nochOffen && !ausgang.laeufe)",
+        "ersetze": "if (!ausgang.laeufe)"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/netflix-ohne-lauf.test.cjs"
+    ]
+  },
+  {
+    "name": "gemeldet-Zahl falsch",
+    "aenderungen": [
+      {
+        "datei": "extension/netflix-selbststart.js",
+        "suche": "w.DURCHLAUF.gemeldet?.has(f.videoId)).length",
+        "ersetze": "true).length"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/netflix-ohne-lauf.test.cjs"
+    ]
+  }
+]

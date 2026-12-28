@@ -203,6 +203,7 @@ pipeline/check-animationsfilm-anzeige.ts
 pipeline/check-animationsfilm-ausgabe.ts
 pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
+pipeline/check-quellen-westlich.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
@@ -331,6 +332,7 @@ pipeline/check-disc-teil-verdrahtung.ts
 pipeline/check-disc-termin-frische-lauf.ts
 pipeline/check-disc-termin-frische.ts
 pipeline/check-disc-uebersicht-teile.ts
+pipeline/check-anisearch-tag-seit.ts
 pipeline/check-disc-oger-termin.ts
 pipeline/check-disc-verschiebung-passend.ts
 pipeline/check-disc-verschiebung-staffel.ts
@@ -1420,5 +1422,6 @@ pipeline/check-termin-nur-katalog.ts
 pipeline/check-pruef-filme.ts
 pipeline/check-pruefliste-filme-lauf.ts
 tools/dringend-zuerst.test.ts
+tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts
 tools/handkennungen-takt.test.ts

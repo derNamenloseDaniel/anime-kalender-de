@@ -180,7 +180,7 @@ console.log('Quellenübersicht: keine AniList-Quelle für einen Titel ohne AniLi
     const html = renderToStaticMarkup(createElement(Quellenuebersicht, { title: { id: 1, al, streams: [] } as unknown as Title, releases: [] }))
     return /Woher diese Angaben stammen \((\d+)\)/.exec(html)?.[1]
   }
-  pruefe(anzahl(4_999_999) === '1' && anzahl(5_000_001) === '0' && anzahl(5_999_999) === '0' && anzahl(6_000_000) === '1', 'AniList-Kennung: eine Quelle; eigener Titel (5 bis unter 6 Mio.): keine')
+  pruefe(anzahl(4_999_999) === '1' && anzahl(5_000_001) === undefined && anzahl(5_999_999) === undefined && anzahl(6_000_000) === '1', 'AniList-Kennung: eine Quelle; eigener Titel (5 bis unter 6 Mio.): keine, dann fehlt der Block')
 }
 
 console.log('Neu auf Deutsch: kein „Erstmals“ für einen Titel, den wir erst bei der Ankündigung kennen')

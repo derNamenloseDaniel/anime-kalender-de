@@ -12003,8 +12003,8 @@
     "grund": "offen",
     "kandidaten": [
       21087,
-      97668,
-      153800
+      153800,
+      97668
     ],
     "gesehen": "2026-12-27T21:42:52Z"
   },
@@ -107155,7 +107155,8 @@
     "grund": "offen",
     "kandidaten": [
       20958,
-      99147
+      99147,
+      16498
     ],
     "gesehen": "2026-12-27T21:38:51Z"
   },
@@ -107199,7 +107200,8 @@
     "grund": "offen",
     "kandidaten": [
       20958,
-      99147
+      99147,
+      16498
     ],
     "gesehen": "2026-12-27T21:38:51Z"
   },
@@ -107255,7 +107257,8 @@
     "grund": "offen",
     "kandidaten": [
       20958,
-      99147
+      99147,
+      16498
     ],
     "gesehen": "2026-12-27T21:38:51Z"
   },
@@ -107263,7 +107266,8 @@
     "grund": "offen",
     "kandidaten": [
       20958,
-      99147
+      99147,
+      16498
     ],
     "gesehen": "2026-12-27T21:38:51Z"
   },
@@ -107271,7 +107275,8 @@
     "grund": "offen",
     "kandidaten": [
       20958,
-      99147
+      99147,
+      16498
     ],
     "gesehen": "2026-12-27T21:38:51Z"
   },
@@ -107279,7 +107284,8 @@
     "grund": "offen",
     "kandidaten": [
       20958,
-      99147
+      99147,
+      16498
     ],
     "gesehen": "2026-12-27T21:38:51Z"
   },
@@ -107287,7 +107293,8 @@
     "grund": "offen",
     "kandidaten": [
       20958,
-      99147
+      99147,
+      16498
     ],
     "gesehen": "2026-12-27T21:38:51Z"
   },
@@ -107295,7 +107302,8 @@
     "grund": "offen",
     "kandidaten": [
       20958,
-      99147
+      99147,
+      16498
     ],
     "gesehen": "2026-12-27T21:38:51Z"
   },
@@ -162265,17 +162273,20 @@
   },
   "netflix:83185763": {
     "titel": 178972,
-    "grund": "einziger-kandidat",
+    "folge": 1,
+    "grund": "titel",
     "gesehen": "2026-12-25T17:40:16Z"
   },
   "netflix:83185764": {
     "titel": 178972,
-    "grund": "einziger-kandidat",
+    "folge": 2,
+    "grund": "titel",
     "gesehen": "2026-12-25T17:40:16Z"
   },
   "netflix:83185765": {
     "titel": 178972,
-    "grund": "einziger-kandidat",
+    "folge": 3,
+    "grund": "titel",
     "gesehen": "2026-12-25T17:40:16Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiMDYxOWQ5MzgtZDY1My00YzdhLTk4OTQtNDdhNTljZGQz": {

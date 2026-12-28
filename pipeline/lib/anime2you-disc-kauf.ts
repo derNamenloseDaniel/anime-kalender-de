@@ -47,7 +47,8 @@ const PUNKT = /<li\b[^>]*>([\s\S]*?)<\/li>/gi
 const LINK = /<a\b[^>]*?href="([^"]*)"/gi
 const lesbar = (html: string): string => decodeEntities(stripHtml(html)).replace(/\s+/g, ' ').trim()
 const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '')
-const ersteProduktseite = (html: string): string | undefined => [...html.matchAll(LINK)].map((m) => discProduktseite(decodeEntities(m[1]!))).find(Boolean)
+/** Die erste Produktseite eines bekannten Shops in einem HTML-Stück. */
+export const ersteProduktseite = (html: string): string | undefined => [...html.matchAll(LINK)].map((m) => discProduktseite(decodeEntities(m[1]!))).find(Boolean)
 
 /** Was vor der Klammer der Shops steht, wenn der Punkt das eine Produkt des Artikels meint: nur Datenträger und Ausgabe, kein „Vol. 2“, kein „Staffel 1“. */
 const NUR_AUSGABE = /^(?:(?:4k|uhd|blu-ray|dvd|komplettbox|gesamtausgabe|steelbook|mediabook|(?:vor)?bestellen)\s*)*$/i

@@ -333,6 +333,8 @@ pipeline/check-disc-teil-verdrahtung.ts
 pipeline/check-disc-termin-frische-lauf.ts
 pipeline/check-disc-termin-frische.ts
 pipeline/check-disc-uebersicht-teile.ts
+pipeline/check-disc-aus-uebersicht.ts
+pipeline/check-disc-aus-uebersicht-bau.ts
 pipeline/check-anisearch-tag-seit.ts
 pipeline/check-disc-oger-termin.ts
 pipeline/check-disc-verschiebung-passend.ts
@@ -484,6 +486,7 @@ pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
 pipeline/check-handbeleg-verdraengt-wege.ts
 pipeline/check-handbeleg-weg.ts
+pipeline/check-handwege.ts
 pipeline/check-handbelege-anbieter-zaehlung-lauf.ts
 pipeline/check-handbelege-erstausgabe-lauf.ts
 pipeline/check-handbelege-nein-ueberholt-lauf.ts
@@ -1427,3 +1430,4 @@ pipeline/check-pruefliste-filme-lauf.ts
 tools/dringend-zuerst.test.ts
 tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts
+tools/handkennungen-takt.test.ts

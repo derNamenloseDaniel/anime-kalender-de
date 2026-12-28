@@ -124,6 +124,15 @@ const TOT_ZWEI = { 'a.ts': 'eins drei\n' } // Kopf des PR: a.ts ohne „zwei“ 
   pruefe('Basis hat a.ts umbenannt (Ursprungsname zählt): unklar', typeof umbenannt.unklar === 'string' && umbenannt.unklar.includes('a.ts'))
   const liste = ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'tools/mutationen/y.json' }], dateienKopf: { 'tools/mutationen/y.json': LISTEN['tools/mutationen/y.json'] } }).gh, 'o/r', { ...pr, pfade: ['tools/mutationen/y.json'] })
   pruefe('Gemeinsame Mutationsliste (y.json) in Basis und PR: unklar', typeof liste.unklar === 'string' && liste.unklar.includes('y.json'))
+  // Belegt der gemergte Stand die Listen (`zug-listen-stand.mjs`), sind die Anker dort schon geprüft; gefragt wird mit der Spitze von jetzt
+  const gefragt = []
+  const mitBeleg = (frei) => ankerRotAmTestMerge(ghAttrappe({ ...BEWEGT, vergleich: [{ filename: 'tools/mutationen/y.json' }], dateienKopf: { 'tools/mutationen/y.json': LISTEN['tools/mutationen/y.json'] } }).gh, 'o/r', { ...pr, pfade: ['tools/mutationen/y.json'] }, new Map(), undefined, undefined, (lage) => {
+    gefragt.push(lage)
+    return { frei }
+  })
+  pruefe('… mit Beleg: keine Befunde, kein „unklar“', JSON.stringify(mitBeleg(true)) === '{"unklar":null,"fehler":[]}')
+  pruefe('… der Beleg bekommt Merge-Basis, Kopf, Listen und die jetzige Spitze', JSON.stringify(gefragt) === JSON.stringify([{ basis: VORFAHR, kopf: KOPF, gemeinsam: ['tools/mutationen/y.json'], spitze: BASIS }]), JSON.stringify(gefragt))
+  pruefe('… abgelehnter Beleg: weiter unklar', mitBeleg(false).unklar === liste.unklar)
 }
 {
   // gemeinsame Datei, die keine Liste nennt (zwei Markdown-Dateien): zählt nicht, der Merge-Stand ist ableitbar

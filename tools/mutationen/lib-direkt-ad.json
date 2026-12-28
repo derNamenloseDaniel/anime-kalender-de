@@ -1,8 +1,8 @@
 [
   {"name":"Kontrolle unmutiert","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[]},
-  {"name":"tmdb-ablauf.ts:67 abrufTag kürzt auf Monat","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[{"datei":"pipeline/lib/tmdb-ablauf.ts","zeile":67,"suche":".slice(0, 10)","ersetze":".slice(0, 7)"}]},
-  {"name":"tmdb-ablauf.ts:67 abrufTag beginnt eine Stelle zu spät","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[{"datei":"pipeline/lib/tmdb-ablauf.ts","zeile":67,"suche":".slice(0, 10)","ersetze":".slice(1, 11)"}]},
-  {"name":"tmdb-ablauf.ts:67 abrufTag ignoriert den übergebenen Zeitpunkt","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[{"datei":"pipeline/lib/tmdb-ablauf.ts","zeile":67,"suche":"jetzt.toISOString()","ersetze":"new Date().toISOString()"}]},
+  {"name":"tmdb-ablauf.ts:74 abrufTag kürzt auf Monat","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[{"datei":"pipeline/lib/tmdb-ablauf.ts","zeile":74,"suche":".slice(0, 10)","ersetze":".slice(0, 7)"}]},
+  {"name":"tmdb-ablauf.ts:74 abrufTag beginnt eine Stelle zu spät","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[{"datei":"pipeline/lib/tmdb-ablauf.ts","zeile":74,"suche":".slice(0, 10)","ersetze":".slice(1, 11)"}]},
+  {"name":"tmdb-ablauf.ts:74 abrufTag ignoriert den übergebenen Zeitpunkt","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[{"datei":"pipeline/lib/tmdb-ablauf.ts","zeile":74,"suche":"jetzt.toISOString()","ersetze":"new Date().toISOString()"}]},
   {"name":"tmdb-eindeutig.ts:83 geteilte Filme unsortiert","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[{"datei":"pipeline/lib/tmdb-eindeutig.ts","zeile":83,"suche":"[...ids].sort()","ersetze":"[...ids]"}]},
   {"name":"tmdb-eindeutig.ts:83 geteilte Filme absteigend","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[{"datei":"pipeline/lib/tmdb-eindeutig.ts","zeile":83,"suche":"[...ids].sort()","ersetze":"[...ids].sort().reverse()"}]},
   {"name":"tmdb-eindeutig.ts:83 geteilte Filme schreibt leere Liste","tests":["npx tsx pipeline/check-lib-direkt-ad.ts"],"aenderungen":[{"datei":"pipeline/lib/tmdb-eindeutig.ts","zeile":83,"suche":"GETEILTE_FILME_DATEI, [...ids].sort()","ersetze":"GETEILTE_FILME_DATEI, []"}]},

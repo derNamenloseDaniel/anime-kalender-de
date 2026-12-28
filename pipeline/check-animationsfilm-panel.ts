@@ -48,15 +48,17 @@ const HINWEIS = { dubHinweis: { quelle: 'justwatch' as const, anbieter: ['Netfli
 const WEG = { streams: [{ platform: 'netflix', url: '' }] as Title['streams'] }
 
 console.log('Antwortkasten:')
-const kasten = (art: 'film' | 'ohne', o: Partial<Title>, hatSynchro = false): unknown[] => {
+const kasten = (art: 'film' | 'ohne', o: Partial<Title>, hatSynchro = false, ohneSprachbeleg?: boolean): unknown[] => {
   const antwort = art === 'film' ? { art, hatSynchro, raus: 1, ohneWeg: false, imKino: false } : { art }
-  const k = antwortKopf({ antwort, title: titel(o), releases: [], deSeitNeben: '', T: translate as never, relativImSatz: (d) => d, betont: (t) => t, ohneSprachbeleg: undefined, folgenZahl: undefined })
+  const k = antwortKopf({ antwort, title: titel(o), releases: [], deSeitNeben: '', T: translate as never, relativImSatz: (d) => d, betont: (t) => t, ohneSprachbeleg, folgenZahl: undefined })
   return [k.haupt, k.neben]
 }
 pruefe('erschienener Film mit Hinweis: laut JustWatch, Anbieter daneben', kasten('film', HINWEIS), ['Deutsche Fassung laut JustWatch', 'Bei Netflix, WOW'])
 pruefe('erschienener Film ohne Hinweis: offen, nicht „keine deutsche Fassung“', kasten('film', {}), [translate('antwort.synchroOffen'), ''])
 pruefe('ein Anime-Film behält seine Zeile', kasten('film', { westlich: undefined })[0], translate('antwort.filmOhneTitel'))
 pruefe('belegte Fassung schlägt den Hinweis', kasten('film', HINWEIS, true)[0], translate('antwort.filmTitel'))
+const OFFEN = 'Anbieter, Sprache offen'
+pruefe('Wege ohne Sprachbeleg: der JustWatch-Satz bleibt, sonst „Sprache offen“', [kasten('film', HINWEIS, false, true)[0], kasten('film', {}, false, true)[0], kasten('film', HINWEIS, true, true)[0], kasten('film', { ...HINWEIS, westlich: undefined }, false, true)[0]], ['Deutsche Fassung laut JustWatch', OFFEN, OFFEN, OFFEN])
 pruefe('deutsches Original', kasten('ohne', { originalDeutsch: true, ...WEG })[0], 'Deutsches Original')
 pruefe('ohne Antwort, mit Hinweis: Film ohne den Serien-Zusatz', kasten('ohne', { ...HINWEIS, ...WEG }), ['Deutsche Fassung laut JustWatch', 'Bei Netflix, WOW'])
 pruefe('dieselbe Lage bei einer Serie nennt die Serie', kasten('ohne', { ...HINWEIS, format: 'TV' })[1], 'Für die Serie, nicht je Folge: Netflix, WOW')

@@ -1450,4 +1450,5 @@ tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts
 pipeline/check-saison-ankuendigung.ts
 tools/handkennungen-takt.test.ts
+pipeline/check-anbieter-filter.ts
 tools/saison-dateien-schreiben.test.ts

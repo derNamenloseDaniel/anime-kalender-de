@@ -3,7 +3,8 @@
  * zeigt die Blase der Anbieter-Pille das statt „Sprache offen“. Aufruf: `npm run check:logic`.
  */
 import type { Release, StreamLink, Title } from '../shared/types.ts'
-import { streamNurOmu, synchroAngekuendigt } from '../shared/ankuendigung.ts'
+import { synchroAngekuendigt } from '../shared/ankuendigung.ts'
+import { streamNurOmu } from '../shared/nur-deutsch.ts'
 import { alleOhneSprachbeleg, streamStatus, zeilenGruppen } from '../web/src/components/detail/legende-zeilen.ts'
 import { legendeFuer } from '../web/src/components/detail/pille.tsx'
 import { TEXTE_ZEILEN } from '../web/src/lib/i18n-zeilen.ts'

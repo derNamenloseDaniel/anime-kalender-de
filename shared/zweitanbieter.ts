@@ -7,7 +7,7 @@
  * `anbieterVon` löst den Anbieter eines Termins auf; das Disc-Gegenstück („schon im Streaming“) steht in `streaming-vorher.ts`.
  */
 import type { PlatformId, Release, ReleaseEvent, Title } from './types.ts'
-import { anbieterDesKanals } from './kanal-anbieter.ts'
+import { anbieterDesKanals } from './kanal-tabelle.ts'
 
 /** Abstand, ab dem ein späterer Anbieter „Zweitanbieter“ heißt; darunter gelten beide als gleichzeitig. */
 export const ZWEITANBIETER_MIN_TAGE = 7

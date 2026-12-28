@@ -51,7 +51,7 @@ Stand: 2026-12-28. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 
 … und 90 weitere.
 
-Dazu 63 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
+Dazu 62 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
 ## Quellen
 
@@ -61,36 +61,36 @@ Dazu 63 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 | adn-catalog | 5.4 Tage her | 125 |
 | adn-news | 0.1 Tage her | 55 |
 | anilist-voices | 5.4 Tage her | 0 |
-| animationsfilme | 1.0 Tage her | 1 |
+| animationsfilme | 0.0 Tage her | 5 |
 | anime-offline-database | 5.4 Tage her | 8876 |
-| anime2you | 0.0 Tage her | 86 |
-| anisearch | 0.9 Tage her | 6 |
+| anime2you | 0.0 Tage her | 0 |
+| anisearch | 0.0 Tage her | 151 |
 | anisearch-cover-eigen | 53.6 Tage her | 138 |
-| anisearch-dubs | 1.0 Tage her | 12026 |
+| anisearch-dubs | 0.0 Tage her | 12008 |
 | anisearch-eintraege | 5.4 Tage her | 400 |
 | anisearch-folgen | 5.4 Tage her | 1356 |
 | anisearch-slugs | 5.4 Tage her | 14970 |
-| anisearch-zuordnung | 1.0 Tage her | 18652 |
+| anisearch-zuordnung | 0.0 Tage her | 18653 |
 | ann-voices | 5.4 Tage her | 8876 |
 | beleg-lesungen | 0.0 Tage her | 53 |
 | cartoon-folgen | 5.4 Tage her | 368 |
-| cartoon-reihen | 1.0 Tage her | 0 |
-| cartoons | 1.0 Tage her | 0 |
-| cinestar | 5.4 Tage her | 1 |
+| cartoon-reihen | 0.0 Tage her | 424 |
+| cartoons | 0.0 Tage her | 2 |
+| cinestar | 0.0 Tage her | 1 |
 | cr-einzelwerke | 44.5 Tage her | 1 |
 | cr-filmbloecke | 44.5 Tage her | 1 |
-| crunchyroll-dub | 0.3 Tage her | 1167 |
+| crunchyroll-dub | 0.4 Tage her | 1167 |
 | crunchyroll-neu | 0.0 Tage her | 268 |
-| crunchyroll-offene | 5.3 Tage her | 11 |
-| crunchyroll-woche | 0.1 Tage her | 0 |
+| crunchyroll-offene | 5.4 Tage her | 11 |
+| crunchyroll-woche | 0.0 Tage her | 46 |
 | justwatch-audio | 1.0 Tage her | 7 |
-| kinoheld | 5.4 Tage her | 0 |
+| kinoheld | 0.0 Tage her | 18 |
 | kitsu-folgen | 5.4 Tage her | 2 |
 | link-check | 5.4 Tage her | 4 |
-| messbelege | 0.1 Tage her | 0 |
+| messbelege | 0.0 Tage her | 0 |
 | motn | 15.0 Tage her | 2218 |
 | motn-changes | 0.0 Tage her | 12 |
-| rohfolgen | 0.1 Tage her | 0 |
+| rohfolgen | 0.0 Tage her | 1 |
 | rtlplus-folgen | 5.4 Tage her | 3 |
 | tmdb-banner | 5.4 Tage her | 1 |
 | tmdb-folgen | 5.4 Tage her | 1069 |
@@ -98,13 +98,13 @@ Dazu 63 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersic
 | tmdb-poster | 5.4 Tage her | 196 |
 | tmdb-titles | 5.4 Tage her | 400 |
 | toggo | 0.0 Tage her | 24 |
-| trailer | 1.0 Tage her | 14 |
-| tv-de | 52.2 Tage her | 0 |
-| tv-guide | 0.1 Tage her | 372 |
-| tv-programm | 0.1 Tage her | 306 |
-| vorfaelle | 0.0 Tage her | 1 |
-| wikidata-imdb | 5.4 Tage her | 5407 |
-| wikidata-titel | 5.4 Tage her | 2 |
+| trailer | 0.0 Tage her | 22 |
+| tv-de | 52.3 Tage her | 0 |
+| tv-guide | 0.0 Tage her | 372 |
+| tv-programm | 0.0 Tage her | 306 |
+| vorfaelle | 0.0 Tage her | 0 |
+| wikidata-imdb | 0.0 Tage her | 5574 |
+| wikidata-titel | 0.0 Tage her | 1 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
 | wikipedia-sprecher | 0.0 Tage her | 74 |
-| youtube-check | 5.4 Tage her | 1 |
+| youtube-check | 0.0 Tage her | 3 |

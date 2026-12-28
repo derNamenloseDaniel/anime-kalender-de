@@ -47,13 +47,13 @@ function jeName(text) {
 /** Namen, die in der gemergten Liste öfter stehen als auf jeder der beiden Seiten. Doppelte an sich gibt es auf zug in 62 Listen (28.12.2026). */
 export function neuDoppelte(gemergt, zug, kopf) {
   const [a, b] = [jeName(zug), jeName(kopf)]
-  return [...jeName(gemergt)].filter(([name, n]) => n > Math.max(1, a.get(name) ?? 0, b.get(name) ?? 0)).map(([name]) => name)
+  return [...jeName(gemergt)].filter(([name, n]) => n > Math.max(a.get(name) ?? 0, b.get(name) ?? 0)).map(([name]) => name)
 }
 
-/** Befunde am gemergten Stand (leer = in Ordnung) und die Zahl der geprüften Listen; wirft, wenn sich etwas nicht lesen lässt. */
+/** Befunde am gemergten Stand (leer = in Ordnung, dann mit der Zahl der geprüften Listen); wirft, wenn sich etwas nicht lesen lässt. */
 function pruefeStand(buehne, { basis, kopf, spitze, gemeinsam }) {
   const { sha, konflikt } = buehne.zusammen(basis, spitze, kopf)
-  if (konflikt !== undefined) return { befunde: [`Konflikt in ${konflikt.join(', ')}`], anzahl: 0 }
+  if (konflikt !== undefined) return { befunde: [`Konflikt in ${konflikt.join(', ')}`] }
   const geaendert = buehne.verschieden(spitze, sha)
   const alle = buehne.pfadeUnter(sha, LISTEN_ORDNER).filter(istMutationsliste)
   const texte = buehne.inhalte(sha, alle)
@@ -62,7 +62,7 @@ function pruefeStand(buehne, { basis, kopf, spitze, gemeinsam }) {
   const lies = (p) => texte.get(p) ?? quellen.get(p) ?? null
   const befunde = listen.flatMap((l) => ankerFehler(l, texte.get(l), lies))
   // Eine kaputte Liste können die Zählungen nicht lesen
-  if (befunde.length > 0) return { befunde, anzahl: listen.length }
+  if (befunde.length > 0) return { befunde }
   const [aufZug, amKopf] = [buehne.inhalte(spitze, gemeinsam), buehne.inhalte(kopf, gemeinsam)]
   for (const l of gemeinsam.filter((p) => texte.has(p))) befunde.push(...neuDoppelte(texte.get(l), aufZug.get(l), amKopf.get(l)).map((n) => `${dateiname(l)}: Name „${n}“ doppelt`))
   const pfade = RATSCHEN.map(([pfad]) => pfad)

@@ -49,6 +49,12 @@ pruefe('nurListen: leer, unlesbar, Unterordner, andere Datei, gemischt', [[], nu
 // --- Bedingung 1: konfliktfrei ------------------------------------------------------------------------------------------------------
 nurZusammen('dieselbe Listenzeile auf beiden Seiten geändert', zugAnzeige, { [LISTE]: filmListe().replace('"suche":"anzeige-5","ersetze":"x"', '"suche":"anzeige-5","ersetze":"y"') }, `1 Befunde am gemergten Stand: Konflikt in ${LISTE}`)
 
+{
+  const zweite = 'tools/mutationen/andere.json'
+  const anders = (wort) => ({ [LISTE]: filmListe().replace('"ersetze":"x"', `"ersetze":"${wort}"`), [zweite]: STAND[zweite].replace('"ersetze":"x"', `"ersetze":"${wort}"`) })
+  pruefe('Konflikt in zwei Listen: beide stehen im Grund', urteil(anders('zug'), anders('pr'), { gemeinsam: [LISTE, zweite] }).text, `1 Befunde am gemergten Stand: Konflikt in ${zweite}, ${LISTE}`)
+}
+
 // --- Bedingung 2: gültiges JSON, Namen, Anker ---------------------------------------------------------------------------------------
 {
   const einer = JSON.stringify(mutant(FILME, 'film-1', 1))
@@ -64,6 +70,12 @@ nurZusammen('dieselbe Listenzeile auf beiden Seiten geändert', zugAnzeige, { [L
   const von = k.commit(basis, { [LISTE]: filmListe({ oben: [zwilling] }) })
   const u = urteil({ ...zugAnzeige, [LISTE]: filmListe({ oben: [zwilling], anzeige: 1 }) }, { ...prFilme, [LISTE]: filmListe({ oben: [{ ...zwilling, zeile: 10 }], filme: 1 }) }, { von })
   pruefe('ein Name, der auf beiden Seiten schon doppelt ist, hält nichts auf', u.frei, true)
+}
+{
+  // Der zweite „film-1 weg“ kommt nur von einer Seite: Das ist dort schon durch die Kette, nicht erst durch den Merge entstanden
+  const zwilling = { ...mutant(FILME, 'film-9', 9), name: 'film-1 weg' }
+  pruefe('Name nur im PR doppelt: hält nichts auf', urteil(zugAnzeige, { [LISTE]: filmListe({ oben: [zwilling] }) }).frei, true)
+  pruefe('Name nur auf zug doppelt: hält nichts auf', urteil({ [LISTE]: filmListe({ oben: [zwilling] }) }, { [ANZEIGE]: quelltext('anzeige', ['neu']), [LISTE]: filmListe({ anzeige: 1 }), 'tools/mutationen/andere.json': '[]\n' }).frei, true)
 }
 {
   const namen = (...n) => JSON.stringify(n.map((name) => ({ name })))
@@ -97,6 +109,10 @@ for (const [art, datei, name, grund] of [
   const von = k.commit(basis, { [LISTE]: liste([ohne, ...rest]), [GRENZEN[3]]: '{"animationsfilme-anzeige.json": 1}\n' })
   const mit = mutant(FILME, 'film-1', 1)
   nurZusammen('zug senkt die Grenze für Mutanten ohne `tests`, der PR bringt noch einen', { [LISTE]: liste([mit, ...rest]), [GRENZEN[3]]: '{}\n' }, { [LISTE]: liste([mit, ...rest, mutant(FILME, 'film-9', 9, { tests: undefined })]) }, '1 Befunde am gemergten Stand: animationsfilme-anzeige.json: 1 Mutanten ohne tests-Eintrag, erlaubt 0', { von })
+}
+{
+  const u = urteil(zugAnzeige, { [LISTE]: filmListe({ oben: [mutant(FILME, 'film-9', 9, { tests: undefined })] }), [GRENZEN[3]]: '{"animationsfilme-anzeige.json": 1}\n' })
+  pruefe('hebt der PR die Grenze selbst an, zählt die von zug', u, { frei: false, text: '2 Befunde am gemergten Stand: animationsfilme-anzeige.json: 1 Mutanten ohne tests-Eintrag, erlaubt 0; animationsfilme-anzeige.json: Datei hebt auf 1, main erlaubt 0' })
 }
 {
   const falsche = Array.from({ length: 4 }, (_, i) => mutant(ANZEIGE, `anzeige-${i + 1}`, i + 1))

@@ -208,7 +208,7 @@ function ueberlagert(gh, repo, pr, basis, { speicher, lokal, git, beleg }) {
   const relevant = gemeinsamRelevant(pr.pfade.filter((p) => aus.dateien.has(p)), stand)
   const union = relevant.length > 0 ? unionPfade(liesAm(gh, repo, '.gitattributes', basis, speicher) ?? '', relevant) : []
   const unklar = relevant.filter((p) => !union.includes(p))
-  if (unklar.length > 0 && beleg?.({ basis: aus.mergeBasis, kopf: pr.kopf, gemeinsam: unklar, spitze: basis }).frei === true) return { unklar: null, fehler: [] }
+  if (beleg?.({ basis: aus.mergeBasis, kopf: pr.kopf, gemeinsam: unklar, spitze: basis }).frei === true) return { unklar: null, fehler: [] }
   if (unklar.length > 0) return { unklar: `Basis und PR ändern beide ${unklar.slice(0, 3).join(', ')}; der Merge-Stand ist hier nicht abgeleitet`, fehler: [] }
   const s = union.length > 0 ? unionStaende(gh, repo, { basis, kopf: pr.kopf, vorfahr: aus.mergeBasis }, union, speicher) : { texte: new Map() }
   if (s.unklar) return { unklar: `Basis und PR ändern beide ${union.slice(0, 3).join(', ')} (merge=union): ${s.unklar}`, fehler: [] }

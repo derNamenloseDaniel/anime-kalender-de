@@ -2,7 +2,7 @@ import { MOSAIK_GANZ_IM_BILD } from '../shared/entdecken-mosaik.ts'
 import { aufmacherAus } from '../shared/news-aufmacher.ts'
 import type { StartKopf } from '../shared/start-koepfe.ts'
 import { addDays } from '../shared/time.ts'
-import { coverBild, MOSAIK_COVER_BREITE } from '../web/src/lib/cover.ts'
+import { coverBild, MOSAIK_COVER_BREITE, MOSAIK_DICHTE } from '../web/src/lib/cover.ts'
 import { KACHEL_BILD_HOCH, kachelCover } from '../web/src/lib/kachel-bild.ts'
 import { aufmacherBild } from '../web/src/lib/news-bild.ts'
 import type { KopfBild, KopfBilder } from './vite-vorladen.ts'
@@ -39,6 +39,6 @@ export function kopfAnsichtBilder({ news, entdecken }: { news?: StartKopf; entde
     const [erstes, zweites] = [grosseKachel(news, stand), grosseKachel(news, morgen)]
     bilder.news = erstes?.src === zweites?.src ? eintrag('', erstes) : [...eintrag(stand, erstes), ...eintrag(morgen, zweites)]
   }
-  if (entdecken) bilder.entdecken = MOSAIK_GANZ_IM_BILD.flatMap((i) => eintrag('', coverBild(entdecken.titles[i]?.coverImage, MOSAIK_COVER_BREITE)))
+  if (entdecken) bilder.entdecken = MOSAIK_GANZ_IM_BILD.flatMap((i) => eintrag('', coverBild(entdecken.titles[i]?.coverImage, MOSAIK_COVER_BREITE, undefined, MOSAIK_DICHTE)))
   return bilder
 }

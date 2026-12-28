@@ -18,6 +18,8 @@ export const KACHEL_DICHTE = 1.5
 /** Breite der Karten im Kino-Karussell und der Cover im Mosaik von „Entdecken“; das Vorladen im Kopf nimmt dieselben (`tools/vite-vorladen-bilder.ts`). */
 export const KINO_COVER_BREITE = 150
 export const MOSAIK_COVER_BREITE = 92
+/** Das Mosaik liegt hinter Schleier und Text, darum überall die kleinste Größe: Zwei größere Cover hielten am Handy das Start-Bündel auf (28.12.2026). */
+export const MOSAIK_DICHTE = 1
 const TMDB = [92, 154, 185, 342, 500, 780]
 
 export function coverBild(

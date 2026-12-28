@@ -1,7 +1,7 @@
 import type { Aufmacher } from '@shared/news-aufmacher.ts'
 import { formatDateLong } from '@shared/time.ts'
 import { coverBild } from '../lib/cover.ts'
-import { aufmacherBild } from '../lib/news-bild.ts'
+import { aufmacherBild, aufmacherScharf } from '../lib/news-bild.ts'
 import { useLang, type Translate } from '../lib/i18n.tsx'
 import { anbieterDerMeldung, artLabel } from '../lib/news-text.ts'
 import { kuerzungsHinweis } from '../lib/titel-bei-kuerzung.ts'
@@ -34,13 +34,17 @@ export function Marke({ tage, t }: { tage: number | undefined; t: Translate }) {
 /** Der Teil oder die Staffel, wenn die Meldung nicht die ganze Reihe meint. */
 const teil = ({ e, m }: Aufmacher): string | undefined => (m.teil && m.teil !== e.titel ? m.teil : m.staffel)
 
+/** Festes Seitenverhältnis: Beide Fassungen des Covers liegen genau übereinander. */
+const COVER_RECHTS = 'absolute top-0 right-0 -z-10 aspect-[2/3] h-full w-auto max-w-[55%] object-cover'
+
 /**
  * Die große Kachel: das Banner füllt sie, darauf Marke, Name und Termin. Ohne TMDB-Banner steht das Cover rechts auf ruhigem Grund (AniList liefert Banner nur in
- * voller Größe). Sie ist das größte Bild der Seite: sofort geladen, mit hohem Vorrang, vorgeladen im Kopf (`tools/vite-vorladen-bilder.ts`).
+ * voller Größe), zuerst leicht, danach liegt das scharfe darüber (`aufmacherScharf`; ein Tausch ließe den Platz kurz leer). Sie ist das größte Bild der Seite: sofort geladen, mit hohem Vorrang, vorgeladen im Kopf (`tools/vite-vorladen-bilder.ts`).
  */
-function GrosseKachel({ a, oeffne, t }: KachelProps) {
+function GrosseKachel({ a, oeffne, t, gezeichnet }: KachelProps & { gezeichnet: boolean }) {
   const { e, m } = a
   const bild = aufmacherBild(e)
+  const scharf = gezeichnet ? aufmacherScharf(e) : undefined
   return (
     <button
       type="button"
@@ -57,10 +61,12 @@ function GrosseKachel({ a, oeffne, t }: KachelProps) {
           className={
             e.banner
               ? 'absolute inset-0 -z-10 size-full object-cover object-[50%_25%] transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none'
-              : 'absolute top-0 right-0 -z-10 h-full w-auto max-w-[55%] object-cover'
+              : COVER_RECHTS
           }
         />
       )}
+      {/* Kommt es nicht an, bleibt das leichte stehen statt eines kaputten Bilds darüber. */}
+      {scharf && <img {...scharf} alt="" fetchPriority="high" onError={(x) => { x.currentTarget.hidden = true }} className={COVER_RECHTS} />}
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ak-schleier-80 via-ak-schleier-40 to-transparent" />
       <span className="flex flex-col gap-2 p-4 text-white sm:p-6">
         <Marke tage={a.tage} t={t} />
@@ -104,14 +110,14 @@ function KleineKachel({ a, oeffne, t, frei }: KachelProps & { frei: boolean }) {
   )
 }
 
-/** **Worauf man sich freuen kann**: eine riesige Kachel, bis zu drei kleinere. Ohne Auswahl nichts. */
-export function NewsAufmacher({ liste, frei, oeffne }: { liste: Aufmacher[]; frei: boolean; oeffne: (titelId: number) => void }): React.JSX.Element | null {
+/** **Worauf man sich freuen kann**: eine riesige Kachel, bis zu drei kleinere. Ohne Auswahl nichts. `gezeichnet`: Das große Bild ist zu sehen. */
+export function NewsAufmacher({ liste, gezeichnet, frei, oeffne }: { liste: Aufmacher[]; gezeichnet: boolean; frei: boolean; oeffne: (titelId: number) => void }): React.JSX.Element | null {
   const { t } = useLang()
   const [erster, ...weitere] = liste
   if (!erster) return null
   return (
     <div className={`mb-6 grid gap-3 lg:gap-4 ${weitere.length ? 'lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]' : ''}`}>
-      <GrosseKachel a={erster} oeffne={oeffne} t={t} />
+      <GrosseKachel a={erster} oeffne={oeffne} t={t} gezeichnet={gezeichnet} />
       {weitere.length > 0 && (
         <ul className="grid grid-cols-3 gap-3 lg:flex lg:flex-col">
           {weitere.map((a) => (

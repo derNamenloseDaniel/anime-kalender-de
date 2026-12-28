@@ -51,7 +51,24 @@ export function kanalProben(pruefe: Pruefe): void {
   pruefe('D-26: andere Adresse des Titels geht durch', kanalWegEntfernt(entfernt('https://www.amazon.de/gp/video/detail/B0AAAAAAAA'), stumm).length === 0)
   pruefe('D-26: anderer Anbieter geht durch', kanalWegEntfernt(entfernt(hellUrl, 'netflix'), stumm).length === 0)
   pruefe('D-26: Kanal-Zeile mit eigenem Nein ist nicht stumm', kanalAdressenOhneAussage([{ ...ohneKanalSprache(hellBeleg), dub: false }]).size === 0)
+  neinInAndererZeile(pruefe, ohneKanalSprache(hellBeleg))
   nachmessungProben(pruefe)
+}
+
+/** D-26: Das Nein zur selben Adresse steht in einer eigenen Zeile neben der stummen (There’s No Freaking Way, 28.12.2026). */
+function neinInAndererZeile(pruefe: Pruefe, vorlage: DubCheck): void {
+  const stumm = { ...vorlage, checkedAt: '2026-10-13' }
+  const nein = (felder: Partial<DubCheck>): DubCheck =>
+    ({ anilistId: stumm.anilistId, platform: 'primevideo', url: stumm.url, dub: false, checkedAt: '2026-12-28', ...felder }) as DubCheck
+  const zahl = (...zeilen: DubCheck[]): number => kanalAdressenOhneAussage([stumm, ...zeilen]).size
+  pruefe('D-26: jüngeres Nein zur selben Adresse ist eine Aussage', zahl(nein({})) === 0)
+  pruefe('D-26: Nein vom selben Tag ist eine Aussage', zahl(nein({ checkedAt: '2026-10-13' })) === 0)
+  pruefe('D-26: „nicht verfügbar“ zur selben Adresse ist eine Aussage', zahl(nein({ dub: undefined, available: false })) === 0)
+  pruefe('D-26: älteres Nein zählt nicht', zahl(nein({ checkedAt: '2026-10-12' })) === 1)
+  pruefe('D-26: das jüngste Nein zählt, egal in welcher Reihenfolge', zahl(nein({}), nein({ checkedAt: '2026-10-12' })) === 0)
+  pruefe('D-26: Ja in anderer Zeile zählt nicht als Nein', zahl(nein({ dub: true })) === 1)
+  pruefe('D-26: Nein zu anderer Adresse zählt nicht', zahl(nein({ url: 'https://www.amazon.de/gp/video/detail/B0AAAAAAAA' })) === 1)
+  pruefe('D-26: Nein zu anderem Titel zählt nicht', zahl(nein({ anilistId: 1 })) === 1)
 }
 
 /** Kanal-Nachmessung (12.10.2026): Auf einer Adresse mit altem Kanal-Ja wird auch ein Nein geschrieben; sonst bleibt es beim Auslassen. */

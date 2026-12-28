@@ -26,8 +26,8 @@ export const FILME_AUSGABE = 'animationsfilme.json'
 /** Ab diesem Tag angekündigte Kinostarts werden Termine; ältere führt der Kalender nicht rückwirkend ein. */
 export const KINOTERMINE_AB = '2026-12-25'
 
-/** TMDB trägt für „irgendwann in dem Jahr“ den ersten oder letzten Tag ein; steht der Film schon im Kinoprogramm, ist der Tag echt (Das Neinhorn, 01.01.2027). */
-const istPlatzhalter = (f: FilmRoh, tag: string): boolean => /-(01-01|12-31)$/.test(tag) && !f.jw?.some((a) => a.art === 'CINEMA')
+/** TMDB trägt für „irgendwann in dem Jahr“ den ersten oder letzten Tag ein; steht der Film im Kinoprogramm oder führte der Kalender den Tag schon, ist er echt (Das Neinhorn, 01.01.2027). */
+const istPlatzhalter = (f: FilmRoh, tag: string): boolean => /-(01-01|12-31)$/.test(tag) && f.gefuehrterStart !== tag && !f.jw?.some((a) => a.art === 'CINEMA')
 
 export const kinostartVon = (f: FilmRoh): string | undefined => [...(f.kinoDe ?? [])].sort().find((d) => d >= KINOTERMINE_AB && !istPlatzhalter(f, d))
 
@@ -143,6 +143,12 @@ export function mitHandTitel(roh: Record<string, FilmRoh>, hand: TitelDe[]): Rec
   return Object.fromEntries(Object.entries(roh).map(([k, f]) => [k, name.has(f.id) ? { ...f, titleDe: name.get(f.id) } : f]))
 }
 
+/** Das Gedächtnis ist `releases.json` des letzten Baus: Das Kinoangebot bei JustWatch endet, ein gezeigter Tag bleibt. */
+export function mitGefuehrtemStart(roh: Record<string, FilmRoh>, bisher: Release[]): Record<string, FilmRoh> {
+  const tage = new Map(bisher.map((r) => [r.slug, r.schedule.firstEpisodeDate]))
+  return Object.fromEntries(Object.entries(roh).map(([k, f]) => [k, { ...f, gefuehrterStart: tage.get(`kino-film-${f.tmdbId}`) }]))
+}
+
 /** Schreibt die Ausgabedateien und gibt die Kinotermine zurück. Ohne Rohdatei bleibt der letzte Stand stehen. */
 export function schreibeAnimationsfilme(anime: Title[]): Release[] {
   const roh = mitHandTitel(readJson<Record<string, FilmRoh>>(FILM_DATEI, {}), ladeTitelDe())
@@ -152,7 +158,8 @@ export function schreibeAnimationsfilme(anime: Title[]): Release[] {
   }
   const ohneSynchro = readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])
   const index = animeFilmIndex([...anime, ...ohneSynchro], mitHandvorrang(readJson('data/tmdb-titles.json', {})))
-  const { titel, filme } = baueFilmTitel(roh, index, loadDubChecks(), todayIso())
+  const gemerkt = mitGefuehrtemStart(roh, readJson<Release[]>(`${OUT}/releases.json`, []))
+  const { titel, filme } = baueFilmTitel(gemerkt, index, loadDubChecks(), todayIso())
   const releases = filmKinoReleases(filme)
   vergibSeiten(titel, new Set(releases.map((r) => r.titleId)))
   writeJson(`${OUT}/${FILME_AUSGABE}`, [...titel].sort((a, b) => (b.jpYear ?? 0) - (a.jpYear ?? 0) || b.id - a.id))

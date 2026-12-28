@@ -7,7 +7,7 @@
  * geändert. Den Titel sucht derselbe Abgleich wie bei den Claude-Lesungen (`titelUndTeil`). Ohne eigene Produktseite gibt es keinen Termin: Sonst hängte Phase 08
  * ihm die Seite einer anderen Zeile desselben Artikels an (`kaufAusArtikel`), oder die Bestandswache stellte den ganzen Titel zurück.
  */
-import type { Release, Title } from '../../shared/types.ts'
+import type { Quelle, Release, Title } from '../../shared/types.ts'
 import { addDays, todayIso } from '../../shared/time.ts'
 import { bandZusatz, volNummer } from './anime2you-produktzusatz.ts'
 import { discZeile, staffelZusatz } from './anime2you-disc-zeile.ts'
@@ -17,6 +17,7 @@ import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
 import { ausgabeAus, vergleicheAusgabe, werkName, type Ausgabe } from './disc-ausgabe-vergleich.ts'
 import { verlagAusMarke } from './anime2you-disc-verlag.ts'
 import { DISC_UEBERSICHT, type DiscZeile } from './disc-uebersicht.ts'
+import { aniSearchTermin } from './disc-anisearch-datum.ts'
 import { discIndexLaden, discKaufUrl, type DiscIndex } from './disc-ean.ts'
 import type { Verschiebung } from './disc-verschiebungen.ts'
 import { autoKennung, quellenName } from './meldungen.ts'
@@ -51,7 +52,7 @@ export interface AusgabenZeile {
   jahrUnsicher?: boolean
 }
 
-export type Zeilengrund = 'keineDisc' | 'ohneTitel' | 'mehrdeutig' | 'ohneTeil' | 'format' | 'originalton' | 'ohneVerlag' | 'jahrUnsicher' | 'andererTag' | 'ausgabeUnklar' | 'mehrereTage' | 'ohneKaufweg'
+export type Zeilengrund = 'keineDisc' | 'ohneTitel' | 'mehrdeutig' | 'ohneTeil' | 'format' | 'originalton' | 'ohneVerlag' | 'jahrUnsicher' | 'andererTag' | 'ausgabeUnklar' | 'mehrereTage' | 'ohneKaufweg' | 'aniSearchTag'
 
 const GRUND_TEXT: Record<Zeilengrund, string> = {
   keineDisc: 'Die Zeile ist ein leerer Schuber, keine Disc',
@@ -66,10 +67,11 @@ const GRUND_TEXT: Record<Zeilengrund, string> = {
   ausgabeUnklar: 'Der Kalender führt eine Disc dieses Titels ohne klare Nummer: ob es dieselbe Ausgabe ist, bleibt offen',
   mehrereTage: 'Derselbe Artikel nennt für diese Ausgabe mehrere Tage',
   ohneKaufweg: 'Die Zeile verlinkt keine Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin',
+  aniSearchTag: 'aniSearch nennt für diesen Band einen anderen Tag, und seit wann, ist nicht bekannt',
 }
 
 /** Alle Zeilen, jüngster Artikel zuerst. */
-export function ausgabenZeilen(artikel: ZeilenArtikel[]): AusgabenZeile[] {
+function ausgabenZeilen(artikel: ZeilenArtikel[]): AusgabenZeile[] {
   return [...artikel]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .flatMap((a) => {
@@ -125,7 +127,9 @@ function zuordnen(z: AusgabenZeile, index: NamenIndex): Zugeordnet | Zeilengrund
   if (/\bOmU\b|originalton/i.test(`${z.titel} ${z.edition ?? ''}`)) return 'originalton'
   const a = ausgabeAus(`${v.titel} ${z.edition ?? ''}`)
   const titelName = t.titleDe ?? t.titleEn ?? t.titleRomaji ?? z.titel
-  return { z, t, a, name: titelName + staffelZusatz(titelName, zeile?.staffel ?? a.staffel) + bandZusatz(v.titel, v.titel) }
+  /* „Strike Witches 2“ nennt keine Staffel, aniSearch schon: Ohne das Wort im Namen fände `aniSearchTermin` die Ausgabe nicht. */
+  const werk = mitZahl ? `${zeile!.kopf} (Staffel ${zeile!.staffel})` : titelName + staffelZusatz(titelName, zeile?.staffel ?? a.staffel)
+  return { z, t, a, name: werk + bandZusatz(v.titel, v.titel) }
 }
 
 /** Band und Box einer Ausgabe; Steelbook und Standardausgabe zählen als eine. */
@@ -150,11 +154,15 @@ export function ausgabeText(z: Pick<AusgabenZeile, 'titel' | 'edition' | 'medium
   return marken.length ? marken.join(', ') : /\(([^()]*)\)\s*$/.exec(z.titel)?.[1]
 }
 
+function slugAus(x: Zugeordnet): string {
+  const teile = [x.a.vol ? `vol${x.a.vol}` : '', x.a.box ? `box${x.a.box}` : ''].filter(Boolean)
+  return [`${UEBERSICHT_SLUG}${autoKennung(x.t.id)}`, ...teile].join('-')
+}
+
 function releaseAus(x: Zugeordnet, heute: string): Release {
   const edition = ausgabeText(x.z)
-  const teile = [x.a.vol ? `vol${x.a.vol}` : '', x.a.box ? `box${x.a.box}` : ''].filter(Boolean)
   return {
-    slug: [`${UEBERSICHT_SLUG}${autoKennung(x.t.id)}`, ...teile].join('-'),
+    slug: slugAus(x),
     titleId: x.t.id,
     name: x.name,
     platform: 'disc',
@@ -186,6 +194,18 @@ export interface UebersichtEingabe {
   synonyme?: Map<number, string[]>
   /** EAN und ASIN der Ausgaben: Kaufweg, wenn die Zeile selbst keine Produktseite verlinkt. */
   discIndex?: DiscIndex
+  /** Belege früherer Bauten je Slug: Ein Termin, den es schon gab, bleibt, auch wenn aniSearch inzwischen einen anderen Tag nennt. */
+  historie?: Record<string, Quelle[]>
+}
+
+/**
+ * Nennt aniSearch für den Band einen anderen Tag? Bei einem vorhandenen Termin entscheidet `aniSearchDatumAnwenden` über die Erstsichtung; ein neuer hat keine
+ * (28.12.2026, Takamine Vol. 3: Tabelle vom 19.12. „19.03.“, aniSearch schon vorher „14.05.“, die Regel nähme den älteren Tag).
+ */
+function aniSearchWiderspricht(x: Zugeordnet, e: UebersichtEingabe): string | undefined {
+  if (!e.discIndex || e.historie?.[slugAus(x)]) return undefined
+  const termin = aniSearchTermin({ name: x.name, titleId: x.t.id }, e.discIndex)
+  return termin && termin.datum !== x.z.tag && !termin.datum.endsWith('-12-31') ? termin.datum : undefined
 }
 
 export function discsAusUebersicht(e: UebersichtEingabe): UebersichtErgebnis {
@@ -224,6 +244,7 @@ export function discsAusUebersicht(e: UebersichtEingabe): UebersichtErgebnis {
     /* Der Titel ist schon die Staffel: „Strike Witches 2“ und „Strike Witches (Staffel 2)“ sind dieselbe Ausgabe. */
     const k = `${x.t.id}|${nummer(x.a)}`
     const vorher = neu.get(k)
+    const aniTag = aniSearchWiderspricht(x, e)
     const kauf = z.kauf ?? (e.discIndex && discKaufUrl({ releaseType: 'disc' }, x.t.id, z.tag, e.discIndex))
     if (stand.art === 'gedeckt') zaehle('gedeckt')
     else if (stand.art !== 'frei') melde(z, stand.art, ` (${stand.mit.name}, ${stand.mit.schedule.firstEpisodeDate})`)
@@ -236,6 +257,7 @@ export function discsAusUebersicht(e: UebersichtEingabe): UebersichtErgebnis {
       melde(z, 'mehrereTage')
     } else if (vorher) zaehle('aeltererArtikel')
     else if (!kauf) melde(z, 'ohneKaufweg')
+    else if (aniTag) melde(z, 'aniSearchTag', ` (${aniTag})`)
     else neu.set(k, { ...x, z: { ...z, kauf } })
   }
   const releases = [...neu.values()].map((x) => releaseAus(x, e.heute))
@@ -248,7 +270,7 @@ export const uebersichtZeile = (e: UebersichtErgebnis): string =>
   `${e.releases.length} Disc-Termine aus Übersichten und Verschiebungstabellen${e.releases.length ? `: ${e.releases.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}` : ''} — ${Object.entries(e.gezaehlt).map(([k, n]) => `${k} ${n}`).join(', ')}`
 
 /** Der Aufruf im Bau (Phase 08): hängt die neuen Termine an `releases`, protokolliert die Zahlen und gibt die offenen Zeilen für `nicht-zugeordnet.json` zurück. */
-export function discsAusListenImBau(releases: Release[], titles: ReadonlyMap<number, Title>, artikel: ZeilenArtikel[]): NichtZugeordnet[] {
+export function discsAusListenImBau(releases: Release[], titles: ReadonlyMap<number, Title>, artikel: ZeilenArtikel[], historie: Record<string, Quelle[]>): NichtZugeordnet[] {
   const e = discsAusUebersicht({
     artikel,
     titel: [...titles.values()],
@@ -256,6 +278,7 @@ export function discsAusListenImBau(releases: Release[], titles: ReadonlyMap<num
     heute: todayIso(),
     synonyme: synonymeJeTitel([...titles.keys()]),
     discIndex: discIndexLaden(),
+    historie,
   })
   log(uebersichtZeile(e))
   releases.push(...e.releases)

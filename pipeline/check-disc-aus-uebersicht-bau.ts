@@ -35,7 +35,8 @@ async function main(): Promise<void> {
   mkdirSync(join(wurzel, 'data', 'proposals'), { recursive: true })
   writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
   writeFileSync(join(wurzel, 'data', 'proposals', 'anime2you.json'), JSON.stringify({ proposals: VORSCHLAEGE }))
-  /* aniSearch hat Vol. 3 später gelesen als die Meldung: derselbe Schritt gilt für neue Ausgaben wie für Handeinträge. */
+  /* aniSearch hat Vol. 3 später gelesen als die Meldung, und den Termin gab es schon in einem früheren Bau: derselbe Schritt wie für Handeinträge. */
+  writeFileSync(join(wurzel, 'data', 'quellen-historie.json'), JSON.stringify({ 'auto-uebersicht-900012-vol3': [{ url: TABELLE, name: 'anime2you.de', gesehenAm: '2998-12-25', sagt: '2999-03-08', stand: 'aktuell' }] }))
   writeFileSync(join(wurzel, 'data', 'disc-ausgaben.json'), JSON.stringify({ 900012: [{ edition: 'Hexen - Vol. 3/3 [Blu-ray]', datum: '2999-03-15', url: 'https://www.anisearch.de/article/900013,hexen-vol-3', format: 'Blu-ray', kurz: 'Vol. 3/3' }] }))
   writeFileSync(join(wurzel, 'data', 'anisearch-artikel.json'), JSON.stringify({ 900013: { ean: '4000000900013', publisher: 'KSM', umfang: 'Einzelnes Vol.', fetchedAt: '2998-12-28T05:00:00.000Z' } }))
   const zeilen: string[] = []
@@ -56,6 +57,12 @@ async function main(): Promise<void> {
   ])
   const { eintraege } = JSON.parse(readFileSync(join(wurzel, 'data', 'proposals', 'nicht-zugeordnet.json'), 'utf8')) as { eintraege: { titel: string; artikel: string; grund?: string }[] }
   gleich('Bau: die nicht zuordenbare Zeile steht mit Grund in der Liste', eintraege.map((e) => [e.titel, e.artikel, e.grund?.split(':')[0]]), [['Unbekanntes Werk', UEBERSICHT, 'ohneTitel']])
+  const { discsAusListenImBau } = await import('./lib/disc-aus-uebersicht.ts')
+  const nur = [hand('nuki-vol1', 900011, 'Nukiwelt – Vol. 1', '2999-01-25')]
+  console.log = () => undefined
+  const offen = discsAusListenImBau(nur, new Map([titel(900011, 'Nukiwelt')]), VORSCHLAEGE, {})
+  console.log = alt
+  gleich('Aufruf allein: hängt den neuen Termin an und gibt nur die offenen Zeilen zurück', [nur.map((r) => r.slug), offen.map((o) => o.titel)], [['nuki-vol1', 'auto-uebersicht-900011-vol2'], ['Unbekanntes Werk', 'Hexen – Vol. 1', 'Hexen – Vol. 3']])
   gleich('Bau: Protokollzeile mit allen Zahlen', zeilen.find((z) => z.includes('aus Übersichten'))?.replace(/^.*?(\d+ Disc-Termine aus)/, '$1'), '2 Disc-Termine aus Übersichten und Verschiebungstabellen: Nukiwelt – Vol. 2 (2999-01-25), Hexen – Vol. 3 (2999-03-08) — gelesen 5, aeltererArtikel 0, ohneTitel 1, gedeckt 2, neu 2')
 }
 

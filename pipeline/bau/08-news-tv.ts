@@ -82,7 +82,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   const verschoben = verschiebungenAnwenden(releases, verschiebungsArtikel, todayIso(), titles, discIndexLaden())
   if (verschoben.length) log(`${verschoben.length} Disc-Termine laut Anime2You verschoben: ${verschoben.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   /* Erst nach den Verschiebungen (die vorhandenen Discs tragen ihren Tag) und vor dem aniSearch-Tag: der gilt auch für die neuen Ausgaben. */
-  const listenOffen = discsAusListenImBau(releases, titles, verschiebungsArtikel)
+  const listenOffen = discsAusListenImBau(releases, titles, verschiebungsArtikel, quellenHistorieLaden())
   const neuerBeiAniSearch = aniSearchDatumAnwenden(releases, discIndexLaden(), veroeffentlichungstage(rohVorschlaege.proposals ?? []), todayIso(), quellenHistorieLaden(), verschiebungstage(verschiebungsArtikel))
   if (neuerBeiAniSearch.length) log(`${neuerBeiAniSearch.length} Disc-Termine laut aniSearch (später gelesen als die Anime2You-Meldung): ${neuerBeiAniSearch.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   juengereMeldungImBau(releases, rohVorschlaege.proposals ?? [])

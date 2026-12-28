@@ -19,7 +19,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import type { Dataset } from '../web/src/lib/data.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { kopfAnsichtBilder } from '../tools/vite-vorladen-bilder.ts'
-import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten } from '../tools/mini-dom.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, loese, type MiniKnoten } from '../tools/mini-dom.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -371,6 +371,10 @@ console.log('\n„News“')
     const vorgeladen = kopfAnsichtBilder({ news: { titles: [], releases: [], news: nurCover as never } }, HEUTE).news![0]![1]
     await gezeichnet()
     pruefe('große Kachel ohne Banner: zuerst nur das leichte Cover, wie vorgeladen; das scharfe liegt darüber, sobald es gezeichnet ist, vor den übrigen Bildern', zuerst[0] === 1 && zuerst[1] === vorgeladen.sizes && erstes.getAttribute('src') === vorgeladen.src && kachel().length === 2 && kachel()[0] === erstes && kachel()[1]!.getAttribute('sizes') === '180px' && bilder().length === 2, [zuerst, vorgeladen, kachel().map((k) => k.getAttribute('sizes')), bilder()])
+    const weg = () => kachel().map((k) => (k as unknown as { hidden?: boolean }).hidden === true)
+    const vorFehler = weg()
+    await act(async () => void loese(kachel()[1]!, 'error', kachel()[1]!))
+    pruefe('… kommt das scharfe nicht an, verschwindet es und das leichte bleibt', vorFehler.join() === 'false,false' && weg().join() === 'false,true', [vorFehler, weg()])
   })
   await zeichne(ausschnitt(), async () => {
     pruefe('ohne große Kachel wartet nichts: alle Ausgaben und Bilder sofort', steht(900011) && steht(900012) && bilder().join() === 'm1.jpg,900001.jpg,900002.jpg,900003.jpg,m2.jpg', bilder())

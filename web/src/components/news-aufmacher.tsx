@@ -65,7 +65,8 @@ function GrosseKachel({ a, oeffne, t, gezeichnet }: KachelProps & { gezeichnet: 
           }
         />
       )}
-      {scharf && <img {...scharf} alt="" fetchPriority="high" className={COVER_RECHTS} />}
+      {/* Kommt es nicht an, bleibt das leichte stehen statt eines kaputten Bilds darüber. */}
+      {scharf && <img {...scharf} alt="" fetchPriority="high" onError={(x) => { x.currentTarget.hidden = true }} className={COVER_RECHTS} />}
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ak-schleier-80 via-ak-schleier-40 to-transparent" />
       <span className="flex flex-col gap-2 p-4 text-white sm:p-6">
         <Marke tage={a.tage} t={t} />

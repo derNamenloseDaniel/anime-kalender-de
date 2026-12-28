@@ -18,3 +18,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [News startet mit dem Anfang: Kopfdatei und Paket geteilt (27.12.2026)](news-startet-mit-dem-anfang-27-12-2026.md)
 - [Startdatei der Woche mit fester Größe (28.12.2026)](startdatei-der-woche-feste-groesse-28-12-2026.md)
 - [Entdecken unter 2,5 s: kleine Cover im Mosaik (28.12.2026)](entdecken-kleine-cover-28-12-2026.md)
+- [News: das große Cover erst leicht, dann scharf (28.12.2026)](news-grosses-cover-erst-leicht-28-12-2026.md)

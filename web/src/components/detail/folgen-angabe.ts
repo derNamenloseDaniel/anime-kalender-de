@@ -76,7 +76,8 @@ const uhr = (e: Eingabe): Date => e.jetzt ?? berlinToUtc(e.today, '12:00')
 /** Was die Termine bis jetzt als erschienen zählen, als Bereich oder Anzahl; leer ohne erschienene Folge. */
 function erschieneneFolgen(e: Eingabe, s: Weg | undefined, zaehlend: Release[], jetzt: Date): string {
   /* In Staffelzählung wie der Folgenbereich: JoJo Steel Ball Run 2nd & 3rd STAGE läuft bei Netflix als Folge 2–12, der Titel hat 11 (`staffelVersatz`). */
-  const events = zaehlend.flatMap((r) => inStaffel(expandEvents(r), staffelVersatz(r.schedule, e.title?.episodes)))
+  /* Eine Folge hinter dem letzten Beleg („Synchro offen“ nur am Termin, `belegtBis.danachOffen`) zählt nicht als deutsche. */
+  const events = zaehlend.flatMap((r) => inStaffel(expandEvents(r).filter((x) => r.sprache || !x.sprache), staffelVersatz(r.schedule, e.title?.episodes)))
   const spanne = erschieneneSpanne(events, jetzt)
   const raus = zaehleErschienen(events, jetzt)
   const text = spanne ? e.t('detail.folgenBereich', { bereich: spanne }) : raus ? e.t('detail.folgenKurz', { n: raus }) : ''

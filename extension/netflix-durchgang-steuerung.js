@@ -752,13 +752,21 @@ globalThis.akNetflixSitzungBericht = (titelBericht, bremse, tab, besitzer, jetzt
   ausgaenge: globalThis.akNetflixAusgaenge(),
 })
 
+/** Text und Tooltip der Leiste, wenn nichts zu prüfen ist, je Titelart. */
+const LEISTE_JE_ART = {
+  serie: { textContent: 'Keine Folgenliste — nichts zu prüfen', title: 'Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel).' },
+  film: { textContent: 'Film — nichts zu prüfen', title: 'Dieser Film ist hier nicht abspielbar oder steht nicht auf der Prüfliste.' },
+  offen: { textContent: 'Nichts zu prüfen', title: 'Dieser Titel steht nicht auf der Prüfliste oder ist noch nicht erkannt.' },
+}
+
 /**
  * Die Leiste auf einer Titelseite ohne Folgenliste (Film, „Erinnern“, Liste noch leer): abgeblendet statt weg, wie der Melde-Knopf
  * (Rest aus PR 4190). `anderswo`: Player oder Alle-Staffeln-Ansicht (dort zeichnet der Rest). Gebaut wird mit `durchlaufKnopfBauen()`
  * aus `melder.js` (gleiche Seitenwelt) und danach die Schutzfläche weggenommen, denn es läuft nichts.
+ * `art()`: Titelart (`akNetflixTitelArt`); von einer Folgenliste ist nur bei einer Serie die Rede.
  * Gibt `true` zurück, wenn sie die Anzeige übernommen hat.
  */
-globalThis.akNetflixLeisteOhneListe = (D, anderswo) => {
+globalThis.akNetflixLeisteOhneListe = (D, anderswo, art) => {
   if (anderswo || D.laeuft || D.mehrfach || D.folgen.length) return false
   /* `melder.js` liegt nicht im Typprojekt; seine Funktionen hängen am Seitenbereich. */
   const seite = /** @type {any} */ (globalThis)
@@ -768,8 +776,7 @@ globalThis.akNetflixLeisteOhneListe = (D, anderswo) => {
   }
   const ziel = seite.netflixKasten().querySelector('.ak-z-melden')
   if (ziel && D.leiste.parentElement !== ziel) ziel.appendChild(D.leiste)
-  D.knopf.textContent = 'Keine Folgenliste — nichts zu prüfen'
-  D.knopf.title = 'Diese Seite zeigt keine Folgenliste (Film oder angekündigter Titel).'
+  Object.assign(D.knopf, LEISTE_JE_ART[art()])
   D.knopf.disabled = true
   D.knopf.classList.remove('ak-fertig')
   if (D.nochmalKnopf) D.nochmalKnopf.hidden = true

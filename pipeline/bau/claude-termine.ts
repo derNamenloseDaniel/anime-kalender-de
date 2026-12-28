@@ -112,7 +112,8 @@ export function discsOhneKaufweg(releases: Release[], lies: typeof readJson = re
   const zurueck = autoDiscsOhneKaufwegZurueckhalten(releases, vorschlaege, index, bekannt).filter((r) => {
     const alt = entfallen.find((e) => bekannt.has(e.slug) && e.titleId === r.titleId && e.schedule.firstEpisodeDate === r.schedule.firstEpisodeDate)
     if (!alt) return true
-    if (!releases.includes(alt)) releases.push(alt)
+    /* Führt ein anderer Eintrag den Tag (Handeintrag), bleibt es bei ihm: der Termin erscheint nie zweimal. */
+    if (!releases.some((x) => x.platform === 'disc' && x.titleId === r.titleId && x.schedule.firstEpisodeDate === r.schedule.firstEpisodeDate)) releases.push(alt)
     return false
   })
   if (zurueck.length) warn(`${zurueck.length} neue Disc-Termine ohne Produktseite zurückgehalten (Handeintrag mit buyUrl nötig): ${zurueck.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)

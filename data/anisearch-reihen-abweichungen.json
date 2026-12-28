@@ -2,19 +2,19 @@
   "stand": "2026-12-28",
   "deckung": {
     "titel": 20814,
-    "mitSeite": 16399,
-    "ohneSeite": 29,
+    "mitSeite": 16421,
+    "ohneSeite": 7,
     "ohneAnisearchKennung": 3104,
     "ohneReferenz": 1282,
-    "seitenImArchiv": 17606,
-    "kanten": 18645
+    "seitenImArchiv": 17642,
+    "kanten": 18673
   },
   "gesamt": {
-    "titel": 16399,
-    "gleich": 14038,
-    "fehlen": 943,
-    "zusaetzlich": 1310,
-    "gemischt": 108
+    "titel": 16421,
+    "gleich": 14055,
+    "fehlen": 944,
+    "zusaetzlich": 1315,
+    "gemischt": 107
   },
   "hauptbestand": {
     "titel": 2891,
@@ -24,25 +24,25 @@
     "gemischt": 9
   },
   "haelfteA": {
-    "titel": 7470,
-    "gleich": 6351,
-    "fehlen": 313,
+    "titel": 7481,
+    "gleich": 6359,
+    "fehlen": 315,
     "zusaetzlich": 707,
-    "gemischt": 99
+    "gemischt": 100
   },
   "haelfteB": {
-    "titel": 8929,
-    "gleich": 7687,
-    "fehlen": 630,
-    "zusaetzlich": 603,
-    "gemischt": 9
+    "titel": 8940,
+    "gleich": 7696,
+    "fehlen": 629,
+    "zusaetzlich": 608,
+    "gemischt": 7
   },
   "cluster": {
-    "einzel": 5792,
-    "gleich": 2450,
-    "zerlegt": 102,
-    "verschmilzt": 104,
-    "gemischt": 10
+    "einzel": 5790,
+    "gleich": 2455,
+    "zerlegt": 103,
+    "verschmilzt": 105,
+    "gemischt": 9
   },
   "beispiele": {
     "zerlegt": [
@@ -333,7 +333,7 @@
       {
         "id": 80,
         "name": "Kidou Senshi Gundam",
-        "titel": 90,
+        "titel": 91,
         "referenz": 12,
         "anisearch": 2
       },
@@ -348,13 +348,6 @@
         "id": 194,
         "name": "Macross Zero",
         "titel": 25,
-        "referenz": 2,
-        "anisearch": 2
-      },
-      {
-        "id": 8644,
-        "name": "Sylvanian Families",
-        "titel": 14,
         "referenz": 2,
         "anisearch": 2
       },

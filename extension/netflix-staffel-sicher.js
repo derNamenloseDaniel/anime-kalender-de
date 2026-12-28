@@ -175,27 +175,36 @@ const eng = (text) => text.replace(/\s+/g, ' ').trim()
 /** Woran eine Folge auf der Seite zu erkennen ist: ihr Titel und ihre Beschreibung (`leser-hilfen.js`, `felder`). */
 const merkmale = (f) => [f.titel, f.felder?.['contextualSynopsis.text']].filter((t) => typeof t === 'string').map(eng).filter((t) => t.length > 3)
 
+/** Je Gruppe: `moeglich` Folgen mit einem Merkmal, das nur sie trägt, und wie viele davon auf der Seite stehen (`da`). */
+function gruppenAufDerSeite(gruppen, text) {
+  const seite = eng(text)
+  /* Je Merkmal die Gruppe, zu der es gehört; `null`, sobald eine zweite es auch trägt. */
+  const gehoert = new Map()
+  for (const [kennung, gruppe] of gruppen) for (const m of gruppe.flatMap(merkmale)) gehoert.set(m, gehoert.has(m) && gehoert.get(m) !== kennung ? null : kennung)
+  return [...gruppen].map(([kennung, gruppe]) => {
+    /* Je Folge zählt ein Treffer: Klappt Netflix die Beschreibungen ein, genügen weiter die Titel. Gleiche Folgen zählen einmal. */
+    const eigene = new Map(gruppe.map((f) => merkmale(f).filter((m) => gehoert.get(m) === kennung)).filter((e) => e.length).map((e) => [e.join('\n'), e]))
+    return { kennung, moeglich: eigene.size, da: [...eigene.values()].filter((e) => e.some((m) => stehtDa(seite, m))).length }
+  })
+}
+
+/** Die Kennung der einen Gruppe, von der genug zu sehen ist; `null`, wenn von keiner oder von mehreren etwas dasteht. */
+function einzigeSichtbare(aufDerSeite) {
+  const sichtbar = aufDerSeite.filter((g) => g.da > 0)
+  if (sichtbar.length !== 1) return null
+  const [g] = sichtbar
+  return g.da >= Math.min(STAFFEL_TITEL, g.moeglich) ? g.kennung : null
+}
+
 /**
  * Die Kennung der einen Gruppe, deren Folgen auf der Seite stehen; `null`, wenn keine oder mehrere zu sehen sind („Alle Folgen
  * anzeigen") oder nichts sie unterscheidet. Heißen die Folgen in jeder Staffel gleich, entscheidet die Beschreibung
  * (Rainbow High: „Teil 1" bis „Teil 5" in beiden Staffeln, 26.12.2026).
  */
-globalThis.akNetflixSichtbareGruppe = (gruppen, text) => {
-  const seite = eng(text)
-  /* Je Merkmal die Gruppe, zu der es gehört; `null`, sobald eine zweite es auch trägt. */
-  const gehoert = new Map()
-  for (const [kennung, gruppe] of gruppen) for (const m of gruppe.flatMap(merkmale)) gehoert.set(m, gehoert.has(m) && gehoert.get(m) !== kennung ? null : kennung)
-  const sichtbar = [...gruppen]
-    .map(([kennung, gruppe]) => {
-      /* Je Folge zählt ein Treffer: Klappt Netflix die Beschreibungen ein, genügen weiter die Titel. Gleiche Folgen zählen einmal. */
-      const eigene = new Map(gruppe.map((f) => merkmale(f).filter((m) => gehoert.get(m) === kennung)).filter((e) => e.length).map((e) => [e.join('\n'), e]))
-      return { kennung, moeglich: eigene.size, da: [...eigene.values()].filter((e) => e.some((m) => stehtDa(seite, m))).length }
-    })
-    .filter((g) => g.da > 0)
-  if (sichtbar.length !== 1) return null
-  const [g] = sichtbar
-  return g.da >= Math.min(STAFFEL_TITEL, g.moeglich) ? g.kennung : null
-}
+globalThis.akNetflixSichtbareGruppe = (gruppen, text) => einzigeSichtbare(gruppenAufDerSeite(gruppen, text))
+
+/** Die eine Gruppe, die gerade auf der Seite steht. */
+const zuSehen = (w) => globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text())
 
 /** Nennt das Auswahlfeld (`anzeige`) diesen Menüeintrag? Mit Nummer zählt die Nummer, sonst der Wortlaut ohne Folgenzahl. */
 const zeigtEintrag = (anzeige, text) => {
@@ -220,7 +229,7 @@ function eintragPasst(e, kennung, w) {
 async function eintragBeobachten(e, davor, w) {
   let zuletzt = null
   for (let i = 0; i < STAFFEL_BLICKE && !w.durchlauf.abbruch; i++) {
-    const kennung = zeigtEintrag(w.anzeige(), e.text) ? globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text()) : null
+    const kennung = zeigtEintrag(w.anzeige(), e.text) ? zuSehen(w) : null
     const gilt = kennung !== null && kennung !== davor && eintragPasst(e, kennung, w)
     if (gilt && kennung === zuletzt) {
       w.durchlauf.staffelGesehen.set(kennung, e.nr)
@@ -234,13 +243,13 @@ async function eintragBeobachten(e, davor, w) {
 
 /** Wählt `e` im Menü und beobachtet. War seine Gruppe schon vorher allein zu sehen, geht es einmal über einen anderen Eintrag. */
 async function eintragWaehlen(e, w) {
-  const davor = globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text())
+  const davor = zuSehen(w)
   if (!(await w.waehlen(e.text))) return
   if ((await eintragBeobachten(e, davor, w)) || davor === null || w.durchlauf.abbruch) return
   const umweg = w.kontext().menue.find((x) => x !== e)
   if (!umweg || !(await w.waehlen(umweg.text))) return
-  for (let i = 0; i < STAFFEL_BLICKE && globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text()) === davor; i++) await w.warte(STAFFEL_PAUSE_MS)
-  const jetzt = globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text())
+  for (let i = 0; i < STAFFEL_BLICKE && zuSehen(w) === davor; i++) await w.warte(STAFFEL_PAUSE_MS)
+  const jetzt = zuSehen(w)
   if (jetzt !== davor && (await w.waehlen(e.text))) await eintragBeobachten(e, jetzt, w)
 }
 

@@ -2648,6 +2648,7 @@ const selbstStartHelfer = {
   folgenJeStaffel,
   staffelnDerGruppe,
   gruppeOffen,
+  gemerktesMenue: (reihe) => akNetflixMenue(letztesMenue, reihe),
   durchlaufStarten,
   randPruefungen,
 }

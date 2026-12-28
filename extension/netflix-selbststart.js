@@ -82,9 +82,10 @@ function grundOhneMeldung(reihe, ausgang, w) {
  * Offen geblieben ohne einen einzigen Lauf (Sword Art Online, 28.12.2026: „nach 2 Versuchen noch offen“ ohne Zähler, Ursache aus dem Bericht
  * nicht lesbar): Er hält je Titel fest, was die Seite zeigte. Menü-Nummern, offene Staffeln der Liste, je geladener Staffel das Urteil.
  */
-async function lageOhneLauf(reihe, w) {
+function lageOhneLauf(reihe, w) {
   try {
-    const menue = await w.netflixStaffelnImMenue()
+    /* Das gemerkte Menü: Ein Öffnen nur für den Bericht wäre ein Klick auf der Seite. */
+    const menue = w.gemerktesMenue(reihe)
     const gruppen = [...w.folgenJeStaffel(w.DURCHLAUF.alleFolgen ?? []).values()]
     return {
       menue: menue.map((e) => e.nr),
@@ -116,7 +117,7 @@ globalThis.akNetflixTitelBilanz = async (reihe, w) => {
   const endgueltig = fehlt ? AK_NETFLIX_STAFFEL_FEHLT : nochOffen ? akNetflixStaffelUnklar(DURCHLAUF, reihe) : null
   const grund = nochOffen ? (endgueltig ?? grundOhneMeldung(reihe, akNetflixAusgangMerken(reihe, {}), w)) : null
   const ausgang = akNetflixAusgangMerken(reihe, { gesendet: w.gesendet.has(String(reihe)), grund: grund ?? (nochOffen ? 'noch offen' : 'laut Worker erledigt') })
-  if (nochOffen && !ausgang.laeufe) akNetflixAusgangMerken(reihe, { ohneLauf: await lageOhneLauf(reihe, w) })
+  if (nochOffen && !ausgang.laeufe) akNetflixAusgangMerken(reihe, { ohneLauf: lageOhneLauf(reihe, w) })
   w.spur('Titel fertig', {
     reihe: String(reihe),
     staffeln: [...w.folgenJeStaffel(DURCHLAUF.alleFolgen ?? []).values()].map((g) => g.length),

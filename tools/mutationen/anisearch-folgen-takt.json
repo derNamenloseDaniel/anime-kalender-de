@@ -1,0 +1,14 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Takt: Kalenderjahr statt Start (alter Stand)","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":"return start >= addDays(heute, -JUNG_TAGE)","ersetze":"return start.slice(0, 4) >= heute.slice(0, 4)"}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Takt: ein Tag kürzer","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":"JUNG_TAGE = 180","ersetze":"JUNG_TAGE = 179"}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Takt: ein Tag länger","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":"JUNG_TAGE = 180","ersetze":"JUNG_TAGE = 181"}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Takt: laufende alte Serie zählt nicht","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":"if (t.jpEnd && t.jpEnd >= heute) return true","ersetze":""}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Takt: letzter Tag zählt nicht mehr als laufend","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":"t.jpEnd >= heute","ersetze":"t.jpEnd > heute"}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Takt: täglich statt alle drei Tage","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":"TITEL_TAKT_TAGE = 3","ersetze":"TITEL_TAKT_TAGE = 2"}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Takt: auch mit allen Folgentiteln","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":"if (ohneTitel && da.geholtAm","ersetze":"if (da.geholtAm"}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Reihe: wartende hinter dem Rückstand (alter Stand)","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":".slice(0, 10))) return 1","ersetze":".slice(0, 10))) return 2"}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Reihe: Verweis zählt nicht","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":"(x.t.streams?.length ? 0 : 3) + rang","ersetze":"rang"}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Reihe: ohne Budget","aenderungen":[{"datei":"pipeline/lib/anisearch-folgen-faellig.ts","suche":"    .slice(0, limit)\n","ersetze":""}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]},
+  {"name":"Abrufer: nimmt die Liste ungeordnet","aenderungen":[{"datei":"pipeline/fetch-anisearch-folgen.ts","suche":"folgenReihe(mitSeite, bestand, new Date(), MAX_AGE_DAYS, LIMIT)","ersetze":"(folgenReihe(mitSeite, bestand, new Date(), MAX_AGE_DAYS, LIMIT), mitSeite.slice(0, LIMIT))"}],"tests":["node --import tsx tools/anisearch-folgen-takt.test.ts"]}
+]

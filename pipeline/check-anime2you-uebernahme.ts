@@ -130,11 +130,11 @@ pruefe('Cartoon mit Start im Jahr des Termins ist ein Treffer', cartoonPasst.rel
 const cartoonAlt = lauf([basis], { titel: [], cartoons: [titel(-9, 'Prinzessin Mononoke', { jpYear: 1990, format: 'MOVIE' })] })
 pruefe('Cartoon von 1990 ist nicht der Titel einer Meldung von 2026', cartoonAlt.releases.length === 0 && cartoonAlt.verluste[0]?.grund === 'ohneTitel', cartoonAlt.verluste)
 console.log('\nÜbernahme: Belegstärke (PR-Datenbau 6049: Digimon 97734 wurde „high“)')
-const tvSignal = ladeBelegsignale([...eins.releases, { ...handTermin(), titleId: 999 }]).tv
+const tvSignal = ladeBelegsignale([...eins.releases, { ...handTermin(), titleId: 999 }], '2026-12-28').tv
 pruefe('ein TV-Termin aus einer Claude-Lesung ist keine TV-Programmdaten', !tvSignal.has(164))
 pruefe('ein gepflegter TV-Termin zählt weiter', tvSignal.has(999))
 const ohneSlug = { platform: 'tv', titleId: 777, schedule: { firstEpisodeDate: '2026-12-24' } } as unknown as Release
-pruefe('ein Termin ohne slug (Testdaten, ältere Einträge) wirft nicht und zählt als TV-Programmdaten', ladeBelegsignale([ohneSlug]).tv.has(777))
+pruefe('ein Termin ohne slug (Testdaten, ältere Einträge) wirft nicht und zählt als TV-Programmdaten', ladeBelegsignale([ohneSlug], '2026-12-28').tv.has(777))
 pruefe('istClaudeLesung: Slug „auto-a2y-…“ ja, „auto-<Zahl>-tv-…“ nein, ohne slug nein', istClaudeLesung({ slug: 'auto-a2y-164-tv-x' }) && !istClaudeLesung({ slug: 'auto-164-tv-x' }) && !istClaudeLesung({}) && !istClaudeLesung(ohneSlug))
 pruefe('die gebauten Termine tragen den Slug, den istClaudeLesung erkennt', eins.releases.every(istClaudeLesung))
 

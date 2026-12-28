@@ -56,6 +56,10 @@ export function findeGeteilteHauptserien(a: {
 }
 
 /** Streicht die Zuordnung samt allem, was an ihr hängt (Handlung, FSK, Anbieter); der Eintrag wird ein Fehlschlag mit Wiedervorlage. */
-export function streicheZuordnungen(cache: Record<string, object>, ids: number[], jetzt: string): void {
-  for (const id of ids) cache[id] = { miss: true, fetchedAt: jetzt }
+export function streicheZuordnungen(cache: Record<string, object>, ids: number[], jetzt: string, fehlschlaege?: ReadonlyMap<number, number>): void {
+  /* Wer schon vorher keine Kennung behielt, zählt einen Fehlschlag mehr; sonst käme dieselbe verworfene Suche jede Woche wieder. */
+  for (const id of ids) {
+    const n = fehlschlaege?.get(id)
+    cache[id] = { miss: true, fetchedAt: jetzt, ...(n ? { fehlschlaege: n + 1 } : {}) }
+  }
 }

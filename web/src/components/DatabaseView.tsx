@@ -8,7 +8,7 @@ import { DbKopfbereich } from './filter/DbWerkzeug.tsx'
 import type { ZaehlKern } from './filter/FilterZaehlungsrahmen.tsx'
 import { zaehleMitSynchro } from './db-kopfzeile.tsx'
 import { DbLeer, DbRaster, MehrKnopf } from './db-bedienung.tsx'
-import { EcchiHinweis } from './EcchiHinweis.tsx'
+import { EcchiHinweis, useVersteckteEcchi } from './EcchiHinweis.tsx'
 import type { FilterState } from '../lib/filters.ts'
 import { groupByFranchise, type TitleGroup } from '../lib/db-gruppen.ts'
 import { ordneListe } from '../lib/db-liste.ts'
@@ -90,6 +90,8 @@ export function DatabaseView({
   }, [titles, grouped, sort, suche, data.releasesByTitle, today])
   const mitSynchro = useMemo(() => teil?.mitSynchro ?? zaehleMitSynchro(liste), [liste, teil])
   const hinweis = useSuchhinweis({ data, suche, filters, ohneSynchro, gruppiert: grouped, ergebnisse: liste.length, sichtbar: titles, favorites })
+  const versteckt = useVersteckteEcchi({ data, filters, favorites, ohneSynchro, titles })
+  const leer = liste.length === 0 && !ohneSynchroLaedt
   const hinweisDa = useHinweisInhalt({ hinweis, filters, ohneSynchro }) !== null
 
   return (
@@ -103,7 +105,7 @@ export function DatabaseView({
         hinweis={hinweis} onHinweisLoesen={onHinweisLoesen} kern={kern}
       />
 
-      <EcchiHinweis data={data} filters={filters} favorites={favorites} ohneSynchro={ohneSynchro} titles={titles} />
+      {!leer && <EcchiHinweis anzahl={versteckt} />}
 
       <DbRaster
         liste={liste.slice(0, visible)}
@@ -125,7 +127,7 @@ export function DatabaseView({
       {/* Der Rest der Liste ist unterwegs: Platz unter der ersten Seite, damit Mehr-Knopf und Fuß nicht in den Sichtbereich rutschen. */}
       {teil && <div className="min-h-[40vh]" aria-busy="true" />}
 
-      {liste.length === 0 && !ohneSynchroLaedt && <DbLeer ohneSynchro={ohneSynchro || hinweisDa} onOhneSynchro={() => onOhneSynchroChange(true)} />}
+      {leer && <DbLeer versteckt={versteckt} ohneSynchro={ohneSynchro || hinweisDa} onOhneSynchro={() => onOhneSynchroChange(true)} />}
       {visible < liste.length && <MehrKnopf schritt={PAGE_SIZE * 2} rest={liste.length - visible} onClick={() => zeigeMehr(PAGE_SIZE * 2)} />}
     </div>
   )

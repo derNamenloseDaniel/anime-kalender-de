@@ -2,7 +2,10 @@ import { genreFehlt } from './tmdb-genre.ts'
 import { kinoFehlt } from './tmdb-kino-zuletzt.ts'
 import { neusucheFaellig, type Vermerk404 } from './tmdb-folgen-404.ts'
 
-type Eintrag = { tmdbId?: number; kind?: string; suchfehler?: true; genreIds?: number[]; kinoDe?: string[]; fetchedAt?: string }
+type Eintrag = { tmdbId?: number; kind?: string; suchfehler?: true; genreIds?: number[]; kinoDe?: string[]; fetchedAt?: string; miss?: true; fehlschlaege?: number }
+
+/** Längster Abstand zweier Suchen nach einem Titel, den TMDB nicht kennt. */
+export const FEHLSCHLAG_HOECHSTENS_TAGE = 112
 
 export type FaelligOptionen = {
   handIds: Set<number>
@@ -21,6 +24,19 @@ export type FaelligOptionen = {
   /** Eintrag mit künftigem Kinostart binnen der Grundfrist (`terminNahFaellig`): kommt früher wieder und vor den übrigen. */
   terminNah?: (e: Eintrag) => boolean
   filmNeusuche?: { ids: ReadonlySet<number>; vor: string }
+  /** Laufende, nahe und terminierte Titel (`lib/dringend.ts`): sie kommen vor dem Rückstand, ihre Fehlschläge bleiben bei `grenzeFehlschlag`. */
+  dringend?: ReadonlySet<number>
+}
+
+/**
+ * Bis wann ein Eintrag ohne Kennung oder Genre zurückliegen muss. Ein wiederholter Fehlschlag eines nicht dringenden Titels wartet doppelt so lange wie
+ * der vorige (7, 14, 28, 56, höchstens `FEHLSCHLAG_HOECHSTENS_TAGE` Tage): jede Woche dieselbe Suche verdrängte sonst die Titel, die gerade laufen.
+ */
+function fehlschlagGrenze(id: number, e: Eintrag, o: FaelligOptionen): string {
+  const n = e.fehlschlaege ?? 1
+  if (e.tmdbId || !e.miss || n < 2 || o.dringend?.has(id)) return o.grenzeFehlschlag
+  const tage = Math.min(7 * 2 ** (n - 1), FEHLSCHLAG_HOECHSTENS_TAGE)
+  return new Date(Date.parse(o.grenzeFehlschlag) - (tage - 7) * 86400_000).toISOString()
 }
 
 /** Ein Fehlschlag von vor der Film-Nachsuche bei einem möglichen Film. */
@@ -29,7 +45,7 @@ function filmNeusucheFaellig(id: number, e: Eintrag | undefined, o: FaelligOptio
   return !!f && f.ids.has(id) && !!e && !e.tmdbId && (e.fetchedAt ?? '') < f.vor
 }
 
-/** Die Titel, die dieser Lauf neu abfragt: tote Kennungen zuerst, dann Kinostart binnen der Frist, dann ältester Abruf zuerst, nie geholte ganz vorn. */
+/** Die Titel, die dieser Lauf neu abfragt: tote Kennungen zuerst, dann Kinostart binnen der Frist, dann die dringenden, dann ältester Abruf zuerst, nie geholte ganz vorn. */
 export function faelligeTitel<T extends { id: number }>(titles: T[], cache: Record<string, Eintrag>, o: FaelligOptionen): T[] {
   /* Tote Kennungen zuerst: sie liefern nichts, solange sie stehen, und ein kleines Limit trifft sie sicher. */
   const nah = (id: number): boolean => !!cache[id] && !!o.terminNah?.(cache[id])
@@ -42,13 +58,14 @@ export function faelligeTitel<T extends { id: number }>(titles: T[], cache: Reco
       if (o.nurOhneEintrag) return !e
       if (o.force || !e || e.suchfehler || kinoFehlt(e) || tot(t) || filmNeusucheFaellig(t.id, e, o) || nah(t.id)) return true
       /* Ohne Genre zählt wie ein Fehlschlag: bald wieder, aber nicht in jedem Lauf (dauerhaft scheiternder Detailabruf). */
-      return (e.fetchedAt ?? '') < (e.tmdbId && !genreFehlt(e) ? o.grenze : o.grenzeFehlschlag)
+      return (e.fetchedAt ?? '') < (e.tmdbId && !genreFehlt(e) ? o.grenze : fehlschlagGrenze(t.id, e, o))
     })
     .sort(
       (a, b) =>
         Number(tot(b)) - Number(tot(a)) ||
         Number(filmNeusucheFaellig(b.id, cache[b.id], o)) - Number(filmNeusucheFaellig(a.id, cache[a.id], o)) ||
         Number(nah(b.id)) - Number(nah(a.id)) ||
+        Number(!!o.dringend?.has(b.id)) - Number(!!o.dringend?.has(a.id)) ||
         (cache[a.id]?.fetchedAt ?? '').localeCompare(cache[b.id]?.fetchedAt ?? ''),
     )
 }

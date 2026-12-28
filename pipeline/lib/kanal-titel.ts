@@ -49,10 +49,25 @@ export function kanalAdressenOhneUrteil(checks: DubCheck[]): Set<string> {
   return new Set([...kanalAdressenOhneBeleg(checks), ...nein.map((c) => kanalSchluessel(c.anilistId, c.url))])
 }
 
-/** Wie `kanalAdressenOhneBeleg`, aber nur Seiten ohne jede eigene Aussage zu genau dieser Adresse (weder Ja noch Nein noch „nicht verfügbar“). */
+/**
+ * Wie `kanalAdressenOhneBeleg`, aber nur Seiten ohne jede eigene Aussage zu genau dieser Adresse (weder Ja noch Nein noch „nicht verfügbar“).
+ * Das Nein kann in einer anderen Zeile stehen: Zur selben Adresse zählt es, wenn es gleich alt oder jünger ist
+ * (There’s No Freaking Way, 28.12.2026: stumme Zeile aus `kanal-seiten.json` neben dem Handbeleg `dub: false`).
+ */
 export function kanalAdressenOhneAussage(checks: DubCheck[]): Set<string> {
+  const neinAm = new Map<string, string>()
+  for (const c of checks) {
+    if (!c.url || (c.dub !== false && c.available !== false)) continue
+    const k = kanalSchluessel(c.anilistId, c.url)
+    const am = c.checkedAt ?? ''
+    if (am >= (neinAm.get(k) ?? '')) neinAm.set(k, am)
+  }
   const stumm = checks.filter((c) => c.kanalOhneBeleg && c.dub === undefined && c.available === undefined && c.url)
-  return new Set(stumm.map((c) => kanalSchluessel(c.anilistId, c.url)))
+  const offen = stumm.filter((c) => {
+    const nein = neinAm.get(kanalSchluessel(c.anilistId, c.url))
+    return nein === undefined || nein < (c.checkedAt ?? '')
+  })
+  return new Set(offen.map((c) => kanalSchluessel(c.anilistId, c.url)))
 }
 
 const kanalMengen = new WeakMap<DubCheck[], Set<string>>()

@@ -196,9 +196,10 @@ export function zeitscheibeSofort(): () => void {
   return () => void (g.scheduler = alt)
 }
 
-/** Lässt `import './x.css'` wirkungslos zu (der Browser-Bündler lädt Stil, ein Test braucht ihn nicht); vor dem Import der Komponente aufrufen. */
-export function ignoriereCss(): void {
-  registerHooks({
+/** Lässt `import './x.css'` wirkungslos zu (der Browser-Bündler lädt Stil, ein Test braucht ihn nicht); vor dem Import der Komponente aufrufen. Gibt die Funktion zurück, die es beendet. */
+export function ignoriereCss(): () => void {
+  const haken = registerHooks({
     load: (url, kontext, weiter) => (url.endsWith('.css') ? { format: 'module', source: '', shortCircuit: true } : weiter(url, kontext)),
   })
+  return () => haken.deregister()
 }

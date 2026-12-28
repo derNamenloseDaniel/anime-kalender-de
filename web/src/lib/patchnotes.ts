@@ -1,6 +1,7 @@
 import type { Patchnote } from '@shared/patchnotes.ts'
 import { loadJson } from './data.ts'
 import { neueVersionVerfuegbar } from './neue-version.ts'
+import { GESEHEN_SCHLUESSEL } from './gesehen-schluessel.ts'
 
 declare const __PATCHNOTES_KENNUNGEN__: string[] | undefined
 
@@ -29,12 +30,11 @@ export function teileNachFassung(liste: Patchnote[], bekannt: readonly string[] 
   return { neuer, bekannt: rest }
 }
 
-const SCHLUESSEL = 'pn-gesehen'
 
 /** Zuletzt gesehener Stand (Datum des jüngsten Eintrags); ohne Browser-Speicher gilt „nicht gesehen“. */
 export function leseGesehen(): string | null {
   try {
-    return localStorage.getItem(SCHLUESSEL)
+    return localStorage.getItem(GESEHEN_SCHLUESSEL)
   } catch {
     return null
   }
@@ -42,7 +42,7 @@ export function leseGesehen(): string | null {
 
 export function merkeGesehen(stand: string): void {
   try {
-    localStorage.setItem(SCHLUESSEL, stand)
+    localStorage.setItem(GESEHEN_SCHLUESSEL, stand)
   } catch {
     /* Privater Modus: der Punkt kommt dann bei jedem Besuch wieder. */
   }

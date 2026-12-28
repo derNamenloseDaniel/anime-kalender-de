@@ -159,7 +159,7 @@ for (const [name, start, rest, teil] of [
 
 /* Dieselben Regeln für das Paar der Folgewoche. */
 for (const [name, datei, inhalt, teil] of [
-  ['ohne Startdatei', 'woche-start-naechste.json', null, 'data/woche-start-naechste.json fehlt'],
+  ['ohne Startdatei', 'woche-start-naechste.json', null, 'woche-start-naechste.json fehlt'],
   ['ohne Rest', 'woche-rest-naechste.json', null, 'woche-rest-naechste.json (fehlt) gehört nicht zu woche-start-naechste.json (cccc3333)'],
   ['mit fremdem Rest', 'woche-rest-naechste.json', { marke: 'aaaa1111' }, 'woche-rest-naechste.json (aaaa1111) gehört nicht zu woche-start-naechste.json (cccc3333)'],
 ] as const) {

@@ -14,14 +14,15 @@ import { aenderungHaken, BELEGT_ANTEIL, DATEIEN_JE_ROUTE, dateienFuer, erstladen
 // Jede Route hat ihre Liste, keine Liste ohne Route, keine leer
 assert.deepEqual(Object.keys(DATEIEN_JE_ROUTE).sort(), [...ROUTEN].sort())
 assert.ok(Object.values(DATEIEN_JE_ROUTE).every((d) => d.includes('events.json')))
-assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, dateienFuer(r.route, '/gibt-es-nicht').at(-1)]), [['#/woche', 'events.json'], ['#/datenbank', 'DatenbankBereich.js'], ['#/saison', 'SaisonView.js']])
+const SONNTAG = Date.parse('2026-12-27T12:00:00Z')
+assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, dateienFuer(r.route, '/gibt-es-nicht', SONNTAG).at(-1)]), [['#/woche', 'events.json'], ['#/datenbank', 'DatenbankBereich.js'], ['#/saison', 'SaisonView.js']])
 // Mit geteilter Woche wartet die Messung auch auf deren Rest, und nur die der Woche
 {
   const geteilt = mkdtempSync(path.join(tmpdir(), 'cls-woche-'))
   try {
     mkdirSync(path.join(geteilt, 'data'))
     writeFileSync(path.join(geteilt, 'data/woche-rest.json'), '{}')
-    assert.deepEqual(['#/woche', '#/monat', '#/news'].map((r) => dateienFuer(r, geteilt).includes('woche-rest.json')), [true, false, false])
+    assert.deepEqual(['#/woche', '#/monat', '#/news'].map((r) => dateienFuer(r, geteilt, SONNTAG).includes('woche-rest.json')), [true, false, false])
     // Ab dem Montag nach dem Bau (Berliner Zeit) lädt die Woche das andere Dateipaar: Die Messung wartet auf dessen Rest, und nur, wenn es ihn gibt
     writeFileSync(path.join(geteilt, 'data/woche-start-naechste.json'), JSON.stringify({ von: '2026-12-28' }))
     const rest = (uhr) => dateienFuer('#/woche', geteilt, Date.parse(uhr)).filter((d) => d.startsWith('woche-'))

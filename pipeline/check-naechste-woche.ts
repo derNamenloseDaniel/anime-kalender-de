@@ -24,6 +24,7 @@ import { festeUhr } from '../tools/feste-uhr.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, zeitscheibeSofort } from '../tools/mini-dom.ts'
 import { eigeneKennungen, uebersetzteKopie } from '../tools/vite-kennungen.ts'
 import { ohneKommentare, vorladeSkript } from '../tools/vite-vorladen.ts'
+import { ergaenzeNaechsteWoche } from './lib/naechste-woche.ts'
 import { TAGE, wochenKulisse } from './lib/wochen-kulisse.ts'
 
 const { bewerte } = (await import('../tools/start-budget.mjs' as string)) as { bewerte: (dist: string) => { code: number; text: string } }
@@ -108,6 +109,13 @@ console.log('\nDer Seitenbau legt die Folgewoche dazu')
   const leicht = baue(bestand(2))
   pruefe('eine leichte Woche bleibt eine Datei', leicht.naechste?.erst === undefined && leicht.naechste?.von === MONTAG && leicht.dateien['woche-rest-naechste'] === undefined)
   pruefe('ohne die vollen Dateien entsteht keine', baue(bestand(2), false).dateien['woche-start-naechste'] === undefined)
+  const leer = mkdtempSync(join(tmpdir(), 'naechste-woche-leer-'))
+  try {
+    for (const n of ['titles-core', 'releases', 'events']) writeFileSync(join(leer, `${n}.json`), '[]')
+    pruefe('ohne Kachel-Datei auch nicht', ergaenzeNaechsteWoche(leer) === undefined && !existsSync(join(leer, 'woche-start-naechste.json')))
+  } finally {
+    rmSync(leer, { recursive: true, force: true })
+  }
   const kaputt = bestand(2)
   kaputt.releases = kaputt.releases.map((r, i) => (i === 1 ? { ...r, ersteDeutsch: { 1: '2026-12-01~1' } } : r))
   let fehler = ''

@@ -139,6 +139,9 @@ const naechsteSkript = (n: VorladeOptionen['wocheNaechste']): string =>
   n ? `          if (heute >= '${n.von}') { W = ${JSON.stringify({ von: n.von, bis: n.bis })}; teil = ${JSON.stringify(['meta', NAECHSTE_WOCHE.start])}; }
 ` : ''
 
+/** Die Startseite ohne die Kommentare ihres Quelltexts (sie gingen an jeden Besucher und standen in jeder Titelseite); die Marken `social:` braucht `pipeline/build-share-pages.ts`. */
+export const ohneKommentare = (html: string): string => html.replace(/\n *<!--(?! social:)[^]*?-->/g, '')
+
 /**
  * Das HTML einer Titelseite ohne die Listen der Reiter (Kopfdateien, Bilder, Pakete; rund 2 KB) und ohne das Holen einer fremden Titelseite: Die Seite öffnet ihren Titel
  * über der Woche und braucht beides nie, es stünde dort aber 4.500-mal. Der übrige Ablauf bleibt gleich.

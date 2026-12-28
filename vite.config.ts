@@ -5,7 +5,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { eigeneKennungen, uebersetzteKopie } from './tools/vite-kennungen.ts'
 import { datenKennung } from './tools/daten-kennung.ts'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen, schreibeDateienInMeta } from './tools/daten-kennungen.ts'
-import { vorladeSkript } from './tools/vite-vorladen.ts'
+import { ohneKommentare, vorladeSkript } from './tools/vite-vorladen.ts'
 import { kopfAnsichtBilder, kopfBilder } from './tools/vite-vorladen-bilder.ts'
 import { ansichtPakete, panelPakete, type Paket } from './tools/vite-vorladen-pakete.ts'
 import { iconKennungen } from './tools/icon-kennung.mjs'
@@ -128,7 +128,7 @@ function datenVorladen() {
       const buendel = ctx.bundle as Record<string, Paket> | undefined
       const pakete = buendel ? ansichtPakete(buendel, base) : []
       const panel = buendel ? panelPakete(buendel, base) : []
-      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht, panel, newsErst: news?.erst, wocheErst: (lies(WOCHE_START) as WochenTeil | undefined)?.erst, wocheNaechste })}\n  </head>`)
+      return ohneKommentare(html).replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht, panel, newsErst: news?.erst, wocheErst: (lies(WOCHE_START) as WochenTeil | undefined)?.erst, wocheNaechste })}\n  </head>`)
     },
   }
 }

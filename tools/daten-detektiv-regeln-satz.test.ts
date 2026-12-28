@@ -19,6 +19,12 @@ const SAETZE: Record<number, string> = {
 const r = satzOhneAngabe(b, (t) => `<p class="text-t2 font-bold">${SAETZE[t.id]}</p>`)
 assert.deepEqual([r.id, r.geprueft, r.treffer.map((x) => x.schluessel)], ['DD-66', 3, ['900002']], 'ohne Termin wird nicht gerendert')
 assert.equal(r.treffer[0]!.ort, '/t/t900002/')
-assert.match(r.treffer[0]!.text, /„Folge 10 seit“/)
-assert.equal(EINSTUFUNG['DD-66']?.empfehlung, 'nein')
+assert.equal(r.treffer[0]!.text, 'Titel 900002 (?, ? Fg.): Die Überschrift im Kasten bricht ab: „Folge 10 seit“')
+assert.deepEqual([r.name, r.folge], ['Überschrift im Kasten bricht ab', 'Besucher liest „seit“ ohne Tag'])
+const { wirkung, sicherheit, empfehlung, stichprobe } = EINSTUFUNG['DD-66']!
+assert.deepEqual([wirkung, sicherheit, empfehlung], [3, 1, 'nein'])
+assert.match(stichprobe, /Aoashi/)
+/* Ohne eingespielte Überschrift wird der echte Kasten gerendert. */
+const echt = satzOhneAngabe({ ...b, titles: titel.slice(0, 1) } as SeitenBestand)
+assert.deepEqual([echt.geprueft, echt.treffer], [1, []])
 console.log('ok daten-detektiv-regeln-satz')

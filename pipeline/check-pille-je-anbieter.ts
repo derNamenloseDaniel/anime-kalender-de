@@ -174,6 +174,10 @@ const zeile = (staffel: string): string => pilleUnten({ title: { ...berserk(), s
 pruefe('dieselbe Staffel steht einmal da', zeile('Staffel 1') === 'Staffel 1 · Flg. 1–8', zeile('Staffel 1'))
 pruefe('eine andere Staffelangabe bleibt', zeile('Staffel 1–2') === 'Staffel 1–2 · Staffel 1 · Flg. 1–8', zeile('Staffel 1–2'))
 
+const ganz = termin('nein-ganz', '2027-03-24', 1, 8, { kanal: undefined })
+pruefe('ein Termin ab Folge 1 ist kein kommender Teil', kuenftigerTeil(weg('B0NEIN', {}), [ganz], '2026-12-28') === undefined)
+pruefe('fremder Anbieter und Disc gehören nie zum Weg', slugs(weg('B0NEIN', {}), [{ ...ganz, platform: 'netflix' }, { ...ganz, releaseType: 'disc' }]) === '')
+
 const alle167 = { dubRanges: [{ from: 1, to: 167, dub: true }] }
 const bleiben = (...wege: StreamLink[]): string => ohneGleicheWege(wege, 167).map((s) => s.url.slice(-2)).join(',')
 pruefe('„Fg. 1–167“ und „167 Fg.“ sind ein Weg, der belegte bleibt', bleiben(weg('A1', { ...alle167, dubAbgeleitet: 'kanal-erbt' }), weg('A2', {})) === 'A2')

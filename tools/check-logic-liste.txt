@@ -202,9 +202,11 @@ pipeline/check-by-id-eingefroren.ts
 pipeline/check-animationsfilm.ts
 pipeline/check-animationsfilm-anzeige.ts
 pipeline/check-animationsfilm-ausgabe.ts
+pipeline/check-westlich-adressen.ts
 pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
 pipeline/check-quellen-westlich.ts
+pipeline/check-jahrzehnte-filter.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
@@ -486,6 +488,7 @@ pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
 pipeline/check-handbeleg-verdraengt-wege.ts
 pipeline/check-handbeleg-weg.ts
+pipeline/check-handwege.ts
 pipeline/check-handbelege-anbieter-zaehlung-lauf.ts
 pipeline/check-handbelege-erstausgabe-lauf.ts
 pipeline/check-handbelege-nein-ueberholt-lauf.ts
@@ -1373,6 +1376,7 @@ tools/daten-detektiv-regeln-vollmeldung.test.ts
 tools/daten-detektiv-regeln-westlich.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-regeln-skripte.test.ts
+tools/daten-detektiv-regeln-satz.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
 pipeline/check-gesehen-abgleich.ts
@@ -1429,3 +1433,4 @@ pipeline/check-pruefliste-filme-lauf.ts
 tools/dringend-zuerst.test.ts
 tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts
+tools/handkennungen-takt.test.ts

@@ -37,3 +37,24 @@ export function synchroTrotzOffen(b: Bestand, html: (t: Title) => string = kaste
   }
   return regel('DD-60', 'Kasten verspricht Synchro, Termin sagt offen', 'Besucher erwartet eine deutsche Synchro, die niemand belegt hat', geprueft, treffer)
 }
+
+/** Ein Wort, nach dem noch etwas kommen muss: „Folge 10 seit“, „Streamstart ab“. */
+const ABGEBROCHEN = /\b(seit|ab|am|bis|von|um)\s*$/
+
+/**
+ * DD-66 (28.12.2026, Aoashi): Die Überschrift des Kastens bricht vor ihrer Angabe ab („Folge 10 seit“), weil Tag und Uhrzeit fehlen.
+ * Gelesen wird jeder Titel mit Termin zur Uhr des Bestands; der Lauf am Morgen sieht die gestern fällige Folge.
+ */
+export function satzOhneAngabe(b: Bestand, html: (t: Title) => string = kastenHtmlVon(b)): Regel {
+  const s = sichtVon(b)
+  const treffer: Treffer[] = []
+  let geprueft = 0
+  for (const t of b.titles) {
+    if (!s.releasesVon(t.id).length) continue
+    geprueft++
+    const satz = (UEBERSCHRIFT.exec(html(t))?.[1] ?? '').replace(/<[^>]+>/g, '').trim()
+    if (!ABGEBROCHEN.test(satz)) continue
+    treffer.push({ schluessel: String(t.id), text: `${titelName(t)}: Die Überschrift im Kasten bricht ab: „${satz}“`, ort: `/t/${t.slug}/` })
+  }
+  return regel('DD-66', 'Überschrift im Kasten bricht ab', 'Besucher liest „seit“ ohne Tag', geprueft, treffer)
+}

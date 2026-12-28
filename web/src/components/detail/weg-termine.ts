@@ -3,7 +3,7 @@ import { expandEvents, istErschienen, merkbareTermine } from '@shared/logic.ts'
 import { seitenKern } from '@shared/adresse-kern.ts'
 import type { Nachleger } from './nachleger.ts'
 
-type Weg = Pick<StreamLink, 'platform' | 'url' | 'zugang' | 'kanal'>
+type Weg = Pick<StreamLink, 'platform' | 'url' | 'zugang' | 'kanal'> & { teilBereich?: StreamLink['teilBereich'] }
 const klein = (k: string | undefined): string => (k ?? '').toLowerCase()
 
 /**
@@ -12,7 +12,7 @@ const klein = (k: string | undefined): string => (k ?? '').toLowerCase()
  */
 export function termineDesWegs(s: Weg, releases: Release[]): Release[] {
   return releases.filter((r) => {
-    if (r.platform !== s.platform || r.releaseType === 'disc') return false
+    if (r.platform !== s.platform || r.releaseType === 'disc' || !imTeil(s.teilBereich, r.schedule?.firstEpisodeNumber)) return false
     const dieselbeSeite = Boolean(s.url && r.platformUrl) && seitenKern(s.url) === seitenKern(r.platformUrl!)
     if (s.zugang === 'kauf') return dieselbeSeite && !r.kanal
     return klein(r.kanal) === klein(s.kanal) || (dieselbeSeite && !s.kanal)
@@ -37,6 +37,9 @@ export function terminZumMerken(s: Weg, releases: Release[], today: string): Rel
   return termineDesWegs(s, releases).find((r) => merkbareTermine(r, today).length > 0)
 }
 
+/** Gehört ein Termin ab Folge `von` zu diesem Teilweg? Ohne Teilweg oder ohne Nummer immer (The Mighty Nein: „Fg. 9–16 ab 24.03.“ stand auch an Staffel 1). */
+export const imTeil = (teil: StreamLink['teilBereich'], von: number | undefined): boolean => !teil || von === undefined || (von >= teil.von && von <= teil.bis)
+
 const bereich = (r: Release): { from: number; to: number } => {
   const from = r.schedule?.firstEpisodeNumber ?? 1
   return { from, to: from + (r.schedule?.episodeCount ?? 1) - 1 }
@@ -45,7 +48,7 @@ const bereich = (r: Release): { from: number; to: number } => {
 /** Ein angekündigter Teil des Titels, der auf einmal kommt („Folgen 14–25 ab 24.12.“); ein ganzer Titel (ab Folge 1) ist kein Teil. */
 export function kuenftigerTeil(s: Weg, releases: Release[], today: string): { termin: Release; teil: Nachleger } | undefined {
   const termin = termineDesWegs(s, releases)
-    .filter((r) => r.releaseType === 'batch' && bereich(r).from > 1 && r.schedule!.episodeCount && r.schedule!.firstEpisodeDate! > today)
+    .filter((r) => r.releaseType === 'batch' && bereich(r).from > (s.teilBereich?.von ?? 1) && r.schedule!.episodeCount && r.schedule!.firstEpisodeDate! > today)
     .sort((a, b) => a.schedule!.firstEpisodeDate!.localeCompare(b.schedule!.firstEpisodeDate!))[0]
   if (!termin) return undefined
   const { from, to } = bereich(termin)

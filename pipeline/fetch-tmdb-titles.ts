@@ -19,7 +19,7 @@ import type { TmdbOffer } from './lib/tmdb.ts'
 import { recordSource } from './lib/health.ts'
 import { findeGeteilteHauptserien, streicheZuordnungen } from './lib/tmdb-hauptserie.ts'
 import { nachAbruf, streicheAbgelaufenes, STREICH_TAGE } from './lib/tmdb-ablauf.ts'
-import { FILMSUCHE_SEIT, koennteFilmSein, lookup } from './lib/tmdb-titel-lookup.ts'
+import { FILMSUCHE_SEIT, koennteFilmSein, lookup, lookupKennung } from './lib/tmdb-titel-lookup.ts'
 import { uebernimmVonHand, type Abgeleitet, type VonHandEintrag } from './lib/tmdb-von-hand.ts'
 import { faelligeTitel } from './lib/tmdb-faellig.ts'
 import { dringendeTitel } from './lib/dringend.ts'
@@ -209,8 +209,8 @@ async function main(): Promise<void> {
   let done = 0
   let withOverview = 0
   for (const title of todo) {
-    const neu = await lookup(apiKey, title)
     const vorher = cache[title.id]
+    const neu = handIds.has(title.id) && vorher?.tmdbId ? await lookupKennung(apiKey, vorher.tmdbId, vorher.kind ?? 'tv') : await lookup(apiKey, title)
     /*
       **Ein Fehltreffer löscht keine gefundene Zuordnung** (17.09.2026). An `tmdbId`
       hängen JustWatch, die Streaming-Availability-Daten und die Trailer; eine TMDB-Störung

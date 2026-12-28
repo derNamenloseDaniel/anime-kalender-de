@@ -95,11 +95,12 @@ function zugTestsExit(pr, melde, zugTests) {
 /**
  * Ablauf für einen PR; `gh(args)` ist eingespeist, `melde` schreibt eine Zeile. Rückgabe: Exit-Code (siehe Kopf). Liest nur, schreibt nie.
  * `zugTests` (Tor aus `zug-tests.mjs`) setzt der Handweg; ohne (null) laufen keine Prüfungen: der Nacht-Merger ruft das Tor selbst, nach den billigen.
+ * `beleg` setzt nur der Nacht-Merger (`zugStandAmKopf`).
  */
-export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv(), git = gitLokal, zugTests = null) {
+export function nachrechnen(nummer, gh, melde, zugAktiv = leseZugAktiv(), git = gitLokal, zugTests = null, beleg = null) {
   const { exit, pr } = vorpruefung(nummer, gh, melde, zugAktiv)
   if (exit !== undefined) return exit
-  const sperre = zugAktiv === true ? zugSperre(pr, gh, git) : null
+  const sperre = zugAktiv === true ? zugSperre(pr, gh, git, beleg) : null
   if (sperre !== null) {
     melde(`PR ${nummer}: ${sperre.grund}`)
     return sperre.exit
@@ -224,8 +225,8 @@ function mitArgumenten(argv, melde, ablauf) {
 }
 
 /** Startlogik des Werkzeugs (Dirigent, Merge-Riegel, Nacht-Merger); `zugAktiv` setzen Tests fest, sonst gilt der Schalter. */
-export const main = (argv, ausfuehrer, melde, zugAktiv = leseZugAktiv(), git = gitLokal, zugTests = null) =>
-  mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde, zugAktiv, git, zugTests))
+export const main = (argv, ausfuehrer, melde, zugAktiv = leseZugAktiv(), git = gitLokal, zugTests = null, beleg = null) =>
+  mitArgumenten(argv, melde, (nummer) => nachrechnen(nummer, ausfuehrer, melde, zugAktiv, git, zugTests, beleg))
 
 /** Startlogik für Stapel-PRs (`basis-gemergt-neustart.mjs`). */
 export const nachziehenMain = (argv, ausfuehrer, melde, warte, zugAktiv = leseZugAktiv()) =>

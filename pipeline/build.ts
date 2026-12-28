@@ -20,6 +20,7 @@ import { schreibeDatenbankKacheln } from './bau/13-14-datenbank-kacheln.ts'
 import { schreibeDatenbankKopf } from './bau/13-14-1-datenbank-kopf.ts'
 import { schreibeSaisonKopf } from './bau/13-14-2-saison-kopf.ts'
 import { schreibeKatalogPruefliste } from './bau/13-15-katalog-pruefliste.ts'
+import { meldeHandwege } from './bau/13-16-handwege.ts'
 import { schreibeAboFeeds } from './bau/14-ics.ts'
 import { pruefeSchalter } from './bau/phasen-zustand.ts'
 import { merkeBestandVorher } from './lib/bestand-vorher.ts'
@@ -62,6 +63,7 @@ function liefereAus({ synchro, quarantaene, ...rest }: Phasenergebnis): void {
   schreibeDatenbankKopf()
   schreibeSaisonKopf()
   schreibeKatalogPruefliste()
+  meldeHandwege(rest.istTot)
 }
 
 pruefeSchalter()

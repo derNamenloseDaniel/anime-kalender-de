@@ -156,7 +156,7 @@ function erschienenZeile(antwort: Extract<Antwort, { art: 'laeuft' }>, releases:
 }
 
 /** Antwortart „laeuft“. */
-function kopfLaeuft({ antwort, relativImSatz, T, betont, ohneSprachbeleg, releases, anbieterSpanne }: Omit<KopfEingabe, 'antwort'> & { antwort: Extract<Antwort, { art: 'laeuft' }> }): KopfTeile {
+function kopfLaeuft({ antwort, relativImSatz, T, betont, ohneSprachbeleg, releases, anbieterSpanne, today }: Omit<KopfEingabe, 'antwort'> & { antwort: Extract<Antwort, { art: 'laeuft' }> }): KopfTeile {
   let haupt: ReactNode, neben: string, anteil: number | undefined, zaehl: ReactNode, fakten: Fakt[] | undefined, gedaempft = false, nebenTitel: string | undefined
   const e = antwort.haupt
   /*
@@ -221,7 +221,7 @@ function kopfLaeuft({ antwort, relativImSatz, T, betont, ohneSprachbeleg, releas
   zaehl = erschienenZeile(antwort, releases, T, anbieterSpanne)
   const vorstart = vorstartSatz(antwort, Boolean(ohneSprachbeleg), releases)
   if (vorstart) [haupt, neben, anteil, zaehl] = [betont(vorstart), '', undefined, '']
-  else if (antwort.faellig) haupt = betont(faelligText(e, rel === T('antwort.relHeute'), T))
+  else if (antwort.faellig) haupt = betont(faelligText(e, e.date === today, T))
   return { neben, gedaempft, haupt, nebenTitel, fakten, anteil, zaehl }
 }
 
@@ -406,8 +406,10 @@ function kopfFilm({ antwort, T, deSeitNeben, title }: Omit<KopfEingabe, 'antwort
   nebenTitel = antwort.hatSynchro && title.deErstausgabe ? T(deSeitQuelleSchluessel(title.deErstausgabe.quelle, title.deErstausgabe.beleg)) : undefined
   /* Bei westlichen Filmen ist „noch keine deutsche Fassung“ eine Behauptung, die niemand geprüft hat: wie bei den Serien. */
   if (title.westlich && !antwort.hatSynchro) {
+    /* Ein deutsches Original ist keine offene Synchro (Häschenschule, Lillifee, 28.12.2026). */
     haupt = T(title.dubHinweis ? 'antwort.westlichJw' : 'antwort.synchroOffen')
-    if (title.dubHinweis) neben = T('antwort.filmJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
+    if (title.originalDeutsch) [haupt, neben, gedaempft] = [T('antwort.originalDeutsch'), streamOffen, false]
+    else if (title.dubHinweis) neben = T('antwort.filmJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
   }
   /* Ohne Synchro, aber vom Verlag mit Zeitraum angekündigt (Girls & Panzer das Finale 5): dieselbe Antwort wie bei Serien. */
   const ohneTag = antwort.hatSynchro ? undefined : ohneTagVon(title)

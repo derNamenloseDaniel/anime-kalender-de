@@ -38,3 +38,4 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [DD-02: Termin mit mehr Folgen als der Titel, 9 → 5 (24.12.2026)](dd-02-folgen-ueber-der-titelzahl-24-12-2026.md)
 - [Anbieter eines gleichnamigen Titels: DD-63 (26.12.2026)](seiten-detektiv-namensvetter.md)
 - [Fremde Skripte und der Datenschutztext: DD-65 (27.12.2026)](seiten-detektiv-skripte.md)
+- [Abgebrochene Überschrift im Kasten: DD-66 (28.12.2026)](seiten-detektiv-satz.md)

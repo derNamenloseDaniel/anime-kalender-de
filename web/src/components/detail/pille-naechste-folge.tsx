@@ -6,6 +6,7 @@ import type { Translate } from '../../lib/i18n.tsx'
 import { nachlegerJeAnbieter, type Nachleger } from './nachleger.ts'
 import type { AbAngabe } from './pille.tsx'
 import { pillenAngaben, type PilleEingabe } from './pille-unten.ts'
+import { imTeil } from './weg-termine.ts'
 import type { ReactNode } from 'react'
 
 /**
@@ -34,7 +35,8 @@ export function naechsteFolgeAngabe(n: Nachleger | undefined, t: Translate): AbA
 
 /** Zweite Zeile und Abzeichen einer Anbieterpille (`pillenAngaben`) samt „Fg. 24 ab 12.12.“; ein Prime-Kanal-Weg trägt es nicht (sein Anbieter ist ein anderer). */
 export function pillenAngabenMitFolge(e: PilleEingabe): { unten: ReactNode; ab: AbAngabe | undefined } {
-  const folgeAb = e.s.kanal ? undefined : naechsteFolgeAngabe(naechsteFolgeJePlattform(e.releases, e.today).get(e.s.platform), e.t)
+  const naechste = naechsteFolgeJePlattform(e.releases, e.today).get(e.s.platform)
+  const folgeAb = e.s.kanal ? undefined : naechsteFolgeAngabe(naechste && imTeil(e.s.teilBereich, naechste.von) ? naechste : undefined, e.t)
   const { unten, ab } = pillenAngaben({ ...e, abzeichen: folgeAb?.text })
   return { unten: folgeAb ? <>{unten}<FolgeAbAbzeichen ab={folgeAb} /></> : unten, ab }
 }

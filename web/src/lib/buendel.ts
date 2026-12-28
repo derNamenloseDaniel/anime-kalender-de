@@ -1,4 +1,5 @@
 import type { ReleaseEvent } from '@shared/types.ts'
+import { zeitMitMarke } from '@shared/zeit-text.ts'
 
 /**
  * Fasst die Termine eines Tages zusammen, die denselben Titel beim selben Anbieter (im Fernsehen:
@@ -6,17 +7,20 @@ import type { ReleaseEvent } from '@shared/types.ts'
  * verdrängte das die wenigen Neustarts der Woche aus dem Blick.
  *
  * Die Reihenfolge bleibt die der Eingabe; ein Bündel steht dort, wo sein erster Termin stand.
- * Was `eigenstaendig` meldet, wird nie eingeklappt — ein ausgebliebener Termin oder eine
- * TV-Premiere trägt eine eigene Auskunft, die hinter dem Zähler verschwände.
+ * Was `eigenstaendig` meldet, wird nie eingeklappt — ein ausgebliebener Termin trägt eine
+ * eigene Auskunft, die hinter dem Zähler verschwände.
  *
  * `kopf` (Staffelstart): Der Termin führt sein Bündel an und nimmt die weiteren Folgen desselben
  * Tages auf, auch wenn er sonst eigenständig wäre — sonst stünden Folge 1 und Folge 2 als zwei
  * Kacheln nebeneinander (Avatar: Die sieben Häfen, 11.10.2026).
+ *
+ * `art` trennt Bündel, deren Termine eine verschiedene Auskunft tragen (Fernsehen: Premiere oder nicht); gleiche stehen zusammen.
  */
 export function buendeleTermine(
   termine: ReleaseEvent[],
   eigenstaendig: (ev: ReleaseEvent) => boolean,
   kopf: (ev: ReleaseEvent) => boolean = () => false,
+  art: (ev: ReleaseEvent) => boolean = () => false,
 ): ReleaseEvent[][] {
   const gruppen: ReleaseEvent[][] = []
   const nachSchluessel = new Map<string, ReleaseEvent[]>()
@@ -26,7 +30,7 @@ export function buendeleTermine(
       gruppen.push([ev])
       continue
     }
-    const schluessel = buendelSchluessel(ev)
+    const schluessel = `${buendelSchluessel(ev)}|${art(ev)}`
     const gruppe = nachSchluessel.get(schluessel)
     if (gruppe) {
       if (fuehrt) gruppe.unshift(ev)
@@ -41,6 +45,13 @@ export function buendeleTermine(
 }
 
 const buendelSchluessel = (ev: ReleaseEvent): string => [ev.titleId > 0 ? ev.titleId : ev.name, ev.platform, ev.sender ?? ''].join('|')
+
+/**
+ * Die Uhrzeit jedes weiteren Termins eines Bündels, leer ohne belegte. Zwei Folgen am selben Sender beginnen nie zugleich: Trägt eine die Uhrzeit der
+ * vorigen, ist es der Beginn des Blocks, den die Quelle für alle nennt (Akame ga Kill! 12 und 13 „ab 20:55 Uhr“, 28.12.2026).
+ */
+export const eigeneZeiten = (gruppe: ReleaseEvent[]): string[] =>
+  gruppe.slice(1).map((ev, i) => (ev.time === gruppe[i]!.time ? '' : zeitMitMarke(ev, '≈ ')))
 
 /**
  * Die Bündelung der Kalender-Kacheln (Woche und Monat): Alle Folgen eines Titels beim selben Anbieter am selben Tag sind eine

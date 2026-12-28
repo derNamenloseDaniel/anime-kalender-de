@@ -81,7 +81,7 @@
   "Seite B0DMKK6DWD als Verweis an ihren Staffel-Titel eintragen": [
    8210
   ],
-  "Seite B0GGJKGT5P als Verweis an ihren Staffel-Titel eintragen": [
+  "nicht zugeordnet: Classroom of the Elite: Staffel 3 (Classroom of the Elite Season 3)": [
    8370
   ],
   "Staffel 4 prüfen: Folgenzahl passt nicht": [
@@ -89,7 +89,8 @@
    24879
   ],
   "Seite B0DSGD64QC als Verweis an den Titel von Staffel 4 eintragen": [
-   8486
+   8486,
+   29383
   ],
   "Seite B0G55X7DZK als Verweis an ihren Staffel-Titel eintragen": [
    8519,
@@ -140,6 +141,10 @@
    27436,
    27706,
    28089,
+   29372,
+   29373,
+   29739,
+   29742,
    4022000000015,
    4022000000023,
    4022000000025,
@@ -367,7 +372,7 @@
    22767,
    22807
   ],
-  "Seite B0CJC149XP als Verweis an den Titel von Staffel 3 eintragen": [
+  "nicht zugeordnet: JoJo’s Bizarre Adventure (JoJo's Bizarre Adventure (TV))": [
    23085
   ],
   "nicht zugeordnet: My Hero Academia 4 (My Hero Academia Season 4)": [
@@ -394,7 +399,8 @@
    24078
   ],
   "Seite B0FSLX6KH2 als Verweis an den Titel von Staffel 2 eintragen": [
-   23564
+   23564,
+   29736
   ],
   "Seite B0FV8RKN73 als Verweis an den Titel von Staffel 2 eintragen": [
    23570
@@ -521,7 +527,8 @@
    24619
   ],
   "Seite B0HC53WXQQ als Verweis an den Titel von Staffel 10 eintragen": [
-   24833
+   24833,
+   29705
   ],
   "Seite B0D83P6X34 als Verweis an ihren Staffel-Titel eintragen": [
    24853
@@ -752,7 +759,9 @@
    27418
   ],
   "Name stimmt, aber der Titel gehört zu einer Reihe mit 3 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
-   27443
+   27443,
+   29375,
+   29376
   ],
   "Seite B0FX4Q35V2 gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
    27452
@@ -761,7 +770,8 @@
    27467
   ],
   "Seite B0CVF6Q2JS als Verweis an den Titel von Staffel 3 eintragen": [
-   27501
+   27501,
+   29285
   ],
   "nicht zugeordnet: Call of the Night: Season 2 (Call of the Night Season 2)": [
    27511
@@ -924,7 +934,22 @@
    29065,
    29066,
    29068,
-   29069
+   29069,
+   29554,
+   29555,
+   29556,
+   29557,
+   29558,
+   29559,
+   29560,
+   29561,
+   29562,
+   29563,
+   29564,
+   29565,
+   29566,
+   29567,
+   29568
   ],
   "Seite B0B8JJS62B als Verweis an den Titel von Staffel 4 eintragen": [
    27864
@@ -944,7 +969,7 @@
   "Seite B0H2PWXL7B als Verweis an den Titel von Staffel 2 eintragen": [
    28093
   ],
-  "Seite https://www.amazon.de/gp/video/detail/B0CJPKQQNL gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+  "nicht zugeordnet: Food Wars! The Second Plate · …H61FPJ": [
    28101
   ],
   "Seite B0C9SYFPRY als Verweis an den Titel von Staffel 2 eintragen": [
@@ -968,7 +993,30 @@
   "Kein Treffer im Bestand: Seite öffnen, Titel anlegen oder verwerfen": [
    28117,
    28119,
-   29098
+   29098,
+   29251,
+   29255,
+   29292,
+   29296,
+   29315,
+   29647,
+   29667,
+   29683,
+   29684,
+   29715,
+   29730,
+   29732,
+   29755,
+   29764,
+   29783,
+   29840,
+   29856,
+   29859,
+   29878,
+   29905,
+   29906,
+   29907,
+   29908
   ],
   "Seite B0HNK15V9M als Verweis an den Titel von Staffel 2 eintragen": [
    28136
@@ -1100,6 +1148,7 @@
   ],
   "nicht zugeordnet: Miss Kobayashi’s Dragon Maid S (Miss Kobayashi's Dragon Maid S)": [
    29171,
+   29172,
    29173
   ],
   "nicht zugeordnet: My Hero Academia Staffel 6 (My Hero Academia Season 6)": [
@@ -1110,11 +1159,224 @@
   "Seite B0CL9LZSN1 als Verweis an den Titel von Staffel 2 eintragen": [
    29212
   ],
+  "nicht zugeordnet: Spy × Family (SPY x FAMILY)": [
+   29215,
+   29216,
+   29217
+  ],
   "Seite B0GXVMLVH2 als Verweis an den Titel von Staffel 3 eintragen": [
-   29246
+   29246,
+   29848
   ],
   "Seite B0H1FLDMDM als Verweis an ihren Staffel-Titel eintragen": [
    29247
+  ],
+  "Seite B0CGP59XZT als Verweis an ihren Staffel-Titel eintragen": [
+   29286
+  ],
+  "Seite B0GGJKGT5P als Verweis an ihren Staffel-Titel eintragen": [
+   29307
+  ],
+  "Seite B0HG7S7624 gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+   29314
+  ],
+  "Seite B0CHQFTP1B als Verweis an den Titel von Staffel 7 eintragen": [
+   29386
+  ],
+  "nicht zugeordnet: Fairy Tail (Fairy Tail Series 2)": [
+   29387,
+   29388,
+   29389,
+   29390,
+   29392,
+   29393,
+   29394,
+   29395,
+   29396,
+   29397,
+   29398,
+   29399,
+   29400,
+   29401,
+   29402,
+   29403,
+   29404,
+   29405,
+   29406,
+   29407,
+   29408,
+   29409,
+   29410,
+   29411,
+   29412,
+   29413,
+   29414,
+   29415,
+   29416,
+   29417,
+   29418,
+   29419,
+   29420,
+   29421,
+   29422,
+   29423,
+   29424,
+   29425,
+   29426,
+   29427,
+   29428,
+   29429,
+   29430,
+   29431,
+   29432,
+   29433,
+   29434,
+   29435,
+   29436,
+   29437,
+   29438,
+   29439,
+   29440,
+   29441,
+   29442,
+   29443,
+   29444,
+   29445,
+   29446,
+   29447,
+   29448,
+   29449,
+   29450,
+   29451,
+   29452,
+   29453,
+   29454,
+   29455,
+   29456,
+   29457,
+   29458,
+   29459,
+   29460,
+   29461,
+   29462,
+   29463,
+   29464,
+   29465,
+   29466,
+   29467,
+   29468,
+   29469,
+   29470,
+   29471,
+   29472,
+   29473,
+   29474,
+   29475,
+   29476,
+   29477,
+   29478,
+   29479,
+   29480,
+   29481,
+   29482,
+   29483,
+   29484,
+   29485,
+   29486,
+   29487,
+   29488,
+   29489,
+   29490,
+   29491,
+   29492,
+   29493,
+   29494,
+   29495,
+   29496,
+   29497,
+   29498,
+   29499,
+   29500,
+   29501,
+   29502,
+   29503,
+   29504,
+   29505,
+   29506,
+   29507,
+   29508,
+   29509,
+   29510,
+   29511,
+   29512,
+   29513,
+   29514,
+   29515,
+   29516,
+   29517,
+   29518,
+   29519,
+   29520,
+   29521,
+   29522,
+   29523,
+   29524,
+   29525,
+   29526,
+   29527,
+   29528
+  ],
+  "Seite B0CGHWFC5C gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+   29535
+  ],
+  "Seite https://www.amazon.de/gp/video/detail/B0GJ5H3GVC gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+   29536
+  ],
+  "Seite B0GRJ77R15 gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+   29538
+  ],
+  "Seite B0CHH61FPJ gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+   29540
+  ],
+  "Seite https://www.amazon.de/gp/video/detail/B0CGW73DPG gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+   29546
+  ],
+  "nicht zugeordnet: How Not to Summon a Demon Lord": [
+   29584
+  ],
+  "Seite B0CJC149XP als Verweis an den Titel von Staffel 3 eintragen": [
+   29626
+  ],
+  "nicht zugeordnet: KonoSuba: God’s Blessing on This Wonderful World! 2 (KONOSUBA -God's blessing on this wonderful world! 2)": [
+   29663
+  ],
+  "nicht zugeordnet: Masamune-kun’s Revenge R (Masamune-kun's Revenge R)": [
+   29677
+  ],
+  "Seite B0CLTF32ZL als Verweis an den Titel von Staffel 2 eintragen": [
+   29711
+  ],
+  "Seite B0FG7QZQD8 als Verweis an den Titel von Staffel 5 eintragen": [
+   29747
+  ],
+  "Seite B0H4Z9RYDY als Verweis an den Titel von Staffel 4 eintragen": [
+   29754
+  ],
+  "Name stimmt, aber der Titel gehört zu einer Reihe mit 2 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
+   29766,
+   29767
+  ],
+  "Seite https://www.amazon.de/gp/video/detail/B0H1FLDMDM gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
+   29850
+  ],
+  "nicht zugeordnet: Tsukimichi: Moonlit Fantasy (TSUKIMICHI -Moonlit Fantasy- Season 2)": [
+   29880
+  ],
+  "nicht zugeordnet: Uzaki-chan Wants to Hang Out! Staffel 2 (Uzaki-chan Wants to Hang Out! Season 2)": [
+   29885
+  ],
+  "Seite B0DKJB226Z als Verweis an ihren Staffel-Titel eintragen": [
+   29893
   ],
   "Staffelaufteilung der Seite prüfen": [
    222000200000,
@@ -2395,6 +2657,13 @@
   {
    "id": 23511,
    "url": "https://www.amazon.de/gp/video/detail/B0D4KNHDMT",
+   "plattform": "primevideo",
+   "grund": "„nicht verfügbar“ zu einer Adresse, die bei uns nirgends steht",
+   "am": "2026-12-28"
+  },
+  {
+   "id": 29729,
+   "url": "https://www.amazon.de/gp/video/detail/B0CGM172YZ",
    "plattform": "primevideo",
    "grund": "„nicht verfügbar“ zu einer Adresse, die bei uns nirgends steht",
    "am": "2026-12-28"

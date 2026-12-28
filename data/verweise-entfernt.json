@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T07:09:47.317Z",
+  "stand": "2026-12-28T13:15:43.917Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -890,7 +890,7 @@
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
       "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-28",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 100668,
@@ -5326,6 +5326,17 @@
       "letzterWeg": false
     },
     {
+      "titleId": 6702,
+      "titel": "Fairy Tail",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0BZZQ2HGZ",
+      "seriesId": null,
+      "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
+    },
+    {
       "titleId": 6707,
       "titel": "Black Butler II",
       "plattform": "crunchyroll",
@@ -5654,6 +5665,17 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-28",
       "letzterWeg": true
+    },
+    {
+      "titleId": 20626,
+      "titel": "Fairy Tail",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0BZZQ2HGZ",
+      "seriesId": null,
+      "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
     },
     {
       "titleId": 20606,
@@ -6600,17 +6622,6 @@
       "geprueftAm": null,
       "entferntAm": "2026-12-28",
       "letzterWeg": true
-    },
-    {
-      "titleId": 108307,
-      "titel": "Psycho-Pass 3",
-      "plattform": "primevideo",
-      "url": "https://www.amazon.de/gp/video/detail/B0C7F9NTVC",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-28",
-      "letzterWeg": false
     },
     {
       "titleId": 108463,
@@ -7834,6 +7845,17 @@
       "letzterWeg": true
     },
     {
+      "titleId": 184591,
+      "titel": "There’s No Freaking Way I’ll Be Your Lover! Unless…",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0F5HDQBTM",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": true
+    },
+    {
       "titleId": 184639,
       "titel": "Anne Shirley",
       "plattform": "crunchyroll",
@@ -8065,6 +8087,28 @@
       "letzterWeg": true
     },
     {
+      "titleId": 6702,
+      "titel": "Fairy Tail",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0CHQFTP1B",
+      "seriesId": null,
+      "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 20626,
+      "titel": "Fairy Tail",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0CHQFTP1B",
+      "seriesId": null,
+      "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
+    },
+    {
       "titleId": 128223,
       "titel": "When Will Ayumu Make His Move?",
       "plattform": "adn",
@@ -8171,6 +8215,17 @@
       "seriesId": "G6X0P133Y",
       "grund": "der Anbieter führt unter dieser Adresse eine Folge einer anderen Staffel",
       "geprueftAm": "2026-12-14",
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 108307,
+      "titel": "Psycho-Pass 3",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0C7F9NTVC",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },

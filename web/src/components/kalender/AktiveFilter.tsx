@@ -2,6 +2,7 @@ import { useContext } from 'react'
 import { PLATFORMS, type PlatformId, type ReleaseStatus, type ReleaseType } from '@shared/types.ts'
 import { EMPTY_FILTERS, LIST_KEYS, toggleFilter, type FilterState, type ListKey } from '../../lib/filters.ts'
 import { useLang } from '../../lib/i18n.tsx'
+import { jahrText } from '../../lib/jahr-text.ts'
 import { SucheLeerenContext } from '../../lib/suche-leeren-kontext.ts'
 import { STATUS_LABEL_KEY } from '../filter/status-etiketten.ts'
 import { KreuzZeichen } from './Zeichen.tsx'
@@ -76,6 +77,7 @@ export function useEintraege(
     if (key === 'releaseTypes') return tRelease(wert as ReleaseType)
     if (key === 'statuses') return t(STATUS_LABEL_KEY[wert as ReleaseStatus])
     if (key === 'fsk') return t('filter.fskFrom', { n: wert })
+    if (key === 'years') return jahrText(wert as number)
     if (key === 'land') return `${t('filter.herkunft')}: ${herkunftName(t, wert as Herkunft)}`
     return String(wert)
   }

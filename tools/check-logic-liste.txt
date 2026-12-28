@@ -202,9 +202,11 @@ pipeline/check-by-id-eingefroren.ts
 pipeline/check-animationsfilm.ts
 pipeline/check-animationsfilm-anzeige.ts
 pipeline/check-animationsfilm-ausgabe.ts
+pipeline/check-westlich-adressen.ts
 pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
 pipeline/check-quellen-westlich.ts
+pipeline/check-jahrzehnte-filter.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
@@ -1075,6 +1077,8 @@ pipeline/check-trailer-werk-akzente.ts
 pipeline/check-tv-guide-bau.ts
 pipeline/check-tv-guide.ts
 pipeline/check-tv-hand-belege.ts
+pipeline/check-tv-block.ts
+pipeline/check-tv-zeiten.ts
 pipeline/check-tv-jetzt.ts
 pipeline/check-tv-luecken-spanne.ts
 pipeline/check-einzeltermin.ts

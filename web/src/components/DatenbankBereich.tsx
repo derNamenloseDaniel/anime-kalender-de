@@ -1,5 +1,5 @@
-import '../lib/i18n-spaet.ts' // Texte der nachgeladenen Ansichten
-import { useMemo } from 'react'
+import '../lib/i18n-spaet-datenbank.ts' // Texte dieser Ansicht
+import { useEffect, useMemo } from 'react'
 import type { Title } from '@shared/types.ts'
 import type { KopfZahlen } from '@shared/datenbank-kopf.ts'
 import { zaehleHerkunft } from '../lib/herkunft.ts'
@@ -18,6 +18,9 @@ import type { HinweisLoesen } from './SuchHinweis.tsx'
 import { SprecherLeiste } from './SprecherLeiste.tsx'
 import { Ladeanzeige } from './ui.tsx'
 import { Ladeplatz } from './Ladeplatz.tsx'
+import { dbFilterVorab } from './filter/DbFilterLazy.tsx'
+
+export { dbFilterVorab }
 
 export interface DatenbankBereichProps {
   data: Dataset
@@ -60,6 +63,10 @@ export function DatenbankBereich(p: DatenbankBereichProps) {
   const mobil = useMobil()
   /* Mit der Kopfdatei allein wären die Zahlen falsch (60 statt rund 3.500 Titel): ohne Zählung zeigt das Filterfenster keine. */
   const teilweise = p.teil !== undefined
+  /* Die Filter liegen bereit, sobald die ganze Liste steht; wer vorher tippt, lädt sie damit. */
+  useEffect(() => {
+    if (!teilweise) void dbFilterVorab()
+  }, [teilweise])
   const herkunftZaehlung = useMemo(() => (teilweise ? undefined : zaehleHerkunft(p.quelle)), [p.quelle, teilweise])
   const kern = useMemo(() => (teilweise ? undefined : { titel: p.quelle, releasesByTitle: data.releasesByTitle, gruppiert: p.grouped, sort: route.sort ?? 'relevanz', suche: route.filters.search }), [teilweise, p.quelle, data.releasesByTitle, p.grouped, route.sort, route.filters.search])
   const ansicht = (

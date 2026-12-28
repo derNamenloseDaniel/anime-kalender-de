@@ -7,6 +7,7 @@ import { leseZugeordnet } from './prime-meldung-riegel.ts'
 import type { BelegAdresse } from './handbeleg-fremde-adresse.ts'
 import { liegenGeblieben, type OhneZuordnung } from './meldungen-liste.ts'
 import { baueBesitz, type BesitzTitel, type Besitz as NotizBesitz } from './handbeleg-notizseite.ts'
+import type { GtiBelegt } from './prime-gleiche-gti.ts'
 import { verschiebeFremdeNotizseite } from './beleg-notizseite-zurueck.ts'
 
 const KEINE_STREAMS: ReadonlyMap<string, string[]> = new Map()
@@ -38,7 +39,9 @@ export function ladeBesitz(wurzel: string, titel?: BesitzTitel[]): Besitz {
   const belege = (existsSync(datei) ? (ladeYaml(readFileSync(datei, 'utf8')) as BelegAdresse[] | null) : null) ?? []
   // Über `leseZugeordnet` (einziger Zugang): ohne gesperrte Seiten. Der Wächter liest roh; nur bei gesperrten Seiten weicht das Urteil ab (der Einleser sperrt dort mal mehr, mal weniger).
   const zugeordnet = Object.entries(leseZugeordnet<ZuordnungEintrag>())
-  const notizseiten = titel && baueBesitz(titel, Object.fromEntries(zugeordnet))
+  const gtiDatei = resolve(wurzel, 'data/amazon-gti-belegt.json')
+  const belegt = existsSync(gtiDatei) ? (JSON.parse(readFileSync(gtiDatei, 'utf8')) as GtiBelegt) : {}
+  const notizseiten = titel && baueBesitz(titel, Object.fromEntries(zugeordnet), [], belegt)
   return { zugeordnet, belege, verschoben: 0, gruppen: new Set(), notizseiten }
 }
 

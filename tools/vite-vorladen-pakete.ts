@@ -16,13 +16,14 @@ export interface Paket {
 type KalenderName = '' | 'woche' | 'agenda' | 'favoriten'
 const KALENDER = 'components/kalender/KalenderBereich.tsx'
 
-/** Die Wurzel des nachgeladenen Pakets je Ansicht (`SeitenAnsichtLazy.tsx`, `EmpfehlungLazy.tsx`, `KalenderBereichLazy.tsx`). Die Datenbank fehlt: Ihr größtes Bild ist ein Cover, das Paket stritte mit ihm um die Leitung. */
-const WURZELN: Record<Exclude<AnsichtMitSeite, 'datenbank'> | KalenderName, string> = {
+/** Die Wurzel des nachgeladenen Pakets je Ansicht (`SeitenAnsichtLazy.tsx`, `EmpfehlungLazy.tsx`, `KalenderBereichLazy.tsx`). */
+const WURZELN: Record<AnsichtMitSeite | KalenderName, string> = {
   '': KALENDER,
   woche: KALENDER,
   agenda: KALENDER,
   favoriten: KALENDER,
   monat: KALENDER,
+  datenbank: 'components/DatenbankBereich.tsx',
   news: 'components/NewsView.tsx',
   saison: 'components/SaisonView.tsx',
   verpasst: 'components/verpasst/VerpasstLeer.tsx',

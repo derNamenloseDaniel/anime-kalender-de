@@ -1,7 +1,7 @@
 import { forwardRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useLang } from '../../lib/i18n.tsx'
-import { filterFarbe } from '../kalender/KalenderKopf.tsx'
+import { filterFarbe } from './filter-farbe.ts'
 import { FilterZeichen } from '../kalender/Zeichen.tsx'
 
 /**

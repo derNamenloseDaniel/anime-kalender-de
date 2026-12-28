@@ -3056,3 +3056,26 @@
   publisher: 'peppermint anime GmbH'
   sources:
     - https://www.anisearch.de/article/135073,magia-record-puella-magi-madoka-magica-side-story-dawn-of-a-shallow-dream-blu-ray
+
+# Asterix (westliche Filme, Kennung aus der TMDB-Filmnummer): am 14.01.2027 wieder im Kino. Der Eintrag belegt die deutsche Fassung am Film, keinen Weg bei einem Anbieter.
+# Abruf 28.12.2026 — „Fassung für die deutsche Kino-Erstaufführung am 16. Juli 1971“, „Neusynchronisation“ zur Wiederaufführung am 6. April 1984; TMDB nennt denselben Tag.
+- anilistId: -100011047
+  title: 'Asterix der Gallier'
+  von: '1971-07-16'
+  sources:
+    - https://de.wikipedia.org/wiki/Asterix_der_Gallier_(Film)
+    - https://www.themoviedb.org/movie/11047
+
+# Abruf 28.12.2026 — Abschnitt „Synchronisation“, Spalte „Deutsche Fassung“ mit Einzelnachweis „1. Synchro, Kino 1970“; den Tag nennt die Seite nicht.
+- anilistId: -100009929
+  title: 'Asterix und Kleopatra'
+  zeitraum: '1970'
+  sources:
+    - https://de.wikipedia.org/wiki/Asterix_und_Kleopatra_(Film)
+
+# Abruf 28.12.2026 — Abschnitt „Synchronisation“, Spalte „Deutsche Fassung“ mit Einzelnachweis „1. Synchro, Kino 1976“; den Tag nennt die Seite nicht.
+- anilistId: -100009385
+  title: 'Asterix erobert Rom'
+  zeitraum: '1976'
+  sources:
+    - https://de.wikipedia.org/wiki/Asterix_erobert_Rom

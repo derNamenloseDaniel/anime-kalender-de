@@ -278,7 +278,7 @@
 # Westliche Produktion (TMDB 219080, Cartoon-Kennung -219080). Staffel 1 hat laut Handbeleg eine deutsche Fassung (Folgen 1–8); für Staffel 2 nennt keine Quelle eine deutsche Tonspur, der Handbeleg gilt nur bis Folge 8. Keine Uhrzeit: Prime-Start ohne Beleg.
 - slug: the-mighty-nein-s2-primevideo
   anilistId: -219080
-  titleDe: "The Mighty Nein"
+  titleDe: "The Mighty Nein – Staffel 2"
   platform: primevideo
   platformUrl: https://www.primevideo.com/-/de/detail/0MD5F00E71JERTL1FLARU1SLO5
   releaseType: batch
@@ -293,7 +293,7 @@
 # Westliche Produktion (TMDB 225180, Cartoon-Kennung -225180). Staffel 1 hat 8 Folgen. Keine Uhrzeit: Netflix-Start ohne Beleg.
 - slug: blue-eye-samurai-s2-netflix
   anilistId: -225180
-  titleDe: "Blue Eye Samurai"
+  titleDe: "Blue Eye Samurai – Staffel 2"
   platform: netflix
   platformUrl: https://www.netflix.com/title/81144203
   releaseType: batch

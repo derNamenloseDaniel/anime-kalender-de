@@ -29,7 +29,7 @@ import { alteAdressen, schreibeUmleitungen } from './lib/seiten-umleitungen.ts'
 import { zurueckgestellt } from './lib/quarantaene.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
 import { ladeStaffelGrenzen, staffelListen } from './lib/pokemon-staffeln.ts'
-import { ARTIKEL_STIL as STIL, SITE, esc, titelName, titelInhalt, titelKopf } from './lib/titel-seite.ts'
+import { ARTIKEL_STIL as STIL, SITE, esc, titelName, titelInhalt, titelKopf, wieImKalender } from './lib/titel-seite.ts'
 import { startseiteInhalt, startseiteJsonLd } from './lib/startseite.ts'
 import { belegteTermine, uebersichtTexte, type UebersichtTexte } from './lib/termine-uebersicht.ts'
 import { schreibeVerzeichnis, verzeichnisAdressen, type Buchstabe } from './lib/titel-verzeichnis.ts'
@@ -72,7 +72,7 @@ async function main(): Promise<void> {
   const after = template.slice(end + '<!-- social:end -->'.length)
 
   const standardKennung = ladeStandardKennung()
-  const releases = fuerBesucher(readJson<Release[]>('public/data/releases.json', []))
+  const releases = wieImKalender(fuerBesucher(readJson<Release[]>('public/data/releases.json', [])))
   const titles = readJson<Title[]>('public/data/titles-core.json', [])
   const titleById = new Map(titles.map((t) => [t.id, t]))
   // Die Synopsen liegen seit dem 10.08.2026 in Gruppen statt in einer Datei.
@@ -228,7 +228,7 @@ export function schreibeTitelSeiten(mitAk: { t: Title; ak: number; adresse: stri
   eigene Bilder für 2.774 Titel wären rund 170 MB im Repo.
 */
 function terminZeile(release: Release, titel: Title | undefined, adresse: string): string {
-  const name = esc(release.anzeige || release.name || titel?.titleDe || titel?.titleEn || release.slug)
+  const name = esc(release.name || titel?.titleDe || titel?.titleEn || release.slug)
   const datum = release.schedule.firstEpisodeDate.split('-').reverse().join('.')
   const anbieter = esc(anbieterName(release.platform, release.sender))
   return (

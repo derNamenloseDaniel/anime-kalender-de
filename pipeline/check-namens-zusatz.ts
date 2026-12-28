@@ -36,7 +36,8 @@ symlinkSync(join(process.cwd(), 'data'), join(wurzel, 'data'))
 const { ergaenzeNamensZusatz } = await import('./bau/13-5-namens-zusatz.ts')
 const { offeneTerminSuchen } = await import('./bau/13-3-termin-suchen.ts')
 const { baueNews } = await import('./lib/news.ts')
-const { titelName } = await import('./lib/titel-seite.ts')
+const { titelName, wieImKalender } = await import('./lib/titel-seite.ts')
+const { body, head } = await import('./lib/termin-seite.ts')
 const { namensIndex } = await import('./bau/ohne-synchro-namen.ts')
 
 let verletzt = 0
@@ -165,6 +166,15 @@ const lang = 'x'.repeat(30)
 pruefe('Kachel: ein langer Name kürzt nur den Kopf, Staffel und Jahr bleiben', [stuecke(`${lang}: Staffel 2`), stuecke(`${lang} Reihe (2018)`)], [[`${lang}:`, 'Staffel 2'], [`${lang} Reihe`, '(2018)']])
 pruefe('Kachel: bis 40 Zeichen und ohne Zusatz ein Stück', [stuecke(`${lang.slice(1)}: Staffel 2`), stuecke(`${lang} ohne einen Zusatz`)], [[`${lang.slice(1)}: Staffel 2`], [`${lang} ohne einen Zusatz`]])
 pruefe('Titel der Teilen-Seite', titelName(b), 'Fate/Zero: Staffel 2')
+const [ersterTermin, zweiterTermin] = wieImKalender([releases[2]!, releases[1]!]) as [Release, Release]
+pruefe('Teilen-Seite: ein Release ohne eigenen Namen im Kalender bleibt', ersterTermin, releases[2])
+const umfeld = { aehnlichHtml: '', brotkrumen: '', daten: '' } as unknown as Parameters<typeof head>[5]
+const mitDeutsch = { ...b, streams: [{ platform: 'netflix', url: 'https://example.org/n', dub: true }] } as Title
+const kopfHtml = head(zweiterTermin, mitDeutsch, '2999-01-01', 7, '7', umfeld)
+const seite = body(zweiterTermin, mitDeutsch, undefined, '2999-01-01', [releases[1]!], 7, '7', umfeld)
+pruefe('Teilen-Seite mit Termin: Titel, Überschrift und Zwischenzeilen nennen den Teil', [
+  /<title>(Fate.Zero: Staffel 2)/.exec(kopfHtml)?.[1], /<h1[^>]*>([^<]*)/.exec(seite)?.[1], /Weitere Ausgaben von ([^<]*)/.exec(seite)?.[1], /Wo ([^<]*) auf Deutsch läuft/.exec(seite)?.[1],
+], Array(4).fill('Fate/Zero: Staffel 2'))
 pruefe('Kino-Karussell der News und Namensindex tragen den Zusatz', [baueNewsKopf([b], [release('k', 900402, 'x', { platform: 'kino' })], [], { generatedAt: '2026-12-28' }).titles[0]?.namensZusatz, namensIndex([b])[0]!.namensZusatz], [': Staffel 2', ': Staffel 2'])
 /** Der Kopf des Panels („Reihe · Teil“) zum ersten Titel; die Reihe besteht aus allen. */
 function panel(...reihe: Title[]): string {

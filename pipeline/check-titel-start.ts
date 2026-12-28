@@ -480,6 +480,8 @@ console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')
   const panel = (): MiniKnoten | undefined => dom.wurzel.finde((k) => k.getAttribute('data-panel') !== null)[0]
   const karten = (): boolean => dom.wurzel.finde((k) => k.tagName === 'ARTICLE').length > 0
   const skelett = (): boolean => dom.wurzel.finde((k) => k.getAttribute('role') === 'status' && (k.getAttribute('class') ?? '').includes('animate-pulse')).length > 0
+  /* Bedienung des Kalenders (Woche oder Monat); sie steht auch ohne einen einzigen Termin. */
+  const kalender = (): boolean => dom.wurzel.finde((k) => k.getAttribute('role') === 'group' && k.getAttribute('aria-label') === 'Zeitraum').length > 0
   /* Die Reihendatei wartet sonst auf das Kopfbild, das es hier nicht gibt: Ein überflüssiger Abruf fiele nicht auf. */
   kopfBildFertig()
   /* Die Karte des zweiten Titels steht in der Woche vom 21.12.; die Adresse nennt den 05.02.: dahinter steht das Skelett. */
@@ -495,13 +497,14 @@ console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')
   pruefe('das Plakat im Panel hat die Adresse, die der Start angefordert hat (kein zweiter Abruf)', plakat === PLAKAT, plakat)
   pruefe('ohne eine der vollen Dateien, ohne `titles.json` und ohne die Reihendatei', [...VOLLE, 'titles.json', 'franchises.json'].every((d) => !gefragt.includes(d)), gefragt)
   pruefe('dahinter steht das Wochen-Skelett, keine leere Woche', skelett() && !karten())
+  pruefe('neben dem Skelett steht kein Kalender ohne Termine', !kalender())
   await act(async () => hoerer.get('pointerdown')?.forEach((f) => f()))
   await ruhig()
   pruefe('eine Bedienung holt die vollen Dateien', VOLLE.every((d) => gefragt.includes(d)), gefragt)
   gesperrt = []
   await act(async () => freigeben.forEach((f) => f()))
   await ruhig()
-  pruefe('sind sie da, weicht das Skelett dem Kalender', !skelett())
+  pruefe('sind sie da, weicht das Skelett dem Kalender', !skelett() && kalender())
   pruefe('das Panel bleibt derselbe Knoten (kein zweites Öffnen) und zeigt weiter den Titel', erstes !== undefined && panel() === erstes && erstes.textContent.includes('Titel 900003'))
   pruefe('`titles.json` und die Reihendatei werden auch danach nie geholt', !gefragt.includes('titles.json') && !gefragt.includes('franchises.json'), gefragt)
   await act(async () => wurzel.unmount())

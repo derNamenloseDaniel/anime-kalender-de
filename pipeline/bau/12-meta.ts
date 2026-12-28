@@ -3,6 +3,16 @@ import { ergaenzeStudiosAusArchiv } from './studio-aus-archiv.ts'
 import { ladeStudioVonHand, setzeStudiosVonHand } from '../lib/studio-von-hand.ts'
 import { type PlatformId, type DataMeta, type Title, type Release, type ReleaseEvent } from '../../shared/types.ts'
 
+/**
+ * Die Jahre des Filters, neueste zuerst, ohne Lücke: Ein Titel ohne Termin filtert über sein Erscheinungsjahr (`wege-filter.ts`). Nur die Jahre
+ * mit Termin ließen 2012 bis 2014 und 2018 aus, obwohl 834 Titel aus diesen Jahren kommen (28.12.2026).
+ */
+export function jahreOhneLuecke(jahre: number[]): number[] {
+  if (!jahre.length) return []
+  const [von, bis] = [Math.min(...jahre), Math.max(...jahre)]
+  return Array.from({ length: bis - von + 1 }, (_, i) => bis - i)
+}
+
 export function baueMeta({ titles, releases, events, motnBelege }: {
   titles: Map<number, Title>
   releases: Release[]
@@ -15,7 +25,7 @@ export function baueMeta({ titles, releases, events, motnBelege }: {
   const genres = [...new Set(allTitles.flatMap((t) => t.genres))].sort((a, b) => a.localeCompare(b, 'de'))
   const keywords = [...new Set([...allTitles.flatMap((t) => t.keywords), 'Cartoon'])].sort((a, b) => a.localeCompare(b, 'de'))
   const platforms = [...new Set(releases.map((r) => r.platform))] as PlatformId[]
-  const years = [...new Set(releases.map((r) => r.year))].sort((a, b) => b - a)
+  const years = jahreOhneLuecke(releases.map((r) => r.year))
 
   // Bezugsquellen jenseits der neun bekannten Plattformen — maxdome, Apple TV,
   // Videobuster und die Prime-Video-Kanäle. Nach Häufigkeit sortiert, nicht

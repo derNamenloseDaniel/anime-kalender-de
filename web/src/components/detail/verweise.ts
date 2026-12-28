@@ -30,10 +30,14 @@ export function weitereAnisearchVerweise(teile: { titel: Pick<Title, 'anisearchI
     .map((t) => ({ name: `aniSearch Teil ${t.teil}`, ziel: `https://www.anisearch.de/anime/${t.titel!.anisearchId}`, hinweis: `Teil ${t.teil} bei aniSearch ansehen` }))
 }
 
+/** Die Werkseite bei TMDB, der Quelle der westlichen Titel; sonst `undefined`. */
+export const tmdbSeite = (title: Title): string | undefined =>
+  title.westlich && title.tmdbId ? `https://www.themoviedb.org/${title.format === 'MOVIE' ? 'movie' : 'tv'}/${title.tmdbId}` : undefined
+
 /** `asZiel`: die kanonische aniSearch-Adresse mit Slug, wo die Beschreibung sie schon trägt (Panel, `deSource`). */
 export function verweiseFuer(title: Title, asZiel?: string): Verweis[] {
   const raus: Verweis[] = []
-  const tmdb = title.westlich && title.tmdbId ? `https://www.themoviedb.org/${title.format === 'MOVIE' ? 'movie' : 'tv'}/${title.tmdbId}` : undefined
+  const tmdb = tmdbSeite(title)
   /* Die Flagge trägt die Quelle der Wertung: stammt sie von AniList, steht AniList da, auch bei westlichen Titeln mit TMDB-Kennung.
      Live trägt `id` die eigene Kennung (ak), die AniList-Kennung steht in `al`. */
   if (title.scoreQuelle === 'anilist') raus.push({ name: 'AniList', ziel: `https://anilist.co/anime/${title.al ?? title.id}`, hinweis: 'Bei AniList ansehen' })

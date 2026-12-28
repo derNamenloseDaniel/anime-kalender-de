@@ -88,6 +88,7 @@ console.log('Annehmen: zwei Staffeln zu 13 Folgen, beide ohne Staffelnummer')
   gleich('und nur sie ist anders', (await w.abzuege()).abzuege[0]!.staffeln.map((s) => s.folgen[4]!.titel), ['S1 Folge 5', 'Neuer Name'])
   gleich('keine Folge in den Auszügen des Baus, die Zähler stimmen', [((await lies(w.env, '')) as { pruefungen: unknown[] }).pruefungen, ((await lies(w.env, 'rohfolgen=1&alle=1')) as { folgen: unknown[] }).folgen, zaehlerStimmen(w.db)], [[], [], true])
   gleich('im Stapel ebenso', ((await w.sende({ stapel: [{ plattform: 'netflix', url: 'https://www.netflix.com/title/900', abzug: abzug() }] })).inhalt.ergebnisse as { ok: boolean }[]).map((e) => e.ok), [true])
+  gleich('neben Unbrauchbarem im Stapel', ((await w.sende({ stapel: [null, { plattform: 'netflix' }, { plattform: 'netflix', url: 'https://www.netflix.com/title/900', abzug: abzug() }] })).inhalt.ergebnisse as { ok: boolean }[]).map((e) => e.ok), [false, false, true])
   gleich('die Kennung kommt aus der Adresse', (await w.abzuege()).abzuege.map((a) => a.reihe), ['80227705', '900'])
 }
 
@@ -235,7 +236,7 @@ console.log('Prüfliste: gedeckt, sobald der Abzug samt Ton vollständig ist')
   gleich('… mit demselben Zeitpunkt: gedeckt', await offen(abzug(), { seit: '2026-01-02T10:00:00Z' }, [], '2026-01-02T10:00:00Z'), 0)
   /* Nach dem Listenbau zählt jede Meldung ohnehin als angekommen; hier geht es um die davor. */
   stand.erzeugtAm = '2999-01-01T00:00:00.000Z'
-  gleich('einzelne Meldungen decken wie bisher: jede offene Staffel eine', [await offen(null, {}, [[1, 4], [2, 1]]), await offen(null, {}, [[1, 4]]), await offen(null, { staffeln: [1] }, [[null, 3]]), await offen(null, { seit: '2999-01-01' }, [[1, 4], [2, 1]])], [0, 1, 0, 1])
+  gleich('einzelne Meldungen decken wie bisher: jede offene Staffel eine', [await offen(null, {}, [[1, 4], [2, 1]]), await offen(null, {}, [[1, 4]]), await offen(null, { staffeln: [1] }, [[null, 3]]), await offen(null, { seit: '2999-01-01' }, [[1, 4], [2, 1]]), await offen(null, { seit: '2020-01-01' }, [[1, 4], [2, 1]])], [0, 1, 0, 1, 0])
   stand.erzeugtAm = '2020-01-02T00:00:00.000Z'
   const w = welt()
   await w.sende({ plattform: 'netflix', url: URL_, vorhanden: 'ja', ton_de: 'ja', art: 'gemessen', staffel: 1, folge_nr: null, folge: '91' })

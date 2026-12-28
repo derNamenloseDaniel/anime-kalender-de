@@ -151,7 +151,7 @@ async function still(fn: () => unknown): Promise<string> {
 }
 
 console.log('Bau:')
-const roh = [film(FILM, { jw }), film(ZWEITER), film(OHNE_TEXT, { beschreibungDe: undefined, jw: jw.slice(5, 6) })]
+const roh = [film(FILM, { jw }), film(ZWEITER), film(OHNE_TEXT, { beschreibungDe: undefined, anbieterDe: [], jw: jw.slice(5, 6) })]
 schreibe('data/animationsfilme.json', Object.fromEntries(roh.map((f) => [String(f.id), f])))
 await still(() => schreibeAnimationsfilme([]))
 const ausgabe = await still(() => lagereCartoonHandlungenAus())
@@ -244,8 +244,9 @@ pruefe('die Hülle darunter ist so lange unsichtbar', ruheKlasse('offen', 'kaste
 const text = (): MiniKnoten | undefined => dom.wurzel.finde((k: MiniKnoten) => k.getAttribute('data-ohne-adresse') !== null)[0]
 const verdeckt = (): boolean => /(^| )invisible( |$)/.test(text()?.getAttribute('class') ?? '')
 const kopf = (): boolean => (dom.wurzel.textContent ?? '').includes('Deutsche Fassung laut JustWatch')
-await oeffne(FILM)
+await oeffne(OHNE_TEXT)
 const kopfVorher = kopf()
+await oeffne(FILM)
 pruefe('vor der Gruppe hält der Text der Anbieter ohne Adresse nur seinen Platz', [text()?.textContent, verdeckt()], ['Abo bei Apple TVKauf und Leihe bei Amazon Video, Apple TV Store, maxdome Store', true])
 pruefe('vor der Gruppe: kein Kauf-Link, der Netflix-Link steht', [links(APPLE).length, links('https://www.netflix.com/title/1').length], [0, 1])
 auf()
@@ -253,7 +254,6 @@ await ruhig()
 pruefe('mit der Gruppe: ein Link je Anbieter, auch wo Kauf und Leihe dieselbe Seite haben', [links(APPLE).length, links(MAXDOME).length, links(AMAZON).length], [1, 1, 2])
 pruefe('der Link nennt den Anbieter und behauptet kein Deutsch', [links(APPLE)[0]!.includes('Apple TV'), /DE\s*✓/.test(links(APPLE)[0]!)], [true, false])
 pruefe('jede Pille sagt, ob es dort Geld kostet: Kauf, Abo, kostenlos', [links(APPLE)[0]!.includes('Kauf / Leihe'), links(AMAZON).map((x) => [x.includes('Abo'), x.includes('Kauf / Leihe')]), links('https://www.youtube.com/watch?v=abc')[0]!.includes('Kostenlos')], [true, [[true, false], [false, true]], true])
-pruefe('die Überschrift bleibt dieselbe, wenn die Links dazukommen', [kopfVorher, kopf()], [true, true])
 pruefe('mit der Gruppe entfällt der Text: Jeder genannte Anbieter hat seine Pille', text() === undefined, true)
 pruefe('ohne Adresse kein Link: freenet meinVOD', dom.wurzel.finde((k: MiniKnoten) => k.tagName === 'A' && /meinVOD/i.test(k.textContent ?? '')).length, 0)
 /* Der erste Durchlauf nach dem Wechsel, noch vor jedem Effekt: Die Wege des vorigen Films dürfen nicht am neuen stehen. */
@@ -276,6 +276,9 @@ await act(async () => baum.render(h(Sonde, { id: ZWEITER })))
 await ruhig()
 pruefe('Titelwechsel: kein Durchlauf mit den Wegen des vorigen Films', [gesehen[bis - 1], gesehen.slice(bis).filter((n) => n > 0)], [5, []])
 await oeffne(FILM)
+await oeffne(ZWEITER)
+await oeffne(OHNE_TEXT)
+pruefe('nur Kauflink: Die Überschrift bleibt dieselbe, wenn er dazukommt', [kopfVorher, kopf(), links(MAXDOME).length], [true, true, 1])
 await oeffne(ZWEITER)
 pruefe('im Panel ebenso', [links(APPLE).length, links(MAXDOME).length], [0, 0])
 pruefe('kein zusätzlicher Abruf: die Gruppe genau einmal, keine Datei für die Wege', [abrufe.filter((a) => a.startsWith('synopses/')), abrufe.filter((a) => /wege/.test(a))], [[`synopses/${synopsenDatei(FILM)}.json`], []])

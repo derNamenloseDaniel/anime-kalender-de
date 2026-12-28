@@ -58,7 +58,7 @@ pruefe('erschienener Film ohne Hinweis: offen, nicht „keine deutsche Fassung�
 pruefe('ein Anime-Film behält seine Zeile', kasten('film', { westlich: undefined })[0], translate('antwort.filmOhneTitel'))
 pruefe('belegte Fassung schlägt den Hinweis', kasten('film', HINWEIS, true)[0], translate('antwort.filmTitel'))
 const OFFEN = 'Anbieter, Sprache offen'
-pruefe('Wege ohne Sprachbeleg: der JustWatch-Satz bleibt, sonst „Sprache offen“', [kasten('film', HINWEIS, false, true)[0], kasten('film', {}, false, true)[0], kasten('film', HINWEIS, true, true)[0], kasten('film', { ...HINWEIS, westlich: undefined }, false, true)[0]], ['Deutsche Fassung laut JustWatch', OFFEN, OFFEN, OFFEN])
+pruefe('Wege ohne Sprachbeleg: ohne eigenen Stream-Weg bleibt der JustWatch-Satz, sonst „Sprache offen“', [kasten('film', HINWEIS, false, true)[0], kasten('film', { ...HINWEIS, ...WEG }, false, true)[0], kasten('film', {}, false, true)[0], kasten('film', HINWEIS, true, true)[0], kasten('film', { ...HINWEIS, westlich: undefined }, false, true)[0]], ['Deutsche Fassung laut JustWatch', OFFEN, OFFEN, OFFEN, OFFEN])
 pruefe('deutsches Original', kasten('ohne', { originalDeutsch: true, ...WEG })[0], 'Deutsches Original')
 pruefe('ohne Antwort, mit Hinweis: Film ohne den Serien-Zusatz', kasten('ohne', { ...HINWEIS, ...WEG }), ['Deutsche Fassung laut JustWatch', 'Bei Netflix, WOW'])
 pruefe('dieselbe Lage bei einer Serie nennt die Serie', kasten('ohne', { ...HINWEIS, format: 'TV' })[1], 'Für die Serie, nicht je Folge: Netflix, WOW')

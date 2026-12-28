@@ -106,10 +106,11 @@ export function antwortKopf(eingabe: KopfEingabe): KopfTeile {
     antwort.art === 'widerlegt' ? kopfWiderlegt({ ...eingabe, antwort }) :
     kopfOhne({ ...eingabe, antwort })
   /*
-    Keine Zeile mit Sprachbeleg: „Auf Deutsch …“ wäre eine Behauptung, die keine Zeile darunter trägt. „Deutsche Fassung laut JustWatch“ behauptet
-    nichts Unbelegtes und bleibt, sonst stünde „Bei Apple TV …“ ohne Grund darunter und die Zeile kippte, sobald die Kauflinks da sind (28.12.2026).
+    Keine Zeile mit Sprachbeleg: „Auf Deutsch …“ wäre eine Behauptung, die keine Zeile darunter trägt. Ein westlicher Film ohne eigenen Stream-Weg
+    behält „Deutsche Fassung laut JustWatch“: Seine Kauf- und Leihlinks kommen erst mit der Handlung, die Überschrift kippte sonst (28.12.2026).
   */
-  const lautJustwatch = antwort.art === 'film' && !antwort.hatSynchro && Boolean(eingabe.title.westlich && eingabe.title.dubHinweis)
+  const { westlich, dubHinweis, streams } = eingabe.title
+  const lautJustwatch = antwort.art === 'film' && !antwort.hatSynchro && Boolean(westlich && dubHinweis) && !streams?.length
   if (ohneSprachbeleg && !lautJustwatch && (antwort.art === 'fertig' || antwort.art === 'film')) {
     const beides = ohneSprachbeleg === true && eingabe.today ? streamAbDiscDeutsch(eingabe.title, eingabe.releases, eingabe.today, T) : undefined
     teile.haupt = beides ?? T(kopfSchluesselOhneBeleg(ohneSprachbeleg))

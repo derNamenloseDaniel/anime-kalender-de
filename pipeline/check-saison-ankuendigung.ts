@@ -10,8 +10,9 @@
 import { isDeepStrictEqual } from 'node:util'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
-import { baueSaisonKopf } from '../shared/saison-kopf.ts'
-import { saisonDesTitels, saisonVon, versetzt } from '../shared/saison.ts'
+import { baueSaisonKopf } from '../shared/saison-kopf-bau.ts'
+import { saisonDesTitels } from '../shared/saison-titel.ts'
+import { saisonVon, versetzt } from '../shared/saison.ts'
 import { staffelZusatz } from '../shared/staffel-zusatz.ts'
 import type { Release, Title } from '../shared/types.ts'
 import { ignoriereCss } from '../tools/mini-dom.ts'
@@ -46,7 +47,7 @@ const OHNE = [
   titel(900303, { jpStart: '2027-02-01', synchroAnkuendigung: synchroAnkuendigung('KSM') }),
   titel(900304, { jpStart: '2027-01-05', ankuendigung: simulcast('angekuendigt') }),
   titel(900305, { jpStart: '2027-01-05', ankuendigung: simulcast('offen') }),
-  titel(900306, { jpStart: '2027', synchroAnkuendigung: synchroAnkuendigung('crunchyroll') }),
+  titel(900306, { jpStart: '2027', titleRomaji: 'Titel 900408 2nd Season', synchroAnkuendigung: synchroAnkuendigung('crunchyroll') }),
   titel(900307, { jpStart: '2027-04-03', synchroAnkuendigung: synchroAnkuendigung('Crunchyroll') }),
   titel(900308, { jpStart: '2026-06-30', synchroAnkuendigung: synchroAnkuendigung('Crunchyroll') }),
   titel(900309, { jpStart: '2027-01-05', format: 'MOVIE', synchroAnkuendigung: synchroAnkuendigung('Crunchyroll') }),
@@ -60,16 +61,19 @@ const KERN = [
   titel(900405, { jpYear: 2026 }),
   titel(900406, { jpYear: 2026 }),
   titel(900407, { jpYear: 2025, streams: dub }),
-  titel(900408, { jpYear: 2026, jpSeason: 'FALL', streams: dub }),
+  titel(900408, { jpYear: 2026, jpSeason: 'FALL', streams: dub, titleDe: 'Der Achte' }),
   titel(900409, { jpYear: 2026, streams: dub }),
+  titel(900410, { jpYear: 2026, jpSeason: 'SUMMER', jpStartTag: '2026-07-03', streams: dub }),
 ]
+/* Hauptbestand außerhalb des Kerns (kein Termin). */
+const AUSSER = [titel(900411, { jpYear: 2027, jpSeason: 'WINTER', jpStartTag: '2027-01-20', titleRomaji: 'Titel 900408 3rd Season' })]
 const RELEASES = [
   release(900401, '2026-10-29'), release(900402, '2026-09-10'), release(900403, '2026-05-12'), release(900404, '2026-10-09'), release(900405, '2026-12-31'),
-  release(900406, '2026-11-01', { schedule: { firstEpisodeDate: '2026-11-01', estimated: true } } as Partial<Release>), release(900407, '2026-11-01'), release(900408, '2026-10-09'), release(900409, '2026-11-03'),
+  release(900406, '2026-11-01', { schedule: { firstEpisodeDate: '2026-11-01', estimated: true } } as Partial<Release>), release(900407, '2026-11-01'), release(900408, '2026-10-09'), release(900409, '2026-11-03'), release(900410, '2026-07-03'),
 ]
 const nachTitel = releasesNachTitel(RELEASES)
 const kernIds = new Set(KERN.map((t) => t.id))
-const dateien = (heute: string) => baueSaisonDateien({ titles: KERN, releases: RELEASES, ohneSynchro: OHNE, kern: kernIds, heute })
+const dateien = (heute: string) => baueSaisonDateien({ titles: [...KERN, ...AUSSER], releases: RELEASES, ohneSynchro: OHNE, kern: kernIds, heute })
 const kurz = (z: SaisonZeile[]): string => z.map((x) => `${x.id - 900000}:${x.stufe}`).sort().join(' ')
 function reiter(heute: string, gebaut = heute): { jetzt: string; zuletzt: string; ausblick: string } {
   const { saison, ausblick } = dateien(gebaut)
@@ -83,13 +87,14 @@ console.log('Reiter über den Jahreswechsel')
 const FRUEHLING = '2027-04-01[307:angekuendigt] 2027[306:angekuendigt]'
 pruefe('31.12.: Winter im Ausblick, Erschienene in der Saison ihres Starts', reiter('2026-12-31'), {
   jetzt: '405:auf-deutsch 408:auf-deutsch 409:auf-deutsch',
-  zuletzt: '401:auf-deutsch 402:auf-deutsch',
-  ausblick: '2027-01-01[301:offen 302:angekuendigt 303:angekuendigt 304:angekuendigt 305:offen] 2027-04-01[307:angekuendigt] 2026[404:auf-deutsch 406:ungeklaert] 2027[306:angekuendigt]',
+  zuletzt: '401:auf-deutsch 402:auf-deutsch 410:auf-deutsch',
+  ausblick: '2027-01-01[301:offen 302:angekuendigt 303:angekuendigt 304:angekuendigt 305:offen 411:offen] 2027-04-01[307:angekuendigt] 2026[404:auf-deutsch 406:ungeklaert] 2027[306:angekuendigt]',
 })
-const NEU = { jetzt: '302:angekuendigt 303:angekuendigt 304:angekuendigt', zuletzt: '405:auf-deutsch 408:auf-deutsch 409:auf-deutsch', ausblick: FRUEHLING }
+const NEU = { jetzt: '302:angekuendigt 303:angekuendigt 304:angekuendigt 411:offen', zuletzt: '405:auf-deutsch 408:auf-deutsch 409:auf-deutsch', ausblick: FRUEHLING }
 pruefe('01.01. mit neuen Dateien: Angekündigte sind da, offene wie bisher nicht', reiter('2027-01-01'), NEU)
 pruefe('04.01.: unverändert', reiter('2027-01-04'), NEU)
-pruefe('01.01. mit den Dateien vom Vortag: dazu die offenen', reiter('2027-01-01', '2026-12-31'), { ...NEU, jetzt: `301:offen ${NEU.jetzt} 305:offen` })
+pruefe('01.01. mit den Dateien vom Vortag: dazu die offenen', reiter('2027-01-01', '2026-12-31'), { ...NEU, jetzt: '301:offen 302:angekuendigt 303:angekuendigt 304:angekuendigt 305:offen 411:offen' })
+pruefe('Japan-Tage vor dem Fenster nur, wo AniList keine Saison nennt', dateien('2027-01-01').saison.jp, { 900401: '2026-07-09', 900411: '2027-01-20' })
 
 console.log('Eintrag und Zeile')
 const eintrag = (id: number) => {
@@ -104,6 +109,12 @@ pruefe('Simulcast ohne Synchro: nicht angekündigt', eintrag(900305), [undefined
 pruefe('Kleinschreibung zählt gleich', eintrag(900306), [true, ['crunchyroll']])
 pruefe('Titel mit eigener Zeile: angekündigt ohne Tag', stufeVon(titel(900310, { synchroAnkuendigung: synchroAnkuendigung('KSM') }), undefined, '2026-12-28'), 'angekuendigt')
 pruefe('westliche Titel haben keine Ankündigung', stufeVon(titel(900311, { westlich: true, synchroAnkuendigung: synchroAnkuendigung('KSM') }), undefined, '2026-12-28'), 'offen')
+
+const nameVon = (id: number) => {
+  const { saison, ausblick } = dateien('2026-12-28')
+  return [...saison.katalog, ...ausblick.katalog].find((k) => k.id === id)?.titleDe
+}
+pruefe('beide Arten von Einträgen tragen den Namen der Reihe', [nameVon(900306), nameVon(900411)], ['Der Achte: Staffel 2', 'Der Achte: Staffel 3'])
 
 console.log('Die Saison eines Titels')
 const wann = (t: Partial<Title>, r: Release[], jp?: string, heute = '2026-12-28') => saisonDesTitels(titel(900500, t), r, jp, heute)
@@ -126,6 +137,7 @@ const NAMEN = stammNamen([
   titel(900604, { titleRomaji: 'Doppelt', titleDe: 'Zwei' }),
   titel(900605, { titleRomaji: 'Erste', titleDe: 'Die Erste – Staffel 1' }),
   titel(900606, { titleRomaji: 'Ohne Deutsch' }),
+  titel(900607, { titleRomaji: 'Thron', titleDe: 'Thron der Siegel (Staffel 2)' }),
 ])
 const folge = (titleRomaji: string, mehr: Partial<Title> = {}) => fortsetzungsName(titel(900699, { titleRomaji, ...mehr }), NAMEN)
 pruefe('„3rd Season“ hinter dem Originalnamen', folge('Sousou no Kaze 3rd Season'), 'Wind: Nach der Reise - Staffel 3')
@@ -138,6 +150,7 @@ pruefe('ein englischer Name bleibt, wo die Staffel nicht genannt ist', [folge('S
 pruefe('zwei deutsche Namen: keiner', folge('Doppelt 2nd Season'), undefined)
 pruefe('„Staffel 1“ im Namen der Reihe entfällt', folge('Erste: 2nd Season'), 'Die Erste: Staffel 2')
 pruefe('ohne deutschen Namen der Reihe oder ohne genauen Anfang bleibt der eigene', [folge('Ohne Deutsch 2nd Season'), folge('Sousou no Kaze Gaiden 2nd Season')], [undefined, undefined])
+pruefe('ein deutscher Name mit Staffel ist kein Reihenname', folge('Thron 3rd Season'), undefined)
 pruefe('ein deutscher Name bleibt', folge('Sousou no Kaze 3rd Season', { titleDe: 'Eigener Name' }), 'Eigener Name')
 
 console.log('Karte')

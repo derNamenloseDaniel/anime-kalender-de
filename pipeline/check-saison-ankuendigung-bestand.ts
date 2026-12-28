@@ -7,7 +7,8 @@
  */
 import { readFileSync } from 'node:fs'
 import { titelSynchroAngekuendigt } from '../shared/ankuendigung.ts'
-import { deutscherTermin, hatDeutsch, istSerie, saisonDesTitels, saisonVon, saisonZeitraum, versetzt } from '../shared/saison.ts'
+import { saisonDesTitels } from '../shared/saison-titel.ts'
+import { deutscherTermin, hatDeutsch, istSerie, saisonVon, saisonZeitraum, versetzt } from '../shared/saison.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 import type { FranchiseMember, NewsEintrag, Release, Title } from '../shared/types.ts'
 import { ausblickGruppen } from '../web/src/lib/saison-ausblick.ts'

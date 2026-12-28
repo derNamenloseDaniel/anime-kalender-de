@@ -1,5 +1,6 @@
 import type { Release, Title } from '@shared/types.ts'
-import { deutscherTermin, istSerie, saisonDesTitels, saisonVon, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
+import { saisonDesTitels } from '@shared/saison-titel.ts'
+import { deutscherTermin, istSerie, saisonVon, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
 import { hatDeutsch, katalogZeile, nachStufe, offenerStart, stufeVon, type SaisonDatei, type SaisonKatalogTitel, type SaisonZeile } from './saison.ts'
 
 /** Eine Gruppe des Ausblicks: eine Saison, ein Jahr ohne bekannte Saison oder „ohne Termin". */

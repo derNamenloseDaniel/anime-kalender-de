@@ -1,6 +1,7 @@
 import type { PlatformId, Release, Title } from '../../shared/types.ts'
 import { synchroAngekuendigtBei, titelSynchroAngekuendigt } from '../../shared/ankuendigung.ts'
-import { anbieterVon, ersterTermin, hatDeutsch } from '../../shared/saison.ts'
+import { anbieterVon } from '../../shared/saison-titel.ts'
+import { ersterTermin, hatDeutsch } from '../../shared/saison.ts'
 import { mitAnkuendigung } from './grundlagen.ts'
 
 /** Die deutsche Fassung eines Katalogtitels der Saison-Datei; leer, wo wir keine belegen. */

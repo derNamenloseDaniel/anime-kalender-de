@@ -1,10 +1,12 @@
 import type { PlatformId, Release, Title } from '@shared/types.ts'
 import { ankuendigungOffen, titelSynchroAngekuendigt } from '@shared/ankuendigung.ts'
-import { deutscherTermin, gleicheSaison, hatDeutsch, istSerie, saisonDesTitels, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
+import { saisonDesTitels } from '@shared/saison-titel.ts'
+import { deutscherTermin, gleicheSaison, hatDeutsch, istSerie, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
 import { todayIso } from '@shared/time.ts'
 import type { Translate } from './i18n.tsx'
 
-export { anbieterChips, anbieterVon, ersterTermin, hatDeutsch, saisonText, saisonVon, versetzt } from '@shared/saison.ts'
+export { anbieterChips, anbieterVon } from '@shared/saison-titel.ts'
+export { ersterTermin, hatDeutsch, saisonText, saisonVon, versetzt } from '@shared/saison.ts'
 
 /** Die Titel, die `saison.json` für den Ausblick mitbringt: Katalogtitel hinter dem Schalter mit angekündigtem Japan-Start. */
 export interface SaisonKatalogTitel {

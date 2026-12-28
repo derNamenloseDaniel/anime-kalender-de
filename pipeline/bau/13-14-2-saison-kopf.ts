@@ -1,6 +1,7 @@
 import { gzipSync } from 'node:zlib'
 import type { Release, Title } from '../../shared/types.ts'
-import { SAISON_KOPF_DATEI, baueSaisonKopf, pruefeSaisonKopf } from '../../shared/saison-kopf.ts'
+import { SAISON_KOPF_DATEI } from '../../shared/saison-kopf.ts'
+import { baueSaisonKopf, pruefeSaisonKopf } from '../../shared/saison-kopf-bau.ts'
 import { todayIso } from '../../shared/time.ts'
 import { log, readJson, writeJson } from '../lib/util.ts'
 import { OUT } from './grundlagen.ts'

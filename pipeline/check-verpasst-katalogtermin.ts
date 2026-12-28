@@ -64,6 +64,7 @@ const kurz = (e: VerpasstEintrag | undefined) => e && [e.bereich, e.folgen, e.an
   const e = karte(ranma, stream)
   assert.deepEqual(kurz(e), ['mehrmals', [1, 12], 12, 11, 'Netflix', 12], 'zwölf offen, nicht elf')
   assert.equal(zeile(e), 'Folgen 1–12 · zuletzt 20.11.', 'nicht „seit 10.11.“: Folge 1 kam vorher')
+  assert.equal(wasUndWann(e!, '2027', translate), 'Folgen 1–12 · zuletzt 20.11.2026', 'im neuen Jahr mit Jahreszahl')
   const nachEins = karte(ranma, stream, 1)
   assert.deepEqual(kurz(nachEins), ['mehrmals', [2, 12], 11, 11, 'Netflix', 12], 'Folge 1 gesehen: nur noch Folgen mit Termin')
   assert.equal(zeile(nachEins), 'Folgen 2–12 · seit 10.11.', 'alle mit Termin: „seit“ stimmt')
@@ -75,6 +76,13 @@ const kurz = (e: VerpasstEintrag | undefined) => e && [e.bereich, e.folgen, e.an
   assert.deepEqual(kurz(e), ['mehrmals', [1, 24], 24, 1, 'RTL+/Netflix', 24])
   assert.equal(zeile(e), 'Folgen 1–24 · zuletzt 15.11.')
   assert.deepEqual(kurz(karte([stapel], da(24, ['Netflix', 'RTL+']), 12)), ['einmal', [13, 24], 12, 1, 'RTL+', 24], 'ab Folge 13 kam alles an einem Tag')
+}
+/* Genannt werden nur Anbieter mit Ungesehenem, auch mitten in einem Stapel. */
+{
+  const zwei = [termin(900415, '2026-11-10', 'crunchyroll', { episode: 1 }), termin(900415, '2026-11-17', 'netflix', { episode: 2 })]
+  assert.deepEqual(karte(zwei, () => undefined, 1)?.wo, ['Netflix'], 'Folge 1 gesehen: Crunchyroll hat nichts Neues')
+  const stapel = termin(900415, '2026-11-15', 'rtlplus', { releaseType: 'batch', episodeCount: 12, ersteFolge: 13 } as Partial<ReleaseEvent>)
+  assert.deepEqual([karte([stapel], () => undefined, 15)?.folgen, karte([stapel], () => undefined, 15)?.wo], [[16, 24], ['RTL+']])
 }
 /* Der Kalender ist weiter als die Titelansicht (Beyblade X): Lücken zwischen beiden zählen nicht mit. */
 {
@@ -118,5 +126,27 @@ const kurz = (e: VerpasstEintrag | undefined) => e && [e.bereich, e.folgen, e.an
   assert.equal(verfuegbarLautPanel(daten(liste), HEUTE, '17:59')(900420, 0)?.folgen, 1, 'eine Minute vor Folge 2')
   assert.equal(verfuegbarLautPanel(daten(liste), HEUTE, '18:00')(900420, 0)?.folgen, 2, 'Folge 2 ist da')
   assert.equal(verfuegbarLautPanel(daten(releases('2026-11-23')), HEUTE, '18:00')(900420, 0)?.folgen, 3, 'neue Releases zum selben Titel, dieselbe Minute')
+
+  /* Zweimal dieselbe Frage rechnet nur einmal: gezählt an den Zugriffen auf `episodes`. */
+  let gelesen = 0
+  const gezaehlt = Object.defineProperty(titel([weg('netflix')]), 'episodes', { enumerable: true, get: () => (gelesen++, 12) })
+  const zweimal = { titleById: new Map([[900420, gezaehlt]]), releasesByTitle: new Map([[900420, liste]]) }
+  verfuegbarLautPanel(zweimal, HEUTE, '18:00')(900420, 0)
+  const einmal = gelesen
+  assert.deepEqual(verfuegbarLautPanel(zweimal, HEUTE, '18:00')(900420, 1), { folgen: 2, wo: ['Netflix'], ab: 2, film: false, imStream: true }, 'anderer Stand des Nutzers aus demselben Merker')
+  assert.ok(einmal > 0 && gelesen === einmal, `beim zweiten Zeichnen neu gerechnet: ${einmal} → ${gelesen}`)
+
+  /* Bereiche, Stichzeit und Fehlendes gehen bis in die Zählung durch. */
+  const folge1 = (uhr: string, bis: number) =>
+    verfuegbarLautPanel({ titleById: new Map([[900420, titel([weg('netflix', [[1, 1, true]])])]]), releasesByTitle: new Map([[900420, liste]]) }, HEUTE, uhr)(900420, bis)
+  assert.deepEqual([folge1('18:00', 1)?.wo, folge1('17:59', 1)?.wo], [['Netflix'], []], 'Folge 2 am Weg erst ab 18:00, Folge 1 ist gesehen')
+  assert.equal('ab' in folge1('18:00', 2)!, false, 'kein Weg mit weiteren Folgen: kein ab')
+  assert.equal(frage([weg('netflix', [[1, 3, true], [4, 12, false]])])?.folgen, 3, 'die ersten drei von zwölf deutsch')
+  const nurFrueher = { ...titel([]), entfernteStreams: [weg('netflix')] } as unknown as Title
+  assert.deepEqual(verfuegbarLautPanel({ titleById: new Map([[900420, nurFrueher]]), releasesByTitle: new Map() }, HEUTE, JETZT)(900420, 0), { folgen: 0, wo: [], film: false, imStream: true }, 'früher im Stream: keine Folge')
+  const stapel = (tag: string) => [{ ...releases(tag)[0]!, releaseType: 'batch', schedule: { firstEpisodeDate: tag, firstEpisodeNumber: 1, episodeCount: 7, rhythm: 'once', time: '18:00' } }] as unknown as Release[]
+  const mitStapel = (bereiche?: [number, number, boolean][]) =>
+    verfuegbarLautPanel({ titleById: new Map([[900420, titel([weg('netflix', bereiche)])]]), releasesByTitle: new Map([[900420, stapel('2026-12-01')]]) }, HEUTE, JETZT)(900420, 0)?.folgen
+  assert.deepEqual([mitStapel(), mitStapel([[1, 12, true]])], [7, 12], 'ohne Bereiche zählt der Stapel mit 7, mit Bereichen die 12 des Wegs')
 }
 console.log('check-verpasst-katalogtermin: ok')

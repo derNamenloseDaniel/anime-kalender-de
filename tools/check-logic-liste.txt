@@ -1420,4 +1420,5 @@ pipeline/check-termin-nur-katalog.ts
 pipeline/check-pruef-filme.ts
 pipeline/check-pruefliste-filme-lauf.ts
 tools/dringend-zuerst.test.ts
+tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts

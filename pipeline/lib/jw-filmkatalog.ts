@@ -48,18 +48,9 @@ const ZEITRAEUME: [number, number][] = [
 
 type Angebot = NonNullable<Knoten['offers']>[number]
 
-/** Kampagnen- und Partnerkennungen, die JustWatch an Apple TV (`at`, `ct`, `its…`), ZDF und Paramount+ hängt; die übrigen kennt `stripAffiliate`. */
-const KAMPAGNE = ['at', 'ct', 'itscg', 'itsct', 'at_medium', 'at_campaign', 'searchReferral']
-
-function ohneKampagne(url: string): string {
-  const u = new URL(stripAffiliate(url))
-  for (const name of KAMPAGNE) u.searchParams.delete(name)
-  return u.toString()
-}
-
 /**
  * Die Seite des Films beim Anbieter. Dienste mit eigener Plattform behalten sie, wie JustWatch sie nennt. Bei allen anderen (Kauf, Leihe, kleine
- * Abos; 28.12.2026) nur, was ein Besucher als Weg brauchen kann: digital (keine Disc-Händler), kein Kino, kein Live-Kanal (`FAST` führt auf das
+ * Abos; 28.12.2026) ohne Partnerkennung und nur, was ein Besucher als Weg brauchen kann: digital (keine Disc-Händler), kein Kino, kein Live-Kanal (`FAST` führt auf das
  * TV-Programm), keine Suche und keine Fassung, deren Tonspuren JustWatch ohne Deutsch aufzählt. Fehlt die Angabe, bleibt die Adresse.
  */
 function adresseVon(o: Angebot, anbieter: string): string | undefined {
@@ -67,7 +58,7 @@ function adresseVon(o: Angebot, anbieter: string): string | undefined {
   if (!url || plattformVon(anbieter)) return url ?? undefined
   if (o.monetizationType === 'CINEMA' || o.monetizationType === 'FAST' || PHYSISCHE_SHOPS.test(anbieter) || istAmazonMxPlayer(anbieter)) return undefined
   if (o.audioLanguages?.length && !o.audioLanguages.includes('de')) return undefined
-  return URL.canParse(url) && !istSuchadresse(url) ? ohneKampagne(url) : undefined
+  return URL.canParse(url) && !istSuchadresse(url) ? stripAffiliate(url) : undefined
 }
 
 /** Je Anbieter und Art eine Zeile; deutsch, wenn irgendeine Auflösung deutschen Ton meldet. */

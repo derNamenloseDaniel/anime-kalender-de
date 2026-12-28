@@ -16,9 +16,7 @@ export function meldeHandwege(istTot: (url: string) => boolean): void {
   const wege = ladeHandwege()
   if (!wege.length) return
   const titel = new Map([...readJson<Title[]>(`${OUT}/titles.json`, []), ...readJson<Title[]>(`${OUT}/cartoons.json`, [])].map((t) => [t.id, t]))
-  /* Die große Datei nur, wenn ein Titel fehlt. */
-  const fehlt = wege.some((w) => !titel.has(w.id))
-  const hinterToggle = new Set(fehlt ? readJson<{ id: number }[]>(`${OUT}/ohne-synchro.json`, []).map((t) => t.id) : [])
+  const hinterToggle = new Set(readJson<{ id: number }[]>(`${OUT}/ohne-synchro.json`, []).map((t) => t.id))
   const ohne = handwegeOhneWirkung(wege, { titel, hinterToggle, nein: neinHandbelege(ladeHandbelege()), istTot })
   const gruende = [...new Set(ohne.flatMap((o) => o.grund ?? []))]
   const jeGrund = gruende.map((grund) => {

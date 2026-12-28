@@ -24,6 +24,7 @@ const B = 19_900_002
 const C = 19_900_003
 const D = 19_900_004
 const EIGEN = 5_900_001
+const BASIS = 10_000_000
 const ANILIST = 900_001
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`
 const nf = (id: number) => `https://www.netflix.com/title/${id}`
@@ -109,6 +110,7 @@ try {
       titel(B, [weg('netflix', nf(902)), weg('netflix', nf(777))]),
       titel(C, [weg('netflix', nf(903)), weg('disneyplus', 'https://www.disneyplus.com/de-de/series/probe/c3')]),
       titel(D, [weg('netflix', nf(902)), weg('youtube', yt('handwegaaa1'), { dub: true })]),
+      titel(BASIS, [weg('netflix', nf(6))]),
       titel(EIGEN, [weg('crunchyroll', cr('GEIGEN')), weg('netflix', nf(5))]),
       titel(ANILIST, [weg('netflix', nf(1)), weg('crunchyroll', cr('GANILIST'))]),
     ])
@@ -139,6 +141,7 @@ try {
   erwarte('verweise-von-hand: der eingetragene Netflix-Weg bleibt ohne Tonurteil, die andere Adresse fällt', wege(B), [['netflix', nf(902), 'handbeleg', undefined]])
   erwarte('Nein-Handbeleg nimmt nur die verneinte Adresse', wege(C), [['disneyplus', 'https://www.disneyplus.com/de-de/series/probe/c3', 'handbeleg', undefined]])
   erwarte('die Einträge anderer Titel tragen nichts', wege(D), [])
+  erwarte('die unterste Kennung des aniSearch-Raums wird begrenzt', wege(BASIS), [])
   erwarte('ein eigener Titel behält seinen Handweg', wege(EIGEN), [['crunchyroll', cr('GEIGEN'), 'handbeleg', undefined]])
   erwarte('AniList-Titel: unberührt, ohne Herkunft', wege(ANILIST), [['netflix', nf(1), undefined, undefined], ['crunchyroll', cr('GANILIST'), undefined, undefined]])
 
@@ -183,16 +186,19 @@ try {
     { id: C, streams: [['netflix', nf(903)]] },
     { id: D, links: ['https://shop.example.org/tot', 'https://shop.example.org/tot2'] },
     { id: 900_007, streams: [['netflix', nf(907)]] },
+    { id: 900_006, streams: [['netflix', nf(906)]] },
     { id: -23, links: ['https://shop.example.org/cartoon'] },
   ])
   verweise([{ anilistId: 900_008, platform: 'netflix', url: nf(908) }])
+  const ohneDateien = zeilenVon(() => meldeHandwege(() => false))
+  erwarte('ohne gebaute Dateien bricht nichts ab: kein Eintrag steht am Titel', ohneDateien[0]?.startsWith('[pipeline] Handwege: 0 von 9 Einträgen stehen am Titel'), true)
   bestand('titles.json', [{ id: A, streams: [weg('youtube', yt('handwegaaa1'))] }, { id: B, streams: [] }, { id: C, streams: [] }, { id: D, streams: [] }])
   bestand('cartoons.json', [{ id: -23, streams: [], watchLinks: [{ name: 'Probeshop', url: 'https://shop.example.org/cartoon', kind: 'buy' }] }])
-  bestand('ohne-synchro.json', [{ id: 900_007 }])
+  bestand('ohne-synchro.json', [{ id: 900_006 }, { id: 900_007 }])
   const istTot = (url: string) => url.startsWith('https://shop.example.org/tot')
   const zeilen = zeilenVon(() => meldeHandwege(istTot))
   erwarte('Zählung und Gründe mit Kennung, WARNUNG nur für die zwei ohne Grund', zeilen, [
-    `[pipeline] Handwege: 2 von 8 Einträgen stehen am Titel; ohne Wirkung mit Grund: Nein-Handbeleg 1 (${C}); Seite tot oder gesperrt 2 (${D}); Titel ohne Synchro 1 (900007)`,
+    `[pipeline] Handwege: 2 von 9 Einträgen stehen am Titel; ohne Wirkung mit Grund: Nein-Handbeleg 1 (${C}); Seite tot oder gesperrt 2 (${D}); Titel ohne Synchro 2 (900007, 900006)`,
     `[pipeline] ⚠  WARNUNG: Handwege ohne Wirkung: 2 ohne bekannten Grund — ${B} netflix ${nf(902)} (watch-links.yaml); 900008 netflix ${nf(908)} (verweise-von-hand.yaml)`,
   ])
   watchLinks([{ id: A, streams: [['youtube', yt('handwegaaa1')]] }])

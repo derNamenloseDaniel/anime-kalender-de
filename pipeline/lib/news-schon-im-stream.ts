@@ -6,6 +6,7 @@
  */
 import type { NewsEintrag, NewsMeldung } from '../../shared/news-typen.ts'
 import { PLATFORMS, type PlatformId, type Release } from '../../shared/types.ts'
+import { addDays } from '../../shared/time.ts'
 import { nurAngekuendigt, type NewsHistorie } from './news.ts'
 
 /** Beim ersten Bau eingetragen: Der Anbieter führte die Synchro schon, der Tag ist unbekannt. */
@@ -27,7 +28,7 @@ const liefVor = (r: Release, m: NewsMeldung, tag: string): boolean =>
 
 /**
  * Lief der Titel vor der angekündigten Meldung schon auf Deutsch im Stream? Ein Anbieter, den erst die Ankündigung selbst ins Gedächtnis brachte
- * (alle seine Termine liegen nach dem Tag der Meldung: Trinity Blood und Peter Pan, Aniverse-Vorschau vom 21.11.2026), zählt nicht.
+ * (kein Termin dort liegt vor dem Tag der Meldung: Trinity Blood und Peter Pan, Aniverse-Vorschau vom 21.11.2026), zählt nicht.
  */
 export function schonImStream(historie: Gedaechtnis, releases: readonly Release[]): (e: Pick<NewsEintrag, 'am' | 'titelId'>, m: NewsMeldung) => boolean {
   const jeTitel = nachTitel(releases)
@@ -38,7 +39,7 @@ export function schonImStream(historie: Gedaechtnis, releases: readonly Release[
     if (termine.some((r) => liefVor(r, m, m.datum ?? e.am))) return true
     return STREAMS.some((p) => {
       const seit = historie.anbieter?.[`${id}:${p}`]
-      return seit !== undefined && seit < e.am && (seit === ALTBESTAND || !nurAngekuendigt(termine, id, p, e.am))
+      return seit !== undefined && seit < e.am && (seit === ALTBESTAND || !nurAngekuendigt(termine, id, p, addDays(e.am.slice(0, 10), -1)))
     })
   }
 }

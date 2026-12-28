@@ -28,13 +28,19 @@ export const nachfolgerVon = (alt: TerminVerlauf, spaetere: readonly Stand[]): S
   alt.art === 'takt' ? undefined : spaetere.find((k) => k.art === alt.art && !gleicherTag(k, alt))
 
 /**
- * Legt eine abgelöste Fassung ab, mit dem Tag, an dem sie fehlte. Kam derselbe Stand wieder und verschwand erneut, rückt er ans Ende, statt
- * doppelt dazustehen (Yaiba, 01.01.2027 bei Netflix: die Meldung löste sich selbst ab).
+ * Die abgelösten Fassungen eines Termins, jede einmal (28.12.2026, Yaiba: Derselbe Stand verschwand, kam wieder und verschwand erneut, die Meldung
+ * löste sich selbst ab). Es zählt der letzte Platz in der Folge; Tag und Quelle der Meldung bleiben die ersten.
  */
-export const legeAb = (kette: readonly TerminVerlauf[] | undefined, alt: TerminVerlauf, heute: string): TerminVerlauf[] => [
-  ...(kette ?? []).filter((v) => !gleicheAussage(v, alt)),
-  { ...alt, wegAm: heute },
-]
+export function ohneDoppelte(kette: readonly TerminVerlauf[]): TerminVerlauf[] {
+  const jeAussage = new Map<string, TerminVerlauf>()
+  for (const v of kette) {
+    const aussage = `${v.art}|${tag(v.datum)}|${v.titelId}`
+    const erste = jeAussage.get(aussage)
+    jeAussage.delete(aussage)
+    jeAussage.set(aussage, erste ? { ...erste, ...(v.wegAm ? { wegAm: v.wegAm } : {}) } : v)
+  }
+  return [...jeAussage.values()]
+}
 
 /**
  * Stand die Sendung an ihrem Tag noch im Programm, lief sie: Das TV-Programm führt nur kommende Sendungen, der Termin fällt danach von selbst

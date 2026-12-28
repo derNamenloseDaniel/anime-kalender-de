@@ -15,14 +15,13 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fetchJson, log, readJson, ROOT, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
+import { kitsuKandidaten, type KitsuEintrag as Eintrag } from './lib/kitsu-folgen-auswahl.ts'
 import type { Title } from '../shared/types.ts'
 
 const BASIS = 'https://kitsu.io/api/edge'
 const KOPF = { accept: 'application/vnd.api+json', 'user-agent': 'anime-kalender-de/1.0 (nichtkommerziell; kontakt@anime-kalender.de)' }
 const LIMIT = Number(process.argv[process.argv.indexOf('--limit') + 1]) || Infinity
 const ALLE = process.argv.includes('--alle')
-
-type Eintrag = { k: number | null; f: [number, string, number][] }
 
 /** Hat die Folgenliste Lücken (Titel oder Minuten)? Ohne Datei gilt sie als Lücke. */
 function hatLuecke(id: number): boolean {
@@ -51,9 +50,7 @@ async function main(): Promise<void> {
   const titel = readJson<Title[] | { titles?: Title[] }>('public/data/titles.json', [])
   const liste = Array.isArray(titel) ? titel : (titel.titles ?? [])
   const bestand = readJson<Record<string, Eintrag>>('data/kitsu-folgen.json', {})
-  const kandidaten = liste.filter(
-    (t) => (t.episodes ?? 0) >= 2 && (t.episodes ?? 0) <= 200 && t.malId && hatLuecke(t.id) && (ALLE || !(String(t.id) in bestand)),
-  )
+  const kandidaten = kitsuKandidaten(liste, bestand, hatLuecke, ALLE)
   const offen = kandidaten.slice(0, LIMIT)
   log(`Kitsu-Folgen: ${offen.length} Titel abzufragen (${Object.keys(bestand).length} schon bekannt)`)
   let gefunden = 0

@@ -19,7 +19,6 @@ import { discKopf } from './antwort-disc-kopf.ts'
 import { streamAbDiscDeutsch } from './antwort-stream-disc.ts'
 import { zaehlSpanne } from './antwort-davor.ts'
 import { KINO_LAND, kinoDatum } from './kino.tsx'
-import { genannteAnbieter } from './jw-genannt.ts'
 import { formatDate } from '@shared/time.ts'
 import { ankuendigungOffen, ankuendigungOffenZeile, titelSynchroAngekuendigt, synchroOhneTagZeile } from '@shared/ankuendigung.ts'
 import type { SynchroAnkuendigung } from '@shared/ankuendigung-typ.ts'
@@ -408,8 +407,7 @@ function kopfFilm({ antwort, T, deSeitNeben, title }: Omit<KopfEingabe, 'antwort
   /* Bei westlichen Filmen ist „noch keine deutsche Fassung“ eine Behauptung, die niemand geprüft hat: wie bei den Serien. */
   if (title.westlich && !antwort.hatSynchro) {
     haupt = T(title.dubHinweis ? 'antwort.westlichJw' : 'antwort.synchroOffen')
-    const wo = genannteAnbieter(title)
-    if (title.dubHinweis) neben = wo ? T('antwort.filmJwNeben', { anbieter: wo }) : streamOffen
+    if (title.dubHinweis) neben = T('antwort.filmJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
   }
   /* Ohne Synchro, aber vom Verlag mit Zeitraum angekündigt (Girls & Panzer das Finale 5): dieselbe Antwort wie bei Serien. */
   const ohneTag = antwort.hatSynchro ? undefined : ohneTagVon(title)
@@ -499,9 +497,8 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
   const ohneTag = ohneTagVon(title)
   /* Offene Fassung (Daniel, 06.12.2026): Anbieter, Start und „deutsche Fassung noch offen“ (auch wo der Kalendertermin „Synchro offen“ sagt) bzw. „erwartet“; die Quelle steht als Link unter der Zeile (`OffeneAnkuendigungQuelle`), nicht als Hinweis. */
   const offen = ankuendigungOffen(title, antwort.art)
-  const wo = premiere ? '' : genannteAnbieter(title)
-  neben = wo
-    ? T(title.format === 'MOVIE' ? 'antwort.filmJwNeben' : 'antwort.westlichJwNeben', { anbieter: wo })
+  neben = title.dubHinweis && !premiere
+    ? T(title.format === 'MOVIE' ? 'antwort.filmJwNeben' : 'antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
     : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases) : deSeitZeile(title, T, !premiere)
   nebenTitel = ohneTag
     ? ohneTagQuelle(ohneTag, T)

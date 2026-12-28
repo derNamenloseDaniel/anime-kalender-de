@@ -357,7 +357,7 @@ export interface Title {
    * Cartoons: JustWatch nennt für die Serie einen Flatrate-Weg mit deutscher Tonspur (09.10.2026).
    * Gilt für die ganze Serie, nicht für einzelne Folgen — darum nie `StreamLink.dub`.
    */
-  dubHinweis?: { quelle: 'justwatch'; anbieter: string[] }
+  dubHinweis?: { quelle: 'justwatch'; anbieter: string[]; /** Filme: je Anbieter die Angebotsarten (`a` Abo, `f` kostenlos, `k` Kauf, `l` Leihe). Serien ohne: JustWatch-Abo. */ arten?: string[] }
   /**
    * **Der deutsche Trailer, wo es einen gibt.**
    *

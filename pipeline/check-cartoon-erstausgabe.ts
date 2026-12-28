@@ -53,7 +53,7 @@ const kopf = (t: Title) => antwortKopf({ antwort: { art: 'ohne' }, title: t, rel
 const mitHinweis = { ...c, deErstausgabe: { von: '1999-09-05', publisher: 'RTL', synchro: true }, dubHinweis: { quelle: 'justwatch', anbieter: ['Netflix'] } } as Title
 const k = kopf(mitHinweis)
 erwarte('Kasten nennt die Premiere, Sender und Tag, ungedämpft', k.haupt === 'antwort.westlichPremiere' && k.neben === 'antwort.deSeitPublisher' && k.gedaempft === false, JSON.stringify(k))
-const ohne = kopf({ ...d, dubHinweis: mitHinweis.dubHinweis, streams: mitWeg.streams } as Title)
+const ohne = kopf({ ...d, dubHinweis: mitHinweis.dubHinweis } as Title)
 erwarte('ohne Beleg bleibt „laut JustWatch“, gedämpft', ohne.haupt === 'antwort.westlichJw' && ohne.neben === 'antwort.westlichJwNeben' && ohne.gedaempft === true, JSON.stringify(ohne))
 
 erwarte('Beleg ohne Quellenart nennt nicht aniSearch', k.nebenTitel === undefined, String(k.nebenTitel))

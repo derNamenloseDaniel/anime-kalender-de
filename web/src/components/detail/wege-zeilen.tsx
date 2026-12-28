@@ -32,6 +32,7 @@ import { ausgabenOhneDeSichtbar, kanalTerminQuelle } from './chips-regeln.ts'
 import { kuenftigerTeil, terminZumMerken, termineDesWegs } from './weg-termine.ts'
 import { NAECHSTER_TEIL } from './stream-pillen.ts'
 import { abBlasenAngabe } from './seit-datum.ts'
+import { jwPillen } from './jw-ohne-adresse.tsx'
 
 /** Eine Zeile je Termin (`jetzt`: die Uhr des Panels, „2026-12-01T19:00“): Sender oder Anbieter, Datum, Folge; ein Prime-Kanal-Termin mit deutschem Anbieter-Weg trägt dessen Folgen und „Deutsch“. */
 export function terminPillen(rs: Release[], title: Title, releases: Release[], today: string, folgenAngabeFuer: FolgenAngabeFuer, jetzt: string = jetztBerlin()) {
@@ -105,6 +106,8 @@ export function streamZeilen({ sortiertNachZugang, title, t, today, folgenAngabe
        Prime Video". Es steht bei den Streams, weil man es ansieht
        und nicht kauft. */
     .concat(streamWegPillen({ sortiertNachZugang, title, t, folgenAngabeFuer }))
+    /* Im Kopf genannt, aber ohne Adresse (N205). */
+    .concat(jwPillen(title, t))
     .concat(
       terminPillen(streamReleases, title, releases, today, folgenAngabeFuer, jetzt),
     ).concat(tvVorbeiPillen(tvVorbei, anzeigeName(title), today, t('detail.tvNurVorbei')))

@@ -24,6 +24,6 @@ Auftrag: „finde weitere titel die bei uns fehlen und füg alle hinzu“. Kein 
 - Alter Film in einer Meldung: nur der genaue Name zählt (`alterFilm` in `lib/meldungen.ts`).
 - Invariante DD-62 (`tools/daten-detektiv/regeln-filme.ts`).
 - Offen: Anbieter ohne eigene Plattform (Apple TV, Amazon Video, MagentaTV) fehlen, weil der Sammler deren Adressen nicht speichert.
-- Kopfzeile (28.12.2026, N205): nennt nur Anbieter, die darunter mit Link stehen (`web/src/components/detail/jw-genannt.ts`), sonst blieben bei 1112 von 1268 Filmen Namen ohne Weg.
+- Liste (28.12.2026, N205): Anbieter aus dem Kopfsatz ohne Adresse stehen mit Name und Angebotsart darunter, ohne Link, ohne „Link folgt“, ohne Sprach-Schild (`jw-ohne-adresse.tsx`, `dubHinweis.arten`); die Kopfzeile wird nicht gekürzt.
 - YouTube-Wege ohne Adresse (847, TMDB, JustWatch ohne Angebot) zeigen „Link folgt“; ob sie bleiben, ist offen.
 - Cartoons: Folgenzahl nie unter den gemessenen deutschen Folgen (`hebeFolgenzahlAufGemessene`, Prüfung in `check-cartoon-staffeln-bestand.ts`).

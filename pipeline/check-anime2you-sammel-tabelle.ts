@@ -97,6 +97,8 @@ try {
   const kurz = (v?: Verschiebung[]) => (v ?? []).map((x) => `${x.alt}>${x.neu}`).join()
   pruefe('Lauf: Artikel 9100001 trägt seine zwei Zeilen', kurz(von(9100001)) === '2026-12-11>2026-12-18,2026-12-18>2027-01-15', von(9100001))
   pruefe('Lauf: Artikel 9100002 trägt seine zwei Zeilen', kurz(von(9100002)) === '2026-11-20>2026-12-11,2027-02-05>2027-03-05', von(9100002))
+  const vermerk = (nr: number) => (datei.proposals.find((p) => p.articleUrl.includes(`/${nr}/`)) as VerschiebungsStand | undefined)?.verschiebungenMitZusatz
+  pruefe('Lauf: nur gelesene Tabellen gelten als vollständig', vermerk(9100001) === true && vermerk(9100002) === true && vermerk(9100003) === undefined, [vermerk(9100001), vermerk(9100003)])
   pruefe('Lauf: Artikel 9100003 ohne Tabelle: gelesen, keine Zeilen', Array.isArray(von(9100003)) && von(9100003)!.length === 0, von(9100003))
   pruefe('Lauf: Artikel 9100004 ohne Tabelle: gelesen, keine Zeilen', Array.isArray(von(9100004)) && von(9100004)!.length === 0, von(9100004))
 } finally {

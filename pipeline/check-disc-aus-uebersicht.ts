@@ -6,7 +6,7 @@
 import type { Release, Title } from '../shared/types.ts'
 import { ausgabeText, discsAusUebersicht, uebersichtZeile, type ZeilenArtikel } from './lib/disc-aus-uebersicht.ts'
 import { ausgabeAus, vergleicheAusgabe, werkName } from './lib/disc-ausgabe-vergleich.ts'
-import { mitZusatz } from './lib/disc-zeilen-zusatz.ts'
+import { mitTabelle, mitZusatz } from './lib/disc-zeilen-zusatz.ts'
 import { leseDiscUebersicht, type DiscZeile } from './lib/disc-uebersicht.ts'
 import type { Verschiebung } from './lib/disc-verschiebungen.ts'
 
@@ -136,6 +136,27 @@ const artikel = `<article><h3>AniMoon Publishing:</h3><table>${tr('A – Vol. 1'
 const roh = ['A', 'B', 'C', 'D', 'E'].map((n) => ({ titel: `${n} – Vol. 1 (Limited Edition)`, alt: '2027-01-15', neu: '2027-01-29' }))
 gleich('Tabelle: jede Zeile mit eigener Seite und Verlag ihrer Überschrift; zwei Seiten zu einem Namen ergeben keine', mitZusatz(roh, artikel).map((z) => [z.titel[0], z.kauf, z.verlag]), [['A', `${SHOP}a`, 'AniMoon Publishing'], ['B', `${SHOP}b`, 'AniMoon Publishing'], ['C', undefined, 'AniMoon Publishing'], ['D', undefined, 'KSM Anime'], ['E', undefined, undefined]])
 gleich('Tabelle ohne Überschrift: der eine Verlag des Vorspanns', mitZusatz(roh.slice(0, 1), `<article><p>Der Publisher KSM Anime verschiebt zwei Termine.</p><table>${tr('A – Vol. 1', `${SHOP}a`)}</table></article>`).map((z) => z.verlag), ['KSM Anime'])
+
+type Stand = Parameters<typeof mitTabelle>[0]
+const stand: Stand = { articleTitle: 'Zwei Termine verschoben', publishedAt: '2026-12-19' }
+const LEER = '<article><p>Folgt.</p></article>'
+function geholt(vorher: Partial<Stand>, seite: string): Stand {
+  const [l, warnung] = [console.log, console.warn]
+  console.log = console.warn = () => undefined
+  try {
+    return mitTabelle<Stand>({ ...stand, ...vorher }, seite, HEUTE)
+  } finally {
+    console.log = l
+    console.warn = warnung
+  }
+}
+const voll = geholt({}, `<p>x</p>${artikel}`)
+gleich('geholte Tabelle: Zeilen mit Seite und Verlag', voll.verschiebungen, mitZusatz(roh.flatMap((z) => (z.titel[0] === 'E' ? [] : z.titel[0] === 'C' ? [z, z] : [z])), artikel))
+gleich('… die erste Zeile im Wortlaut', voll.verschiebungen?.[0], { ...roh[0], kauf: `${SHOP}a`, verlag: 'AniMoon Publishing' })
+gleich('… als nachgelesen vermerkt, kein Versuch gezählt', [voll.verschiebungenMitZusatz, voll.verschiebungenVersuche], [true, undefined])
+const versuche = [geholt({}, LEER), geholt({ verschiebungen: [], verschiebungenVersuche: 2 }, LEER)]
+gleich('Seite ohne Tabelle: der Versuch zählt', versuche.map((x) => [x.verschiebungen, x.verschiebungenVersuche, x.verschiebungenGelesen]), [[[], 1, HEUTE], [[], 3, HEUTE]])
+gleich('Nachlesen ohne Tabelle: die gespeicherten Zeilen bleiben', geholt({ verschiebungen: roh.slice(0, 1) }, LEER), { ...stand, verschiebungen: roh.slice(0, 1), verschiebungenMitZusatz: true })
 
 console.log(`Disc-Termine aus Übersicht und Tabelle: ${fehler ? 'FEHLER' : 'alle Zusicherungen erfüllt'}`)
 if (fehler) process.exit(1)

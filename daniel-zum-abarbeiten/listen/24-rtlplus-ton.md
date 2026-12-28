@@ -2,7 +2,7 @@
 
 Je Zeile die Seite öffnen und den Ton melden. Die Liste erzeugt `tools/rtlplus-ton-liste.mjs`.
 
-Nicht aufgeführt: 43 weitere RTL+-Wege mit „deutsch“ (Festlegung „RTL+ ist rein deutschsprachig“ oder anderer Beleg).
+Nicht aufgeführt: 45 weitere RTL+-Wege mit „deutsch“ (Festlegung „RTL+ ist rein deutschsprachig“ oder anderer Beleg).
 
 ## RTL+ (7)
 

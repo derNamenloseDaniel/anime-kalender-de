@@ -4,6 +4,9 @@
  * ganzen Datensatz zu sperren. Zeilen-Prüfungen drucken je betroffenem Titel eine Marke (`pipeline/lib/quarantaene.ts`, `melde`);
  * `tools/commit-data.sh` sammelt sie hier, baut ohne diese Titel neu (`BAU_QUARANTAENE`) und prüft erneut. Committet wird nur bei Grün.
  *
+ * **Beleg statt Titel** (27.12.2026): Trägt eine Marke `beleg` (Seitenkennung), fällt nur dieser Handbeleg aus dem Neubau
+ * (`pipeline/lib/beleg-sperre.ts`), der Titel bleibt mit seinen übrigen Wegen. Eigene Grenze `BELEG_OBERGRENZE`, auch für Cartoons.
+ *
  * Gesperrt bleibt wie bisher, wenn die Fehler keine neue Kennung tragen (Struktur, `check:logic`, Prüfung ohne Marke), wenn eine
  * Kennung kein Anime ist (Cartoons haben negative Kennungen und eine eigene Datei) oder mehr als `OBERGRENZE` Titel betroffen wären.
  *
@@ -26,6 +29,11 @@ export const MARKE = 'QUARANTAENE '
 export const WAHL = 'QUARANTAENE-WAHL '
 /** Mehr betroffene Titel sind eher ein Fehler im Bau als in den Daten einzelner Titel. */
 export const OBERGRENZE = 3
+/** Dasselbe für einzelne Handbelege: Eine neu gemessene Sammelseite kann mehrere alte Belege treffen. */
+export const BELEG_OBERGRENZE = 10
+
+/** Je Titel ein Eintrag, je Titel und Seite ein Beleg-Eintrag. */
+const schluessel = (e) => `${e.titleId}@${e.beleg ?? ''}`
 
 /** Die Zeile, die eine Prüfung je betroffenem Titel druckt; `kennzeichen` (`tools/quarantaene-kennzeichen.mjs`) braucht nur, wer Quell-Einträge zuordnet. */
 export function markenZeile(titleId, pruefung, grund, kennzeichen) {
@@ -40,7 +48,7 @@ export function liesMarken(text, vorsatz = MARKE) {
     if (!rest.startsWith(vorsatz)) continue
     try {
       const m = JSON.parse(rest.slice(vorsatz.length))
-      if (Number.isInteger(m.titleId)) marken.push({ titleId: m.titleId, pruefung: String(m.pruefung), grund: String(m.grund), ...(m.adressen ? { adressen: m.adressen, namen: m.namen ?? [] } : {}), ...(m.seite ? { seite: m.seite } : {}) })
+      if (Number.isInteger(m.titleId)) marken.push({ titleId: m.titleId, pruefung: String(m.pruefung), grund: String(m.grund), ...(m.adressen ? { adressen: m.adressen, namen: m.namen ?? [] } : {}), ...(m.seite ? { seite: m.seite } : {}), ...(typeof m.beleg === 'string' ? { beleg: m.beleg } : {}) })
     } catch {
       continue
     }
@@ -54,11 +62,14 @@ export function liesMarken(text, vorsatz = MARKE) {
  */
 export function entscheide(alt, marken, { cartoons = false } = {}) {
   const liste = [...alt]
-  for (const m of marken) if (!liste.some((e) => e.titleId === m.titleId)) liste.push(m)
+  for (const m of marken) if (!liste.some((e) => schluessel(e) === schluessel(m))) liste.push(m)
   if (liste.length === alt.length) return { sperre: 'die Fehler tragen keine neue Titel-Kennung' }
-  const keinAnime = liste.filter((e) => (cartoons ? e.titleId === 0 : e.titleId <= 0)).map((e) => e.titleId)
+  const titel = liste.filter((e) => !e.beleg)
+  const keinAnime = titel.filter((e) => (cartoons ? e.titleId === 0 : e.titleId <= 0)).map((e) => e.titleId)
   if (keinAnime.length) return { sperre: `zurückgestellt werden nur Anime-Titel, nicht ${keinAnime.join(', ')}` }
-  if (liste.length > OBERGRENZE) return { sperre: `${liste.length} Titel betroffen, zurückgestellt werden höchstens ${OBERGRENZE}` }
+  if (titel.length > OBERGRENZE) return { sperre: `${titel.length} Titel betroffen, zurückgestellt werden höchstens ${OBERGRENZE}` }
+  const belege = liste.length - titel.length
+  if (belege > BELEG_OBERGRENZE) return { sperre: `${belege} Handbelege betroffen, ausgesetzt werden höchstens ${BELEG_OBERGRENZE}` }
   return { liste }
 }
 
@@ -72,9 +83,14 @@ export function schuldigeTitel(marken, zurueckgestellt) {
   return liste.sort((a, b) => a.titleId - b.titleId)
 }
 
-/** Kurztext für die Statusanzeige: Kennung und Prüfung je Titel. */
+/** Kurztext für die Statusanzeige: Kennung und Prüfung je Titel, bei Belegen auch die Seite. */
 export function warnText(liste) {
-  return `${liste.length} Titel zurückgestellt: ${liste.map((e) => `${e.titleId} (${e.pruefung})`).join(', ')}`
+  const titel = liste.filter((e) => !e.beleg).map((e) => `${e.titleId} (${e.pruefung})`)
+  const belege = liste.filter((e) => e.beleg).map((e) => `${e.titleId} an ${e.beleg} (${e.pruefung})`)
+  return [
+    ...(titel.length ? [`${titel.length} Titel zurückgestellt: ${titel.join(', ')}`] : []),
+    ...(belege.length ? [`${belege.length} Handbeleg(e) nicht verwendet: ${belege.join(', ')}`] : []),
+  ].join(' · ')
 }
 
 /** Fehlt die Datei, ist nichts zurückgestellt (erster Prüflauf, Bau ohne Quarantäne). */
@@ -89,7 +105,8 @@ export function main(args, env = process.env) {
     return 0
   }
   if (befehl === 'text' && a) {
-    const liste = liesListe(a).quarantaene ?? []
+    const meta = liesListe(a)
+    const liste = [...(meta.quarantaene ?? []), ...(meta.belegeZurueckgestellt ?? [])]
     if (!liste.length) return 1
     console.log(warnText(liste))
     return 0

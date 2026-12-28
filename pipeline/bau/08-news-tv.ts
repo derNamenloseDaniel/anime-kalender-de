@@ -9,7 +9,7 @@ import { verschiebungsArtikelVonHand, mitHandartikeln } from '../lib/disc-versch
 import { discIndexLaden } from '../lib/disc-ean.ts'
 import { discAufGeschwisterUmhaengen } from '../lib/disc-geschwister.ts'
 import type { DiscAusgabe } from '../lib/disc-termin.ts'
-import { aniSearchDatumAnwenden, veroeffentlichungstage } from '../lib/disc-anisearch-datum.ts'
+import { aniSearchDatumAnwenden, veroeffentlichungstage, verschiebungstage } from '../lib/disc-anisearch-datum.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { meldungenFuerBau } from '../lib/deutsch-termin-offen.ts'
 import { schreibeUnzugeordnet, staffelUnklarMelden } from '../lib/sammel-unzugeordnet.ts'
@@ -34,6 +34,7 @@ import type { AdnData } from '../lib/adn.ts'
 import { quellenHistorieLaden, quellenPflegen } from './nebendateien.ts'
 import { type Title, type Release } from '../../shared/types.ts'
 import { juengereMeldungImBau } from '../lib/disc-juengere-meldung.ts'
+import { discSchaetzungBestaetigen } from '../lib/disc-schaetzung-bestaetigt.ts'
 import { claudeDiscDoppelteEntfernen, discsAbschliessen, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
 import { stelleGeschaetzteDoppelstartsEin } from './doppelter-start.ts'
 import { mitGuideSendungen, programmSendungen } from './tv-guides.ts'
@@ -76,11 +77,13 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   schreibeNurOriginalton(nurOmu)
   const umgehaengt = discAufGeschwisterUmhaengen(releases, titles, discIndexLaden().ausgaben as Record<string, DiscAusgabe[]>)
   if (umgehaengt.length) log(`${umgehaengt.length} Disc-Termine an die Staffel umgehängt, deren Ausgabe sie führt: ${umgehaengt.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
-  const verschoben = verschiebungenAnwenden(releases, mitHandartikeln(rohVorschlaege.proposals ?? [], verschiebungsArtikelVonHand()), todayIso(), titles, discIndexLaden())
+  const verschiebungsArtikel = mitHandartikeln(rohVorschlaege.proposals ?? [], verschiebungsArtikelVonHand())
+  const verschoben = verschiebungenAnwenden(releases, verschiebungsArtikel, todayIso(), titles, discIndexLaden())
   if (verschoben.length) log(`${verschoben.length} Disc-Termine laut Anime2You verschoben: ${verschoben.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
-  const neuerBeiAniSearch = aniSearchDatumAnwenden(releases, discIndexLaden(), veroeffentlichungstage(rohVorschlaege.proposals ?? []), todayIso(), quellenHistorieLaden())
+  const neuerBeiAniSearch = aniSearchDatumAnwenden(releases, discIndexLaden(), veroeffentlichungstage(rohVorschlaege.proposals ?? []), todayIso(), quellenHistorieLaden(), verschiebungstage(verschiebungsArtikel))
   if (neuerBeiAniSearch.length) log(`${neuerBeiAniSearch.length} Disc-Termine laut aniSearch (später gelesen als die Anime2You-Meldung): ${neuerBeiAniSearch.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   juengereMeldungImBau(releases, rohVorschlaege.proposals ?? [])
+  discSchaetzungBestaetigen(releases, rohVorschlaege.proposals ?? [], todayIso())
   const claudeDoppelt = claudeDiscDoppelteEntfernen(releases)
   if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
   schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles, undefined, undefined, claudeDoppelt), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])

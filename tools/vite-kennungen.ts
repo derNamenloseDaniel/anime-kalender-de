@@ -9,9 +9,11 @@ import { extname, join, normalize } from 'node:path'
 import type { Plugin } from 'vite'
 import { uebersetzeVerzeichnis } from '../pipeline/lib/ausgabe-kennung.ts'
 import { ergaenzeFeeds } from '../pipeline/lib/abo-feeds.ts'
+import { ergaenzeNaechsteWoche } from '../pipeline/lib/naechste-woche.ts'
 import { ergaenzeNewsGesicht } from '../pipeline/lib/news-gesicht.ts'
 import { ergaenzeCartoonSeiten, ergaenzeStartKoepfe } from '../pipeline/lib/start-koepfe.ts'
 import { ergaenzeWochenTeile, teilungZeile } from '../pipeline/lib/wochen-teilen.ts'
+import { NAECHSTE_WOCHE } from '../shared/wochen-teil.ts'
 
 const KENNUNGEN = 'data/kennungen.json'
 const MARKE = '.eigene-kennungen'
@@ -28,6 +30,8 @@ export function uebersetzteKopie(wurzel = process.cwd()): string {
   ergaenzeCartoonSeiten(kopie)
   const teilung = ergaenzeWochenTeile(kopie)
   if (teilung) console.log(teilungZeile(teilung))
+  const naechste = ergaenzeNaechsteWoche(kopie)
+  if (naechste) console.log(teilungZeile(naechste, NAECHSTE_WOCHE))
   return kopie
 }
 
@@ -51,6 +55,7 @@ export function eigeneKennungen(kopie: string): Plugin {
       ergaenzeStartKoepfe(ziel)
       ergaenzeCartoonSeiten(ziel)
       ergaenzeWochenTeile(ziel)
+      ergaenzeNaechsteWoche(ziel)
       writeFileSync(join(ziel, MARKE), '')
     },
   }

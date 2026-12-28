@@ -1,8 +1,8 @@
 import { startTransition, useEffect, useState } from 'react'
-import { WOCHE_REST, fuegeWoche, type WochenErst, type WochenRest } from '@shared/wochen-teil.ts'
+import { fuegeWoche, type WochenErst, type WochenRest } from '@shared/wochen-teil.ts'
 import { wocheDeckt } from '@shared/wochen-datei.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
-import { loadJson, loadWochenStart, wochenStart, type WochenStart } from './data.ts'
+import { loadJson, loadWochenStart, wochenPaar, wochenStart, type WochenStart } from './data.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { activeFilterCount } from './filters.ts'
 import { kalenderFilter } from './kalender-filter.ts'
@@ -18,10 +18,11 @@ import { speicherLesen } from './speicher.ts'
  * bis dahin zeigt die Woche für diese Tage ihre Zahlen und Plätze (`TagPlatz`), nie „kein Termin“.
  */
 
-/** Startdatei und `woche-rest.json` zusammen. */
+/** Startdatei und ihr Rest zusammen. */
 export async function ganzeWoche(w: WochenStart): Promise<WochenStart> {
   if (!w.teil.erst) return w
-  return gemerkt('woche-rest', () => loadJson<WochenRest>(`${WOCHE_REST}.json`).then((r) => wochenStart(fuegeWoche(w.teil, entpackeKachel(r) as WochenRest), w.data.meta)))
+  const { rest } = wochenPaar(w.von)
+  return gemerkt(rest, () => loadJson<WochenRest>(`${rest}.json`).then((r) => wochenStart(fuegeWoche(w.teil, entpackeKachel(r) as WochenRest), w.data.meta)))
 }
 
 /**
@@ -35,7 +36,7 @@ export function erstReicht(erst: WochenErst, heute: string, filters: AppRoute['f
 
 /** Der Start der Woche für diese Adresse, mit dem Rest nur, wenn der Anfang nicht reicht. */
 export async function ladeWochenStart(route: Pick<AppRoute, 'date' | 'filters'>, heute: string): Promise<WochenStart> {
-  const w = await loadWochenStart()
+  const w = await loadWochenStart(heute)
   return w.teil.erst && wocheDeckt(w, route.date, heute) && !erstReicht(w.teil.erst, heute, route.filters) ? ganzeWoche(w) : w
 }
 

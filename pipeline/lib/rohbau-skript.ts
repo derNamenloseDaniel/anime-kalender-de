@@ -1,5 +1,5 @@
 /**
- * Stil und Skript des Rohbaus in `/datenbank/` (`datenbank-rohbau.ts`). Beide stehen nur in dieser einen Seite, nicht im Start-Bündel.
+ * Stil und Skript des Rohbaus (`ansicht-rohbau.ts`). Beide stehen nur in den Seiten mit Rohbau, nicht im Start-Bündel.
  *
  * Das Skript läuft vor dem ersten Zeichnen und entscheidet, ob der Rohbau gilt. Gilt er nicht, fällt er weg und das Bündel startet sofort. Sonst:
  * - Das Bündel startet, sobald das erste Cover gezeichnet ist, spätestens nach `BUENDEL_FRIST_MS`. Am langsamen Handy ist es dann noch unterwegs, dort wartet niemand.

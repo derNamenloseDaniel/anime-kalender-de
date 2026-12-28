@@ -1,5 +1,5 @@
 /**
- * Die ersten Karten der Datenbank im HTML (`lib/datenbank-rohbau.ts`, `lib/rohbau-skript.ts`, 28.12.2026):
+ * Die ersten Karten der Datenbank im HTML (`lib/datenbank-rohbau.ts`, gemeinsam mit den News `lib/ansicht-rohbau.ts` und `lib/rohbau-skript.ts`, 28.12.2026):
  * 1. Der Bau zeichnet mit den echten Bausteinen genau die ersten vier Karten des Tages, ohne Kennungen und Marken, an denen App und Prüfungen die echte Liste finden.
  * 2. In der Seite lädt das Start-Bündel weiter sofort, startet aber nur über das Skript.
  * 3. Das Skript läuft hier im nachgebauten Browser: wann der Rohbau gilt, wann das Bündel startet, wann er geht, und dass kein Tippen verloren geht.
@@ -13,7 +13,9 @@ import type { DatenbankKopf } from '../shared/datenbank-kopf.ts'
 import type { DataMeta } from '../shared/types.ts'
 import { HAUPT_RAHMEN } from '../web/src/lib/haupt-rahmen.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
-import { mitRohbau, rohbauHtml, rohbauMaengel, schreibeDatenbankRohbau } from './lib/datenbank-rohbau.ts'
+import { mitRohbau, schreibeRohbau } from './lib/ansicht-rohbau.ts'
+import { DATENBANK_ROHBAU, datenbankHtml } from './lib/datenbank-rohbau.ts'
+import { rohbauMaengel } from './lib/rohbauten.ts'
 import { ROHBAU_SKRIPT } from './lib/rohbau-skript.ts'
 
 const HEUTE = '2026-12-28'
@@ -53,13 +55,13 @@ const alsMorgen = async <T>(f: () => Promise<T>): Promise<T> => {
 }
 
 console.log('\nBau: die ersten Karten aus der Kopfdatei')
-const html = await rohbauHtml(kopf, meta, HEUTE)
+const html = await datenbankHtml(kopf, meta, HEUTE)
 pruefe('genau die ersten vier Karten in ihrer Reihenfolge', karten(html) === '1234', karten(html))
 pruefe('die Zahlen der ganzen Liste', html.includes('6.609 Ergebnisse') && html.includes('6.509 mit'))
-pruefe('am Folgetag des Baus dessen Karten und Zahlen', await alsMorgen(async () => { const m = await rohbauHtml(kopf, meta, MORGEN); return karten(m) === '6123' && m.includes('6.610 Ergebnisse') }))
-pruefe('danach keine', await rohbauHtml(kopf, meta, '2026-12-30') === '')
-pruefe('mit weniger als vier Titeln keine: Die zweite Reihe bliebe leer', await rohbauHtml({ ...kopf, titles: titles.slice(0, 3), morgen: undefined } as unknown as DatenbankKopf, meta, HEUTE) === '')
-pruefe('mit genau vier Titeln schon', karten(await rohbauHtml({ ...kopf, titles: titles.slice(0, 4), morgen: undefined } as unknown as DatenbankKopf, meta, HEUTE)) === '1234')
+pruefe('am Folgetag des Baus dessen Karten und Zahlen', await alsMorgen(async () => { const m = await datenbankHtml(kopf, meta, MORGEN); return karten(m) === '6123' && m.includes('6.610 Ergebnisse') }))
+pruefe('danach keine', await datenbankHtml(kopf, meta, '2026-12-30') === '')
+pruefe('mit weniger als vier Titeln keine: Die zweite Reihe bliebe leer', await datenbankHtml({ ...kopf, titles: titles.slice(0, 3), morgen: undefined } as unknown as DatenbankKopf, meta, HEUTE) === '')
+pruefe('mit genau vier Titeln schon', karten(await datenbankHtml({ ...kopf, titles: titles.slice(0, 4), morgen: undefined } as unknown as DatenbankKopf, meta, HEUTE)) === '1234')
 const bilder = [...html.matchAll(/<img[^>]*>/g)].map((m) => / src="[^"]*bild(\d)/.exec(m[0])?.[1] ?? '-').join('')
 pruefe('nur das erste Cover hat eine Quelle, die anderen warten wie in der Ansicht', bilder === '1---', bilder)
 pruefe('Kopfleiste und Werkzeugleiste des Handys sind dabei', html.includes('Alle Anbieter. Auf Deutsch.') && html.includes('Entdecken') && html.includes('fixed inset-x-0 bottom-0'))
@@ -72,7 +74,7 @@ pruefe('keine Kennungen, Adressen und Marken der echten Liste', marken === null,
 pruefe('keine zweite Hauptregion, keine Überschrift nur für Vorlesende, kein eigenes Vorladen', !/<main|<h1|<link|<script/.test(html))
 pruefe('danach ist wieder kein Browser da', typeof (globalThis as { window?: unknown }).window === 'undefined' && typeof (globalThis as { document?: unknown }).document === 'undefined')
 Object.assign(globalThis, { window: 'vorher' })
-await rohbauHtml(kopf, meta, HEUTE)
+await datenbankHtml(kopf, meta, HEUTE)
 pruefe('ein vorhandenes window bleibt', (globalThis as { window?: unknown }).window === 'vorher')
 delete (globalThis as { window?: unknown }).window
 
@@ -94,13 +96,13 @@ try {
   const datei = join(dist, 'datenbank/index.html')
   writeFileSync(join(dist, 'data', 'meta.json'), JSON.stringify(meta))
   writeFileSync(datei, SEITE)
-  pruefe('ohne Kopfdatei bleibt die Seite, wie sie war, und die Wache still', (await schreibeDatenbankRohbau(dist, HEUTE)).startsWith('keiner') && readFileSync(datei, 'utf8') === SEITE && rohbauMaengel(dist, HEUTE).length === 0)
+  pruefe('ohne Kopfdatei bleibt die Seite, wie sie war, und die Wache still', (await schreibeRohbau(DATENBANK_ROHBAU, dist, HEUTE)).startsWith('datenbank/ ohne') && readFileSync(datei, 'utf8') === SEITE && (await rohbauMaengel(dist, HEUTE)).length === 0)
   writeFileSync(join(dist, 'data', 'datenbank-kopf.json'), JSON.stringify(kopf))
-  pruefe('Wache nach dem Bau: fehlt der Rohbau, obwohl die Kopfdatei gilt, ist das ein Mangel, auch am Folgetag', rohbauMaengel(dist, HEUTE).length === 1 && rohbauMaengel(dist, MORGEN).length === 1)
-  pruefe('gilt sie nicht mehr, nicht', rohbauMaengel(dist, '2026-12-30').length === 0)
-  pruefe('dann schreibt der Bau auch keinen', (await schreibeDatenbankRohbau(dist, '2026-12-30')).startsWith('keiner') && readFileSync(datei, 'utf8') === SEITE)
-  const meldung = await schreibeDatenbankRohbau(dist, HEUTE)
-  pruefe('der Bau schreibt ihn in die Seite', meldung.startsWith('4 Karten') && karten(readFileSync(datei, 'utf8')) === '1234' && readFileSync(datei, 'utf8').includes(`"${HEUTE}")</script>`) && rohbauMaengel(dist, HEUTE).length === 0, meldung)
+  pruefe('Wache nach dem Bau: fehlt der Rohbau, obwohl die Kopfdatei gilt, ist das ein Mangel, auch am Folgetag', (await rohbauMaengel(dist, HEUTE)).length === 1 && (await alsMorgen(() => rohbauMaengel(dist, MORGEN))).length === 1)
+  pruefe('gilt sie nicht mehr, nicht', (await rohbauMaengel(dist, '2026-12-30')).length === 0)
+  pruefe('dann schreibt der Bau auch keinen', (await schreibeRohbau(DATENBANK_ROHBAU, dist, '2026-12-30')).startsWith('datenbank/ ohne') && readFileSync(datei, 'utf8') === SEITE)
+  const meldung = await schreibeRohbau(DATENBANK_ROHBAU, dist, HEUTE)
+  pruefe('der Bau schreibt ihn in die Seite', /^datenbank\/ \d+ KB$/.test(meldung) && karten(readFileSync(datei, 'utf8')) === '1234' && readFileSync(datei, 'utf8').includes(`"${HEUTE}")</script>`) && (await rohbauMaengel(dist, HEUTE)).length === 0, meldung)
 } finally {
   rmSync(dist, { recursive: true, force: true })
 }

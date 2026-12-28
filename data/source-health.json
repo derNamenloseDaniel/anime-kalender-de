@@ -5,8 +5,8 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2026-12-28T16:05:39.133Z",
-    "lastRun": "2026-12-28T16:05:39.133Z",
+    "lastOk": "2026-12-28T17:02:08.223Z",
+    "lastRun": "2026-12-28T17:02:08.223Z",
     "lastCount": 42
   },
   "anisearch": {
@@ -83,7 +83,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-28T13:39:20.446Z",
-    "lastRun": "2026-12-28T15:13:30.658Z",
+    "lastRun": "2026-12-28T17:06:21.547Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -112,13 +112,13 @@
     "lastCount": 11
   },
   "vorfaelle": {
-    "lastOk": "2026-12-28T15:13:22.896Z",
-    "lastRun": "2026-12-28T15:13:22.896Z",
+    "lastOk": "2026-12-28T17:06:14.401Z",
+    "lastRun": "2026-12-28T17:06:14.401Z",
     "lastCount": 1
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-28T16:05:13.590Z",
-    "lastRun": "2026-12-28T16:05:13.590Z",
+    "lastOk": "2026-12-28T17:01:46.252Z",
+    "lastRun": "2026-12-28T17:01:46.252Z",
     "lastCount": 269
   },
   "cartoons": {
@@ -137,8 +137,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2026-12-28T16:05:42.804Z",
-    "lastRun": "2026-12-28T16:05:42.804Z",
+    "lastOk": "2026-12-28T17:02:12.875Z",
+    "lastRun": "2026-12-28T17:02:12.875Z",
     "lastCount": 292
   },
   "tv-de": {
@@ -174,7 +174,7 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2026-12-28T16:05:11.379Z",
+    "lastRun": "2026-12-28T17:01:44.262Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
@@ -184,8 +184,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2026-12-28T16:05:41.567Z",
-    "lastRun": "2026-12-28T16:05:41.567Z",
+    "lastOk": "2026-12-28T17:02:10.892Z",
+    "lastRun": "2026-12-28T17:02:10.892Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -255,8 +255,8 @@
     "lastCount": 5
   },
   "tv-guide": {
-    "lastOk": "2026-12-28T16:05:42.793Z",
-    "lastRun": "2026-12-28T16:05:42.793Z",
+    "lastOk": "2026-12-28T17:02:12.867Z",
+    "lastRun": "2026-12-28T17:02:12.867Z",
     "lastCount": 488
   }
 }

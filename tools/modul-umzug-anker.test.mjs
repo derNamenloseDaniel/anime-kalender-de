@@ -1,15 +1,15 @@
 /**
- * Tests für tools/modul-umzug-anker.mjs und den Aufruf in tools/modul-umzug.mjs `namen` (N-195, 12.12.2026): Verrutschen durch den Umzug Mutationsanker
- * (Importeure bekommen eine Zeile mehr, die Quelle verliert Zeilen), meldet der Umzug sie mit Liste, Mutant und Nachzieh-Befehl und endet mit Exit 1,
- * ohne eine Liste umzuschreiben. Ein Umzug ohne Folgen und schon vorher verrutschte Anker bleiben Exit 0. Die Prozessfälle fahren das echte Werkzeug
- * in einem Wegwerf-Ordner.
+ * Tests für tools/modul-umzug-anker.mjs und den Aufruf in tools/modul-umzug.mjs `namen` (N-195, 12.12.2026): Macht der Umzug Mutationsanker tot oder lässt er sie
+ * eine andere Stelle treffen (Importeure bekommen eine Zeile mehr, die Quelle verliert Zeilen), meldet er sie mit Liste, Mutant und Nachzieh-Befehl und endet mit
+ * Exit 1, ohne eine Liste umzuschreiben. Nur verschobene Zeilen und schon vorher tote Anker bleiben Exit 0. Die Prozessfälle fahren das echte Werkzeug in einem
+ * Wegwerf-Ordner.
  */
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ankerMeldung, ankerStand, mitAnkerPruefung, neueStellen, nachziehBefehle } from './modul-umzug-anker.mjs'
+import { ankerMeldung, ankerStand, mitAnkerPruefung, neueBefunde } from './modul-umzug-anker.mjs'
 
 const WERKZEUG = fileURLToPath(new URL('./modul-umzug.mjs', import.meta.url))
 const fehler = []
@@ -18,22 +18,11 @@ const pruefe = (name, ok, zusatz = '') => {
   fehler.push(name)
   console.error(`  ✗ ${name}${zusatz ? `\n${zusatz}` : ''}`)
 }
-const st = (liste, name, datei, soll, ist) => ({ liste, name, datei, soll, ist })
 
-// ---- reine Funktionen ----
-const vor = { stellen: [st('l.json', 'alt', 'a.ts', 4, 5)], unlesbar: [] }
-const nach = { stellen: [st('l.json', 'alt', 'a.ts', 4, 5), st('l.json', 'neu1', 'b.ts', 2, 3), st('m.json', 'neu2', 'b.ts', 7, 8)], unlesbar: [] }
-const neu = neueStellen(vor, nach)
-pruefe('neueStellen: nur die Anker, die vorher nicht verrutscht waren (zwei neue, einer alt)', neu.length === 2 && neu.every((v) => v.datei === 'b.ts'))
-pruefe('neueStellen: gleicher Anker mit anderem Ist zählt als neu', neueStellen(vor, { stellen: [st('l.json', 'alt', 'a.ts', 4, 6)], unlesbar: [] }).length === 1)
-pruefe('neueStellen: nichts Neues = leer', neueStellen(nach, nach).length === 0)
-pruefe('nachziehBefehle: gleicher Abstand → --schieben mit kleinster Soll-Zeile und Abstand', nachziehBefehle(neu).join('|') === 'node tools/mutationsanker.mjs --schieben b.ts 2 1')
-pruefe('nachziehBefehle: Abstand negativ bleibt negativ', nachziehBefehle([st('l.json', 'x', 'c.ts', 9, 7), st('l.json', 'y', 'c.ts', 12, 10)]).join('|') === 'node tools/mutationsanker.mjs --schieben c.ts 9 -2')
-pruefe('nachziehBefehle: verschiedene Abstände → --ankern; zwei Dateien = zwei Befehle, sortiert', nachziehBefehle([st('l.json', 'x', 'z.ts', 1, 2), st('l.json', 'y', 'z.ts', 5, 7), st('l.json', 'w', 'a.ts', 3, 4)]).join('|') === 'node tools/mutationsanker.mjs --schieben a.ts 3 1|node tools/mutationsanker.mjs --ankern z.ts')
-pruefe('nachziehBefehle: drei Dateien in umgekehrter Eingabe-Reihenfolge kommen sortiert', nachziehBefehle([st('l.json', 'x', 'c.ts', 1, 2), st('l.json', 'y', 'b.ts', 1, 2), st('l.json', 'w', 'a.ts', 1, 2)]).map((b) => b.split(' ')[3]).join('|') === 'a.ts|b.ts|c.ts')
-pruefe('ankerMeldung: ohne neue Anker leer', ankerMeldung([]).length === 0)
-const meldung = ankerMeldung(neu).join('\n')
-pruefe('ankerMeldung: Zahl, beide Listen, Mutanten, Befehl und „nichts umgeschrieben“', meldung.includes('2 Mutationsanker') && meldung.includes('l.json: „neu1“: b.ts: zeile 2, Anker steht auf 3') && meldung.includes('m.json: „neu2“: b.ts: zeile 7, Anker steht auf 8') && meldung.includes('--schieben b.ts 2 1') && meldung.includes('nichts umgeschrieben') && meldung.indexOf('Nachziehen mit:') > meldung.indexOf('m.json') && meldung.indexOf('Nachziehen mit:') < meldung.indexOf('node tools/mutationsanker.mjs'), meldung)
+// ---- reine Funktion ----
+pruefe('ankerMeldung: ohne Befund leer', ankerMeldung({ tot: [], stellen: [], dateien: [] }).length === 0)
+const meldung = ankerMeldung({ tot: ['l.json: „neu1“: nicht gefunden (b.ts: …)'], stellen: [{ liste: 'm.json', name: 'neu2', datei: 'c.ts', soll: 7, ist: 8 }], dateien: ['b.ts', 'c.ts'] }).join('\n')
+pruefe('ankerMeldung: Zahl, beide Arten, je Datei ein Befehl und „nichts umgeschrieben“', meldung.includes('2 Mutationsanker') && meldung.includes('„neu1“: nicht gefunden') && meldung.includes('m.json: „neu2“: c.ts: gemeint ist Zeile 7, getroffen wird Zeile 8') && meldung.includes('--ankern b.ts\n') && meldung.endsWith('--ankern c.ts') && meldung.includes('nichts umgeschrieben'), meldung)
 
 // ---- mitAnkerPruefung mit Wegwerf-Ordner ----
 function ordner(dateien) {
@@ -52,18 +41,26 @@ const gesammelt = () => {
   return f
 }
 {
-  const w = ordner({ 'q.ts': 'eins\nzwei\ndrei\n', 'tools/mutationen/l.json': liste(['a', 'q.ts', 'zwei', 2], ['b', 'q.ts', 'drei', 3]) })
+  // „drei“ steht auf 2 und 4, „eins“ einmal; `t` ist schon vorher tot
+  const w = ordner({ 'q.ts': 'eins\ndrei\nx\ndrei\n', 'tools/mutationen/l.json': liste(['a', 'q.ts', 'eins', 1], ['b', 'q.ts', 'drei', 4], ['t', 'q.ts', 'drei', 9]) })
   try {
     let lief = false
     const aus = gesammelt()
     const exit = mitAnkerPruefung(w, () => { lief = true }, aus)
-    pruefe('mitAnkerPruefung: Aufgabe unverändert, Anker passen = Exit 0, keine Ausgabe', exit === 0 && lief && aus.z.length === 0)
+    pruefe('mitAnkerPruefung: Aufgabe ändert nichts, ein Anker war schon tot = Exit 0, keine Ausgabe', exit === 0 && lief && aus.z.length === 0, aus.z.join('\n'))
+    const nur = gesammelt()
+    pruefe('mitAnkerPruefung: nur der eindeutige Anker verschoben = Exit 0, keine Ausgabe', mitAnkerPruefung(w, () => writeFileSync(join(w, 'q.ts'), 'eins\ndrei\nx\ndrei\nunten\n'), nur) === 0 && nur.z.length === 0, nur.z.join('\n'))
     const aus2 = gesammelt()
-    const exit2 = mitAnkerPruefung(w, () => writeFileSync(join(w, 'q.ts'), 'neu\neins\nzwei\ndrei\n'), aus2)
-    pruefe('mitAnkerPruefung: Aufgabe schiebt die Quelle (zwei Anker) = Exit 1 und Meldung', exit2 === 1 && aus2.z.join('\n').includes('2 Mutationsanker') && aus2.z.join('\n').includes('--schieben q.ts 2 1'), aus2.z.join('\n'))
+    const exit2 = mitAnkerPruefung(w, () => writeFileSync(join(w, 'q.ts'), 'neu\neins\ndrei\nx\ndrei\n'), aus2)
+    pruefe('mitAnkerPruefung: mehrdeutiger Anker danach ohne Treffer auf seiner Nummer = Exit 1, Meldung mit Befehl, nur dieser', exit2 === 1 && aus2.z.join('\n').includes('1 Mutationsanker') && aus2.z.join('\n').includes('„b“: nicht gefunden') && aus2.z.join('\n').includes('--ankern q.ts') && !aus2.z.join('\n').includes('„t“'), aus2.z.join('\n'))
+    writeFileSync(join(w, 'q.ts'), 'eins\ndrei\nx\ndrei\n')
     const aus3 = gesammelt()
-    const exit3 = mitAnkerPruefung(w, () => writeFileSync(join(w, 'q.ts'), 'neu\nnoch\neins\nzwei\ndrei\n'), aus3)
-    pruefe('mitAnkerPruefung: schon vorher verrutschte Anker (Ist 3/4, Soll 2/3) sind nicht neu, der geänderte Abstand schon', exit3 === 1 && aus3.z.join('\n').includes('„a“: q.ts: zeile 2, Anker steht auf 4'))
+    const exit3 = mitAnkerPruefung(w, () => writeFileSync(join(w, 'q.ts'), 'neu\nneu\neins\ndrei\nx\ndrei\n'), aus3)
+    pruefe('mitAnkerPruefung: die alte Nummer trifft danach den Nachbarn = Exit 1 mit gemeinter und getroffener Zeile', exit3 === 1 && aus3.z.join('\n').includes('„b“: q.ts: gemeint ist Zeile 6, getroffen wird Zeile 4') && aus3.z.join('\n').includes('--ankern q.ts'), aus3.z.join('\n'))
+    const eigene = ankerStand(w)
+    writeFileSync(join(w, 'tools/mutationen/neu.json'), liste(['n', 'q.ts', 'drei', 7]))
+    pruefe('neueBefunde: toter Anker in einer Liste, die es vorher nicht gab', neueBefunde(eigene, ankerStand(w)).tot.length === 1 && neueBefunde(eigene, ankerStand(w)).dateien.join() === 'q.ts')
+    rmSync(join(w, 'tools/mutationen/neu.json'))
     let geworfen = false
     try {
       mitAnkerPruefung(w, () => { throw new Error('Umzug kaputt') }, gesammelt())
@@ -76,7 +73,7 @@ const gesammelt = () => {
     pruefe('mitAnkerPruefung: Liste erst nach dem Umzug unlesbar = Warnung, Exit 0', exit4 === 0 && aus4.z.length === 1 && aus4.z[0].startsWith('⚠') && aus4.z[0].includes('l.json'), aus4.z.join('\n'))
     const aus5 = gesammelt()
     pruefe('mitAnkerPruefung: Liste schon vorher unlesbar = keine Warnung, Exit 0', mitAnkerPruefung(w, () => {}, aus5) === 0 && aus5.z.length === 0, aus5.z.join('\n'))
-    pruefe('ankerStand: unlesbare Liste landet in `unlesbar`, nicht in `stellen`', ankerStand(w).unlesbar.length === 1 && ankerStand(w).stellen.length === 0)
+    pruefe('ankerStand: unlesbare Liste landet in `unlesbar`, nicht in `listen`', ankerStand(w).unlesbar.length === 1 && ankerStand(w).listen.length === 0)
   } finally {
     rmSync(w, { recursive: true, force: true })
   }
@@ -85,7 +82,7 @@ const gesammelt = () => {
   const w = ordner({ 'tools/mutationen/l.json': liste(['weg', 'fehlt.ts', 'eins', 3]) })
   try {
     const stand = ankerStand(w)
-    pruefe('ankerStand: Quelldatei eines Ankers fehlt = kein Wurf, kein Treffer, Liste lesbar', stand.stellen.length === 0 && stand.unlesbar.length === 0, JSON.stringify(stand))
+    pruefe('ankerStand: Quelldatei eines Ankers fehlt = kein Wurf, Liste lesbar, kein neuer Befund', stand.listen.length === 1 && stand.unlesbar.length === 0 && neueBefunde(stand, stand).tot.length === 0)
   } finally {
     rmSync(w, { recursive: true, force: true })
   }
@@ -94,7 +91,7 @@ const gesammelt = () => {
   const w = ordner({ 'q.ts': 'x\n' })
   try {
     const stand = ankerStand(w)
-    pruefe('ankerStand: ohne tools/mutationen nichts zu prüfen', stand.stellen.length === 0 && stand.unlesbar.length === 0 && mitAnkerPruefung(w, () => {}, gesammelt()) === 0)
+    pruefe('ankerStand: ohne tools/mutationen nichts zu prüfen', stand.listen.length === 0 && stand.unlesbar.length === 0 && mitAnkerPruefung(w, () => {}, gesammelt()) === 0)
   } finally {
     rmSync(w, { recursive: true, force: true })
   }
@@ -121,14 +118,13 @@ function prozess(dateien, namenListe = 'e1') {
 }
 
 {
-  const l = liste(['a1', 'web/src/ia.ts', 'const a = e1()', 2], ['a2', 'web/src/ia.ts', 'const b = bleibt', 3], ['b1', 'web/src/ib.ts', 'export const rb', 2], ['c1', 'web/src/ic.ts', 'const c = bleibt', 2], ['c2', 'web/src/ic.ts', 'export const rc', 3])
+  // „bleibt“ steht in ia.ts auf 1 und 3, danach auf 1 und 4: a2 ist tot, b1 („e1“ auf 2) trifft in ib.ts danach den Import. a1 und c1 sind eindeutig.
+  const l = liste(['a1', 'web/src/ia.ts', 'const a = e1()', 2], ['a2', 'web/src/ia.ts', 'bleibt', 3], ['b1', 'web/src/ib.ts', 'e1', 2], ['c1', 'web/src/ic.ts', 'const c = bleibt', 2])
   const r = prozess({ 'web/src/q.ts': QUELLE, 'web/src/ia.ts': IMP_A, 'web/src/ib.ts': IMP_B, 'web/src/ic.ts': IMP_C, 'tools/mutationen/l.json': l })
   const err = r.lauf.stderr
-  pruefe('Prozess: Importeure bekommen eine Zeile mehr = Exit 1', r.lauf.status === 1, `Exit ${r.lauf.status}\n${err}`)
-  pruefe('Prozess: Meldung nennt beide verrutschten Importeur-Anker (a1, a2) mit Soll und Ist', err.includes('l.json: „a1“: web/src/ia.ts: zeile 2, Anker steht auf 3') && err.includes('l.json: „a2“: web/src/ia.ts: zeile 3, Anker steht auf 4'), err)
-  pruefe('Prozess: Meldung nennt den Anker im zweiten Importeur (b1)', err.includes('„b1“: web/src/ib.ts: zeile 2, Anker steht auf 3'), err)
-  pruefe('Prozess: Befehle je Datei mit kleinster Soll-Zeile und Abstand', err.includes('node tools/mutationsanker.mjs --schieben web/src/ia.ts 2 1') && err.includes('node tools/mutationsanker.mjs --schieben web/src/ib.ts 2 1'), err)
-  pruefe('Prozess: unberührter Importeur (c1, c2) bleibt unerwähnt', !err.includes('ic.ts'), err)
+  pruefe('Prozess: Importeure bekommen eine Zeile mehr, zwei Anker treffen nicht mehr = Exit 1', r.lauf.status === 1 && err.includes('2 Mutationsanker'), `Exit ${r.lauf.status}\n${err}`)
+  pruefe('Prozess: toter Anker und Nachbartreffer mit Datei und Befehl', err.includes('„a2“') && err.includes('„b1“') && err.includes('--ankern web/src/ia.ts') && err.includes('--ankern web/src/ib.ts'), err)
+  pruefe('Prozess: nur verschobener Anker (a1) und unberührter Importeur (c1) bleiben unerwähnt', !err.includes('„a1“') && !err.includes('ic.ts'), err)
   pruefe('Prozess: nichts automatisch umgeschrieben (Liste byte-gleich)', r.listeNachher === l)
   pruefe('Prozess: der Umzug selbst lief durch (Zählung steht auf stdout)', r.lauf.stdout.includes('Importeur(e) umgeschrieben'), r.lauf.stdout)
 }
@@ -140,7 +136,7 @@ function prozess(dateien, namenListe = 'e1') {
 {
   const l = liste(['v1', 'web/src/ic.ts', 'const c = bleibt', 5], ['v2', 'web/src/ic.ts', 'export const rc', 9], ['d1', 'web/src/id.ts', 'const d = e1()', 2], ['d2', 'web/src/id.ts', 'export const rd', 3])
   const r = prozess({ 'web/src/q.ts': QUELLE, 'web/src/id.ts': IMP_D, 'web/src/ic.ts': IMP_C, 'tools/mutationen/l.json': l })
-  pruefe('Prozess: schon vorher verrutschte Anker (v1, v2) und ein Umzug ohne Folgen = Exit 0', r.lauf.status === 0 && r.lauf.stderr === '', `Exit ${r.lauf.status}\n${r.lauf.stderr}`)
+  pruefe('Prozess: überholte Nummern (v1, v2) und ein Umzug ohne Folgen = Exit 0', r.lauf.status === 0 && r.lauf.stderr === '', `Exit ${r.lauf.status}\n${r.lauf.stderr}`)
 }
 
 {

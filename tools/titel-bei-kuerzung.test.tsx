@@ -176,6 +176,7 @@ const STELLEN: Record<string, number> = {
   'db-karte.tsx': 1,
   'MonthView.tsx': 1,
   'SaisonKarte.tsx': 1,
+  'SaisonAusblick.tsx': 1,
   'kino-karte.tsx': 1,
   'detail/weitere.tsx': 1,
   'empfehlung/Vorschlaege.tsx': 1,

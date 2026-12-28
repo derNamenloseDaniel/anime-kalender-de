@@ -6,7 +6,7 @@
  * steht der Monat da und gilt bis zu seinem Ende als bevorstehend. Rein, damit `check:logic`
  * sie ohne Oberfläche prüfen kann.
  */
-import type { PlatformId, Release, StreamLink, Title } from './types.ts'
+import type { Release, StreamLink, Title } from './types.ts'
 import { PLATFORMS } from './types.ts'
 import type { SynchroAnkuendigung } from './ankuendigung-typ.ts'
 import { addDays, diffDays, formatDate, monthName } from './time.ts'
@@ -64,14 +64,6 @@ export const synchroAngekuendigt = (t: { ankuendigung?: Ankuendigung }, s: Strea
  */
 export const titelSynchroAngekuendigt = (t: { westlich?: true; ankuendigung?: Ankuendigung; synchroAnkuendigung?: SynchroAnkuendigung }): boolean =>
   !t.westlich && (t.ankuendigung?.synchro === 'angekuendigt' || t.synchroAnkuendigung !== undefined)
-
-/** Der Anbieter der angekündigten Synchro als Plattform: der des Simulcasts, sonst der genannte („Crunchyroll“); ein Verlag ist keine Plattform. */
-export function synchroAngekuendigtBei(t: Parameters<typeof titelSynchroAngekuendigt>[0]): PlatformId | undefined {
-  if (!titelSynchroAngekuendigt(t)) return undefined
-  if (t.ankuendigung?.synchro === 'angekuendigt') return t.ankuendigung.platform
-  const name = t.synchroAnkuendigung?.anbieter.toLowerCase()
-  return (Object.keys(PLATFORMS) as PlatformId[]).find((p) => PLATFORMS[p].name.toLowerCase() === name)
-}
 
 /** Ein Jahr gilt eine Ankündigung ohne Jahreszahl („folgt später“) ab dem Tag der Quelle. */
 export const OHNE_JAHR_TAGE = 365

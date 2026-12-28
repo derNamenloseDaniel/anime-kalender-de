@@ -48,10 +48,10 @@ const satz = (reiter: 'jetzt' | 'zuletzt') => {
   return saisonHinweis(zeilenDerSaison(titel, new Map<number, Release[]>(), saison, vomVortag, heute), reiter, translate)
 }
 pruefe('Silvester, 23:59: Herbst 2026, nichts offen', um(SILVESTER, () => satz('jetzt')), '2 Serien dieser Saison mit deutscher Fassung oder Ankündigung, 2 davon schon auf Deutsch.')
-pruefe('Neujahr, 00:30: Winter 2027 zählt die offenen getrennt', um(NEUJAHR, () => satz('jetzt')), '2 Serien dieser Saison mit deutscher Fassung oder Ankündigung, 1 davon schon auf Deutsch. Noch offen: 3. Dort kennen wir noch keine deutsche Fassung.')
+pruefe('Neujahr, 00:30: Winter 2027 zählt die offenen getrennt', um(NEUJAHR, () => satz('jetzt')), '2 Serien dieser Saison mit deutscher Fassung oder Ankündigung, 1 davon schon auf Deutsch. Noch offen: 3.')
 pruefe('Neujahr, 00:30: der Herbst ist die letzte Saison', um(NEUJAHR, () => satz('zuletzt')), 'Letzte Saison: 2 Serien mit deutscher Fassung oder Ankündigung, 2 davon schon auf Deutsch.')
 const nur = (n: number) => zeilenDerSaison([], new Map<number, Release[]>(), { jahr: 2027, saison: 'WINTER' }, { jp: {}, katalog: vomVortag.katalog.slice(0, n) }, '2027-01-01')
-pruefe('eine angekündigte neben einer offenen: Einzahl', saisonHinweis(nur(2), 'jetzt', translate), 'Eine Serie dieser Saison mit deutscher Fassung oder Ankündigung. Noch offen: 1. Dort kennen wir noch keine deutsche Fassung.')
+pruefe('eine angekündigte neben einer offenen: Einzahl', saisonHinweis(nur(2), 'jetzt', translate), 'Eine Serie dieser Saison mit deutscher Fassung oder Ankündigung. Noch offen: 1.')
 
 console.log('Reihe: künftige Teile')
 const teil = (id: number, mehr: Partial<FranchiseMember>): FranchiseMember => ({ id, name: `Teil ${id}`, format: 'TV', episodes: 12, ...mehr }) as FranchiseMember

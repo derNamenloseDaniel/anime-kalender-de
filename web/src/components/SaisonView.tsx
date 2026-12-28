@@ -42,9 +42,7 @@ export function SaisonView({ data, favorites, oeffne, reiter, setReiter }: {
     [data, datei, reiter, wartetAufVoll, heute.jahr, heute.saison], // eslint-disable-line react-hooks/exhaustive-deps
   )
   const erschienen = zeilen.filter((z) => z.erschienen)
-  /* „Noch offen“ steht für sich: Unter „Kommt noch“ läse es sich wie eine Zusage. */
-  const offen = zeilen.filter((z) => z.stufe === 'offen')
-  const kommt = zeilen.filter((z) => !z.erschienen && z.stufe !== 'offen')
+  const kommt = zeilen.filter((z) => !z.erschienen)
   const gruppe = (titel: TranslationKey | undefined, liste: SaisonZeile[]) =>
     liste.length > 0 && (
       <div className="mt-4">
@@ -84,7 +82,6 @@ export function SaisonView({ data, favorites, oeffne, reiter, setReiter }: {
           {zeilen.length === 0 && <p className="mt-6 rounded-lg border border-dashed border-ak-rand p-4 text-sm text-ak-leise">{t('saison.leer', { saison: saisonText(saisons[reiter]) })}</p>}
           {gruppe(kommt.length > 0 && erschienen.length > 0 ? 'saison.erschienen' : undefined, erschienen)}
           {gruppe(erschienen.length > 0 ? 'saison.kommt' : undefined, kommt)}
-          {gruppe('saison.offen', offen)}
         </>
       )}
     </section>

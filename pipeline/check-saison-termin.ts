@@ -1,6 +1,6 @@
 /**
  * Terminzeile der Saison-Karte (Daniel, 11.10.2026): eine Zeile ohne Verb, `Japan 25.09. · Deutsch 02.10.` — bei höchstens einem Tag Abstand
- * `Japan und Deutsch ab 25.09.`, ohne deutschen Termin `Japan 26.09. · Deutsch: Termin offen`. Ist auch die deutsche Fassung offen, steht nur Japan da.
+ * `Japan und Deutsch ab 25.09.`, ohne deutschen Termin `Japan 26.09. · Deutsch: Termin offen`.
  */
 import { translate } from '../web/src/lib/i18n.tsx'
 import { terminText } from '../web/src/lib/saison-termin.ts'
@@ -23,9 +23,7 @@ pruefe('derselbe Tag: ein Datum für beide', text(zeile({ jp: '2026-09-25', de: 
 pruefe('ein Tag Abstand (Zeitzone): ein Datum für beide, der frühere', text(zeile({ jp: '2026-09-25', de: '2026-09-26' })), 'Japan und Deutsch ab 25.09.')
 pruefe('deutsch einen Tag vor Japan: ebenfalls ein Datum', text(zeile({ jp: '2026-07-09', de: '2026-07-08' })), 'Japan und Deutsch ab 08.07.')
 pruefe('zwei Tage Abstand: getrennt', text(zeile({ jp: '2026-09-25', de: '2026-09-27' })), 'Japan 25.09. · Deutsch 27.09.')
-pruefe('angekündigt ohne deutschen Termin: offen', text(zeile({ jp: '2026-09-26', erschienen: false, stufe: 'angekuendigt', deutsch: false })), 'Japan 26.09. · Deutsch: Termin offen')
-pruefe('noch offen: nur Japan, „Termin offen“ verspräche eine deutsche Fassung', text(zeile({ jp: '2026-09-26', erschienen: false, stufe: 'offen', deutsch: false })), 'Japan 26.09.')
-pruefe('nur der Monat bekannt: Monatsname', text(zeile({ jp: '2027-01', erschienen: false, stufe: 'offen', deutsch: false })), 'Japan Januar')
+pruefe('ohne deutschen Termin: offen', text(zeile({ jp: '2026-09-26', erschienen: false, stufe: 'offen', deutsch: false })), 'Japan 26.09. · Deutsch: Termin offen')
 pruefe('abgeleiteter deutscher Termin: „ca.“, nie zusammengelegt', text(zeile({ jp: '2026-09-25', de: '2026-09-25', geschaetzt: true, erschienen: false })), 'Japan 25.09. · Deutsch ca. 25.09.')
 pruefe('Termin in der Zukunft: gleiche Schreibweise wie erschienen', text(zeile({ jp: '2026-10-02', de: '2026-10-20', erschienen: false })), 'Japan 02.10. · Deutsch 20.10.')
 pruefe('erschienen ohne bekannten Tag: nur Japan', text(zeile({ jp: '2026-07-05' })), 'Japan 05.07.')

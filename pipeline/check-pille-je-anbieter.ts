@@ -163,6 +163,7 @@ pruefe('Grenzen des Teilwegs zählen mit', imTeil({ von: 9, bis: 16 }, 9) && imT
 pruefe('ohne Teilweg und ohne Folgennummer gehört der Termin dazu', imTeil(undefined, 99) && imTeil({ von: 9, bis: 16 }, undefined))
 pruefe('der Teilweg ab Folge 9 bekommt seine Staffel nicht als zweite Angabe', kuenftigerTeil(teilWeg(9, 16), [s2], '2026-12-28') === undefined && kuenftigerTeil(teilWeg(1, 8, true), [s2], '2026-12-28') === undefined)
 pruefe('ein Weg für alle Folgen nennt den kommenden Teil weiter', kuenftigerTeil(weg('B0NEIN', {}), [s2], '2026-12-28')?.teil.von === 9)
+pruefe('am Erscheinungstag ist der Teil nicht mehr kommend', kuenftigerTeil(weg('B0NEIN', {}), [s2], '2027-03-24') === undefined)
 /* Nachleger sind nur Folgen, die ein anderer Anbieter schon gebracht hat. */
 const woche = { releaseType: 'weekly' as const, kanal: undefined }
 const woanders = termin('nein-netflix', '2026-11-01', 9, 8, { ...woche, platform: 'netflix' })

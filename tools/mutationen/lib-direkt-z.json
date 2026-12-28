@@ -1262,7 +1262,7 @@
     "datei": "shared/ankuendigung.ts",
     "suche": "anbieter: PLATFORMS[a.platform]?.name ?? a.platform, datum",
     "ersetze": "anbieter: a.platform, datum",
-    "zeile": 124
+    "zeile": 128
    }
   ]
  },
@@ -1276,7 +1276,7 @@
     "datei": "shared/ankuendigung.ts",
     "suche": "?? a.platform, datum",
     "ersetze": "?? '', datum",
-    "zeile": 124
+    "zeile": 128
    }
   ]
  },
@@ -1290,7 +1290,7 @@
     "datei": "shared/ankuendigung.ts",
     "suche": "omuDatumText(a.omuAb)",
     "ersetze": "a.omuAb",
-    "zeile": 124
+    "zeile": 128
    }
   ]
  },

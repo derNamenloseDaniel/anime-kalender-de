@@ -206,6 +206,8 @@ function welt(prs, o = {}) {
       if (c instanceof Error) throw c
       return c ?? []
     },
+    // Hier nie ein Kettenlauf am Kopf; die Fälle mit Lauf stehen in nacht-merger-laufende-kette.test.mjs
+    ketteLaeufe: () => [],
     // Nachbesserung C (07.12.2026): `o.fehlt[n]` = { kopfZeit, angestossen } (Error wird geworfen), `o.anstoss[n]` = Error beim Neuanstoß
     ketteFehltStand: (p) => {
       log.aufrufe.push(`ketteFehltStand ${p.nummer}`)

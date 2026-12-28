@@ -1,3 +1,5 @@
+import { istFilmKennung } from '@shared/film-kennung.ts'
+import { nachKinostart } from '@shared/film-reihe.ts'
 import { anzeigeName, ausstrahlungsZeit, istWerbeEintrag, zaehlgruppeVon } from '@shared/titles.ts'
 import type { FranchiseMember, Title } from '@shared/types.ts'
 import { nochNichtErschienen, ohneDeutscheSynchro } from './reihen-teil.ts'
@@ -24,8 +26,9 @@ export function reihenFilme<T extends FilmFeld>(teile: T[]): T[] {
   return filme.filter((m) => !(FASSUNG.test(m.name) && namen.has(ohneEndTrenner(m.name.replace(FASSUNG, '')).toLowerCase())))
 }
 
-/** Erscheinungsreihenfolge (Start, sonst Jahr; ohne Datum ans Ende), bei Gleichstand nach Kennung. */
+/** Erscheinungsreihenfolge (Start, sonst Jahr; ohne Datum ans Ende), bei Gleichstand nach Kennung; mit westlichen Filmen nach Kinostart (`film-reihe.ts`). */
 function nachErscheinen<T extends FilmFeld>(filme: T[]): T[] {
+  if (filme.some((m) => istFilmKennung(m.id))) return [...filme].sort(nachKinostart)
   return [...filme].sort((a, b) => ausstrahlungsZeit(a).localeCompare(ausstrahlungsZeit(b)) || a.id - b.id)
 }
 

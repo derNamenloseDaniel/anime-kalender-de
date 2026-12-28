@@ -50,7 +50,7 @@ export function ohneWegTrotzJustwatch(b: Bestand): Regel {
 
 /** DD-15: Reihen-Verweise zeigen ins Leere. */
 export function reihenVerweise(b: Bestand): Regel {
-  const bekannt = new Set([...b.titles, ...b.ohneSynchro, ...b.cartoons].map((t) => t.id))
+  const bekannt = new Set([...b.titles, ...b.ohneSynchro, ...b.cartoons, ...(b.filme ?? [])].map((t) => t.id))
   const treffer: Treffer[] = []
   /* franchises.json führt nur Reihen mit mehr als einem Glied — ein Einzeltitel ohne Eintrag ist normal. */
   const glieder = new Map<number, number>()

@@ -98,15 +98,27 @@ function zugSeite(basis, { gh, git = gitLokal, repoPfad = '{owner}/{repo}' }) {
   }
 }
 
+/** Liegt der Commit schon im Klon? `cat-file -e` sagt „nein“ nur über den Exit-Code. */
+function liegtVor(sha, git) {
+  try {
+    git(['cat-file', '-e', `${sha}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+}
+
 /**
  * Dateien, die der PR seit der Merge-Basis ändert, über git im Klon (Baum-Diff Basis → Kopf, ohne Umbenennungserkennung: beide Namen zählen), für PRs
  * mit 300 und mehr Dateien, deren compare keine Liste liefert (Anlass 18.12.2026: PR 7072, zweimal grundlos nachgezogen). Im flachen Checkout Basis und
- * Kopf mit Tiefe 1 holen. Fehler oder leere Liste = null (unlesbar, fail closed: der Aufrufer behandelt es wie eine mögliche Überschneidung).
+ * Kopf mit Tiefe 1 holen, aber nur, was fehlt: Ein flacher Klon lädt schon Vorhandenes jedes Mal neu (12 s, 28.12.2026). Fehler oder leere Liste = null
+ * (unlesbar, fail closed: der Aufrufer behandelt es wie eine mögliche Überschneidung).
  */
 export function prPfadeSeit(basis, kopf, git = gitLokal) {
   try {
     const flach = git(['rev-parse', '--is-shallow-repository']).trim() === 'true'
-    git(['fetch', '--quiet', '--no-tags', ...(flach ? ['--depth=1'] : []), 'origin', basis, kopf])
+    const fehlt = [basis, kopf].filter((sha) => !liegtVor(sha, git))
+    if (fehlt.length > 0) git(['fetch', '--quiet', '--no-tags', ...(flach ? ['--depth=1'] : []), 'origin', ...fehlt])
     const pfade = zeilenVon(git(['diff', '--name-only', '--no-renames', basis, kopf])).filter((z) => z !== '')
     return pfade.length > 0 ? pfade : null
   } catch (e) {
@@ -121,8 +133,9 @@ export function prPfadeSeit(basis, kopf, git = gitLokal) {
  * sind. Enthält der Kopf die Spitze, wird nichts weiter gelesen.
  * Abrufe: ein compare je Aufruf (wie vorher), git statt REST für die zug-Seite; nur wenn git scheitert, ein zweiter compare. Die PR-Seite kommt aus
  * dem compare, bei Liste unlesbar (300 und mehr Dateien) aus git (`prPfadeSeit`).
+ * `beleg` (`listenBeleg` in `zug-listen-stand.mjs`, nur der Nacht-Merger setzt ihn): Belegt er den gemergten Stand, gilt die Überschneidung als keine.
  */
-export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal) {
+export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal, beleg = null) {
   const a = abstandMitBlobs(gh, repoPfad, kopf)
   if (a.hinter === 0) return { hinter: 0, ueberschneidung: [] }
   const prPfade = a.pfade ?? (a.basis === null ? null : prPfadeSeit(a.basis, kopf, git))
@@ -130,7 +143,9 @@ export function zugStandAmKopf(gh, repoPfad, kopf, git = gitLokal) {
   const zug = zugSeite(a.basis, { gh, git, repoPfad })
   if (zug.pfade === null) return { hinter: a.hinter, ueberschneidung: null }
   const gemeinsam = ohneUnionDateien(ueberschneidung(prPfade, zug.pfade), git)
-  return { hinter: a.hinter, ueberschneidung: zug.spitzeDa ? ohneGleiche(gemeinsam, a.pfade === null ? kopf : a.blobs, git) : gemeinsam }
+  if (!zug.spitzeDa) return { hinter: a.hinter, ueberschneidung: gemeinsam }
+  const verschieden = ohneGleiche(gemeinsam, a.pfade === null ? kopf : a.blobs, git)
+  return { hinter: a.hinter, ueberschneidung: beleg?.({ basis: a.basis, kopf, gemeinsam: verschieden }).frei === true ? [] : verschieden }
 }
 
 /** Blob je Pfad am Stand `ref` (im Klon vorhanden) als Map; `WEG`, wo es die Datei dort nicht gibt. */
@@ -177,12 +192,12 @@ function ohneUnionDateien(gemeinsam, git) {
  * null = frei, sonst { exit, grund }. Basis zug: `sperrGruende` plus das Tor am PR (`zugTorGruende`, Daniel 07.12.2026, seit F176 11.12.2026: Kopf
  * enthält die zug-Spitze oder liegt ohne Überschneidung dahinter; Prüfkette SUCCESS auf dem Kopf). Abruffehler (Kopfzeit, compare) schlagen durch.
  */
-export function zugSperre(pr, gh, git = gitLokal) {
+export function zugSperre(pr, gh, git = gitLokal, beleg = null) {
   if (pr.baseRefName === ZUG) {
     const sperre = sperrGruende({ ...pr, kopfZeit: kopfZeitVon(gh, pr, new Map()) })
     // Meldet `sperrGruende` die Kette schon (rot/offen), steht sie nicht doppelt da; übersprungen sieht nur `ketteErfolgGrund`
     const kette = sperre.some((g) => g.startsWith('Kette')) ? null : ketteErfolgGrund(pr.statusCheckRollup)
-    const stand = zugStandAmKopf(gh, '{owner}/{repo}', pr.headRefOid, git)
+    const stand = zugStandAmKopf(gh, '{owner}/{repo}', pr.headRefOid, git, beleg)
     const gruende = [...sperre, kette, hinterZugGrund(stand.hinter, stand.ueberschneidung)].filter((g) => g !== null)
     if (gruende.length === 0) return null
     return { exit: nurHinterZug(gruende) ? EXIT_HINTER_ZUG : EXIT_ZUG_SPERRE, grund: `Sammelzug: nicht frei – ${gruende.join('; ')}` }

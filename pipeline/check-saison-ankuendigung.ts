@@ -11,7 +11,7 @@ import { isDeepStrictEqual } from 'node:util'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import { synchroAngekuendigtBei } from '../shared/ankuendigung.ts'
-import { baueSaisonKopf } from '../shared/saison-kopf-bau.ts'
+import { baueSaisonKopf, pruefeSaisonKopf } from '../shared/saison-kopf-bau.ts'
 import { saisonDesTitels } from '../shared/saison-titel.ts'
 import { gleicheSaison, saisonVon, versetzt } from '../shared/saison.ts'
 import { staffelZusatz } from '../shared/staffel-zusatz.ts'
@@ -131,6 +131,19 @@ pruefe('gleiche Saison: Jahr und Name, nie bei unbekannter', [gleicheSaison({ ja
 const kopf = (stand: string, jp?: Record<string, string>) => baueSaisonKopf(KERN, RELEASES, stand, jp).titles.map((t) => t.id - 900000)
 pruefe('die Kopfdatei trägt dieselben Titel wie der Reiter', kopf('2026-12-31'), [401, 405, 408, 409])
 pruefe('mit dem Japan-Tag aus saison.json gehört der erste zum Sommer', kopf('2026-12-31', dateien('2026-12-31').saison.jp), [405, 408, 409])
+
+{
+  const jp = dateien('2026-12-31').saison.jp
+  const datei = baueSaisonKopf(KERN, RELEASES, '2026-12-31', jp)
+  pruefe('die Prüfung der Kopfdatei rechnet mit demselben Japan-Tag', [pruefeSaisonKopf(datei, KERN, RELEASES, '2026-12-31', jp), pruefeSaisonKopf(datei, KERN, RELEASES, '2026-12-31').length > 0], [[], true])
+}
+{
+  const { saison, ausblick } = dateien('2026-12-31')
+  const zeile = ausblickGruppen(KERN, nachTitel, saison, ausblick.katalog, '2026-12-31').flatMap((g) => g.zeilen).filter((z) => z.titel).map((z) => [z.id - 900000, z.titel!.id - 900000, z.deutsch, z.de, z.geschaetzt, z.erschienen, z.genau])
+  pruefe('Zeilen des Ausblicks aus dem Kern', zeile, [[404, 404, true, '2026-10-09', false, false, 'jahr'], [406, 406, false, '2026-11-01', true, false, 'jahr']])
+  const mitDeutsch = ausblickGruppen([], nachTitel, { jp: {}, katalog: [{ id: 900320, jpStart: '2027-01-20', deutsch: true, deVon: '2026-12-30', anbieter: ['netflix'] }] }, undefined, '2026-12-31')[0]!.zeilen[0]!
+  pruefe('ein Eintrag mit belegtem Deutsch heißt auch im Ausblick so', [mitDeutsch.stufe, mitDeutsch.deutsch, mitDeutsch.erschienen, mitDeutsch.de], ['auf-deutsch', true, false, '2026-12-30'])
+}
 
 console.log('Namen')
 const NAMEN = stammNamen([

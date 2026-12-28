@@ -6,7 +6,7 @@
 
 1. Der Merge ist konfliktfrei.
 2. Gültiges JSON, alle Anker auffindbar, kein Name öfter als auf einer der beiden Seiten (doppelte Namen an sich gibt es in 62 Listen).
-3. Zeilennummern, Zeilen in Mutantennamen (`datei:zeile` und `Regel:Zeile`) und fehlende `tests` nach den Ratschen der Kette, Grenze ist der Stand auf zug.
+3. Getroffene Stellen (gegen zug und gegen den Kopf des PR, seit dem Abend des 28.12.: [mutantenlisten-ohne-zeilenrauschen](mutantenlisten-ohne-zeilenrauschen-28-12-2026.md)), Zeilen in Mutantennamen (`datei:zeile` und `Regel:Zeile`) und fehlende `tests` nach den Ratschen der Kette, Grenze ist der Stand auf zug.
 4. Befund, Konflikt oder etwas nicht feststellbar: Nachzug wie vorher.
 
 Der Beleg gilt für genau diesen Kopf und diese zug-Spitze. Rückt zug vor, wird neu gerechnet. Alle anderen Tore bleiben: Kette, Urteil, Mergestatus CLEAN, Prüfungen auf zug + PR. Im Protokoll steht `MUTANTENLISTEN #n: 4 Listen am gemergten Stand in Ordnung` oder der Befund, in der Zeitzeile der Schritt `listen`. Der Handweg (`pr-mergen`) ist unverändert.

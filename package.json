@@ -56,7 +56,7 @@
     "check:logic-1": "node tools/check-logic-alle.mjs --teil 1/2",
     "check:logic-2": "node tools/check-logic-alle.mjs --teil 2/2",
     "check:kalender": "tsx pipeline/kalender-befund.ts",
-    "check:search": "tsx pipeline/check-search.ts",
+    "check:search": "tsx pipeline/check-search.ts && tsx pipeline/check-suche-rang-bestand.ts",
     "check:cache-abhaengigkeit": "node tools/check-cache-abhaengigkeit.mjs",
     "check:wachen": "node tools/check-workflows.mjs && node tools/regex-last.mjs && node tools/takt-wache.mjs && node tools/d1-migration-tor.mjs pr && node tools/check-cache-abhaengigkeit.mjs && node tools/zugangs-waechter.mjs --register-pruefen && node tools/arbeiterpool-pruefung.mjs && node tools/md-groesse.mjs --pruefen",
     "check:tests-1": "node tools/tests-alle.mjs --teil 1/2",

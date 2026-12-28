@@ -1,15 +1,25 @@
 import type { Release, Title } from '../../shared/types.ts'
 import { titelStaffelNr } from './cr-staffel-nummer.ts'
+import type { KennungVon } from './cr-kennung-gedaechtnis.ts'
 
-/** Crunchyroll-Serienkennung → alle Titel, deren Verweis sie trägt (Staffeln teilen sich eine Kennung). */
-export function titelNachSerienId(titles: Title[]): Map<string, Title[]> {
+/** Serienkennung aus dem Pfad einer Crunchyroll-Adresse. */
+export const kennungImPfad: KennungVon = (url) => /crunchyroll\.com\/(?:[a-z-]+\/)?series\/([A-Z0-9]+)/i.exec(url)?.[1]
+
+/**
+ * Crunchyroll-Serienkennung → alle Titel, deren Verweis sie trägt (Staffeln teilen sich eine Kennung). Die alte Adressform (`/de/aoashi`) nennt keine
+ * Kennung, `kennungVon` löst sie auf (28.12.2026: sieben Folgen von Aoashi Staffel 2 standen bei Staffel 1). Solche Titel stehen hinten, damit der erste
+ * Titel einer Kennung, der Rückfall von `waehleStaffel`, derselbe bleibt.
+ */
+export function titelNachSerienId(titles: Title[], kennungVon: KennungVon = kennungImPfad): Map<string, Title[]> {
   const karte = new Map<string, Title[]>()
-  for (const t of titles) {
-    for (const s of t.streams) {
-      const id = /crunchyroll\.com\/(?:[a-z-]+\/)?series\/([A-Z0-9]+)/i.exec(s.url)?.[1]
-      if (!id) continue
-      const liste = karte.get(id) ?? []
-      if (!liste.includes(t)) karte.set(id, [...liste, t])
+  for (const quelle of [kennungImPfad, kennungVon]) {
+    for (const t of titles) {
+      for (const s of t.streams) {
+        const id = s.platform === 'crunchyroll' || quelle === kennungImPfad ? quelle(s.url) : undefined
+        if (!id) continue
+        const liste = karte.get(id) ?? []
+        if (!liste.includes(t)) karte.set(id, [...liste, t])
+      }
     }
   }
   return karte
@@ -27,11 +37,11 @@ function passtInBereich(r: Release, nummern: number[]): boolean {
  * zu der, die dort ein Release hat, am Tag gestartet war und die Folgennummern abdeckt — die jüngste
  * davon. Sonst bleibt es beim ersten Titel (Re:ZERO Staffel 4, 14./15.10.2026: Meldungen hingen an Staffel 3).
  */
-export function waehleStaffel(kandidaten: Title[] | undefined, releases: Release[], serienId: string, tag: string, nummern: number[]): Title | undefined {
+export function waehleStaffel(kandidaten: Title[] | undefined, releases: Release[], serienId: string, tag: string, nummern: number[], kennungVon: KennungVon = kennungImPfad): Title | undefined {
   if (!kandidaten || kandidaten.length < 2) return kandidaten?.[0]
   const startVon = (t: Title): string | undefined =>
     releases
-      .filter((r) => r.titleId === t.id && r.platform === 'crunchyroll' && r.platformUrl?.includes(serienId) && r.schedule?.firstEpisodeDate && r.schedule.firstEpisodeDate <= tag && passtInBereich(r, nummern))
+      .filter((r) => r.titleId === t.id && r.platform === 'crunchyroll' && (r.platformUrl?.includes(serienId) || kennungVon(r.platformUrl ?? '') === serienId) && r.schedule?.firstEpisodeDate && r.schedule.firstEpisodeDate <= tag && passtInBereich(r, nummern))
       .map((r) => r.schedule!.firstEpisodeDate!)
       .sort()
       .at(-1)

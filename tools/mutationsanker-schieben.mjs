@@ -22,6 +22,13 @@ export function objektSpannen(text) {
 /** Ersetzt im Text eines Anker-Objekts den Wert von `zeile`. In Strings steht `"` nur maskiert (`\"zeile\"`), der Schlüssel ist also die einzige Fundstelle. */
 export const setzeZeile = (stueck, neu) => stueck.replace(/("zeile"\s*:\s*)\d+/, (_, kopf) => kopf + neu)
 
+/** Ersetzt im Text eines Anker-Objekts `zeile` und setzt `zeilentext` direkt dahinter; `null` nimmt ein vorhandenes Feld weg. */
+export function setzeOrt(stueck, zeile, zeilentext) {
+  const ohne = stueck.replace(/,\s*"zeilentext"\s*:\s*"(?:[^"\\]|\\.)*"/, '')
+  const feld = zeilentext === null ? '' : `, "zeilentext": ${JSON.stringify(zeilentext)}`
+  return ohne.replace(/("zeile"\s*:\s*)\d+/, (_, kopf) => kopf + zeile + feld)
+}
+
 /**
  * Schiebt in einem Listentext die `zeile` aller Anker mit `datei` = ziel und zeile >= ab um um.
  * `lies(pfad)` liefert den Text der Zieldatei (Endstand nach der Einfügung) oder null. Rückgabe: { text, geschoben, fehler }

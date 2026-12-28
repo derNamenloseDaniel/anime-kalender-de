@@ -8,7 +8,7 @@ import { lauf } from './nacht-merger.mjs'
 import { echteWelt } from './nacht-merger-welt.mjs'
 import { zaehlerWelt } from './nacht-merger-zaehler.mjs'
 import { schalterFest } from './zug-schalter-fest.mjs'
-import { ANZEIGE, FILME, LISTE, STAND, filmListe, mutant, neueKulisse, quelltext, sh } from './zug-listen-kulisse.mjs'
+import { ANZEIGE, FILME, LISTE, STAND, filmListe, liste, mutant, neueKulisse, quelltext, sh } from './zug-listen-kulisse.mjs'
 
 schalterFest(true)
 
@@ -134,9 +134,9 @@ for (const [n, geprueft] of [[8480, 1], [8485, 2]]) {
   pruefe('… 8485 ändert dieselben Listenzeilen wie 8480: neu gerechnet, wartet jetzt darum', r.mit('MUTANTENLISTEN #8485').at(-1)?.endsWith(`Konflikt in ${LISTE}`) && r.mit('ÜBERSPRUNGEN #8485').length === 1, r.alle)
 }
 {
-  const kaputt = k.commit(basis, { [ANZEIGE]: quelltext('anzeige', ['neu']), [LISTE]: filmListe({ anzeige: 1 }), 'tools/mutationen/neu.json': filmListe({ anzeige: 1 }) })
+  const kaputt = k.commit(basis, { [ANZEIGE]: quelltext('anzeige', ['neu']), [LISTE]: filmListe({ anzeige: 1 }), 'tools/mutationen/neu.json': liste([2, 3, 4, 5].map((i) => mutant(FILME, 'film-', i))) })
   const r = fahre([8480], { zugStand: kaputt })
-  pruefe('8480 schiebt eine Quelle, auf die eine neue Liste von zug zeigt -> Nachzug, mit Grund', gleich([r.gemergt, r.nachgezogen], [[], [8480]]) && r.mit('MUTANTENLISTEN')[0]?.endsWith('neu.json: 4 verrutschte Anker, erlaubt 0'), r.alle)
+  pruefe('8480 schiebt eine Quelle, auf die eine neue Liste von zug mehrdeutig zeigt -> Nachzug, mit Grund', gleich([r.gemergt, r.nachgezogen], [[], [8480]]) && r.mit('MUTANTENLISTEN')[0]?.endsWith('neu.json: 4 verrutschte Anker, erlaubt 0'), r.alle)
   pruefe('… und kommt gar nicht erst an die Tore vor dem Merge', r.mit('ZEIT')[0]?.includes('listen ') && !r.mit('ZEIT')[0].includes('nachrechnen'), r.alle)
 }
 {

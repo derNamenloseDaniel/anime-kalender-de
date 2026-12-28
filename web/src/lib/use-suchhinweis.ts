@@ -3,6 +3,7 @@ import { todayIso } from '@shared/time.ts'
 import type { Title } from '@shared/types.ts'
 import { loadAllTitles, loadOhneSynchroNamen, loadSynonyme, synonymeFuer, type Dataset } from './data.ts'
 import { filterTitles, titelFuerAnsichtGen, type FilterState } from './filters.ts'
+import { ladeSuchVarianten } from './search.ts'
 import { berechneHinweisGen, type Suchhinweis } from './suchhinweis.ts'
 import { titelQuelle } from './titel-quelle.ts'
 import { useZeitscheibe } from './use-zeitscheibe.ts'
@@ -25,7 +26,7 @@ export interface Mengen {
 
 /** Die beiden Titelmengen samt Synonymen (dieselben Versprechen wie in der App: jede Datei kommt nur einmal). */
 export async function ladeMengen(data: Dataset): Promise<Mengen> {
-  const [alle, ohne] = await Promise.all([loadAllTitles(data), loadOhneSynchroNamen(), loadSynonyme()])
+  const [alle, ohne] = await Promise.all([loadAllTitles(data), loadOhneSynchroNamen(), loadSynonyme(), ladeSuchVarianten()])
   return { alle, ohne }
 }
 

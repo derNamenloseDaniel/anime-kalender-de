@@ -12,6 +12,14 @@
     "grund": "A4 (PR 5721): Vergleich gegen die Basis (im Sammelzug origin/zug), gleichlautend mit dem Kern."
   },
   {
+    "satz": "| Quelltext geändert (auch eine einzelne Zeile), umgeschrieben, verschoben | Angepasste Anker in `tools/mutationen/*.json` im selben Commit (Lehre 226), `pipeline/check-logic.ts` und `pipeline/check-*` nach wörtlichen Stücken der entfernten Zeilen greppen, `grep -rn \"<Zeile>\" tools/mutationen/`, `node tools/mutationsanker-alle.test.mjs` (seit 23.11.2026 sperrt `.claude/hooks/anker-wache.js` jeden `git push` bei totem Anker des Diffs, Lehre 227;",
+    "grund": "Zeilenrauschen (28.12.2026): Nur verschobene Zeilen ändern keine Mutantenliste mehr, und `zeilentext` ist der vorgesehene Bezug für mehrdeutige Anker; die Blätter beruehrt-1 und mutation-liste sagen das jetzt."
+  },
+  {
+    "satz": "- Anker nach Funktionsname plus Muster, nie nach Zeilentext;",
+    "grund": "Zeilenrauschen (28.12.2026): Nur verschobene Zeilen ändern keine Mutantenliste mehr, und `zeilentext` ist der vorgesehene Bezug für mehrdeutige Anker; die Blätter beruehrt-1 und mutation-liste sagen das jetzt."
+  },
+  {
     "satz": "`tools/check-logic-liste.txt` nach dem Eintragen:",
     "grund": "Q7b (04.12.2026): Sortierpflicht der Prüfliste entfallen, merge=union brach sie; Blatt lokal-pruefen.md und Kern nennen jetzt nur noch Dubletten."
   },

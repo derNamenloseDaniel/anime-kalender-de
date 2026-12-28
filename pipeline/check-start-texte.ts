@@ -1,6 +1,6 @@
 /**
  * Start-Budget (19.11.2026): Die Texte der nachgeladenen Ansichten liegen in `web/src/lib/i18n-spaet.ts`. Jede Datei, die die App per
- * `import('…')` nachlädt, muss sie importieren (sonst zeigt die Ansicht rohe Schlüssel), und kein Schlüssel steht in beiden Tafeln.
+ * `import('…')` nachlädt, muss sie importieren (sonst zeigt die Ansicht rohe Schlüssel; ein Paket, das nur rechnet, ist ausgenommen, `rechnetNur`), und kein Schlüssel steht in beiden Tafeln.
  * „News“, „Entdecken“ und (seit 28.12.2026) die Datenbank laden nur ihre eigene Tafel (`i18n-spaet-<name>.ts`): Dann muss sie jeden späten Schlüssel tragen, den eine Datei ihres
  * Pakets nennt, und niemand im Paket holt die ganze Tafel.
  * Der Kalender ist ausgenommen: Er nennt nur frühe Texte (`check-kalender-paket.ts`), die Tafel wäre schwerer als er selbst.
@@ -60,12 +60,19 @@ export function genannteSchluessel(text: string, spaete: ReadonlySet<string>): s
   return [...new Set([...ganz, ...[...spaete].filter((k) => anfaenge.some((a) => k.startsWith(a)))])]
 }
 
+/** Ein Paket, das nur rechnet (`such-varianten.ts`, 28.12.2026), braucht keine Texte: eine `.ts`-Wurzel, deren Dateien außerhalb des Starts nirgends `i18n` nennen. */
+export function rechnetNur(wurzel: string, lies: (p: string) => string | undefined, start: ReadonlySet<string>): boolean {
+  return wurzel.endsWith('.ts') && [...paketDateien(wurzel, lies, start)].every((p) => !/i18n/.test(lies(p) ?? ''))
+}
+
 const quellen = new Map(dateien(SRC).map((p) => [p, readFileSync(p, 'utf8')] as const))
 const wurzeln = nachgeladeneWurzeln(quellen).filter((p) => !p.endsWith('KalenderBereich.tsx'))
 /* 7 seit 16.12.2026: der Patch-Notes-Dialog liegt statisch im Bündel, damit ein alter Tab ihn noch öffnet (PR 6983). */
 pruefe('es gibt nachgeladene Wurzeln', wurzeln.length >= 7, wurzeln.length)
 const tafelVon = (p: string) => TAFEL.exec(quellen.get(p) ?? '')?.[1]?.split('/').pop()
-const ohne = wurzeln.filter((p) => !tafelVon(p))
+const liesQuelle = (p: string) => (existsSync(p) ? readFileSync(p, 'utf8') : undefined)
+const startDateien = paketDateien(join(SRC, 'main.tsx'), liesQuelle)
+const ohne = wurzeln.filter((p) => !tafelVon(p) && !rechnetNur(p, liesQuelle, startDateien))
 pruefe('jede nachgeladene Wurzel importiert eine Tafel der späten Texte', ohne.length === 0, ohne.map((p) => p.replace(SRC, '')))
 
 const tafeln = readdirSync(LIB).filter((n) => /^i18n-(spaet(-[a-z]+)?|antwort|filter|herkunft|sprecher|tv|zeilen)\.ts$/.test(n) && n !== 'i18n-spaet-ablage.ts')
@@ -73,8 +80,8 @@ const jeTafel = new Map(tafeln.map((n) => [n, schluessel(quellen.get(join(LIB, n
 const spaet = new Set([...jeTafel.values()].flat())
 pruefe('kein Schlüssel steht in zwei späten Tafeln', spaet.size === [...jeTafel.values()].flat().length, [...jeTafel.values()].flat().filter((k, i, a) => a.indexOf(k) !== i))
 {
-  const lies = (p: string) => (existsSync(p) ? readFileSync(p, 'utf8') : undefined)
-  const start = paketDateien(join(SRC, 'main.tsx'), lies)
+  const lies = liesQuelle
+  const start = startDateien
   const imStart = [...start].filter((p) => genannteSchluessel(lies(p) ?? '', spaet).length > 0).map((p) => p.split(/[\\/]/).pop()).sort()
   /* Sie zeigt den Text nur im Filterfeld, das die ganze Tafel mitbringt. Käme eine Datei dazu, die auch neben „News“ steht, fehlte ihr Text dort. */
   pruefe('im Start-Bündel nennt nur die Zahl der Filterpille späte Texte', imStart.join() === 'ui.tsx', imStart)
@@ -109,6 +116,11 @@ const frueh = readdirSync(LIB).filter((n) => /^i18n(-[a-z]+)?\.tsx?$/.test(n) &&
 pruefe('die späten Texte sind nicht leer', spaet.size > 400, spaet.size)
 pruefe('kein Schlüssel steht in der frühen und der späten Tafel', frueh.every((k) => !spaet.has(k)), frueh.filter((k) => spaet.has(k)))
 pruefe('Fall: Wurzel ohne Import wird erkannt', nachgeladeneWurzeln(new Map([['/x/a.tsx', "x(() => import('./B.tsx'))"]])).join() === resolve('/x/B.tsx'))
+{
+  const w: Record<string, string> = { '/r/rechnen.ts': "import { a } from './a.ts'", '/r/a.ts': 'export const a = 1', '/r/text.ts': "import { a } from './mit.ts'", '/r/mit.ts': "import { t } from './i18n.tsx'", '/r/Bild.tsx': 'export const b = 1' }
+  const l = (p: string) => w[p.replace(resolve('/'), '/').replace(/\\/g, '/')]
+  pruefe('Fall: nur ein Paket ohne Texte darf ohne Tafel sein', ['/r/rechnen.ts', '/r/text.ts', '/r/Bild.tsx'].map((p) => rechnetNur(resolve(p), l, new Set())).join() === 'true,false,false')
+}
 pruefe('Fall: typeof import zählt nicht', nachgeladeneWurzeln(new Map([['/x/a.tsx', "T<typeof import('./B.tsx').B>"]])).length === 0)
 
 {

@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-12-28T00:51:19.910Z",
+ "erzeugtAm": "2026-12-28T01:26:23.464Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1140,
-   "gesamt": 1326,
+   "gemeldet": 1143,
+   "gesamt": 1329,
    "offen": 186,
    "ohneSeite": 2,
    "suchAdressen": [
@@ -128,11 +128,6 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CW872C45",
      "titel": "Chillin’ in Another World with Level 2 Super Cheat Powers (Chillin' in Another World with Level 2 Super Cheat Powers)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D7CF6DBB",
-     "titel": "Shy (SHY Season 2)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -448,6 +443,11 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CJG4BM63",
      "titel": "Monster Girl Doctor",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CH86XWR9",
+     "titel": "Kaguya-sama: Love Is War",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -1074,7 +1074,8 @@
     "B0CJJKGFGW": 24,
     "B0CHH94HQ2": 24,
     "B0BZWFR7H1": 24,
-    "B0CJLTMLBT": 25,
+    "B0CWKZ91KX": 25,
+    "B0CJLB4CMP": 25,
     "B0CJYLSY3D": 13,
     "B0CHNG6BCQ": 13,
     "B0H45KB3MK": 23,

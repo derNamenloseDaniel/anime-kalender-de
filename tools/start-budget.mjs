@@ -7,6 +7,7 @@
  * Nicht gezählt: dynamisch geladene Chunks, Bilder, die vollen Dateien der Nicht-Wochen-Ansichten, das Nachladen nach dem Start.
  * **Zwei feste Teile** (27.12.2026): Code (samt `meta.json`) höchstens 180 KB, Startdatei der Woche höchstens 10 KB, zusammen 190 KB. Die Startdatei hält ihre Grenze durch Bauart
  * (`pipeline/lib/wochen-teilen.ts`); eine volle Woche macht den Bau also nicht mehr rot, nur eigener Code.
+ * Das Skript kennt zwei Wochen (`NAECHSTE_WOCHE`, `teil` steht dann zweimal darin); der Besuch lädt eine davon, gezählt wird die größere.
  * Jedes `<script src>` und `<link>` der HTML wird gelesen; ein `link rel` außerhalb der Ausnahmeliste ergibt Exit 1 statt still zu fehlen.
  *
  * Aufruf: `node tools/start-budget.mjs [dist-ordner]` (Vorgabe `dist`). Exit 1 über der Grenze oder bei fehlender Datei.
@@ -66,14 +67,15 @@ export function startDateien(html) {
       else vorab.push(pfad(a.href, 'link'))
     } else if (!rels.some((r) => AUSNAHMEN.includes(r))) fehler.push(`link rel="${a.rel ?? ''}" ist weder gezählt noch ausgenommen`)
   }
-  const teil = /teil = (\[[^\]]*\])/.exec(html)
+  const wochen = [...html.matchAll(/teil = (\[[^\]]*\])/g)].map((m) => JSON.parse(m[1]).map((n) => `data/${n}.json`))
   if (fehler.length) return { fehler: fehler.join('; ') }
   if (!bundel.length) return { fehler: 'kein Einstiegsskript in index.html' }
   if (!css.length) return { fehler: 'kein Stylesheet in index.html' }
-  if (!teil) return { fehler: 'Vorlade-Skript (teil = [...]) fehlt in index.html' }
-  const daten = JSON.parse(teil[1]).map((n) => `data/${n}.json`)
+  if (!wochen.length) return { fehler: 'Vorlade-Skript (teil = [...]) fehlt in index.html' }
+  const [daten, naechste = []] = wochen
+  const ohneMeta = (liste) => liste.filter((d) => d !== 'data/meta.json')
   /* Was neben `meta.json` steht, ist die Woche, auch unter ihrem alten Namen (Basis eines PR). */
-  return { dateien: ['index.html', ...bundel, ...vorab, ...kalenderPaket(html), ...css, ...daten], css, woche: daten.filter((d) => d !== 'data/meta.json') }
+  return { dateien: ['index.html', ...bundel, ...vorab, ...kalenderPaket(html), ...css, ...daten], css, woche: ohneMeta(daten), naechste: ohneMeta(naechste) }
 }
 
 /** gzip-Größe je Datei; fehlt eine Datei, steht sie in `fehlt`. */
@@ -105,13 +107,14 @@ export function bewerte(dist, grenzeCode = GRENZE_CODE, grenzeWoche = WOCHE_STAR
   if (!existsSync(indexPfad)) return { code: 1, text: `start-budget: ${indexPfad} fehlt (erst bauen)` }
   const start = startDateien(readFileSync(indexPfad, 'utf8'))
   if (start.fehler) return { code: 1, text: `start-budget: ${start.fehler}` }
-  const { zeilen, fehlt } = messe(dist, start.dateien)
+  const { zeilen, fehlt } = messe(dist, [...start.dateien, ...start.naechste])
   if (fehlt.length) return { code: 1, text: `start-budget: Datei fehlt in ${dist}: ${fehlt.join(', ')}` }
   const schriften = startSchriften(dist, start.css)
   if (schriften.length) return { code: 1, text: `start-budget: Webschrift im Start-CSS (nicht gezählt, nicht vorgesehen): ${schriften.join(', ')}` }
   const summeVon = (liste) => liste.reduce((s, z) => s + z.bytes, 0)
-  const woche = summeVon(zeilen.filter((z) => start.woche.includes(z.pfad)))
-  const code = summeVon(zeilen) - woche
+  const [laufende, naechste] = [start.woche, start.naechste].map((liste) => summeVon(zeilen.filter((z) => liste.includes(z.pfad))))
+  const woche = Math.max(laufende, naechste)
+  const code = summeVon(zeilen) - laufende - naechste
   const kb = (b) => (b / KB).toFixed(1)
   const teile = `Code ${kb(code)} von ${kb(grenzeCode)} KB, Woche ${kb(woche)} von ${kb(grenzeWoche)} KB`
   if (code <= grenzeCode && woche <= grenzeWoche) return { code: 0, text: `start-budget: ${kb(code + woche)} KB gzip, ${kb(grenzeCode - code)} KB Luft für Code (${teile})${warnZeile(grenzeCode - code, kb)}` }

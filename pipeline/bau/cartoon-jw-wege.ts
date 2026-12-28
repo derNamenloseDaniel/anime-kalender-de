@@ -15,7 +15,7 @@ const wegeZahl = (titel: Title[]): number => titel.reduce((n, t) => n + (t.watch
 
 /** Gibt die Zahl der neuen Bezugswege zurück. */
 /** `jw` ist `data/justwatch-audio.json`, wie es der Bau liest (Formen von Cartoon- und Anime-Seite weichen im Typ ab, nicht in den Daten). */
-export function ergaenzeCartoonJwWege(titel: Title[], jwRoh: object): number {
+export function ergaenzeCartoonJwWege(titel: Title[], jwRoh: object, hoechstens?: number): number {
   const jw = jwRoh as Record<string, JwEintrag>
   const checks = loadDubChecks()
   const handNein = neinHandbelege(checks)
@@ -24,7 +24,7 @@ export function ergaenzeCartoonJwWege(titel: Title[], jwRoh: object): number {
   const vorher = wegeZahl(titel)
   const mehrdeutig = new Set<string>()
   const alsMap = new Map(titel.map((t) => [t.id, t]))
-  ergaenzeWegeOhneWeg({ titles: alsMap, jw, handNein, tmdbMehrdeutig: mehrdeutig, istTot, entfernt: entfernteVerweise() })
+  ergaenzeWegeOhneWeg({ titles: alsMap, jw, handNein, tmdbMehrdeutig: mehrdeutig, istTot, entfernt: entfernteVerweise(), hoechstens })
   ergaenzeJwWeitereWege({ titles: titel, jw, tmdbMehrdeutig: mehrdeutig, istTot })
   return wegeZahl(titel) - vorher
 }

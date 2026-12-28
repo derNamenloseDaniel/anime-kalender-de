@@ -1,14 +1,24 @@
 /**
- * **Wer oben genannt wird, steht unten** (28.12.2026, N205): Der Kopf nennt jeden Anbieter aus `dubHinweis`. Für Apple TV, Amazon Video,
- * maxdome und andere ohne eigene Plattform speichert kein Sammler eine Adresse; bei 1112 von 1268 Filmen fehlten sie darum unten.
- * Hier steht, wer noch keine Zeile hat, gebündelt je Angebotsart; einzeln gelistet waren es bis zu zehn Zeilen ohne Link (bei 390 px gesehen).
+ * **Wer oben genannt wird, steht unten** (28.12.2026, N205): Der Kopf nennt jeden Anbieter aus `dubHinweis`; bei 1112 von 1268 Filmen fehlten
+ * welche in der Liste. Die meisten bringt die Adresse aus `film-wege.ts` als Pille dorthin. Hier steht der Rest ohne Adresse, gebündelt je
+ * Angebotsart; einzeln gelistet waren es bis zu zehn Zeilen ohne Link (bei 390 px gesehen).
  */
 import { PLATFORMS, type Title } from '@shared/types.ts'
 
 type Titel = Pick<Title, 'format' | 'dubHinweis' | 'streams' | 'watchLinks'>
 
-/** Name ohne Verkaufszusatz: „Apple TV Store“ und „Apple TV“, „ZDF Select Amazon Channel “ und „ZDF Select“ sind derselbe Anbieter. */
-const kern = (name: string): string => name.trim().replace(/ (Amazon Channel|Apple TV channel|Store|Standard with Ads|with Ads)$/i, '').toLowerCase()
+/** Derselbe Anbieter unter zwei Namen: Kauf und Werbetarif bei Amazon öffnen die Prime-Seite des Titels, MagentaTV+ und Kixi Select heißen am Weg kürzer. */
+const GLEICH: Record<string, string> = { 'amazon video': 'prime video', 'amazon mx player': 'prime video', 'magenta tv+': 'magentatv', 'kixi select': 'kixi' }
+
+/**
+ * Name ohne Verkaufszusatz: „Apple TV Store“ und „Apple TV“ sind derselbe Anbieter, „ZDF Select Amazon Channel “, „ZDF Select“ und der Weg
+ * „Amazon Prime (ZDF Select)“ derselbe Kanal.
+ */
+function kern(name: string): string {
+  const ohneOrt = name.trim().replace(/^Amazon Prime \((.+)\)$/i, '$1').replace(/ über Apple TV$/i, '').replace(/^Amazon (.+) Channel$/i, '$1')
+  const kurz = ohneOrt.replace(/ (Amazon Channel|Apple TV channel|Store|Standard with Ads|with Ads)$/i, '').toLowerCase()
+  return GLEICH[kurz] ?? kurz
+}
 
 /** Die Anbieter des Hinweises, die noch in keiner Zeile der Liste stehen, mit ihren Angebotsarten (Serien: immer Abo). */
 export function genannteOhneWeg(title: Titel): { name: string; arten: string }[] {

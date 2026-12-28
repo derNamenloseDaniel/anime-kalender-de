@@ -7,18 +7,25 @@
  * holt das Panel beim Öffnen ohnehin.
  */
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
-import { amazonKanalName } from '../lib/amazon-kanal-name.ts'
 import { log, readJson } from '../lib/util.ts'
 import { adressePasst } from '../../shared/adresse-passt.ts'
+import { providerName } from '../../shared/mappings-anbieter.ts'
 import type { Title, WatchLink } from '../../shared/types.ts'
 import type { SynopsisEintrag } from './13-1-anreichern.ts'
 import { jwForm } from './animationsfilme.ts'
 import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 
+/** Unser Anbietername; wo er nur aus Großbuchstaben am Wortanfang besteht („Kika“, „Mgm Plus“), gilt die Schreibweise von JustWatch. */
+function schreibweise(roh: string): string {
+  const name = providerName(roh)
+  return name.toLowerCase() === roh.toLowerCase() && name === roh.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) ? roh : name
+}
+
 /** Der Name nennt, wen der Weg öffnet: Ein Kanal bei Amazon oder Apple TV ist nie der Anbieter selbst („Apple TV Amazon Channel“ führt zu Amazon). */
-export function wegName({ name, url }: Pick<WatchLink, 'name' | 'url'>): string {
-  if (name !== 'Amazon Video' && adressePasst(url, 'primevideo')) return amazonKanalName(name)
-  return name.replace(/ Apple TV Channel$/i, ' über Apple TV')
+export function wegName(roh: string, url: string): string {
+  const anbieter = roh.trim()
+  if (/^Amazon Video$/i.test(anbieter) || !adressePasst(url, 'primevideo')) return schreibweise(anbieter).replace(/ Apple TV Channel$/i, ' über Apple TV')
+  return `Amazon Prime (${schreibweise(anbieter.replace(/ Amazon Channel$/i, '').replace(/^Amazon (.+) Channel$/i, '$1'))})`
 }
 
 /** Die Wege je Film, die seine Titeldatei nicht führt. Die Titel selbst bleiben unverändert. */
@@ -27,9 +34,10 @@ export function filmWege(titel: Title[], roh: Record<string, FilmRoh>): Map<numb
   const mitRoh = new Set(filme.map((f) => f.id))
   const kopien = titel.filter((t) => mitRoh.has(t.id)).map((t) => ({ ...t, watchLinks: [...(t.watchLinks ?? [])] }))
   const amTitel = new Set(kopien.flatMap((t) => t.watchLinks))
-  ergaenzeCartoonJwWege(kopien, jwForm(filme, false))
+  const roheNamen = new Map(filme.flatMap((f) => (f.jw ?? []).map((a) => [providerName(a.anbieter), a.anbieter] as const)))
+  ergaenzeCartoonJwWege(kopien, jwForm(filme, false), Infinity)
   return new Map(kopien.flatMap((t) => {
-    const neu = t.watchLinks.filter((w) => !amTitel.has(w)).map((w) => ({ ...w, name: wegName(w) }))
+    const neu = t.watchLinks.filter((w) => !amTitel.has(w)).map((w) => ({ ...w, name: wegName(roheNamen.get(w.name)!, w.url) }))
     return neu.length ? [[t.id, neu] as const] : []
   }))
 }

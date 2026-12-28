@@ -29,6 +29,7 @@ const { schreibeAnimationsfilme } = await import('./bau/animationsfilme.ts')
 const { lagereCartoonHandlungenAus } = await import('./bau/cartoon-handlungen.ts')
 const { ergaenzeFilmWege, filmWege, wegName } = await import('./bau/film-wege.ts')
 const { synopsenDatei } = await import('../shared/synopsis-gruppe.ts')
+const { stripAffiliate } = await import('../shared/mappings-anbieter.ts')
 
 let verletzt = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -77,6 +78,23 @@ pruefe('Dienste mit eigener Plattform behalten ihre Adresse wörtlich, auch ohne
   angebot('Netflix', 'FLATRATE', 'https://www.netflix.com/title/1?at=x', ['en']),
   angebot('RTL+ Max Amazon Channel', 'FLATRATE', AMAZON),
 ), { 'Netflix FLATRATE': 'https://www.netflix.com/title/1?at=x', 'RTL+ Max Amazon Channel FLATRATE': AMAZON })
+
+console.log('Fremde Kennungen:')
+const rein = (url: string): string => stripAffiliate(url)
+const SERIE = 'https://tv.apple.com/de/season/staffel-1/umc.cmc.65'
+pruefe('Apple TV: Partnerkennung weg, Fassung und Serie bleiben', [
+  rein(`${SERIE}?at=1000l3V2&ct=app_tvplus&itscg=30200&itsct=justwatch_tv&playableId=tvs.sbd.9001%3A12&showId=umc.cmc.721`), rein(`${SERIE}?ct=app_tv&itsct=justwatch_tv`), rein(SERIE),
+], [`${SERIE}?playableId=tvs.sbd.9001%3A12&showId=umc.cmc.721`, SERIE, SERIE])
+pruefe('ZDF, ARD, Videobuster, Paramount+, Plex: Seite und Anker bleiben', [
+  rein('https://www.zdf.de/animation/x-movie-100?at_medium=StreamingGuide&at_campaign=justwatch'),
+  rein('https://www.ardmediathek.de/serie/x/staffel-1/Y3Jp/1?at_medium=justwatch&at_campaign=c0040&at_target=Folge+1'),
+  rein('https://www.videobuster.de/dvd-bluray-verleih/75385/x?campaign=vb50feed#rental&rental-dvd'),
+  rein('https://www.paramountplus.com/shows/x/?searchReferral='),
+  rein('https://watch.plex.tv/movie/x?utm_content=5d77&utm_campaign=a&autoplay=1&catalog=1'),
+], ['https://www.zdf.de/animation/x-movie-100', 'https://www.ardmediathek.de/serie/x/staffel-1/Y3Jp/1', 'https://www.videobuster.de/dvd-bluray-verleih/75385/x#rental&rental-dvd', 'https://www.paramountplus.com/shows/x/', 'https://watch.plex.tv/movie/x?autoplay=1&catalog=1'])
+pruefe('dieselben Namen bei einem anderen Anbieter bleiben', [
+  rein('https://shop.invalid/x?at=2&ct=1&campaign=3&at_medium=4&searchReferral=5'), rein('https://notzdf.de/x?at_medium=4'), rein('https://watch.amazon.de/detail?gti=amzn1.dv.gti.1'),
+], ['https://shop.invalid/x?at=2&ct=1&campaign=3&at_medium=4&searchReferral=5', 'https://notzdf.de/x?at_medium=4', 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.1'])
 
 const FILM = -100900001
 const ZWEITER = -100900033
@@ -152,8 +170,13 @@ pruefe('was der Titel schon führt, kommt nicht doppelt', doppelt, ['Amazon Prim
 pruefe('eine Serie und ein Film ohne Rohdaten bleiben ohne Wege', fremd, 0)
 pruefe('die Titel selbst bleiben unverändert', liste, vorher)
 pruefe('der Name nennt, wen der Weg öffnet', [
-  wegName({ name: 'Amazon Video', url: AMAZON }), wegName({ name: 'Kinderwelt Amazon Channel', url: AMAZON }), wegName({ name: 'Ard Plus Apple Tv Channel', url: APPLE }), wegName({ name: 'maxdome', url: MAXDOME }),
-], ['Amazon Video', 'Amazon Prime (Kinderwelt)', 'Ard Plus über Apple TV', 'maxdome'])
+  wegName('Amazon Video', AMAZON), wegName(' Kinderwelt Amazon Channel', AMAZON), wegName('Amazon Arthaus Channel', AMAZON), wegName('Die Biene Maja & Friends', AMAZON), wegName('ARD Plus Apple TV channel ', APPLE), wegName('maxdome Store', MAXDOME),
+], ['Amazon Video', 'Amazon Prime (Kinderwelt)', 'Amazon Prime (Arthaus)', 'Amazon Prime (Die Biene Maja & Friends)', 'ARD Plus über Apple TV', 'maxdome'])
+pruefe('Schreibweise des Anbieters, wo unsere Tabelle keine führt', [wegName('KiKA', 'https://www.kika.de/x'), wegName('MGM Plus Amazon Channel', AMAZON), wegName('Kixi Select Amazon Channel', AMAZON), wegName('Magenta TV+', 'https://www.magenta.tv/x')], ['KiKA', 'Amazon Prime (MGM Plus)', 'Amazon Prime (KIXI)', 'MagentaTV'])
+const kanaele = ['A', 'B', 'C', 'D', 'E'].map((n) => ({ anbieter: `Kanal ${n} Amazon Channel`, art: 'FLATRATE', url: `${AMAZON}${n}` }))
+let alleKanaele: string[] = []
+await still(() => void (alleKanaele = filmWege(liste.slice(0, 1), { [liste[0]!.id]: film(liste[0]!.id, { jw: kanaele }) }).get(liste[0]!.id)!.map((w) => w.name)))
+pruefe('mehr als vier Wege: keiner fällt weg', alleKanaele, ['A', 'B', 'C', 'D', 'E'].map((n) => `Amazon Prime (Kanal ${n})`))
 rmSync(join(wurzel, 'data/animationsfilme.json'))
 const eintraege = { [FILM]: { satz: 'Bleibt.' } }
 const stumm = await still(() => ergaenzeFilmWege(eintraege, liste))
@@ -214,13 +237,17 @@ async function stufe(t: Title): Promise<string> {
 const film1 = liste.find((t) => t.id === FILM)!
 pruefe('solange die Gruppe fehlt, steht der Kasten eines Films nicht fest; bei Serie und Anime-Film schon', [await stufe(film1), await stufe({ ...film1, format: 'TV' }), await stufe({ ...film1, westlich: undefined })], ['offen', 'kasten', 'kasten'])
 pruefe('die Hülle darunter ist so lange unsichtbar', ruheKlasse('offen', 'kasten'), 'invisible contents')
+const text = (): MiniKnoten | undefined => dom.wurzel.finde((k: MiniKnoten) => k.getAttribute('data-ohne-adresse') !== null)[0]
+const verdeckt = (): boolean => /(^| )invisible( |$)/.test(text()?.getAttribute('class') ?? '')
 await oeffne(FILM)
+pruefe('vor der Gruppe hält der Text der Anbieter ohne Adresse nur seinen Platz', [text()?.textContent, verdeckt()], ['Abo bei Apple TVKauf und Leihe bei Amazon Video, Apple TV Store, maxdome Store', true])
 pruefe('vor der Gruppe: kein Kauf-Link, der Netflix-Link steht', [links(APPLE).length, links('https://www.netflix.com/title/1').length], [0, 1])
 auf()
 await ruhig()
 pruefe('mit der Gruppe: ein Link je Anbieter, auch wo Kauf und Leihe dieselbe Seite haben', [links(APPLE).length, links(MAXDOME).length, links(AMAZON).length], [1, 1, 2])
 pruefe('der Link nennt den Anbieter und behauptet kein Deutsch', [links(APPLE)[0]!.includes('Apple TV'), /DE\s*✓/.test(links(APPLE)[0]!)], [true, false])
 pruefe('jede Pille sagt, ob es dort Geld kostet: Kauf, Abo, kostenlos', [links(APPLE)[0]!.includes('Kauf / Leihe'), links(AMAZON).map((x) => [x.includes('Abo'), x.includes('Kauf / Leihe')]), links('https://www.youtube.com/watch?v=abc')[0]!.includes('Kostenlos')], [true, [[true, false], [false, true]], true])
+pruefe('mit der Gruppe entfällt der Text: Jeder genannte Anbieter hat seine Pille', text() === undefined, true)
 pruefe('ohne Adresse kein Link: freenet meinVOD', dom.wurzel.finde((k: MiniKnoten) => k.tagName === 'A' && /meinVOD/i.test(k.textContent ?? '')).length, 0)
 /* Der erste Durchlauf nach dem Wechsel, noch vor jedem Effekt: Die Wege des vorigen Films dürfen nicht am neuen stehen. */
 const gesehen: number[] = []

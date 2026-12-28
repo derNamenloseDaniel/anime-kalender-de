@@ -1,4 +1,4 @@
 datum: '2026-12-28'
 kategorie: bugfix
-text: "Filmseiten führen jeden oben genannten Anbieter"
-untertitel: "Ohne bekannte Adresse steht er dort ohne Link"
+text: "Animationsfilme führen alle Anbieter in der Liste"
+untertitel: "Mit Link, sobald wir die Adresse kennen"

@@ -46,6 +46,8 @@ interface WegeOhneWeg {
   entfernt?: ReadonlySet<string>
   /** `crKatalogNein`: Der deutsche Crunchyroll-Katalog verneint Deutsch für den Titel; dann kommt bei Titeln ohne Weg kein Crunchyroll-Weg (N-813). */
   crNein?: (title: Title, kanalUrl?: string) => boolean
+  /** Wege je Titel. Filme ohne Grenze: Ihr Kopf nennt ohnehin jeden Anbieter, und der Kasten fasst die Amazon-Kanäle in einer Pille zusammen. */
+  hoechstens?: number
 }
 
 /**
@@ -71,7 +73,7 @@ interface WegeOhneWeg {
  * | ohne Stream, aber mit anderem Weg: nur digitale Wege, kein Disc-Händler | ein geprüfter Weg bei einem Anbieter beantwortet die Frage nach den anderen nicht (26.12.2026) |
  * | höchstens vier je Titel | eine Liste von zwölf Amazon-Varianten beantwortet keine Frage |
  */
-export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istTot, entfernt = new Set(), crNein = () => false }: WegeOhneWeg) {
+export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istTot, entfernt = new Set(), crNein = () => false, hoechstens = 4 }: WegeOhneWeg) {
   let jwWege = 0
   for (const title of titles.values()) {
     /* Ohne Stream, aber mit anderem Bezugsweg: nur digitale Wege dazu, nie ein Disc-Händler (PR 3018, PR 3029). */
@@ -131,7 +133,7 @@ export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istT
           ? {}
           : { zugang: a.art === 'FLATRATE' ? 'abo' : a.art === 'FREE' || a.art === 'ADS' ? 'kostenlos' : 'kauf' }),
       } as WatchLink)
-      if (wege.length >= 4) break
+      if (wege.length >= hoechstens) break
     }
     if (!wege.length) continue
     /* Ein geprüfter eigener Weg bleibt vorn. */

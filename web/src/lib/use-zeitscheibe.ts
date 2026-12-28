@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { startTransition, useEffect, useRef, useState } from 'react'
 
 /** Wie lange ein Stück am Stück rechnen darf, bevor der Hauptfaden wieder frei wird (unter der 50-ms-Grenze für „lange Aufgaben"). */
 const BUDGET_MS = 12
@@ -18,6 +18,9 @@ function abgeben(): Promise<void> {
  * `erzeuge` liefert einen Generator, der zwischendurch `yield`et (siehe `sucheGen`). Das Ergebnis erscheint, sobald er fertig ist; bis dahin
  * bleibt das vorige stehen und `laeuft` ist wahr. Ändert sich `abhaengig` währenddessen, wird der alte Lauf verworfen — es rechnet immer
  * nur der jüngste. Ist die Rechnung billig (leere Suche), steht das Ergebnis schon im ersten Durchgang da, ohne Zwischenbild.
+ *
+ * Löst ein Ergebnis ein älteres ab, wird auch **gezeichnet** in Stücken (`startTransition`): Die neue Trefferliste hielt sonst den nächsten Buchstaben auf (N220).
+ * Steht noch der Platzhalter `leer`, kommt es sofort.
  */
 export function useZeitscheibe<T>(erzeuge: () => Generator<void, T>, abhaengig: unknown[], leer: T): { wert: T; laeuft: boolean; veraltet: boolean } {
   /* Der erste Lauf beginnt schon beim Anlegen: ist er billig, gibt es nie ein leeres Bild. */
@@ -40,7 +43,9 @@ export function useZeitscheibe<T>(erzeuge: () => Generator<void, T>, abhaengig: 
         const r = gen.next()
         if (verworfen) return
         if (r.done) {
-          setZustand({ wert: r.value, laeuft: false, abh: abhaengig })
+          const zeige = () => setZustand({ wert: r.value, laeuft: false, abh: abhaengig })
+          if (zustand.wert === leer) zeige()
+          else startTransition(zeige)
           return
         }
         if (performance.now() - von > BUDGET_MS) {

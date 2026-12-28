@@ -22,7 +22,10 @@ const pruefe = (name, ok, gefunden) => {
   console.error(`  ✖ ${name} — gefunden: ${JSON.stringify(gefunden)}`)
 }
 
-async function lauf(buendel, schrift = 'da') {
+/** Das Bündel lädt schon im Kopf vor (`/datenbank/`); ein Stylesheet hält den Rest der Seite so lange auf, dass der Fehler vor dem Körper da ist. */
+const VORGELADEN = html.replace('</head>', '<link rel="modulepreload" href="/assets/index-test.js"><link rel="stylesheet" href="/langsam.css"><script>1</script></head>')
+
+async function lauf(buendel, schrift = 'da', seite = html) {
   const browser = await chromium.launch({ executablePath: process.env.AK_CHROMIUM || undefined })
   const page = await browser.newPage()
   const zaehler = { seite: 0, buendel: 0 }
@@ -34,9 +37,13 @@ async function lauf(buendel, schrift = 'da') {
     const pfad = adresse.pathname
     if (pfad === '/') {
       zaehler.seite++
-      return route.fulfill({ status: 200, contentType: 'text/html', body: html })
+      return route.fulfill({ status: 200, contentType: 'text/html', body: seite })
     }
     if (pfad.endsWith('.woff2')) return schrift === 'fehlt' ? route.fulfill({ status: 404, contentType: 'text/html', body: 'nicht da' }) : route.fulfill({ status: 200, contentType: 'font/woff2', body: 'x' })
+    if (pfad === '/langsam.css') {
+      await new Promise((f) => setTimeout(f, 400))
+      return route.fulfill({ status: 200, contentType: 'text/css', body: '' })
+    }
     zaehler.buendel++
     if (buendel === 'gestartet') {
       if (zaehler.buendel > 1) await new Promise((r) => setTimeout(r, 1200))
@@ -68,6 +75,13 @@ console.log('\nBündel fehlt (404 als HTML)')
   pruefe('der Knopf hat den Fokus', r.meldung?.fokus === 'BUTTON', r.meldung)
   pruefe('der Riegel steht', r.riegel === '1', r.riegel)
   pruefe('der Knopf lädt neu', r.nachKnopf === 3, r.nachKnopf)
+}
+
+console.log('\nVorgeladenes Bündel fehlt, bevor der Körper der Seite da ist')
+{
+  const r = await lauf('fehlt', 'da', VORGELADEN)
+  pruefe('genau ein Neuladen', r.vorKnopf === 2, r.vorKnopf)
+  pruefe('danach dieselbe Meldung', r.meldung?.rolle === 'alert' && r.meldung?.knopf === 'Neu laden', r.meldung)
 }
 
 console.log('\nNormaler Start')

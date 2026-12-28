@@ -111,6 +111,7 @@ export function DatabaseView({
         liste={liste.slice(0, visible)}
         zahlen={teil?.zahlen ?? zahlen}
         platz={platz}
+        ausKopf={teil !== undefined}
         data={data}
         ausgeschlossen={filters.excluded}
         today={today}

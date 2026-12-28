@@ -299,14 +299,16 @@ console.log('\nVerdrahtung')
     const links: string[] = []
     const knoten = () => { const a: Record<string, string> = {}; return { setAttribute: (k: string, v: string) => { a[k] = v }, a, set rel(v: string) { a.rel = v }, set as(v: string) { a.as = v }, set href(v: string) { a.href = v }, set crossOrigin(v: string) { a.crossOrigin = v } } }
     const el: ReturnType<typeof knoten>[] = []
-    const doc = { createElement: () => { const k = knoten(); el.push(k); return k }, head: { appendChild: (k: ReturnType<typeof knoten>) => links.push(`${k.a.as}|${k.a.href}|${k.a.imagesrcset ?? ''}|${k.a.imagesizes ?? ''}|${k.a.fetchpriority ?? ''}`) } }
+    const doc = { createElement: () => { const k = knoten(); el.push(k); return k }, head: { appendChild: (k: ReturnType<typeof knoten>) => links.push(`${k.a.as ?? k.a.rel}|${k.a.href}|${k.a.imagesrcset ?? ''}|${k.a.imagesizes ?? ''}|${k.a.fetchpriority ?? ''}`) } }
     const speicherLauf = { getItem: (k: string) => ls[k] ?? null }
     new Function('document', 'location', 'localStorage', 'window', skript.replace(/^<script>|<\/script>$/g, ''))(doc, { hash, pathname: '/' }, speicherLauf, {})
     return links
   }
   const bildLinks = (l: string[]) => l.filter((x) => x.startsWith('image|'))
   const mit = bildLinks(lauf(bilder, '#/datenbank'))
-  pruefe('Vorladen: die Datenbank in der Vorgabe holt die Bilder mit hohem Vorrang, mit srcset und sizes der Kachel', mit.length === KACHEL_BILD_HOCH && mit[0] === `image|${bilder[0]!.src}|${bilder[0]!.srcSet}|${bilder[0]!.sizes}|high`, mit)
+  pruefe('Vorladen: die Datenbank in der Vorgabe holt das erste Bild mit hohem Vorrang, mit srcset und sizes der Kachel', mit.length === 1 && mit[0] === `image|${bilder[0]!.src}|${bilder[0]!.srcSet}|${bilder[0]!.sizes}|high`, mit)
+  const verbunden = (l: string[]) => l.filter((x) => x.startsWith('preconnect|')).map((x) => x.split('|')[1]).join()
+  pruefe('Vorladen: zum Rechner des zweiten steht nur die Verbindung (zwei Bilder nähmen dem Bündel die Leitung)', verbunden(lauf(bilder, '#/datenbank')) === 'https://s4.anilist.co' && verbunden(lauf(bilder, '#/datenbank', { hidden: '[1]' })) === '' && verbunden(lauf(bilder, '#/woche')) === '', lauf(bilder, '#/datenbank'))
   {
     const zwei = { datenbank: { von: HEUTE, bis: MORGEN }, bilderMorgen: kopfBilder([{ coverImage: tmdb('m') }, { coverImage: tmdb('a') }]) }
     const am = (iso: string, tage = {}) => {
@@ -315,9 +317,9 @@ console.log('\nVerdrahtung')
       zurueck()
       return [bildLinks(l).length, l.some((x) => x.includes('datenbank-kopf')), bildLinks(l).map((x) => /\/([^/|]+)\.jpg\|/.exec(x)?.[1]).join()] as const
     }
-    pruefe('Vorladen: am Bautag die Bilder des Bautags, am Folgetag (00:30 Berlin) die des Folgetags', am('2026-12-18T12:00:00Z').join() === '2,true,a,bx1-a' && am('2026-12-18T23:30:00Z').join() === '2,true,m,a', [am('2026-12-18T12:00:00Z'), am('2026-12-18T23:30:00Z')])
+    pruefe('Vorladen: am Bautag die Bilder des Bautags, am Folgetag (00:30 Berlin) die des Folgetags', am('2026-12-18T12:00:00Z').join() === '1,true,a' && am('2026-12-18T23:30:00Z').join() === '1,true,m', [am('2026-12-18T12:00:00Z'), am('2026-12-18T23:30:00Z')])
     pruefe('Vorladen: zwei Tage danach weder Kopfdatei noch Bilder', am('2026-12-20T12:00:00Z').join() === '0,false,', am('2026-12-20T12:00:00Z'))
-    pruefe('Vorladen: gleiche Bilder an beiden Tagen stehen nur einmal im Skript', am('2026-12-18T23:30:00Z', { bilderMorgen: bilder })[2] === 'a,bx1-a' && vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', bilder, bilderMorgen: bilder }) === vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', bilder }))
+    pruefe('Vorladen: gleiche Bilder an beiden Tagen stehen nur einmal im Skript', am('2026-12-18T23:30:00Z', { bilderMorgen: bilder })[2] === 'a' && vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', bilder, bilderMorgen: bilder }) === vorladeSkript({ base: '/', kennungen: {}, ersatz: 'e', bilder }))
   }
   pruefe('Vorladen: dazu weiter die Kopfdatei und meta.json (die Bilder ersetzen nichts)', lauf(bilder, '#/datenbank').filter((x) => x.startsWith('fetch|')).length === 2)
   pruefe('Vorladen: ohne Bilder im Bau kein Bild-Link und das Skript bleibt gültig', bildLinks(lauf(undefined, '#/datenbank')).length === 0 && lauf(undefined, '#/datenbank').length === 2)

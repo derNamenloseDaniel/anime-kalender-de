@@ -45,9 +45,9 @@ assert.deepEqual(gelockert(alt, null, [], JETZT_FEST), [], 'ohne Basis (Datei ne
 
 assert.match(tabelle({ Kalender: k }, { Kalender: g }), /\| Kalender \| 923 \(≤ 1000\) .* 194 KB \(≤ 195 KB\)/, 'Tabelle mit Grenze je Zelle')
 
-// A33: fünf Reiter nur im Profil `live` (die PR-Kette bleibt gleich lang), unter der echten Adresse des Seitenbaus.
+// A33 (seit 28.12.2026 mit Datenbankseite): sechs Reiter nur im Profil `live` (die PR-Kette bleibt gleich lang), unter der echten Adresse des Seitenbaus.
 const PR_SEITEN = { Kalender: '', Datenbank: '#/datenbank', Titel: '#/datenbank?t=21', Titelseite: 't/21/' }
-const REITER = { Saison: 'saison/', Entdecken: 'entdecken/', News: 'news/', Abo: 'abo/', Verpasst: 'verpasst/' }
+const REITER = { Datenbankseite: 'datenbank/', Saison: 'saison/', Entdecken: 'entdecken/', News: 'news/', Abo: 'abo/', Verpasst: 'verpasst/' }
 assert.deepEqual(SEITEN_JE_PROFIL, { pr: PR_SEITEN, live: { ...PR_SEITEN, ...REITER } }, 'Seiten je Profil')
 for (const adresse of Object.values(REITER)) assert.ok(ANSICHT_SEITEN.includes(adresse.slice(0, -1)), `${adresse}: der Seitenbau schreibt diese Seite`)
 
@@ -67,7 +67,7 @@ assert.equal(SEITEN.Titelseite, teilenPfad(titelKennung), 'Titelseite = Pfad des
 assert.equal(SEITEN.Titelseite, 't/21/', 'Titelseite misst t/21/')
 
 // A33: vorläufige Grenzen der Reiter (lokaler Median/Minimum × 2); ein lokaler Messwert liegt darin, eine Verdopplung fällt auf.
-assert.deepEqual(Object.keys(REITER).map((s) => [s, GRENZEN.live[s].lcp, GRENZEN.live[s].bytes]), [['Saison', 11500, 1700000], ['Entdecken', 12500, 2100000], ['News', 3300, 2000000], ['Abo', 5500, 1000000], ['Verpasst', 11000, 1500000]], 'LCP und Bytes je Reiter')
+assert.deepEqual(Object.keys(REITER).map((s) => [s, GRENZEN.live[s].lcp, GRENZEN.live[s].bytes]), [['Datenbankseite', 2500, 2000000], ['Saison', 11500, 1700000], ['Entdecken', 12500, 2100000], ['News', 3300, 2000000], ['Abo', 5500, 1000000], ['Verpasst', 11000, 1500000]], 'LCP und Bytes je Reiter')
 for (const s of Object.keys(REITER)) assert.deepEqual([GRENZEN.live[s].seo, GRENZEN.live[s].cls, GRENZEN.live[s].accessibility, GRENZEN.live[s].tbt, GRENZEN.live[s]['performance-langsam']], [69, 0.1, 100, 680, 48], `${s}: noindex-SEO 69, CLS-Budget, Bänder der Datenbank`)
 const news = { lcp: 2796, cls: 0, tbt: 451, bytes: 970406, performance: 67, accessibility: 100, 'best-practices': 96, seo: 69, benchmark: 2269 }
 assert.deepEqual(verstoesse('News', news, GRENZEN.live.News), [], 'Live-Median vom 27.12.2026: grün')

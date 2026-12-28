@@ -116,6 +116,9 @@ pruefe('Japan-Tage vor dem Fenster nur, wo AniList keine Saison nennt', dateien(
   const westlich = [[900331, '2026-11-03'], [900332, '2026-09-29'], [900333, '2026-10-09']] as const
   const gruppe = ausblickGruppen(westlich.map(([id]) => titel(id, { jpYear: 2026, westlich: true, streams: dub })), releasesNachTitel(westlich.map(([id, tag]) => release(id, tag))), undefined, undefined, '2027-01-02')
   pruefe('westliche Serien nach ihrem deutschen Start', gruppe.map((g) => [g.schluessel, g.zeilen.map((z) => z.id - 900000)]), [['2026', [332, 333, 331]]])
+  const fruehling = [titel(900334, { jpYear: 2027, jpSeason: 'SPRING', streams: dub }), titel(900335, { jpYear: 2027, jpSeason: 'SPRING', streams: dub }), titel(900336, { jpYear: 2027 })]
+  const gemischt = ausblickGruppen(fruehling, releasesNachTitel([release(900334, '2027-05-01'), release(900335, '2027-06-01')]), { jp: { 900334: '2027-04-10', 900335: '2027-04-03' }, katalog: [{ id: 900337, jpStart: '2027' }] }, undefined, '2027-01-02')
+  pruefe('sonst geht der Japan-Start vor, ohne jeden Termin zuletzt', gemischt.map((g) => g.zeilen.map((z) => z.id - 900000)), [[335, 334], [337, 336]])
 }
 
 console.log('Eintrag und Zeile')

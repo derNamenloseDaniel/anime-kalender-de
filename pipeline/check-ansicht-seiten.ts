@@ -68,6 +68,13 @@ try {
   pruefe('Dieselbe Bilddatei unter zwei Adressen fällt auf', ansichtSeitenMaengel(dist, SITE).join().includes('dasselbe'))
   writeFileSync(news, newsHtml)
 
+  console.log('\nKurzbefehle der installierten App')
+  /* Unter der Raute liefert der Server die Startseite aus; was der Bau nur in die Seite des Reiters schreibt (erste Karten im HTML), fehlt dann. */
+  const kurzbefehle = (JSON.parse(readFileSync(new URL('../public/manifest.webmanifest', import.meta.url), 'utf8')) as { shortcuts: { name: string; url: string }[] }).shortcuts
+  const ueberRaute = kurzbefehle.filter((k) => ansichtPfad(/#\/(\w+)/.exec(k.url)?.[1]) !== undefined)
+  pruefe('Reiter mit eigener Seite öffnen über ihren Pfad, nicht über die Raute', ueberRaute.length === 0, ueberRaute)
+  pruefe('„Datenbank“ öffnet /datenbank/', kurzbefehle.find((k) => k.name === 'Datenbank')?.url === '/datenbank/', kurzbefehle)
+
   console.log('\nBildkennung')
   const kennung = (a: Parameters<typeof ansichtKarte>[0], heute = HEUTE) => ansichtKennung(ansichtKarte(a, heute))
   pruefe('Gleiche Eingaben, gleiche Kennung', kennung('news') === kennung('news'))

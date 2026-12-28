@@ -3031,6 +3031,23 @@
   sources:
     - https://de.wikipedia.org/wiki/Lady_Lockenlicht
 
+# Abruf 28.12.2026: Bestand data/curated/weg-handrecherche-w3.yaml („Deutsche Tonspur, dazu Japanisch“, Komplettset mit den Folgen 13 und 14, 08.03.2024); Quellen nicht neu abgerufen.
+- anilistId: 21852
+  title: 'To Love Ru Darkness 2nd Specials'
+  von: '2024-03-08'
+  publisher: 'FilmConfect'
+  sources:
+    - https://www.anisearch.de/article/156743,to-love-ru-darkness-2nd-komplettset
+    - https://www.animenewsnetwork.com/encyclopedia/releases.php?id=31779
+
+# Abruf 28.12.2026: Bestand data/curated/disc-archiv-handrecherche.yaml („Deutsche Tonspur (DTS-HD MA 2.0 Mono)“, 25.11.2022); Quelle nicht neu abgerufen. Frühere deutsche Fassung möglich.
+- anilistId: 6855
+  title: 'Der König der Affen'
+  von: '2022-11-25'
+  spaetestens: true
+  sources:
+    - https://bluray-disc.de/blu-ray-filme/174541-aufruhr_im_himmelspalast_limited_deluxe_edition_bluray_dvd
+
 # Abruf 12.10.2026 — aniSearch, Disc-Ausgabe vom 19.05.2023, Tonspur „Deutsch“ (data/anisearch-artikel.json, 135073). Von Hand, weil das Komplettset vom 04.12.2026
 # (data/curated/disc-winter-2026.yaml) sonst als eigener Start gilt und dieses Datum verdrängt.
 - anilistId: 136080

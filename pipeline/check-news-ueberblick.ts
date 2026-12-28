@@ -10,7 +10,7 @@ import type { NewsEintrag, NewsMeldung, Title } from '../shared/types.ts'
 import { countdown, terminZeile } from '../web/src/components/news-aufmacher.tsx'
 import { favoritenNews } from '../web/src/components/news-favoriten.tsx'
 import { translate } from '../web/src/lib/i18n.tsx'
-import { aufmacherBild, bannerKachel } from '../web/src/lib/news-bild.ts'
+import { aufmacherBild, aufmacherScharf, bannerKachel } from '../web/src/lib/news-bild.ts'
 import { ausgabeDatum, buendleTag, nachTermin } from '../web/src/lib/news-buendel.ts'
 import '../web/src/lib/i18n-spaet.ts'
 import '../web/src/lib/i18n-spaet-news.ts'
@@ -154,6 +154,14 @@ console.log('\nTexte und Bilder der Kacheln')
   const b = bannerKachel('https://image.tmdb.org/t/p/w500/x.jpg')
   pruefe('Banner in drei Breiten, am Handy die kleinste', b.src.endsWith('/w500/x.jpg') && b.srcSet?.split(', ').map((x) => x.split(' ')[1]).join() === '500w,780w,1280w' && b.srcSet.includes('/w1280/x.jpg 1280w') && b.sizes?.endsWith(', 140px') === true, b)
   gleich('fremdes Banner bleibt, wie es ist', bannerKachel('https://x.test/b.jpg'), { src: 'https://x.test/b.jpg' })
+  const cover = (breite: number) => ({ cover: `https://image.tmdb.org/t/p/w${breite}/c.jpg` })
+  const STUFEN = 'https://image.tmdb.org/t/p/w220_and_h330_face/c.jpg 220w, https://image.tmdb.org/t/p/w342/c.jpg 342w'
+  gleich('ohne Banner zuerst das leichte Cover: am Handy 70 px, bis Dichte 3 also nie `w342`', aufmacherBild(cover(500)), { src: 'https://image.tmdb.org/t/p/w220_and_h330_face/c.jpg', srcSet: STUFEN, sizes: '(min-width: 640px) 180px, 70px' })
+  gleich('… danach das scharfe aus denselben Dateien', aufmacherScharf(cover(500)), { src: 'https://image.tmdb.org/t/p/w220_and_h330_face/c.jpg', srcSet: STUFEN, sizes: '180px' })
+  const eineStufe = [{ cover: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1.jpg' }, cover(185), { ...cover(500), banner: 'https://image.tmdb.org/t/p/w500/b.jpg' }, {}]
+  gleich('AniList, kleines Original, Banner, gar kein Bild: keine zweite Fassung', eineStufe.map((e) => aufmacherScharf(e)), [undefined, undefined, undefined, undefined])
+  gleich('… und die erste wie bisher', eineStufe.map((e) => aufmacherBild(e).src), ['https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1.jpg', 'https://image.tmdb.org/t/p/w185/c.jpg', 'https://image.tmdb.org/t/p/w500/b.jpg', undefined])
+  gleich('ab einem Original in `w342` gibt es beide', aufmacherScharf(cover(342))?.sizes, '180px')
   pruefe('ohne Banner das Cover, ohne beides nichts', aufmacherBild({ cover: 'https://image.tmdb.org/t/p/w500/c.jpg' }).src?.endsWith('/c.jpg') === true && aufmacherBild({ banner: 'https://x.test/b.jpg', cover: 'c' }).src === 'https://x.test/b.jpg' && !aufmacherBild({}).src)
 }
 

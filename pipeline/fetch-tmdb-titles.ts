@@ -22,6 +22,7 @@ import { nachAbruf, streicheAbgelaufenes, STREICH_TAGE } from './lib/tmdb-ablauf
 import { FILMSUCHE_SEIT, koennteFilmSein, lookup } from './lib/tmdb-titel-lookup.ts'
 import { uebernimmVonHand, type Abgeleitet, type VonHandEintrag } from './lib/tmdb-von-hand.ts'
 import { faelligeTitel } from './lib/tmdb-faellig.ts'
+import { dringendeTitel } from './lib/dringend.ts'
 import { terminNahFaellig } from './lib/titel-termin-frist.ts'
 import { todayIso } from '../shared/time.ts'
 import { raeumeStaffel0Auf } from './lib/tmdb-staffel0-eigene.ts'
@@ -87,6 +88,8 @@ export interface TmdbTitle {
   genreIds?: number[]
   /** Nichts gefunden. Kein Dauerzustand: Nach `--alter` Tagen wird erneut gesucht. */
   miss?: true
+  /** Fehlschläge in Folge ab dem zweiten; streckt bei nicht dringenden Titeln den Abstand bis zur nächsten Suche (`lib/tmdb-faellig.ts`). */
+  fehlschlaege?: number
   /** Mindestens eine Suche scheiterte (Netz, 5xx, 429), keine fand etwas: kein Befund „kein Treffer“, der Titel ist im nächsten Lauf wieder fällig. */
   suchfehler?: true
   /** Wann dieser Eintrag zuletzt von TMDB geholt wurde (ISO-Datum). */
@@ -99,14 +102,14 @@ export interface TmdbTitle {
   **Ein Special erbt die Hauptserie nicht** (12.10.2026): Specials, OVAs und ONAs, deren Treffer eine TV-Serie unseres Bestands
   ist und weder im Namen noch in der Folgenzahl passt, verlieren die Kennung samt Handlung und Anbietern. Von Hand gesetzte bleiben.
 */
-function speichereOhneGeteilteHauptserien(cache: Record<string, TmdbTitle>, titles: Title[], vonHand: Set<number>): void {
+function speichereOhneGeteilteHauptserien(cache: Record<string, TmdbTitle>, titles: Title[], vonHand: Set<number>, fehlschlaege: Map<number, number>): void {
   const geteilt = findeGeteilteHauptserien({
     titles,
     cache,
     tmdbFolgen: readJson('data/tmdb-folgen.json', {}),
     vonHand,
   })
-  streicheZuordnungen(cache, geteilt, new Date().toISOString())
+  streicheZuordnungen(cache, geteilt, new Date().toISOString(), fehlschlaege)
   if (geteilt.length) log(`${geteilt.length} Special(s)/OVA(s)/ONA(s) ohne Hauptserien-Kennung: ${geteilt.join(', ')}`)
   writeJson(CACHE_PATH, cache)
 }
@@ -144,11 +147,12 @@ function streicheAlteInhalte(cache: Record<string, TmdbTitle>): void {
  * Ein Eintrag ohne `fetchedAt` stammt aus der Zeit vor dieser Änderung; sein
  * Alter ist unbekannt und damit im Zweifel groß.
  */
-function faelligFuerLauf(titles: Title[], cache: Record<string, TmdbTitle>, handIds: Set<number>): Title[] {
+function faelligFuerLauf(titles: Title[], cache: Record<string, TmdbTitle>, handIds: Set<number>, dringend: Set<number>): Title[] {
   const grenze = new Date(Date.now() - ALTER_TAGE * 86400_000).toISOString()
   /* Ein Fehlschlag wird früher wiedervorgelegt als ein Treffer: eine andere Schreibweise kann beim nächsten Mal treffen (28.08.2026). */
   return faelligeTitel(titles, cache, {
     handIds,
+    dringend,
     nurOhneEintrag: NUR_OHNE_EINTRAG,
     force: FORCE,
     grenze,
@@ -191,8 +195,12 @@ async function main(): Promise<void> {
   }
   const handIds = new Set((vonHand ?? []).map((e) => e.anilistId))
 
-  const faellig = faelligFuerLauf(titles, cache, handIds)
+  const dringend = dringendeTitel(titles, readJson('public/data/events.json', []), todayIso())
+  const faellig = faelligFuerLauf(titles, cache, handIds, dringend)
   const todo = faellig.slice(0, LIMIT)
+  const fehlVorher = new Map(Object.entries(cache).flatMap(([id, e]) => (e.miss && !e.tmdbId ? [[Number(id), e.fehlschlaege ?? 1] as const] : [])))
+  const dran = (l: Title[]): number => l.filter((x) => dringend.has(x.id)).length
+  log(`TMDB: ${dran(faellig)} dringende fällig, ${dran(todo)} in diesem Lauf; ${[...fehlVorher.keys()].filter((id) => !faellig.some((x) => x.id === id)).length} Fehlschläge warten`)
   const nie = faellig.filter((t) => !cache[t.id]).length
   log(
     `TMDB: ${faellig.length} von ${titles.length} Titeln fällig ` +
@@ -219,7 +227,7 @@ async function main(): Promise<void> {
   }
 
   streicheAlteInhalte(cache)
-  speichereOhneGeteilteHauptserien(cache, titles, handIds)
+  speichereOhneGeteilteHauptserien(cache, titles, handIds, fehlVorher)
   const ausStaffel0 = raeumeStaffel0Auf(cache)
   if (ausStaffel0.length) log(`${ausStaffel0.length} Titel mit eigener Kennung aus der Staffel 0 genommen: ${ausStaffel0.join(', ')}`)
   recordSource('tmdb-titles', done)

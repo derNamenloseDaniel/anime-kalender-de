@@ -1076,6 +1076,8 @@ pipeline/check-trailer-werk-akzente.ts
 pipeline/check-tv-guide-bau.ts
 pipeline/check-tv-guide.ts
 pipeline/check-tv-hand-belege.ts
+pipeline/check-tv-block.ts
+pipeline/check-tv-zeiten.ts
 pipeline/check-tv-jetzt.ts
 pipeline/check-tv-luecken-spanne.ts
 pipeline/check-einzeltermin.ts
@@ -1307,6 +1309,7 @@ pipeline/check-weg-adresse-katalog.ts
 pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
+pipeline/check-datenbank-paket.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts

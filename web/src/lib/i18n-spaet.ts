@@ -3,6 +3,7 @@ import { registriereSchlagworte, registriereSpaeteTexte } from './i18n-spaet-abl
 import { TEXTE_ANTWORT } from './i18n-antwort.ts'
 import { TEXTE_FILTER } from './i18n-filter.ts'
 import { TEXTE_HERKUNFT } from './i18n-herkunft.ts'
+import { TEXTE_DATENBANK } from './i18n-spaet-datenbank.ts'
 import { TEXTE_ENTDECKEN } from './i18n-spaet-entdecken.ts'
 import { TEXTE_NEWS } from './i18n-spaet-news.ts'
 import { TEXTE_SPRECHER } from './i18n-sprecher.ts'
@@ -12,7 +13,7 @@ import { TEXTE_ZEILEN } from './i18n-zeilen.ts'
 /**
  * Texte, die nur nachgeladene Ansichten brauchen (Detail-Panel, Datenbank, News, Seiten, Empfehlung, Einstellungen, Filterfeld, Monat).
  * Jede dieser Wurzeln importiert diese Datei als Nebenwirkung; so liegen sie nicht im Start-Chunk (Start-Budget). Schlüssel, die der Start oder
- * Code außerhalb von web/src wörtlich nutzt, bleiben in `i18n.tsx`. „News“ und „Entdecken“ laden nur ihre eigene Tafel (`i18n-spaet-news.ts`, `i18n-spaet-entdecken.ts`).
+ * Code außerhalb von web/src wörtlich nutzt, bleiben in `i18n.tsx`. „News“, „Entdecken“ und die Datenbank laden nur ihre eigene Tafel (`i18n-spaet-news.ts`, `i18n-spaet-entdecken.ts`).
  */
 export const TEXTE_SPAET = {
   ...TEXTE_ANTWORT,
@@ -22,6 +23,7 @@ export const TEXTE_SPAET = {
   ...TEXTE_ZEILEN,
   ...TEXTE_NEWS,
   ...TEXTE_ENTDECKEN,
+  ...TEXTE_DATENBANK,
   ...TEXTE_TV,
   'antwort.zurueckUngemessen': 'Laut {quelle} wieder auf Deutsch — noch nicht bestätigt',
   'antwort.teilweiseOhneZahl': 'Teilweise auf Deutsch — die Synchro wurde abgebrochen',
@@ -32,7 +34,6 @@ export const TEXTE_SPAET = {
   'antwort.deSeitQuelle': 'Deutsche Erstveröffentlichung laut aniSearch — wir haben dazu keinen eigenen Termin gemessen.',
   'antwort.deSeitWikipedia': 'Deutsche Erstausstrahlung laut Episodenliste der Wikipedia.',
   'antwort.deDatumWikipedia': 'Datum und Sender laut Wikipedia.',
-  'app.loadingTitles': '{count} Einträge werden geladen …',
   'filter.platform': 'Plattform',
   'filter.meineAnbieter': 'Meine Anbieter',
   'filter.meineAnbieterMerken': 'Als meine Anbieter merken',
@@ -47,26 +48,6 @@ export const TEXTE_SPAET = {
   'filter.fskFrom': 'ab {n}',
   'filter.beleg': 'alle|≥ mittel|≥ stark|mehrfach stark',
   'filter.showMore': 'alle anzeigen ({count})',
-  'db.sort': 'Sortierung',
-  'db.sortRelevanz': 'Beste Treffer',
-  'db.sortTitle': 'Titel A–Z',
-  'db.sortYear': 'Jahr (neu zuerst)',
-  'db.sortScore': 'Bewertung',
-  'db.more': 'Weitere {count} anzeigen',
-  'db.remaining': '({count} übrig)',
-  'db.groupSeasons': 'Staffeln zusammenfassen',
-  'db.groupSeasonsHint':
-    'Fasst alle Staffeln, Filme und Specials einer Reihe zu einer Kachel zusammen. Gezeigt wird die erste Staffel, die übrigen stehen in ihrer Detailansicht.',
-  'db.withoutDub': 'Anime ohne deutsche Synchro',
-  'db.withoutDubHint':
-    'Holt zusätzlich alle Anime, zu denen wir keine deutsche Synchro kennen. Der Schalter beginnt bei jedem Aufruf wieder aus.',
-  'db.withoutDubLoading': 'Wird geladen. Das ist die größte Liste der Seite.',
-  'db.noDubBadge': 'keine deutsche Synchro',
-  'db.angekuendigt': 'angekündigt',
-  'db.noDubWatch': '☆ merken → Bescheid bei Synchro',
-  'db.noDubWatched': '★ gemerkt',
-  'db.seasons': '{count} Staffeln',
-  'db.episodes': '{count} Ep.',
   'where.angebote': '{count} Angebote',
   'disc.varianten': '{n} Varianten',
   'disc.art.gesamt': 'Gesamtausgaben',
@@ -252,8 +233,6 @@ export const TEXTE_SPAET = {
   'antwort.discNeben': 'Kaufausgabe — erscheint an einem Tag komplett',
   'antwort.discSeit': 'seit {datum}',
   'einstellungen.schliessen': 'Einstellungen schließen',
-  'db.westlich': 'Cartoon',
-  'db.westlichHinweis': 'Westliche Animation — kein Anime im Sinne der Datenbanken.',
   'antwort.discAm': 'am {datum}',
   'antwort.faktPublisher': 'Label',
   'antwort.faktEdition': 'Ausgabe',
@@ -310,12 +289,6 @@ export const TEXTE_SPAET = {
   'saison.deOffen': 'Deutsch: Termin offen',
   'detail.laufzeit': '{n} Min.',
   'detail.laufzeitJe': 'je {n} Min.',
-  'db.ergebnisse': '{count} Ergebnisse',
-  'db.ergebnis1': '1 Ergebnis',
-  'db.ergebnisFuer': 'für „{suche}"',
-  'db.mitSynchro': '{count} mit',
-  'db.leerTipps': 'Vielleicht hilft eine andere Schreibweise — gesucht wird auch im japanischen und englischen Titel — oder weniger Filter.',
-  'db.leerOhneSynchro': 'Auch Anime ohne deutsche Synchro zeigen',
   'detail.folgenFortschritt': '{raus} Fg.',
   'geschichte.art.lief': 'Start',
   'geschichte.art.abgang': 'Abgang',
@@ -442,24 +415,8 @@ export const TEXTE_SPAET = {
   'sources.staleTitle': 'Was passiert mit alten Quellen?',
   'sources.staleText':
     'Sie bleiben stehen. Verschiebt sich ein Termin, markieren wir die frühere Quelle als veraltet und klappen sie unter dem Termin ein. So bleibt nachvollziehbar, woher der alte Tag kam.',
-  'db.sortRelevanzGruppen': 'Relevanz',
-  'db.gruppeLaeuft': 'Läuft jetzt',
-  'db.gruppeBald': 'Demnächst',
-  'db.gruppeErschienen': 'Schon erschienen',
-  'db.gruppeUnbekannt': 'Ohne bekannten Termin',
-  'db.bereichStream': 'Stream',
-  'db.bereichKino': 'Kino',
-  'db.bereichDisc': 'Disc',
-  'db.bereichTv': 'Fernsehen',
-  'db.bereichOffen': 'Ort noch offen',
-  'db.bereichOhneTermin': 'Ohne Termin',
-  'db.synchroAngekuendigtStreifen': 'Synchro angekündigt',
   'einstellungen.ecchi': 'Ecchi-Titel zeigen',
   'einstellungen.ecchiHinweis': 'Aus: Ecchi-Titel fehlen in allen Listen. Ein geteilter Link öffnet sie trotzdem.',
-  'db.ecchi1': 'Ein ausgeblendeter Ecchi-Titel passt',
-  'db.ecchiN': '{count} ausgeblendete Ecchi-Titel passen',
-  'db.ecchiEinstellungen': 'In den Einstellungen zeigen',
-  'geplant.marke': 'Geplant',
   'geplant.hinweis': 'Das Original ist noch nicht erschienen',
   'detail.reiterLaeuft': '● = läuft',
   'detail.reiterKommt': '○ = angekündigt',
@@ -501,8 +458,6 @@ export const TEXTE_SPAET = {
   'filter.sucheEcchi': 'Ecchi-Titel sind ausgeblendet.',
   'filter.sucheEcchiZeigen': 'Ecchi-Titel zeigen',
   'filter.treffer': 'von {gesamt} Terminen {zeitraum}',
-  'filter.fertig': 'Fertig',
-  'filter.alleZuruecksetzen': 'Alle zurücksetzen',
   'filter.entfernen': '{name} entfernen',
   'filter.zahlTitel': '{n} Titel',
   'filter.entfernenAus': '{name} ausgeschlossen, entfernen',

@@ -6,7 +6,7 @@ import type { Dataset } from '../../lib/data.ts'
 import { tvPremiere } from '../../lib/tv-premiere.ts'
 import { tvJetzt } from '../../lib/tv-jetzt.ts'
 import { ErsteSendung, JetztLinie, SenderZeile, UhrzeitMitLaeuft } from './TvJetzt.tsx'
-import { buendeleTermine } from '../../lib/buendel.ts'
+import { buendeleTermine, eigeneZeiten } from '../../lib/buendel.ts'
 import { coverBild } from '../../lib/cover.ts'
 import { kachelAnlegen } from '../../lib/reihe-fokus.ts'
 import { useLang } from '../../lib/i18n.tsx'
@@ -28,6 +28,7 @@ const REIHE_KACHEL =
 /**
  * Die Fernsehtermine eines Tages als Liste neben den Postern. Wiederholungen desselben Titels beim
  * selben Sender stehen als eine Zeile mit „+2, zuletzt um 18:50" (Beginn der letzten, nicht ihr Ende); ein Klick darauf nennt die Zeiten.
+ * Ist nur der Beginn des Blocks belegt, steht „+2" ohne Uhrzeit (`eigeneZeiten`). Premieren stehen in einer eigenen Zeile, auch mehrere zusammen.
  */
 export function TvKasten({
   termine,
@@ -53,7 +54,7 @@ export function TvKasten({
   auge?: Auge
 }) {
   const { t } = useLang()
-  const gruppen = buendeleTermine(termine, (ev) => !!ev.verpasst || tvPremiere(ev, data))
+  const gruppen = buendeleTermine(termine, (ev) => !!ev.verpasst, undefined, (ev) => tvPremiere(ev, data))
   const stand = jetzt ? tvJetzt(gruppen, data.releaseBySlug, jetzt) : undefined
   const liste = (
     <ul className={kompakt ? 'flex flex-col' : REIHE}>
@@ -113,14 +114,17 @@ function TvZeile({
 }) {
   const { t } = useLang()
   const [auf, setAuf] = useState(false)
-  const [ev, ...weitere] = gruppe
+  const [ev] = gruppe
+  const n = gruppe.length - 1
   const cover = data.titleById.get(ev.titleId)?.coverImage
   const { zeiger, vorschau } = useHoverCover(versteckt ? undefined : cover)
   if (versteckt) {
     return <li className={`py-1 text-[13px] italic text-ak-sehr-leise ${kachel ? REIHE_KACHEL : ''}`}>{ev.name}</li>
   }
   const premiere = tvPremiere(ev, data)
-  const letzte = zeitMitMarke(weitere[weitere.length - 1] ?? {}, '≈ ')
+  const zeiten = eigeneZeiten(gruppe)
+  const zeit = zeiten.at(-1)
+  const bekannt = zeiten.filter(Boolean).join(', ')
   return (
     <li data-tv-zeile className={[kachel ? REIHE_KACHEL : '', vorbei ? 'ak-vorbei' : ''].join(' ')} onFocus={kachelAnlegen} {...zeiger}>
       <button
@@ -144,18 +148,15 @@ function TvZeile({
           <SenderZeile ev={ev} zustand={zustand} restZeigen={restZeigen} />
         </span>
       </button>
-      {weitere.length > 0 && (
+      {n > 0 && !bekannt && <p className="ml-[86px] px-1 text-xs font-semibold text-ak-tv">{t('kal.buendelTvOhneZeit', { n })}</p>}
+      {bekannt && (
         <button
           type="button"
           onClick={() => setAuf(!auf)}
           aria-expanded={auf}
           className={`ml-[86px] flex min-h-11 cursor-pointer items-center rounded px-1 text-xs font-semibold text-ak-tv hover:underline sm:min-h-0 ${TREFFER_24_HOCH}`}
         >
-          {auf
-            ? t('kal.buendelAuch', { zeiten: weitere.map((w) => zeitMitMarke(w, '≈ ') || '–').join(', ') })
-            : letzte
-              ? t(weitere.length === 1 ? 'kal.buendelTvEine' : 'kal.buendelTv', { n: weitere.length, zeit: letzte })
-              : t('kal.buendelTvOhneZeit', { n: weitere.length })}
+          {auf ? t('kal.buendelAuch', { zeiten: bekannt }) : t(!zeit ? 'kal.buendelTvOhneZeit' : n > 1 ? 'kal.buendelTv' : 'kal.buendelTvEine', { n, zeit: zeit! })}
         </button>
       )}
       {vorschau}

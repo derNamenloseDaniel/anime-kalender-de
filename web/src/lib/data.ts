@@ -8,13 +8,12 @@ import type { NewsErst } from '@shared/news-teil.ts'
 import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
 import { istFilmKennung } from '@shared/film-kennung.ts'
 import { gruppeVon, synopsenDatei } from '@shared/synopsis-gruppe.ts'
-import type { WochenDatei } from '@shared/wochen-datei.ts'
+import { WOCHE_START, type WochenErst, type WochenTeil } from '@shared/wochen-teil.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, kopfSeite, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
 import { todayIso } from '@shared/time.ts'
 import { SAISON_KOPF_DATEI, type SaisonKopf } from '@shared/saison-kopf.ts'
 import type { SaisonTag } from '@shared/saison.ts'
-import { KACHEL_DATEI } from '@shared/wochen-kacheln.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
 import type { DataMeta, FranchiseMember, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title } from '@shared/types.ts'
@@ -36,6 +35,8 @@ export interface Dataset {
   news?: NewsEintrag[]
   /** Ebenda, solange `news` nur der Anfang ist: was die Seite über den Rest schon weiß (`shared/news-teil.ts`). */
   newsErst?: NewsErst
+  /** Nur im Start der Woche, solange er nur ein Anfang ist: was die Seite über die übrigen Tage schon weiß (`shared/wochen-teil.ts`). */
+  wocheErst?: WochenErst
   /** Nur im Ausschnitt einer Titelseite (`titel-start-laden.ts`): holt einen Titel, den er nicht kennt. */
   ladeTitel?: (id: number) => Promise<void>
   /** Ebenda: ruft `f` mit dem vollen Datensatz, sobald er da ist. */
@@ -95,15 +96,20 @@ export interface WochenStart {
   data: Dataset
   von: string
   bis: string
+  /** Die Datei selbst, ausgepackt (`ganzeWoche` fügt den Rest an). */
+  teil: WochenTeil
 }
 
+export const wochenStart = (teil: WochenTeil, meta: DataMeta): WochenStart => ({
+  data: { ...baueDataset(teil.titles, teil.releases, teil.events, meta), wocheErst: teil.erst },
+  von: teil.von,
+  bis: teil.bis,
+  teil,
+})
 
-/** `woche-kacheln.json` (nur Kachelfelder, `shared/wochen-kacheln.ts`) + `meta.json` statt der drei vollen Dateien — für den Erstaufruf der Wochenansicht. */
+/** `woche-start.json` (nur Kachelfelder, `shared/wochen-kacheln.ts`; höchstens `WOCHE_START_GRENZE`) + `meta.json` statt der drei vollen Dateien — für den Erstaufruf der Wochenansicht. */
 export function loadWochenStart(): Promise<WochenStart> {
-  return gemerkt('wochenStart', () => Promise.all([loadJson<WochenDatei>(`${KACHEL_DATEI}.json`), loadMeta()]).then(([gepackt, meta]) => {
-    const w = entpackeKachel(gepackt)
-    return { data: baueDataset(w.titles, w.releases, w.events, meta), von: w.von, bis: w.bis }
-  }))
+  return gemerkt('wochenStart', () => Promise.all([loadJson<WochenTeil>(`${WOCHE_START}.json`), loadMeta()]).then(([gepackt, meta]) => wochenStart(entpackeKachel(gepackt), meta)))
 }
 
 /** Der Start der Datenbank: die ersten Karten der Vorgabe als kleiner Datensatz (`shared/datenbank-kopf.ts`) samt den Zahlen der ganzen Liste. */

@@ -5,11 +5,12 @@ import { datenbankVorab } from '../components/DatenbankBereichLazy.tsx'
 import { kalenderVorab } from '../components/kalender/KalenderBereichLazy.tsx'
 import { reihenWurzel, TITEL_START_ELEMENT, type TitelStartDaten } from '@shared/titel-start.ts'
 import { wocheDeckt } from '@shared/wochen-datei.ts'
-import { baueDataset, ergaenzeReihenCover, ladeTitelBestand, loadMeta, loadWochenStart, type Dataset, type WochenStart } from './data.ts'
+import { baueDataset, ergaenzeReihenCover, ladeTitelBestand, loadMeta, type Dataset, type WochenStart } from './data.ts'
 import { ladeKopfListe } from './datenbank-nach-kopf.ts'
 import { metaDataset } from './routen-daten.ts'
 import type { AppRoute } from './router.ts'
 import { seiteMitStartdaten } from './geholte-titelseite.ts'
+import { ladeWochenStart } from './wochen-rest.ts'
 import { beiVoll, type TitelStartZiel } from './titel-start.ts'
 
 /** Die eingebetteten Daten der Seite; wirft, wenn sie fehlen oder unlesbar sind (dann startet die Seite aus den vollen Dateien). */
@@ -46,10 +47,10 @@ export function titelDataset(d: TitelStartDaten, meta: DataMeta, voll: Promise<D
 }
 
 /** Die Wochen-Datei, wenn das Skript im Kopf sie vorgeladen hat und sie für die Adresse reicht; `undefined` auch bei einem Fehler. */
-async function ladeWoche(datum: string, heute: string): Promise<WochenStart | undefined> {
+async function ladeWoche(route: AppRoute, heute: string): Promise<WochenStart | undefined> {
   if ((window as { __akWoche?: boolean }).__akWoche === false) return undefined
-  const w = await loadWochenStart().catch(() => undefined)
-  return w && wocheDeckt(w, datum, heute) ? w : undefined
+  const w = await ladeWochenStart(route, heute).catch(() => undefined)
+  return w && wocheDeckt(w, route.date, heute) ? w : undefined
 }
 
 /** Zeigt die Woche hinter dem Panel: am Handy erst, wenn der Riegel offen ist. */
@@ -91,7 +92,7 @@ function holePlakat(d: TitelStartDaten): void {
 export async function ladeTitelStart(route: AppRoute, heute: string, ziel: TitelStartZiel): Promise<void> {
   const d = liesTitelStart(await seiteMitStartdaten(), route.title!)
   holePlakat(d)
-  const woche = ladeWoche(route.date, heute)
+  const woche = ladeWoche(route, heute)
   const meta = await loadMeta()
   const voll = new Promise<Dataset>((los) =>
     beiVoll((v) => {

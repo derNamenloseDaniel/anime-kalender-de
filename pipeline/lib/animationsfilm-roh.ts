@@ -43,6 +43,8 @@ export interface FilmRoh {
   jw?: FilmAngebot[]
   /** TMDB führt den Film nicht unter „Animation“ (nur JustWatch); Stummel gegen täglichen Neuabruf. */
   keineAnimation?: true
+  /** Nur im Bau, nie in der Rohdatei: der Tag, den der Kalender zuletzt als Kinotermin führte. */
+  gefuehrterStart?: string
   /** Tag, an dem TMDB die Kennung mit 404 beantwortete. */
   tmdbTot?: string
   geholtAm: string
@@ -137,15 +139,20 @@ export function eintragAus(antwort: FilmAntwort, heute: string): FilmRoh | null 
 /** Abstand, nach dem ein Eintrag neu geholt wird: Anbieter und Termine wechseln. */
 const TAGE = 21
 
-/** Neue zuerst, danach die ältesten Stände. */
+/** Rund um den deutschen Kinostart verschieben sich Termine: in diesem Fenster kommt der Stand jeden dritten Tag (28.12.2026: 18 Filme). */
+const NAH = { vorher: 90, nachher: 14, tage: 2 }
+
+/** Nahe Kinostarts zuerst (sonst verdrängt sie die Obergrenze je Lauf), dann Neue, danach die ältesten Stände. */
 export function faelligeFilme(ids: number[], bestand: Record<string, FilmRoh>, heute: string): number[] {
-  const grenze = new Date(Date.parse(heute) - TAGE * 864e5).toISOString().slice(0, 10)
+  const tag = (abstand: number): string => new Date(Date.parse(heute) + abstand * 864e5).toISOString().slice(0, 10)
+  const [von, bis] = [tag(-NAH.nachher), tag(NAH.vorher)]
+  const nah = (e: FilmRoh): boolean => Boolean(e.kinoDe?.some((d) => d >= von && d <= bis))
   const neu = ids.filter((id) => !bestand[String(filmKennung(id))])
   const alt = Object.values(bestand)
-    .filter((e) => e.geholtAm < grenze)
+    .filter((e) => e.geholtAm < tag(nah(e) ? -NAH.tage : -TAGE))
     .sort((a, b) => a.geholtAm.localeCompare(b.geholtAm) || a.tmdbId - b.tmdbId)
-    .map((e) => e.tmdbId)
-  return [...neu, ...alt]
+  const kennungen = (dran: boolean): number[] => alt.filter((e) => nah(e) === dran).map((e) => e.tmdbId)
+  return [...kennungen(true), ...neu, ...kennungen(false)]
 }
 
 const stummel = (tmdbId: number, heute: string): FilmRoh => ({ id: filmKennung(tmdbId), tmdbId, titleOrig: `#${tmdbId}`, genres: [], anbieterDe: [], land: [], geholtAm: heute })

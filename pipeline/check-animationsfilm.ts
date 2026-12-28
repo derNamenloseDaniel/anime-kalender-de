@@ -277,6 +277,11 @@ const bestand = { '-100000001': film({ tmdbId: 1, geholtAm: '2026-12-04' }), '-1
 pruefe('Neue zuerst, dann älter als 21 Tage', JSON.stringify(faelligeFilme([1, 2, 3], bestand, '2026-12-25')) === '[3,2]')
 const alte = { a: film({ tmdbId: 9, geholtAm: '2026-11-02' }), b: film({ tmdbId: 8, geholtAm: '2026-11-02' }), c: film({ tmdbId: 7, geholtAm: '2026-11-03' }), d: film({ tmdbId: 6, geholtAm: '2026-11-01' }) }
 gleich('Älteste Stände zuerst, bei gleichem Tag nach Kennung', faelligeFilme([], alte, '2026-12-25'), [6, 8, 9, 7])
+const kino = (tmdbId: number, tag: string, geholtAm: string) => film({ tmdbId, kinoDe: ['1970-01-01', tag], geholtAm })
+const nahe = { '-100000001': kino(1, '2026-12-11', '2026-12-22'), '-100000002': kino(2, '2027-03-25', '2026-12-22'), '-100000003': kino(3, '2027-01-01', '2026-12-23') }
+gleich('Nahe Kinostarts (14 Tage danach bis 90 davor) kommen jeden dritten Tag, vor den neuen', faelligeFilme([1, 2, 3, 4], nahe, '2026-12-25'), [1, 2, 4])
+const ferne = { '-100000001': kino(1, '2026-12-10', '2026-12-04'), '-100000002': kino(2, '2027-03-26', '2026-12-22'), '-100000003': kino(3, '2027-03-26', '2026-12-03') }
+gleich('Ferne Kinostarts behalten die 21 Tage', faelligeFilme([], ferne, '2026-12-25'), [3])
 const jw = { a: film({ tmdbId: 5, jw: [{ anbieter: 'Netflix', art: 'FLATRATE' }] }), b: film({ tmdbId: 6 }) }
 mitAngeboten(jw, new Map([[6, [{ anbieter: 'WOW', art: 'FLATRATE' }]]]))
 pruefe('Der Katalog ersetzt die Angebote je Film, verschwundene fallen weg', jw.a.jw === undefined && jw.b.jw?.[0]?.anbieter === 'WOW')

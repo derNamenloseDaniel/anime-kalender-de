@@ -44,11 +44,11 @@ const NEWS_DATEI = /^\/data\/news(-kopf|-rest)?\.json$/
 const COVER = 'https://image.tmdb.org/t/p/w342/messung.jpg'
 /** Breiter wird das Cover nicht (`max-w-[55%]`); alles darüber ist ein Banner. */
 const COVER_ANTEIL = 0.56
-const OHNE_BANNER = [
+export const OHNE_BANNER = [
   { name: 'große Kachel', selektor: '[data-aufmacher]' },
   { name: 'große Kachel unter dem Cover', selektor: '[data-aufmacher]', spalte: 0.75 },
 ]
-const STAENDE = [{ name: 'beide Bilder', bilder: 2 }, { name: 'nur leichtes Bild', bilder: 1 }]
+export const STAENDE = [{ name: 'beide Bilder', bilder: 2 }, { name: 'nur leichtes Bild', bilder: 1 }]
 
 /** Der Inhalt einer News-Datei an einem Tag ohne Banner: jede Meldung nur mit Cover. */
 export function ohneBanner(daten) {

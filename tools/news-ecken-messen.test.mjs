@@ -1,6 +1,6 @@
 /* Kanten der News-Kacheln: feste Farben statt Browser. Der Lauf im Browser steht in `check:ansichten-desktop`. */
 import assert from 'node:assert/strict'
-import { ergebnis, kantenFehler, ohneBanner, punkte, zustandFehler } from './news-ecken-messen.mjs'
+import { ergebnis, kantenFehler, OHNE_BANNER, ohneBanner, punkte, STAENDE, zustandFehler } from './news-ecken-messen.mjs'
 
 assert.deepEqual(
   punkte({ x: 12.4, y: 100.6, w: 335.4, h: 252 }),
@@ -52,6 +52,12 @@ const umgeschrieben = [{ titelId: 900001, cover: COVER }, { titelId: 900002, cov
 assert.deepEqual(ohneBanner(meldungen), umgeschrieben, 'news.json ist eine Liste')
 assert.deepEqual(ohneBanner({ titles: [1, 2], news: meldungen }), { titles: [1, 2], news: umgeschrieben }, 'Kopf und Rest tragen sie unter `news`')
 assert.equal(meldungen[0].banner.endsWith('a.jpg'), true, 'die Vorlage bleibt')
+
+assert.deepEqual(OHNE_BANNER, [
+  { name: 'große Kachel', selektor: '[data-aufmacher]' },
+  { name: 'große Kachel unter dem Cover', selektor: '[data-aufmacher]', spalte: 0.75 },
+], 'Mitte und unter dem Cover')
+assert.deepEqual(STAENDE, [{ name: 'beide Bilder', bilder: 2 }, { name: 'nur leichtes Bild', bilder: 1 }])
 
 const cover = { sichtbar: true, anteil: 0.56 }
 const weg = { sichtbar: false, anteil: 1 }

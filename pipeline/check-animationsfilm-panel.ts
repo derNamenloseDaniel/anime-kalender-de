@@ -97,7 +97,7 @@ const coco: Partial<Title> = {
 pruefe('die Kopfzeile bleibt vollständig', kasten('film', coco)[1], 'Bei Apple TV Store, Disney+, maxdome Store, YouTube, Netzkino, ZDF Select Amazon Channel ')
 pruefe('unten dazu, was noch keine Zeile hat, mit Art', genannteOhneWeg(titel(coco)), [{ name: 'Apple TV Store', arten: 'kl' }, { name: 'maxdome Store', arten: 'k' }, { name: 'Netzkino', arten: 'f' }])
 const hinweis = (anbieter: string[], arten?: string[], format: Title['format'] = 'MOVIE') => jwZeilen(titel({ format, dubHinweis: { quelle: 'justwatch', anbieter, arten } })).map((z) => [z.text.slice('detail.jw'.length), z.anbieter])
-pruefe('eine Zeile je Art: Abo vor kostenlos vor Kauf, jeder einmal', hinweis(['A', 'B', 'C', 'D', 'E'], ['l', 'ak', 'fk', 'k', 'a']), [['Abo', 'B, E'], ['Frei', 'C'], ['KaufLeihe', 'A, D']])
+pruefe('eine Zeile je Art: Abo vor kostenlos vor Kauf, jeder einmal', hinweis(['A', 'B', 'C', 'D', 'E'], ['l', 'ak', 'fk', 'k', 'af']), [['Abo', 'B, E'], ['Frei', 'C'], ['KaufLeihe', 'A, D']])
 pruefe('nur Kauf, nur Leihe, beides in einem Anbieter', [hinweis(['A'], ['k']), hinweis(['A'], ['l']), hinweis(['A'], ['kl'])], [[['Kauf', 'A']], [['Leihe', 'A']], [['KaufLeihe', 'A']]])
 pruefe('ohne Art: Serie ist Abo, Film „Auch bei“', [hinweis(['Kixi'], undefined, 'TV'), hinweis(['Kixi'])], [[['Abo', 'Kixi']], [['Auch', 'Kixi']]])
 pruefe('ohne Hinweis keine Zeile', jwZeilen(titel(WEG)), [])
@@ -116,7 +116,7 @@ const zeichne = async (element: ReturnType<typeof h>): Promise<{ text: string; a
   return ergebnis
 }
 pruefe('Zeilen als Text, nicht antippbar, ohne „Link folgt“', await zeichne(h(JwWeitere, { title: titel(coco), t: translate as never })), { text: 'Kostenlos bei NetzkinoKauf und Leihe bei Apple TV Store, maxdome Store', antippbar: false })
-pruefe('ohne offene Anbieter kein Element', await zeichne(h(JwWeitere, { title: titel(WEG), t: translate as never })), { text: '', antippbar: false })
+pruefe('ohne offene Anbieter kein Element', JwWeitere({ title: titel(WEG), t: translate as never }), null)
 const imKasten = await zeichne(h(AntwortKasten, { antwort: { art: 'film', hatSynchro: false, raus: 1, ohneWeg: false, imKino: false } as never, title: titel(coco), t: translate as never, today: '2026-12-28', stream: [h('a', { key: 'w', href: 'https://www.disneyplus.com/x' }, 'WegMitLink')] }))
 pruefe('im Kasten stehen die Zeilen nach den Wegen', imKasten.text.indexOf('WegMitLink') >= 0 && imKasten.text.indexOf('Kauf und Leihe bei') > imKasten.text.indexOf('WegMitLink'), true)
 

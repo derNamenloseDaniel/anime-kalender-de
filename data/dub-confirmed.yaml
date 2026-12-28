@@ -42643,20 +42643,6 @@
 - anilistId: 20958
   title: "Attack on Titan: Staffel 2"
   platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/0NGPMBLMAKD0N3DC5DVJ5LYDE5
-  dub: true
-  checkedAt: '2026-12-13'
-  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite 0NGPMBLMAKD0N3DC5DVJ5LYDE5: alle 25 Folgen geprüft, Abos: Prime, animedigitalde, aniversede, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.3835f9d2-224e-4f4e-8aba-78a1e0367039"
-- anilistId: 99147
-  title: "Attack on Titan: Staffel 3"
-  platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/0NGPMBLMAKD0N3DC5DVJ5LYDE5
-  dub: true
-  checkedAt: '2026-12-13'
-  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite 0NGPMBLMAKD0N3DC5DVJ5LYDE5: alle 25 Folgen geprüft, Abos: Prime, animedigitalde, aniversede, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.3835f9d2-224e-4f4e-8aba-78a1e0367039"
-- anilistId: 20958
-  title: "Attack on Titan: Staffel 2"
-  platform: primevideo
   url: https://www.amazon.de/gp/video/detail/B0HRF8J31P
   dub: true
   kanalMessung: ja
@@ -42679,20 +42665,6 @@
   checkedAt: '2026-12-13'
   zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (data/crunchyroll-dub.json, Abruf 21.12.2026): Attack on Titan Season 3, 22 von 22 Folgen mit deutscher Tonspur"
   note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), Русский, 日本語 — Amazon-Seite B0HLSJNZNQ: alle 22 Folgen geprüft, Abos: crunchyrollde, rtlde, zugang=abo_und_kauf, gti=amzn1.dv.gti.0213efe4-3107-4f61-8791-22da9d1f3e53 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-- anilistId: 20958
-  title: "Attack on Titan: Staffel 2"
-  platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B0HN4HHTKT
-  dub: true
-  checkedAt: '2026-12-13'
-  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0HN4HHTKT: alle 25 Folgen geprüft, Abos: Prime, animedigitalde, aniversede, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.3835f9d2-224e-4f4e-8aba-78a1e0367039"
-- anilistId: 99147
-  title: "Attack on Titan: Staffel 3"
-  platform: primevideo
-  url: https://www.amazon.de/gp/video/detail/B0HN4HHTKT
-  dub: true
-  checkedAt: '2026-12-13'
-  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0HN4HHTKT: alle 25 Folgen geprüft, Abos: Prime, animedigitalde, aniversede, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.3835f9d2-224e-4f4e-8aba-78a1e0367039"
 - anilistId: 110277
   title: "Attack on Titan: Final Season"
   platform: primevideo
@@ -48293,20 +48265,13 @@
   kanalMessung: ja
   checkedAt: '2026-12-27'
   note: "Tonspuren: Deutsch, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), Русский, 日本語 — Amazon-Seite B0HLSJNZNQ: alle 22 Folgen geprüft, Abos: rtlde, crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo_und_kauf, gti=amzn1.dv.gti.0213efe4-3107-4f61-8791-22da9d1f3e53 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-- anilistId: 20958
-  title: "Attack on Titan: Staffel 2"
+- anilistId: 16498
+  title: "Attack on Titan"
   platform: primevideo
-  url: https://www.amazon.de/dp/B0HN4HHTKT
+  url: https://www.amazon.de/gp/video/detail/B0HN4HHTKT
   dub: true
   checkedAt: '2026-12-27'
-  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0HN4HHTKT: alle 25 Folgen geprüft, Abos: Prime, aniversede, animedigitalde, FVOD — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo_und_kauf, gti=amzn1.dv.gti.3835f9d2-224e-4f4e-8aba-78a1e0367039"
-- anilistId: 99147
-  title: "Attack on Titan: Staffel 3"
-  platform: primevideo
-  url: https://www.amazon.de/dp/B0HN4HHTKT
-  dub: true
-  checkedAt: '2026-12-27'
-  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0HN4HHTKT: alle 25 Folgen geprüft, Abos: Prime, aniversede, animedigitalde, FVOD — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo_und_kauf, gti=amzn1.dv.gti.3835f9d2-224e-4f4e-8aba-78a1e0367039"
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0HN4HHTKT: alle 25 Folgen geprüft, Abos: Prime, aniversede, animedigitalde, FVOD, zugang=abo_und_kauf, gti=amzn1.dv.gti.3835f9d2-224e-4f4e-8aba-78a1e0367039 — 28.12.2026 von AniList 20958 und 99147 umgehängt: 25 Folgen hat in der Reihe nur Staffel 1 (Staffel 2: 12, Staffel 3: 22); dieselbe gti wie 0NGPMBLMAKD0N3DC5DVJ5LYDE5"
 - anilistId: 131681
   title: "Attack on Titan: Final Season Part 2"
   platform: primevideo

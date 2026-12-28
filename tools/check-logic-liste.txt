@@ -1196,6 +1196,7 @@ tools/news-historie-hand.mjs
 tools/neuigkeiten-ueberholt.test.tsx
 tools/panel-reiter-sofort.test.tsx
 tools/quarantaene-pruefungen.test.ts
+tools/beleg-sperre.test.ts
 tools/quellen-gesperrt.test.ts
 tools/quellen-gesundheit.test.ts
 tools/quellen-leer.test.ts
@@ -1338,6 +1339,8 @@ pipeline/check-cours-teile.ts
 pipeline/check-aniverse-wird-kanal.ts
 pipeline/check-aniverse-wird-kanal-abschluss.ts
 pipeline/check-film-reiter.ts
+pipeline/check-film-reihen.ts
+pipeline/check-film-reihen-bau.ts
 pipeline/check-panel-jetzt.ts
 pipeline/check-cours-bau.ts
 tools/daten-detektiv-regeln-seite.test.ts

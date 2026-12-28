@@ -206,7 +206,7 @@ if (process.argv.includes('--bestand')) {
   verletzt += r.fehler.length
   const handbelegt = new Set((yaml.load(readFileSync(join(ROOT, 'data', 'dub-confirmed.yaml'), 'utf8')) as { anilistId: number; dub?: boolean; nichtImBestand?: boolean }[]).filter((c) => c.dub === true && !c.nichtImBestand).map((c) => c.anilistId))
   const handKeine = new Set((yaml.load(readFileSync(join(ROOT, 'data', 'ohne-synchro-von-hand.yaml'), 'utf8')) as { anilistId?: number; sources?: string[] }[]).filter((e) => e.anilistId && e.sources?.length).map((e) => e.anilistId!))
-  const auslieferung = { titles: [...titles.values()], ohneSynchro: d<Title[]>('ohne-synchro.json'), cartoons: d<Title[]>('cartoons.json'), franchises: d<Record<string, { id: number; name: string }[]>>('franchises.json') }
+  const auslieferung = { titles: [...titles.values()], ohneSynchro: d<Title[]>('ohne-synchro.json'), cartoons: [...d<Title[]>('cartoons.json'), ...d<Title[]>('animationsfilme.json')], franchises: d<Record<string, { id: number; name: string }[]>>('franchises.json') }
   const a = [
     ...synchroNichtHinterToggle(auslieferung, { dubsAnilist: dubsNachTitel(), dubIds: dubIdsNachAnisearch(), handbelegteIds: handbelegt, handKeine, synchroVonHand: new Set(loadSynchroVonHand().map((e) => e.anilistId)), heute: todayIso() }),
     ...reihenVerweiseAufgeloest(auslieferung),

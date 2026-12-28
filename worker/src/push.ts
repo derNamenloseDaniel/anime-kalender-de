@@ -144,6 +144,10 @@ async function entscheideMarke(db: D1Database, jetzt: Date, marke: Marke, gesche
   if (jetzt.getTime() - Date.parse(marke.fehlerSeit) >= FEHLER_FRIST_MS) await schreibeMarke(db, jetzt, gemeldet)
 }
 
+/** Ältere „Jetzt auch bei“-Meldungen gehen nie als Push hinaus: Rückt eine an der Obergrenze der News nach, steht sie nicht in der Marke und wäre sonst Wochen später „neu“. */
+const WEITERE_HOECHSTENS_MS = 7 * 86_400_000
+const istFrisch = (w: WeitererAnbieter, jetzt: Date): boolean => !w.am || jetzt.getTime() - Date.parse(w.am) <= WEITERE_HOECHSTENS_MS
+
 /** Ab wann Ereignisse für dieses Abo neu sind: nie vor der globalen Marke, nie vor Anmeldung oder letztem Push des Abos. */
 function seitWann(marke: Marke, abo: AboZeile): Date {
   const zeiten = [marke.zuletzt, abo.erstellt, abo.zuletzt].map((z) => (z ? Date.parse(z) : 0)).filter((t) => Number.isFinite(t))
@@ -250,7 +254,7 @@ export async function pushVersand(
   }
   const seit = new Date(marke.zuletzt)
   const neueEreignisse = imTagesfenster(ereignisse, seit, jetzt).filter((e) => istErschienen(e, jetzt) && !istErschienen(e, seit))
-  const neueWeitere = weitere.filter((w) => !marke.gemeldet.includes(weiterSchluessel(w)))
+  const neueWeitere = weitere.filter((w) => istFrisch(w, jetzt) && !marke.gemeldet.includes(weiterSchluessel(w)))
   if (!neueEreignisse.length && !neueWeitere.length) return '0 Abos gelesen, nichts Neues'
   const { results } = await env.DB.prepare('SELECT endpoint, favoriten, erstellt, zuletzt, gemeldet, offen, offen_ziel FROM push_abo ORDER BY zuletzt ASC').all<AboZeile>()
   const abos = results ?? []

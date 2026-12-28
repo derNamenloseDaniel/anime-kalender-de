@@ -61,6 +61,47 @@ fall('14 Tage zählen, 15 nicht', () => [bleiben(belegt({}, '2026-12-07'), gesch
 fall('zwei geschätzte: keiner gilt als Beleg', () => bleiben(start('a', '2026-12-17', {}, { estimated: true }), geschaetzt()), ['a', 'geschaetzt'])
 fall('zwei belegte bleiben (nichts ohne Beleg streichen)', () => bleiben(belegt(), start('zweiter', '2026-12-21')), ['belegt', 'zweiter'])
 
+/* Zwei Artikel, derselbe Tag (Trinity Blood, 31.12.2026): der Handtermin bleibt, sonst Aniverse. */
+const prime = (o: Record<string, unknown> = {}, tag = '2026-12-31') => start('prime', tag, o)
+const aniverse = (o: Record<string, unknown> = {}, tag = '2026-12-31') => start('aniverse', tag, { platform: 'aniverse', kanal: undefined, ...o })
+fall('gleicher Tag: Aniverse bleibt, „Prime Video“ mit Kanal entfällt, in beiden Reihenfolgen', () => [bleiben(prime(), aniverse()), bleiben(aniverse(), prime())], [['aniverse'], ['aniverse']])
+fall('beide Artikel stehen am bleibenden Termin', () => {
+  const r = [prime(), aniverse()]
+  stelleGeschaetzteDoppelstartsEin(r)
+  return r[0]!.sources
+}, ['https://example.de/aniverse', 'https://example.de/prime'])
+fall('ein Handtermin bleibt vor Aniverse', () => [bleiben(prime({ automatisch: undefined }), aniverse()), bleiben(aniverse(), prime({ automatisch: undefined }))], [['prime'], ['prime']])
+fall('zwei Handtermine bleiben', () => bleiben(prime({ automatisch: undefined }), aniverse({ automatisch: undefined })), ['prime', 'aniverse'])
+fall('Filme ebenso', () => bleiben(prime({ releaseType: 'movie' }), aniverse({ releaseType: 'movie' })), ['aniverse'])
+fall('Film mit geschätztem Tag gegen belegten (Overlord, 03.12.2026)', () => bleiben(geschaetzt({ releaseType: 'movie' }, '2026-12-03'), aniverse({ releaseType: 'movie' }, '2026-12-03')), ['aniverse'])
+const paar = ['prime', 'aniverse']
+fall('Prime ohne Kanal ist ein anderer Zugang', () => bleiben(prime({ kanal: undefined }), aniverse()), paar)
+fall('ein Tag Abstand: beide bleiben', () => [bleiben(prime({}, '2026-12-30'), aniverse()), bleiben(prime({}, '2027-01-01'), aniverse())], [paar, paar])
+fall('anderer Titel: beide bleiben', () => bleiben(prime({ titleId: 1 }), aniverse()), paar)
+fall('Wochentakt bleibt', () => [bleiben(prime({ releaseType: 'weekly' }), aniverse()), bleiben(prime(), aniverse({ releaseType: 'weekly' }))], [paar, paar])
+fall('ein geschätzter Aniverse-Termin ersetzt keinen belegten', () => bleiben(aniverse({ schedule: { firstEpisodeDate: '2026-12-31', estimated: true } }), prime()), ['prime'])
+fall('zwei Prime-Termine am selben Tag bleiben, keiner ist genauer', () => bleiben(prime(), start('zweiter', '2026-12-31')), ['prime', 'zweiter'])
+
+fall('zwei Aniverse-Termine am selben Tag bleiben, keiner ist genauer', () => bleiben(aniverse(), aniverse({ slug: 'zweiter' })), ['aniverse', 'zweiter'])
+fall('Kino, Disc und Fernsehen sind kein Anbieterstart', () => ['kino', 'disc', 'tv'].map((platform) => bleiben(belegt({ platform, releaseType: 'movie', kanal: undefined }), geschaetzt({ platform, releaseType: 'movie', kanal: undefined })).length), [2, 2, 2])
+
+/** Die Protokollzeilen eines Aufrufs. */
+const protokoll = (fn: () => unknown): string => {
+  const zeilen: string[] = []
+  const alt = console.log
+  console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
+  try {
+    fn()
+  } finally {
+    console.log = alt
+  }
+  return zeilen.join('\n')
+}
+fall('das Protokoll nennt jeden entfallenen Termin, ohne Fund schweigt es', () => [
+  protokoll(() => bleiben(prime(), aniverse(), start('film', '2026-12-31', { titleId: 7 }), aniverse({ titleId: 7 }))),
+  protokoll(() => bleiben(aniverse())),
+], ['[pipeline] 2 Doppelstarts entfallen, ein anderer Termin nennt Tag und Anbieter: film, prime', ''])
+
 /* Der Tag am Weg: Handbeleg 07.10., Katalogmessung 13.12. hebt Folge 2–12. */
 const url = 'https://www.crunchyroll.com/de/series/GT00384004/overgeared'
 const weg = (): StreamLink => ({ platform: 'crunchyroll', url, dub: true, dubRanges: [{ from: 1, to: 1, dub: true }] }) as StreamLink

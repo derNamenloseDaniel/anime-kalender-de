@@ -83,5 +83,6 @@
     "datei": "pipeline/bau/phasen-bilanz.ts",
     "suche": "b.events ?? '-'",
     "ersetze": "b.events ?? 0", "tests": ["npx tsx pipeline/check-phasenfolge.ts"]
-  }
+  },
+  {"name":"Wochenstarts bekommen in der Folge keine Folgenzahl","datei":"pipeline/bau/phasenfolge.ts","suche":"  ergaenzeWochenstarts(releases, titles, anisearchEpisodes)\n","ersetze":"","tests":["npx tsx pipeline/check-phasenfolge.ts"]}
 ]

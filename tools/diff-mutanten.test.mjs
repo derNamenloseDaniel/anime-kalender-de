@@ -360,7 +360,7 @@ try {
   copyFileSync(join(fileURLToPath(new URL('.', import.meta.url)), 'mutationslaeufer.mjs'), join(wurzel, 'tools/mutationslaeufer-echt.mjs'))
   git('add', '-A')
   git('commit', '-q', '-m', 'laeufer-echt')
-  const ERSATZ_KOPF = "export { laufTest } from './mutationslaeufer-echt.mjs'\nif (process.argv[1].endsWith('mutationslaeufer.mjs')) {\n"
+  const ERSATZ_KOPF = "export { laufTest, zeilentextFuer } from './mutationslaeufer-echt.mjs'\nif (process.argv[1].endsWith('mutationslaeufer.mjs')) {\n"
   writeFileSync(join(wurzel, 'tools/mutationslaeufer.mjs'), `${ERSATZ_KOPF}process.kill(process.pid, 'SIGKILL')\n}\n`)
   const tot = spawnSync(process.execPath, ['tools/diff-mutanten.mjs'], { cwd: wurzel, encoding: 'utf8', timeout: 120_000 })
   pruefe('Läufer durch Signal beendet: Exit 2, Signal in der Fehlzeile, keine Bilanzzeile', tot.status === 2 && tot.stderr.includes('Läufer ohne Ergebnis (Exit SIGKILL)') && !tot.stdout.includes('überlebt'))

@@ -5999,6 +5999,18 @@
   ],
   "auto-165159-tv-toggo-plus": [
     {
+      "url": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://plus.rtl.de/tv-programm",
       "name": "plus.rtl.de",
       "gesehenAm": "2026-10-01",
@@ -6368,6 +6380,12 @@
     }
   ],
   "auto-112153-tv-toggo-plus": [
+    {
+      "url": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://plus.rtl.de/tv-programm",
       "name": "plus.rtl.de",
@@ -7578,6 +7596,12 @@
   ],
   "yaiba-samurai-legend-prosieben-maxx": [
     {
+      "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1075001/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
@@ -7750,6 +7774,12 @@
     }
   ],
   "one-piece-whole-cake-island-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1081768/",
       "name": "anime2you.de",
@@ -11992,11 +12022,18 @@
   ],
   "auto-a2y-197619-netflix": [
     {
+      "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2027-01-06",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-21",
       "sagt": "2027-01-06",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "blue-eye-samurai-s2-netflix": [
@@ -13051,6 +13088,12 @@
   ],
   "black-clover-s4-prosieben-maxx": [
     {
+      "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1080642/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
@@ -13071,6 +13114,12 @@
   ],
   "higurashi-gou-prosieben-fun": [
     {
+      "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1082964/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
@@ -13078,6 +13127,12 @@
     }
   ],
   "the-promised-neverland-prosieben-fun": [
+    {
+      "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1080666/",
       "name": "anime2you.de",
@@ -13093,6 +13148,36 @@
   ],
   "akame-ga-kill-prosieben-fun": [
     {
+      "url": "https://www.anime2you.de/news/1075001/anime-tv-programm-48-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1081768/anime-tv-programm-50-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1063292/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
@@ -13106,6 +13191,12 @@
     }
   ],
   "elainas-reise-prosieben-maxx": [
+    {
+      "url": "https://www.anime2you.de/news/1078367/anime-tv-programm-49-2026/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1080480/",
       "name": "anime2you.de",
@@ -13203,6 +13294,12 @@
   ],
   "dragon-ball-daima-toggo-plus-2026-12": [
     {
+      "url": "https://www.anime2you.de/news/1089860/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1072212/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
@@ -13229,6 +13326,12 @@
   ],
   "pokemon-horizonte-super-rtl-2027-01-02": [
     {
+      "url": "https://www.anime2you.de/news/1089860/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1088255/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
@@ -13236,6 +13339,12 @@
     }
   ],
   "pokemon-horizonte-toggo-plus-2027-01-02": [
+    {
+      "url": "https://www.anime2you.de/news/1089860/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1088255/",
       "name": "anime2you.de",
@@ -13819,6 +13928,22 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-28",
       "sagt": "2027-03-05",
+      "stand": "aktuell"
+    }
+  ],
+  "dragon-ball-daima-toggo-plus-2027-01": [
+    {
+      "url": "https://www.anime2you.de/news/1089860/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    }
+  ],
+  "beyblade-x-toggo-plus-2027-01-02": [
+    {
+      "url": "https://www.anime2you.de/news/1089860/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
       "stand": "aktuell"
     }
   ]

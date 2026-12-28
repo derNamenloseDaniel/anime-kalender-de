@@ -230,7 +230,6 @@ auto-131264-tv-prosieben-maxx eac051959a
 auto-1313-disc a0a9dee10f
 auto-13161-primevideo 92df14905d
 auto-132405-disc 16aaa0c148
-auto-133845-primevideo e944bb0f36
 auto-133898-joyn ade6f84c0a
 auto-134-primevideo d80ce4f5f1
 auto-139630-tv-prosieben-maxx 8ce60d329a
@@ -259,7 +258,7 @@ auto-164-disc 462705ef6b
 auto-164-tv-prosieben-maxx 2302c4ad41
 auto-16498-primevideo 9c0d32090f
 auto-165159-rtlplus-staffel-3 0104334ca5
-auto-165159-tv-toggo-plus 635f812453
+auto-165159-tv-toggo-plus 8c2ceaa17f
 auto-16592-primevideo db0e4176bf
 auto-166216-netflix 8b838a152a
 auto-166477-disc d56fde8b28
@@ -315,7 +314,6 @@ auto-235-tv-prosieben-maxx cb66c10b33
 auto-235-tv-prosieben-maxx-guide 821fe9c544
 auto-237-disc ff9a26ca79
 auto-269-disneyplus baa1c7cc25
-auto-27-primevideo 1f3cbaa6a9
 auto-2836-rtlplus 807258962a
 auto-2890-tv-prosieben-maxx a29592db58
 auto-30-disc 2802ec307a
@@ -381,7 +379,7 @@ auto-a2y-178025-disneyplus-folge-13-24 c1f98af90e
 auto-a2y-178869-disc-2027-02-05 ae320a3652
 auto-a2y-179054-disc-2026-12-04 9860a62f50
 auto-a2y-180746-disc-2027-01-29 d3ba8e7abc
-auto-a2y-197619-netflix 342e1f75dd
+auto-a2y-197619-netflix a99f724a29
 auto-a2y-198113-disc-2027-01-29 f5326a762f
 auto-a2y-20701-aniverse b024a8df6e
 auto-a2y-20802-tv-prosieben-maxx 7693d84f1c
@@ -415,13 +413,14 @@ beelzebub-netflix 6afc8af439
 berserk-1997-part1-primevideo 78e83640d9
 berserk-1997-part2-primevideo 5f3a91e9a3
 beyblade-x-s2-teil-2-disneyplus d623a7b95e
+beyblade-x-toggo-plus-2027-01-02 c499160164
 black-butler-emerald-witch-arc-crunchyroll-de-2025-04-26 934c8ff2e2
 black-butler-emerald-witch-vol1 72022c5175
 black-butler-public-school-arc-crunchyroll-de-2024-05-05 4596704e55
 black-clover-s1-disneyplus 3ec6d00ccb
 black-clover-s2-crunchyroll-synchro b6767ce1d8
 black-clover-s3-bundle c64ee42bce
-black-clover-s4-prosieben-maxx a62306adc9
+black-clover-s4-prosieben-maxx 453d7a786c
 black-fox-crunchyroll-de-2021-11-24 5eb2ae5b7c
 black-torch edbc230ec0
 bleach-diamonddust-rebellion-adn ac1b2bd46e
@@ -433,7 +432,7 @@ blue-exorcist-blue-night-saga-vol1 ae4da04332
 blue-exorcist-blue-night-saga-vol2 a2360752cc
 blue-exorcist-shimane-illuminati-saga-crunchyroll-de-2024-02-03 820c6be050
 blue-exorcist-the-blue-night-saga-crunchyroll-de-2025-01-26 9e23fd232e
-blue-eye-samurai-s2-netflix f5251c7960
+blue-eye-samurai-s2-netflix 127f129e5e
 bocchi-the-rock-vol1 875b167909
 bocchi-the-rock-vol2 4ac221feb8
 bocchi-the-rock-vol3 a87b32837f
@@ -570,6 +569,7 @@ dr-stone-science-future-part2 c93a8b26a9
 dragon-ball-daima-rtlplus c9c6f81009
 dragon-ball-daima-toggo-plus 92b6230fde
 dragon-ball-daima-toggo-plus-2026-12 da60104619
+dragon-ball-daima-toggo-plus-2027-01 f3ae8d19a2
 dragon-ball-super-broly-crunchyroll-de-2023-07-07 1ac91bdfe8
 dragon-ball-super-super-hero-crunchyroll-de-2023-07-13 066bd87710
 dragon-ball-super-super-hero-prosieben-maxx-2026-12-31 5d812771af
@@ -925,7 +925,7 @@ nukitashi-vol2 7b19586801
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx f2bcaa5583
+one-piece-whole-cake-island-prosieben-maxx 37dcb926d3
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 orient-cour-2-crunchyroll-de-2022-09-19 aa819bfd4b
@@ -957,8 +957,8 @@ pokemon-die-anfaenge-staffel-1-2-dvd 9539228e4b
 pokemon-die-macht-in-uns-rtlplus 6c99bb3a44
 pokemon-du-bist-dran-rtlplus 054d136793
 pokemon-horizonte-s4-rtlplus 5c53be0b79
-pokemon-horizonte-super-rtl-2027-01-02 8c95a87ab6
-pokemon-horizonte-toggo-plus-2027-01-02 8c95a87ab6
+pokemon-horizonte-super-rtl-2027-01-02 0b016d9b9e
+pokemon-horizonte-toggo-plus-2027-01-02 9ab3ef04fb
 pokemon-reisen-staffel-23-25-dvd bc530dd479
 pokemon-rubin-und-saphir-staffel-6-9-dvd 6bc28c6dcb
 pokemon-schwarz-und-weiss-staffel-14-16-dvd dc95f5bc02
@@ -1120,7 +1120,7 @@ the-iceblade-sorcerer-shall-rule-the-world-crunchyroll-de-2023-01-26 a37ef70f65
 the-last-naruto-the-movie-2026-11-19 0b442aff6d
 the-legendary-hero-is-dead-crunchyroll-de-2023-04-27 0b875c8576
 the-maid-i-hired-recently-is-mysterious-crunchyroll-de-2022-08-14 245457e0d8
-the-mighty-nein-s2-primevideo 144a9ae643
+the-mighty-nein-s2-primevideo 7bc1ee4d59
 the-promised-neverland-crunchyroll-de-2022-06-15 7cd13cf3a7
 the-promised-neverland-prosieben-fun 76578e21f9
 the-quintessential-quintuplets-2-2026-09-18 ed13836983

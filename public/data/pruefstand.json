@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-28T13:41:31.880Z",
+ "erzeugtAm": "2026-12-28T16:30:22.898Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1360,
-   "gesamt": 1477,
-   "offen": 117,
+   "gemeldet": 1361,
+   "gesamt": 1545,
+   "offen": 184,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
@@ -471,9 +471,109 @@
      "titel": "Mateo"
     },
     {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.fe2e0aa1-bd73-4118-8514-e4a2b8cc373b",
+     "titel": "Wild Kat (Kat sauvage)",
+     "hinweis": "Staffeln unklar: TMDB zählt 11 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.4a8379ba-3f47-4f31-aed2-dba48ebcbfc8",
+     "titel": "DORA",
+     "hinweis": "Staffeln unklar: TMDB zählt 132 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.5ddbb9b2-187d-42cf-9fc9-fd6c2ce9879a",
+     "titel": "Floyd Fliege (Lloyd of the Flies)",
+     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.5cf8eb21-8ed7-4501-b27f-33974f89a88b",
+     "titel": "Monster High",
+     "hinweis": "Staffeln unklar: TMDB zählt 79 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.38416c78-43c9-49c5-ac5c-c687912929df",
+     "titel": "Die Oktonauten auf dem Festland (Octonauts: Above & Beyond)",
+     "hinweis": "Staffeln unklar: TMDB zählt 148 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b55b8fdb-e1fb-4e89-9af1-a5e6b50cdd17",
+     "titel": "Tom und Jerry in New York (Tom and Jerry in New York)",
+     "hinweis": "Staffeln unklar: TMDB zählt 13 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.0fac6c28-a295-4e95-82e6-e897af46bd71",
+     "titel": "Kid Lucky",
+     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.5a2bca6a-6d2b-4cb1-af59-9a02393ebeeb",
+     "titel": "Mr. Magoo",
+     "hinweis": "Staffeln unklar: TMDB zählt 145 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.82d11546-090a-486f-b772-dacf3f27995c",
+     "titel": "Mighty Mops (Mighty Mike)",
+     "hinweis": "Staffeln unklar: TMDB zählt 78 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.750ec778-8de2-4686-89f3-b5622878b2e0",
+     "titel": "Trolls - Die Party geht weiter! (Trolls: The Beat Goes On!)",
+     "hinweis": "Staffeln unklar: TMDB zählt 103 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.44b69da7-d905-017f-c691-54059237c2a9",
      "titel": "Sylvanian Families",
      "hinweis": "Staffeln unklar: TMDB zählt 62 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.fb6562e8-c175-40c9-9a39-7dc59a992133",
+     "titel": "Dennis & Fletscher – Blämtastisch! (Dennis & Gnasher Unleashed!)",
+     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.4591957f-5daa-4765-8bee-742b46de3f1f",
+     "titel": "Zacki und die Zoobande (Ziggy and the Zoo Tram)",
+     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.31204e4d-6e51-4570-b743-d3e3e0f824ee",
+     "titel": "Floogals",
+     "hinweis": "Staffeln unklar: TMDB zählt 130 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.d60620c0-048b-40d6-8f42-a0748e400c28",
+     "titel": "Noddy, der kleine Detektiv (Noddy, Toyland Detective)",
+     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b200ac39-cf03-46e2-a1e2-8d0fa4401ed6",
+     "titel": "Zoom - Der weiße Delfin (Oum le dauphin blanc)",
+     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.9ea9f6b7-dab1-8d51-6b5f-c79c356b62b0",
+     "titel": "H2O - Abenteuer Meerjungfrau",
+     "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2dbae059-0fb4-48a1-836a-4d3eef702b72",
+     "titel": "Die Drachenreiter von Berk (DreamWorks Dragons)",
+     "hinweis": "Staffeln unklar: TMDB zählt 40 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.24a9f6d2-c69f-00aa-9145-84574f7f9aff",
+     "titel": "Das Dschungelbuch (The Jungle Book)",
+     "hinweis": "Staffeln unklar: TMDB zählt 156 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.f345ef8c-80ca-40af-96e0-8abc424b68bf",
+     "titel": "Fünf Freunde - Für alle Fälle (Famous 5: On the Case)",
+     "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ad452330-89ab-45cb-a17c-1f9acdcd876e",
+     "titel": "Mr. Bean - Die Cartoon-Serie (Mr. Bean: The Animated Series)",
+     "hinweis": "Staffeln unklar: TMDB zählt 182 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2a93457e-97bd-4ad4-ae3b-65062a88e2ca",
@@ -504,6 +604,10 @@
      "titel": "Camp Blood X: Animated"
     },
     {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.52e90252-104c-4190-8cc9-eb5407a4d903",
+     "titel": "Miraculous: Ladybug & Cat Noir - Der Film (Miraculous - le film)"
+    },
+    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b3a397d9-a980-4f2d-92da-265ae37cda3c",
      "titel": "Opal"
     },
@@ -518,6 +622,10 @@
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ede3dd96-2a09-4a34-bc1d-6049fb5cd2ee",
      "titel": "Zoofobia"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.230d74c6-e5ed-4dd3-a060-9404845f3fe3",
+     "titel": "Tad Stones und die Suche nach der Smaragdtafel (Tadeo Jones 3: La Tabla Esmeralda)"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2d2909ad-f86c-448f-a122-002efd963ef7",
@@ -540,12 +648,56 @@
      "titel": "Trouble - Chaos auf vier Pfoten (Trouble)"
     },
     {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.1445557d-adca-45ef-9a99-e8b13a5d7fd3",
+     "titel": "Pets 2 (The Secret Life of Pets 2)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.48b47767-e4bd-0366-8f06-636b685510ba",
+     "titel": "Drachenzähmen leicht gemacht 3: Die geheime Welt (How to Train Your Dragon: The Hidden World)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.c8e61a90-fea6-4570-8214-19d05340d095",
+     "titel": "Peter Hase (Peter Rabbit)"
+    },
+    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.72b64405-2534-fae2-a893-8f919f1ff37a",
      "titel": "The Dancing Pumpkin and the Ogre's Plot"
     },
     {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.fb9f5fbc-d017-4830-bfb6-bb97e5d1ca77",
+     "titel": "Blade Runner 2022 - Blackout (ブレードランナー ブラックアウト 2022)"
+    },
+    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.f2b6fd08-4b8c-a731-4fde-a5b000fa9d3e",
      "titel": "Cartoon Classics - Vol. 3: 25 Favorite Cartoons - 3 Hours"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.5ff38854-2c96-4513-91b8-8c169cf0df72",
+     "titel": "Sing"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.04b0a839-04fc-8f2a-66aa-e9b42846f211",
+     "titel": "Trolls"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.41063789-ce8e-4bed-94a7-9ebba2989117",
+     "titel": "Pets (The Secret Life of Pets)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.e456b94a-4db9-4e1f-9634-b764a1952ba3",
+     "titel": "Kung Fu Panda 3"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.261708fa-5f96-49c9-8178-8564a2b78928",
+     "titel": "Peppa Pig: The Golden Boots"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.32d9773b-f53c-4d71-af90-05659610b4a8",
+     "titel": "Drachenzähmen leicht gemacht 2 (How to Train Your Dragon 2)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.58a9f6cc-d37f-7c76-e234-22212a166ad2",
+     "titel": "Ich - Einfach unverbesserlich 2 (Despicable Me 2)"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.09e13e74-c0cd-4452-bbf8-fbf9ca49d20f",
@@ -556,8 +708,56 @@
      "titel": "The Suicide Shop 3D (Le Magasin des suicides)"
     },
     {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.0cb0abee-fba2-3a85-3fb5-b761e6defef6",
+     "titel": "Madagascar 3 - Flucht durch Europa (Madagascar 3: Europe's Most Wanted)"
+    },
+    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.00ba3fb7-e101-1b9c-5339-15481c80ebec",
      "titel": "Sir Billi"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.25bb5812-0880-468e-9cd0-051fe1a7546e",
+     "titel": "Der gestiefelte Kater (Puss in Boots)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.e4ba6579-5d5f-935a-6972-e02d1792022a",
+     "titel": "Kung Fu Panda 2"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.e537c4bb-bdb6-4843-b069-b1e1b0f49ade",
+     "titel": "Für immer Shrek (Shrek Forever After)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.76a9f6df-ba74-693c-4b43-07067f71094d",
+     "titel": "Drachenzähmen leicht gemacht (How to Train Your Dragon)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.c6a9f6d7-5185-1660-c5ae-2c306f04a51b",
+     "titel": "Madagascar 2 (Madagascar: Escape 2 Africa)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.d0b0a846-c40e-4fdf-74ba-be366aa7b5fb",
+     "titel": "Kung Fu Panda"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.96b0a842-31ac-eedd-78ab-546a83157070",
+     "titel": "Shrek der Dritte (Shrek the Third)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.84a9f6d7-0fe4-d16b-9452-752dfb36af8d",
+     "titel": "Madagascar"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a2a9f686-dda9-0090-0369-a42aa147cdc8",
+     "titel": "Der SpongeBob Schwammkopf Film (The SpongeBob SquarePants Movie)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.7eb0a83f-e142-e935-04c6-7793b2729dce",
+     "titel": "Shrek 2 - Der tollkühne Held kehrt zurück (Shrek 2)"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.dab0a83d-a456-2887-7423-48e96de4e8c7",
+     "titel": "Shrek - Der tollkühne Held (Shrek)"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b4cca3a3-db67-4e1c-be66-58795a784c36",
@@ -906,14 +1106,16 @@
      "staffeln": [
       1,
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81272431",
      "titel": "Numberblocks",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81054853",
@@ -921,16 +1123,19 @@
      "seit": "2026-11-07",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81684733",
      "titel": "Oshi no Ko: Mein Star",
-     "seit": "2026-08-22"
+     "seit": "2026-08-22",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81969861",
-     "titel": "Tougen Anki"
+     "titel": "Tougen Anki",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/82036361",
@@ -938,7 +1143,8 @@
      "seit": "2026-10-31",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/82746480",
@@ -946,7 +1152,8 @@
      "seit": "2026-10-10",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81642888",
@@ -955,7 +1162,8 @@
      "staffeln": [
       1,
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81943491",
@@ -963,7 +1171,8 @@
      "seit": "2026-10-21",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/70302573",
@@ -971,21 +1180,25 @@
      "staffeln": [
       3,
       4
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80186475",
      "titel": "Pokémon: Die TV-Serie - Sonne & Mond",
-     "seit": "2026-10-21"
+     "seit": "2026-10-21",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80164216",
-     "titel": "Miraculous: Geschichten von Ladybug und Cat Noir"
+     "titel": "Miraculous: Geschichten von Ladybug und Cat Noir",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80075178",
      "titel": "AnoHana: Die Blume, die wir an jenem Tag sahen",
-     "seit": "2026-10-21"
+     "seit": "2026-10-21",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/70205010",
@@ -993,7 +1206,8 @@
      "seit": "2026-08-22",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80193421",
@@ -1001,12 +1215,14 @@
      "seit": "2026-08-22",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/70177034",
      "titel": "Yu-Gi-Oh!",
-     "seit": "2026-10-21"
+     "seit": "2026-10-21",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80243876",
@@ -1014,67 +1230,80 @@
      "seit": "2026-09-06",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81749852",
-     "titel": "Swapped – Getauscht"
+     "titel": "Swapped – Getauscht",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81995282",
-     "titel": "Dibu Martínez: Der Junge, der die Zeit anhält"
+     "titel": "Dibu Martínez: Der Junge, der die Zeit anhält",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82063750",
-     "titel": "Hot Wheels Let's Race: Attack of the T-Rex"
+     "titel": "Hot Wheels Let's Race: Attack of the T-Rex",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82171389",
-     "titel": "Barbie in der Nussknacker"
+     "titel": "Barbie in der Nussknacker",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82710848",
-     "titel": "G.O.A.T. - Bock auf grosse Sprünge"
+     "titel": "G.O.A.T. - Bock auf grosse Sprünge",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82946622",
-     "titel": "In Waves"
+     "titel": "In Waves",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82997017",
-     "titel": "Garuda Di Dadaku"
+     "titel": "Garuda Di Dadaku",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/83173450",
-     "titel": "Steps – Die Stiefschwestern"
+     "titel": "Steps – Die Stiefschwestern",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81306317",
      "titel": "Splinter Cell: Deathwatch",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81936702",
      "titel": "Die Abenteuer der Teenage Mutant Ninja Turtles",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81936142",
      "titel": "Der unglaubliche digitale Zirkus",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80115119",
      "titel": "Ollies Odyssee",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80993597",
@@ -1082,42 +1311,48 @@
      "staffeln": [
       1,
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81112503",
      "titel": "Transformers: BotBots",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81593310",
      "titel": "Teletubbies",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80222892",
      "titel": "I Heart Arlo",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80240923",
      "titel": "Worn Stories",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80994664",
      "titel": "City of Ghosts",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81154899",
@@ -1125,21 +1360,24 @@
      "staffeln": [
       1,
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81035124",
      "titel": "True: Terrific Tales",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81063145",
      "titel": "Word Party Songs",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81397437",
@@ -1148,14 +1386,16 @@
      "staffeln": [
       2,
       3
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81056491",
      "titel": "True Tunes",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80152350",
@@ -1163,22 +1403,26 @@
      "staffeln": [
       1,
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81186971",
      "titel": "Willkommen bei den Louds",
-     "hinweis": "Staffeln unklar: TMDB zählt 407 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+     "hinweis": "Staffeln unklar: TMDB zählt 407 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80026226",
      "titel": "Paw Patrol: Helfer auf vier Pfoten",
-     "hinweis": "Staffeln unklar: TMDB zählt 581 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+     "hinweis": "Staffeln unklar: TMDB zählt 581 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80227705",
      "titel": "Pettersson und Findus",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/70155547",
@@ -1187,587 +1431,732 @@
       8,
       9,
       11
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/70177040",
      "titel": "Danger Mouse · …177040",
-     "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+     "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden",
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80992977",
-     "titel": "In Your Dreams - Im Traum ist alles möglich"
+     "titel": "In Your Dreams - Im Traum ist alles möglich",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81221337",
-     "titel": "Plankton: Der Film"
+     "titel": "Plankton: Der Film",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81388349",
-     "titel": "Dr. Seuss's Die Schnipfen"
+     "titel": "Dr. Seuss's Die Schnipfen",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81498621",
-     "titel": "KPop Demon Hunters"
+     "titel": "KPop Demon Hunters",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81607693",
-     "titel": "Barbie und Teresa – So schmeckt Freundschaft"
+     "titel": "Barbie und Teresa – So schmeckt Freundschaft",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81612165",
-     "titel": "Die Trottels"
+     "titel": "Die Trottels",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81637246",
-     "titel": "로보카폴리 사막 구조대 이야기"
+     "titel": "로보카폴리 사막 구조대 이야기",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81711834",
-     "titel": "مسامير جونيور"
+     "titel": "مسامير جونيور",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82038224",
-     "titel": "Fixed"
+     "titel": "Fixed",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82057671",
-     "titel": "Warkop DKI Kartun"
+     "titel": "Warkop DKI Kartun",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82131939",
-     "titel": "Mahavatar Narsimha"
+     "titel": "Mahavatar Narsimha",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82151618",
-     "titel": "베베핀 극장판: 사라진 베베핀과 핑크퐁 대모험"
+     "titel": "베베핀 극장판: 사라진 베베핀과 핑크퐁 대모험",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82154641",
-     "titel": "KPop Demon Hunters: Fireplace"
+     "titel": "KPop Demon Hunters: Fireplace",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82182451",
-     "titel": "Unicorn Academy: Holiday Fireplace"
+     "titel": "Unicorn Academy: Holiday Fireplace",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82695127",
-     "titel": "Soy Frankelda"
+     "titel": "Soy Frankelda",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/83037465",
-     "titel": "Miraculous World : Tokyo, Stellar Force"
+     "titel": "Miraculous World : Tokyo, Stellar Force",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81007144",
-     "titel": "Ultraman: Rising"
+     "titel": "Ultraman: Rising",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81036199",
-     "titel": "헬로카봇 올스타 스페셜"
+     "titel": "헬로카봇 올스타 스페셜",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81110501",
-     "titel": "Thelma, das Einhorn"
+     "titel": "Thelma, das Einhorn",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81215996",
-     "titel": "Woody Woodpecker geht ins Camp"
+     "titel": "Woody Woodpecker geht ins Camp",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81221340",
-     "titel": "Rettet Bikini Bottom: Der Sandy Cheeks Film"
+     "titel": "Rettet Bikini Bottom: Der Sandy Cheeks Film",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81221344",
-     "titel": "Die Casagrandes - Der Film"
+     "titel": "Die Casagrandes - Der Film",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81309564",
-     "titel": "Ein klitzekleines Weihnachtswunder"
+     "titel": "Ein klitzekleines Weihnachtswunder",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81351936",
-     "titel": "Wallace & Gromit: Vergeltung mit Flügeln"
+     "titel": "Wallace & Gromit: Vergeltung mit Flügeln",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81476885",
-     "titel": "Orion und das Dunkel"
+     "titel": "Orion und das Dunkel",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81607692",
-     "titel": "Barbie und Stacie - Eine Schwester für alle Fälle"
+     "titel": "Barbie und Stacie - Eine Schwester für alle Fälle",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81611034",
-     "titel": "Strawberry Shortcake's Spring Spectacular"
+     "titel": "Strawberry Shortcake's Spring Spectacular",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81611035",
-     "titel": "Strawberry Shortcake's Summer Vacation"
+     "titel": "Strawberry Shortcake's Summer Vacation",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81686326",
-     "titel": "Die Gangster Gang: Geisterhafte Gaunereien"
+     "titel": "Die Gangster Gang: Geisterhafte Gaunereien",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81745658",
-     "titel": "Spellbound"
+     "titel": "Spellbound",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81759420",
-     "titel": "Das fantastische Leben des Ibelin"
+     "titel": "Das fantastische Leben des Ibelin",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81945969",
-     "titel": "Sing: Thriller"
+     "titel": "Sing: Thriller",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82633017",
-     "titel": "Miraculous World: Paris, Geschichten von Shadybug und Claw Noir"
+     "titel": "Miraculous World: Paris, Geschichten von Shadybug und Claw Noir",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/82787977",
-     "titel": "Miraculous World London: Am Rande der Zeit"
+     "titel": "Miraculous World London: Am Rande der Zeit",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80234520",
-     "titel": "Der Elefant des Magiers"
+     "titel": "Der Elefant des Magiers",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80237245",
-     "titel": "The Monkey King"
+     "titel": "The Monkey King",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81218917",
-     "titel": "Leo"
+     "titel": "Leo",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81223025",
-     "titel": "Chicken Run: Operation Nugget"
+     "titel": "Chicken Run: Operation Nugget",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81321341",
-     "titel": "Gebrandmarkt: Die wahre Geschichte des Rassismus in Amerika"
+     "titel": "Gebrandmarkt: Die wahre Geschichte des Rassismus in Amerika",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81444554",
-     "titel": "Nimona"
+     "titel": "Nimona",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81607691",
-     "titel": "Barbie - Skipper und das große Babysitting Abenteuer"
+     "titel": "Barbie - Skipper und das große Babysitting Abenteuer",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81611032",
-     "titel": "Emily Erdbeer und die Bestie aus dem Beerensumpf"
+     "titel": "Emily Erdbeer und die Bestie aus dem Beerensumpf",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81662920",
-     "titel": "Die Gangster Gang: Schurkische Weihnachten"
+     "titel": "Die Gangster Gang: Schurkische Weihnachten",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81687152",
-     "titel": "Lego Friends: The Next Chapter: New Beginnings"
+     "titel": "Lego Friends: The Next Chapter: New Beginnings",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81745953",
-     "titel": "นักรบมนตรา: ตำนานแปดดวงจันทร์"
+     "titel": "นักรบมนตรา: ตำนานแปดดวงจันทร์",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80064459",
-     "titel": "Rebirth"
+     "titel": "Rebirth",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80178603",
-     "titel": "Der Drache meines Vaters"
+     "titel": "Der Drache meines Vaters",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80218455",
-     "titel": "Guillermo del Toros Pinocchio"
+     "titel": "Guillermo del Toros Pinocchio",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80228012",
-     "titel": "Voll mutiert: Fußballcup in Gefahr"
+     "titel": "Voll mutiert: Fußballcup in Gefahr",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80231433",
-     "titel": "Wendell & Wild"
+     "titel": "Wendell & Wild",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81018682",
-     "titel": "Das Seeungeheuer"
+     "titel": "Das Seeungeheuer",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81028225",
-     "titel": "Scrooge: Ein Weihnachtsmusical"
+     "titel": "Scrooge: Ein Weihnachtsmusical",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81053303",
-     "titel": "Entergalactic"
+     "titel": "Entergalactic",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81068803",
-     "titel": "Der Aufstieg der Teenage Mutant Ninja Turtles - Der Film"
+     "titel": "Der Aufstieg der Teenage Mutant Ninja Turtles - Der Film",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81161042",
-     "titel": "Apollo 10½: Eine Kindheit im Weltraumzeitalter"
+     "titel": "Apollo 10½: Eine Kindheit im Weltraumzeitalter",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81178338",
-     "titel": "The House"
+     "titel": "The House",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81422855",
-     "titel": "Thomas & seine Freunde - Das Geheimnis von Lookout Mountain"
+     "titel": "Thomas & seine Freunde - Das Geheimnis von Lookout Mountain",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81437290",
-     "titel": "Marmaduke"
+     "titel": "Marmaduke",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81462229",
-     "titel": "Hühnerhase und der Hamster der Finsternis"
+     "titel": "Hühnerhase und der Hamster der Finsternis",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81500345",
-     "titel": "DreamWorks The Boss Baby: Weihnachtsbonus"
+     "titel": "DreamWorks The Boss Baby: Weihnachtsbonus",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81589564",
-     "titel": "Minions & mehr 1"
+     "titel": "Minions & mehr 1",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81589565",
-     "titel": "Minions & mehr 2"
+     "titel": "Minions & mehr 2",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81604831",
-     "titel": "L.O.L. Surprise! Winter Fashion Show"
+     "titel": "L.O.L. Surprise! Winter Fashion Show",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81607651",
-     "titel": "Barbie: Meerjungfrauen Power"
+     "titel": "Barbie: Meerjungfrauen Power",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80189631",
-     "titel": "America - Der Film"
+     "titel": "America - Der Film",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81002813",
-     "titel": "Zurück ins Outback"
+     "titel": "Zurück ins Outback",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81010139",
-     "titel": "Trolljäger – Das Erwachen der Titanen"
+     "titel": "Trolljäger – Das Erwachen der Titanen",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81012130",
-     "titel": "Die Oktonauten und der Feuerring"
+     "titel": "Die Oktonauten und der Feuerring",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81018635",
-     "titel": "Arlo, der Alligatorjunge"
+     "titel": "Arlo, der Alligatorjunge",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81058433",
-     "titel": "Rote Robin"
+     "titel": "Rote Robin",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81064382",
-     "titel": "Go! Go! Cory Carson: Chrissy Takes the Wheel"
+     "titel": "Go! Go! Cory Carson: Chrissy Takes the Wheel",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81068804",
-     "titel": "Willkommen bei den Louds - Der Film"
+     "titel": "Willkommen bei den Louds - Der Film",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81150180",
-     "titel": "Hilda und der Bergkönig"
+     "titel": "Hilda und der Bergkönig",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81159137",
-     "titel": "Die Flummel"
+     "titel": "Die Flummel",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81193166",
-     "titel": "Shaun das Schaf: Wollige Bescherung"
+     "titel": "Shaun das Schaf: Wollige Bescherung",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81199052",
-     "titel": "Vivo - Voller Leben"
+     "titel": "Vivo - Voller Leben",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81201048",
-     "titel": "Rabbids - Invasion Spezial - Mission zum Mars"
+     "titel": "Rabbids - Invasion Spezial - Mission zum Mars",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81246528",
-     "titel": "Barbie & Chelsea: Das Dschungel-Abenteuer"
+     "titel": "Barbie & Chelsea: Das Dschungel-Abenteuer",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81246529",
-     "titel": "Barbie: Bühne frei für große Träume"
+     "titel": "Barbie: Bühne frei für große Träume",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81267965",
-     "titel": "Geheimes Magieaufsichtsamt"
+     "titel": "Geheimes Magieaufsichtsamt",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81346827",
-     "titel": "Monster Hunter: Legends of the Guild"
+     "titel": "Monster Hunter: Legends of the Guild",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81354554",
-     "titel": "Das Seehund-Team"
+     "titel": "Das Seehund-Team",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81399614",
-     "titel": "Die Mitchells gegen die Maschinen"
+     "titel": "Die Mitchells gegen die Maschinen",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81416774",
-     "titel": "Paw Patrol: Der Kinofilm"
+     "titel": "Paw Patrol: Der Kinofilm",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81424207",
-     "titel": "My little Pony - Eine neue Generation"
+     "titel": "My little Pony - Eine neue Generation",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81439550",
-     "titel": "Gipfel der Götter"
+     "titel": "Gipfel der Götter",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81475311",
-     "titel": "Sing - Die Show deines Lebens"
+     "titel": "Sing - Die Show deines Lebens",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81487903",
-     "titel": "Riverdance: Ein animiertes Abenteuer"
+     "titel": "Riverdance: Ein animiertes Abenteuer",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80214236",
-     "titel": "Die bunte Seite des Monds"
+     "titel": "Die bunte Seite des Monds",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80239482",
-     "titel": "Familie Willoughby"
+     "titel": "Familie Willoughby",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81009671",
-     "titel": "Die Oktonauten und die Sac-Actun-Höhle"
+     "titel": "Die Oktonauten und die Sac-Actun-Höhle",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81012822",
-     "titel": "Die Oktonauten und das Great Barrier Reef"
+     "titel": "Die Oktonauten und das Great Barrier Reef",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81054979",
-     "titel": "Der Zauberschulbus ist wieder unterwegs: Kinder im Weltall"
+     "titel": "Der Zauberschulbus ist wieder unterwegs: Kinder im Weltall",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81054980",
-     "titel": "The Magic School Bus Rides Again: The Frizz Connection"
+     "titel": "The Magic School Bus Rides Again: The Frizz Connection",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81136524",
-     "titel": "Barbie Prinzessinnen-Abenteuer"
+     "titel": "Barbie Prinzessinnen-Abenteuer",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81151926",
-     "titel": "Angelas Weihnachtswunsch"
+     "titel": "Angelas Weihnachtswunsch",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81252403",
-     "titel": "Fearless – Babysitten ist Heldensache"
+     "titel": "Fearless – Babysitten ist Heldensache",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81312563",
-     "titel": "Spongebob Schwammkopf: Eine schwammtastische Rettung"
+     "titel": "Spongebob Schwammkopf: Eine schwammtastische Rettung",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81332733",
-     "titel": "Die Leinwand"
+     "titel": "Die Leinwand",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81349306",
-     "titel": "If Anything Happens I Love You"
+     "titel": "If Anything Happens I Love You",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81354432",
-     "titel": "Xicos Weg"
+     "titel": "Xicos Weg",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81381727",
-     "titel": "Dschungel Beat - Der Film"
+     "titel": "Dschungel Beat - Der Film",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81738468",
-     "titel": "Drachenreiter"
+     "titel": "Drachenreiter",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80183187",
-     "titel": "Klaus"
+     "titel": "Klaus",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80198596",
-     "titel": "Arctic Justice: Thunder Squad"
+     "titel": "Arctic Justice: Thunder Squad",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80244429",
-     "titel": "Pets United"
+     "titel": "Pets United",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80999069",
-     "titel": "Die Supermonster - Tierisch gute Freunde"
+     "titel": "Die Supermonster - Tierisch gute Freunde",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81021806",
-     "titel": "Drachenzähmen leicht gemacht 3: Die geheime Welt"
+     "titel": "Drachenzähmen leicht gemacht 3: Die geheime Welt",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81026605",
-     "titel": "Willkommen im Wunderpark"
+     "titel": "Willkommen im Wunderpark",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81035121",
-     "titel": "True: Winterwünsche"
+     "titel": "True: Winterwünsche",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81091957",
-     "titel": "Invader ZIM: Enter the Florpus"
+     "titel": "Invader ZIM: Enter the Florpus",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81091977",
-     "titel": "Rockos modernes Leben: Alles bleibt anders"
+     "titel": "Rockos modernes Leben: Alles bleibt anders",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81146370",
-     "titel": "Spirit – wild und frei: Weihnachts-Spirit"
+     "titel": "Spirit – wild und frei: Weihnachts-Spirit",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81171121",
-     "titel": "Sturgill Simpson Presents Sound & Fury"
+     "titel": "Sturgill Simpson Presents Sound & Fury",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81270289",
-     "titel": "Bombay Rose"
+     "titel": "Bombay Rose",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81362788",
-     "titel": "핑크퐁 시네마 콘서트: 우주대탐험"
+     "titel": "핑크퐁 시네마 콘서트: 우주대탐험",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80233925",
-     "titel": "Hotel Transsilvanien 3 - Ein Monster Urlaub"
+     "titel": "Hotel Transsilvanien 3 - Ein Monster Urlaub",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80988892",
-     "titel": "Das Mädchen und ihr Roboter"
+     "titel": "Das Mädchen und ihr Roboter",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80996790",
-     "titel": "Der Grinch"
+     "titel": "Der Grinch",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81029736",
-     "titel": "Pachamama"
+     "titel": "Pachamama",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81078367",
-     "titel": "Black Is Beltza"
+     "titel": "Black Is Beltza",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81191856",
-     "titel": "Ein tierischer Zirkus"
+     "titel": "Ein tierischer Zirkus",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80185876",
-     "titel": "Trolls: Feiern mit den Trolls"
+     "titel": "Trolls: Feiern mit den Trolls",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80192815",
-     "titel": "Barbie - Die Magie der Delfine"
+     "titel": "Barbie - Die Magie der Delfine",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80204447",
-     "titel": "Bigfoot Junior"
+     "titel": "Bigfoot Junior",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80230507",
-     "titel": "Angelas Weihnachten"
+     "titel": "Angelas Weihnachten",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80071348",
-     "titel": "Kung Fu Panda 3"
+     "titel": "Kung Fu Panda 3",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80096067",
-     "titel": "Ice Age - Kollision voraus!"
+     "titel": "Ice Age - Kollision voraus!",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80117526",
-     "titel": "Sing"
+     "titel": "Sing",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/80048061",
-     "titel": "Hotel Transsilvanien 2"
+     "titel": "Hotel Transsilvanien 2",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70298991",
-     "titel": "Drachenzähmen leicht gemacht 2"
+     "titel": "Drachenzähmen leicht gemacht 2",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70171580",
-     "titel": "Ice Age 4 - Voll verschoben"
+     "titel": "Ice Age 4 - Voll verschoben",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70220028",
-     "titel": "Hotel Transsilvanien"
+     "titel": "Hotel Transsilvanien",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81900291",
-     "titel": "Chhota Bheem and the Curse of Damyaan"
+     "titel": "Chhota Bheem and the Curse of Damyaan",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70117582",
-     "titel": "Das Rotkäppchen-Ultimatum"
+     "titel": "Das Rotkäppchen-Ultimatum",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70126574",
-     "titel": "Kung Fu Panda 2"
+     "titel": "Kung Fu Panda 2",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70202053",
-     "titel": "Der gestiefelte Kater"
+     "titel": "Der gestiefelte Kater",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70109893",
-     "titel": "Drachenzähmen leicht gemacht"
+     "titel": "Drachenzähmen leicht gemacht",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70117295",
-     "titel": "Für immer Shrek"
+     "titel": "Für immer Shrek",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70107121",
-     "titel": "Ice Age 3 - Die Dinosaurier sind los"
+     "titel": "Ice Age 3 - Die Dinosaurier sind los",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70109891",
-     "titel": "Planet 51"
+     "titel": "Planet 51",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70295578",
-     "titel": "Kurt blir grusom"
+     "titel": "Kurt blir grusom",
+     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70171947",
      "titel": "Mission Scooby-Doo",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/70234440",
@@ -1776,14 +2165,16 @@
       2,
       3,
       4
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/70243420",
      "titel": "Die fantastische Welt von Gumball",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/70252973",
@@ -1795,14 +2186,16 @@
       5,
       6,
       7
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/70254353",
      "titel": "Kleine Prinzessin",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80014749",
@@ -1815,21 +2208,24 @@
       6,
       7,
       8
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80044965",
      "titel": "Oonas und Babas Insel",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80045820",
      "titel": "Danger Mouse · …045820",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80049870",
@@ -1838,7 +2234,8 @@
       2,
       3,
       4
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80057171",
@@ -1846,7 +2243,8 @@
      "staffeln": [
       2,
       3
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80057609",
@@ -1854,21 +2252,24 @@
      "staffeln": [
       2,
       3
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80108159",
      "titel": "Fragestunde mit den StoryBots",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80115338",
      "titel": "Lama Lama",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80117560",
@@ -1881,7 +2282,8 @@
       6,
       7,
       8
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80124711",
@@ -1889,7 +2291,8 @@
      "staffeln": [
       2,
       3
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80135674",
@@ -1901,7 +2304,8 @@
       5,
       6,
       7
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80174608",
@@ -1909,7 +2313,8 @@
      "staffeln": [
       2,
       1
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80189632",
@@ -1920,21 +2325,24 @@
       4,
       5,
       6
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80198459",
      "titel": "Cupcake und Dino: Dienste aller Art",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80202146",
      "titel": "Luna Petunia: Return to Amazia",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80213643",
@@ -1943,7 +2351,8 @@
       2,
       3,
       4
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/80237347",
@@ -1951,7 +2360,8 @@
      "staffeln": [
       3,
       6
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81033141",
@@ -1961,7 +2371,8 @@
       5,
       6,
       7
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81047300",
@@ -1970,56 +2381,64 @@
       2,
       3,
       4
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81050118",
      "titel": "LEGO Friends - Freundinnen auf Mission",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81092963",
      "titel": "Human Resources",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81099976",
      "titel": "Titipo: Der kleine Zug",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81297404",
      "titel": "Bogdan Boner: Exorzist",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81330960",
      "titel": "Die Schlümpfe",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81516765",
      "titel": "Karmas Welt",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81572564",
      "titel": "Barbie Mysteries",
      "staffeln": [
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81580433",
@@ -2027,14 +2446,16 @@
      "staffeln": [
       1,
       2
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81700960",
      "titel": "LEGO Friends: Das nächste Kapitel",
      "staffeln": [
       3
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81728020",
@@ -2042,14 +2463,16 @@
      "staffeln": [
       2,
       3
-     ]
+     ],
+     "film": false
     },
     {
      "url": "https://www.netflix.com/title/81937398",
      "titel": "Pantheon",
      "staffeln": [
       1
-     ]
+     ],
+     "film": false
     }
    ],
    "naechster": "Cosmo & Wanda – Ein neuer Wunsch",
@@ -2173,7 +2596,7 @@
    ],
    "naechster": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 11
+   "ungeklaert": 9
   }
  ]
 }

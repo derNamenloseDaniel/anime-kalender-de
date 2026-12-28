@@ -10,6 +10,7 @@ import { baueReleases } from './05-releases.ts'
 import { ergaenzeCrReleases } from './06-cr-release-vermerke.ts'
 import { ergaenzeAdnTitel } from './07-adn.ts'
 import { ergaenzeTermineAusNewsUndTv } from './08-news-tv.ts'
+import { ergaenzeWochenstarts } from './wochenstart-folgenzahl.ts'
 import { haengeEigeneUm } from './eigene-titel-umhaengen.ts'
 import { pruefeSynchroJePlattform } from './09-synchro.ts'
 import { rolleTermineAusMitKomplettabwurf } from './10-komplettabwurf.ts'
@@ -46,8 +47,7 @@ export type Phasenergebnis = {
 
 export function bauePhasenfolge(quellen: ReturnType<typeof ladeQuellen>): Phasenergebnis {
   const verweiseEntfernt: EntfernterVerweis[] = []
-  const { byMal, byAniId, tmdbTitles, anisearch, curated, curatedIds, tmdb, anisearchEpisodes, tmdbMehrdeutig } =
-    quellen
+  const { byMal, byAniId, tmdbTitles, anisearch, curated, curatedIds, tmdb, anisearchEpisodes, tmdbMehrdeutig } = quellen
 
   const { titles, jpStart, jpStartAnzeige } = baueTitelGemessen(quellen) // baueTitel plus Messung aniSearch gegen AniList (nichts wird ausgeliefert)
   haltePunkt('02-titel', titles)
@@ -80,6 +80,7 @@ export function bauePhasenfolge(quellen: ReturnType<typeof ladeQuellen>): Phasen
   })
   ergaenzeTermineAusNewsUndTv({ titles, releases })
   haengeEigeneUm(titles, releases)
+  ergaenzeWochenstarts(releases, titles, anisearchEpisodes)
   haltePunkt('08-news-tv', titles)
 
   const synchro = pruefeSynchroJePlattform({

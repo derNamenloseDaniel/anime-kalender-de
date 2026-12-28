@@ -36,6 +36,7 @@ import ts from 'typescript'
 import { flagWache } from './flags-pruefen.mjs'
 import { ohneUngetestete } from './diff-mutanten-coverage.mjs'
 import { klassenMutanten } from './diff-mutanten-klassen.mjs'
+import { zeilentextFuer } from './mutationslaeufer.mjs'
 
 const CODE = /\.(ts|tsx|mjs|js)$/
 const KEIN_CODE = /(\.test\.|\.d\.ts$|(^|\/)pipeline\/check-|(^|\/)node_modules\/)/
@@ -123,7 +124,8 @@ export function mutantenListe(datei, quelle, zeilen, tests) {
         const ersetze = quelle.slice(node.getStart(), m.von) + m.ersetze + quelle.slice(m.bis, node.end)
         if (suche === ersetze) continue
         const nr = vorkommenAufZeile(quelle, suche, node.getStart(), zeile)
-        liste.push({ name: `${datei}:${zeile} ${m.art}`, aenderungen: [{ datei, suche, ersetze, zeile, ...nr }], ...(tests ? { tests } : {}) })
+        const zeilentext = zeilentextFuer(quelle, { suche }, zeile)
+        liste.push({ name: `${datei}:${zeile} ${m.art}`, aenderungen: [{ datei, suche, ersetze, zeile, ...nr, ...(zeilentext === null ? {} : { zeilentext }) }], ...(tests ? { tests } : {}) })
       }
     }
     ts.forEachChild(node, besuche)

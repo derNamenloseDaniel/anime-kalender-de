@@ -17,7 +17,9 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Title } from '../shared/types.ts'
 import { ROOT } from './lib/util.ts'
-import { sucheZweistufig } from '../web/src/lib/search.ts'
+import { ladeSuchVarianten, sucheZweistufig } from '../web/src/lib/search.ts'
+
+await ladeSuchVarianten()
 
 const titles = JSON.parse(
   readFileSync(resolve(ROOT, 'public/data/titles.json'), 'utf8'),

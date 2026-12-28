@@ -32,6 +32,14 @@
  * Stufe 2 sieht außerdem **nur Titel an**, nicht Genres, Keywords oder Studios.
  * Ein verrutschtes Genre-Wort träfe sonst hunderte Titel auf einmal.
  */
+import { FUELLWOERTER, normalize, ohneSatzzeichen, woerter } from './such-text.ts'
+
+export { normalize, woerter }
+
+/** Zusatzwörter, Staffeln, Kürzel und Tippfehler (`such-varianten.ts`): ein eigenes Paket, das erst eine Suche lädt. Ohne es zählt die Eingabe wörtlich. */
+let varianten: typeof import('./such-varianten.ts') | undefined
+/** Lädt das Paket; wahr, wenn es da ist. Scheitert der Abruf (offline), sucht die Seite weiter wörtlich. */
+export const ladeSuchVarianten = (): Promise<boolean> => import('./such-varianten.ts').then((m) => !!(varianten = m), () => false)
 
 /**
  * Woher ein Treffer kommt — die Art bestimmt die Beschriftung im Hinweis.
@@ -202,6 +210,8 @@ function stellenVon(
   alle: string[],
 ): Map<string, number> {
   const wo = new Map<string, number>()
+  /* Ein Wort allein hat keine Reihenfolge (`zusammenPunkte`); kurze Eingaben haben tausende Treffer. */
+  if (alle.length < 2) return wo
   for (const f of fundstellen) {
     const i = woerterOriginal(f.feld).indexOf(f.wort)
     if (i >= 0 && !wo.has(f.suchwort)) wo.set(f.suchwort, i)
@@ -288,149 +298,6 @@ function woerterOriginal(feld: string): string[] {
   return feld.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 }
 
-/* Dieselben Namen werden bei jedem Suchlauf wieder normalisiert (18.863 Titel × Namensfelder, 07.10.2026: 300 ms am Stück) — jeder nur einmal. */
-/* Obergrenze für den Speicher auf schwachen Geräten: bei Überlauf wird neu begonnen (Treffer bleiben richtig, nur der Vorteil setzt aus). */
-const NORMALISIERT_MAX = 150_000
-const normalisiert = new Map<string, string>()
-
-export function normalize(value: string): string {
-  const gemerkt = normalisiert.get(value)
-  if (gemerkt !== undefined) return gemerkt
-  const neu = value
-    .toLowerCase()
-    .replace(/[äÄ]/g, 'a')
-    .replace(/[öÖ]/g, 'o')
-    .replace(/[üÜ]/g, 'u')
-    .replace(/ß/g, 'ss')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-  if (normalisiert.size >= NORMALISIERT_MAX) normalisiert.clear()
-  normalisiert.set(value, neu)
-  return neu
-}
-
-/** Satzzeichen mitten im Wort: nur dort ändert das Weglassen etwas an den Wörtern eines Namens. */
-const ZEICHEN_IM_WORT = /[\p{L}\p{N}][^\p{L}\p{N}\s]+[\p{L}\p{N}]/u
-const ohneZeichen = new Map<string, string>()
-
-/** Der normalisierte Name ohne Satzzeichen, Leerzeichen bleiben: „Yu-Gi-Oh! Der Film" → „yugioh der film". */
-function ohneSatzzeichen(value: string): string {
-  const gemerkt = ohneZeichen.get(value)
-  if (gemerkt !== undefined) return gemerkt
-  const name = normalize(value)
-  const neu = ZEICHEN_IM_WORT.test(name) ? name.replace(/[^\p{L}\p{N}\s]+/gu, '') : name
-  if (ohneZeichen.size >= NORMALISIERT_MAX) ohneZeichen.clear()
-  ohneZeichen.set(value, neu)
-  return neu
-}
-
-/**
- * Zerlegt in Wörter.
- *
- * Nicht-lateinische Schrift bleibt am Stück: Japanisch kennt keine
- * Leerzeichen, „転生したらスライムだった件" ist ein einziges Wort und muss als
- * solches gesucht werden können.
- */
-export function woerter(value: string): string[] {
-  return normalize(value)
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean)
-}
-
-/** Buchstabenpaare eines Wortes ohne Doppelte, jedes Paar als eine Zahl, in die Liste `raus` geschrieben. */
-function bigramme(w: string, raus: number[]): number[] {
-  raus.length = 0
-  for (let i = 1; i < w.length; i++) {
-    const paar = w.charCodeAt(i - 1) * 65_536 + w.charCodeAt(i)
-    if (!raus.includes(paar)) raus.push(paar)
-  }
-  return raus
-}
-
-/** Paare des gerade verglichenen Wortes: eine Liste für alle Vergleiche, sonst entstünde je Titelwort eine neue. */
-const wortPaare: number[] = []
-
-/** Dice-Koeffizient über Buchstabenpaare: 0 = nichts gemein, 1 = gleich. `A` sind die Paare des Suchworts, der Aufrufer bildet sie einmal. */
-function aehnlichkeit(A: number[], b: string): number {
-  const B = bigramme(b, wortPaare)
-  let gemeinsam = 0
-  for (const paar of A) if (B.includes(paar)) gemeinsam++
-  return (2 * gemeinsam) / (A.length + B.length)
-}
-
-/** Die eine Tabellenzeile von `abstand`, für jeden Vergleich wiederverwendet. */
-const zeile: number[] = []
-
-/**
- * Levenshtein-Abstand, abgebrochen sobald `max` überschritten ist.
- *
- * Der Abbruch ist kein Feinschliff: Die Suche läuft bei jedem Tastendruck über tausende Titel mit je einem halben Dutzend Namensfeldern.
- * Eine Zeile genügt (27.12.2026): Mit einer neuen Liste je Zeile dauerte dieselbe Suche gut dreimal so lang.
- */
-function abstand(a: string, b: string, max: number): number {
-  const n = b.length
-  if (Math.abs(a.length - n) > max) return max + 1
-  for (let j = 0; j <= n; j++) zeile[j] = j
-  for (let i = 1; i <= a.length; i++) {
-    const zeichen = a.charCodeAt(i - 1)
-    let schraeg = i - 1
-    let links = i
-    let zeilenMin = i
-    zeile[0] = i
-    for (let j = 1; j <= n; j++) {
-      const oben = zeile[j]
-      const wert = Math.min(links + 1, oben + 1, schraeg + (zeichen === b.charCodeAt(j - 1) ? 0 : 1))
-      zeile[j] = wert
-      schraeg = oben
-      links = wert
-      if (wert < zeilenMin) zeilenMin = wert
-    }
-    if (zeilenMin > max) return max + 1
-  }
-  return zeile[n]
-}
-
-/** Wie viele Tippfehler ein Wort dieser Länge verzeiht. */
-function toleranz(laenge: number): number {
-  // Zwei Zeichen tragen zu wenig Information: „sa" wäre einen Schritt von „so",
-  // „la", „sao" und zwanzig weiteren entfernt.
-  if (laenge <= 2) return 0
-  if (laenge <= 6) return 1
-  return 2
-}
-
-const AEHNLICH_AB = 0.6
-/**
- * Mindestlänge für den Vergleich gemeinsamer Anfänge — **auf beiden Seiten**.
- *
- * Die Untergrenze stand zunächst nur auf dem Suchwort. Ergebnis: Der sinnlose
- * Begriff „xqzvwkkk" lieferte 33 Titel, weil irgendein Titel ein einbuchstabiges
- * Wort enthielt und „xqzvwkkk".startsWith("x") zutrifft. Ein Präfix ist nur
- * dann ein Hinweis, wenn es selbst etwas aussagt.
- */
-const PRAEFIX_AB = 4
-
-/** Trifft ein Suchwort ungefähr auf eines der Wörter im Heuhaufen? */
-function wortTrifftUngefaehr(suchwort: string, heuhaufen: string[]): boolean {
-  const tol = toleranz(suchwort.length)
-  if (!tol) return false
-  const paare = suchwort.length >= 5 ? bigramme(suchwort, []) : undefined
-  for (const wort of heuhaufen) {
-    // Ein gemeinsamer Anfang ist ein starkes Signal: „aesthetic" gegen
-    // „aesthetica".
-    if (
-      suchwort.length >= PRAEFIX_AB &&
-      wort.length >= PRAEFIX_AB &&
-      (wort.startsWith(suchwort) || suchwort.startsWith(wort))
-    ) {
-      return true
-    }
-    if (abstand(suchwort, wort, tol) <= tol) return true
-    if (paare && wort.length >= 5 && aehnlichkeit(paare, wort) >= AEHNLICH_AB) return true
-  }
-  return false
-}
-
 /**
  * Stufe 1: Jedes Suchwort muss als Teilzeichenkette vorkommen, mit oder ohne die Satzzeichen des Feldes („yugioh" in „Yu-Gi-Oh!").
  *
@@ -439,16 +306,7 @@ function wortTrifftUngefaehr(suchwort: string, heuhaufen: string[]): boolean {
  */
 export function trifftGenau(suchwoerter: string[], felder: string[]): boolean {
   if (!suchwoerter.length) return true
-  const heu = felder.map(normalize)
-  return suchwoerter.every((w) => heu.some((h) => h.includes(w)) || felder.some((f) => ohneSatzzeichen(f).includes(w)))
-}
-
-/** Stufe 2: Jedes Suchwort muss einem Titelwort ähneln. */
-export function trifftUngefaehr(suchwoerter: string[], titelFelder: string[]): boolean {
-  if (!suchwoerter.length) return false
-  const heu = titelFelder.flatMap((f) => woerter(f))
-  if (!heu.length) return false
-  return suchwoerter.every((w) => heu.some((h) => h.includes(w)) || wortTrifftUngefaehr(w, heu))
+  return suchwoerter.every((w) => felder.some((f) => normalize(f).includes(w) || ohneSatzzeichen(f).includes(w)))
 }
 
 /**
@@ -457,7 +315,7 @@ export function trifftUngefaehr(suchwoerter: string[], titelFelder: string[]): b
  * Zuerst die strenge Sicht (jedes Suchwort irgendwo im Feld), dann für die übrig gebliebenen Wörter
  * die unscharfe (Tippfehler). Höchstens vier Stellen: Ein Hinweis, der zehn nennt, erklärt nichts.
  */
-function fundstellenFuer(
+export function fundstellenFuer(
   suchwoerter: string[],
   titelFelder: string[],
   genaueFelder: Suchfeld[],
@@ -487,7 +345,7 @@ function fundstellenFuer(
     bliebe im Namen blass, was den Treffer mitbegründet. Unscharf werden sie **nicht** gesucht:
     „a" ≈ „e" wäre in jedem zweiten Titel ein Treffer.
   */
-  for (const feld of alle) {
+  for (const feld of fueller.length ? alle : []) {
     for (const wort of woerterOriginal(feld.text)) {
       const nWort = normalize(wort)
       for (const teil of fueller) {
@@ -497,10 +355,12 @@ function fundstellenFuer(
       }
     }
   }
-  /* Unscharf: Was jetzt noch offen ist, hat nur ähnlich getroffen — das tragende Wort benennen. */
+  /* Unscharf: Was jetzt noch offen ist, hat als Kürzel oder nur ähnlich getroffen — das tragende Wort benennen. */
   for (const wortTeil of offen) {
-    for (const feld of alle) {
-      const wort = woerterOriginal(feld.text).find((w) => wortTrifftUngefaehr(wortTeil, [normalize(w)]))
+    const kurz = varianten?.kuerzelStelle(titelFelder, wortTeil)
+    if (kurz) raus.push(kurz)
+    else for (const feld of alle) {
+      const wort = woerterOriginal(feld.text).find((w) => varianten?.wortTrifftUngefaehr(wortTeil, [normalize(w)]))
       if (!wort) continue
       raus.push({ art: feld.art, feld: feld.text, wort, suchwort: wortTeil, unscharf: true })
       break
@@ -510,13 +370,6 @@ function fundstellenFuer(
 }
 
 /**
- * Die Stufen 0 bis 4 je Eintrag (Rangfolge siehe `sucheMitFundstellen`).
- *
- * **Die teure ungefähre Stufe läuft nur, wo ihr Ergebnis noch zählt** (Daniel, 07.10.2026: „abc" über 18.863 Titel blockierte
- * die Seite 300 ms). Sie fragt für jeden Eintrag jedes Wort mit Tippabstand ab. Passt schon ein Titel streng, werden ihre Treffer
- * ohnehin verworfen; dann genügt sie für die wenigen Einträge, die sonst Stufe 4 wären — Ergebnis und Reihenfolge bleiben gleich.
- */
-/**
  * Die Suche arbeitet in **Schritten**: Alle `*Gen`-Funktionen sind Generatoren und geben nach `TAKT_MS` Millisekunden ab (`yield`) — nach Zeit statt
  * nach Anzahl, denn ein Eintrag kostet je nach Namensfülle ein Vielfaches des anderen. Wer sie
  * zu Ende laufen lässt (`treibe`), bekommt das alte, synchrone Verhalten; die Oberfläche lässt dazwischen den Hauptfaden frei und
@@ -524,10 +377,11 @@ function fundstellenFuer(
  * (Daniel, 07.10.2026; gemessen mit 4-facher CPU-Drosselung: bis zu 3 s am Stück).
  */
 /** Wie lange die Suche am Stück rechnet, bevor sie abgibt; klein gegen die 50-ms-Grenze für „lange Aufgaben", auch bei vierfach gedrosselter CPU. */
-const TAKT_MS = 6
+export const TAKT_MS = 6
 /** Ein Vergleicher für alle Sortierungen — `localeCompare` baut ihn bei jedem Aufruf neu (bei 17.000 Treffern ein Mehrfaches der Zeit). */
 const KOLLATOR = new Intl.Collator('de')
-type Bewertet<T> = { item: T; rang: number; abstand: number; pos: number }
+/** `klasse` geht vor allem anderen: 0 der Name ist genau die Eingabe, dazwischen ihr Kürzel (`mitKuerzeln`), 1 alle Wörter stehen da, 2 nur ähnlich oder als Bruchstück. */
+export type Bewertet<T> = { item: T; klasse: number; rang: number; abstand: number; pos: number }
 
 /** Lässt einen Suchlauf bis zum Ende laufen (die synchrone Fassung). */
 export function treibe<R>(g: Generator<void, R>): R {
@@ -536,29 +390,25 @@ export function treibe<R>(g: Generator<void, R>): R {
   return r.value
 }
 
-/** Zwei nach `pos` geordnete Listen zu einer — ohne Sortieren. */
-function mische<T>(a: Bewertet<T>[], b: Bewertet<T>[]): Bewertet<T>[] {
-  const aus: Bewertet<T>[] = []
-  let i = 0
-  let j = 0
-  while (i < a.length || j < b.length) aus.push(j >= b.length || (i < a.length && a[i]!.pos < b[j]!.pos) ? a[i++]! : b[j++]!)
-  return aus
+/** Zwei nach `pos` geordnete Listen zu einer; für zwei geordnete Stücke braucht `sort` nur einen Durchgang. */
+export function mische<T>(a: Bewertet<T>[], b: Bewertet<T>[]): Bewertet<T>[] {
+  return [...a, ...b].sort((x, y) => x.pos - y.pos)
 }
 
-/**
- * Die Stufen 0 bis 4 je Eintrag (Rangfolge siehe `sucheGen`).
- *
- * **Die teure ungefähre Stufe läuft nur, wo ihr Ergebnis noch zählt** (Daniel, 07.10.2026: „abc" über 18.863 Titel blockierte
- * die Seite 300 ms). Sie fragt für jeden Eintrag jedes Wort mit Tippabstand ab. Passt schon ein Titel streng, werden ihre Treffer
- * ohnehin verworfen; dann genügt sie für die wenigen Einträge, die sonst Stufe 4 wären — Ergebnis und Reihenfolge bleiben gleich.
- */
-function* stufenGen<T>(
-  quelle: T[],
-  suchwoerter: string[],
-  genau: (item: T) => Suchfeld[],
-  titel: (item: T) => string[],
-): Generator<void, Bewertet<T>[]> {
+const BEGINNT_MIT_BUCHSTABE = /^[\p{L}\p{N}]/u
+
+/** Was der strenge Durchgang über die Namen ergibt: die Titeltreffer (Stufen 0 bis 2) und der Rest für `zusatzStufen`. */
+export interface Titelstufe<T> {
+  suchwoerter: string[]
+  sicher: Bewertet<T>[]
+  uebrig: { item: T; pos: number }[]
+}
+
+/** Die Stufen 0 bis 2 (Rangfolge siehe `sucheStufen`): nur Namen, nur wörtlich, deshalb billig. */
+function* titelStufen<T>(quelle: T[], suchwoerter: string[], alle: string[], titel: (item: T) => string[]): Generator<void, Titelstufe<T>> {
   const ganz = suchwoerter.join(' ')
+  /* Mit Füllwörtern, wie getippt: „Oshi no Ko“ ist ein genauer Name, „Tarzan“ zu „tarzan of“ keiner. */
+  const getippt = alle.join(' ')
   /*
     **Zusammengeschrieben ist dasselbe wie getrennt** (21.09.2026). „sandland" traf „Sand Land:
     The Series" nicht als Titel, weil dort ein Leerzeichen steht; die unscharfe Stufe füllte die
@@ -568,29 +418,49 @@ function* stufenGen<T>(
   const kompakt = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, '')
   const ganzKompakt = suchwoerter.join('')
   const kompaktZaehlt = ganzKompakt.length >= 4
+  /* Das Umformen ist teuer: Ein Name, der mit einem anderen Buchstaben beginnt als die Eingabe, beginnt auch zusammengeschrieben nicht mit ihr. */
+  const kannBeginnen = (n: string) => n[0] === ganzKompakt[0] || !BEGINNT_MIT_BUCHSTABE.test(n)
   const sicher: Bewertet<T>[] = []
   const uebrig: { item: T; pos: number }[] = []
   let marke = performance.now()
   for (let pos = 0; pos < quelle.length; pos++) {
     if (performance.now() - marke > TAKT_MS) { yield; marke = performance.now() }
     const item = quelle[pos]!
-    const namen = titel(item).map(normalize)
-    const namenKompakt = kompaktZaehlt ? namen.map(kompakt) : []
-    if (namen.some((n) => n === ganz) || namenKompakt.some((n) => n === ganzKompakt)) sicher.push({ item, rang: 0, abstand: 0, pos })
-    else if (namen.some((n) => n.startsWith(ganz)) || namenKompakt.some((n) => n.startsWith(ganzKompakt))) sicher.push({ item, rang: 1, abstand: 0, pos })
-    else if (trifftGenau(suchwoerter, titel(item))) sicher.push({ item, rang: 2, abstand: keinWortanfang(suchwoerter, titel(item)) * 1000 + kuerzesterName(suchwoerter, titel(item)), pos })
+    const felder = titel(item)
+    const namen = felder.map(normalize)
+    const namenKompakt = kompaktZaehlt ? namen.filter(kannBeginnen).map(kompakt) : []
+    if (namen.includes(getippt)) sicher.push({ item, klasse: 0, rang: 0, abstand: 0, pos })
+    else if (namen.includes(ganz) || namenKompakt.includes(ganzKompakt)) sicher.push({ item, klasse: getippt === ganz ? 0 : 1, rang: 0, abstand: 0, pos })
+    else if (namen.some((n) => n.startsWith(ganz)) || namenKompakt.some((n) => n.startsWith(ganzKompakt))) sicher.push({ item, klasse: 1, rang: 1, abstand: 0, pos })
+    else if (trifftGenau(suchwoerter, felder)) sicher.push({ item, klasse: 1, rang: 2, abstand: keinWortanfang(suchwoerter, felder) * 1000 + kuerzesterName(suchwoerter, felder), pos })
     else uebrig.push({ item, pos })
   }
+  const stufe = { suchwoerter, sicher, uebrig }
+  return varianten ? yield* varianten.mitKuerzeln(quelle, stufe, titel) : stufe
+}
+
+/**
+ * Die Stufen 3 und 4 zu den Titeltreffern dazu.
+ *
+ * **Die teure ungefähre Stufe läuft nur, wo ihr Ergebnis noch zählt** (Daniel, 07.10.2026: „abc" über 18.863 Titel blockierte
+ * die Seite 300 ms). Sie fragt für jeden Eintrag jedes Wort mit Tippabstand ab. Passt schon ein Titel streng, werden ihre Treffer
+ * ohnehin verworfen; dann genügt sie für die wenigen Einträge, die sonst Stufe 4 wären — Ergebnis und Reihenfolge bleiben gleich.
+ */
+function* zusatzStufen<T>({ suchwoerter, sicher, uebrig }: Titelstufe<T>, genau: (item: T) => Suchfeld[], titel: (item: T) => string[]): Generator<void, Bewertet<T>[]> {
   const titelPasst = sicher.length > 0
   const spaet: Bewertet<T>[] = []
+  let marke = performance.now()
   for (let k = 0; k < uebrig.length; k++) {
     if (performance.now() - marke > TAKT_MS) { yield; marke = performance.now() }
     const { item, pos } = uebrig[k]!
-    const imZusatz = trifftGenau(suchwoerter, genau(item).map((f) => f.text))
+    const zusatz = genau(item).map((f) => f.text)
+    const imZusatz = trifftGenau(suchwoerter, zusatz)
     if (titelPasst && !imZusatz) continue
-    if (trifftUngefaehr(suchwoerter, titel(item))) {
-      if (!titelPasst) spaet.push({ item, rang: 3, abstand: tippAbstand(suchwoerter, titel(item)), pos })
-    } else if (imZusatz) spaet.push({ item, rang: 4, abstand: 0, pos })
+    /* „Steelbook“ als ganzes Wort einer Ausgabe schlägt ähnlich klingende Namen („Steel Ball Run“). */
+    if (!titelPasst && imZusatz && varianten?.alsGanzeWoerter(suchwoerter, zusatz)) spaet.push({ item, klasse: 1, rang: 4, abstand: 0, pos })
+    else if (varianten?.trifftUngefaehr(suchwoerter, titel(item))) {
+      if (!titelPasst) spaet.push({ item, klasse: 2, rang: 3, abstand: varianten.tippAbstand(suchwoerter, titel(item)), pos })
+    } else if (imZusatz) spaet.push({ item, klasse: 2, rang: 4, abstand: 0, pos })
   }
   return mische(sicher, spaet)
 }
@@ -602,61 +472,43 @@ export function sucheMitFundstellen<T>(
   titel: (item: T) => string[],
   /** Der **sichtbare** Name des Eintrags — Träger der höchsten Trefferklasse (29.09.2026). */
   sichtbarerName?: (item: T) => string,
+  format?: (item: T) => string | undefined,
 ): { item: T; rang: number; fundstellen: Fundstelle[] }[] {
-  return treibe(sucheGen(quelle, suchbegriff, genau, titel, sichtbarerName))
+  return treibe(sucheGen(quelle, suchbegriff, genau, titel, sichtbarerName, format))
 }
 
-type SucheErgebnis<T> = { item: T; rang: number; fundstellen: Fundstelle[] }[]
+export type SucheErgebnis<T> = { item: T; rang: number; fundstellen: Fundstelle[] }[]
 
-const STAFFEL_WORT = /^(season|staffel|saison)$/
-const ZAHL_WORT = /^\d{1,2}(st|nd|rd|th)?$/
-
-/** Die Suchwörter ohne Staffelangabe („season 2“, „staffel 3“, „2. staffel“); `undefined`, wenn keine dabei war oder nichts übrig bliebe. */
-export function ohneStaffelAngabe(suchbegriff: string): string | undefined {
-  const w = woerter(suchbegriff)
-  const weg = new Set<number>()
-  w.forEach((x, i) => {
-    if (!STAFFEL_WORT.test(x)) return
-    if (ZAHL_WORT.test(w[i + 1] ?? '')) { weg.add(i); weg.add(i + 1) }
-    else if (ZAHL_WORT.test(w[i - 1] ?? '')) { weg.add(i); weg.add(i - 1) }
-  })
-  const rest = w.filter((_, i) => !weg.has(i))
-  return weg.size && rest.length ? rest.join(' ') : undefined
-}
-
-/**
- * Die Suche mit Rückfall (24.11.2026, „The Mighty Nein Season 2“): Findet der volle Begriff keinen Titel (rang ≤ 2), wird ohne
- * Staffelangabe noch einmal gesucht — die Staffel steht oft nur als Termin am Werk. Trägt ein Name die Angabe („… Season 2“), gewinnt der volle Begriff.
- */
+/** Die Suche in Schritten: mit Zusatzwörtern und Staffeln (`sucheMitZusatz`), sobald das Paket da ist. */
 export function* sucheGen<T>(
   quelle: T[],
   suchbegriff: string,
+  ...lesen: [
+    genau: (item: T) => Suchfeld[],
+    titel: (item: T) => string[],
+    sichtbarerName?: (item: T) => string,
+    /** Serie oder Film (`Title.format`), für „Film“ und „Staffel 2“ in der Eingabe. */
+    format?: (item: T) => string | undefined,
+  ]
+): Generator<void, SucheErgebnis<T>> {
+  const [genau, titel, sichtbarerName] = lesen
+  const alle = woerter(suchbegriff)
+  return yield* varianten ? varianten.sucheMitZusatz(quelle, alle, ...lesen) : sucheStufen(quelle, alle, genau, titel, sichtbarerName)
+}
+
+/** Die Suche in Schritten (siehe oben); `yield*` in der Oberfläche, `treibe` für die synchrone Fassung. */
+export function* sucheStufen<T>(
+  quelle: T[],
+  alle: string[],
   genau: (item: T) => Suchfeld[],
   titel: (item: T) => string[],
   sichtbarerName?: (item: T) => string,
 ): Generator<void, SucheErgebnis<T>> {
-  const voll = yield* sucheStufen(quelle, suchbegriff, genau, titel, sichtbarerName)
-  if (voll.some((t) => t.rang <= 2)) return voll
-  const kurz = ohneStaffelAngabe(suchbegriff)
-  if (kurz === undefined) return voll
-  const ohne = yield* sucheStufen(quelle, kurz, genau, titel, sichtbarerName)
-  return ohne.some((t) => t.rang <= 2) ? ohne : voll
-}
-
-/** Die Suche in Schritten (siehe oben); `yield*` in der Oberfläche, `treibe` für die synchrone Fassung. */
-function* sucheStufen<T>(
-  quelle: T[],
-  suchbegriff: string,
-  genau: (item: T) => Suchfeld[],
-  titel: (item: T) => string[],
-  sichtbarerName?: (item: T) => string,
-): Generator<void, { item: T; rang: number; fundstellen: Fundstelle[] }[]> {
   /*
     **Füllwörter entscheiden nichts.** „abenteuer von dai" fand „Dais Abenteuer" nicht,
     weil „von" dort nicht vorkommt. Sie fallen weg, solange etwas
     übrig bleibt — wer nur „the" sucht, bekommt weiter die Treffer dafür.
   */
-  const alle = woerter(suchbegriff)
   const ohneFuell = alle.filter((w) => !FUELLWOERTER.has(w))
   const suchwoerter = ohneFuell.length ? ohneFuell : alle
   /* Füllwörter nur, wenn es daneben Pflichtwörter gibt — sonst wären sie doppelt in der Liste. */
@@ -674,7 +526,7 @@ function* sucheStufen<T>(
     (nach Tippabstand) · 4 nur in Studio, Genre oder Keyword. Stufe 3 kommt nur hinzu,
     wenn kein Titel wörtlich passt — sonst hinge an „frieren" eine Liste ähnlicher Namen.
   */
-  const bewertet = yield* stufenGen(quelle, suchwoerter, genau, titel)
+  const bewertet = yield* zusatzStufen(yield* titelStufen(quelle, suchwoerter, alle, titel), genau, titel)
   const titelPasst = bewertet.some((b) => b.rang <= 2)
   const behalten = bewertet.filter((b) => !titelPasst || b.rang !== 3)
   /*
@@ -699,7 +551,7 @@ function* sucheStufen<T>(
 }
 
 /**
- * Der Vergleich zweier Treffer: erst die Punkte, dann Stufe, Tippabstand — und bei Gleichstand
+ * Der Vergleich zweier Treffer: erst die Klasse, dann die Punkte, dann Stufe, Tippabstand — und bei Gleichstand
  * **alphabetisch** (29.09.2026).
  *
  * Ohne den letzten Schritt entschied die Reihenfolge im Datensatz, und bei einer kurzen Suche („a")
@@ -707,10 +559,11 @@ function* sucheStufen<T>(
  * „A Couple of Cuckoos", obwohl dort das Wort ganz am Anfang des Namens steht.
  */
 function trefferVergleich<T>(
-  a: { schluessel: number[]; rang: number; abstand: number; item: T },
-  b: { schluessel: number[]; rang: number; abstand: number; item: T },
+  a: Bewertet<T> & { schluessel: number[] },
+  b: Bewertet<T> & { schluessel: number[] },
   name?: (item: T) => string,
 ): number {
+  if (a.klasse !== b.klasse) return a.klasse - b.klasse
   const punkte = schluesselVergleich(a.schluessel, b.schluessel)
   if (punkte) return punkte
   if (a.rang !== b.rang) return a.rang - b.rang
@@ -725,8 +578,6 @@ function trefferVergleich<T>(
  * nachsichtige. Bleibt die strenge Stufe leer, wird die nachsichtige gefragt —
  * sonst nicht.
  */
-const FUELLWOERTER = new Set(['von', 'der', 'die', 'das', 'des', 'dem', 'den', 'und', 'ein', 'eine', 'the', 'of', 'and', 'a', 'an', 'no'])
-
 export function sucheZweistufig<T>(
   quelle: T[],
   suchbegriff: string,
@@ -747,10 +598,4 @@ function keinWortanfang(suchwoerter: string[], titelFelder: string[]): number {
 function kuerzesterName(suchwoerter: string[], titelFelder: string[]): number {
   const passend = titelFelder.map(normalize).filter((n) => suchwoerter.every((w) => n.includes(w)))
   return passend.length ? Math.min(...passend.map((n) => n.length)) : 999
-}
-
-/** Summe der kleinsten Tippabstände je Suchwort zu einem Titelwort — für die Reihenfolge in Stufe 3. */
-function tippAbstand(suchwoerter: string[], titelFelder: string[]): number {
-  const heu = titelFelder.flatMap((f) => woerter(f))
-  return suchwoerter.reduce((summe, w) => summe + Math.min(...heu.map((h) => abstand(w, h, 3))), 0)
 }

@@ -28,7 +28,7 @@
 {"name":"Fehler macht frei","datei":"tools/zug-listen-stand.mjs","suche":"return { frei: false, text: `nicht feststellbar","ersetze":"return { frei: true, text: `nicht feststellbar","tests":["node tools/zug-listen-stand.test.mjs","node tools/nacht-merger-listen.test.mjs"]},
 {"name":"genannte Spitze übergangen","datei":"tools/zug-listen-stand.mjs","suche":"lage.spitze ?? git(","ersetze":"git(","tests":["node tools/zug-listen-stand.test.mjs","node tools/nacht-merger-listen.test.mjs"]},
 {"name":"gemerkt ohne Spitze","datei":"tools/zug-listen-stand.mjs","suche":"`${lage.kopf} ${spitze}`","ersetze":"`${lage.kopf}`","tests":["node tools/zug-listen-stand.test.mjs","node tools/nacht-merger-listen.test.mjs"]},
-{"name":"gemerkt ohne Kopf","datei":"tools/zug-listen-stand.mjs","suche":"`${lage.kopf} ${spitze}`","ersetze":"`${spitze}`","tests":["node tools/nacht-merger-listen.test.mjs"]},
+{"name":"gemerkt ohne Kopf","datei":"tools/zug-listen-stand.mjs","suche":"`${lage.kopf} ${spitze}`","ersetze":"`${spitze}`","tests":["node tools/zug-listen-stand.test.mjs"]},
 {"name":"nichts gemerkt","datei":"tools/zug-listen-stand.mjs","suche":"if (!gemerkt.has(schluessel)) ","ersetze":"","tests":["node tools/zug-listen-stand.test.mjs"]},
 {"name":"buehne: Pfade ohne Ordnergrenze","datei":"tools/zug-tests-buehne.mjs","suche":"'--name-only', sha, '--', unter]","ersetze":"'--name-only', sha]","tests":["node tools/zug-tests-buehne.test.mjs"]},
 {"name":"merger: Beleg nicht gefragt (alte Regel)","datei":"tools/nacht-merger.mjs","suche":"  if (urteil.hinterZug === true && nurListen(voll.zugUeberschneidung)) {","ersetze":"  if (false) {","tests":["node tools/nacht-merger-listen.test.mjs"]},

@@ -58,6 +58,7 @@ schreibe(['data', 'dub-confirmed.yaml'], [])
 const { baueFilmTitel } = await import('./bau/animationsfilme.ts')
 const { schreibeCartoons } = await import('./bau/nebendateien.ts')
 const { tonAnbieterNamen } = await import('./lib/cartoons.ts')
+const { cartoonsAusRoh } = await import('./bau/cartoon-zu-anime.ts')
 const { main } = await import('./check-weg-fremder-rechner-bestand.ts')
 
 function filme(): void {
@@ -114,6 +115,19 @@ function cartoons(): void {
   pruefe('der Bau nennt beide Zahlen', zeilen.filter((z) => /mit Adresse von JustWatch|mit Amazon-Kanal/.test(z)).map((z) => z.replace('[pipeline] ', '')), ['7 Cartoon-Verweise mit Adresse von JustWatch', '8 Cartoons mit Amazon-Kanal statt Anbieter (Prime Video mit Kanalname)'])
 }
 
+/** Der umgezogene Cartoon aus dem rohen Eintrag führt dieselben Anbieter und Kanäle wie der ausgelieferte; eine eigene Adresse trägt nur der Kanal. */
+function umzug(): void {
+  console.log('Cartoons aus dem rohen Eintrag (Umzug zum Anime):')
+  const roh = Object.fromEntries(LAGEN.map((l, i) => [String(-(900_001 + i)), { id: -(900_001 + i), titleEn: `Serie ${i}`, anbieterDe: l.anbieterDe, genres: [], studios: [], keywords: [] }]))
+  const jw = Object.fromEntries(LAGEN.map((l, i) => [String(-(900_001 + i)), { angebote: l.jw }]))
+  const titel = cartoonsAusRoh(roh as unknown as Parameters<typeof cartoonsAusRoh>[0], jw as Parameters<typeof cartoonsAusRoh>[1])
+  const ohneAdresse = (z: string): string => (z.includes('(') ? z : z.replace(/ (https:\S+|ohne Adresse)$/, ' ohne Adresse'))
+  for (const [i, l] of LAGEN.entries()) {
+    if (l.soll.some((z) => z.includes('['))) continue
+    pruefe(l.name, kurz(titel[i]), l.soll.map(ohneAdresse))
+  }
+}
+
 function namen(): void {
   console.log('Namen im Tonhinweis:')
   pruefe('Kanal-Zusatz fällt weg, auch klein geschrieben und mit Leerzeichen am Ende', tonAnbieterNamen(['ZDF Select Amazon Channel ', 'ZDFtivi Amazon channel', 'HBO Max Amazon Channel']), ['ZDF Select', 'ZDFtivi', 'HBO Max'])
@@ -152,6 +166,7 @@ function wache(): void {
 try {
   filme()
   cartoons()
+  umzug()
   namen()
   wache()
 } finally {

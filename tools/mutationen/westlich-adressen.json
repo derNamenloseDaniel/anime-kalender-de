@@ -284,5 +284,7 @@
 {"name":"Wache: Filme fehlen","aenderungen":[{"datei":"pipeline/check-weg-fremder-rechner-bestand.ts","suche":"'animationsfilme', ","ersetze":""}],"tests":["npx tsx pipeline/check-westlich-adressen.ts"]},
 {"name":"Wache: Fund endet grün","aenderungen":[{"datei":"pipeline/check-weg-fremder-rechner-bestand.ts","suche":"return funde.length || leer.length ? 1 : 0","ersetze":"return 0"}],"tests":["npx tsx pipeline/check-westlich-adressen.ts"]},
 {"name":"Wache: keine Marke je Titel","aenderungen":[{"datei":"pipeline/check-weg-fremder-rechner-bestand.ts","suche":"meldeTitel(funde.map((f) => f.id)","ersetze":"meldeTitel([]"}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
-{"name":"Wache: Prozess endet grün","aenderungen":[{"datei":"pipeline/check-weg-fremder-rechner-bestand.ts","suche":"process.exit(main(process.argv[2] ?? ROOT))","ersetze":"main(process.argv[2] ?? ROOT)"}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]}
+{"name":"Wache: Prozess endet grün","aenderungen":[{"datei":"pipeline/check-weg-fremder-rechner-bestand.ts","suche":"process.exit(main(process.argv[2] ?? ROOT))","ersetze":"main(process.argv[2] ?? ROOT)"}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
+{"name":"Umzug: Adressen des Anbieters bleiben unbeachtet","aenderungen":[{"datei":"pipeline/bau/cartoon-zu-anime.ts","suche":"  adressenAusJustwatch(titel, jw)\n","ersetze":""}],"tests":["npx tsx pipeline/check-westlich-adressen.ts"]},
+{"name":"Umzug: Adresse bleibt am Weg des Anbieters","aenderungen":[{"datei":"pipeline/bau/cartoon-zu-anime.ts","suche":"  for (const s of leer) s.url = ''\n","ersetze":""}],"tests":["npx tsx pipeline/check-westlich-adressen.ts"]}
 ]

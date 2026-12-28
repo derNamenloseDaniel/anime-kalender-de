@@ -12,7 +12,7 @@ import { ladeKanalWissen } from '../lib/kanal-wissen.ts'
 import { ladeQuarantaene } from '../lib/quarantaene.ts'
 import { fuelleWegAdressen } from './11-2-8-weg-adresse-aus-jw.ts'
 import { OUT } from './grundlagen.ts'
-import { kanalStattAnbieter } from './westlich-adressen.ts'
+import { adressenAusJustwatch, kanalStattAnbieter } from './westlich-adressen.ts'
 import { urteilJaJeWeg, urteilSchliesstSpaeteLuecken } from './urteil-schliesst-luecken.ts'
 
 /** Gedächtnis der umgezogenen Cartoons als `[Cartoon-Kennung, Anime-Kennung]` (bei `SERIE_VON_HAND` die Kennung des bleibenden Cartoons); es wächst nur, damit gemerkte Titel auch nach einem Abruf ohne den Cartoon umziehen. */
@@ -38,7 +38,12 @@ export function fehlendeAnbieter(cartoon: Pick<Title, 'streams'>, anime: Partial
 /** Die Cartoons aus dem rohen TMDB-Stand, ein Amazon-Kanal schon als Prime-Weg benannt (`check-cartoon-zwilling-bestand.ts` misst mit denselben). */
 export function cartoonsAusRoh(roh: Record<string, CartoonEintrag>, jw: AdressQuellen['jw']): Title[] {
   const titel = Object.values(roh).map(alsTitel)
+  /* Wie `schreibeCartoons`: Hat der Anbieter selbst eine Adresse, bleibt sein Kanal weg (Knights of the Zodiac und Afro Samurai, 28.12.2026: die Prüfung
+     erwartete einen Prime-Weg, den der Bau nicht anlegt). Die Adresse wählt danach `fuelleWegAdressen` für den Anime. */
+  const leer = titel.flatMap((t) => t.streams.filter((s) => !s.url))
+  adressenAusJustwatch(titel, jw)
   kanalStattAnbieter(titel, (t) => roh[String(t.id)]?.anbieterDe ?? [], (t) => jw[String(t.id)]?.angebote ?? [])
+  for (const s of leer) s.url = ''
   return titel
 }
 

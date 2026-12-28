@@ -72,6 +72,13 @@ pruefe('Staffelseite: dieselbe Kennung zweimal ist keine zweite Messung', staffe
 pruefe('Staffelseite: Messung einer anderen Plattform teilt nicht', staffelFinde([gemessen(99147), gemessen(104578, { platform: 'netflix' })]).join() === '99147@B0STAFFEL1')
 pruefe('Staffelseite: Messung über die Notizseite zählt', staffelFinde([gemessen(99147, { url: 'https://www.amazon.de/dp/B0ANDERE01', note: 'Amazon-Seite B0STAFFEL1: alle 22 Folgen' }), gemessen(104578)]).length === 0)
 
+// Staffelreiter (28.12.2026): `…#n` mit anderer gemessener `seite` gibt dem Titel nicht die Einstiegsadresse, sonst nimmt er Staffel 2 die Seite.
+const reiter = (seite?: string) => baueBesitz([], { 'https://www.amazon.de/gp/video/detail/B0REITER01#1': { titleId: 900001, ...(seite && { seite }) } })
+pruefe('Staffelreiter: die Seite gehört dem Titel', [...(reiter('B0REITER02').besitzer.get('B0REITER02') ?? [])].join() === '900001')
+pruefe('Staffelreiter: die Einstiegsadresse gehört ihm nicht', !reiter('B0REITER02').besitzer.has('B0REITER01'))
+pruefe('Staffelreiter ohne seite: die Adresse zählt wie bisher', reiter().besitzer.has('B0REITER01'))
+pruefe('ohne Reiter bleibt die Adresse, auch mit anderer seite', baueBesitz([], { 'https://www.amazon.de/dp/B0REITER03': { titleId: 900002, seite: 'B0REITER04' } }).besitzer.has('B0REITER03'))
+
 const liste = (n: number) => Array.from({ length: n }, (_, i) => `${i}@B0X`)
 pruefe('Ratsche: die echte Altfall-Liste hat höchstens 5 Einträge', !ratscheVerletzt(ALTFAELLE, 5), ALTFAELLE.length)
 pruefe('Ratsche: genau an der Grenze ist grün', !ratscheVerletzt(liste(7), 7))

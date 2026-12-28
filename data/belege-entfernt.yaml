@@ -1124,3 +1124,23 @@
   url: https://www.amazon.de/gp/video/detail/B0HG7S7624
   grund: 'Die Seite führt 18 Folgen: Mugen Train (129874, 7) und Entertainment District (142329, 11), Amazons Staffel 2; Staffel 1 hat 26 und steht auf B0GR27L6DG'
   entferntAm: '2026-12-28'
+- anilistId: 20958
+  url: https://www.amazon.de/gp/video/detail/B0HN4HHTKT
+  grund: 'Die Seite führt 25 Folgen: Staffel 1 (16498), nicht Staffel 2 (12) oder Staffel 3 (22); Beleg umgehängt (Fehlzuordnung, 28.12.2026)'
+  entferntAm: '2026-12-28'
+  wegEntfaellt: true
+- anilistId: 20958
+  url: https://www.amazon.de/gp/video/detail/0NGPMBLMAKD0N3DC5DVJ5LYDE5
+  grund: 'Die Seite führt 25 Folgen: Staffel 1 (16498), nicht Staffel 2 (12) oder Staffel 3 (22); Beleg umgehängt (Fehlzuordnung, 28.12.2026)'
+  entferntAm: '2026-12-28'
+  wegEntfaellt: true
+- anilistId: 99147
+  url: https://www.amazon.de/gp/video/detail/B0HN4HHTKT
+  grund: 'Die Seite führt 25 Folgen: Staffel 1 (16498), nicht Staffel 2 (12) oder Staffel 3 (22); Beleg umgehängt (Fehlzuordnung, 28.12.2026)'
+  entferntAm: '2026-12-28'
+  wegEntfaellt: true
+- anilistId: 99147
+  url: https://www.amazon.de/gp/video/detail/0NGPMBLMAKD0N3DC5DVJ5LYDE5
+  grund: 'Die Seite führt 25 Folgen: Staffel 1 (16498), nicht Staffel 2 (12) oder Staffel 3 (22); Beleg umgehängt (Fehlzuordnung, 28.12.2026)'
+  entferntAm: '2026-12-28'
+  wegEntfaellt: true

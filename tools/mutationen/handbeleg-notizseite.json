@@ -6,7 +6,7 @@
   { "name": "baueBesitz: Plattformfilter weg", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": "if (s.platform !== 'primevideo') continue", "ersetze": "" }] },
   { "name": "baueBesitz: seite ignoriert", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": "[...asinsAus(s.url), ...asinsAus(s.seite)]", "ersetze": "[...asinsAus(s.url)]" }] },
   { "name": "baueBesitz: sharedWith ignoriert", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": "if (s.sharedWith) geteilt.add(a)", "ersetze": "" }] },
-  { "name": "baueBesitz: prime-zugeordnet ignoriert", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": "for (const [adresse, z] of Object.entries(zugeordnet)) for (const a of asinsAus(adresse)) trage(a, z.titleId)", "ersetze": "" }] },
+  { "name": "baueBesitz: prime-zugeordnet ignoriert", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": "trage(a, z.titleId)", "ersetze": "void z" }] },
   { "name": "find: Plattformfilter weg", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": "b.platform !== 'primevideo' || b.anilistId", "ersetze": "b.anilistId" }] },
   { "name": "find: Block ohne Kennung nicht übersprungen", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": " || b.anilistId === undefined", "ersetze": "" }] },
   { "name": "find: geteilt ignoriert", "aenderungen": [{ "datei": "pipeline/lib/handbeleg-notizseite.ts", "suche": " || besitz.geteilt.has(a)", "ersetze": "" }] },

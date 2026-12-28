@@ -828,6 +828,7 @@
       }
     }
     return {
+      anbieter: 'disney',
       erzeugtAm: new Date().toISOString(),
       version: globalThis.akKontext.version(),
       adresse: location.href,
@@ -843,13 +844,7 @@
 
   try {
     document.addEventListener('ak-report', () => {
-      const daten = JSON.stringify(disneyBericht(), null, 2)
-      const a = document.createElement('a')
-      a.href = URL.createObjectURL(new Blob([daten], { type: 'application/json' }))
-      a.download = `anime-kalender-disney-${new Date().toISOString().replace(/[:.]/g, '-')}.json`
-      document.body.appendChild(a)
-      a.click()
-      a.remove()
+      globalThis.akKontext.berichtLaden('disney', disneyBericht())
       console.log('[Anime-Kalender] Disney+-Diagnosebericht heruntergeladen.')
     })
   } catch {

@@ -95,7 +95,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
         Checkliste — und der Merker „eben gemeldet" hängt an der Sitzung, nach
         dem Neuladen ist er weg. Hier sagt es deshalb die Marke.
       */
-      knopf.style.display = 'none'
+      globalThis.akPrimeKnopfAus(knopf, 'seite-gemeldet')
       knopf.disabled = true
       gemeldetMarke(true)
       return true

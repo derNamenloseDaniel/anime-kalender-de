@@ -20,6 +20,7 @@ import { PHYSISCHE_SHOPS } from './11-2-2-wege-ohne-weg.ts'
 import { wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { OUT } from './grundlagen.ts'
+import { adresseBeim } from './westlich-adressen.ts'
 
 export const FILME_AUSGABE = 'animationsfilme.json'
 
@@ -36,12 +37,11 @@ const originalDeutsch = (f: FilmRoh): boolean => f.sprache === 'de'
 /** Anbieter laut TMDB; die Adresse nur, wenn JustWatch eine Titelseite nennt, nie eine Suche. */
 function streamsVon(f: FilmRoh): StreamLink[] {
   const je = new Map<PlatformId, StreamLink>()
-  const angebote = [...(f.jw ?? [])].sort((a, b) => Number(b.art === 'FLATRATE') - Number(a.art === 'FLATRATE'))
+  const angebote = (f.jw ?? []).filter((a) => a.url && !istSuchadresse(a.url))
   for (const name of f.anbieterDe) {
     const platform = plattformVon(name)
     if (!platform || je.has(platform)) continue
-    const url = angebote.find((a) => a.url && !istSuchadresse(a.url) && plattformVon(a.anbieter) === platform)?.url ?? ''
-    je.set(platform, { platform, url, ...(originalDeutsch(f) ? { dub: true } : {}) })
+    je.set(platform, { platform, url: adresseBeim(platform, angebote) ?? '', ...(originalDeutsch(f) ? { dub: true } : {}) })
   }
   return [...je.values()]
 }

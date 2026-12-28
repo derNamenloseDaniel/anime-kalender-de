@@ -61,5 +61,22 @@ ergaenzeWochenstarts([ohneJahr], new Map(), (id) => zahlen[id ?? 0])
 fall('ohne bekanntes Jahr bleibt es bei einem Termin', () => ohneJahr.schedule.episodeCount, undefined)
 fall('gibt genau die ergänzten zurück', () => ergaenzeWochenstarts([release(900704), release(900701), release(900702, { releaseType: 'batch' })], jahre(2027), (id) => zahlen[id ?? 0]), ['r900701'])
 
+/** Die Protokollzeilen eines Aufrufs. */
+const protokoll = (fn: () => unknown): string => {
+  const zeilen: string[] = []
+  const alt = console.log
+  console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
+  try {
+    fn()
+  } finally {
+    console.log = alt
+  }
+  return zeilen.join('\n')
+}
+fall('das Protokoll nennt jeden ergänzten Termin, ohne Fund schweigt es', () => [[900701, 900702], [900704]].map((ids) => protokoll(() => ergaenzeWochenstarts(ids.map((id) => release(id)), jahre(2027), (id) => zahlen[id ?? 0]))), [
+  '[pipeline] 2 Wochenstart(s) mit der Folgenzahl aus aniSearch oder Cours: r900701, r900702',
+  '',
+])
+
 console.log(fehler ? `${fehler} Fälle rot` : 'Wochenstart ohne Folgenzahl: alle Fälle grün')
 process.exit(fehler ? 1 : 0)

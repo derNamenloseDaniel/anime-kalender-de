@@ -82,6 +82,23 @@ fall('Wochentakt bleibt', () => [bleiben(prime({ releaseType: 'weekly' }), anive
 fall('ein geschätzter Aniverse-Termin ersetzt keinen belegten', () => bleiben(aniverse({ schedule: { firstEpisodeDate: '2026-12-31', estimated: true } }), prime()), ['prime'])
 fall('zwei Prime-Termine am selben Tag bleiben, keiner ist genauer', () => bleiben(prime(), start('zweiter', '2026-12-31')), ['prime', 'zweiter'])
 
+/** Die Protokollzeilen eines Aufrufs. */
+const protokoll = (fn: () => unknown): string => {
+  const zeilen: string[] = []
+  const alt = console.log
+  console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
+  try {
+    fn()
+  } finally {
+    console.log = alt
+  }
+  return zeilen.join('\n')
+}
+fall('das Protokoll nennt jeden entfallenen Termin, ohne Fund schweigt es', () => [
+  protokoll(() => bleiben(prime(), aniverse(), start('film', '2026-12-31', { titleId: 7 }), aniverse({ titleId: 7 }))),
+  protokoll(() => bleiben(aniverse())),
+], ['[pipeline] 2 Doppelstarts entfallen, ein anderer Termin nennt Tag und Anbieter: film, prime', ''])
+
 /* Der Tag am Weg: Handbeleg 07.10., Katalogmessung 13.12. hebt Folge 2–12. */
 const url = 'https://www.crunchyroll.com/de/series/GT00384004/overgeared'
 const weg = (): StreamLink => ({ platform: 'crunchyroll', url, dub: true, dubRanges: [{ from: 1, to: 1, dub: true }] }) as StreamLink

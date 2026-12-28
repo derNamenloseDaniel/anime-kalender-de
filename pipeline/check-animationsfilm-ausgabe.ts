@@ -237,7 +237,7 @@ async function pruefeWiederauffuehrung(): Promise<void> {
   const kino = (tmdbId: number): FilmRoh => film({ tmdbId, jahr: 1967 + tmdbId, titleDe: `Klassiker ${tmdbId}`, titleOrig: `Classic ${tmdbId}`, kinoDe: ['2099-03-04'] })
   schreibeDatei('data/animationsfilme.json', { a: kino(31), b: kino(33), c: kino(35) })
   const quelle = '  sources:\n    - https://de.wikipedia.org/wiki/Erfunden\n'
-  schreibeDatei('data/erstausgabe-von-hand.yaml', `- anilistId: ${id(33)}\n  zeitraum: '1970'\n${quelle}- anilistId: -44\n  von: '1990-01-01'\n${quelle}- anilistId: 45\n  von: '1990-01-01'\n${quelle}- anilistId: ${id(37)}\n  zeitraum: '1970'\n${quelle}`)
+  schreibeDatei('data/erstausgabe-von-hand.yaml', `- anilistId: ${id(33)}\n  zeitraum: '1970'\n${quelle}- anilistId: -44\n  von: '1990-01-01'\n${quelle}- anilistId: 45\n  von: '1990-01-01'\n${quelle}${[37, 39].map((n) => `- anilistId: ${id(n)}\n  zeitraum: '1970'\n${quelle}`).join('')}`)
   const aus = await mitAusgabe(() => (termine = schreibeAnimationsfilme([])))
   pruefe('nur der belegte Film verliert „offen“', (termine as { titleId: number; sprache?: string }[]).map((r) => [r.titleId, r.sprache ?? null]), [[id(31), 'offen'], [id(33), null], [id(35), 'offen']])
   pruefe('der Film trägt die Erstausgabe, die Nachbarn nicht', lies<Title[]>('public/data/animationsfilme.json').map((t) => [t.tmdbId, t.deErstausgabe ?? null]).sort((a, b) => Number(a[0]) - Number(b[0])), [
@@ -245,7 +245,7 @@ async function pruefeWiederauffuehrung(): Promise<void> {
     [33, { quelle: 'wikipedia', zeitraum: '1970', synchro: true, beleg: 'https://de.wikipedia.org/wiki/Erfunden' }],
     [35, null],
   ])
-  pruefe('gewarnt wird nur für den fehlenden Film, nicht für Serie und Anime', /1 Film-Erstausgaben nicht gesetzt.*: -100000037$/m.test(aus), true)
+  pruefe('gewarnt wird nur für die fehlenden Filme, nicht für Serie und Anime', /2 Film-Erstausgaben nicht gesetzt.*: -100000037, -100000039$/m.test(aus), true)
   pruefe('die Serien sehen nur ihren Eintrag', setzeCartoonErstausgabe([]), { gesetzt: 0, uebersprungen: [-44] })
 }
 

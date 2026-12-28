@@ -13,7 +13,7 @@ import type { Dataset } from './data.ts'
 import { sucheGen, treibe, type Fundstelle, type FundstelleArt, type Suchfeld } from './search.ts'
 import { tvPremiere } from './tv-premiere.ts'
 import { buendelKennung } from '@shared/film-kennung.ts'
-import { anzeigeName, reihenVertreter } from '@shared/titles.ts'
+import { grundName, reihenVertreter } from '@shared/titles.ts'
 import { kostenloseFolgen } from '@shared/kostenlos.ts'
 import { synonymeFuer } from './data.ts'
 import { eigeneNamen } from './eigene-namen.ts'
@@ -412,7 +412,7 @@ export function* filterTitlesGen(
   today: string,
   favorites: Set<number>,
   fundstellen?: Map<string, Fundstelle[]>,
-  /** Welcher Name auf der Karte steht — Träger der höchsten Trefferklasse (bei Gruppierung der Kopf). */
+  /** Welcher Name auf der Karte steht, ohne Staffel oder Jahr dahinter — Träger der höchsten Trefferklasse (bei Gruppierung der Kopf). */
   sichtbarerName?: (t: Title) => string,
   /** Titel der gewählten Sprecher (`lib/sprecher-auswahl.ts`); ohne Angabe wirkt der Sprecher-Filter nicht. */
   sprecher?: SprecherAuswahl,
@@ -432,7 +432,7 @@ export function* filterTitlesGen(
     f.search,
     (t) => suchfelder(t, data.releasesByTitle.get(t.id) ?? []),
     (t) => namen(t),
-    sichtbarerName ?? ((t) => anzeigeName(t)),
+    sichtbarerName ?? ((t) => grundName(t)),
     (t) => t.format,
   )
   merkeFundstellen(gesucht, (t) => String(t.id), fundstellen)
@@ -535,7 +535,7 @@ export function* titelFuerAnsichtGen(
   sprecher?: SprecherAuswahl,
 ): Generator<void, { liste: Title[]; fundstellen: Map<string, Fundstelle[]> }> {
   const fundstellen = new Map<string, Fundstelle[]>()
-  const sichtbar = gruppiert ? reihenKopf(quelle) : (t: Title) => anzeigeName(t)
+  const sichtbar = gruppiert ? reihenKopf(quelle) : (t: Title) => grundName(t)
   return { liste: yield* filterTitlesGen(quelle, data, f, today, favorites, fundstellen, sichtbar, sprecher), fundstellen }
 }
 
@@ -559,7 +559,7 @@ export function reihenKopf(quelle: Title[]): (t: Title) => string {
   }
   const kopf = new Map<number, Title>()
   for (const [k, mitglieder] of nachReihe) kopf.set(k, reihenVertreter(mitglieder))
-  return (t) => anzeigeName(kopf.get(buendelKennung(t)) ?? t)
+  return (t) => grundName(kopf.get(buendelKennung(t)) ?? t)
 }
 
 export function toggleValue<T>(list: T[], value: T): T[] {

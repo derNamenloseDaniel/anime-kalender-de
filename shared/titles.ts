@@ -70,9 +70,9 @@ export function eindeutschenStaffel(name: string): string {
     .trim()
 }
 
-/** Der Name, unter dem ein Titel angezeigt wird — deutsch, wo vorhanden. */
-export function anzeigeName(title: Pick<Title, 'titleDe' | 'titleEn' | 'titleRomaji' | 'id'>): string {
-  return eindeutschenStaffel(title.titleDe ?? title.titleEn ?? title.titleRomaji ?? `#${title.id}`)
+/** Der Name, unter dem ein Titel angezeigt wird — deutsch, wo vorhanden; heißen Teile einer Reihe gleich, mit Staffel oder Jahr (`namensZusatz`, vom Bau). */
+export function anzeigeName(title: Namensfeld & Pick<Title, 'namensZusatz'>): string {
+  return grundName(title) + (title.namensZusatz ?? '')
 }
 
 /**
@@ -624,4 +624,11 @@ export function synchroBelegt(t: Pick<Title, 'dubConfidence' | 'westlich' | 'str
   if (t.originalDeutsch) return true
   if (t.westlich) return (t.streams ?? []).some((s) => s.dub === true && !s.dubAbgeleitet) || Boolean(t.deErstausgabe?.synchro)
   return t.dubConfidence === 'high' || t.dubConfidence === 'very-high'
+}
+
+type Namensfeld = Pick<Title, 'titleDe' | 'titleEn' | 'titleRomaji' | 'id'>
+
+/** Der Name aus den Daten, eingedeutscht: für Zählung, Abgleich und Suchadressen. Angezeigt wird `anzeigeName`. */
+export function grundName(title: Namensfeld): string {
+  return eindeutschenStaffel(title.titleDe ?? title.titleEn ?? title.titleRomaji ?? `#${title.id}`)
 }

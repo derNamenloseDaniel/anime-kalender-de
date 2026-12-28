@@ -29,7 +29,7 @@ import { alteAdressen, schreibeUmleitungen } from './lib/seiten-umleitungen.ts'
 import { zurueckgestellt } from './lib/quarantaene.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
 import { ladeStaffelGrenzen, staffelListen } from './lib/pokemon-staffeln.ts'
-import { ARTIKEL_STIL as STIL, SITE, esc, titelName, titelInhalt, titelKopf } from './lib/titel-seite.ts'
+import { ARTIKEL_STIL as STIL, SITE, esc, titelName, titelInhalt, titelKopf, wieImKalender } from './lib/titel-seite.ts'
 import { startseiteInhalt, startseiteJsonLd } from './lib/startseite.ts'
 import { belegteTermine, uebersichtTexte, type UebersichtTexte } from './lib/termine-uebersicht.ts'
 import { schreibeVerzeichnis, verzeichnisAdressen, type Buchstabe } from './lib/titel-verzeichnis.ts'
@@ -37,7 +37,7 @@ import { umfeldFuer, type UmfeldRahmen } from './lib/titel-umfeld.ts'
 import { titelAenderung } from './lib/sitemap-datum.ts'
 import { cartoonMitSynchroBeleg, teilenPfad } from '../shared/teilen.ts'
 import { liesWestliche } from './bau/westliche.ts'
-import { synchroBelegt } from '../shared/titles.ts'
+import { anzeigeName, synchroBelegt } from '../shared/titles.ts'
 import { ogBildAdresse } from './lib/og-kennung.ts'
 import type { PlakatMasse } from './lib/titel-vorschau.ts'
 import { ladeVorschauMasse } from './lib/vorschau-masse.ts'
@@ -72,7 +72,7 @@ async function main(): Promise<void> {
   const after = template.slice(end + '<!-- social:end -->'.length)
 
   const standardKennung = ladeStandardKennung()
-  const releases = fuerBesucher(readJson<Release[]>('public/data/releases.json', []))
+  const releases = wieImKalender(fuerBesucher(readJson<Release[]>('public/data/releases.json', [])))
   const titles = readJson<Title[]>('public/data/titles-core.json', [])
   const titleById = new Map(titles.map((t) => [t.id, t]))
   // Die Synopsen liegen seit dem 10.08.2026 in Gruppen statt in einer Datei.
@@ -280,12 +280,15 @@ function uebersichtListenDaten(texte: UebersichtTexte, anzahl: number, naechsteZ
     name: texte.listenName,
     description: texte.stand,
     numberOfItems: anzahl,
-    itemListElement: naechsteZwanzig.map((r, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      url: `${SITE}${teilenPfad(nachschlag.adresseVon(r.titleId))}`,
-      name: nachschlag.titleById.get(r.titleId)?.titleDe ?? r.name,
-    })),
+    itemListElement: naechsteZwanzig.map((r, i) => {
+      const titel = nachschlag.titleById.get(r.titleId)
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE}${teilenPfad(nachschlag.adresseVon(r.titleId))}`,
+        name: titel?.titleDe ? anzeigeName(titel) : r.name,
+      }
+    }),
   }
 }
 

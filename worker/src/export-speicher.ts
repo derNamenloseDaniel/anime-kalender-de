@@ -27,6 +27,12 @@ const letzteMarke = new Map<string, number>()
 const FRIST_MS = 10 * 60_000
 /** Die Serienamen je Adresse (`namen`) lesen die ganze Tabelle `pruefung` (17.533 Zeilen, 22 Abrufe am 12.10.2026) und ändern sich selten. */
 export const FRIST_NAMEN_MS = 6 * 60 * 60_000
+/**
+ * Die Auszüge aller Beobachtungen (`alle-*`, `pruefung-alle-*`): Der Bau holt sie höchstens alle 6 Stunden
+ * (`pipeline/lib/abruf-stempel.ts`), sein Stempel gilt aber erst nach einem grünen Commit. Am 28.12.2026 holte deshalb
+ * jeder rote Bau alles neu, rund 80.000 Zeilen je Stunde.
+ */
+export const FRIST_ALLE_MS = 3 * 60 * 60_000
 
 export async function ausSpeicher(
   env: Env,

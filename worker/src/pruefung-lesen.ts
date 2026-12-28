@@ -1,6 +1,6 @@
 import { type Env } from './env.ts'
 import { tokenAusKopf, tokenGleich } from './lauf-token.ts'
-import { ausSpeicher } from './export-speicher.ts'
+import { FRIST_ALLE_MS, ausSpeicher } from './export-speicher.ts'
 import { zaehleOffenePruefungen, ZAEHLEN_SEKUNDEN } from './pruefung-zaehlen.ts'
 import { liefereRohfolgen } from './pruefung-rohfolgen.ts'
 import { beantworteStand } from './pruefung-stand-fassung.ts'
@@ -135,7 +135,7 @@ async function meldungenMitToken(env: Env, sucheP: URLSearchParams) {
   if (sucheP.get('alle') === '1') return ausSpeicher(env, `pruefung-alle-${Number(sucheP.get('nach') ?? 0) || 0}`, async () => {
     const { zeilen, weiter } = await allePruefungen(env, Number(sucheP.get('nach') ?? 0))
     return { pruefungen: zeilen, weiter }
-  })
+  }, FRIST_ALLE_MS)
 
   return await offeneFuerBau(env, sucheP.get('plattform'))
 }

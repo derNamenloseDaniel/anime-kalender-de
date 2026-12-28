@@ -1,5 +1,5 @@
 import type { Title } from '@shared/types.ts'
-import { anzeigeName, staffelBeschriftungen } from '@shared/titles.ts'
+import { anzeigeName, grundName, staffelBeschriftungen } from '@shared/titles.ts'
 import { zaehleHauptstaffeln } from '@shared/staffel-zaehlung.ts'
 
 /**
@@ -8,7 +8,7 @@ import { zaehleHauptstaffeln } from '@shared/staffel-zaehlung.ts'
  * und fehlt sie dort, gilt die Nummer aus `staffelStaende`. Filme, Specials und Reihen mit einer Staffel bleiben ohne Marke.
  */
 export function staffelMarken(members: Title[]): Map<number, string> {
-  const { teile, reihenName, staende } = zaehleHauptstaffeln(members.map((m) => ({ ...m, name: anzeigeName(m) })))
+  const { teile, reihenName, staende } = zaehleHauptstaffeln(members.map((m) => ({ ...m, name: grundName(m) })))
   const beschriftung = staffelBeschriftungen(teile, reihenName)
   const marken = new Map<number, string>()
   for (const m of teile) {

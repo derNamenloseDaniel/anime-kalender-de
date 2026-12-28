@@ -31,7 +31,7 @@ import { bereinigeNews } from './news-bereinigen.ts'
 import { ausgabeKurz } from './news-ausgabe.ts'
 import { addDays, todayIso, toIsoDate } from '../../shared/time.ts'
 import { buendelKennung } from '../../shared/film-kennung.ts'
-import { eindeutschenStaffel } from '../../shared/titles.ts'
+import { anzeigeName, eindeutschenStaffel } from '../../shared/titles.ts'
 import { hostVon, istApiAdresse } from '../../shared/quelle.ts'
 import { adnApiBeleg } from './beleg-api.ts'
 import { belegZumTermin, vorneweg } from './news-beleg-termin.ts'
@@ -530,14 +530,15 @@ function gruppiereNachTagUndReihe(datiert: DatiertNews[]): Gruppe[] {
   Reihenname steht eine Zeile höher; hier bleibt „Specials".
 */
 function teilName(teil: Title, kopfName: string): string {
-  const voll = name(teil)
+  const voll = anzeigeName(teil)
   const rest = voll.toLowerCase().startsWith(kopfName.toLowerCase())
     ? voll.slice(kopfName.length).replace(/^[\s:–—-]+/, '').trim()
     : voll
   /* „Kaguya-sama: Love Is War?“ unterscheidet sich vom Kopf nur im Fragezeichen: „?“ ist kein Teilname, das Schild entfällt (`teilFelder`). */
   if (rest && !/[\p{L}\p{N}]/u.test(rest)) return kopfName
   /* Trägt der Rest selbst einen Doppelpunkt („Horizonte: Die Serie“), bleibt der volle Name: „Pokémon: Horizonte: Die Serie“ wäre ein falscher Titel. */
-  return rest && !rest.includes(': ') ? rest : voll
+  /* „(2018)“ allein ist kein Teilname: „Baki (2018)“ bleibt ganz. */
+  return rest && !rest.includes(': ') && !rest.startsWith('(') ? rest : voll
 }
 
 /**
@@ -554,13 +555,14 @@ function eintragVon(g: Gruppe, kopfTitel: Map<number, Title>): NewsEintrag {
   const haeufigster = [...jeTeil.entries()].sort((a, b) => b[1] - a[1])[0]![0]
   const kopfT =
     kopfTitel.get(g.wurzel) ?? g.teile.find((m) => m.titel.id === haeufigster)!.titel
-  const kopfName = name(kopfT)
+  /* Geht alles um den Kopf selbst, heißt der Eintrag wie er („Baki (2001)“); sonst wie die Reihe, und jeder Teil nennt sich. */
+  const kopfName = g.teile.every((m) => m.titel.id === kopfT.id) ? anzeigeName(kopfT) : name(kopfT)
   const meldungen: NewsMeldung[] = g.teile
     .slice()
     .sort((a, b) => rang[a.art] - rang[b.art] || (a.datum ?? '').localeCompare(b.datum ?? ''))
     .map((m) => {
       const { am: _am, titel: teil, schluessel: _s, ...rest } = m
-      return teil.id === kopfT.id ? rest : { ...rest, ...teilFelder(teilName(teil, kopfName), kopfName, teil.id) }
+      return teil.id === kopfT.id && anzeigeName(teil) === kopfName ? rest : { ...rest, ...teilFelder(teilName(teil, kopfName), kopfName, teil.id) }
     })
   return {
     am: g.am,

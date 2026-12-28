@@ -50,7 +50,7 @@ function offenAusMeldung(env: Env): Quelle {
            FROM pruefung
           WHERE id > ?1 AND roh_uebernommen = 0 AND ${NICHT_VERDRAENGT}
             AND (json_extract(rohfolge, '$.vorhanden') IS NULL OR json_extract(rohfolge, '$.vorhanden') <> 'nein')
-          ORDER BY id
+          ORDER BY pruefung.id
           LIMIT ?3`,
       )
         .bind(von, PRUEFUNG_ID_AB, anzahl)
@@ -113,7 +113,7 @@ function alleAusMeldung(env: Env): Quelle {
         `SELECT id + ?2 AS id, gemeldet_am, ${ROH_FELDER.filter((n) => !['roh', 'untertitel', 'dauer_sek', 'staffel_text'].includes(n)).map(feld).join(', ')},
                 CASE WHEN plattform = 'netflix' AND json_valid(json_extract(rohfolge, '$.roh'))
                      THEN json_extract(json_extract(rohfolge, '$.roh'), '$.angenommen') END AS angenommen
-           FROM pruefung WHERE id > ?1 AND rohfolge IS NOT NULL AND ${NICHT_VERDRAENGT} ORDER BY id LIMIT ?3`,
+           FROM pruefung WHERE id > ?1 AND rohfolge IS NOT NULL AND ${NICHT_VERDRAENGT} ORDER BY pruefung.id LIMIT ?3`,
       )
         .bind(von, PRUEFUNG_ID_AB, anzahl)
         .all()

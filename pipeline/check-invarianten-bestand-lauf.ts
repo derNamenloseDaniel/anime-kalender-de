@@ -37,6 +37,7 @@ function lauf(titles: unknown[] | null, releases: unknown[] = []): { status: num
     mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
     mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true }) // der Lauf liest das Verzeichnis beim Laden der Bauphasen
     for (const y of ['dub-confirmed.yaml', 'ohne-synchro-von-hand.yaml', 'anisearch-ids-hand.yaml', 'kino-ankuendigungen.yaml']) writeFileSync(join(wurzel, 'data', y), '[]\n')
+    writeFileSync(join(wurzel, 'data', 'amazon-gti-belegt.json'), '{}\n') // die gti-Tabelle, mit der ein Kanal-Weg über eine Schwesterseite gilt
     if (titles) {
       const d = (datei: string, inhalt: unknown) => writeFileSync(join(wurzel, 'public', 'data', datei), JSON.stringify(inhalt))
       d('titles.json', titles)

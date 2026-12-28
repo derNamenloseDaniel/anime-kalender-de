@@ -4,6 +4,7 @@
  * eine Meldung erneut zu Lesern von Feed und Newsletter. Erfundene Titel, feste Uhr, kein Netz.
  */
 import type { NewsEintrag, NewsMeldung, Release, Title } from '../shared/types.ts'
+import { teil as kachelTeil } from '../web/src/components/news-aufmacher.tsx'
 import { newsSatz, newsKurz } from '../web/src/lib/news-text.ts'
 import '../web/src/lib/i18n-spaet.ts'
 import '../web/src/lib/i18n-spaet-news.ts'
@@ -68,6 +69,7 @@ console.log('\n„Nach N Jahren endlich im Stream“')
   const felder = { 'angekuendigt:neu:2027-01-06': { jahre: 20, discSeitText: '17 Jahren', kanal: 'K' }, 'angekuendigt:zwei:2027-01-06': { jahre: 9 } }
   const zwei = ohneFalschesEndlich([e(m()), e(m({ release: 'zwei', jahre: 9 }), { titelId: 900002 })], { anbieter: { '900001:netflix': ALT }, felder }, [])
   gleich('das Gedächtnis verliert nur diesen Satz, die andere Meldung behält ihren', [felder, zwei[1]!.meldungen[0]!.jahre], [{ 'angekuendigt:neu:2027-01-06': { kanal: 'K' }, 'angekuendigt:zwei:2027-01-06': { jahre: 9 } }, 9])
+  gleich('im selben Eintrag verliert nur die falsche Meldung den Satz', ohneFalschesEndlich([{ ...e(m()), meldungen: [m(), m({ teilId: 900002, jahre: 9 })] }], { anbieter: { '900001:netflix': ALT } }, [])[0]!.meldungen.map((x) => x.jahre ?? 0), [0, 9])
   const unberuehrt = [e(m()), e(m({ jahre: undefined }))]
   pruefe('was stimmt oder den Satz nicht trägt, bleibt dasselbe Objekt', ohneFalschesEndlich(unberuehrt, { anbieter: {} }, []).every((x, i) => x === unberuehrt[i]) && ohneFalschesEndlich([unberuehrt[1]!], { anbieter: { '900001:netflix': ALT } }, [])[0] === unberuehrt[1])
   pruefe('die Bestandsprüfung fragt dieselbe Regel', schonImStream({ anbieter: { '900001:netflix': ALT } }, [])(e(m()), m()) && !schonImStream({}, [])(e(m()), m()))
@@ -160,7 +162,8 @@ console.log('\nFortsetzung mit ihren Folgen')
   gleich('angenommene oder fehlende Zahl: nur der Anfang; eine einzelne Folge ohne Bereich', [m({}, { firstEpisodeNumber: 13, episodeCount: 12, episodeCountAssumed: true }), m({}, { firstEpisodeNumber: 13 }), m({}, { firstEpisodeNumber: 13, episodeCount: 1 })].map((x) => newsSatz(x).split(' am ')[0]), ['Weiter ab Folge 13', 'Weiter ab Folge 13', 'Weiter ab Folge 13'])
   gleich('ab Folge 1 bleibt der Satz; im Fernsehen nennt ihn der Sendeplan', [m({}, { firstEpisodeNumber: 1, episodeCount: 12 }), m({}, { episodeCount: 12 }), m({}, { firstEpisodeNumber: 155, episodeCount: 16 }, 'tv')].map((x) => [x.von ?? 0, newsSatz(x)]), [[0, 'Start am 06.01.2027 bei Disney+'], [0, 'Start am 06.01.2027 bei Disney+'], [0, 'Im TV am Mittwoch, den 06.01.2027']])
   const kachel = (x: NewsMeldung, hinweis?: string, mehr: object = {}) => mitStaffel([{ am: HEUTE, titelId: 1, titel: 'T', slug: 't', meldungen: [{ ...x, ...mehr }] }], [{ slug: 'a', ...(hinweis ? { hinweis } : {}) }])[0]!.meldungen[0]!.staffel
-  gleich('große Kachel: die Folgen; die Staffel aus dem Vermerk geht vor, ein Teil der Reihe steht schon da', [kachel(alle), kachel(woche), kachel({ ...alle, bis: 284 }), kachel(alle, 'Staffel 6, ab 06.01.'), kachel(alle, undefined, { teil: 'Shippuden' }), kachel(alle, undefined, { art: 'verspaetet' })], ['Folgen 284–348', 'ab Folge 13', 'Folge 284', 'Staffel 6', undefined, undefined])
+  gleich('Seitenbau: die Folgen, auch bei einem Teil der Reihe; die Staffel aus dem Vermerk geht vor, nur nicht bei einem Teil', [kachel(alle), kachel(woche), kachel({ ...alle, bis: 284 }), kachel(alle, 'Staffel 6, ab 06.01.'), kachel(alle, undefined, { teil: 'Shippuden' }), kachel(alle, 'Staffel 6, ab 06.01.', { teil: 'Shippuden' }), kachel(alle, undefined, { art: 'verspaetet' })], ['Folgen 284–348', 'ab Folge 13', 'Folge 284', 'Staffel 6', 'Folgen 284–348', 'Folgen 284–348', undefined])
+  gleich('große Kachel: Teil und Folgen, eins von beiden, keins; ein Teil, der wie die Reihe heißt, nicht noch einmal', [{ teil: 'Shippuden', staffel: 'Folgen 284–348' }, { teil: 'Shippuden' }, { staffel: 'Folgen 13–24' }, {}, { teil: 'T', staffel: 'Staffel 2' }].map((x) => kachelTeil({ e: { titel: 'T' } as NewsEintrag, m: x as NewsMeldung })), ['Shippuden, Folgen 284–348', 'Shippuden', 'Folgen 13–24', undefined, 'Staffel 2'])
 }
 
 console.log('\nNichts kommt erneut an')

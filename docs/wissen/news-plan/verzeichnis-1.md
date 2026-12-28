@@ -25,3 +25,4 @@ Teile von `docs/wissen/news-plan.md` in der Reihenfolge der Quelle (ungefähr al
 - [Synchro erwartet: Fortschreibung beim selben Anbieter (Daniel, 06.12.2026 17:34, JoJo Steel Ball…](synchro-erwartet-fortschreibung-beim-selben-anbieter-daniel.md)
 - [Belegte Geschichte je Titel (Issue 7938, 23.12.2026, DRAMAtical Murder)](belegte-geschichte-je-titel-issue-7938-23-12-2026.md)
 - [Neubau der News-Seite: große Kacheln, Tagesausgaben, Bündel (Daniel, 27.12.2026)](neubau-der-news-seite-27-12-2026.md)
+- [Fünf falsche Sätze in den Meldungen (28.12.2026)](fuenf-falsche-saetze-28-12-2026.md)

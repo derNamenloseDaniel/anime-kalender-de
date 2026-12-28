@@ -31,9 +31,7 @@ export function pfadArt(pfad) {
 
 /** Zieldateien einer Mutantenliste (beide Formate: `datei` am Mutanten oder in `aenderungen`); wirft, wenn ein Eintrag keins davon ist oder die Liste kein Ziel nennt. */
 export function listenZiele(text) {
-  const liste = JSON.parse(text)
-  if (!Array.isArray(liste)) throw new Error('keine Liste')
-  const ziele = liste.flatMap((m) => {
+  const ziele = JSON.parse(text).flatMap((m) => {
     if (Array.isArray(m?.aenderungen)) return m.aenderungen.map((a) => a?.datei)
     return [m?.datei]
   })

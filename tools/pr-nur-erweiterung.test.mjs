@@ -44,8 +44,10 @@ test('Mutantenlisten: jedes Ziel vor und nach der Änderung liegt unter extensio
   assert.equal(mit(liste('extensions/a.js')).ja, false)
   for (const kaputt of ['{', '{}', '[]', '[["a","b"]]', '[null]', '[{"name":"x"}]', '[{"name":"Kontrolle","aenderungen":[]}]', '[{"aenderungen":[{"suche":"a"}]}]']) {
     assert.throws(() => listenZiele(kaputt), kaputt)
+    assert.equal(mit(kaputt).ja, false, kaputt)
     assert.match(mit(kaputt).grund, /unlesbar/, kaputt)
   }
+  assert.throws(() => listenZiele('[]'), /^Error: Ziel unlesbar$/)
   assert.match(mit().grund, /auf keiner Seite vorhanden/)
   assert.match(urteil([LISTE], () => { throw new Error('HTTP 502\nmehr') }).grund, /unlesbar: HTTP 502$/)
 })
@@ -91,7 +93,7 @@ test('Klon: Änderung, neue und gelöschte Liste, Umbenennung in beide Richtunge
   assert.equal(imKlon((_, o) => renameSync(join(o, 'web/src/x.js'), join(o, 'extension/x.js'))).grund, 'web/src/x.js gehört nicht zur Erweiterung')
   assert.equal(imKlon((_, o) => renameSync(join(o, 'extension/a.js'), join(o, 'web/src/a.js'))).grund, 'web/src/a.js gehört nicht zur Erweiterung')
   assert.equal(imKlon(() => {}).grund, 'keine Dateiliste', 'leere Änderung')
-  assert.match(nurErweiterungGit(() => { throw new Error('fatal: bad revision') }, 'x', 'y').grund, /^nicht lesbar: fatal: bad revision/)
+  assert.deepEqual(nurErweiterungGit(() => { throw new Error('fatal: bad revision') }, 'x', 'y'), { ja: false, grund: 'nicht lesbar: fatal: bad revision' })
 })
 
 test('Aufruf: Exit 0 nur bei ja, gegen die gemeinsame Basis', () => {
@@ -105,7 +107,9 @@ test('Aufruf: Exit 0 nur bei ja, gegen die gemeinsame Basis', () => {
     assert.deepEqual([ja.status, ja.stdout], [0, '1 Dateien\n'], ja.stderr)
     const nein = lauf(o, 'main~1', 'basis')
     assert.deepEqual([nein.status, nein.stdout], [1, 'web/src/x.js gehört nicht zur Erweiterung\n'])
-    assert.equal(lauf(o, 'gibt-es-nicht').status, 1)
+    const weg = lauf(o, 'gibt-es-nicht')
+    assert.equal(weg.status, 1)
+    assert.match(weg.stdout, /^nicht lesbar: git merge-base: fatal: .*gibt-es-nicht/)
     assert.equal(lauf(o).status, 1, 'ohne Basis')
   })
 })
@@ -123,7 +127,7 @@ function ghPr({ dateien, zahl = dateien.length, kopf = KOPF, inhalt = {} }) {
       return `${dateien.map(([name, status = 'modified', vorher = null]) => JSON.stringify({ name, status, vorher })).join('\n')}\n`
     }
     const m = /^repos\/o\/r\/contents\/(.+)\?ref=(.+)$/.exec(pfad)
-    const text = m && inhalt[`${m[2]}:${decodeURIComponent(m[1])}`]
+    const text = m && inhalt[`${m[2]}:${m[1]}`]
     if (typeof text !== 'string') throw new Error(`HTTP 404: ${pfad}`)
     assert.ok(args.includes('Accept: application/vnd.github.raw'))
     return text
@@ -135,8 +139,9 @@ test('REST: Liste vollständig, beide Namen, Mutantenlisten an Basis und Kopf', 
   const frage = (x, kopf = null) => nurErweiterungPr(ghPr(x).gh, 'o/r', 900001, kopf)
   assert.deepEqual(frage({ dateien: [['extension/a.js']] }), { ja: true, grund: '1 Dateien' })
   assert.equal(frage({ dateien: [['extension/a.js']] }, KOPF).ja, true)
-  assert.equal(frage({ dateien: [['extension/a.js']] }, 'b'.repeat(40)).grund, 'Kopf hat sich geändert')
-  assert.equal(frage({ dateien: [['extension/a.js']], zahl: 101 }).grund, 'Dateiliste unvollständig (1 von 101)')
+  assert.deepEqual(frage({ dateien: [['extension/a.js']] }, 'b'.repeat(40)), { ja: false, grund: 'Kopf hat sich geändert' })
+  assert.deepEqual(nurErweiterungPr(ghPr({ dateien: [['extension/a.js'], ['extension/b.js', 'added']] }).gh, 'o/r', 900001), { ja: true, grund: '2 Dateien' }, 'ohne Kopf, zwei Dateien')
+  assert.deepEqual(frage({ dateien: [['extension/a.js']], zahl: 101 }), { ja: false, grund: 'Dateiliste unvollständig (1 von 101)' })
   assert.equal(frage({ dateien: [] }).grund, 'keine Dateiliste')
   assert.equal(frage({ dateien: [['extension/x.js', 'renamed', 'web/src/x.js']] }).grund, 'web/src/x.js gehört nicht zur Erweiterung')
   const E = liste('extension/a.js')

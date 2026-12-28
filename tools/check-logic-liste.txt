@@ -487,6 +487,7 @@ pipeline/check-handbeleg-serienton.ts
 pipeline/check-handbeleg-staffelzaehlung.ts
 pipeline/check-handbeleg-verdraengt-wege.ts
 pipeline/check-handbeleg-weg.ts
+pipeline/check-handwege.ts
 pipeline/check-handbelege-anbieter-zaehlung-lauf.ts
 pipeline/check-handbelege-erstausgabe-lauf.ts
 pipeline/check-handbelege-nein-ueberholt-lauf.ts
@@ -1373,6 +1374,7 @@ tools/ton-nie-gemessen.test.ts
 tools/daten-detektiv-regeln-vollmeldung.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-regeln-skripte.test.ts
+tools/daten-detektiv-regeln-satz.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
 pipeline/check-gesehen-abgleich.ts
@@ -1428,3 +1430,4 @@ pipeline/check-pruefliste-filme-lauf.ts
 tools/dringend-zuerst.test.ts
 tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts
+tools/handkennungen-takt.test.ts

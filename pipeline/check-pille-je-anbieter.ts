@@ -15,7 +15,9 @@ import { zeilenGruppen } from '../web/src/components/detail/legende-zeilen.ts'
 import { gruppeVon } from '../web/src/components/detail/stream-pillen.ts'
 import { titelMitTerminBereichen } from '../web/src/components/detail/stream-bereiche.ts'
 import { ohneGleicheWege } from '../web/src/components/detail/gleiche-wege.ts'
-import { termineDesWegs, termineOhneWeg } from '../web/src/components/detail/weg-termine.ts'
+import { imTeil, kuenftigerTeil, termineDesWegs, termineOhneWeg } from '../web/src/components/detail/weg-termine.ts'
+import { pillenAngabenMitFolge } from '../web/src/components/detail/pille-naechste-folge.tsx'
+import { pilleUnten } from '../web/src/components/detail/pille-unten.ts'
 import { sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
 import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
 import { translate } from '../web/src/lib/i18n.tsx'
@@ -149,6 +151,33 @@ pruefe('kommender Kanal-Termin neben dem Prime-Abo bekommt eine eigene Angabe', 
 pruefe('erschienener Kanal-Termin ohne eigenen Weg bekommt keine', eigene([kanalKommt], [imAbo], '2027-01-05') === 0)
 pruefe('Termin, der zum Weg gehört, steht nicht doppelt', eigene([kanalKommt], [weg('B0PAN', { kanal: 'Aniverse' })], '2026-12-22') === 0)
 pruefe('Termin ohne Weg bei dem Anbieter bleibt', eigene([kanalKommt], [], '2027-01-05') === 1)
+
+/* Teilwege derselben Seite (The Mighty Nein, 28.12.2026): Staffel 2 gehört nur an den Weg der Folgen 9–16. */
+const teilWeg = (von: number, bis: number, dub?: true): StreamLink => weg('B0NEIN', { dub, teilBereich: { von, bis } })
+const s2 = termin('nein-s2', '2027-03-24', 9, 8, { kanal: undefined })
+const s1 = termin('nein-s1', '2026-10-01', 1, 8, { kanal: undefined })
+const slugs = (s: StreamLink, rs: Release[]): string => termineDesWegs(s, rs).map((r) => r.slug).join()
+pruefe('Staffel 1 kennt nur ihren Termin', slugs(teilWeg(1, 8, true), [s1, s2]) === 'nein-s1', slugs(teilWeg(1, 8, true), [s1, s2]))
+pruefe('Staffel 2 kennt nur ihren Termin', slugs(teilWeg(9, 16), [s1, s2]) === 'nein-s2', slugs(teilWeg(9, 16), [s1, s2]))
+pruefe('Grenzen des Teilwegs zählen mit', imTeil({ von: 9, bis: 16 }, 9) && imTeil({ von: 9, bis: 16 }, 16) && !imTeil({ von: 9, bis: 16 }, 8) && !imTeil({ von: 9, bis: 16 }, 17))
+pruefe('ohne Teilweg und ohne Folgennummer gehört der Termin dazu', imTeil(undefined, 99) && imTeil({ von: 9, bis: 16 }, undefined))
+pruefe('der Teilweg ab Folge 9 bekommt seine Staffel nicht als zweite Angabe', kuenftigerTeil(teilWeg(9, 16), [s2], '2026-12-28') === undefined && kuenftigerTeil(teilWeg(1, 8, true), [s2], '2026-12-28') === undefined)
+pruefe('ein Weg für alle Folgen nennt den kommenden Teil weiter', kuenftigerTeil(weg('B0NEIN', {}), [s2], '2026-12-28')?.teil.von === 9)
+pruefe('am Erscheinungstag ist der Teil nicht mehr kommend', kuenftigerTeil(weg('B0NEIN', {}), [s2], '2027-03-24') === undefined)
+/* Nachleger sind nur Folgen, die ein anderer Anbieter schon gebracht hat. */
+const woche = { releaseType: 'weekly' as const, kanal: undefined }
+const woanders = termin('nein-netflix', '2026-11-01', 9, 8, { ...woche, platform: 'netflix' })
+const woechentlich = termin('nein-s2w', '2027-03-24', 9, 8, woche)
+const angaben = (s: StreamLink, staffelAngabe?: string) => pillenAngabenMitFolge({ title: berserk(), s, releases: [woechentlich, woanders], folgenAngabe: '', today: '2026-12-28', t: translate, staffelAngabe })
+const abzeichen = (s: StreamLink): boolean => renderToStaticMarkup(createElement('p', null, angaben(s).unten)).includes('data-folge-ab')
+pruefe('„Fg. 9–16 ab 24.03.“ steht nur am Weg der Folgen 9–16', !abzeichen(teilWeg(1, 8, true)) && abzeichen(teilWeg(9, 16)))
+const zeile = (staffel: string): string => pilleUnten({ title: { ...berserk(), staffeln: [{ nr: 1, folgen: 8 }, { nr: 2, folgen: 8 }] } as Title, s: teilWeg(1, 8, true), releases: [], folgenAngabe: '', today: '2026-12-28', t: translate, staffelAngabe: staffel }) ?? ''
+pruefe('dieselbe Staffel steht einmal da', zeile('Staffel 1') === 'Staffel 1 · Flg. 1–8', zeile('Staffel 1'))
+pruefe('eine andere Staffelangabe bleibt', zeile('Staffel 1–2') === 'Staffel 1–2 · Staffel 1 · Flg. 1–8', zeile('Staffel 1–2'))
+
+const ganz = termin('nein-ganz', '2027-03-24', 1, 8, { kanal: undefined })
+pruefe('ein Termin ab Folge 1 ist kein kommender Teil', kuenftigerTeil(weg('B0NEIN', {}), [ganz], '2026-12-28') === undefined)
+pruefe('fremder Anbieter und Disc gehören nie zum Weg', slugs(weg('B0NEIN', {}), [{ ...ganz, platform: 'netflix' }, { ...ganz, releaseType: 'disc' }]) === '')
 
 const alle167 = { dubRanges: [{ from: 1, to: 167, dub: true }] }
 const bleiben = (...wege: StreamLink[]): string => ohneGleicheWege(wege, 167).map((s) => s.url.slice(-2)).join(',')

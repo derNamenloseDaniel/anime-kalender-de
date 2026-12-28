@@ -7,6 +7,7 @@ import { act, createElement as h, type ReactElement, type ReactNode } from 'reac
 import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, MiniKnoten } from '../tools/mini-dom.ts'
+import { hakenLauf } from './lib/haken-lauf.ts'
 
 const g = globalThis as Record<string, unknown>
 class BeobachterAttrappe {
@@ -330,6 +331,25 @@ pruefe('Treffer und versteckter Treffer: der Hinweis steht einmal über der List
 const laedt = leereSuche([], { ohneSynchroLaedt: true })
 pruefe('Während die große Liste lädt: Hinweis ja, leerer Kasten nein', wieOft(laedt) === 1 && !laedt.includes(RAT) && !laedt.includes('rounded-2xl border border-dashed'))
 pruefe('Datenbank: ohne Suche kein Ecchi-Hinweis', wieOft(datenbank('')) === 0)
+
+const nachladeFilter = { filters: { ...EMPTY_FILTERS, search: 'seduction', favoritesOnly: true } }
+/* Neu gezählt wird, sobald die Liste nachgeladen ist (`titles` neu), sonst nicht: Dieselbe Favoriten-Menge wächst zwischen den Durchläufen. */
+const jeLauf = (zaehlen: (titles: unknown[], favorites: Set<number>) => number) => {
+  const favorites = new Set<number>()
+  const zahlen: number[] = []
+  const lauf = hakenLauf(({ titles }: { titles: unknown[] }) => void zahlen.push(zaehlen(titles, favorites)))
+  const liste: unknown[] = []
+  lauf.render({ titles: liste })
+  favorites.add(900001)
+  lauf.render({ titles: liste })
+  lauf.render({ titles: [] })
+  return zahlen.join()
+}
+const hakenZahlen = jeLauf((titles, favorites) => useVersteckteEcchi({ data, ...nachladeFilter, favorites, ohneSynchro: false, titles: titles as never }))
+pruefe('Haken: zählt erst mit der nachgeladenen Liste neu', hakenZahlen === '0,0,1', hakenZahlen)
+Object.assign(g.window as object, { setTimeout: () => 0, clearTimeout: nichts })
+const ansichtZahlen = jeLauf((titles, favorites) => (finde(DatabaseView({ ...datenbankProps('seduction'), ...nachladeFilter, titles, favorites } as never) as never, (e) => e.type === DbLeer)?.props.versteckt as number | undefined) ?? -1)
+pruefe('Datenbank: der Hinweis zählt mit der nachgeladenen Liste neu', ansichtZahlen === '0,0,1', ansichtZahlen)
 
 // A6: gemerkter Genre-Filter „Ecchi“
 const ecchiAdresse = '#/datenbank?g=Ecchi,Comedy&xg=Ecchi'

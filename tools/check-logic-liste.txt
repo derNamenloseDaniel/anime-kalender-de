@@ -1311,6 +1311,7 @@ pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-datenbank-paket.ts
+pipeline/check-datenbank-rohbau.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts
@@ -1435,5 +1436,7 @@ pipeline/check-pruefliste-filme-lauf.ts
 tools/dringend-zuerst.test.ts
 tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts
+pipeline/check-saison-ankuendigung.ts
 tools/handkennungen-takt.test.ts
 pipeline/check-anbieter-filter.ts
+tools/saison-dateien-schreiben.test.ts

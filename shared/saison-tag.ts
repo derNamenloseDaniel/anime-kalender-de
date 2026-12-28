@@ -17,3 +17,5 @@ export function saisonVon(datum: string): SaisonTag {
 
 /** Fernseh- und Web-Serien — Filme, OVAs und Specials gehören nicht in den Saison-Überblick. */
 export const istSerie = (format: string | undefined): boolean => format === 'TV' || format === 'ONA'
+
+export const gleicheSaison = (a: SaisonTag | undefined, b: SaisonTag): boolean => a?.jahr === b.jahr && a.saison === b.saison

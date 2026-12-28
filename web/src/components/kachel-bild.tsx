@@ -50,6 +50,8 @@ export function KachelBild({ cover, nr, keinDub }: { cover: string; nr?: number;
         // Ladefehler aus, ein graues nach Absicht. Beim Zeigen
         // kommt die Farbe zurück — dann schaut jemand genau hin.
         keinDub ? 'opacity-80 grayscale group-hover:opacity-100 group-hover:grayscale-0' : '',
+        // Ohne Quelle zeichnet der Browser einen grauen Rahmen um den leeren Platz.
+        plan.mitQuelle ? '' : 'invisible',
       ].join(' ')}
     />
   )

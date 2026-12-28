@@ -11,7 +11,8 @@
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import type { Release, Title } from '../shared/types.ts'
-import { SAISON_KOPF_DATEI, baueSaisonKopf, pruefeSaisonKopf, saisonKopfFenster, saisonKopfGiltHeute, titelDerSaison } from '../shared/saison-kopf.ts'
+import { SAISON_KOPF_DATEI, saisonKopfFenster, saisonKopfGiltHeute } from '../shared/saison-kopf.ts'
+import { baueSaisonKopf, pruefeSaisonKopf, titelDerSaison } from '../shared/saison-kopf-bau.ts'
 import { uebersetzeDatei } from './lib/ausgabe-kennung.ts'
 import { unbedingteAufrufe } from './lib/unbedingte-aufrufe.ts'
 import { vorladeSkript } from '../tools/vite-vorladen.ts'
@@ -58,7 +59,7 @@ const kopf = baueSaisonKopf(KERN, RELEASES, HEUTE)
 
 console.log('\nSchnitt: die Serien der Saison')
 pruefe('die Kopfdatei trägt genau die Serien (TV, ONA) der Herbst-Saison 2026 in der Reihenfolge des Kerns; Film, Sommer und Vorjahr fehlen', ids(kopf.titles) === '1,2,3,7', ids(kopf.titles))
-pruefe('titelDerSaison nimmt die Serien einer Saison, auch einer anderen', ids(titelDerSaison(KERN, { jahr: 2026, saison: 'FALL' })) === '1,2,3,7' && ids(titelDerSaison(KERN, { jahr: 2026, saison: 'SUMMER' })) === '5' && ids(titelDerSaison(KERN, { jahr: 2025, saison: 'FALL' })) === '6')
+pruefe('titelDerSaison nimmt die Serien einer Saison, auch einer anderen', ids(titelDerSaison(KERN, { jahr: 2026, saison: 'FALL' }, RELEASES, {}, HEUTE)) === '1,2,3,7' && ids(titelDerSaison(KERN, { jahr: 2026, saison: 'SUMMER' }, RELEASES, {}, HEUTE)) === '5' && ids(titelDerSaison(KERN, { jahr: 2025, saison: 'FALL' }, RELEASES, {}, HEUTE)) === '6')
 pruefe('Stand und Saison stehen in der Datei', kopf.stand === HEUTE && kopf.saison.jahr === 2026 && kopf.saison.saison === 'FALL', [kopf.stand, kopf.saison])
 pruefe('ihre Releases stehen dabei (auch die nur mit Untertiteln), die der anderen Titel nicht', kopf.releases.map((r) => r.slug).join() === 'r-1,r-1-omu,r-2,r-3', kopf.releases.map((r) => r.slug))
 pruefe('die Titel sind die Objekte des Kerns (kein Feld verloren)', kopf.titles.every((t) => JSON.stringify(t) === JSON.stringify(KERN.find((k) => k.id === t.id))))
@@ -225,7 +226,7 @@ console.log('\nVerdrahtung')
   const inner = unbedingteAufrufe(schritt, 'schreibeSaisonKopf')
   const namen = inner.map((a) => a.name)
   pruefe('der Schritt prüft vor dem Schreiben und bricht bei Widerspruch ab', namen.indexOf('brichAbBeiWiderspruch') >= 0 && namen.indexOf('brichAbBeiWiderspruch') < namen.indexOf('writeJson'), namen)
-  pruefe('der Abbruch hängt an der Prüfung der Kopfdatei gegen den Kern', inner.find((a) => a.name === 'brichAbBeiWiderspruch')?.args[0] === 'pruefeSaisonKopf(kopf, kern, releases, heute)')
+  pruefe('der Abbruch hängt an der Prüfung der Kopfdatei gegen den Kern', inner.find((a) => a.name === 'brichAbBeiWiderspruch')?.args[0] === 'pruefeSaisonKopf(kopf, kern, releases, heute, jp)')
   pruefe('geschrieben wird die Kopfdatei', inner.find((a) => a.name === 'writeJson')?.args[1] === 'kopf')
   pruefe('der Schritt liest Kern und Releases und schreibt die Kopfdatei', ['${OUT}/titles-core.json', '${OUT}/releases.json', '${OUT}/${SAISON_KOPF_DATEI}.json'].every((p) => schritt.includes(p)))
   pruefe('der Bau rechnet mit dem Tag aus shared/time.ts (Berliner Tag)', schritt.includes('const heute = todayIso()'))

@@ -50,6 +50,8 @@ export function pilleUnten(e: PilleEingabe): string | undefined {
       pilleAb(e) ? '' : seitAbText(seitDerPille(e), today, t),
     ]
       .filter(Boolean)
+      /* Beginnt eine spätere Angabe schon damit („Staffel 1“, „Staffel 1 · Flg. 1–8“), steht sie nicht zweimal. */
+      .filter((x, i, alle) => !alle.slice(i + 1).some((y) => y!.startsWith(`${x} `)))
       .join(' · ') || undefined
   )
 }

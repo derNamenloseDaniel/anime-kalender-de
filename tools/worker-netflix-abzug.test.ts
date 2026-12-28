@@ -11,6 +11,7 @@
  * Aufruf: `npx tsx tools/worker-netflix-abzug.test.ts`
  */
 import { handlePruefung } from '../worker/src/pruefung.ts'
+import { gedeckteZiele } from '../worker/src/pruefung-gedeckt.ts'
 import { lies, loesche, neueDatenbank, post, stand, umgebung, zahl, zaehlerStimmen } from './worker-titelzeile-hilfe.ts'
 
 let fehler = 0
@@ -234,8 +235,11 @@ console.log('Prüfliste: gedeckt, sobald der Abzug samt Ton vollständig ist')
   gleich('… mit demselben Zeitpunkt: gedeckt', await offen(abzug(), { seit: '2026-01-02T10:00:00Z' }, [], '2026-01-02T10:00:00Z'), 0)
   /* Nach dem Listenbau zählt jede Meldung ohnehin als angekommen; hier geht es um die davor. */
   stand.erzeugtAm = '2999-01-01T00:00:00.000Z'
-  gleich('einzelne Meldungen decken wie bisher: jede offene Staffel eine', [await offen(null, {}, [[1, 4], [2, 1]]), await offen(null, {}, [[1, 4]]), await offen(null, { staffeln: [1] }, [[null, 3]]), await offen(null, {}, [[1, null], [2, null]]), await offen(null, { seit: '2999-01-01' }, [[1, 4], [2, 1]])], [0, 1, 0, 1, 1])
+  gleich('einzelne Meldungen decken wie bisher: jede offene Staffel eine', [await offen(null, {}, [[1, 4], [2, 1]]), await offen(null, {}, [[1, 4]]), await offen(null, { staffeln: [1] }, [[null, 3]]), await offen(null, { seit: '2999-01-01' }, [[1, 4], [2, 1]])], [0, 1, 0, 1])
   stand.erzeugtAm = '2020-01-02T00:00:00.000Z'
+  const w = welt()
+  await w.sende({ plattform: 'netflix', url: URL_, vorhanden: 'ja', ton_de: 'ja', art: 'gemessen', staffel: 1, folge_nr: null, folge: '91' })
+  gleich('eine Meldung ohne Folgennummer deckt keine Staffel', [...(await gedeckteZiele(w.env, [{ url: URL_, staffeln: [1] }]))], [])
 }
 
 console.log('Löschen')

@@ -41,6 +41,7 @@ import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
 import { liegenGeblieben, schreibeMeldungenListe, type OhneZuordnung } from './lib/meldungen-liste.ts'
 import { gruendeJeMeldung, GRUND_UMLEITUNG, GRUND_WEG, schreibeLiegen, type Verworfen, wegNirgends } from './lib/meldungen-liegen.ts'
 import { seiteFremd } from './lib/meldung-seite.ts'
+import { passtZuAndererStaffel } from './lib/folgenzahl-andere-staffel.ts'
 import { ladePruefTitel } from './lib/pruef-titel.ts'
 import { OFFEN, PRUEFUNGEN_ABHAKEN, quittiereGemerkte } from './lib/spaeter-quittieren.ts'
 import { schalterOderAbbruch } from './lib/schalter.ts'
@@ -496,6 +497,8 @@ for (const gruppe of jeAdresse.values()) {
       }
     }
   }
+
+  if (passtZuAndererStaffel(gruppe, ids, liste, reiheVon, offenGeblieben, ohneZuordnung)) continue
 
   /* Folgenzahl der Meldung gegen den Titel — nur grobe Abweichungen, Prime schneidet oft anders zu. */
   if (ids.length === 1) {

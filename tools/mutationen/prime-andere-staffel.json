@@ -1,0 +1,8 @@
+[
+  {"name":"Abholer prüft die Folgenzahl der anderen Staffel nicht","aenderungen":[{"datei":"pipeline/fetch-pruefungen.ts","suche":"if (passtZuAndererStaffel(gruppe, ids, liste, reiheVon, offenGeblieben, ohneZuordnung)) continue","ersetze":"","zeile":501}],"tests":["npx tsx pipeline/check-fetch-pruefungen-andere-staffel.ts"]},
+  {"name":"Andere Staffel: auch leicht mehr Folgen sind ein Grund","aenderungen":[{"datei":"pipeline/lib/folgenzahl-andere-staffel.ts","suche":"gemeldet <= e * 1.5","ersetze":"gemeldet <= e","zeile":15}],"tests":["npx tsx pipeline/check-fetch-pruefungen-andere-staffel.ts"]},
+  {"name":"Andere Staffel: geteilte Seite mit passender Summe bleibt liegen","aenderungen":[{"datei":"pipeline/lib/folgenzahl-andere-staffel.ts","suche":"=== gemeldet) return null","ersetze":"< 0) return null","zeile":16}],"tests":["npx tsx pipeline/check-fetch-pruefungen-andere-staffel.ts"]},
+  {"name":"Andere Staffel: kein Titel der Reihe nötig","aenderungen":[{"datei":"pipeline/lib/folgenzahl-andere-staffel.ts","suche":"folgen(r.id) === gemeldet","ersetze":"folgen(r.id) > 0","zeile":17}],"tests":["npx tsx pipeline/check-fetch-pruefungen-andere-staffel.ts"]},
+  {"name":"Andere Staffel: gilt für jeden Anbieter","aenderungen":[{"datei":"pipeline/lib/folgenzahl-andere-staffel.ts","suche":"if (p.plattform !== 'primevideo') return false","ersetze":"","zeile":30}],"tests":["npx tsx pipeline/check-fetch-pruefungen-andere-staffel.ts"]},
+  {"name":"Staffelreiter: die Einstiegsadresse zählt wieder","aenderungen":[{"datei":"pipeline/lib/handbeleg-notizseite.ts","suche":"adresse.includes('#') && z.seite ? z.seite : adresse","ersetze":"adresse","zeile":69}],"tests":["npx tsx pipeline/check-handbeleg-notizseite.ts"]}
+]

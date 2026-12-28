@@ -4,7 +4,7 @@ Befund: Live lag „Entdecken“ bei 2664 ms (Lauf 52198379280: 2676, 2646, 2664
 
 **Was davor steht.** In der Simulation laufen Stylesheet und Start-Bündel nacheinander durch die Leitung der Seite, die Bilder von TMDB gleichzeitig durch eine zweite. Beide teilen sich die Bandbreite: Jedes KB Bild hält das Bündel auf. Zwei Cover zu je 14 KB kosteten „Entdecken“ so mehr als der ganze Kalender im Bündel.
 
-**Änderung.** Das Mosaik nimmt überall die kleinste Größe (`MOSAIK_DICHTE` in `web/src/lib/cover.ts`: `w92` statt `w154`; am Rechner mit einfacher Pixeldichte war es das schon). Es liegt abgedunkelt hinter Text, der Unterschied ist nur im direkten Vergleich zu sehen. Alle 24 Cover: 285 → 135 KB. Das größte Element ist danach der Absatz der Einleitung, nicht mehr ein Hintergrundbild.
+**Änderung.** Das Mosaik nimmt überall die kleinste Größe (`MOSAIK_DICHTE` in `web/src/lib/cover.ts`: `w92` statt `w154`; am Rechner mit einfacher Pixeldichte war es das schon). Es liegt hinter Schleier und Text, der Unterschied ist nur im direkten Vergleich zu sehen. Alle 24 Cover: 285 → 135 KB. Das größte Element ist danach der Absatz der Einleitung, nicht mehr ein Hintergrundbild.
 
 **Messung** (derselbe Rechner, Stände im Wechsel, Lighthouse mobil, Median):
 

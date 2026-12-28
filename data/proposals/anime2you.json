@@ -1,10 +1,10 @@
 {
-  "scrapedAt": "2026-12-28T13:02:00.219Z",
+  "scrapedAt": "2026-12-28T15:02:10.770Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "schon in einem Rubrik-Feed gelesen": 4,
     "Sprachhinweis älter als 45 Tage": 5
@@ -42,6 +42,25 @@
         {
           "month": "2027-03",
           "context": "eröffentlichen wird. Ein erstes Produktbild findet ihr unten. Release im März 2027 »My Status as an Assassin Obviously Exceeds the Hero’s« e"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "»Dragon Ball Super: Beerus« legt Pause vor Episode 13 ein",
+      "articleUrl": "https://www.anime2you.de/news/1089971/dragon-ball-super-beerus-pause-vor-episode-13/",
+      "publishedAt": "2026-12-28",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-03",
+          "context": "e Pause Die 13. Episode von »Dragon Ball Super: Beerus« wird nicht am 3. Januar, sondern erst am 10. Januar 2027 im japanischen Fernsehen au"
+        },
+        {
+          "iso": "2027-01-10",
+          "context": "»Dragon Ball Super: Beerus« wird nicht am 3. Januar, sondern erst am 10. Januar 2027 im japanischen Fernsehen ausgestrahlt und voraussichtl"
         }
       ],
       "dub": "unklar",

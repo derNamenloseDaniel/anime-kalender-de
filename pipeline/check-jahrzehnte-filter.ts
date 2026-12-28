@@ -12,7 +12,7 @@ import { jahrzehnt } from '../web/src/lib/jahr-filter.ts'
 import { jahrText, JAHRZEHNTE } from '../web/src/lib/jahr-text.ts'
 import { buildHash, parseHash } from '../web/src/lib/router.ts'
 import { einheitName } from '../web/src/lib/suchhinweis-namen.ts'
-import { ignoriereCss, installiereMiniDom, klicke } from '../tools/mini-dom.ts'
+import { ignoriereCss, installiereMiniDom, klicke, tippe } from '../tools/mini-dom.ts'
 ignoriereCss()
 const zeitgeber = { setTimeout, clearTimeout, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }
 const umgebung = () => installiereMiniDom(zeitgeber as never, () => ({}))
@@ -59,6 +59,8 @@ pruefe('alter Link y=1995 meint genau dieses Jahr', treffer('#/datenbank?y=1995'
 pruefe('alter Link y=2026 meint weiter den Termin', treffer('#/datenbank?y=2026'), [4])
 pruefe('alter Link y=1999: der Titel mit Termin 2026 fehlt wie bisher', treffer('#/datenbank?y=1999'), [])
 pruefe('alter Link xy=2024 blendet Werk und Termin 2024 aus', treffer('#/datenbank?xy=2024'), [1, 2, 3, 4, 5, 6, 7])
+const und = { ...EMPTY_FILTERS, years: [199, 2026], modus: { years: 'und' } } as FilterState
+pruefe('„beides“: aus den 1990ern und mit Termin 2026', filterTitles(alle, data, und, HEUTE, new Set()).map((t) => t.id - 900000), [4])
 const hin = '#/datenbank?y=2024%2C199&xy=196'
 pruefe('Adresse hin und zurück gleich', buildHash({ ...parseHash(hin), date: parseHash(hin).date }), hin)
 
@@ -73,13 +75,30 @@ async function rendere(bauteil: unknown, props: Record<string, unknown>) {
 const meta = { genres: ['Action'], platforms: ['netflix'], keywords: [], years: [2002, 2001, 2000], providers: [] } as unknown as DataMeta
 const gesetzt: FilterState[] = []
 const feld = await rendere(FilterDetailsFeld, { meta, filters: EMPTY_FILTERS, onChange: (n: FilterState) => gesetzt.push(n), showConfidence: false })
+const jahrPillen = () => feld.texte().filter((t) => /^(\d{4}(er)?|vor \d{4})$/.test(t))
 if (!feld.texte().includes('2001')) await act(async () => klicke(feld.dom.wurzel, feld.dom.wurzel.finde((k) => k.tagName === 'BUTTON').find((k) => k.textContent.includes('mehr Filter'))!))
-const jahrPillen = feld.texte().filter((t) => /^(\d{4}(er)?|vor \d{4})$/.test(t))
-pruefe('das Feld zeigt die Jahre, dann die Jahrzehnte', jahrPillen, ['2002', '2001', '2000', '1990er', '1980er', '1970er', 'vor 1970'])
+pruefe('das Feld zeigt die Jahre, dann die Jahrzehnte', jahrPillen(), ['2002', '2001', '2000', '1990er', '1980er', '1970er', 'vor 1970'])
 await feld.klick('vor 1970')
 pruefe('Klick auf „vor 1970“ wählt den Wert', gesetzt.at(-1)?.years, [196])
+const suchfeld = feld.dom.wurzel.finde((k) => k.tagName === 'INPUT')[0]!
+const suche = async (text: string) => {
+  await act(async () => tippe(feld.dom.wurzel, suchfeld, text))
+  return jahrPillen()
+}
+pruefe('die Filtersuche findet das Jahrzehnt', await suche('1990'), ['1990er'])
+pruefe('… und „vor 1970“ neben keinem anderen', await suche('vor 19'), ['vor 1970'])
+pruefe('… und mit „Jahr“ alle', (await suche('Jahr')).length, 7)
 await act(async () => feld.wurzel.unmount())
 feld.dom.entferne()
+
+const schalter = async (years: number[]) => {
+  const r = await rendere(FilterDetailsFeld, { meta, filters: { ...EMPTY_FILTERS, years }, onChange: () => {}, showConfidence: false })
+  const da = r.texte().includes('egal')
+  await act(async () => r.wurzel.unmount())
+  r.dom.entferne()
+  return da
+}
+pruefe('der Schalter „egal“ kommt erst ab zwei Werten', [await schalter([199]), await schalter([199, 2002])], [false, true])
 
 const chips = await rendere(AktiveFilter, { filters: { ...EMPTY_FILTERS, years: [199, 2024], excluded: { ...EMPTY_FILTERS.excluded, years: [196] } }, onChange: () => {} })
 pruefe('gesetzte Filter tragen den Namen, nicht den Wert', chips.texte().slice(0, 3), ['1990er', '2024', '⊘ vor 1970'])

@@ -147,7 +147,9 @@ console.log('Netflix zählt anders als wir')
   const cry = [unsere(1726, 1, Array(4).fill(null)), unsere(900020, 2, Array(3).fill(null), { beginn: '2025' }), unsere(900021, 2, Array(3).fill(null), { beginn: '2026' })]
   const a = abzug('81506915', [['Staffel 1', 3], ['Staffel 2', 3]], [staffel('1', 'Staffel 1', [null, null, null]), staffel('2', 'Staffel 2', [null, null, null])])
   gleich('Devil May Cry [4, 3, 3] gegen [3, 3]: offen', kurz(ordneAbzugZu(a, cry)), { 1: 'offen', 2: 'offen' })
-  gleich('auch mit nur einer Staffel 2: Staffel 1 passt nicht, also zählt keine Nummer', kurz(ordneAbzugZu(a, cry.slice(0, 2))), { 1: 'offen', 2: 'offen' })
+  const vierDrei = abzug('81506915', [['Staffel 1', 4], ['Staffel 2', 3]], [staffel('2', 'Staffel 2', [null, null, null])])
+  gleich('zwei Serien von uns heißen Staffel 2 und passen beide: offen', kurz(ordneAbzugZu(vierDrei, cry)), { 2: 'offen' })
+  gleich('auch mit nur einer Staffel 2:Staffel 1 passt nicht, also zählt keine Nummer', kurz(ordneAbzugZu(a, cry.slice(0, 2))), { 1: 'offen', 2: 'offen' })
   const wir = [unsere(900001, 1, ['Morgenrot', 'Mittagssonne', 'Abendstern']), unsere(900002, 2, ['Nachtwind', 'Frühnebel', 'Hagelkorn'])]
   const anders = abzug('903', [['Staffel 1', 1], ['Staffel 2', 3], ['Staffel 3', 3]], [staffel('2', 'Staffel 2', ['Morgenrot', 'Mittagssonne', 'Abendstern'])])
   gleich('dann sagt die Beschriftung nichts, die Folgentitel gelten', [kurz(ordneAbzugZu(anders, wir)), zeichen(ordneAbzugZu(anders, wir), '2')], [{ 2: '900001/1' }, 'folgentitel'])

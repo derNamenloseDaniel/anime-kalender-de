@@ -1,6 +1,6 @@
 [
   {"name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["node tools/cls-erstladen-dateien.test.mjs"]},
-  {"name": "Dateien: Liste der Route wird nicht gesetzt", "aenderungen": [{"datei": "tools/cls-erstladen.mjs", "zeile": 141, "suche": "dateien = DATEIEN_JE_ROUTE[route] } =", "ersetze": "dateien = [] } ="}], "tests": ["node tools/cls-erstladen-dateien.test.mjs"]},
+  {"name":"Dateien: Liste der Route wird nicht gesetzt","aenderungen":[{"datei":"tools/cls-erstladen.mjs","suche":"dateien = dateienFuer(route, dist) } =","ersetze":"dateien = [] } =","zeile":144}],"tests":["node tools/cls-erstladen-dateien.test.mjs"]},
   {"name": "Dateien: Route ohne Liste bricht nicht ab", "aenderungen": [{"datei": "tools/cls-erstladen.mjs", "zeile": 145, "suche": "if (!dateien) throw", "ersetze": "if (false) throw"}], "tests": ["node tools/cls-erstladen-dateien.test.mjs"]},
   {"name": "Dateien: fehlende Namen stehen nicht im Text", "aenderungen": [{"datei": "tools/cls-erstladen.mjs", "zeile": 161, "suche": "`${route}: ${zaehler.fehlt().join(', ')}`", "ersetze": "`${route}`"}], "tests": ["node tools/cls-erstladen-dateien.test.mjs"]},
   {"name": "Dateien: eigene Frist wird nicht durchgereicht", "aenderungen": [{"datei": "tools/cls-erstladen.mjs", "zeile": 161, "suche": "zaehler.fehlt().join(', ')}`, frist)", "ersetze": "zaehler.fehlt().join(', ')}`)"}], "tests": ["node tools/cls-erstladen-dateien.test.mjs"]},

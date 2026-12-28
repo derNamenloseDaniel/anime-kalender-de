@@ -32,7 +32,7 @@ function ersetzeTag(alt: Record<string, unknown>, kopf: () => unknown): void {
 }
 
 /** Eine Seite: Tag liegt bei `top` 300, Kopfleiste 56 hoch; `gespeichert` ist die Lesestelle aus dem letzten Start (oder keine). */
-async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'reload', verworfen = false) {
+async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'reload', verworfen = false, sofort = false) {
   const uhr = attrappeUhr()
   const scrolls: ScrollToOptions[] = []
   let kopfLesungen = 0
@@ -81,7 +81,7 @@ async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'rel
     disconnect() {}
   }
   function Probe() {
-    useSprungZuHeute({ days: [{ date: TAG, timed: [], untimed: [] }], today: TAG, monday: '2026-10-26' })
+    useSprungZuHeute({ days: [{ date: TAG, timed: [], untimed: [] }], today: TAG, monday: '2026-10-26', sofort })
     return null
   }
   const wurzel = createRoot(dom.wurzel as unknown as Element)
@@ -118,6 +118,12 @@ async function lauf(gespeichert: boolean, tagSchonDa: boolean, navigation = 'rel
   await k.nachlauf()
   pruefe('ohne Lesestelle: nach dem Frame ein weicher Sprung zu „heute“ (Kontrolle), Ziel wie bisher 300 − 56 − 30', k.scrolls.length === 1 && k.scrolls[0].behavior === 'smooth' && k.scrolls[0].top === 300 - KOPF - 30, k.scrolls)
   pruefe('…die Kopfhöhe wird einmal je Sprung gelesen', k.kopfLesungen() === 1, k.kopfLesungen())
+  await k.ende()
+}
+{
+  const k = await lauf(false, true, 'navigate', false, true)
+  await k.nachlauf()
+  pruefe('über heute stehen erst Plätze (`sofort`): derselbe Sprung nach demselben Frame, aber ohne Bewegung', k.scrolls.length === 1 && k.scrolls[0].behavior === 'auto' && k.scrolls[0].top === 300 - KOPF - 30, k.scrolls)
   await k.ende()
 }
 {

@@ -23,7 +23,6 @@ export function KalenderWerkzeug(p: KalenderFilterProps) {
       </Werkzeugleiste>
       <FilterPopover offen={offen} schliessen={zu} ausloeser={knopf} label={t('filter.button')}>
         <FilterFeldLazy
-          wartet={!!p.termine.erst}
           data={p.data}
           filters={p.filters}
           onChange={p.setFilters}

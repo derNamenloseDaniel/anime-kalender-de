@@ -12,7 +12,7 @@ import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { WochenErst } from '../shared/wochen-teil.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
-import { attrappeUhr, ignoriereCss, installiereMiniDom, MiniKnoten, zeitscheibeSofort } from '../tools/mini-dom.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, MiniKnoten, zeitscheibeSofort } from '../tools/mini-dom.ts'
 import { vorladeSkript } from '../tools/vite-vorladen.ts'
 import { TAGE, wochenKulisse } from './lib/wochen-kulisse.ts'
 import { teileWoche } from './lib/wochen-teilen.ts'
@@ -69,12 +69,14 @@ Object.assign(globalThis, {
 })
 const uhr = attrappeUhr()
 const hoerer = new Map<string, Set<() => void>>()
+/** Sprünge zu „heute“: weich oder sofort. */
+const gesprungen: string[] = []
 const gerollt: { top: number; behavior: string }[] = []
-const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: lager, location: ort, setInterval: () => 0, clearInterval() {}, innerHeight: 800, innerWidth: 1200, scrollY: 900, scrollTo() {}, navigator: { userAgent: 'mini-dom' } } as never, () => ({}))
+const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: lager, location: ort, setInterval: () => 0, clearInterval() {}, innerHeight: 800, innerWidth: 1200, scrollY: 900, scrollTo: (o: { behavior: string }) => void gesprungen.push(o.behavior), navigator: { userAgent: 'mini-dom' } } as never, () => ({}))
 Object.assign(window, {
   addEventListener: (art: string, f: () => void) => void hoerer.set(art, (hoerer.get(art) ?? new Set()).add(f)),
   removeEventListener: (art: string, f: () => void) => void hoerer.get(art)?.delete(f),
-  requestAnimationFrame: () => 0,
+  requestAnimationFrame: (f: () => void) => bilder.push(f),
   scrollBy: (o: { top: number; behavior: string }) => void gerollt.push(o),
 })
 /** Seitenaufbau: Ein Tag mit Plätzen ist 400 hoch, mit Karten 100 mehr; die Seite steht 900 weit unten. */
@@ -82,6 +84,11 @@ const sektionen = () => dom.wurzel.finde((k) => k.tagName === 'SECTION' && k.has
 const hoehe = (s: MiniKnoten) => (s.hasAttribute('aria-busy') ? 400 : 500)
 Object.defineProperty(MiniKnoten.prototype, 'dataset', { get(this: MiniKnoten) { return { datum: this.getAttribute('data-datum') } } })
 Object.assign(MiniKnoten.prototype, {
+  querySelector: () => null,
+  closest(this: MiniKnoten, wahl: string) {
+    for (let k: MiniKnoten | null = this; k; k = k.parentNode) if (k.localName === wahl) return k
+    return null
+  },
   getBoundingClientRect(this: MiniKnoten) {
     const alle = sektionen()
     const i = alle.indexOf(this)
@@ -90,7 +97,7 @@ Object.assign(MiniKnoten.prototype, {
   },
 })
 Object.assign(document, {
-  querySelector: (wahl: string) => sektionen().find((s) => wahl === `section[data-datum="${s.getAttribute('data-datum')}"]`) ?? null,
+  querySelector: (wahl: string) => sektionen().find((s) => wahl === `section[data-datum="${s.getAttribute('data-datum')}"]` || (wahl === '[data-heute="1"]' && s.hasAttribute('data-heute'))) ?? null,
   querySelectorAll: (wahl: string) => (wahl === 'section[data-datum]' ? sektionen() : []),
 })
 const dokument = document as unknown as MiniKnoten
@@ -143,6 +150,18 @@ await ruhe()
   pruefe('jeder Tag nennt schon seine richtige Zahl', l.every((x) => x.text.includes(zahlText(x.tag))), l.find((x) => !x.text.includes(zahlText(x.tag))))
   pruefe('nirgends steht „kein Termin“', !NICHTS.test(dom.wurzel.textContent), NICHTS.exec(dom.wurzel.textContent)?.[0])
   pruefe('geladen ist nur die Startdatei', gefragt.join() === 'woche-start.json,meta.json', gefragt)
+  await act(async () => zeichne())
+  await uhr.schiebe(0, (f) => act(async () => f()))
+  pruefe('der Sprung zu heute geschieht sofort, nicht weich an den Plätzen vorbei', gesprungen.join() === 'auto', gesprungen)
+}
+
+console.log('\nDas Filterfeld')
+await import('../web/src/components/kalender/FilterFeld.tsx')
+const TREFFER = `${WOCHE.events.filter((e) => e.date >= WOCHE.von).length} von `
+{
+  await act(async () => klicke(dom.wurzel, dom.wurzel.finde((k) => k.getAttribute('aria-controls') === 'ak-filterfeld')[0]!))
+  await ruhe()
+  pruefe('wartet mit seinen Zahlen, bis alle Termine da sind', !/Treffer|von \d/.test(dom.wurzel.textContent), /.{20}(Treffer|von \d).{20}/.exec(dom.wurzel.textContent)?.[0])
 }
 
 console.log('\nWird vorher gefiltert, stimmt keine Zahl mehr: dann steht keine da')
@@ -180,6 +199,8 @@ console.log('\nDie nächste Bedienung')
   await ruhe()
   const l = lage()
   pruefe('holt den Rest noch einmal: alle Tage mit Karten und denselben Zahlen', gefragt.includes('woche-rest.json') && l.every((x) => !x.wartet && x.karten > 0 && x.text.includes(zahlText(x.tag))), l.map((x) => [x.tag, x.wartet, x.karten]))
+  await ruhe()
+  pruefe('das offene Filterfeld zählt jetzt die ganze Woche', dom.wurzel.textContent.includes(TREFFER), /.{10}von \d.{30}/.exec(dom.wurzel.textContent)?.[0])
   /* Vorher: zwei Tage zu 400 über heute, heute bei -100. Danach 500 je Tag: heute rutschte um 200. */
   pruefe('heute bleibt im Bild stehen: die Seite rollt um den Zuwachs darüber mit, ohne Bewegung', JSON.stringify(gerollt) === '[{"top":200,"behavior":"instant"}]', gerollt)
   gefragt = []

@@ -5,14 +5,14 @@
  * Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-wochen-start-grenze.ts`.
  */
 import { randomBytes } from 'node:crypto'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { gzipSync } from 'node:zlib'
 import type { WochenDatei } from '../shared/wochen-datei.ts'
 import { entpackeKachel, packeKachel } from '../shared/wochen-packen.ts'
-import { uebersetzteKopie } from '../tools/vite-kennungen.ts'
+import { eigeneKennungen, uebersetzteKopie } from '../tools/vite-kennungen.ts'
 import { vorladeSkript } from '../tools/vite-vorladen.ts'
 import { TAGE, wochenKulisse } from './lib/wochen-kulisse.ts'
 
@@ -26,6 +26,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 }
 
 const KB10 = 10 * 1024
+const HIER = process.cwd()
 const gzip = (text: string): number => gzipSync(text, { level: 9 }).length
 /** Die Woche vom 27.12.2026 hatte 99 Termine und 13 bis 15 KB; diese hat doppelt so viele. */
 const DOPPELT = wochenKulisse(24)
@@ -43,9 +44,9 @@ function baue(woche: WochenDatei, heute: string) {
     const kopie = uebersetzteKopie(wurzel)
     const html = `<script type="module" src="/a.js"></script><link rel="stylesheet" href="/a.css">${vorladeSkript({ base: '/', kennungen: {}, ersatz: 'x', woche: { von: woche.von, bis: woche.bis } })}`
     const namen = (JSON.parse(/teil = (\[[^\]]*\])/.exec(html)![1]!) as string[]).map((n) => `${n}.json`)
-    const lies = (name: string): string | undefined => {
+    const lies = (name: string, ordner = kopie): string | undefined => {
       try {
-        return readFileSync(join(kopie, name), 'utf8')
+        return readFileSync(join(ordner, name), 'utf8')
       } catch {
         return undefined
       }
@@ -53,15 +54,22 @@ function baue(woche: WochenDatei, heute: string) {
     writeFileSync(join(dist, 'index.html'), html)
     writeFileSync(join(dist, 'a.js'), randomBytes(174 * 1024)) // ein Bündel, so groß wie das heutige samt CSS und meta.json
     writeFileSync(join(dist, 'a.css'), '')
-    for (const n of namen) writeFileSync(join(dist, 'data', n), lies(n) ?? '')
+    /* Vite kopiert `public/`, danach schreibt der Seitenbau um (`closeBundle`). */
+    cpSync(quelle, join(dist, 'data'), { recursive: true })
+    process.chdir(wurzel)
+    const liefereAus = eigeneKennungen(kopie).closeBundle as () => void
+    liefereAus()
+    const gleich = namen.every((n) => lies(n) !== undefined && lies(n) === lies(n, join(dist, 'data')))
     const start = lies(namen.find((n) => n !== 'meta.json')!)!
-    return { start, rest: lies('woche-rest.json'), ganz: lies('woche-kacheln.json')!, budget: bewerte(dist) }
+    return { start, rest: lies('woche-rest.json'), ganz: lies('woche-kacheln.json')!, gleich, budget: bewerte(dist) }
   } finally {
+    process.chdir(HIER)
     rmSync(wurzel, { recursive: true, force: true })
   }
 }
 
 const bauten = TAGE.map((tag) => ({ tag, ...baue(DOPPELT, tag) }))
+pruefe('ausgeliefert werden die Dateien, an denen die Kennungen gerechnet sind', bauten.every((b) => b.gleich))
 const auspacken = (text: string): WochenDatei => entpackeKachel(JSON.parse(text) as WochenDatei)
 
 console.log(`\nWoche mit ${DOPPELT.events.length} Terminen, gepackt ${gzip(JSON.stringify(packeKachel(DOPPELT)))} Byte gzip`)

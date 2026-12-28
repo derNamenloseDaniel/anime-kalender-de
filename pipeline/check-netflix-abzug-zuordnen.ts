@@ -5,11 +5,11 @@
  *
  * Aufruf: `npx tsx pipeline/check-netflix-abzug-zuordnen.ts` (Teil von `npm run check:logic`)
  */
-import type { NetflixAbzug } from '../shared/netflix-abzug.ts'
+import { abzugMangel, gleicherAbzug, mischeAbzug, ohneBeiwerk, passendGemacht, type NetflixAbzug } from '../shared/netflix-abzug.ts'
 import { abzug, DEUTSCH, MIRACULOUS, MIRACULOUS_UNSERE, PETTERSSON, PETTERSSON_CARTOON, staffel, unsere } from './fixtures/netflix-abzug.ts'
 import { leseBeschriftung, ordneAbzugZu, ordneFolgen, type StaffelUrteil, type UnsereStaffel } from './lib/netflix-abzug-zuordnen.ts'
 import { unsereStaffelnZu, type AbzugBestand } from './lib/netflix-abzug-bestand.ts'
-import { ersetzeAbzugEintraege, listenMaengel, verschiebeAbgewiesene, werteAbzuegeAus } from './lib/netflix-abzug-ertrag.ts'
+import { abzugText, ersetzeAbzugEintraege, listenMaengel, verschiebeAbgewiesene, werteAbzuegeAus } from './lib/netflix-abzug-ertrag.ts'
 
 let verletzt = 0
 const gleich = (was: string, ist: unknown, soll: unknown): void => {
@@ -24,6 +24,20 @@ const zeichen = (urteile: StaffelUrteil[], seasonId: string) => urteile.flatMap(
 const grund = (urteile: StaffelUrteil[], seasonId: string) => urteile.flatMap((u) => (u.art === 'offen' && u.seasonId === seasonId ? [u.grund] : []))[0] ?? ''
 const LEER: AbzugBestand = { titles: [], cartoons: [], reihen: {}, folgenVon: () => [], cartoonFolgen: {} }
 
+console.log('Die Form des Abzugs')
+{
+  const a = { ...PETTERSSON(), titelId: 7, version: '1', am: '2026-12-28T10:00:00Z' }
+  gleich('kein Mangel', abzugMangel(a), null)
+  const spaeter = { ...a, version: '2', am: '2026-12-29T10:00:00Z', staffeln: a.staffeln.map((s) => ({ ...s, am: '2026-12-29T10:00:00Z' })) }
+  gleich('Zeitpunkt und Version zählen nicht, alles andere schon', [gleicherAbzug(a, spaeter), gleicherAbzug(a, { ...a, titelId: 8 }), gleicherAbzug(a, { ...a, menueLaenge: 3 })], [true, false, false])
+  const gemischt = mischeAbzug(a, { ...a, titelId: null, staffeln: [] }, 'jetzt')
+  gleich('unsere Kennung bleibt, wo die neue Meldung keine nennt', [gemischt.titelId, gemischt.staffel, gemischt.am, gemischt.staffeln.length], [7, null, 'jetzt', 2])
+  const bytes = new TextEncoder().encode(JSON.stringify(a)).length
+  gleich('gekürzt wird erst über der Grenze', [passendGemacht(a, bytes) === a, passendGemacht(a, bytes - 1).gekuerzt], [true, true])
+  const f = { ...a.staffeln[0]!.folgen[0]!, vorhanden: 'nein' as const }
+  gleich('ohne Beiwerk: Kennung, Nummer, Titel, Sperre, Ton', ohneBeiwerk({ ...a, staffeln: [{ ...a.staffeln[0]!, folgen: [f] }] }).staffeln[0]!.folgen, [{ id: f.id, nr: 1, titel: f.titel, vorhanden: 'nein', sprachen: DEUTSCH, ton: 'gemessen' }])
+}
+
 console.log('Beschriftung lesen')
 for (const [text, nr, teil] of [
   ['Pettersson und Findus, Staffel 1  (13 Folgen)', 1, null],
@@ -35,6 +49,7 @@ for (const [text, nr, teil] of [
   ['Season 4', 4, null],
   ['PHASE 2–3  (11 Folgen)', null, null],
   ['Staffel 1 und Staffel 2', null, null],
+  ['PHASE 2–3, Phase 4', null, null],
   ['Golden Wind', null, null],
   ['Golden Wind (39 Folgen)', null, null],
   ['Bestaffel 7', null, null],
@@ -105,7 +120,23 @@ console.log('Ohne Überschrift: Folgenzahl nur zusammen mit dem Menü')
   gleich('jede Länge kommt einmal vor', kurz(ordneAbzugZu(abzug('902', menue, [staffel('2', null, [null, null]), lang]), wir)), { 1: '900001/1', 2: '900002/2' })
   gleich('eine Staffel nicht geladen: nicht über die Folgenzahl', kurz(ordneAbzugZu(abzug('902', menue, [lang]), wir)), { 1: 'offen' })
   gleich('Menü unvollständig gelesen: nicht über die Beschriftung', kurz(ordneAbzugZu(abzug('902', menue, [staffel('1', 'Staffel 1', [null, null, null])], { menueLaenge: 3 }), wir)), { 1: 'offen' })
+  gleich('zwei gleich lange geladen, das Menü nennt die Länge einmal: keine von beiden', kurz(ordneAbzugZu(abzug('902', menue, [lang, staffel('2', null, [null, null, null])]), wir)), { 1: 'offen', 2: 'offen' })
+  gleich('ohne Menü, aber mit Überschrift: sie zählt', kurz(ordneAbzugZu(abzug('902', [], [staffel('1', 'Staffel 2', [null, null])]), wir)), { 1: '900002/2' })
+  gleich('… aber nur mit unserer Folgenzahl', kurz(ordneAbzugZu(abzug('902', [], [staffel('1', 'Staffel 1', [null, null])]), wir)), { 1: 'offen' })
+  gleich('zwei Staffeln ohne Menü: ihre Überschriften sind nicht vergleichbar', kurz(ordneAbzugZu(abzug('902', [], [staffel('1', 'Staffel 1', [null, null, null]), staffel('2', 'Staffel 2', [null, null])]), wir)), { 1: 'offen', 2: 'offen' })
+  gleich('ein einziger Menüeintrag und ein Special an der Adresse: die Folgenzahl entscheidet nicht', kurz(ordneAbzugZu(abzug('902', [['Die Serie', 3]], [staffel('1', 'Die Serie', [null, null, null])]), [wir[0]!, unsere(900009, null, [null], { beiwerk: true })])), { 1: 'offen' })
   gleich('ohne Menü und mit zwei Staffeln von uns: die Folgenzahl entscheidet nicht', kurz(ordneAbzugZu(abzug('902', [], [lang]), wir)), { 1: 'offen' })
+}
+
+console.log('Überschrift und Menü mit verschiedenem Wortlaut')
+{
+  const wir = [unsere(900001, 1, [null, null]), unsere(900002, 2, [null, null, null, null])]
+  const menue: [string, number][] = [['Serie, Staffel 2, Teil 2', 2], ['Serie, Staffel 2, Teil 1', 2], ['Serie, Staffel 1', 2]]
+  const u = ordneAbzugZu(abzug('910', menue, [staffel('22', 'Staffel 2: Teil 2', [null, null]), staffel('21', 'Staffel 2: Teil 1', [null, null]), staffel('1', 'Staffel 1', [null, null])]), wir)
+  gleich('Nummer und Teil verbinden sie', kurz(u), { 1: '900001/1', 21: '900002/2', 22: '900002/2' })
+  gleich('Teil 1 zuerst, auch wenn das Menü rückwärts läuft', [nummern(u, '21'), nummern(u, '22')], ['1 2', '3 4'])
+  const doppelt = abzug('910', [['Serie, Staffel 1', 2], ['Bonus, Staffel 1', 2]], [staffel('1', 'Staffel 1', [null, null])])
+  gleich('zwei Einträge mit derselben Nummer: keiner', kurz(ordneAbzugZu(doppelt, [unsere(900001, 1, Array(4).fill(null)), wir[1]!])), { 1: 'offen' })
 }
 
 console.log('Netflix zählt anders als wir')
@@ -119,9 +150,10 @@ console.log('Netflix zählt anders als wir')
   gleich('dann sagt die Beschriftung nichts, die Folgentitel gelten', [kurz(ordneAbzugZu(anders, wir)), zeichen(ordneAbzugZu(anders, wir), '2')], [{ 2: '900001/1' }, 'folgentitel'])
   const ohneZahl = abzug('903', [['Staffel 1', null], ['Staffel 2', 3]], [staffel('2', 'Staffel 2', [null, null, null])])
   gleich('ein Menüeintrag ohne Folgenzahl: nicht vergleichbar', kurz(ordneAbzugZu(ohneZahl, wir)), { 2: 'offen' })
-  const namen = abzug('904', [['Phantom Blood', 3], ['Golden Wind', 2]], [staffel('9', 'Golden Wind', [null, null])])
+  const namen = abzug('904', [['Phantom Blood (3 Folgen)', 3], ['Golden Wind  (2 Folgen)', 2]], [staffel('9', 'Golden Wind', [null, null])])
   const jojo = [unsere(900002, null, [null, null], { beginn: '2018' }), unsere(900001, null, [null, null, null], { beginn: '2012' })]
   gleich('benannte Staffeln: Position mit der Folgenzahl des ganzen Menüs', [kurz(ordneAbzugZu(namen, jojo)), zeichen(ordneAbzugZu(namen, jojo), '9')], [{ 9: '900002/null' }, 'position'])
+  gleich('eine Überschrift, die in keinem Eintrag steht, wählt nicht den einzigen ohne Nummer', grund(ordneAbzugZu(abzug('904', [['Staffel 1', 3], ['Golden Wind', 2]], [staffel('9', 'Diamond', [null, null])]), jojo), '9'), 'keine Folgentitel von uns, „Diamond“ passt nicht sicher zu unserer Zählung')
   gleich('eine Folgenzahl weicht ab: offen', kurz(ordneAbzugZu(namen, [jojo[0]!, { ...jojo[1]!, anzahl: 4 }])), { 9: 'offen' })
   gleich('Erstausstrahlung unbekannt oder doppelt: offen', [null, '2018'].map((beginn) => kurz(ordneAbzugZu(namen, [jojo[0]!, { ...jojo[1]!, beginn }]))[9]), ['offen', 'offen'])
 }
@@ -134,6 +166,10 @@ console.log('Folgentitel: wie viele es braucht')
   gleich('vier von fünf Treffern genügen, drei von vier nicht', [mit('Morgenrot', 'Mittagssonne', 'Abendstern', 'Nachtwind', 'Raureif'), mit('Morgenrot', 'Mittagssonne', 'Abendstern', 'Raureif')], ['900001/1', 'offen'])
   gleich('je ein Treffer in zwei Staffeln: offen mit Zahl je Staffel', grund(ordneAbzugZu(abzug('905', [], [staffel('1', null, ['Morgenrot', 'Raureif'])]), wir), '1'), 'Folgentitel zeigen auf mehrere unserer Staffeln (900001 Staffel 1: 1, 900002 Staffel 2: 1)')
   gleich('„Folge 3“ und kurze Titel tragen nichts', mit('Folge 1', 'Folge 2', 'Ei'), 'offen')
+  const zuletzt = kurz(ordneAbzugZu(abzug('905', [], [staffel('1', null, ['Raureif', 'Morgenrot', 'Mittagssonne', 'Abendstern', 'Nachtwind'])]), wir))[1]
+  gleich('die Reihenfolge der Treffer ist gleich', zuletzt, '900001/1')
+  const zweimal = [unsere(900001, 1, ['Rückblick', 'Morgenrot', 'Rückblick']), wir[1]!]
+  gleich('ein Titel, der in derselben Staffel zweimal steht, zählt für sie, aber nicht für eine Folge', [mit('x'), kurz(ordneAbzugZu(abzug('905', [], [staffel('1', null, ['Rückblick', 'Morgenrot'])]), zweimal))[1], nummern(ordneAbzugZu(abzug('905', [], [staffel('1', null, ['Rückblick', 'Morgenrot'])]), zweimal), '1')], ['offen', '900001/1', '1 2'])
   const platz = [unsere(900001, 1, ['Folge 1', 'Folge 2', 'Folge 3']), wir[1]!]
   gleich('auch nicht, wo wir sie so führen', kurz(ordneAbzugZu(abzug('905', [], [staffel('1', null, ['Folge 1', 'Folge 2', 'Folge 3'])]), platz))[1], 'offen')
 }
@@ -147,6 +183,11 @@ console.log('Genau eine Staffel von uns, und zu viele Folgen')
   gleich('mehrere Netflix-Staffeln in einem Titel (One Piece)', [kurz(u), nummern(u, '1'), nummern(u, '2')], [{ 1: '900021/1', 2: '900021/1' }, '1 2', '3 - -'])
   const fremd = abzug('906', menue, [staffel('1', 'Staffel 1', [null, null]), staffel('2', 'Staffel 2', [null, null, null])])
   gleich('weniger Folgen und kein Titeltreffer: offen', kurz(ordneAbzugZu(fremd, eins)), { 1: 'offen', 2: 'offen' })
+  gleich('dieselbe Folgenzahl mit einem Titeltreffer', kurz(ordneAbzugZu(reihe(['Abendstern', null, null]), [unsere(900021, 1, ['Morgenrot', null, null, null, null])])), { 1: '900021/1', 2: '900021/1' })
+  gleich('unsere Folgenzahl unbekannt: nur mit Titeltreffer', [reihe(['Abendstern', null, null]), fremd].map((x) => kurz(ordneAbzugZu(x, [unsere(900021, 1, ['Morgenrot'], { anzahl: null })]))[1]), ['900021/1', 'offen'])
+  const halb = (menueZahl: number | null, anzahl: number) => kurz(ordneAbzugZu(abzug('906', [['Auftakt', menueZahl], ['Finale', menueZahl && 3]], [staffel('1', 'Auftakt', [null, null])]), [unsere(900021, 1, Array(anzahl).fill(null))]))[1]
+  gleich('nicht geladene Staffeln zählen über das Menü mit; ohne Folgenzahl im Menü zählen die geladenen', [halb(2, 5), halb(2, 2), halb(null, 2)], ['900021/1', 'offen', '900021/1'])
+  gleich('Folgen der Reihe nach über die Menüposition und Netflix\u2019 Nummer', (() => { const x = ordneAbzugZu(abzug('906', menue, [{ ...fremd.staffeln[1]!, folgen: [...fremd.staffeln[1]!.folgen].reverse() }, fremd.staffeln[0]!]), [unsere(900021, 1, Array(5).fill(null))]); return [nummern(x, '1'), nummern(x, '2')] })(), ['1 2', '5 4 3'])
   gleich('dieselbe Folgenzahl genügt', kurz(ordneAbzugZu(fremd, [unsere(900021, 1, Array(5).fill(null))])), { 1: '900021/1', 2: '900021/1' })
   gleich('mehr Folgen, als wir führen: offen', kurz(ordneAbzugZu(fremd, [unsere(900021, 1, Array(4).fill(null))])), { 1: 'offen', 2: 'offen' })
   const zuLang = (n: number) => ordneAbzugZu(abzug('907', [], [staffel('1', null, ['Frühnebel', 'Hagelkorn', ...Array<null>(n).fill(null)])]), [unsere(900001, 1, ['Morgenrot']), unsere(900002, 2, ['Frühnebel', 'Hagelkorn', 'Raureif'])])
@@ -164,6 +205,7 @@ console.log('Folgen einer Staffel')
   gleich('Lücke gleicher Größe zwischen zwei Treffern', nr('Der Mond-Wahnsinn', 'x', 'y', 'Regentag'), '1 2 3 4')
   gleich('Lücke anderer Größe bleibt offen', nr('Der Mond-Wahnsinn', 'x', 'Regentag'), '1 - 4')
   gleich('derselbe Titel zweimal im Abzug: keine von beiden', nr('Zugfahrt', 'Eulennacht', 'Zugfahrt', 'Regentag', 'z'), '- 3 - 4 -')
+  gleich('zwei Netflix-Folgen treffen dieselbe Folge von uns: beide nennen sie', ordneFolgen(staffel('1', null, ['Eulennacht', 'Owl Night', 'x']).folgen, { ...ziel, folgen: [{ nr: 7, titel: 'Eulennacht', auch: 'Owl Night' }, { nr: 8, titel: null }] }).map((f) => f.unsere), [[7], [7], []])
   gleich('zweiter Name derselben Folge', ordneFolgen(staffel('1', null, ['Owl Night']).folgen, { ...ziel, folgen: [{ nr: 7, titel: 'Eulennacht', auch: 'Owl Night' }, { nr: 8, titel: null }] }).map((f) => f.unsere), [[7]])
 }
 
@@ -188,10 +230,20 @@ console.log('Unsere Staffeln aus dem Bestand')
   gleich('ohne Adresse über den genauen Namen', [ids({ reihe: '1', serientitel: 'REIHE' }), ids({ reihe: '1', serientitel: 'Reih' }), ids({ reihe: '1' })], [[900001, 900002], [], []])
   gleich('steht ein Titel an der Adresse, zählt der Name nicht', ids({ serientitel: 'Andere' }), [900001, 900002])
   const zeichentrick = { ...LEER, cartoons: [{ id: -5, streams: netflix('80000900') }], cartoonFolgen: { '-5': { folgen: [{ s: 2, e: 1, en: 'Owl Night' }, { s: 0, e: 1, de: 'Extra' }, { s: 1, e: 1, de: 'Zugfahrt', en: 'Train' }] } } }
-  gleich('Cartoon mit Folgenliste: je Staffel, durchgezählt, ohne Extras', unsereStaffelnZu(abzug('80000900', [], []), zeichentrick).map((u) => [u.nr, u.anzahl, u.folgen]), [[1, 1, [{ nr: 1, titel: 'Zugfahrt', auch: 'Train' }]], [2, 1, [{ nr: 2, titel: 'Owl Night', auch: 'Owl Night' }]]])
+  gleich('Cartoon mit Folgenliste: je Staffel, durchgezählt, ohne Extras', unsereStaffelnZu(abzug('80000900', [], []), zeichentrick), [
+    { titelId: -5, nr: 1, beginn: '0001', anzahl: 1, folgen: [{ nr: 1, titel: 'Zugfahrt', auch: 'Train' }] },
+    { titelId: -5, nr: 2, beginn: '0002', anzahl: 1, folgen: [{ nr: 2, titel: 'Owl Night', auch: 'Owl Night' }] },
+  ])
   const luecke = { ...LEER, cartoons: [{ id: -5, streams: netflix('80000900'), staffeln: [{ nr: 2, folgen: null }, { nr: 1, folgen: 2 }, { nr: 3, folgen: 4 }] }] }
-  gleich('fehlt eine Folgenzahl, zählt dahinter niemand weiter', unsereStaffelnZu(abzug('80000900', [], []), luecke).map((u) => [u.nr, u.anzahl, u.folgen.map((f) => f.nr)]), [[1, 2, [1, 2]], [2, null, []], [3, 4, []]])
-  gleich('Cartoon ohne Staffelliste: ein Eintrag', unsereStaffelnZu(abzug('80000900', [], []), { ...LEER, cartoons: [{ id: -5, episodes: 9, streams: netflix('80000900') }] }).map((u) => [u.nr, u.anzahl]), [[1, 9]])
+  gleich('fehlt eine Folgenzahl, zählt dahinter niemand weiter', unsereStaffelnZu(abzug('80000900', [], []), luecke), [
+    { titelId: -5, nr: 1, beginn: '0001', anzahl: 2, folgen: [{ nr: 1, titel: null }, { nr: 2, titel: null }] },
+    { titelId: -5, nr: 2, beginn: '0002', anzahl: null, folgen: [] },
+    { titelId: -5, nr: 3, beginn: '0003', anzahl: 4, folgen: [] },
+  ])
+  gleich('Cartoon ohne Staffelliste: ein Eintrag', unsereStaffelnZu(abzug('80000900', [], []), { ...LEER, cartoons: [{ id: -5, episodes: 9, streams: netflix('80000900') }] }), [{ titelId: -5, nr: 1, beginn: '0001', anzahl: 9, folgen: [] }])
+  const einzeln = (mehr: object, folgen: [number, string][] = []) => unsereStaffelnZu(abzug('80000900', [], []), { ...LEER, titles: [{ id: 900009, format: 'ONA', streams: netflix('80000900'), ...mehr }], folgenVon: () => folgen }).map((u) => [u.nr, u.beginn, u.anzahl])
+  gleich('Titel ohne Reihe: Staffel 1, Beginn aus Tag oder Jahr, Folgenzahl notfalls aus der Liste', [einzeln({ jpStart: '2020-04-01', jpYear: 2020, episodes: 5 }), einzeln({ jpYear: 2020 }, [[1, 'a'], [2, 'b']]), einzeln({})], [[[1, '2020-04-01', 5]], [[1, '2020', 2]], [[1, null, null]]])
+  gleich('zwei Titel ohne Nummer: keiner ist Staffel 1', unsereStaffelnZu(abzug('80000900', [], []), { ...LEER, titles: [900008, 900009].map((id) => ({ id, format: 'TV', streams: netflix('80000900') })) }).map((u) => u.nr), [null, null])
 }
 
 console.log('Ertrag und Liste')
@@ -201,7 +253,8 @@ console.log('Ertrag und Liste')
   const [schluessel, eintrag] = Object.entries(eintraege)[0]!
   gleich('ein Eintrag für beide Staffeln des Cartoons', [Object.keys(eintraege).length, schluessel, eintrag.titleId, eintrag.plattform, eintrag.folgen.length], [1, 'https://www.netflix.com/title/80227705#abzug--65740', -65740, 'netflix', 26])
   gleich('je Folge unsere Nummer und die Tonspuren', [eintrag.folgen.map((f) => f.unsere).sort((a, b) => a! - b!)[25], eintrag.folgen[0]!.sprachen], [26, DEUTSCH])
-  gleich('die Liste nennt beide', liste.zugeordnet.map((z) => [z.seasonId, z.staffel, z.folgen, z.ohneNummer, z.ohneBeleg]), [['2', 2, 13, 0, undefined], ['1', 1, 13, 0, undefined]])
+  const zeile = (s: number) => ({ reihe: '80227705', seasonId: String(s), ueberschrift: `Pettersson und Findus, Staffel ${s}`, serientitel: 'Pettersson und Findus', folgen: 13 })
+  gleich('die Liste nennt beide', liste.zugeordnet, [2, 1].map((s) => ({ ...zeile(s), titelId: -65740, staffel: s, zeichen: ['beschriftung'], ohneNummer: 0 })))
   const offen = werteAbzuegeAus({ 80227705: PETTERSSON(false) }, bestand)
   gleich('offen: kein Beleg, aber zwei Zeilen mit Grund', [Object.keys(offen.eintraege).length, offen.liste.offen.length, offen.liste.offen.every((o) => o.grund)], [0, 2, true])
 
@@ -213,15 +266,24 @@ console.log('Ertrag und Liste')
   }
   const folgenVon = (e: ReturnType<typeof ton>) => Object.values(e.eintraege).flatMap((x) => x.folgen.map((f) => f.unsere))
   gleich('Folgen ohne Nummer stehen nicht im Beleg, wo andere eine haben', folgenVon(ton(() => {})), [1, 2])
-  gleich('eine gesperrte und eine ungemessene Folge belegen nichts', folgenVon(ton((a) => { a.staffeln[0]!.folgen[0]!.vorhanden = 'nein'; a.staffeln[0]!.folgen[1]!.sprachen = null })), [null])
+  gleich('eine gesperrte und eine ungemessene Folge belegen nichts', ton((a) => { a.staffeln[0]!.folgen[0]!.vorhanden = 'nein'; a.staffeln[0]!.folgen[1]!.sprachen = null }).eintraege, { 'https://www.netflix.com/title/905#abzug-900001': { titleId: 900001, plattform: 'netflix', seite: null, asin: null, folgen: [{ unsere: null, sprachen: DEUTSCH }] } })
+  gleich('auch eine einzige Folge genügt', folgenVon(ton((a) => { for (const f of a.staffeln[0]!.folgen.slice(0, 3)) f.sprachen = null })), [null])
   const uneins = ton((a) => { a.staffeln[0]!.folgen[0]!.vorhanden = 'nein'; a.staffeln[0]!.folgen[1]!.sprachen = null; a.staffeln[0]!.folgen[2]!.sprachen = ['ja|Japanisch'] })
   gleich('uneinheitlicher Ton ohne Nummer: kein Beleg, die Liste sagt es', [folgenVon(uneins), uneins.liste.zugeordnet[0]!.ohneBeleg], [[], 'Tonspuren uneinheitlich und keine Folge mit unserer Nummer'])
   gleich('gar kein Ton', ton((a) => { for (const f of a.staffeln[0]!.folgen) f.sprachen = null }).liste.zugeordnet[0]!.ohneBeleg, 'kein Ton gemeldet')
 
+  const stumm = abzug('905', [], [staffel('1', null, ['Morgenrot', 'Mittagssonne'].map((t) => t))])
+  for (const f of stumm.staffeln[0]!.folgen) f.sprachen = null
+  const zwei = werteAbzuegeAus({ 905: stumm, 906: { ...stumm, reihe: '906', staffeln: [staffel('1', null, ['Morgenrot', 'Mittagssonne'])] }, 907: { ...stumm, reihe: '905', titelId: 900002 } }, { ...LEER, titles: [{ id: 900001, format: 'TV', episodes: 2, streams: [{ url: 'https://www.netflix.com/title/90500000' }] }, { id: 900002, format: 'TV', episodes: 2 }], folgenVon: () => [[1, 'Morgenrot'], [2, 'Mittagssonne']] })
+  gleich('„kein Ton“ steht nur an der Staffel, die keinen hat', zwei.liste.zugeordnet.map((z) => [z.reihe, z.titelId, z.ohneBeleg ?? '']), [['905', 900002, 'kein Ton gemeldet']])
+
+  const zeilen = abzugText({ 90: abzug('90', [], [staffel('1', null, ['a']), staffel('2', null, ['b'])]), 9: abzug('9', [], [staffel('1', null, ['c'])]) }).split('\n')
+  gleich('die Datei: nach Kennung geordnet, je Staffel eine Zeile', zeilen.map((z) => z.slice(0, 17)), ['{', ' "9":{"form":1,"r', '  {"seasonId":"1"', ' ]},', ' "90":{"form":1,"', '  {"seasonId":"1"', '  {"seasonId":"2"', ' ]}', '}', ''])
+
   const vorher = { 'https://www.netflix.com/title/80227705': { alt: 1 }, 'https://www.netflix.com/title/80227705#abzug-7': { alt: 2 }, 'https://www.netflix.com/title/5#0': { alt: 3 } }
   gleich('alte Einträge aus Abzügen gehen, Einträge aus Meldungen bleiben', ersetzeAbzugEintraege<unknown>(vorher, { neu: 1 }), { 'https://www.netflix.com/title/80227705': { alt: 1 }, 'https://www.netflix.com/title/5#0': { alt: 3 }, neu: 1 })
   const abgewiesen = verschiebeAbgewiesene(liste, {}, eintraege, (url) => `fremd: ${url}`)
-  gleich('vom Riegel abgewiesen: auf die offene Liste, mit Grund', [abgewiesen.zugeordnet.length, abgewiesen.offen.map((o) => o.grund)], [0, ['fremd: https://www.netflix.com/title/80227705', 'fremd: https://www.netflix.com/title/80227705']])
+  gleich('vom Riegel abgewiesen: auf die offene Liste, mit Grund', abgewiesen, { zugeordnet: [], offen: [2, 1].map((s) => ({ ...zeile(s), grund: 'fremd: https://www.netflix.com/title/80227705' })) })
   gleich('nichts abgewiesen: nichts verschoben', verschiebeAbgewiesene(liste, eintraege, eintraege, () => ''), liste)
 
   gleich('Liste vollständig', listenMaengel({ 80227705: PETTERSSON() }, liste), [])

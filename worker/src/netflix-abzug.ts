@@ -19,20 +19,10 @@ import { berlinTag, holeListenbauAm } from './pruefung-unveraendert.ts'
 import { leereDaten } from './titelzeile-format.ts'
 import { aendereTitelzeile } from './titelzeile-zeile.ts'
 import { ABZUG_PLATTFORM, ABZUG_VORSATZ, reiheAus } from './netflix-abzug-schluessel.ts'
-import { abzugMangel, gleicherAbzug, mischeAbzug, ohneBeiwerk, type NetflixAbzug } from '../../shared/netflix-abzug.ts'
+import { abzugMangel, gleicherAbzug, mischeAbzug, passendGemacht, type NetflixAbzug } from '../../shared/netflix-abzug.ts'
 
-/** D1 nimmt höchstens 2.000.000 Byte je Wert; darüber gehen Beschreibung und übrige Felder, nie Folgen oder Ton. */
-export const ABZUG_HOECHSTENS = 1_900_000
 /** So viele Titel je Antwort: ein großer Abzug hat bis zu 1,9 MB, der Worker 128 MB Speicher. */
 export const ABZUG_SEITE = 10
-
-/** Passt in eine D1-Zeile: ganz, sonst ohne Beschreibung und übrige Felder, mit Vermerk. */
-export function passendGemacht(a: NetflixAbzug, hoechstens = ABZUG_HOECHSTENS): NetflixAbzug {
-  const bytes = new TextEncoder().encode(JSON.stringify(a)).length
-  if (bytes <= hoechstens) return a
-  console.warn(`Netflix-Abzug ${a.reihe}: ${bytes} Byte, ohne Beschreibung und übrige Felder abgelegt`)
-  return { ...ohneBeiwerk(a), gekuerzt: true }
-}
 
 /** Gleicher Inhalt: den Zeitpunkt nur nachziehen, wo ein Leser ihn sieht (neuer Tag, oder älter als der Listenbau), wie `titelzeile-auffrischen.ts`. */
 async function nochFrisch(env: Env, am: string | undefined, jetzt: string): Promise<boolean> {

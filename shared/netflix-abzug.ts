@@ -100,13 +100,13 @@ export function mischeAbzug(alt: NetflixAbzug | undefined, neu: NetflixAbzug, am
   const vorher = new Map((alt?.staffeln ?? []).map((s) => [s.seasonId, s]))
   const staffeln = neu.staffeln.map((s) => mischeStaffel(vorher.get(s.seasonId), s, am))
   const genannt = new Set(staffeln.map((s) => s.seasonId))
-  const menue = neu.menue.length || !alt ? { menue: neu.menue, menueLaenge: neu.menueLaenge } : { menue: alt.menue, menueLaenge: alt.menueLaenge }
+  /* Ohne gelesenes Menü gilt das frühere weiter. */
+  const menue = alt && !neu.menue.length ? { menue: alt.menue, menueLaenge: alt.menueLaenge } : {}
   return {
     ...neu,
     ...menue,
     serientitel: neu.serientitel ?? alt?.serientitel ?? null,
     titelId: neu.titelId ?? alt?.titelId ?? null,
-    staffel: null,
     staffeln: [...staffeln, ...(alt?.staffeln ?? []).filter((s) => !genannt.has(s.seasonId))],
     am,
   }
@@ -114,7 +114,7 @@ export function mischeAbzug(alt: NetflixAbzug | undefined, neu: NetflixAbzug, am
 
 /** Gleicher Inhalt: alles bis auf die Zeitpunkte und die Erweiterungsversion. */
 export function gleicherAbzug(a: NetflixAbzug, b: NetflixAbzug): boolean {
-  const inhalt = (x: NetflixAbzug) => JSON.stringify({ ...x, am: 0, version: 0, staffeln: x.staffeln.map((s) => ({ ...s, am: 0 })) })
+  const inhalt = (x: NetflixAbzug) => JSON.stringify(x, (feld, wert) => (feld === 'am' || feld === 'version' ? undefined : (wert as unknown)))
   return inhalt(a) === inhalt(b)
 }
 
@@ -123,10 +123,10 @@ export function abzugVollstaendig(a: NetflixAbzug): boolean {
   const mitTon = (f: AbzugFolge) => f.vorhanden === 'nein' || (Array.isArray(f.sprachen) && f.ton !== null)
   if (!a.staffeln.every((s) => s.folgen.every(mitTon))) return false
   if (!a.menueLaenge) return true
-  if (a.menue.length !== a.menueLaenge || a.staffeln.length !== a.menueLaenge) return false
-  const ohneZahl = a.menue.some((e) => e.folgen === null)
-  const laut = a.menue.reduce((n, e) => n + (e.folgen ?? 0), 0)
-  return ohneZahl || laut <= a.staffeln.reduce((n, s) => n + s.folgen.length, 0)
+  /* Mehr Staffeln als Menüeinträge: Netflix hat eine Staffel neu angelegt, die alte steht noch im Abzug. */
+  if (a.menue.length !== a.menueLaenge || a.staffeln.length < a.menueLaenge) return false
+  const geladen = a.staffeln.flatMap((s) => s.folgen).length
+  return a.menue.some((e) => e.folgen === null) || a.menue.reduce((n, e) => n + e.folgen!, 0) <= geladen
 }
 
 /** Der Abzug ohne Beschreibung, Laufzeit und übrige Felder: was der Zuordner braucht und ins Repo darf. */
@@ -136,4 +136,15 @@ export function ohneBeiwerk(a: NetflixAbzug): NetflixAbzug {
     folgen: s.folgen.map(({ id, nr, titel, vorhanden, sprachen, ton }) => ({ id, nr, titel, ...(vorhanden === 'nein' ? { vorhanden } : {}), sprachen, ton })),
   }))
   return { ...a, staffeln }
+}
+
+/** D1 nimmt höchstens 2.000.000 Byte je Wert; darüber gehen Beschreibung und übrige Felder, nie Folgen oder Ton. */
+const HOECHSTENS = 1_900_000
+
+/** Passt in eine D1-Zeile: ganz, sonst ohne Beschreibung und übrige Felder, mit Vermerk. */
+export function passendGemacht(a: NetflixAbzug, hoechstens = HOECHSTENS): NetflixAbzug {
+  const bytes = new TextEncoder().encode(JSON.stringify(a)).length
+  if (bytes <= hoechstens) return a
+  console.warn(`Netflix-Abzug ${a.reihe}: ${bytes} Byte, ohne Beschreibung und übrige Felder abgelegt`)
+  return { ...ohneBeiwerk(a), gekuerzt: true }
 }

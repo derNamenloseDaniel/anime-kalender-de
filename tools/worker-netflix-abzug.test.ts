@@ -19,8 +19,9 @@ const gleich = (was: string, ist: unknown, soll: unknown) => {
   if (i !== s) fehler++
   console.log(i === s ? `  ok   ${was}` : `  FEHL ${was}: ${i} statt ${s}`)
 }
+const warnungen: string[] = []
 console.error = () => {}
-console.warn = () => {}
+console.warn = (...a: unknown[]) => void warnungen.push(a.join(' '))
 
 const URL_ = 'https://www.netflix.com/title/80227705'
 type Folge = { id: string; nr: number; titel: string | null; sprachen: string[] | null; ton: string | null; vorhanden?: string; text?: string; felder?: unknown }
@@ -44,12 +45,13 @@ const abzug = (mehr: Partial<Abzug> = {}): Abzug => ({
 
 function welt() {
   const db = neueDatenbank()
-  const h = { geschrieben: 0 }
+  const h: { geschrieben: number; vorUpdate?: () => void } = { geschrieben: 0 }
   const env = umgebung(db, h, 'disneyplus,netflix')
   const zaehle = () => zahl(db, 'SELECT COALESCE(SUM(version), 0) AS n FROM titel_zeile')
   return {
     db,
     env,
+    h,
     /** Antwort, Status und wie viele Titelzeilen die Anfrage geschrieben hat (`version` zählt jede Änderung). */
     sende: async (body: unknown) => {
       const vorher = zaehle()
@@ -100,6 +102,9 @@ console.log('Gleicher Inhalt an einem anderen Tag oder vor dem Listenbau: nur de
   gleich('älter als der Listenbau: noch einmal', (await w.schicke(abzug())).unveraendert, undefined)
   stand.erzeugtAm = '2020-01-02T00:00:00.000Z'
   gleich('jünger: unverändert', (await w.schicke(abzug())).unveraendert, true)
+  stand.erzeugtAm = (await w.abzuege()).abzuege[0]!.am!
+  gleich('genau so alt: unverändert', (await w.schicke(abzug())).unveraendert, true)
+  stand.erzeugtAm = '2020-01-02T00:00:00.000Z'
 }
 
 console.log('Eine kürzere Ladung nimmt nichts weg')
@@ -121,14 +126,36 @@ console.log('Was kein Abzug ist, bekommt 400 mit Grund')
   const grund = async (a: unknown, url?: string) => { const r = await w.schicke(a, url); return [r.status, r.error] }
   gleich('fremde Adresse', await grund(abzug(), 'https://www.netflix.com/browse'), [400, 'abzug braucht plattform netflix und eine Titeladresse'])
   gleich('anderer Anbieter', (await w.sende({ plattform: 'disneyplus', url: URL_, abzug: abzug() })).status, 400)
-  gleich('kein Objekt', await grund(null), [400, 'abzug ist kein Objekt'])
+  gleich('kein Objekt', [await grund(null), await grund([abzug()]), await grund('x')], Array(3).fill([400, 'abzug ist kein Objekt']))
   gleich('andere Form', await grund(abzug({ form: 2 })), [400, 'abzug.form muss 1 sein'])
   gleich('Menü ohne Position', await grund(abzug({ menue: [{ text: 'Staffel 1' }] })), [400, 'abzug.menue fehlt oder ist unlesbar'])
   gleich('keine Staffel', await grund(abzug({ staffeln: [] })), [400, 'abzug ohne Staffeln'])
-  gleich('Staffel ohne Folgen', await grund(abzug({ staffeln: [{ seasonId: '1', ueberschrift: null, folgen: [] }] })), [400, 'abzug.staffeln braucht je Eintrag seasonId und folgen'])
+  const kaputt = [null, { seasonId: '1', folgen: [] }, { seasonId: 1, folgen: folgen(1, 1) }, { seasonId: '1' }, { seasonId: '1', folgen: { length: 1 } }]
+  for (const s of kaputt) gleich(`Staffel ${JSON.stringify(s)?.slice(0, 40)}`, await grund(abzug({ staffeln: [s as never] })), [400, 'abzug.staffeln braucht je Eintrag seasonId und folgen'])
   gleich('seasonId doppelt', await grund(abzug({ staffeln: [abzug().staffeln[0]!, abzug().staffeln[0]!] })), [400, 'abzug nennt seasonId 701 doppelt'])
   gleich('Folge ohne Kennung', await grund(abzug({ staffeln: [{ seasonId: '1', ueberschrift: null, folgen: [{ ...folgen(1, 1)[0]!, id: '' }] }] })), [400, 'abzug: Folge ohne Kennung in seasonId 1'])
   gleich('nichts davon ist gespeichert', zahl(w.db, 'SELECT COUNT(*) AS n FROM titel_zeile'), 0)
+}
+
+console.log('Zusammenstoß und Nachricht an die Anzeige')
+{
+  const w = welt()
+  await w.schicke(abzug())
+  const anders = abzug({ menue: [{ pos: 1, text: 'Staffel 1', folgen: 13 }, { pos: 2, text: 'Staffel 2', folgen: 13 }] })
+  w.h.vorUpdate = () => void w.db.exec('UPDATE titel_zeile SET version = version + 1')
+  gleich('immer jemand dazwischen: 503, bitte wiederholen', await w.schicke(anders), { status: 503, error: 'Titelzeile gerade belegt, bitte wiederholen' })
+  w.h.vorUpdate = undefined
+  const gesendet: unknown[] = []
+  const wartet: Promise<unknown>[] = []
+  const kanal = { idFromName: () => 'status', get: () => ({ fetch: async (_: string, r: { body: string }) => void gesendet.push(JSON.parse(r.body)) }) }
+  const sql: string[] = []
+  const db = (w.env as { DB: { prepare: (s: string) => unknown } }).DB
+  const env = { ...(w.env as object), EREIGNISSE: kanal, DB: { ...db, prepare: (s: string) => (sql.push(s), db.prepare(s)) } } as never
+  const ctx = { waitUntil: (p: Promise<unknown>) => void wartet.push(p) } as never
+  const r = await handlePruefung(post({ plattform: 'netflix', url: URL_, abzug: anders }), env, ctx)
+  await Promise.all(wartet)
+  gleich('nur das Menü ist neu: geschrieben, die Anzeige erfährt es', [(await r.json()) as object, gesendet.map((g) => ({ ...(g as object), zeit: 0 }))], [{ ok: true, abzug: '80227705' }, [{ typ: 'pruefung', plattform: 'netflix', zeit: 0 }]])
+  gleich('ohne eine Abfrage auf `pruefung`', sql.filter((s) => /FROM pruefung/.test(s)), [])
 }
 
 console.log('Seitenweise und ab einem Zeitpunkt')
@@ -148,8 +175,12 @@ console.log('Zu groß für eine D1-Zeile: ohne Beschreibung und Felder, mit Verm
   const w = welt()
   const gross = abzug()
   for (const s of gross.staffeln) for (const f of s.folgen) f.text = 'ü'.repeat(40_000)
+  gross.staffeln[1]!.folgen[2]!.vorhanden = 'nein'
+  warnungen.length = 0
   gleich('angenommen', (await w.schicke(gross)).ok, true)
+  gleich('im Protokoll', warnungen.filter((x) => /^Netflix-Abzug 80227705: \d{7} Byte/.test(x)).length, 1)
   const [a] = (await w.abzuege()).abzuege
+  gleich('gesperrte Folgen bleiben gesperrt', a!.staffeln[1]!.folgen.map((f) => f.vorhanden ?? '-').join(''), '--nein----------')
   gleich('alle Folgen mit Titel und Ton, gekürzt vermerkt', [a!.gekuerzt, a!.staffeln.map((s) => s.folgen.length), a!.staffeln[0]!.folgen[0]], [true, [13, 13], { id: '900100', nr: 1, titel: 'S1 Folge 1', sprachen: ['de|Deutsch'], ton: 'gemessen' }])
 }
 
@@ -190,7 +221,9 @@ console.log('Prüfliste: gedeckt, sobald der Abzug samt Ton vollständig ist')
   gleich('eine gesperrte Folge ohne Ton: gedeckt', await offen(aendere((a) => { Object.assign(a.staffeln[1]!.folgen[6]!, { sprachen: null, ton: null, vorhanden: 'nein' }) })), 0)
   gleich('eine Staffel fehlt: bleibt', await offen(aendere((a) => { a.staffeln.pop() })), 1)
   gleich('Folgen fehlen: bleibt', await offen(aendere((a) => { a.staffeln[0]!.folgen.pop() })), 1)
-  gleich('Menü nicht ganz gelesen: bleibt', await offen(aendere((a) => { a.menueLaenge = 3 })), 1)
+  gleich('Menü nicht ganz gelesen: bleibt', await offen(aendere((a) => { a.menue.pop() })), 1)
+  gleich('eine Staffel fehlt, das Menü nennt keine Zahlen: bleibt', await offen(aendere((a) => { for (const e of a.menue as { folgen: null }[]) e.folgen = null; a.staffeln.pop() })), 1)
+  gleich('eine alte Staffel mehr als im Menü: gedeckt', await offen(aendere((a) => { a.staffeln.push({ seasonId: '700', ueberschrift: null, folgen: folgen(7, 1) }) })), 0)
   gleich('Menüeintrag ohne Folgenzahl: die geladenen Folgen zählen', await offen(aendere((a) => { (a.menue[0] as { folgen: null }).folgen = null })), 0)
   gleich('ohne Menü: eine Staffel genügt', await offen(aendere((a) => { a.menue = []; a.menueLaenge = 0; a.staffeln.pop() })), 0)
   gleich('Wiedervorlage nach dem Abzug: bleibt', await offen(abzug(), { seit: '2999-01-01' }), 1)

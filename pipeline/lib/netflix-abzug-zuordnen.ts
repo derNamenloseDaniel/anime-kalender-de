@@ -63,18 +63,18 @@ const SPIELRAUM = 3
 
 /** Nummer und Teil aus „Pettersson und Findus, Staffel 1“, „Staffel 2: Teil 1“, „Staffel 5 Part 2“, „St. 3“. */
 export function leseBeschriftung(text: string | null | undefined): { nr: number | null; teil: number | null } {
-  const rein = String(text ?? '').replace(/\(\s?\d+\s?(?:Folgen?|Episoden?|Episodes?)\s?\)/gi, ' ')
   const zahlen = (wort: string) => {
-    const treffer = [...rein.matchAll(new RegExp(`(?<!\\p{L})(?:${wort})\\.?\\s?(\\d{1,3})(?!\\d)(\\s?[-–]\\s?\\d)?`, 'giu'))]
+    const treffer = [...(text ?? '').matchAll(new RegExp(`(?<!\\p{L})(?:${wort})\\.?\\s?(\\d{1,3})(?!\\d)(\\s?[-–]\\s?\\d)?`, 'giu'))]
     /* „PHASE 2–3“ nennt keine einzelne Staffel. */
-    const nummern = new Set(treffer.map((t) => (t[2] ? NaN : Number(t[1]))))
-    return nummern.size === 1 && !Number.isNaN([...nummern][0]) ? [...nummern][0]! : null
+    const nummern = new Set(treffer.map((t) => (t[2] ? null : Number(t[1]))))
+    return nummern.size === 1 ? [...nummern][0]! : null
   }
   const staffel = zahlen('staffel|season|saison|st|kapitel|buch|book|volume|vol|phase')
   const teil = zahlen('teil|part|t')
   return staffel === null ? { nr: teil, teil: null } : { nr: staffel, teil }
 }
 
+/** Der Wortlaut ohne „(13 Folgen)“, damit Überschrift und Menüeintrag gleich sind. */
 const beschriftungKern = (t: string): string => folgentitelKern(t.replace(/\(\s?\d+\s?(?:Folgen?|Episoden?|Episodes?)\s?\)/gi, ' '))
 
 type Menue = { pos: number; text: string; folgen: number | null; nr: number | null; teil: number | null }
@@ -82,9 +82,8 @@ type Menue = { pos: number; text: string; folgen: number | null; nr: number | nu
 /** Das Menü; ohne Menü und mit genau einer Staffel steht deren Überschrift für den einen Eintrag. */
 function menueVon(a: NetflixAbzug): Menue[] {
   if (a.menue.length) return a.menue.map((e) => ({ ...e, ...leseBeschriftung(e.text) }))
-  const [s, zweite] = a.staffeln
-  if (!s || zweite || !s.ueberschrift) return []
-  return [{ pos: 1, text: s.ueberschrift, folgen: s.folgen.length, ...leseBeschriftung(s.ueberschrift) }]
+  const einzige = a.staffeln.length === 1 ? a.staffeln[0] : undefined
+  return einzige?.ueberschrift ? [{ pos: 1, text: einzige.ueberschrift, folgen: einzige.folgen.length, ...leseBeschriftung(einzige.ueberschrift) }] : []
 }
 
 /**
@@ -143,35 +142,34 @@ function zeichenFolgentitel(s: AbzugStaffel, index: TitelIndex): TitelZeichen {
 const name = (z: UnsereStaffel): string => `${z.titelId}${z.nr === null ? '' : ` Staffel ${z.nr}`}`
 
 /** Zählt Netflix so wie wir? Jede Staffelnummer des Menüs, die wir führen könnten, trägt bei uns genau dieselbe Folgenzahl. */
-function zaehltWieWir(menue: Menue[], jeNr: Map<number, UnsereStaffel>, unsere: readonly UnsereStaffel[]): boolean {
+function zaehltWieWir(menue: Menue[], jeNr: Map<number | null, UnsereStaffel>, unsere: readonly UnsereStaffel[]): boolean {
   const summen = new Map<number, number>()
   for (const e of menue) {
     if (e.nr === null) continue
     if (e.folgen === null) return false
     summen.set(e.nr, (summen.get(e.nr) ?? 0) + e.folgen)
   }
-  const hoechste = Math.max(0, ...unsere.map((u) => u.nr ?? 0))
-  return summen.size > 0 && [...summen].every(([nr, n]) => nr > hoechste || jeNr.get(nr)?.anzahl === n)
+  return [...summen].every(([nr, n]) => jeNr.get(nr)?.anzahl === n || unsere.every((u) => u.nr === null || u.nr < nr))
 }
 
 /** Unsere Staffeln nach Nummer. Eine doppelte Nummer (Devil May Cry: zwei Serien mit Staffel 2) steht nicht darin, macht die Zählung also ungleich. */
-function nachNummer(unsere: readonly UnsereStaffel[]): Map<number, UnsereStaffel> {
+function nachNummer(unsere: readonly UnsereStaffel[]): Map<number | null, UnsereStaffel> {
   const nummern = unsere.map((u) => u.nr)
-  return new Map(unsere.flatMap((u) => (u.nr === null || nummern.filter((n) => n === u.nr).length > 1 ? [] : [[u.nr, u] as const])))
+  return new Map(unsere.flatMap((u) => (nummern.filter((n) => n === u.nr).length > 1 ? [] : [[u.nr, u] as const])))
 }
 
 /** Unsere Serien in der Reihenfolge der Erstausstrahlung; leer, wenn sie nicht eindeutig ist. */
 function nachBeginn(unsere: readonly UnsereStaffel[]): UnsereStaffel[] {
   const serien = unsere.filter((u) => !u.beiwerk)
   if (serien.some((u) => u.beginn === null) || new Set(serien.map((u) => u.beginn)).size !== serien.length) return []
-  return serien.sort((a, b) => (a.beginn! < b.beginn! ? -1 : 1))
+  return serien.sort((a, b) => a.beginn!.localeCompare(b.beginn!))
 }
 
 interface Welt {
   a: NetflixAbzug
   unsere: readonly UnsereStaffel[]
   menue: Menue[]
-  jeNr: Map<number, UnsereStaffel>
+  jeNr: Map<number | null, UnsereStaffel>
   jePosition: UnsereStaffel[]
   /** Beschriftungen zählen nur, wenn Netflix' Zählung die unsere ist. */
   gleicheZaehlung: boolean
@@ -207,7 +205,7 @@ function zeichenEinzige({ a, unsere, index }: Welt): UnsereStaffel | null {
   const { anzahl } = unsere[0]!
   const folgen = Math.max(laut, geladen)
   const titelTrifft = [...index.abzug.keys()].some((k) => index.unsere.has(k))
-  return anzahl === folgen || (titelTrifft && (anzahl === null || folgen <= anzahl)) ? unsere[0]! : null
+  return (titelTrifft ? anzahl === null || folgen <= anzahl : folgen === anzahl) ? unsere[0]! : null
 }
 
 type Wahl = { ziel: UnsereStaffel; zeichen: Zeichen[]; eintrag: Menue | null } | { grund: string }
@@ -249,10 +247,10 @@ type Teil = { s: AbzugStaffel; eintrag: Menue | null }
 
 /** Die Folgen aller Teile einer Staffel in Reihenfolge: erst der Teil, dann die Position im Menü, dann Netflix' Folgennummer. */
 function hintereinander(teile: Teil[]): AbzugFolge[] {
-  const rang = (t: Teil) => [t.eintrag?.teil ?? 0, t.eintrag?.pos ?? 0] as const
+  const abstand = (a: number | null | undefined, b: number | null | undefined) => (a ?? 0) - (b ?? 0)
   return [...teile]
-    .sort((a, b) => rang(a)[0] - rang(b)[0] || rang(a)[1] - rang(b)[1])
-    .flatMap((t) => [...t.s.folgen].sort((a, b) => (a.nr ?? Infinity) - (b.nr ?? Infinity)))
+    .sort((a, b) => abstand(a.eintrag?.teil, b.eintrag?.teil) || abstand(a.eintrag?.pos, b.eintrag?.pos))
+    .flatMap((t) => [...t.s.folgen].sort((a, b) => abstand(a.nr, b.nr)))
 }
 
 /**
@@ -265,10 +263,10 @@ export function ordneFolgen(folgen: readonly AbzugFolge[], ziel: UnsereStaffel):
   const hier = eindeutig(folgen.flatMap((f) => kerneVonNetflix(f.titel).map((k): [string, AbzugFolge] => [k, f])))
   const direkt = folgen.map((f) => [...new Set(kerneVonNetflix(f.titel).flatMap((k) => (hier.get(k) === f ? (jeKern.get(k)?.nr ?? []) : [])))])
   const treffer = direkt.flat()
-  const andereReihenfolge = treffer.some((n, i) => i > 0 && n <= treffer[i - 1]!)
+  const andereReihenfolge = treffer.slice(1).some((n, i) => n <= treffer[i]!)
   if (andereReihenfolge || direkt.some((d) => d.length > 1)) return folgen.map((f, i) => ({ id: f.id, unsere: direkt[i]! }))
   /* Beide Listen tragen für einen Titeltreffer denselben Text; so findet `wandleUm` auch die Treffer über den zweiten Namen. */
-  const roh = Object.fromEntries(folgen.map((_, i) => [i + 1, { t: direkt[i]!.length ? `treffer ${direkt[i]![0]}` : null } as RohFolge]))
+  const roh = Object.fromEntries(folgen.map((_, i) => [i, { t: direkt[i]!.length ? `treffer ${direkt[i]![0]}` : null } as RohFolge]))
   const paare = wandleUm(roh, ziel.folgen.map((f) => [f.nr, treffer.includes(f.nr) ? `treffer ${f.nr}` : '']))
   return folgen.map((f, i) => ({ id: f.id, unsere: [paare[i]!.unsere].filter((n) => n !== null) }))
 }

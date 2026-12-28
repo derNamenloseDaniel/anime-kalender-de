@@ -8,13 +8,11 @@
  *
  * Aufruf: `npm run data:netflix-abzug`
  */
-import { existsSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { ohneBeiwerk, type NetflixAbzug } from '../shared/netflix-abzug.ts'
 import { abzugText, ersetzeAbzugEintraege, verschiebeAbgewiesene, werteAbzuegeAus, type AbzugDatei } from './lib/netflix-abzug-ertrag.ts'
 import type { AbzugBestand, BestandTitel } from './lib/netflix-abzug-bestand.ts'
 import type { Zugeordnet } from './lib/rohfolgen-abschluss.ts'
-import { log, readJson, ROOT, warn, writeJson, writeText } from './lib/util.ts'
+import { log, readJson, warn, writeJson, writeText } from './lib/util.ts'
 import { trenneFremdImBestand } from './lib/zuordnung-riegel.ts'
 
 const WORKER = process.env.LAUF_WORKER ?? 'https://newsletter.animekalender.workers.dev'
@@ -71,11 +69,11 @@ function ordneZu(abzuege: AbzugDatei): void {
 async function main(): Promise<void> {
   if (!TOKEN) return warn('LAUF_TOKEN fehlt — Netflix-Abzüge nicht geholt.')
   const abzuege = readJson<AbzugDatei>(ABZUG_DATEI, {})
-  const seit = Object.values(abzuege).reduce((am, a) => ((a.am ?? '') > am ? a.am! : am), '')
+  const seit = Object.values(abzuege).map((a) => a.am ?? '').sort().at(-1) ?? ''
   const neue = await holeAbzuege(seit)
   for (const a of neue ?? []) abzuege[a.reihe] = ohneBeiwerk(a)
   if (!Object.keys(abzuege).length) return log('Netflix-Abzüge: keine')
-  if (neue?.length || !existsSync(resolve(ROOT, ABZUG_DATEI))) writeText(ABZUG_DATEI, abzugText(abzuege))
+  if (neue?.length) writeText(ABZUG_DATEI, abzugText(abzuege))
   ordneZu(abzuege)
 }
 

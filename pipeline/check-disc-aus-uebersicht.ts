@@ -34,6 +34,8 @@ const TITEL: Title[] = [
   titel(900006, 'Der letzte Angriff', { format: 'MOVIE' }),
   titel(900007, 'Zwillinge'),
   titel(900008, 'Zwillinge'),
+  titel(900009, 'Weite Reise', { titleEn: 'Weite Reise', jpYear: 2021 }),
+  titel(900010, 'Weite Reise', { titleEn: 'Weite Reise Season 2', jpYear: 2023, franchiseId: 900009 }),
 ]
 const zeile = (t: string, extra: Partial<DiscZeile> = {}): DiscZeile => ({ datum: '2027-01-29', titel: t, label: 'animoon-publishing', format: 'serie', medium: 'dvd blu-ray', edition: 'limited-edition', kauf: `${SHOP}ware`, ...extra })
 const UEBERSICHT = 'https://www.anime2you.de/news/9186157/disc-neuheiten-januar-2027/'
@@ -47,6 +49,7 @@ const FREMD = disc(900099, 'Ganz etwas anderes – Vol. 2', '2027-01-29')
 const lauf = (artikel: ZeilenArtikel[], vorhanden: Release[] = []) => discsAusUebersicht({ artikel, titel: TITEL, vorhanden: [FREMD, ...vorhanden, disc(900098, 'Noch etwas – Vol. 2', '2027-01-29')], heute: HEUTE })
 const kurz = (artikel: ZeilenArtikel[], vorhanden: Release[] = []): string => {
   const e = lauf(artikel, vorhanden)
+  if (e.offen.some((o) => /undefined/.test(o.grund!))) return 'Grund ohne Text'
   return [...e.releases.map((r) => `${r.name} ${r.schedule.firstEpisodeDate}`), ...e.offen.map((o) => o.grund!.split(':')[0])].join(' | ')
 }
 const NUKI2 = zeile('Nukiwelt – Vol. 2')
@@ -72,6 +75,7 @@ gleich('Übersicht: Band 2 neben vorhandenem Band 1, alle Felder', r, {
 })
 gleich('Tabelle: neuer Tag, nicht der alte', kurz([tabelle('2026-12-19', schub('Zieh dich an, Takane! – Vol. 3 (Limited Edition)', '2027-02-19', '2027-03-19'))]), 'Zieh dich an, Takane! – Vol. 3 2027-03-19')
 gleich('„(Staffel 2)“ trifft die Serie mit der Zahl im Namen, obwohl weitere so beginnen', lauf([tabelle('2026-11-06', schub('Fliegende Hexen (Staffel 2) – Vol. 3 (Limited Edition)', '2027-01-15', '2027-02-26'))]).releases.map((x) => [x.titleId, x.slug, x.name]), [[900004, 'auto-uebersicht-900004-vol3', 'Fliegende Hexen (Staffel 2) – Vol. 3']])
+gleich('zwei Staffeln mit demselben deutschen Namen: die Staffel steht im Namen des Termins', lauf([uebersicht(zeile('Weite Reise (Staffel 2) – Vol. 1'))]).releases.map((x) => [x.titleId, x.name]), [[900010, 'Weite Reise – Staffel 2 – Vol. 1']])
 gleich('Gesamtausgabe neben Vol. 1 am anderen Tag ist eine eigene Ausgabe', kurz([uebersicht(zeile('Nukiwelt', { edition: 'gesamtausgabe' }))], [disc(900001, 'Nukiwelt – Vol. 1', '2026-12-10')]), 'Nukiwelt 2027-01-29')
 gleich('Band 2 neben der Gesamtausgabe am anderen Tag auch', kurz([uebersicht(NUKI2)], [disc(900001, 'Nukiwelt', '2026-12-10', 'Gesamtausgabe')]), NEU2)
 gleich('Kein Link in der Zeile: Produktseite über EAN und ASIN der Ausgabe', discsAusUebersicht({ artikel: [uebersicht({ ...NUKI2, kauf: undefined })], titel: TITEL, vorhanden: [], heute: HEUTE, discIndex: { ausgaben: { 900001: [{ datum: '2027-01-29', kurz: 'Vol. 2/3', format: 'Blu-ray', url: 'https://x/article/77,a' }] }, artikel: { 77: { ean: '4000000000077', publisher: 'A', umfang: 'V' } }, asin: { 4000000000077: 'B000000077' } } }).releases.map((x) => x.buyUrl), ['https://www.amazon.de/dp/B000000077'])
@@ -124,6 +128,11 @@ gleich('gedeckt durch den jüngsten: die älteren melden nichts', kurz([ALT, ueb
 gleich('„&“ und „and“ sind dieselbe Ausgabe: der ältere Artikel zählt nicht', kurz([tabelle('2026-10-02', schub('Nuki & Welt – Vol. 2', '2026-12-11', '2027-01-15')), uebersicht(zeile('Nuki and Welt – Vol. 2'))], [disc(900098, 'Nuki and Welt – Vol. 2', '2027-01-29')]), '')
 gleich('„(Exklusiv)“ gehört nicht zum Namen', kurz([uebersicht(zeile('Nukiwelt – Vol. 2 (Exklusiv)'))]), NEU2)
 gleich('zwei Schreibweisen desselben Titels ergeben einen Termin', kurz([uebersicht(zeile('Fliegende Hexen 2 – Vol. 3'), zeile('Fliegende Hexen (Staffel 2) – Vol. 3'))]), 'Fliegende Hexen 2 – Vol. 3 2027-01-29')
+gleich('Vol. 3 der ersten und der zweiten Staffel sind zwei Ausgaben', kurz([uebersicht(zeile('Fliegende Hexen – Vol. 3'), zeile('Fliegende Hexen (Staffel 2) – Vol. 3'))]), 'Fliegende Hexen – Vol. 3 2027-01-29 | Fliegende Hexen (Staffel 2) – Vol. 3 2027-01-29')
+gleich('„Staffel 1“ und keine Angabe sind dieselbe Ausgabe: der ältere Artikel zählt nicht', lauf([tabelle('2026-10-02', schub('Nukiwelt – Vol. 2', '2026-12-11', '2027-01-15', { verlag: undefined })), uebersicht(zeile('Nukiwelt (Staffel 1) – Vol. 2'))], [disc(900001, 'Nukiwelt – Vol. 2', '2027-01-29')]).gezaehlt, { gelesen: 2, aeltererArtikel: 1, gedeckt: 1, neu: 0 })
+gleich('die zweite Schreibweise ist gezählt', lauf([uebersicht(zeile('Fliegende Hexen 2 – Vol. 3'), zeile('Fliegende Hexen (Staffel 2) – Vol. 3'))]).gezaehlt, { gelesen: 2, aeltererArtikel: 1, neu: 1 })
+gleich('gedeckt über den Titel, nicht den Namen: gezählt', lauf([uebersicht(NUKI2)], [disc(900001, 'Ganz anders benannt – Vol. 2', '2027-01-29')]).gezaehlt, { gelesen: 1, aeltererArtikel: 0, gedeckt: 1, neu: 0 })
+gleich('Grund im Wortlaut', lauf([uebersicht(zeile('Unbekanntes Werk'))]).offen[0]?.grund, 'ohneTitel: Kein Titel im Bestand mit genau diesem Namen')
 gleich('… an zwei Tagen desselben Artikels: keiner', kurz([uebersicht(zeile('Fliegende Hexen 2 – Vol. 3'), zeile('Fliegende Hexen (Staffel 2) – Vol. 3', { datum: '2027-02-05' }))]), 'mehrereTage | mehrereTage')
 gleich('… an zwei Tagen zweier Artikel: der jüngere', kurz([uebersicht(zeile('Fliegende Hexen (Staffel 2) – Vol. 3')), tabelle('2026-12-19', schub('Fliegende Hexen 2 – Vol. 3', '2027-01-15', '2027-02-05'))]), 'Fliegende Hexen (Staffel 2) – Vol. 3 2027-01-29')
 gleich('90 Tage nach dem Tag noch da, am 91. nicht mehr', [kurz([uebersicht({ ...NUKI2, datum: '2026-09-29' })]), kurz([uebersicht({ ...NUKI2, datum: '2026-09-28' })])], ['Nukiwelt – Vol. 2 2026-09-29', ''])
@@ -140,7 +149,7 @@ const v = (name: string, a: string, b: Release): string => vergleicheAusgabe({ n
 gleich('Vergleich nach Namen: andere Staffel, andere Box, leerer Name, Name in der Ausgabe', [v('X Welt', 'Staffel 2', disc(1, 'X Welt – Staffel 1', '2027-01-29')), v('X Welt', 'Box 2', disc(1, 'X Welt – Box 3', '2027-01-29')), v('Staffel 1', 'Staffel 1', disc(1, 'Vol. 1', '2027-01-29')), v('Drachen Movies – Vol. 2', 'Vol. 2', disc(1, 'Drachen: Rache', '2027-01-29', 'Filmbox Movies – Vol. 2'))], ['frei', 'frei', 'frei', 'gedeckt'])
 gleich('Vergleich: Staffel 1 und keine Angabe sind dieselbe', v('X Welt', 'Staffel 1 Vol. 2', disc(1, 'X Welt – Vol. 2', '2027-03-01')), 'andererTag')
 gleich('Vergleich: Box gegen Vol. an einem anderen Tag bleibt offen', v('X Welt', 'Vol. 4', disc(1, 'X Welt – Box 4', '2027-03-01')), 'ausgabeUnklar')
-gleich('Ausgabentext: Marken, Klammer der Tabelle, nichts', [ausgabeText({ titel: 'X', edition: 'gesamtausgabe fremd', medium: '4k-blu-ray' }), ausgabeText({ titel: 'X – Vol. 1 (Limited Edition mit Sammelschuber)' }), ausgabeText({ titel: 'X' })], ['Gesamtausgabe, 4K-Blu-ray', 'Limited Edition mit Sammelschuber', undefined])
+gleich('Ausgabentext: Marken, Klammer der Tabelle, nichts', [ausgabeText({ titel: 'X', edition: 'gesamtausgabe fremd', medium: '4k-blu-ray' }), ausgabeText({ titel: 'X – Vol. 1 (Limited Edition mit Sammelschuber)' }), ausgabeText({ titel: 'X' }), ausgabeText({ titel: 'X', edition: 'limited-edition steelbook sammelschuber' })], ['Gesamtausgabe, 4K-Blu-ray', 'Limited Edition mit Sammelschuber', undefined, 'Limited Edition, Steelbook, Sammelschuber'])
 gleich('Verlag zur Marke der Übersicht', ['ksm-anime', 'animoon-publishing', 'crunchyroll', 'pidax', ''].map(verlagAusMarke), ['KSM Anime', 'AniMoon Publishing', 'Crunchyroll', undefined, undefined])
 gleich('erste Produktseite: Umleitung übersprungen, der erste Shop gewinnt, ohne Link keine', [`<a href="https://partner.jpc.de/x"></a><a href="${SHOP}a?ref=1"></a><a href="${SHOP}b"></a>`, '<p>nichts</p>'].map(ersteProduktseite), [`${SHOP}a`, undefined])
 const suche = (name: string) => {

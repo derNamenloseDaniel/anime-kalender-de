@@ -42,7 +42,6 @@ export interface AusgabenZeile {
   titel: string
   tag: string
   url: string
-  am: string
   verlag?: string
   kauf?: string
   /** „serie“ oder „film“, nur in der Übersicht. */
@@ -75,7 +74,7 @@ function ausgabenZeilen(artikel: ZeilenArtikel[]): AusgabenZeile[] {
   return [...artikel]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .flatMap((a) => {
-      const kopf = { url: a.articleUrl, am: a.publishedAt }
+      const kopf = { url: a.articleUrl }
       const uebersicht = DISC_UEBERSICHT.test(a.articleUrl) ? (a.discZeilen ?? []) : []
       return [
         ...uebersicht.map((z): AusgabenZeile => ({ ...kopf, titel: z.titel, tag: z.datum, verlag: verlagAusMarke(z.label), kauf: z.kauf, format: z.format, edition: z.edition, medium: z.medium })),
@@ -87,7 +86,7 @@ function ausgabenZeilen(artikel: ZeilenArtikel[]): AusgabenZeile[] {
 /** Die Zeile in der Form, die `titelUndTeil` liest; „X (Staffel 2) – Vol. 3“ heißt dort „X – Staffel 2 – Vol. 3“, „(Exklusiv)“ ist nur eine Ausgabe. */
 function alsLesung(z: AusgabenZeile): GespeicherterVorschlag {
   const titel = z.titel.replace(/\s*\(Exklusiv\)$/i, '').replace(/\s*\((Staffel \d{1,2})\)/i, ' – $1').replace(/\s+/g, ' ').trim()
-  return { titel, zitat: titel, plattform: 'disc', datum: z.tag, folgen: null, artikel: '', quelle: z.url, veroeffentlicht: z.am } as GespeicherterVorschlag
+  return { titel, zitat: titel, plattform: 'disc' } as GespeicherterVorschlag
 }
 
 const SERIE = new Set(['TV', 'TV_SHORT', 'ONA'])
@@ -95,7 +94,6 @@ const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, ''
 
 /** „Strike Witches – Staffel 2“ ist die eine Serie, die genau „Strike Witches 2“ heißt; `discTitel` lässt sie offen, weil weitere Serien so beginnen. */
 function serieMitZahl(kopf: string, staffel: number | undefined, index: NamenIndex): Title | undefined {
-  if (!staffel || staffel < 2) return undefined
   const treffer = index.genau.get(glatt(`${kopf} ${staffel}`)) ?? []
   return treffer.length === 1 && SERIE.has(treffer[0]!.format ?? '') ? treffer[0] : undefined
 }
@@ -115,7 +113,7 @@ interface Zugeordnet {
 
 /** Titel und Ausgabe der Zeile, oder warum es keine gibt. */
 function zuordnen(z: AusgabenZeile, index: NamenIndex): Zugeordnet | Zeilengrund {
-  if (/[–-]\s*(?:sammel)?schuber\b/i.test(z.titel.replace(/\([^)]*\)/g, ''))) return 'keineDisc'
+  if (/[–-]\s*(?:sammel)?schuber\b(?![^(]*\))/i.test(z.titel)) return 'keineDisc'
   const v = alsLesung(z)
   const zeile = discZeile(v)
   const treffer = titelUndTeil(v, zeile, z.tag, index)

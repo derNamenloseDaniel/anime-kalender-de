@@ -8,6 +8,7 @@ import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen, schreibeDateienInMeta } fro
 import { vorladeSkript } from './tools/vite-vorladen.ts'
 import { kopfAnsichtBilder, kopfBilder } from './tools/vite-vorladen-bilder.ts'
 import { ansichtPakete, panelPakete, type Paket } from './tools/vite-vorladen-pakete.ts'
+import { kalenderPaket } from './tools/vite-buendel-schnitt.ts'
 import { iconKennungen } from './tools/icon-kennung.mjs'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -150,5 +151,6 @@ export default defineConfig({
     outDir: '../dist',
     emptyOutDir: true,
     minify: 'terser', // packt das Start-Bündel 4 KB kleiner als esbuild (28.12.2026)
+    rollupOptions: { output: { onlyExplicitManualChunks: true, manualChunks: kalenderPaket() } },
   },
 })

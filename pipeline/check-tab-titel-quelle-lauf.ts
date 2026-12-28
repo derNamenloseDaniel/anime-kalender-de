@@ -8,7 +8,7 @@ import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import { EMPTY_FILTERS } from '../web/src/lib/filters.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom } from '../tools/mini-dom.ts'
-import { GRUNDTITEL } from '../web/src/components/detail/titelwechsel.ts'
+import { GRUNDTITEL } from '../web/src/lib/tab-titel.ts'
 ignoriereCss()
 const { useStartdaten } = await import('../web/src/lib/start-daten.ts')
 const { schreiber } = await import('../web/src/lib/router.ts')

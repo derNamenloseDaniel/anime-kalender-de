@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T23:30:29.441Z",
+  "generatedAt": "2026-12-28T01:25:02.158Z",
   "titleCount": 2945,
   "belegtCount": 2663,
-  "releaseCount": 1191,
-  "eventCount": 5166,
+  "releaseCount": 1193,
+  "eventCount": 5168,
   "genres": [
     "Action",
     "Adventure",
@@ -238,7 +238,6 @@
     "Flimmerkistetv Amazon Channel",
     "Kika",
     "ZDF",
-    "ADN",
     "Amasia+ Amazon Channel",
     "Amazon (Blu-ray)",
     "Amazon (DVD)",
@@ -247,6 +246,7 @@
     "Lionsgate+ Amazon Channel",
     "Verleihshop (Leih-DVD)",
     "Videobuster (Leih-Disc)",
+    "ADN",
     "Amazon",
     "ARD Plus",
     "Behind The Tree",
@@ -306,7 +306,7 @@
     2008,
     2001
   ],
-  "patchnotesStand": "2026-12-27",
+  "patchnotesStand": "2026-12-28",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -319,27 +319,24 @@
   ],
   "quarantaene": [
     {
-      "titleId": 101922,
+      "titleId": 20958,
       "pruefung": "handbeleg-notizseite",
       "grund": "Handbeleg-Block an der Seite eines anderen Titels",
-      "releases": [
-        "demon-slayer-s1-steelbook",
-        "demon-slayer-s1-primevideo"
-      ]
+      "releases": []
     },
     {
-      "titleId": 166240,
+      "titleId": 97668,
       "pruefung": "handbeleg-notizseite",
       "grund": "Handbeleg-Block an der Seite eines anderen Titels",
       "releases": [
-        "demon-slayer-hashira-training-arc-primevideo"
+        "one-punch-man-s2-disneyplus"
       ]
     }
   ],
   "anbieterStand": {
     "Anime2You": {
       "gemeldet": 46,
-      "bestaetigt": 150,
+      "bestaetigt": 151,
       "widerlegt": 3
     },
     "Manime": {

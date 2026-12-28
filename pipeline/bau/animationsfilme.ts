@@ -91,7 +91,7 @@ function tonHinweis(t: Title, f: FilmRoh, nein: ReadonlySet<string>): void {
  * Die JustWatch-Angebote in der Form, die die Bezugswege-Runden lesen. `plattform`: nur Dienste mit eigener Plattform (sie stehen am Titel) oder
  * nur die übrigen (Kauf, Leihe, kleine Abos). Die lädt erst das offene Panel (`film-wege.ts`), sonst wüchse die Filmliste jedes Besuchs.
  */
-export function jwForm(filme: FilmRoh[], plattform: boolean): Record<string, unknown> {
+export function jwForm(filme: FilmRoh[], plattform = true): Record<string, unknown> {
   return Object.fromEntries(filme.map((f) => [String(f.id), {
     angebote: (f.jw ?? []).filter((a) => Boolean(plattformVon(a.anbieter)) === plattform).map((a) => ({ anbieter: a.anbieter, art: a.art, url: a.url, audio: a.de ? ['de'] : [] })),
   }]))
@@ -102,7 +102,7 @@ export function baueFilmTitel(roh: Record<string, FilmRoh>, anime: AnimeFilme, b
   const filme = Object.values(roh).filter((f) => !verworfenWeil(f, anime, heute))
   const titel = filme.map((f) => filmTitel(f, heute))
   const eigene = belege.filter((b) => b.anilistId < 0)
-  ergaenzeCartoonJwWege(titel, jwForm(filme, true))
+  ergaenzeCartoonJwWege(titel, jwForm(filme))
   wendeCartoonBelegeAn(titel, eigene, gesperrteStaffelseiten(belege))
   const nein = new Set(eigene.filter((b) => b.available === false || b.dub === false).map((b) => `${b.anilistId}|${b.platform}`))
   for (const [i, t] of titel.entries()) tonHinweis(t, filme[i]!, nein)

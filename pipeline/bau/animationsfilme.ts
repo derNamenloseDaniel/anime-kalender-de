@@ -6,7 +6,7 @@
 import { hinweisDeutsch, verworfenWeil } from '../lib/animationsfilm.ts'
 import { animeFilmIndex, type AnimeFilme } from '../lib/animationsfilm-zwilling.ts'
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
-import { plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
+import { plattformVon } from '../lib/cartoons.ts'
 import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
 import { gesperrteStaffelseiten } from '../lib/staffelseite-gesperrt.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
@@ -16,7 +16,7 @@ import { cartoonMitSynchroBeleg } from '../../shared/teilen.ts'
 import { istSuchadresse } from '../../shared/pillen-ziel.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { PlatformId, Release, StreamLink, Title } from '../../shared/types.ts'
-import { PHYSISCHE_SHOPS } from './11-2-2-wege-ohne-weg.ts'
+import { hinweisMitArten } from './film-arten.ts'
 import { wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { OUT } from './grundlagen.ts'
@@ -77,20 +77,11 @@ export function filmTitel(f: FilmRoh, heute: string): Title {
   }
 }
 
-/** JustWatch-Angebotsart als Buchstabe (`Title.dubHinweis.arten`); Kino ist kein Bezugsweg. */
-const ART: Record<string, string> = { FLATRATE: 'a', FREE: 'f', ADS: 'f', FAST: 'f', BUY: 'k', RENT: 'l' }
-
 /** „laut JustWatch“ am Titel, nie `dub` am Verweis. Disc-Händler zählen nicht; ein Handbeleg „dort nicht deutsch“ nimmt den Anbieter heraus. */
 function tonHinweis(t: Title, f: FilmRoh, nein: ReadonlySet<string>): void {
   if (originalDeutsch(f) || !hinweisDeutsch(f)) return
-  const passend = (f.jw ?? []).filter((a) => a.de && !PHYSISCHE_SHOPS.test(a.anbieter) && !nein.has(`${t.id}|${plattformVon(a.anbieter)}`))
-  const anbieter = tonAnbieterNamen([...new Set(passend.map((a) => a.anbieter))])
-  if (!anbieter.length) return
-  const arten = anbieter.map((name) => {
-    const da = new Set(passend.filter((a) => tonAnbieterNamen([a.anbieter])[0] === name).map((a) => ART[a.art]))
-    return [...'afkl'].filter((x) => da.has(x)).join('')
-  })
-  t.dubHinweis = { quelle: 'justwatch', anbieter, arten }
+  const hinweis = hinweisMitArten(f.jw ?? [], (a) => nein.has(`${t.id}|${plattformVon(a.anbieter)}`))
+  if (hinweis) t.dubHinweis = hinweis
 }
 
 /**

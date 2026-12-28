@@ -9,12 +9,23 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { chromium } from 'playwright'
 import { browserDa } from './browser-weiche.mjs'
-import { aenderungHaken, BELEGT_ANTEIL, DATEIEN_JE_ROUTE, erstladenMessen, FOLGETAG_ROUTEN, ROUTEN, ruheAbwarten, RUHE_NACH_DATEI_MS, RUHE_TAKT_MS } from './cls-erstladen.mjs'
+import { aenderungHaken, BELEGT_ANTEIL, DATEIEN_JE_ROUTE, dateienFuer, erstladenMessen, FOLGETAG_ROUTEN, ROUTEN, ruheAbwarten, RUHE_NACH_DATEI_MS, RUHE_TAKT_MS } from './cls-erstladen.mjs'
 
 // Jede Route hat ihre Liste, keine Liste ohne Route, keine leer
 assert.deepEqual(Object.keys(DATEIEN_JE_ROUTE).sort(), [...ROUTEN].sort())
 assert.ok(Object.values(DATEIEN_JE_ROUTE).every((d) => d.includes('events.json')))
-assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, r.dateien.at(-1)]), [['#/woche', 'events.json'], ['#/datenbank', 'DatenbankBereich.js'], ['#/saison', 'SaisonView.js']])
+assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, dateienFuer(r.route, '/gibt-es-nicht').at(-1)]), [['#/woche', 'events.json'], ['#/datenbank', 'DatenbankBereich.js'], ['#/saison', 'SaisonView.js']])
+// Mit geteilter Woche wartet die Messung auch auf deren Rest, und nur die der Woche
+{
+  const geteilt = mkdtempSync(path.join(tmpdir(), 'cls-woche-'))
+  try {
+    mkdirSync(path.join(geteilt, 'data'))
+    writeFileSync(path.join(geteilt, 'data/woche-rest.json'), '{}')
+    assert.deepEqual(['#/woche', '#/monat', '#/news'].map((r) => dateienFuer(r, geteilt).includes('woche-rest.json')), [true, false, false])
+  } finally {
+    rmSync(geteilt, { recursive: true, force: true })
+  }
+}
 assert.deepEqual([RUHE_NACH_DATEI_MS, BELEGT_ANTEIL, RUHE_TAKT_MS], [1000, 0.5, 250])
 // Jede Route wartet auf ihre letzten Daten und auf das Paket ihrer Ansicht (die Woche steckt im Startskript)
 assert.deepEqual(

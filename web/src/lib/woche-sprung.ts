@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from 'react'
+import { useState, useEffect, useMemo, useRef, type MutableRefObject } from 'react'
 import { nowHhMm } from '@shared/time.ts'
 import { type ReleaseEvent } from '@shared/types.ts'
 import { minutenTakt } from './minuten-takt.ts'
@@ -26,7 +26,7 @@ interface SprungEingabe {
   days: SprungTage[]
   today: string
   monday: string
-  /** Über heute stehen erst Plätze (`TagPlatz`): Der erste Sprung geschieht vor dem Zeichnen, statt weich an ihnen vorbeizurollen. */
+  /** Über heute stehen erst Plätze (`TagPlatz`): Der erste Sprung geschieht sofort, statt weich an ihnen vorbeizurollen. */
   sofort?: boolean
 }
 
@@ -112,35 +112,26 @@ function useSprungBeiAnkunft(
   landingRef: MutableRefObject<HTMLDivElement | null>,
   jumpedFor: MutableRefObject<string | undefined>,
 ): void {
-  /** Das Ziel, wenn der Sprung noch aussteht; danach gilt er als getan. */
-  const nimmZiel = (): HTMLElement | undefined => {
+  useEffect(() => {
     const showsToday = days.some((d) => d.date === today)
-    if (!showsToday) return undefined
+    if (!showsToday) return
     // Einmal je Ankunft. Wer innerhalb der Woche filtert, blättert oder eine
     // Karte öffnet, soll nicht wieder nach unten gerissen werden.
-    if (jumpedFor.current === monday || lesestelleFuehrt(days, jumpedFor, monday)) return undefined
+    if (jumpedFor.current === monday || lesestelleFuehrt(days, jumpedFor, monday)) return
     /* Rückkehr aus einem anderen Reiter: Die Woche steht schon, wo der Besucher sie verließ. */
     if (wocheStehtSchon()) {
       jumpedFor.current = monday
-      return undefined
+      return
     }
     // Auf jeder Breite: Die Poster-Woche steht überall untereinander. Ohne anstehende Karte zählt der Tageskopf.
     const el = landingRef.current ?? document.querySelector<HTMLElement>('[data-heute="1"]')
-    if (el) jumpedFor.current = monday
-    return el ?? undefined
-  }
-  useLayoutEffect(() => {
-    const el = sofort ? nimmZiel() : undefined
-    if (el) scrolleZu(sprungZiel(el), true)
-  })
-  useEffect(() => {
-    const el = nimmZiel()
     if (!el) return
+    jumpedFor.current = monday
 
     // Das Ziel kann bis zum Frame ersetzt worden sein (volle Daten setzen die Liste neu): dann das aktuelle nehmen.
     const jump = () => {
       const aktuell = el.isConnected === false ? (landingRef.current ?? document.querySelector<HTMLElement>('[data-heute="1"]')) : el
-      if (aktuell) scrolleZu(sprungZiel(aktuell))
+      if (aktuell) scrolleZu(sprungZiel(aktuell), sofort)
     }
 
     // Im Hintergrund geöffnet? Dann läuft die weiche Bewegung nicht, und der
@@ -159,7 +150,7 @@ function useSprungBeiAnkunft(
     // gezeichneten Woche mitten im Effekt (Handy, CPU 4×: 67–318 ms, ein Block mit dem React-Zeichnen). Der Frame rechnet
     // sie ohnehin; danach ist das Lesen billig. Der Sprung beginnt dadurch einen Frame später.
     window.requestAnimationFrame(() => window.setTimeout(jump, 0))
-  }, [days, monday, today, landingId, landingRef, jumpedFor])
+  }, [days, monday, today, sofort, landingId, landingRef, jumpedFor])
 }
 
 /*

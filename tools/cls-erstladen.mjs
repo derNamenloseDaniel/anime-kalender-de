@@ -5,7 +5,7 @@
  * Exit 1, wenn eine Route die Grenze reißt. Liefert je Route die Summe und die verschobenen Elemente.
  * Anlass: Datenbank, News und Saison sprangen am Desktop um 0,2 bis 0,3, weil der Fuß neben dem Platzhalter im Bild stand; `cls-wechsel` misst nur Woche <-> Monat.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium, devices } from 'playwright'
@@ -45,11 +45,14 @@ export const DATEIEN_JE_ROUTE = {
   '#/quellen': SEITEN_DATEIEN,
 }
 
+/** Den Rest der Woche gibt es nur, wenn sie nicht ganz in ihre Startdatei passt (`shared/wochen-teil.ts`); dann baut die Woche nach ihm noch einmal um. */
+export const dateienFuer = (route, dist) => (route === '#/woche' && existsSync(path.join(dist, 'data/woche-rest.json')) ? [...DATEIEN_JE_ROUTE[route], 'woche-rest.json'] : DATEIEN_JE_ROUTE[route])
+
 /**
  * Dieselbe Messung mit der Browser-Uhr am Tag nach dem Bau: Zwischen Mitternacht und dem nächsten Bau ist der Bestand von gestern. Bis 25.12.2026 fiel ein Fehler
  * dort nur auf, wenn die Kette zufällig in diesen Stunden lief (Läufe 51683857671 und 51682495216: Datenbank CLS 0,28). Es sind die drei Ansichten mit eigener Kopfdatei.
  */
-export const FOLGETAG_ROUTEN = ['#/woche', '#/datenbank', '#/saison'].map((route) => ({ route, dateien: DATEIEN_JE_ROUTE[route] }))
+export const FOLGETAG_ROUTEN = ['#/woche', '#/datenbank', '#/saison'].map((route) => ({ route }))
 /** Frist, in der die Dateien einer Route abgerufen sein müssen; sonst bricht die Messung ab, statt nichts zu messen. */
 export const NACHLADE_FRIST_MS = 30000
 /** Wartet auf die Antwort `da` (Versprechen) und wirft nach `frist` ms. */
@@ -138,7 +141,7 @@ export async function erstladenMessen({ dist, profil, routen = ROUTEN, uhr = nul
   try {
     const ergebnisse = []
     for (const eintrag of routen) {
-      const { route, dateien = DATEIEN_JE_ROUTE[route] } = typeof eintrag === 'string' ? { route: eintrag } : eintrag
+      const { route, dateien = dateienFuer(route, dist) } = typeof eintrag === 'string' ? { route: eintrag } : eintrag
       if (!dateien) throw new Error(`cls-erstladen: ${route} ohne Dateiliste (DATEIEN_JE_ROUTE)`)
       const ctx = await browser.newContext({ ...PROFILE[profil](), serviceWorkers: 'block' })
       await ctx.route(/^https?:\/\//, (r) => (`${new URL(r.request().url()).origin}/` === BASIS ? r.fallback() : r.abort()))

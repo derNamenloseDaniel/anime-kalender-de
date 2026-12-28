@@ -1,0 +1,272 @@
+/**
+ * Zusicherungen zur Anzeige der geteilten Woche (`web/src/lib/wochen-rest.ts`, `kalender/TagPlatz.tsx`), am echten Kalender auf dem Mini-DOM:
+ * 1. Heute steht sofort, der Rest lädt erst nach dem ersten Bild. Bis dahin zeigen die übrigen Tage ihre richtige Zahl und Plätze, nie „kein Termin“.
+ * 2. Scheitern der Rest und die vollen Dateien, bleibt das so, und die nächste Bedienung versucht es noch einmal.
+ * 3. Kommt der Rest, stehen alle Karten, und der sichtbare Tag bleibt, wo er war.
+ * 4. Mit Filter, ohne Fernsehen, mit Ecchi oder an einem Tag, den die Startdatei nicht ganz trägt, startet die Woche mit beiden Teilen; das Skript im Kopf holt sie dann beide.
+ * Den Schnitt prüft `check-wochen-teilen.ts`. Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-wochen-rest.ts`.
+ */
+import { registerHooks } from 'node:module'
+import vm from 'node:vm'
+import { act, createElement as h } from 'react'
+import { createRoot } from 'react-dom/client'
+import type { WochenErst } from '../shared/wochen-teil.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
+import { attrappeUhr, ignoriereCss, installiereMiniDom, MiniKnoten, zeitscheibeSofort } from '../tools/mini-dom.ts'
+import { vorladeSkript } from '../tools/vite-vorladen.ts'
+import { TAGE, wochenKulisse } from './lib/wochen-kulisse.ts'
+import { teileWoche } from './lib/wochen-teilen.ts'
+
+let verletzt = 0
+function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
+  if (ok) return void console.log(`  ✓ ${name}`)
+  verletzt++
+  console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
+}
+
+const HEUTE = TAGE[2]
+festeUhr(`${HEUTE}T12:00:00Z`)
+registerHooks({
+  load: (url, kontext, weiter) => {
+    const r = weiter(url, kontext)
+    return url.includes('/web/src/') && r.source ? { ...r, source: `import.meta.env ??= { BASE_URL: '/' };${r.source}` } : r
+  },
+})
+ignoriereCss()
+zeitscheibeSofort()
+
+const WOCHE = wochenKulisse(24)
+const { start, rest } = teileWoche(WOCHE, HEUTE)
+const erst: WochenErst = start.erst!
+const META = { generatedAt: `${HEUTE}T03:00:00Z`, genres: ['Action'], keywords: [], titleCount: 1, releaseCount: 1, eventCount: 1, attribution: [], platforms: [] }
+const DATEIEN: Record<string, unknown> = { 'meta.json': META, 'woche-start.json': start, 'woche-rest.json': rest }
+let kaputt = ['woche-rest.json']
+let gefragt: string[] = []
+const speicher = new Map<string, string>()
+const lager = { getItem: (k: string) => speicher.get(k) ?? null, setItem: (k: string, w: string) => void speicher.set(k, w), removeItem: (k: string) => void speicher.delete(k) }
+const ort = { hash: '#/woche', pathname: '/', search: '', href: 'http://x/', origin: 'http://x' }
+let bilder: (() => void)[] = []
+class Beobachter {
+  observe() {}
+  disconnect() {}
+}
+Object.assign(globalThis, {
+  localStorage: lager,
+  sessionStorage: lager,
+  location: ort,
+  history: { replaceState() {}, pushState() {}, state: null },
+  IntersectionObserver: Beobachter,
+  ResizeObserver: Beobachter,
+  MutationObserver: Beobachter,
+  requestAnimationFrame: (f: () => void) => bilder.push(f),
+  cancelAnimationFrame: (n: number) => void (bilder[n - 1] = () => {}),
+  fetch: async (adresse: string) => {
+    const name = String(adresse).split('/').pop()!.split('?')[0]!
+    gefragt.push(name)
+    const da = DATEIEN[name] !== undefined && !kaputt.includes(name)
+    return { ok: da, status: da ? 200 : 404, json: async () => structuredClone(DATEIEN[name]) }
+  },
+})
+const uhr = attrappeUhr()
+const hoerer = new Map<string, Set<() => void>>()
+const gerollt: { top: number; behavior: string }[] = []
+const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: lager, location: ort, setInterval: () => 0, clearInterval() {}, innerHeight: 800, innerWidth: 1200, scrollY: 900, scrollTo() {}, navigator: { userAgent: 'mini-dom' } } as never, () => ({}))
+Object.assign(window, {
+  addEventListener: (art: string, f: () => void) => void hoerer.set(art, (hoerer.get(art) ?? new Set()).add(f)),
+  removeEventListener: (art: string, f: () => void) => void hoerer.get(art)?.delete(f),
+  requestAnimationFrame: () => 0,
+  scrollBy: (o: { top: number; behavior: string }) => void gerollt.push(o),
+})
+/** Seitenaufbau: Ein Tag mit Plätzen ist 400 hoch, mit Karten 100 mehr; die Seite steht 900 weit unten. */
+const sektionen = () => dom.wurzel.finde((k) => k.tagName === 'SECTION' && k.hasAttribute('data-datum'))
+const hoehe = (s: MiniKnoten) => (s.hasAttribute('aria-busy') ? 400 : 500)
+Object.defineProperty(MiniKnoten.prototype, 'dataset', { get(this: MiniKnoten) { return { datum: this.getAttribute('data-datum') } } })
+Object.assign(MiniKnoten.prototype, {
+  getBoundingClientRect(this: MiniKnoten) {
+    const alle = sektionen()
+    const i = alle.indexOf(this)
+    const top = alle.slice(0, Math.max(0, i)).reduce((s, x) => s + hoehe(x), 0) - 900
+    return { top, bottom: top + hoehe(this), height: hoehe(this), left: 0, right: 0, width: 0 }
+  },
+})
+Object.assign(document, {
+  querySelector: (wahl: string) => sektionen().find((s) => wahl === `section[data-datum="${s.getAttribute('data-datum')}"]`) ?? null,
+  querySelectorAll: (wahl: string) => (wahl === 'section[data-datum]' ? sektionen() : []),
+})
+const dokument = document as unknown as MiniKnoten
+const bildDa = () => dokument.hoerer.get('load')?.forEach((x) => x.f({ target: { matches: (w: string) => w === 'article img' } }))
+const zeichne = () => { const jetzt = bilder; bilder = []; for (const f of jetzt) f() }
+/** Das erste Bild ist geladen und, zwei Bilder des Browsers später, zu sehen. */
+const bildZuSehen = () => {
+  bildDa()
+  zeichne()
+  zeichne()
+}
+const tippe = () => [...(hoerer.get('touchstart') ?? [])].forEach((f) => f())
+const ruhe = () => act(async () => { for (let i = 0; i < 8; i++) await new Promise((r) => setImmediate(r)) })
+
+const { useStartdaten } = await import('../web/src/lib/start-daten.ts')
+const { useKalenderTermine } = await import('../web/src/lib/app-ansicht.ts')
+const { KalenderBereich } = await import('../web/src/components/kalender/KalenderBereich.tsx')
+const { erstReicht, ladeWochenStart, nachErstemBild, ERSTES_BILD_FRIST_MS } = await import('../web/src/lib/wochen-rest.ts')
+const { EMPTY_FILTERS } = await import('../web/src/lib/filters.ts')
+
+const FILTER = { ...EMPTY_FILTERS, platforms: ['crunchyroll' as const] }
+let filters = EMPTY_FILTERS
+let neuZeichnen = () => {}
+const NIEMAND = new Set<number>()
+function App() {
+  const { useReducer, useMemo } = REACT
+  neuZeichnen = useReducer((n: number) => n + 1, 0)[1] as () => void
+  const route = useMemo(() => ({ view: 'woche', date: HEUTE, filters }), [filters]) as never
+  const s = useStartdaten(route, HEUTE)
+  const t = useKalenderTermine(s.data, s.voll, filters, HEUTE, NIEMAND, false, true)
+  if (!s.data || t.eventsVeraltet && !t.eventListe.length) return null
+  const nichts = () => {}
+  return h(KalenderBereich, { data: s.data, route, navigate: nichts, events: t.eventListe, favorites: NIEMAND, hidden: NIEMAND, onToggleFavorite: nichts, onToggleHidden: nichts, tvAn: true, setTvAn: nichts, termine: t.termintage })
+}
+const REACT = await import('react')
+
+const lage = () => sektionen().map((s) => ({ tag: s.getAttribute('data-datum')!, wartet: s.hasAttribute('aria-busy'), karten: s.finde((k) => k.tagName === 'ARTICLE').length, text: s.textContent }))
+const zahlText = (tag: string) => { const an = (art: string) => WOCHE.events.filter((e) => e.date === tag && (art === 'disc' ? e.releaseType === 'disc' : art === 'tv' ? e.platform === 'tv' : e.platform !== 'tv' && e.releaseType !== 'disc')).length; return `${an('stream')} Termine · ${an('tv')} im TV` }
+const NICHTS = /Kein Termin|Keine Ausstrahlung|keine Termine/i
+const unterwegs = (tag: string) => tag < erst.von || tag > erst.bis
+
+console.log('\nNach dem Start: heute steht, der Rest ist unterwegs')
+const wurzel = createRoot(dom.wurzel as never)
+await act(async () => wurzel.render(h(App)))
+await ruhe()
+{
+  const l = lage()
+  pruefe('sieben Tage, heute mit Karten', l.length === 7 && !l[2]!.wartet && l[2]!.karten > 0, l.map((x) => [x.tag, x.wartet, x.karten]))
+  pruefe('genau die Tage aus dem Rest warten', l.every((x) => x.wartet === unterwegs(x.tag)) && l.some((x) => x.tag < HEUTE && x.wartet) && l.some((x) => x.tag > HEUTE && x.wartet))
+  pruefe('jeder Tag nennt schon seine richtige Zahl', l.every((x) => x.text.includes(zahlText(x.tag))), l.find((x) => !x.text.includes(zahlText(x.tag))))
+  pruefe('nirgends steht „kein Termin“', !NICHTS.test(dom.wurzel.textContent), NICHTS.exec(dom.wurzel.textContent)?.[0])
+  pruefe('geladen ist nur die Startdatei', gefragt.join() === 'woche-start.json,meta.json', gefragt)
+}
+
+console.log('\nWird vorher gefiltert, stimmt keine Zahl mehr: dann steht keine da')
+{
+  filters = FILTER as never
+  await act(async () => neuZeichnen())
+  await ruhe()
+  const l = lage().filter((x) => x.wartet)
+  pruefe('wartende Tage ohne Zahl und ohne „nichts“', l.length > 0 && l.every((x) => !/Termine/.test(x.text)) && !l.some((x) => NICHTS.test(x.text)), l[0]?.text)
+  filters = EMPTY_FILTERS
+  await act(async () => neuZeichnen())
+  await ruhe()
+}
+
+console.log('\nNach dem ersten Bild')
+{
+  gefragt = []
+  await act(async () => { bildDa(); zeichne() })
+  pruefe('ein Bild des Browsers später fragt noch nichts an (geladen heißt noch nicht zu sehen)', gefragt.length === 0, gefragt)
+  await act(async () => zeichne())
+  await ruhe()
+  pruefe('zwei Bilder später kommt der Rest; er scheitert, also laufen die vollen Dateien an', gefragt[0] === 'woche-rest.json' && ['titles-core.json', 'releases.json', 'events.json'].every((d) => gefragt.includes(d)), gefragt)
+  const l = lage()
+  pruefe('auch die scheitern: Plätze und Zahlen bleiben, kein „nichts“, heute bleibt', l.every((x) => x.wartet === unterwegs(x.tag) && x.text.includes(zahlText(x.tag))) && !NICHTS.test(dom.wurzel.textContent))
+  gefragt = []
+  await act(async () => bildZuSehen())
+  await ruhe()
+  pruefe('ohne Bedienung kein weiterer Versuch', gefragt.length === 0, gefragt)
+}
+
+console.log('\nDie nächste Bedienung')
+{
+  kaputt = []
+  await act(async () => tippe())
+  await ruhe()
+  const l = lage()
+  pruefe('holt den Rest noch einmal: alle Tage mit Karten und denselben Zahlen', gefragt.includes('woche-rest.json') && l.every((x) => !x.wartet && x.karten > 0 && x.text.includes(zahlText(x.tag))), l.map((x) => [x.tag, x.wartet, x.karten]))
+  /* Vorher: zwei Tage zu 400 über heute, heute bei -100. Danach 500 je Tag: heute rutschte um 200. */
+  pruefe('heute bleibt im Bild stehen: die Seite rollt um den Zuwachs darüber mit, ohne Bewegung', JSON.stringify(gerollt) === '[{"top":200,"behavior":"instant"}]', gerollt)
+  gefragt = []
+  await act(async () => bildZuSehen())
+  await act(async () => tippe())
+  await ruhe()
+  pruefe('danach fragt nichts mehr nach dem Rest', !(dokument.hoerer.get('load') ?? []).length && !gefragt.includes('woche-rest.json'), gefragt)
+}
+await act(async () => wurzel.unmount())
+
+console.log('\nWann der Anfang reicht')
+{
+  const mit = (k: string, w: string) => { speicher.clear(); speicher.set(k, w); const r = erstReicht(erst, HEUTE, EMPTY_FILTERS); speicher.clear(); return r }
+  pruefe('in der Vorgabe an jedem Tag der Startdatei, davor und danach nicht', erstReicht(erst, erst.von, EMPTY_FILTERS) && erstReicht(erst, erst.bis, EMPTY_FILTERS) && !erstReicht(erst, TAGE[1], EMPTY_FILTERS) && !erstReicht(erst, TAGE[6], EMPTY_FILTERS))
+  pruefe('nicht an einem angeschnittenen Tag', !erstReicht({ ...erst, von: '', bis: '' }, HEUTE, EMPTY_FILTERS))
+  pruefe('nicht mit Schnellfilter, Listenfilter, ausgeblendetem Fernsehen oder Ecchi', !erstReicht(erst, HEUTE, { ...EMPTY_FILTERS, favoritesOnly: true }) && !mit('vorlieben.kalender.listen', '{"v":1,"eingeschlossen":{"platforms":["tv"]}}') && !mit('tvAus', '1') && !mit('ecchiZeigen', '1'))
+  pruefe('mit denselben Schlüsseln ohne Wahl schon', mit('tvAus', '0') && mit('ecchiZeigen', '0') && mit('vorlieben.kalender.listen', '{"v":1,"eingeschlossen":{"platforms":[]}}'))
+  const da = async (f: object, heute: string = HEUTE, date: string = heute) => (await ladeWochenStart({ date, filters: f } as never, heute)).data.wocheErst !== undefined
+  pruefe('der Start kommt dann mit beiden Teilen, sonst als Anfang', (await da(EMPTY_FILTERS)) && !(await da({ ...EMPTY_FILTERS, favoritesOnly: true })) && !(await da(EMPTY_FILTERS, TAGE[0])), [await da(EMPTY_FILTERS), await da(EMPTY_FILTERS, TAGE[0])])
+  pruefe('außerhalb der Woche holt er den Rest nicht (die vollen Dateien folgen)', await da(EMPTY_FILTERS, '2027-01-05'))
+}
+
+console.log('\nDas erste Bild')
+{
+  let los = 0
+  const neu = (nur = false) => nachErstemBild(() => void los++, nur)
+  pruefe('die Frist sind 1,5 s', ERSTES_BILD_FRIST_MS === 1500)
+  neu()
+  await uhr.schiebe(1499, async (f) => f())
+  const vorher = los
+  await uhr.schiebe(1, async (f) => f())
+  pruefe('ohne Bild nach der Frist, einmal', vorher === 0 && los === 1, [vorher, los])
+  tippe()
+  pruefe('danach ist abgebaut', los === 1)
+  neu()()
+  bildZuSehen()
+  tippe()
+  await uhr.schiebe(2000, async (f) => f())
+  pruefe('wer abbricht, hört nichts mehr', los === 1)
+  neu()
+  tippe()
+  pruefe('Bedienung geht vor', los === 2)
+  neu(true)
+  bildZuSehen()
+  await uhr.schiebe(2000, async (f) => f())
+  pruefe('nur bei Bedienung: Bild und Frist zählen nicht', los === 2)
+  tippe()
+  pruefe('… sie selbst schon', los === 3)
+}
+
+console.log('\nDas Skript im Kopf der Seite')
+{
+  const lauf = (hash: string, opt: { heute?: string; lager?: Record<string, string>; pfad?: string; titelStart?: number; geteilt?: boolean } = {}) => {
+    const links: string[] = []
+    const marken: Record<string, unknown> = { __akTitelStart: opt.titelStart }
+    const skript = vorladeSkript({ base: '/', kennungen: {}, ersatz: 'x', woche: { von: TAGE[0], bis: TAGE[6] }, ...(opt.geteilt === false ? {} : { wocheErst: erst }) })
+    vm.runInNewContext(skript.replace(/^<script>/, '').replace(/<\/script>$/, ''), {
+      location: { pathname: opt.pfad ?? '/', hash },
+      document: { createElement: () => ({ setAttribute() {} }), head: { appendChild: (l: { as?: string; href: string }) => l.as === 'fetch' && links.push(l.href.replace(/^.*\/data\/|\.json.*$/g, '')) } },
+      window: marken,
+      URLSearchParams,
+      localStorage: { getItem: (k: string) => opt.lager?.[k] ?? null },
+      Date: class { toLocaleDateString() { return opt.heute ?? HEUTE } },
+    })
+    return `${links.join()} ${marken.__akWoche}`
+  }
+  const ANFANG = 'meta,woche-start true'
+  const BEIDE = 'meta,woche-start,woche-rest true'
+  const soll: [string, string, string][] = [
+    ['in der Vorgabe nur der Anfang', lauf('#/woche'), ANFANG],
+    ['ein Tag dieser Woche in der Adresse ändert daran nichts', lauf('#/woche?d=2026-12-27'), ANFANG],
+    ['an einem Tag, den er nicht trägt, beide', lauf('#/woche', { heute: TAGE[6] }), BEIDE],
+    ['vor seinem ersten Tag auch', lauf('#/woche', { heute: TAGE[1] }), BEIDE],
+    ['mit einem Filter in der Adresse beide', lauf('#/woche?fav=1'), BEIDE],
+    ['ohne Fernsehen beide', lauf('', { lager: { tvAus: '1' } }), BEIDE],
+    ['mit Ecchi beide', lauf('', { lager: { ecchiZeigen: '1' } }), BEIDE],
+    ['mit Schnellfilter beide', lauf('', { lager: { 'vorlieben.kalender': '{"favoritesOnly":false,"kostenlosOnly":true}' } }), BEIDE],
+    ['mit dem alten gemeinsamen Speicher auch', lauf('', { lager: { vorlieben: '{"discAus":true}' } }), BEIDE],
+    ['mit Listenfilter beide', lauf('', { lager: { 'vorlieben.kalender.listen': '{"v":1,"eingeschlossen":{"platforms":["tv"]},"minScore":0}' } }), BEIDE],
+    ['mit einem Jahr (Zahl) beide', lauf('', { lager: { 'vorlieben.kalender.listen': '{"v":1,"eingeschlossen":{"years":[2026]},"minScore":0}' } }), BEIDE],
+    ['mit Mindestwertung beide', lauf('', { lager: { 'vorlieben.kalender.listen': '{"v":1,"eingeschlossen":{"platforms":[]},"minScore":70}' } }), BEIDE],
+    ['mit denselben Schlüsseln ohne Wahl nur der Anfang', lauf('', { lager: { tvAus: '0', ecchiZeigen: '0', 'vorlieben.kalender': '{"favoritesOnly":false}', 'vorlieben.kalender.listen': '{"v":1,"eingeschlossen":{"platforms":[]},"minScore":0,"ohneWertungAus":false}' } }), ANFANG],
+    ['hinter dem Panel einer Titelseite nur der Anfang, auch mit Filter', lauf('#/woche?t=21', { pfad: '/t/21/', titelStart: 21, lager: { tvAus: '1' } }), `ak-umleitung,${ANFANG}`],
+    ['ist die Woche nicht geteilt, kennt es keinen Rest', lauf('#/woche?fav=1', { geteilt: false }), ANFANG],
+  ]
+  for (const [name, ist, s] of soll) pruefe(name, ist === s, ist)
+}
+
+console.log(verletzt ? `\n${verletzt} Zusicherung(en) zum Rest der Woche verletzt.` : '\nRest der Woche: alle Zusicherungen halten.')
+process.exit(verletzt ? 1 : 0)

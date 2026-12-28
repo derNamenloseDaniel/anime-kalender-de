@@ -24,7 +24,7 @@ const HEUTE = '2026-11-04'
 const ID = 900001
 const titel = { id: ID, titleRomaji: 'Probetitel Rayearth', titleDe: 'Probetitel Rayearth', format: 'TV', genres: [], streams: [] }
 const dateien: Record<string, unknown> = {
-  'woche-kacheln.json': { titles: [titel], releases: [], events: [], von: '2026-11-02', bis: '2026-11-08' },
+  'woche-start.json': { titles: [titel], releases: [], events: [], von: '2026-11-02', bis: '2026-11-08' },
   'meta.json': { genres: [], keywords: [] },
 }
 Object.assign(globalThis, {

@@ -28,14 +28,15 @@ export function TagPlatz({ zahlen: [stream, tv, disc], raster, mitTv }: { zahlen
   )
 }
 
-/** Der Tag, der gerade zu sehen ist (der erste, der unter der Kopfleiste noch endet), und seine Oberkante. */
+/** Der oberste Tag im Bild, dessen Karten schon stehen (sonst der oberste), und seine Oberkante: Über heute ragt noch ein Streifen von gestern herein. */
 function sichtbarerTag(): { datum: string; oben: number } | null {
   const kopf = klebendeUnterkante()
-  for (const tag of document.querySelectorAll<HTMLElement>('section[data-datum]')) {
+  const imBild = [...document.querySelectorAll<HTMLElement>('section[data-datum]')].filter((tag) => {
     const r = tag.getBoundingClientRect()
-    if (r.bottom > kopf + 1) return { datum: tag.dataset.datum!, oben: r.top }
-  }
-  return null
+    return r.bottom > kopf + 1 && r.top < window.innerHeight
+  })
+  const tag = imBild.find((s) => !s.hasAttribute('aria-busy')) ?? imBild[0]
+  return tag ? { datum: tag.dataset.datum!, oben: tag.getBoundingClientRect().top } : null
 }
 
 /**

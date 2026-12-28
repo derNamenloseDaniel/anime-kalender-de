@@ -178,7 +178,7 @@ console.log('\nLaden: nur die Kopfdatei und meta.json')
 
 console.log('\nVorladen: das Skript im Kopf der Seite')
 {
-  const KENNUNGEN = { 'meta.json': 'mmmmmmmm', 'titles-core.json': 'tttttttt', 'releases.json': 'rrrrrrrr', 'events.json': 'eeeeeeee', 'woche-kacheln.json': 'kkkkkkkk', 'saison-kopf.json': 'ssssssss', 'saison.json': 'jjjjjjjj' }
+  const KENNUNGEN = { 'meta.json': 'mmmmmmmm', 'titles-core.json': 'tttttttt', 'releases.json': 'rrrrrrrr', 'events.json': 'eeeeeeee', 'woche-start.json': 'kkkkkkkk', 'saison-kopf.json': 'ssssssss', 'saison.json': 'jjjjjjjj' }
   const FENSTER = { von: '2026-12-18', bis: '2026-12-19' }
   const VOLL = ['/data/meta.json?v=mmmmmmmm', '/data/titles-core.json?v=tttttttt', '/data/releases.json?v=rrrrrrrr', '/data/events.json?v=eeeeeeee']
   const SAISON = ['/data/meta.json?v=mmmmmmmm', '/data/saison-kopf.json?v=ssssssss', '/data/saison.json?v=jjjjjjjj']

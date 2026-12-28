@@ -5,10 +5,11 @@ import { randomBytes } from 'node:crypto'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { bewerte, GRENZE, messe, startDateien, startSchriften, WARNLUFT } from './start-budget.mjs'
+import { bewerte, GRENZE, GRENZE_CODE, messe, startDateien, startSchriften, WARNLUFT } from './start-budget.mjs'
+import { WOCHE_START_GRENZE } from '../shared/wochen-teil.ts'
 
 // Je Gruppe drei Kandidaten, der geprüfte in der Mitte (Bundler legt mehrere Skripte, Vorab-Chunks und Stylesheets an).
-const html = (teil = '["meta","woche-kacheln"]') => `<html><head>
+const html = (teil = '["meta","woche-start"]') => `<html><head>
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/icons/apple.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -52,18 +53,20 @@ const alle = {
   'assets/index-G.css': 3500,
   'assets/index-H.css': 4000,
   'data/meta.json': 4000,
-  'data/woche-kacheln.json': 5000,
+  'data/woche-start.json': 5000,
 
   'data/titles-core.json': 400000, // volle Ansicht, nicht Teil des Wochenstarts
   'assets/Dialog-D.js': 400000, // dynamisch geladen
 }
 const lauf = (dist, cwd) => spawnSync(process.execPath, [join(import.meta.dirname, 'start-budget.mjs'), ...(cwd ? [] : [dist])], { encoding: 'utf8', cwd })
 const aufraeumen = (dist) => rmSync(join(dist, '..'), { recursive: true, force: true })
-const IMMER = ['index.html', 'assets/index-A.js', 'assets/index-B.js', 'assets/vendor-C.js', 'assets/vendor-D.js', 'assets/vendor-E.js', 'assets/index-F.css', 'assets/index-G.css', 'assets/index-H.css', 'data/meta.json', 'data/woche-kacheln.json']
+const IMMER = ['index.html', 'assets/index-A.js', 'assets/index-B.js', 'assets/vendor-C.js', 'assets/vendor-D.js', 'assets/vendor-E.js', 'assets/index-F.css', 'assets/index-G.css', 'assets/index-H.css', 'data/meta.json', 'data/woche-start.json']
 
 // Dateiauswahl: alle Skripte, alle Vorab-Chunks, alle Stylesheets, Wochendaten, index.html — Icons, Manifest, Feed, Canonical nicht.
 const start = startDateien(html())
 assert.deepEqual(start.dateien, IMMER)
+assert.deepEqual(start.woche, ['data/woche-start.json'])
+assert.deepEqual(startDateien(html('["meta","woche-kacheln"]')).woche, ['data/woche-kacheln.json'], 'die Basis eines PR kennt noch den alten Namen')
 assert.match(startDateien('<html></html>').fehler, /Einstiegsskript/)
 assert.match(startDateien(html().replace(/<link rel="stylesheet"[^>]*>/g, '')).fehler, /Stylesheet/)
 assert.match(startDateien(html().replace(/teil = \[[^\]]*\]/, '')).fehler, /Vorlade-Skript/)
@@ -117,37 +120,46 @@ aufraeumen(dist)
 // Unter der Grenze: Exit 0, Zeile mit Summe und Luft; die Summe zählt genau die Startdateien.
 dist = kulisse(alle)
 const { zeilen: gemessen } = messe(dist, start.dateien)
-const codeBytes = gemessen.reduce((s, z) => s + z.bytes, 0)
-assert.ok(codeBytes > 30000 && codeBytes < 31000, `Code und Daten ${codeBytes}`)
+const woche = gemessen.at(-1).bytes
+const code = gemessen.reduce((s, z) => s + z.bytes, 0) - woche
+assert.ok(code > 25000 && code < 26000 && woche > 5000 && woche < 5050, `Code ${code}, Woche ${woche}`)
 let r = lauf(dist)
 assert.equal(r.status, 0)
-assert.match(r.stdout, /^start-budget: 29\.\d KB gzip von 190[.]0 KB, 16\d\.\d KB Luft \(Code und Daten 29\.\d KB\)$/m)
-// Grenzwert: genau die Summe besteht, ein Byte weniger nicht.
-const summe = codeBytes
-assert.equal(bewerte(dist, summe).code, 0)
-const knapp = bewerte(dist, summe - 1)
+assert.match(r.stdout, /^start-budget: 29\.\d KB gzip, 15\d\.\d KB Luft für Code \(Code 24\.\d von 180[.]0 KB, Woche 4\.9 von 10[.]0 KB\)$/m)
+// Die Teile stehen fest und ergeben zusammen die alte Grenze.
+assert.equal(GRENZE, 190 * 1024)
+assert.equal(GRENZE_CODE, 180 * 1024)
+assert.equal(GRENZE_CODE + WOCHE_START_GRENZE, GRENZE)
+// Grenzwert je Teil: genau die Größe besteht, ein Byte weniger nicht, und ein Teil hilft dem anderen nicht aus.
+assert.equal(bewerte(dist, code, woche).code, 0)
+const knapp = bewerte(dist, code - 1, woche + 5000)
 assert.equal(knapp.code, 1)
-assert.match(knapp.text, /^start-budget: [\d.]+ KB gzip, 0\.0 KB über der Grenze/m)
+assert.match(knapp.text, /^start-budget: Code 0\.0 KB über seinem Teil \(Code 24/m)
+const volleWoche = bewerte(dist, code + 5000, woche - 1)
+assert.equal(volleWoche.code, 1)
+assert.match(volleWoche.text, /^start-budget: Woche 0\.0 KB über seinem Teil \(Code 24/m)
+assert.match(bewerte(dist, code - 1, woche - 1).text, /^start-budget: Code 0\.0 KB über seinem Teil, Woche 0\.0 KB über seinem Teil /m)
 // Frühwarnung: unter WARNLUFT Luft eine ::warning::-Zeile (Exit 0), ab WARNLUFT keine; 0 Byte Luft warnt.
-assert.equal(WARNLUFT, 3072)
+assert.equal(WARNLUFT, 1024)
 for (const [luft, warnt] of [[0, true], [1, true], [WARNLUFT - 1, true], [WARNLUFT, false], [WARNLUFT + 1, false]]) {
-  const e = bewerte(dist, summe + luft)
+  const e = bewerte(dist, code + luft)
   assert.equal(e.code, 0)
   assert.equal(/^::warning::start-budget: nur noch /m.test(e.text), warnt, `Luft ${luft}`)
 }
-assert.match(bewerte(dist, summe + 1024).text, /^::warning::start-budget: nur noch 1\.0 KB Luft/m)
+assert.match(bewerte(dist, code + 512).text, /^::warning::start-budget: nur noch 0\.5 KB Luft \(Warnung unter 1\.0 KB\)/m)
+assert.doesNotMatch(bewerte(dist, code + 5000, woche).text, /::warning::/, 'eine volle Startdatei der Woche ist der Normalfall und warnt nicht')
 assert.doesNotMatch(knapp.text, /::warning::/)
 // Ohne Argument misst der Lauf `dist` im aktuellen Ordner.
 r = lauf(dist, join(dist, '..'))
 assert.equal(r.status, 0)
-assert.match(r.stdout, /^start-budget: 29\.\d KB gzip von 190[.]0 KB/m)
+assert.match(r.stdout, /^start-budget: 29\.\d KB gzip, /m)
 aufraeumen(dist)
 
 // Über der Grenze: Exit 1, Aufschlüsselung mit jeder Startdatei auf eigener Zeile.
-dist = kulisse({ ...alle, 'data/woche-kacheln.json': GRENZE + 5000 })
+dist = kulisse({ ...alle, 'assets/index-B.js': GRENZE_CODE })
 r = lauf(dist)
 assert.equal(r.status, 1)
-assert.match(r.stderr, /^start-budget: 2\d\d\.\d KB gzip, \d+\.\d KB über der Grenze von 190[.]0 KB \(Code und Daten/m)
+assert.match(r.stderr, /^start-budget: Code 23\.\d KB über seinem Teil \(Code 203\.\d von 180[.]0 KB, Woche 4\.9 von 10[.]0 KB\)$/m)
 for (const pfad of start.dateien) assert.match(r.stderr, new RegExp(`^ +[\\d.]+ KB  ${pfad.replace(/[.]/g, '\\.')}$`, 'm'))
 assert.doesNotMatch(r.stderr, /titles-core|Dialog/)
 aufraeumen(dist)
@@ -163,11 +175,11 @@ for (const [name, css] of [['F', { F: face('assets/x-F.woff2'), G: cssG, H: cssH
 
 // Fehlende Datei, fehlendes index.html, fehlender Ordner: Exit 1, nie stilles Bestehen.
 const ohne = { ...alle }
-delete ohne['data/woche-kacheln.json']
+delete ohne['data/woche-start.json']
 dist = kulisse(ohne)
 r = lauf(dist)
 assert.equal(r.status, 1)
-assert.match(r.stderr, /^start-budget: Datei fehlt in .*: data\/woche-kacheln\.json$/m)
+assert.match(r.stderr, /^start-budget: Datei fehlt in .*: data\/woche-start\.json$/m)
 aufraeumen(dist)
 r = lauf(join(tmpdir(), 'start-budget-gibt-es-nicht'))
 assert.equal(r.status, 1)

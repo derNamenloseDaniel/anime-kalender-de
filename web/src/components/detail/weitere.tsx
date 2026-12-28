@@ -10,6 +10,9 @@ import { coverBild } from '../../lib/cover.ts'
 import { useHoverCover } from '../kalender/HoverCover.tsx'
 import { Tooltip } from '../ui.tsx'
 
+/** „1 weitere Schreibweise“, „3 weitere Schreibweisen“. */
+export const schreibweisenText = (n: number, t: Translate): string => t(n === 1 ? 'detail.otherTitle' : 'detail.otherTitles', { count: n })
+
 /**
  * Alle weiteren Schreibweisen eines Titels — eingeklappt, an einer Stelle.
  *
@@ -36,7 +39,7 @@ export function WeitereTitel({ title }: { title: Title }) {
         onClick={() => setOffen((o) => !o)}
         className="-my-3 inline-flex min-h-11 cursor-pointer items-center text-ak-leise underline decoration-dotted underline-offset-2 hover:text-ak-text"
       >
-        {offen ? t('detail.otherTitlesHide') : t('detail.otherTitles', { count: weitere.length })}
+        {offen ? t('detail.otherTitlesHide') : schreibweisenText(weitere.length, t)}
       </button>
       {offen && (
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-ak-leise">

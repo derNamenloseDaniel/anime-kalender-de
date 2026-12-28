@@ -16,7 +16,7 @@ import { SAISON_KOPF_DATEI, type SaisonKopf } from '@shared/saison-kopf.ts'
 import type { SaisonTag } from '@shared/saison.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
-import type { DataMeta, FranchiseMember, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title } from '@shared/types.ts'
+import type { DataMeta, FranchiseMember, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title, WatchLink } from '@shared/types.ts'
 
 export interface Dataset {
   titles: Title[]
@@ -440,6 +440,8 @@ export interface Synopsis {
   deFolgen?: { n: number; quelle: { name: string; url: string }; zitat: string }
   /** Größtes brauchbares Plakat (TMDB): Pfad, Breite, Höhe — nur für die Vergrößerung des Covers. */
   cg?: [string, number, number]
+  /** Kauf, Leihe und kleine Abos eines westlichen Films (`film-wege.ts`). */
+  wege?: WatchLink[]
 }
 
 /** Eine Gruppe, einmal geholt. Ohne Datei (404) führt sie niemanden; ein Fehlschlag bleibt ein Fehlschlag und wird nicht gemerkt, sonst hieße er „keine Handlung“. */

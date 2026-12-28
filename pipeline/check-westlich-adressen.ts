@@ -75,6 +75,8 @@ function filme(): void {
   const mitTon = (jw: FilmRoh['jw']) => bau([film(52, { anbieterDe: ['RTL+ Max Amazon Channel'], jw })])[0]!.dubHinweis?.anbieter
   pruefe('Ton nur am Kanal, kein RTL+: der Hinweis nennt Amazon', mitTon([{ ...kanalRtl, de: true }]), ['Amazon Prime (RTL+ Max)'])
   pruefe('Ton nur am Kanal, RTL+ selbst im Angebot: der Hinweis nennt RTL+', mitTon([{ ...kanalRtl, de: true }, echtRtl]), ['RTL+'])
+  const artenVon = (jw: NonNullable<FilmRoh['jw']>) => bau([film(54, { anbieterDe: ['RTL+ Max Amazon Channel'], jw })])[0]!.dubHinweis?.arten
+  pruefe('Die Art des Angebots steht auch dann da, wenn der Kanal nach RTL+ heißt', [artenVon([{ ...kanalRtl, de: true }]), artenVon([{ ...kanalRtl, de: true }, echtRtl])], [['a'], ['a']])
 }
 
 function cartoons(): void {

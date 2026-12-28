@@ -47,17 +47,19 @@ export function usePanelRuhe(title: Title, kino: boolean): Ruhe {
   const [stand, setStand] = useState<{ id: number; ruhe: Ruhe }>({ id: title.id, ruhe: 'offen' })
   const { id } = title
   const ohneWeg = ohneStreamingWeg(title)
+  /* Mit der Handlung kommen die Kauf- und Leihwege in den Kasten (`film-wege.ts`). */
+  const film = Boolean(title.westlich) && title.format === 'MOVIE'
   useEffect(
     () =>
       warteAufRuhe(
         {
-          kasten: () => [loadDiscAusgaben(id), holeVerzeichnis(), ...(kino ? [loadKinoZuletzt(id)] : []), ...(ohneWeg ? [loadOhneWeg(id)] : [])],
+          kasten: () => [loadDiscAusgaben(id), holeVerzeichnis(), ...(kino ? [loadKinoZuletzt(id)] : []), ...(ohneWeg ? [loadOhneWeg(id)] : []), ...(film ? [loadSynopsis(id)] : [])],
           darunter: () => [loadSynopsis(id), loadNews(), loadGeschichte(id)],
         },
         /* Startet der Effekt im selben Titel neu (`kino`, `ohneWeg`), meldet er wieder „kasten“: Gezeigtes bleibt stehen. */
         (ruhe) => setStand((alt) => (alt.id === id && alt.ruhe === 'alles' ? alt : { id, ruhe })),
       ),
-    [id, kino, ohneWeg],
+    [id, kino, ohneWeg, film],
   )
   return stand.id === id ? stand.ruhe : 'offen'
 }

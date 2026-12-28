@@ -1,6 +1,6 @@
 import { amazonKanalName } from '../lib/amazon-kanal-name.ts'
 import { readJson, log } from '../lib/util.ts'
-import { type Title, type Release } from '../../shared/types.ts'
+import { type Title, type Release, type WatchLink } from '../../shared/types.ts'
 import { amazonAdresseRichten } from '../lib/amazon-adresse.ts'
 import { ladeTrailerHand } from '../lib/trailer-hand.ts'
 import { richtePrimeWege } from './13-1-prime-richten.ts'
@@ -29,6 +29,8 @@ export interface SynopsisEintrag {
   deFolgen?: { n: number; quelle: { name: string; url: string }; zitat: string }
   /** Größtes brauchbares Plakat (TMDB): Pfad, Breite, Höhe — nur für die Vergrößerung des Covers. */
   cg?: [string, number, number]
+  /** Kauf, Leihe und kleine Abos eines westlichen Films (`film-wege.ts`); das Panel hängt sie an `Title.watchLinks`. */
+  wege?: WatchLink[]
 }
 
 export function schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdresse }: {

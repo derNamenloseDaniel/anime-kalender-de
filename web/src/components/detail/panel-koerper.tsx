@@ -51,7 +51,7 @@ export function PanelKoerper(p: PanelKoerperProps) {
   const ruhe = usePanelRuhe(p.title, fragtKinoZuletzt(p.a.antwort))
   const { title, today, jetzt, releases, favorites, verbindung, onToggleFavorite, a } = p
   return (
-    <div className="relative flex flex-col gap-3 px-4 pb-8">
+    <div data-ruhe={ruhe} className="relative flex flex-col gap-3 px-4 pb-8">
       {/* Antwortzeile: erster Block nach der Bühne; der Kino-Banner trägt die Auskunft, dann schweigt der Kasten (design-regeln/detail-panel-reihenfolge-der-abschnitte-und-ihre-gruende-23.md, „Detail-Panel“). */}
       {title && a.kinoRelease && <KinoBanner release={a.kinoRelease} title={title} today={today} t={t as never} />}
       <AntwortBereichOderNichts

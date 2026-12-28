@@ -20,9 +20,9 @@ const deutsch = [{ from: 1, to: 12, dub: true }]
 const weg = (url: string, extra: Partial<WatchLink>): WatchLink => ({ name: 'Videoload', url, kind: 'stream', zugang: 'kauf', ...extra })
 const titel = (streams: unknown[]) => ({ id: 1, slug: 'x', format: 'TV', episodes: 12, streams, watchLinks: [] }) as unknown as Title
 
-function pille(w: WatchLink, title: Title): string {
+function pille(w: WatchLink, title: Title, art = 'kauf'): string {
   const zeilen = streamZeilen({
-    sortiertNachZugang: [{ plattformen: [], streamWege: gruppiereKaufwege([w]) }] as never,
+    sortiertNachZugang: [{ art, plattformen: [], streamWege: gruppiereKaufwege([w]) }] as never,
     title,
     t: ((k: string, p?: { n?: number }) => (p?.n === undefined ? k : `${k}:${p.n}`)) as never,
     today: '2026-10-13',
@@ -61,6 +61,16 @@ const toggo = pille(weg('https://www.toggo.de/serie', { dubRanges: deutsch }), t
 pruefe('Toggo: Fenster der eigenen Adresse statt Folgenzahl', toggo.includes('gerade keine Folge') && !toggo.includes('ZAHL('), toggo.slice(0, 300))
 const toggoOhne = pille(weg('https://www.toggo.de/andere', { dubRanges: deutsch }), toggoTitel)
 pruefe('Toggo ohne Fenster: keine Unterzeile, keine Zahl', !toggoOhne.includes('gerade keine Folge') && !toggoOhne.includes('ZAHL('), toggoOhne.slice(0, 300))
+
+console.log('\nZugang unter den Shops eines westlichen Films:')
+const film = (o: Partial<Title> = {}): Title => ({ ...titel([]), format: 'MOVIE', westlich: true, ...o })
+const zugang = (title: Title, art: string): string[] => ['bereich.kauf', 'bereich.abo', 'kostenlos.ganz'].filter((k) => pille(weg('https://x/g', {}), title, art).includes(k))
+const jeArt = ['kauf', 'abo', 'kostenlos', 'unbekannt'].map((art) => zugang(film(), art).join())
+pruefe('Kauf, Abo, kostenlos; ohne bekannte Art nichts', jeArt.join('|') === 'bereich.kauf|bereich.abo|kostenlos.ganz|', jeArt)
+const andere = [zugang(film({ format: 'TV' }), 'kauf'), zugang(film({ westlich: undefined }), 'kauf')].flat()
+pruefe('Serie und Anime-Film bleiben ohne die Zeile', andere.length === 0, andere)
+const gemeldet = pille(weg('https://x/h', { gemeldet: 'Magazin' }), leer)
+pruefe('nur gemeldet: die Quelle steht darunter, sonst nie', gemeldet.includes('kal.laut') && !verweisJa.includes('kal.laut'), gemeldet.slice(0, 300))
 
 if (verletzt) {
   console.error(`\n${verletzt} Prüfung(en) verletzt`)

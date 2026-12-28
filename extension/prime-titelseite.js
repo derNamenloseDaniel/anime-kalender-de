@@ -140,9 +140,19 @@ globalThis.akPrimeFrameBauen = (name, adresse) => {
   „Alles geprüft“, 1/10, nach dem Neuladen wieder offen). Gibt den Grund zurück, sonst `null`.
 */
 globalThis.akPrimeNichtGesendet = (lauf, frameKennung, daten, url, standZiele) =>
-  daten?.ok && !daten.gesendet && url && frameKennung === lauf.titel && standZiele?.has(url)
-    ? `nichts gesendet (${String(daten.grund ?? 'ohne Angabe')}), der Worker führt die Seite weiter offen`
-    : null
+  daten?.ok && !daten.gesendet && url && frameKennung === lauf.titel && standZiele?.has(url) ? grundNichtGesendet(daten) : null
+
+const WEG_WORTE = {
+  'falsche-staffel': 'andere Staffel geöffnet',
+  unbekannt: 'Seite nicht erkannt',
+  'kein-prime': 'kein Prime-Video-Angebot auf der Seite',
+  suchseite: 'auf einer Suchseite gelandet',
+}
+
+const grundNichtGesendet = (daten) =>
+  daten.ohne?.schonGemeldet
+    ? 'schon gemeldet, wird noch zugeordnet'
+    : `nichts gesendet (${WEG_WORTE[daten.ohne?.weg] ?? String(daten.grund ?? 'ohne Angabe')}), der Worker führt die Seite weiter offen`
 
 /* Bucht die Antwort eines Frames: Seitenzahl, Karten-Haken (auch gesichert) und Handliste. `sichern(kennung)` schreibt den Haken fort. */
 globalThis.akPrimeFrameVerbuchen = (lauf, kennung, daten, url, standZiele, selbstGemeldet, name, sichern) => {
@@ -156,7 +166,10 @@ globalThis.akPrimeFrameVerbuchen = (lauf, kennung, daten, url, standZiele, selbs
     }
   }
   const grund = globalThis.akPrimeNichtGesendet(lauf, kennung, daten, url, standZiele)
-  if (grund) globalThis.akPrimeUebersprungenDazu(lauf, kennung, globalThis.akPrimeUebersprungen(name, lauf.staffelNr?.[kennung], grund, url))
+  if (!grund) return
+  globalThis.akPrimeUebersprungenDazu(lauf, kennung, globalThis.akPrimeUebersprungen(name, lauf.staffelNr?.[kennung], grund, url))
+  /* Für den Diagnosebericht: die Spur behält solche Seiten (`ok`) nur unter den letzten 80. */
+  if (daten.ohne) (lauf.ohne ??= []).push({ kennung, ...daten.ohne })
 }
 
 /* Startkennung eines Titels: die gti aus JustWatchs Adresse, sonst die Kennung der Titelseite. */

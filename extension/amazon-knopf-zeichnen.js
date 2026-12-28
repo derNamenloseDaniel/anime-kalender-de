@@ -386,7 +386,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     /* Bleibt eine Staffel offen, sagt die Marke, welche als Nächstes dran ist; sonst verschwindet der Knopf, die Haken bleiben. */
     if (offen > 0) {
       /* Eine Zeile statt zwei (Daniel, 17.09.2026): Die Wegweisung wandert in die Marke, der Knopf geht. */
-      knopf.style.display = 'none'
+      globalThis.akPrimeKnopfAus(knopf, 'staffel-gemeldet')
       weiterText =
         `✓ Staffel ${staffelText(jetzigeStaffel)} gemeldet` +
         (weiterMit ? ` · weiter mit Staffel ${weiterMit}` : '')
@@ -394,7 +394,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
       durchFuerPfad = location.pathname
       gemeldetMarke(true, weiterText)
     } else {
-      knopf.style.display = 'none'
+      globalThis.akPrimeKnopfAus(knopf, 'staffel-gemeldet')
     }
     knopf.disabled = true
     knopf.dataset.deutsch = String(deutsch)
@@ -402,7 +402,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
   /** Alles durch: Knopf weg, die Marke „gemeldet ✓“ bleibt (über den Pfad-Merker). */
   const alleDurchZeigen = ({ deutsch }) => {
     /* Rot heißt „hier ist nichts mehr“: `dataset.tot` blieb sonst stehen (02.09.2026). Der Knopf geht, die Checkliste sagt es schon (Daniel, 02.09.2026). */
-    knopf.style.display = 'none'
+    globalThis.akPrimeKnopfAus(knopf, 'alles-gemeldet')
     knopf.disabled = true
     knopf.dataset.deutsch = String(deutsch)
     /*
@@ -631,7 +631,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
       auf Seiten ohne Prime-Video-Merkmal und ohne geladene Prüfliste (`akPrimeKnopfVersteckt`).
     */
     if (meldenVersteckt()) {
-      knopf.style.display = 'none'
+      globalThis.akPrimeKnopfAus(knopf, 'unbekannt')
       return true
     }
     knopf.style.display = ''
@@ -688,7 +688,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     if (sendetGerade) return true
 
     if (jetztAufSuchseite()) {
-      knopf.style.display = 'none'
+      globalThis.akPrimeKnopfAus(knopf, 'suchseite')
       gemeldetMarke(false)
       return true
     }

@@ -104,7 +104,7 @@ ${bilderSkript(bilder, bilderMorgen)}        ${titelHolen(base)}
         (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).concat(dazu).forEach(daten);
         ${titelPakete(panel)}
       })();
-    </script>`
+    </script>`.replace(/\n +/g, '\n') // ohne Einrückung: 95 B gepackt je Seite
 }
 
 /**

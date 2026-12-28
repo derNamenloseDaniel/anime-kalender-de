@@ -13,8 +13,9 @@ import { festeUhr } from '../tools/feste-uhr.ts'
 import { kennungMitAdressgedaechtnis } from './lib/cr-kennung-gedaechtnis.ts'
 import { kennungImPfad, titelNachSerienId, waehleStaffel } from './lib/news-cr-zuordnung.ts'
 import { mitStaffel } from './lib/news-gesicht.ts'
-import { ankuendigungJahre } from './lib/news-neu-zeile.ts'
+import { ankuendigungJahre, folgenBereich } from './lib/news-neu-zeile.ts'
 import { newsRss } from './lib/news-rss.ts'
+import { fassungAn, istTermin, nachfolgerVon, ohneWiederholung, synchroBleibtAngekuendigt, wurdeGesendet } from './lib/news-rueckzug.ts'
 import { ohneFalschesEndlich, schonImStream } from './lib/news-schon-im-stream.ts'
 import { pflegeTerminverlauf, type DatiertNews, type TerminVerlauf } from './lib/news-verlauf.ts'
 import { baueNews, type NewsHistorie } from './lib/news.ts'
@@ -149,6 +150,20 @@ console.log('\nEine Meldung löst sich nicht selbst ab')
   const da = [termin('a', 900041, 'netflix', '2027-01-01')]
   gleich('verschwunden, wieder da, erneut verschwunden: je Bau eine Aussage', [bau(da), bau([]), bau(da), bau([])], [['gilt'], ['zurückgezogen'], ['gilt'], ['zurückgezogen']])
   gleich('… einmal im Gedächtnis, mit dem Tag des Verschwindens', historie.vergangen!.a!.map((v) => v.wegAm), [HEUTE])
+}
+
+console.log('\nDie Regeln einzeln')
+{
+  const n = (datum: string, mehr: object = {}) => stand(900041, 'netflix', datum, mehr)
+  const [a, b, c] = [n('2027-01-01'), n('2027-01-08'), n('2027-01-01', { quelle: 'zwei', wegAm: '2026-12-27' })]
+  gleich('`istTermin`: Arten, deren Aussage der Tag ist', (['angekuendigt', 'nachgetragen', 'disc', 'kino', 'takt', 'verspaetet'] as const).map(istTermin), [true, true, true, false, false, false])
+  gleich('`nachfolgerVon`: der nächste andere Tag derselben Art, sonst keiner', [nachfolgerVon(a, [c, n('2027-01-05', { art: 'disc' }), b, n('2027-01-15')])?.datum, nachfolgerVon(a, [c]), nachfolgerVon(n('2027-01-01', { art: 'takt' }), [n('2027-01-08', { art: 'takt' })])], ['2027-01-08', undefined, undefined])
+  gleich('`ohneWiederholung`: nur direkt hintereinander, mit dem letzten Verschwinden', [ohneWiederholung([a, c, b]).map((v) => [v.datum, v.wegAm ?? '']), ohneWiederholung([a, b, c]).length, ohneWiederholung([])], [[['2027-01-01', '2026-12-27'], ['2027-01-08', '']], 3, []])
+  gleich('`fassungAn`: der letzte gleiche Stand mit der ersten Quelle', [fassungAn([a, b, c], 0, []), fassungAn([a, b, c], 1, [])?.datum, fassungAn([a, b, c], 2, [])?.quelle, fassungAn([a], 0, [heutige(900041, { datum: '2027-01-01' })])], [undefined, '2027-01-08', a.quelle, undefined])
+  gleich('`wurdeGesendet`: am Tag oder danach verschwunden', ['2026-12-24', '2026-12-25', '2026-12-26'].map((wegAm) => wurdeGesendet(stand(1, 'tv', '2026-12-25', { wegAm }))), [false, true, true])
+  const bleibt = synchroBleibtAngekuendigt([heutige(900021, { omu: 'synchro-angekuendigt', anbieter: 'Crunchyroll' })], {})
+  gleich('`synchroBleibtAngekuendigt`: Titel und Anbieter', [stand(900021, 'crunchyroll', '2027-01-09'), stand(900021, 'netflix', '2027-01-09'), stand(900022, 'crunchyroll', '2027-01-09')].map(bleibt), [true, false, false])
+  gleich('`folgenBereich`: Bereich, nur Anfang, keiner', [{ releaseType: 'batch', schedule: { firstEpisodeNumber: 13, episodeCount: 12 } }, { releaseType: 'weekly', schedule: { firstEpisodeNumber: 2, episodeCount: 12 } }, { releaseType: 'batch', schedule: {} }].map((r) => folgenBereich(r as never)), [{ von: 13, bis: 24 }, { von: 2 }, {}])
 }
 
 console.log('\nFortsetzung mit ihren Folgen')

@@ -241,6 +241,11 @@ pruefe('bei Disc gilt die frische Aussage, sonst die erste', sagt(true) === '202
 const ohneTag = quellenZusammenfuehren([{ url: ARTIKEL, name: 'x', gesehenAm: '2026-10-01', stand: 'aktuell' }], [q0(ARTIKEL, '2026-11-20', '2026-10-29')], true)[0]!
 pruefe('bisher ohne Tag: keine neue Aussage, Erstsichtung bleibt', ohneTag.gesehenAm === '2026-10-01' && ohneTag.sagt === '2026-11-20', ohneTag)
 
+const beide = quellenZusammenfuehren([q0(A2Y, '2026-11-06', '2026-10-01')], [q0(ARTIKEL, '2026-11-20', '2026-10-29')], true)
+pruefe('eine neue Quelle kommt unverändert dazu, die alte bleibt', beide.length === 2 && JSON.stringify(beide.find((q) => q.url === ARTIKEL)) === JSON.stringify(q0(ARTIKEL, '2026-11-20', '2026-10-29')), beide)
+const erneuert = quellenZusammenfuehren([q0(ARTIKEL, '2026-11-06', '2026-10-01')], [{ ...q0(ARTIKEL, '2026-11-20', '2026-10-29'), name: 'neu', stand: 'ueberholt' }], true)
+pruefe('dieselbe Quelle: die übrigen Angaben kommen aus der frischen Lesung', erneuert.length === 1 && erneuert[0]!.url === ARTIKEL && erneuert[0]!.name === 'neu' && erneuert[0]!.stand === 'ueberholt', erneuert)
+
 /* Der Wächter kennt „heute“: ein aniSearch-Tag, der schon vorbei ist, schlägt keinen kommenden. */
 const vorbei = { index: index([{ datum: '2026-10-23', gelesen: '2026-10-25T05:00:00Z' }]), veroeffentlicht: tage('2026-10-02') }
 pruefe('Wächter: vergangener aniSearch-Tag gegen kommenden Termin schweigt', discTerminFehler([virgin()], HEUTE, vorbei).length === 0)

@@ -61,6 +61,7 @@ pruefe('mit genau vier Titeln schon', karten(await rohbauHtml({ ...kopf, titles:
 const bilder = [...html.matchAll(/<img[^>]*>/g)].map((m) => / src="[^"]*bild(\d)/.exec(m[0])?.[1] ?? '-').join('')
 pruefe('nur das erste Cover hat eine Quelle, die anderen warten wie in der Ansicht', bilder === '1---', bilder)
 pruefe('Kopfleiste und Werkzeugleiste des Handys sind dabei', html.includes('Alle Anbieter. Auf Deutsch.') && html.includes('Entdecken') && html.includes('fixed inset-x-0 bottom-0'))
+pruefe('wartende Cover ohne den grauen Rahmen, den der Browser um ein Bild ohne Quelle zeichnet', [...html.matchAll(/<img[^>]*>/g)].map((m) => / class="[^"]*\binvisible\b/.test(m[0])).join() === 'false,true,true,true')
 const marken = html.match(/ (?:id|href|role|tabindex|aria-[a-z]+|data-[a-z-]+)="/g)
 pruefe('keine Kennungen, Adressen und Marken der echten Liste', marken === null, marken)
 pruefe('keine zweite Hauptregion, keine Überschrift nur für Vorlesende, kein eigenes Vorladen', !/<main|<h1|<link|<script/.test(html))

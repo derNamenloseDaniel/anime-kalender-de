@@ -22,3 +22,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Entdecken unter 2,5 s: kleine Cover im Mosaik (28.12.2026)](entdecken-kleine-cover-28-12-2026.md)
 - [Datenbank: erst die Karten, dann Filter und weitere Cover (28.12.2026)](datenbank-erst-die-karten-28-12-2026.md)
 - [Terser packt die Skripte statt esbuild (28.12.2026)](terser-packt-die-skripte-28-12-2026.md)
+- [Datenbank: die ersten Karten stehen im HTML (28.12.2026)](datenbank-erste-karten-im-html-28-12-2026.md)

@@ -1,5 +1,6 @@
 import { type FranchiseMember, type Title } from '@shared/types.ts'
-import { hauptstaffeln, nachJahrUndId, staffelBeschriftungen, staffelStaende } from '@shared/titles.ts'
+import { reihenOrdnungVon } from '@shared/film-reihe.ts'
+import { hauptstaffeln, staffelBeschriftungen, staffelStaende } from '@shared/titles.ts'
 import { angabenZeile, kuenftig as istKuenftig, teilNamen } from './reihen-teil.ts'
 import { ReihenCover } from './reihen-cover.tsx'
 import { doppelteZusaetzeDerReihe, type FolgenText } from './reihen-doppelt.ts'
@@ -32,7 +33,7 @@ export function reihenOrdnung(reihenTeile: FranchiseMember[], reihenName: string
   const jahr = new Date().getFullYear()
   const kuenftig = (m: FranchiseMember) => istKuenftig(m, jahr)
   /* Ein Titel ohne Jahr gehört ans Ende: `?? 0` stellte undatierte Kurzformate vor die Serie von 1999 (One Piece, 03.09.2026). */
-  const nachJahr = nachJahrUndId
+  const nachJahr = reihenOrdnungVon(reihenTeile)
 
   /*
     **Was eine Hauptstaffel ist, entscheidet die Reihe selbst.**

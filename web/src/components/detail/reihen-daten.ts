@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FranchiseMember, Franchises, Title } from '@shared/types.ts'
-import { anzeigeName, nachJahrUndId } from '@shared/titles.ts'
+import { reihenOrdnungVon } from '@shared/film-reihe.ts'
+import { anzeigeName } from '@shared/titles.ts'
 import { loadFranchisesNachTiteln, type Dataset } from '../../lib/data.ts'
 import { istAusgeblendet } from '../../lib/ecchi.ts'
 
@@ -100,6 +101,6 @@ export function reihenTeileVon(title: Title | undefined, reihe: FranchiseMember[
       cover: title.coverImage,
     })
   }
-  // Nach Ausstrahlung: erst das Jahr, dann die Kennung als stabiler Zweitschlüssel.
-  return [...teile.values()].sort(nachJahrUndId)
+  const liste = [...teile.values()]
+  return liste.sort(reihenOrdnungVon(liste))
 }

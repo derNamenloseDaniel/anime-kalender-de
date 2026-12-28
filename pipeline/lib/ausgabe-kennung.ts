@@ -40,7 +40,8 @@ const num = (v: unknown, ak: AkVon) => (typeof v === 'number' ? ak(v) : v)
 /** Eine Titelzeile: Kennung, Reihenkennung, Adresse (`slug` = Kennung, also `/t/<ak>/`); die AniList-Kennung bleibt als `al` für den Quellenverweis. */
 function titel(t: Record<string, unknown>, ak: AkVon): Record<string, unknown> {
   const id = t.id as number
-  if (typeof id !== 'number' || id < 0) return t
+  /* Westliche Titel behalten ihre Kennung; die Reihe eines Films kann die eines Anime sein (Miraculous) und läuft dann auf `ak`. */
+  if (typeof id !== 'number' || id < 0) return typeof t.franchiseId === 'number' ? { ...t, franchiseId: ak(t.franchiseId) } : t
   /* Ein Staffel-Titel hat keine eigene AniList-Seite: der Quellenverweis zeigt auf den Sammeltitel (`staffel-titel.ts`). */
   const sammel = (t.staffelTitel as { sammel?: unknown } | undefined)?.sammel
   const neu: Record<string, unknown> = { ...t, id: ak(id), al: typeof sammel === 'number' ? sammel : id }
@@ -72,6 +73,7 @@ export function uebersetzeDatei(name: string, daten: unknown, ak: AkVon): unknow
     case 'titles-core.json':
     case 'ohne-synchro.json':
     case 'ohne-synchro-namen.json':
+    case 'animationsfilme.json':
     case 'datenbank-kacheln.json':
       return liste(daten, (t) => titel(t, ak))
     case 'releases.json':

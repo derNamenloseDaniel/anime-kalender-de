@@ -25,6 +25,8 @@ import { ohneBelegteSynchro } from './synchro-belegt.ts'
 import { schreibeSaisonDatei } from './saison-datei.ts'
 import { markiereAnbieterStaffeln } from './anbieter-zuschnitt.ts'
 import { cartoonsMitReihe, ladeAlleEigenenWerke, markiereEigeneWerke, mitStaffelTiteln } from './cartoon-reihen.ts'
+import { ordneFilmReihen } from './film-reihen.ts'
+import { mitFilmGliedern } from '../lib/film-reihen.ts'
 import { markiereRemakes } from './remake-von.ts'
 import { markiereUnterreihen } from './unterreihe.ts'
 import { schreibeAnisearchOffen } from './anisearch-kennung.ts'
@@ -45,7 +47,7 @@ export interface ZusatzEingabe {
   staffelSammel?: StaffelSammel[]
 }
 
-/** Ein Titel, wie die Reihen ihn führen: ausgeliefert, Cartoon oder Katalogtitel (`ohneSynchro`). */
+/** Ein Titel, wie die Reihen ihn führen: ausgeliefert, westliche Serie, westlicher Film oder Katalogtitel (`ohneSynchro`). */
 type ReihenTitel = SlimTitel | Title | (Title & { ohneSynchro: boolean })
 
 /** Titel-Kennung → frühester Beginn eines Releases; eine TV-Sichtung nennt unseren ersten Blick, keinen Start (Pokémon Horizonte „16.09.2026", 16.09.2026). */
@@ -395,10 +397,10 @@ export function schreibeZusatzdateien({ titles, anisearch, slim, verschoben, rel
   */
   const deStart = fruehesterDeutscherStart(releases)
   meldeSeitenVerdacht([...slim, ...ausKatalog], anisearch)
-  const cartoons = cartoonsMitReihe()
-  const imBestand = new Set([...slim, ...cartoons].map((t) => t.id))
-  const fuerReihen: ReihenTitel[] = [...slim, ...cartoons, ...ausKatalog.filter((t) => !imBestand.has(t.id)).map((t) => ({ ...t, ohneSynchro: true }))]
-  const reihen = baueReihen(fuerReihen, imBestand, { releases, jpStartAnzeige, deStart })
+  const westliche = [...cartoonsMitReihe(), ...ordneFilmReihen([...slim, ...ausKatalog])]
+  const imBestand = new Set([...slim, ...westliche].map((t) => t.id))
+  const fuerReihen: ReihenTitel[] = [...slim, ...westliche, ...ausKatalog.filter((t) => !imBestand.has(t.id)).map((t) => ({ ...t, ohneSynchro: true }))]
+  const reihen = mitFilmGliedern(baueReihen(fuerReihen, imBestand, { releases, jpStartAnzeige, deStart }))
   writeJson(`${OUT}/franchises.json`, markiereAnbieterStaffeln(markiereEigeneWerke(markiereUnterreihen(markiereRemakes(reihen, fuerReihen)), mitStaffelTiteln(ladeAlleEigenenWerke(), titles.values())), titles.values()))
   log(`${Object.keys(reihen).length} Reihen mit mehr als einem Eintrag geschrieben`)
 

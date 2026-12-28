@@ -30,9 +30,16 @@ export function tageSeit(stand: string | undefined, jetzt: Date): number | undef
 export const inhaltsStand = (e: MitInhaltsstand): string | undefined => e.inhaltAm ?? e.fetchedAt
 
 /** Der Eintrag nach einem Abruf; ein Fehltreffer lässt den Inhalt stehen und trägt dessen echtes Alter (`inhaltAm`) mit. */
-export function nachAbruf<T extends MitInhaltsstand & { miss?: boolean; tmdbId?: number; nameDe?: string; overviewDe?: string }>(vorher: T | undefined, neu: T, jetzt: string): T {
+export function nachAbruf<T extends MitInhaltsstand & { miss?: boolean; suchfehler?: boolean; fehlschlaege?: number; tmdbId?: number; nameDe?: string; overviewDe?: string }>(vorher: T | undefined, neu: T, jetzt: string): T {
   if (neu.miss && vorher?.tmdbId) return { ...vorher, inhaltAm: inhaltsStand(vorher), fetchedAt: jetzt }
-  return { ...neu, ...handlungDerselbenSerie(vorher, neu, jetzt), inhaltAm: jetzt, fetchedAt: jetzt }
+  return { ...neu, ...handlungDerselbenSerie(vorher, neu, jetzt), ...fehlschlagZahl(vorher, neu), inhaltAm: jetzt, fetchedAt: jetzt }
+}
+
+/** Fehlschläge in Folge, ab dem zweiten vermerkt; eine gescheiterte Suche (Netz) zählt nicht mit. */
+function fehlschlagZahl(vorher: { miss?: boolean; fehlschlaege?: number } | undefined, neu: { miss?: boolean; suchfehler?: boolean }): { fehlschlaege?: number } {
+  if (!neu.miss || !vorher?.miss) return {}
+  const n = (vorher.fehlschlaege ?? 1) + (neu.suchfehler ? 0 : 1)
+  return n > 1 ? { fehlschlaege: n } : {}
 }
 
 type MitHandlung = { tmdbId?: number; nameDe?: string; overviewDe?: string }

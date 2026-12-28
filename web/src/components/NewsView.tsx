@@ -44,13 +44,14 @@ function useNewsTeile(data: Dataset, aeltere: boolean, sofort: boolean) {
   const { meldungen, erst, daten: ausschnitt, holeRest } = useNewsMeldungen(data, aeltere)
   const daten = (data.teil && ausschnitt) || data
   const { liste: grosse, bereich, frei } = useAufmacher(daten, meldungen)
-  const weiter = useBildGezeichnet(bereich, meldungen !== null) || sofort
+  const gezeichnet = useBildGezeichnet(bereich, meldungen !== null)
+  const weiter = gezeichnet || sofort
   useEffect(() => {
     if (!weiter) return
     void newsSpaetVorab()
     holeRest()
   }, [weiter, holeRest])
-  return { meldungen, erst, daten, grosse, bereich, frei }
+  return { meldungen, erst, daten, grosse, bereich, gezeichnet, frei }
 }
 
 /**
@@ -82,7 +83,7 @@ export function NewsView({ data, favorites = KEINE, oeffne }: { data: Dataset; f
   const [aeltereTage, zeigeAeltere] = useGemerkteZahl('news-tage', 0)
   const [buendelOffen, setBuendelOffen] = useState<Set<string>>(new Set())
   const grenze = addDays(todayIso(), -NEWS_TAGE - aeltereTage)
-  const { meldungen, erst, daten, grosse, bereich, frei } = useNewsTeile(data, aeltereTage > 0, filter !== null)
+  const { meldungen, erst, daten, grosse, bereich, gezeichnet, frei } = useNewsTeile(data, aeltereTage > 0, filter !== null)
   const { verlaeufe, jeArt, tage, aeltereGibtEs } = useNewsListe(daten, meldungen, grenze, filter, erst)
   const { offen, umschalten } = useNewsAufklappen(oeffne)
   const schalteBuendel = (k: string) => setBuendelOffen((alt) => { const neu = new Set(alt); if (!neu.delete(k)) neu.add(k); return neu })
@@ -102,7 +103,7 @@ export function NewsView({ data, favorites = KEINE, oeffne }: { data: Dataset; f
         </Tooltip>
       </div>
       <div ref={bereich}>
-        <NewsAufmacher liste={grosse} frei={frei} oeffne={oeffne} />
+        <NewsAufmacher liste={grosse} gezeichnet={gezeichnet} frei={frei} oeffne={oeffne} />
       </div>
       <NewsBilderFrei value={frei}>
         <NewsFavoriten tage={tage} favorites={favorites} offen={offen} umschalten={umschalten} oeffne={oeffne} verlaeufe={verlaeufe} />

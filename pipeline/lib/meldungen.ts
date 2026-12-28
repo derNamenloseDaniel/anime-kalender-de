@@ -701,7 +701,14 @@ export function quellenZusammenfuehren(alt: Quelle[], neu: Quelle[], aussageFolg
     const bisher = nachUrl.get(q.url)
     // Anhängend (01.10.2026): Der erste Beleg bleibt, wird nicht überschrieben.
     // `aussageFolgt` (Disc, 18.12.2026): Dieselbe Seite nennt nach einer Verschiebung heute einen anderen Tag; ihre frische Aussage ersetzt die erste.
-    nachUrl.set(q.url, bisher ? { ...q, gesehenAm: bisher.gesehenAm, sagt: aussageFolgt ? (q.sagt ?? bisher.sagt) : (bisher.sagt ?? q.sagt) } : q)
+    if (!bisher) {
+      nachUrl.set(q.url, q)
+      continue
+    }
+    const sagt = aussageFolgt ? (q.sagt ?? bisher.sagt) : (bisher.sagt ?? q.sagt)
+    /* aniSearch nennt einen anderen Tag als bisher: eine neue Aussage, erst seit jetzt gesehen (`disc-anisearch-datum.ts` misst ihr Alter). */
+    const neueAussage = aussageFolgt && Boolean(bisher.sagt) && sagt !== bisher.sagt && /anisearch\.de/.test(q.url)
+    nachUrl.set(q.url, { ...q, gesehenAm: neueAussage ? q.gesehenAm : bisher.gesehenAm, sagt })
   }
   // Aktuelle zuerst, dann nach Sichtung absteigend.
   return [...nachUrl.values()].sort(

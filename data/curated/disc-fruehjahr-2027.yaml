@@ -127,3 +127,27 @@
   schedule: { firstEpisodeDate: "2027-04-30" }
   buyUrl: https://shop.polyband.de/Pokemon-Die-TV-Serie-Reisen-Staffel-23-25-Generation-8-DVD/7777460POY
   sources: [https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/]
+
+# N185: Anime2You 1087082 (19.12.2026), Verschiebungstabelle: „Bitte zieh dich an, Takamine! – Vol. 3 (Limited Edition) | 19.02. | 19.03.“ (alt, neu).
+- slug: please-put-them-on-takamine-vol3
+  anilistId: 179965
+  titleDe: "Bitte zieh dich an, Takamine! – Vol. 3"
+  platform: disc
+  releaseType: disc
+  publisher: "AniMoon Publishing"
+  edition: "Limited Edition"
+  schedule: { firstEpisodeDate: "2027-03-19" }
+  buyUrl: https://animoon-publishing.de/products/please-put-them-one-takamine-san-vol-3
+  sources: [https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/]
+
+# N185: Anime2You 1085611: „erscheint nach derzeitigem Stand am 5. März 2027“, 4K-Steelbook und Standard-Ausgabe, deutsche Synchronisation; 1085891 nennt 05.03. für beide.
+- slug: attack-on-titan-the-last-attack-bluray
+  anilistId: 10019527
+  titleDe: "Attack on Titan: The Last Attack"
+  platform: disc
+  releaseType: disc
+  publisher: "Crunchyroll"
+  edition: "Blu-ray, auch als 4K-Steelbook"
+  schedule: { firstEpisodeDate: "2027-03-05" }
+  buyUrl: https://akibapassshop.de/products/26cr197-attack-on-titan-the-last-attack-bluray
+  sources: [https://www.anime2you.de/news/1085611/attack-on-titan-the-last-attack-4k-steelbook/, https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/]

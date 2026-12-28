@@ -92,15 +92,15 @@ console.log('\nSchnitt: News')
 console.log('\nSchnitt: Meldungen (`shared/news-fenster.ts`)')
 {
   const verschoben = (datum: string, neu?: string) => ({ art: 'angekuendigt', release: 'r', datum, ...(neu ? { ersetzt: { datum: neu } } : {}) })
-  /* 900011: heute gemeldet, löst eine alte Meldung ab, die ihrerseits eine noch ältere ablöste. 900012: alt, ohne Bezug. 900013: dieselbe Aussage bei einem anderen Titel. 900014: am ersten Tag des Fensters, 900015 am Tag davor; ohne Release löst nichts etwas ab, die alte Meldung zu 900014 zählt nicht. Eine andere Art zum selben Titel und Release (Disc) auch nicht. */
+  /* 900011: heute gemeldet, löst eine alte Meldung ab, die ihrerseits eine noch ältere ablöste. 900012: alt, ohne Bezug. 900013: dieselbe Aussage bei einem anderen Titel. 900014 und 900017: am ersten Tag des Fensters (900017 ohne Release, nur sein Tag hält ihn), 900015 am Tag davor; ohne Release löst nichts etwas ab, die alte Meldung zu 900014 zählt nicht. Eine andere Art zum selben Titel und Release (Disc) auch nicht. */
   const alle = [
-    meldung(900011, HEUTE, verschoben('2027-03-01')), meldung(900014, '2026-12-12', { art: 'neu', platform: 'netflix' }, { art: 'angekuendigt', release: 's', datum: '2027-04-01' }), meldung(900015, '2026-12-11', { art: 'neu', platform: 'netflix' }),
+    meldung(900011, HEUTE, verschoben('2027-03-01')), meldung(900014, '2026-12-12', { art: 'neu', platform: 'netflix' }, { art: 'angekuendigt', release: 's', datum: '2027-04-01' }), meldung(900017, '2026-12-12', { art: 'neu', platform: 'joyn' }), meldung(900015, '2026-12-11', { art: 'neu', platform: 'netflix' }),
     meldung(900011, '2026-11-20', verschoben('2027-02-01', '2027-03-01')), meldung(900012, '2026-11-10', verschoben('2027-01-01')), meldung(900011, '2026-10-01', verschoben('2027-01-01', '2027-02-01')),
     meldung(900013, '2026-10-01', { art: 'disc', release: 'r' }), meldung(900016, '2026-09-01', { art: 'neu', platform: 'joyn' }), meldung(900014, '2026-09-01', { art: 'neu', platform: 'joyn' }),
     meldung(900014, '2026-08-01', { art: 'angekuendigt', release: 's', datum: '2027-03-15', ersetzt: { datum: '2027-04-01' } }), meldung(900011, '2026-08-01', { art: 'disc', release: 'r' }),
   ]
   const auswahl = newsFenster(alle, HEUTE)
-  pruefe('14 Tage, der erste Tag eingeschlossen, dazu die Vorgänger einer gezeigten Meldung', gleich(auswahl.map((e) => `${e.titelId} ${e.am}`), [`900011 ${HEUTE}`, '900014 2026-12-12', '900011 2026-11-20', '900011 2026-10-01', '900014 2026-08-01']), auswahl.map((e) => `${e.titelId} ${e.am}`))
+  pruefe('14 Tage, der erste Tag eingeschlossen, dazu die Vorgänger einer gezeigten Meldung', gleich(auswahl.map((e) => `${e.titelId} ${e.am}`), [`900011 ${HEUTE}`, '900014 2026-12-12', '900017 2026-12-12', '900011 2026-11-20', '900011 2026-10-01', '900014 2026-08-01']), auswahl.map((e) => `${e.titelId} ${e.am}`))
   for (const tag of [HEUTE, '2027-01-02']) {
     const ab = tag === HEUTE ? '2026-12-12' : '2026-12-19'
     const seite = (liste: NewsEintrag[]) => {
@@ -414,6 +414,7 @@ console.log('\nDas größte Bild')
   pruefe('News: steht morgen eine andere groß, hat jeder Tag sein Bild', gleich(wechsel.news?.map(([tag, x]) => [tag, x.src.slice(-10)]), [[HEUTE, '900001.jpg'], [MORGEN, '900002.jpg']]), wechsel.news?.map(([tag, x]) => [tag, x.src]))
   pruefe('… ohne Banner das Cover, ohne beides und ohne Meldungen keins', kopfAnsichtBilder({ news: kopfMit(kino(900001, MORGEN, { banner: undefined, cover: tmdb('c1') })) }, HEUTE).news?.[0]?.[1].src.endsWith('/c1.jpg') === true && [kopfMit(kino(900001, MORGEN, { banner: undefined })), kopfMit(), { ...newsKopf, news: undefined }].every((news) => gleich(kopfAnsichtBilder({ news }, HEUTE), { news: [] })))
   pruefe('Entdecken: das siebte und achte Cover des Mosaiks', gleich(b.entdecken?.map(([tag, x]) => [tag, x.src.slice(-10), x.sizes]), [['', '900113.jpg', '92px'], ['', '900115.jpg', '92px']]), b.entdecken)
+  pruefe('… in der kleinsten Breite, ohne größere zur Auswahl', gleich(b.entdecken?.map(([, x]) => x.srcSet), [900113, 900115].map((id) => `https://image.tmdb.org/t/p/w92/${id}.jpg 92w`)) && b.entdecken!.every(([, x]) => x.srcSet === `${x.src} 92w`), b.entdecken)
   pruefe('ohne Kopfdateien keine Bilder', gleich(kopfAnsichtBilder({}, HEUTE), {}))
 }
 

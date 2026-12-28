@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { MOSAIK_GANZ_IM_BILD } from '@shared/entdecken-mosaik.ts'
 import type { Title } from '@shared/types.ts'
-import { MOSAIK_COVER_BREITE } from '../../lib/cover.ts'
+import { MOSAIK_COVER_BREITE, MOSAIK_DICHTE } from '../../lib/cover.ts'
 import { useKachelBilderFrei } from '../../lib/use-kachel-bilder.ts'
 import { Cover } from './bilder.tsx'
 
@@ -24,7 +24,7 @@ export function MosaikHintergrund({ titel, ids }: { titel?: Map<number, Title>; 
             <div key={s} className="empf-spalte" style={{ animationDelay: `-${s * 7}s` }}>
               {spalte.map((id, i) => {
                 const zuerst = MOSAIK_GANZ_IM_BILD.includes(s * JE_SPALTE + i)
-                return zuerst || frei ? <Cover key={i} titel={titel.get(id)} breite={MOSAIK_COVER_BREITE} hoch={zuerst} merkmal={zuerst || undefined} /> : <img key={i} alt="" />
+                return zuerst || frei ? <Cover key={i} titel={titel.get(id)} breite={MOSAIK_COVER_BREITE} dichte={MOSAIK_DICHTE} hoch={zuerst} merkmal={zuerst || undefined} /> : <img key={i} alt="" />
               })}
             </div>
           ))}

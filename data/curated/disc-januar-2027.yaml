@@ -11,3 +11,26 @@
   schedule: { firstEpisodeDate: "2027-01-29" }
   buyUrl: https://akibapassshop.de/products/26pol058-infinite-stratos-season-2-komplette-staffel-softbox-bluray
   sources: [https://www.anime2you.de/news/1076257/akiba-pass-shop-sechs-polyband-neuheiten/, https://www.anime2you.de/news/1082972/amazon-petals-of-reincarnation-und-mehr/]
+
+# N185 (28.12.2026): zwei Zeilen der Januar-Übersicht 1086157 (Stand 22.12.2026), die noch fehlten; Kaufweg: in der Übersicht verlinkte Produktseite.
+- slug: nukitashi-vol2
+  anilistId: 174188
+  titleDe: "Nukitashi – Vol. 2"
+  platform: disc
+  releaseType: disc
+  publisher: "AniMoon Publishing"
+  edition: "Limited Edition, DVD & Blu-ray"
+  schedule: { firstEpisodeDate: "2027-01-29" }
+  buyUrl: https://animoon-publishing.de/products/nukitashi-welcome-to-love-island-vol-2
+  sources: [https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/]
+
+- slug: when-will-ayumu-komplettbox-dvd
+  anilistId: 128223
+  titleDe: "When Will Ayumu Make His Move? – Komplettbox"
+  platform: disc
+  releaseType: disc
+  publisher: "polyband anime"
+  edition: "Komplettbox, DVD"
+  schedule: { firstEpisodeDate: "2027-01-29" }
+  buyUrl: https://akibapassshop.de/products/when-will-ayumu-make-his-move-die-komplette-serie-dvd
+  sources: [https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/]

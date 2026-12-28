@@ -18,3 +18,4 @@ Teile von `docs/wissen/quellen.md`, neue Abschnitte. Einstieg: [quellen.md](../q
 - [Anime2You-Lesungen bleiben bis zu ihrem Termin (27.12.2026)](anime2you-lesungen-bis-zum-termin-27-12-2026.md)
 - [TV-Guides von Anime2You als Sichtung (27.12.2026, N170)](tv-guides-von-anime2you-als-sichtung-27-12-2026.md)
 - [ADN: `vde` aus einer Umstellung ist kein Beleg, auch nicht im Handbeleg (27.12.2026)](adn-vde-umstellung-kein-beleg-27-12-2026.md)
+- [Disc: Verschiebung gegen alten aniSearch-Tag (28.12.2026, N180)](disc-verschiebung-gegen-alten-anisearch-tag-28-12-2026.md)

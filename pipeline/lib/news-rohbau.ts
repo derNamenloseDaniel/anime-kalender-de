@@ -33,7 +33,7 @@ export async function newsHtml(kopf: StartKopf, meta: DataMeta, heute: string): 
   const [grosse] = aufmacherAus(kopf.news ?? [], heute, (id) => ecchi.has(id))
   if (!kopf.erst || !erstReicht(kopf.erst, heute) || !grosse || !aufmacherBild(grosse.e).src) return ''
   return zeichneRohbau('news', async () => {
-    const [{ NewsView }, { kopfDatensatz }] = await Promise.all([import('../../web/src/components/NewsView.tsx'), import('../../web/src/lib/data.ts')])
+    const [{ NewsView }, { kopfDatensatz }] = await Promise.all([import('../../web/src/components/NewsView.tsx'), import('../../web/src/lib/kopf-datensatz.ts')])
     return h(NewsView, { data: kopfDatensatz(ohneZurueckgezogene(kopf), meta), oeffne: nichts })
   })
 }

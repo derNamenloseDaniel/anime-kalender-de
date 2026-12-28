@@ -4,7 +4,6 @@ import { DatenLadefehler, gemerkt, holeMitNeuversuch, zusageVon, type Neuversuch
 import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
-import type { StartKopf } from '@shared/start-koepfe.ts'
 import type { NewsErst } from '@shared/news-teil.ts'
 import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
 import { istFilmKennung } from '@shared/film-kennung.ts'
@@ -401,13 +400,6 @@ export function loadFranchisesNachTiteln(): Promise<Franchises> {
 export function loadNews(): Promise<NewsEintrag[]> {
   return gemerkt('news', () => loadJson<NewsEintrag[]>('news.json').then(bereiteNewsAuf), () => [])
 }
-
-/** Eine Kopfdatei (`shared/start-koepfe.ts`) als kleiner Datensatz; `teil`: Was darüber hinausgeht, wartet auf den vollen. */
-export const kopfDatensatz = (k: StartKopf, meta: DataMeta): Dataset => ({
-  ...baueDataset(k.titles, k.releases, [], meta),
-  teil: true,
-  ...(k.news ? { news: bereiteNewsAuf(k.news), newsErst: k.erst } : {}),
-})
 
 /** Ergänzt die gekürzten Cover-Adressen und merkt sich die Sammelartikel der Liste. */
 export function bereiteNewsAuf(liste: NewsEintrag[]): NewsEintrag[] {

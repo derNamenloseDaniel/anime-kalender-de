@@ -1604,13 +1604,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:66 === → !==",
+    "name": "shared/ankuendigung.ts:54 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "t.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "t.ankuendigung?.synchro !== 'angekuendigt'",
-        "zeile": 66
+        "zeile": 54, "zeilentext": "!t.westlich && (t.ankuendigung?.synchro === 'angekuendigt' || t.synchroAnkuendigung !== undefined)"
       }
     ],
     "tests": [
@@ -2108,13 +2108,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:114 && → ||",
+    "name": "shared/ankuendigung.ts:102 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne' && !t.westlich",
         "ersetze": "antwortArt === 'ohne' || !t.westlich",
-        "zeile": 114
+        "zeile": 102, "zeilentext": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt' ? t.ankuendigung : undefined"
       }
     ],
     "tests": [
@@ -2126,13 +2126,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:114 === → !==",
+    "name": "shared/ankuendigung.ts:102 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne'",
         "ersetze": "antwortArt !== 'ohne'",
-        "zeile": 114
+        "zeile": 102, "zeilentext": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt' ? t.ankuendigung : undefined"
       }
     ],
     "tests": [
@@ -2144,13 +2144,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:114 === → !==",
+    "name": "shared/ankuendigung.ts:102 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "t.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "t.ankuendigung?.synchro !== 'angekuendigt'",
-        "zeile": 114
+        "zeile": 102, "zeilentext": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt' ? t.ankuendigung : undefined"
       }
     ],
     "tests": [

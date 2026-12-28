@@ -6,7 +6,8 @@
  */
 import type { Release, Title } from '../shared/types.ts'
 import { EMPTY_FILTERS, emptyLists, filterTitles, type FilterState } from '../web/src/lib/filters.ts'
-import { bestehendeWege, istDiscWeg, kartenPlattform, wegeVon } from '../web/src/lib/wege-filter.ts'
+import { kartenPlattform } from '../web/src/lib/karten-plattform.ts'
+import { bestehendeWege, istDiscWeg, wegeVon } from '../web/src/lib/wege-filter.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {

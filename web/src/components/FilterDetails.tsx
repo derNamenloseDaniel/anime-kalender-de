@@ -15,7 +15,7 @@ import { FilterSuchHinweis } from './filter/such-hinweis.tsx'
 import { FilmSerieChips } from './filter/film-serie-gruppe.tsx'
 import { WertungInhalt, wertungTexte } from './filter/wertung-gruppe.tsx'
 import { filterMode, modusVon, TERMIN_STATUS, type ModusFeld, type FilterState, type ListKey } from '../lib/filters.ts'
-import { nachZahlGeordnet } from '../lib/filter-liste.ts'
+import { anbieterDerDatenbank, bezugsquellenOhneAnbieter, nachZahlGeordnet } from '../lib/filter-liste.ts'
 import { JAHRZEHNTE, jahrText } from '../lib/jahr-text.ts'
 import { zyklusFilter } from '../lib/filter-zyklus.ts'
 import { useGenreSicht } from './filter/genre-sicht.tsx'
@@ -298,12 +298,13 @@ interface FilterDetailsProps {
 }
 
 /** Die Plattform-Gruppe: „Meine Anbieter“ und ein Chip je Plattform, mit der Zahl des Zeitraums. */
-function PlattformGruppe({ label, suche, plattformen, filters, meta, set, modus, chipState, pick, platformZaehlung }: {
+function PlattformGruppe({ label, suche, plattformen, filters, verfuegbar, set, modus, chipState, pick, platformZaehlung }: {
   label: string
   suche?: BereichsSuche
   plattformen: PlatformId[]
   filters: FilterState
-  meta: DataMeta
+  /** Alle Anbieter, die der Filter hier kennt (für „Meine Anbieter“). */
+  verfuegbar: PlatformId[]
   set: (patch: Partial<FilterState>) => void
   modus?: { anzahl: number; wert: 'und' | 'oder'; setzen: (w: 'und' | 'oder') => void }
   chipState: FilterDetailsProps['chipState']
@@ -322,7 +323,7 @@ function PlattformGruppe({ label, suche, plattformen, filters, meta, set, modus,
     >
       <MeineAnbieter
         aktuell={filters.platforms}
-        verfuegbar={meta.platforms}
+        verfuegbar={verfuegbar}
         setzen={(platforms) => set({ platforms })}
       />
       {sichtbarPlattformen.map((p) => (
@@ -347,7 +348,9 @@ function PlattformGruppe({ label, suche, plattformen, filters, meta, set, modus,
 export function FilterDetails(p: FilterDetailsProps) {
   const [mehr, setMehr] = useState(false)
   const suche = bereichsSuche(p.filterQuery)
-  const plattformen: PlatformId[] = (p.platformZaehlung ? nachZahlGeordnet(p.meta.platforms, p.platformZaehlung) : p.meta.platforms).filter((x) => x !== 'disc' && !(p.setTvAn && x === 'tv'))
+  const zaehlung = useContext(FilterZaehlungContext)
+  const verfuegbar = p.setTvAn ? p.meta.platforms : anbieterDerDatenbank(p.meta.platforms, [...p.filters.platforms, ...p.filters.excluded.platforms], zaehlung?.platforms)
+  const plattformen: PlatformId[] = (p.platformZaehlung ? nachZahlGeordnet(verfuegbar, p.platformZaehlung) : verfuegbar).filter((x) => x !== 'disc' && !(p.setTvAn && x === 'tv'))
   const genreSicht = useGenreSicht(p.genreListe, p.visibleGenres, p.filters, !!suche, p.t)
   const genre = (
     <GenreGruppe t={p.t} suche={suche} genreSicht={genreSicht} tGenre={p.tGenre} modus={p.modusVon2('genres', p.filters.genres.length)} chipState={p.chipState} pick={p.pick} zaehlung={p.genreZaehlung} />
@@ -375,7 +378,7 @@ export function FilterDetails(p: FilterDetailsProps) {
             suche={suche}
             plattformen={plattformen}
             filters={p.filters}
-            meta={p.meta}
+            verfuegbar={verfuegbar}
             set={p.set}
             modus={p.setTvAn ? undefined /* Ein Termin hat genau einen Anbieter und eine Art: „alle" fände nie etwas. */ : p.modusVon2('platforms', p.filters.platforms.length)}
             chipState={p.chipState}
@@ -645,10 +648,11 @@ function FilterMehrRest(props: FilterMehrProps) {
     matchingKeywords,
     suche,
   } = props
-  const providerLabel = t('filter.provider', { count: meta.providers.length })
+  const bezugsquellen = bezugsquellenOhneAnbieter(meta.providers, [...filters.providers, ...filters.excluded.providers])
+  const providerLabel = t('filter.provider', { count: bezugsquellen.length })
   const sichtbareAnbieter = suche
-    ? meta.providers.filter((p) => zeigePille(suche, providerLabel, p))
-    : meta.providers.slice(0, showAllProviders ? undefined : 12)
+    ? bezugsquellen.filter((p) => zeigePille(suche, providerLabel, p))
+    : bezugsquellen.slice(0, showAllProviders ? undefined : 12)
   const confidenceLabel = t('filter.confidence')
   const keywordLabel = t('filter.keywords', { count: meta.keywords.length })
   return (
@@ -665,20 +669,20 @@ function FilterMehrRest(props: FilterMehrProps) {
         </Bereich>
       )}
 
-      {showConfidence && meta.providers.length > 0 && (
-        <Bereich label={providerLabel} klasse="col-span-full" suche={suche} texte={meta.providers} modus={modusVon2('providers', filters.providers.length)}>
+      {showConfidence && bezugsquellen.length > 0 && (
+        <Bereich label={providerLabel} klasse="col-span-full" suche={suche} texte={bezugsquellen} modus={modusVon2('providers', filters.providers.length)}>
           {sichtbareAnbieter.map((name: string) => (
             <Chip key={name} color="var(--ak-gut)" {...chipState('providers', name)} onClick={() => pick('providers', name)}>
               {name}
             </Chip>
           ))}
-          {!suche && meta.providers.length > 12 && (
+          {!suche && bezugsquellen.length > 12 && (
             <button
               type="button"
               onClick={() => setShowAllProviders((v) => !v)}
               className="cursor-pointer text-xs text-ak-akzent-text underline-offset-2 hover:underline"
             >
-              {showAllProviders ? t('filter.showLess') : t('filter.showMore', { count: meta.providers.length })}
+              {showAllProviders ? t('filter.showLess') : t('filter.showMore', { count: bezugsquellen.length })}
             </button>
           )}
         </Bereich>

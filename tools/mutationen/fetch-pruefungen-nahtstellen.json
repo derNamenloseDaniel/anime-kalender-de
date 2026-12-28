@@ -72,7 +72,7 @@
   },
   {
     "name": "Abholer: Schlussbericht nicht aufgerufen",
-    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute })", "ersetze": "void 0" }],
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, ueberGti, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute })", "ersetze": "void 0" }],
     "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
   },
   {

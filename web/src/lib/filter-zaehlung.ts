@@ -20,14 +20,14 @@ const STATUS: ReleaseStatus[] = ['airing', 'tba', 'abgeschlossen', 'erschienen',
 interface Posten {
   gruppe: 'platforms' | 'releaseTypes' | 'statuses' | 'schnell'
   schluessel: string
-  passt: (t: Title, releases: Release[], heute: string) => boolean
+  passt: (t: Title, releases: Release[], heute: string, nurOmu?: Release[]) => boolean
 }
 
 const modus = (f: FilterState) => (feld: Parameters<typeof modusVon>[1]) => modusVon(f, feld)
 /** Die Weg-Chips fragen `passtWege` mit genau ihrem einen Filter — dieselbe Frage, die der Filter stellt (Zahl = Treffer nach dem Antippen). */
 const wegPosten = (gruppe: Posten['gruppe'], schluessel: string, patch: Partial<FilterState>): Posten => {
   const f: FilterState = { ...EMPTY_FILTERS, ...patch }
-  return { gruppe, schluessel, passt: (t, rs, heute) => passtWege(t, rs, f, heute, modus(f)) }
+  return { gruppe, schluessel, passt: (t, rs, heute, nurOmu) => passtWege(t, rs, f, heute, modus(f), nurOmu) }
 }
 
 const POSTEN: Posten[] = [
@@ -48,7 +48,7 @@ const kartenVon = (treffer: Title[], releasesByTitle: Map<number, Release[]>, he
  * Zählt den Kernbestand einmal durch und gibt zwischendurch ab, damit das Öffnen des Filterfensters den Hauptfaden nicht blockiert
  * (`useZeitscheibe`). Zusammengefasste Staffeln zählen so, wie die Liste sie zeigt (`kartenVon`): so viele Karten stehen danach da.
  */
-export function* zaehleFilterGen(kern: Title[], releasesByTitle: Map<number, Release[]>, heute: string, gruppiert = false, sort = 'relevanz', suche = ''): Generator<void, FilterZaehlung> {
+export function* zaehleFilterGen(kern: Title[], releasesByTitle: Map<number, Release[]>, heute: string, gruppiert = false, sort = 'relevanz', suche = '', nurUntertitelByTitle?: Map<number, Release[]>): Generator<void, FilterZaehlung> {
   const treffer = POSTEN.map(() => [] as Title[])
   let marke = performance.now()
   for (const t of kern) {
@@ -57,8 +57,9 @@ export function* zaehleFilterGen(kern: Title[], releasesByTitle: Map<number, Rel
       marke = performance.now()
     }
     const rs = releasesByTitle.get(t.id) ?? []
+    const nurOmu = nurUntertitelByTitle?.get(t.id)
     POSTEN.forEach((p, i) => {
-      if (p.passt(t, rs, heute)) treffer[i]!.push(t)
+      if (p.passt(t, rs, heute, nurOmu)) treffer[i]!.push(t)
     })
   }
   const z: FilterZaehlung = { platforms: new Map(), releaseTypes: new Map(), statuses: new Map(), schnell: {} }

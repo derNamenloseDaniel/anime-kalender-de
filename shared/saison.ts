@@ -1,21 +1,10 @@
 import type { Release, StreamLink, Title } from './types.ts'
 import { anbieterBelegtKanal } from './kanal-anbieter.ts'
+import { FOLGE, type Saison, type SaisonTag } from './saison-tag.ts'
 
-/** Die vier Anime-Saisons Japans; `jpSeason` am Titel nutzt dieselben Namen wie AniList. */
-export type Saison = 'WINTER' | 'SPRING' | 'SUMMER' | 'FALL'
-export interface SaisonTag {
-  jahr: number
-  saison: Saison
-}
+export { gleicheSaison, saisonVon, type Saison, type SaisonTag } from './saison-tag.ts'
 
-const FOLGE: Saison[] = ['WINTER', 'SPRING', 'SUMMER', 'FALL']
 export const SAISON_NAME: Record<Saison, string> = { WINTER: 'Winter', SPRING: 'Frühling', SUMMER: 'Sommer', FALL: 'Herbst' }
-
-/** Die Saison eines Datums (`JJJJ-MM-TT`): Januar bis März Winter, April bis Juni Frühling, Juli bis September Sommer, Rest Herbst. */
-export function saisonVon(datum: string): SaisonTag {
-  const monat = Number(datum.slice(5, 7))
-  return { jahr: Number(datum.slice(0, 4)), saison: FOLGE[Math.min(3, Math.floor((monat - 1) / 3))]! }
-}
 
 /** Die Saison davor (`-1`) oder danach (`+1`). */
 export function versetzt(s: SaisonTag, schritt: -1 | 1): SaisonTag {
@@ -48,8 +37,6 @@ export const hatDeutsch = (t: Pick<Title, 'streams' | 'deErstausgabe' | 'hasVoic
 /** Der erste **deutsche** Termin: ohne belegtes Deutsch zählt kein Termin ohne Sprachangabe (`sprache`: Synchro offen oder nur erwartet) — die Saison sagte sonst „Auf Deutsch“, wo der Kalender „Synchro offen“ sagt. */
 export const deutscherTermin = (t: Pick<Title, 'streams' | 'deErstausgabe' | 'hasVoices'>, releases: Release[] | undefined): ReturnType<typeof ersterTermin> =>
   ersterTermin(hatDeutsch(t) ? releases : releases?.filter((r) => !r.sprache))
-
-export const gleicheSaison = (a: SaisonTag | undefined, b: SaisonTag): boolean => a?.jahr === b.jahr && a.saison === b.saison
 
 /** Ein Tonspur-Weg, dessen Deutsch nur abgeleitet ist (Joyn pauschal, Prime-Kanal erbt ohne belegten Anbieter-Weg im Titel): „Deutsch laut Anbieter“. Belegt der Anbieter-Weg sein Ja, zeigt der Kanal „Deutsch“ wie er (`anbieterBelegtKanal`). Pille und Chip fragen hier. Ein Termin belegt die Tonspur nicht; nennt ein Artikel die Sprache, wird er als Handbeleg geführt (`data/dub-confirmed.yaml`), und der Weg trägt kein `dubAbgeleitet` mehr. */
 export const istLautAnbieter = (s: Pick<StreamLink, 'dub' | 'dubAbgeleitet'> & Partial<Pick<StreamLink, 'platform' | 'kanal'>>, streams: StreamLink[]): boolean =>

@@ -15,6 +15,8 @@ import { ordneListe } from '../lib/db-liste.ts'
 import { useHinweisInhalt, type HinweisLoesen } from './SuchHinweis.tsx'
 import { useSuchhinweis } from '../lib/use-suchhinweis.ts'
 import { useShare } from '../lib/share.ts'
+import { useStabil } from '../lib/use-stabil.ts'
+import { useNachschub } from '../lib/nachschub.ts'
 import { usePlatzhalter } from '../lib/karten-platz.ts'
 import { dbListe, useGemerkteZahl } from '../lib/reiter-stelle.ts'
 import type { DbSort } from '../lib/router.ts'
@@ -76,10 +78,12 @@ export function DatabaseView({
   kern,
 }: DatabaseViewProps) {
   const { share, copiedSlug } = useShare()
+  const rueckrufe = useStabil({ onToggleFavorite, onToggleHidden, onOpenTitle })
   const today = todayIso()
   /* Je Liste gemerkt: Nach einem Abstecher in einen anderen Reiter reicht die Liste sonst nicht bis zur alten Stelle (`reiter-stelle.ts`). */
   const kennung = dbListe(filters, gewaehlt, grouped, ohneSynchro)
   const [visible, zeigeMehr] = useGemerkteZahl(kennung, PAGE_SIZE)
+  const gezeigt = useNachschub(kennung, visible)
   const platz = usePlatzhalter(kennung)
   /* Vorgabe ist „Relevanz": mit Suche die Treffergüte, ohne Suche die Gruppen „Läuft jetzt" / „Demnächst" / „Schon erschienen". */
   const sort = gewaehlt ?? 'relevanz'
@@ -108,7 +112,7 @@ export function DatabaseView({
       {!leer && <EcchiHinweis anzahl={versteckt} />}
 
       <DbRaster
-        liste={liste.slice(0, visible)}
+        liste={liste.slice(0, gezeigt)}
         zahlen={teil?.zahlen ?? zahlen}
         platz={platz}
         ausKopf={teil !== undefined}
@@ -118,9 +122,7 @@ export function DatabaseView({
         grouped={grouped}
         favorites={favorites}
         hidden={hidden}
-        onToggleFavorite={onToggleFavorite}
-        onToggleHidden={onToggleHidden}
-        onOpenTitle={onOpenTitle}
+        {...rueckrufe}
         share={share}
         copiedSlug={copiedSlug}
       />

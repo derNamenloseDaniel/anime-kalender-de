@@ -142,11 +142,11 @@ try {
   const ausgabe: string[] = []
   console.log = (...a: unknown[]) => void ausgabe.push(a.join(' '))
   try {
-    berichteLauf({ pruefungen: [prime, prime, prime], uebernommen: 5, besitz: { verschoben: 2 } as never, ausMeldungZugeordnet: 3, selbstZugeordnet: 0, ueberFolgentitel: 1, ausSuchadresseZugeordnet: 0, nachStaffelZugeordnet: 2, nachFolgentitelZugeordnet: 0, offenGeblieben: [], ausgelassenKanal: 4, unbekanntZaehler: zaehler, folgenUngeprueft: [], auffaellig: [], TROCKEN: true, reiheVon: new Map(), liste: [], heute: '2026-12-12' })
+    berichteLauf({ pruefungen: [prime, prime, prime], uebernommen: 5, besitz: { verschoben: 2 } as never, ausMeldungZugeordnet: 3, selbstZugeordnet: 0, ueberFolgentitel: 1, ausSuchadresseZugeordnet: 0, ueberGti: 6, nachStaffelZugeordnet: 2, nachFolgentitelZugeordnet: 0, offenGeblieben: [], ausgelassenKanal: 4, unbekanntZaehler: zaehler, folgenUngeprueft: [], auffaellig: [], TROCKEN: true, reiheVon: new Map(), liste: [], heute: '2026-12-12' })
   } finally {
     console.log = zuvor
   }
-  gleich('Schlusszeile', ausgabe[0], '[pipeline] 3 Prüfungen abgeholt, 3 Einträge geschrieben, 3 von der Meldung selbst benannt, 1 Folge(n) über den Folgentitel, 2 über die Staffelnummer an den Titel der Reihe, 2 Beleg(e) an der Adresse eines anderen Titels nicht geschrieben (Meldung bleibt liegen), 4 Kanal-Meldung(en) ohne Urteil ausgelassen (sie würden nur einen jüngeren Beleg verdecken)')
+  gleich('Schlusszeile', ausgabe[0], '[pipeline] 3 Prüfungen abgeholt, 3 Einträge geschrieben, 3 von der Meldung selbst benannt, 1 Folge(n) über den Folgentitel, 6 über die gti der Seite, 2 über die Staffelnummer an den Titel der Reihe, 2 Beleg(e) an der Adresse eines anderen Titels nicht geschrieben (Meldung bleibt liegen), 4 Kanal-Meldung(en) ohne Urteil ausgelassen (sie würden nur einen jüngeren Beleg verdecken)')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

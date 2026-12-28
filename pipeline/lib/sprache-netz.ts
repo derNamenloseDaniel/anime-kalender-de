@@ -6,7 +6,7 @@
  * Die Zählung folgt der Oberfläche (`web/src/components/detail/legende-zeilen.ts`, `streamStatus`): offen ist ein Weg ohne `dub` und ohne
  * JustWatch-Stand, der nicht „nur Untertitel“ ist. Gezählt wird je Titel und Anbieter einmal.
  */
-import { streamNurOmu } from '../../shared/ankuendigung.ts'
+import { streamNurOmu } from '../../shared/nur-deutsch.ts'
 import type { Release, StreamLink, Title } from '../../shared/types.ts'
 
 /** Die Anbieter, für die die Erweiterung eine Prüfliste führt (`extension/offene-*.js`). */

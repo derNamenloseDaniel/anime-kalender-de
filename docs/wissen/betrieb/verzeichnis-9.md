@@ -17,3 +17,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [News und Entdecken: das größte Bild zuerst (27.12.2026)](news-und-entdecken-das-groesste-bild-zuerst-27-12-2026.md)
 - [News startet mit dem Anfang: Kopfdatei und Paket geteilt (27.12.2026)](news-startet-mit-dem-anfang-27-12-2026.md)
 - [Entdecken unter 2,5 s: kleine Cover im Mosaik (28.12.2026)](entdecken-kleine-cover-28-12-2026.md)
+- [Terser packt die Skripte statt esbuild (28.12.2026)](terser-packt-die-skripte-28-12-2026.md)

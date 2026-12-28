@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import { baueBesitz, findeFremdeNotizseiten, neueTreffer, offeneTreffer, trefferTitel, type BesitzTitel, type BlockSeite } from './lib/handbeleg-notizseite.ts'
+import type { GtiBelegt } from './lib/prime-gleiche-gti.ts'
 import { herabgestufteWarnzeile } from './lib/bestand-warnzeile.ts'
 import { melde, zurueckgestellt } from './lib/quarantaene.ts'
 import type { DataMeta } from '../shared/types.ts'
@@ -14,7 +15,9 @@ import { leseAltfaelle } from './lib/handbeleg-notizseite-altfaelle.ts'
 const titel = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as BesitzTitel[]
 const zugeordnet = JSON.parse(readFileSync('data/prime-zugeordnet.json', 'utf8')) as Record<string, { titleId: number }>
 const belege = (yaml.load(readFileSync('data/dub-confirmed.yaml', 'utf8')) as BlockSeite[] | null) ?? []
-const treffer = findeFremdeNotizseiten(belege, baueBesitz(titel, zugeordnet, belege))
+// Welche Seiten dieselbe Ausgabe sind; ohne die Datei (Wegwerf-Ordner des Prozesstests) zählt jede Seite für sich.
+const belegt = existsSync('data/amazon-gti-belegt.json') ? (JSON.parse(readFileSync('data/amazon-gti-belegt.json', 'utf8')) as GtiBelegt) : {}
+const treffer = findeFremdeNotizseiten(belege, baueBesitz(titel, zugeordnet, belege, belegt))
 const meta = existsSync('public/data/meta.json') ? (JSON.parse(readFileSync('public/data/meta.json', 'utf8')) as Partial<DataMeta>) : {} // relativ zum Arbeitsordner wie titles.json (der Prozesstest läuft in einem Wegwerf-Ordner)
 const ALTFAELLE_LISTE = leseAltfaelle()
 const neu = neueTreffer(treffer, ALTFAELLE_LISTE)

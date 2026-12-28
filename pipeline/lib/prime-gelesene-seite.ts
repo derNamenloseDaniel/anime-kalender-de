@@ -1,6 +1,6 @@
 import { adressGleich, adressKern } from '../../shared/adresse-kern.ts'
 import { amazonTitelAdresse } from './amazon-adresse.ts'
-import { gtiAus } from './amazon-gti.ts'
+import { gtiDerAdresse } from './amazon-gti.ts'
 import type { DubCheck } from './dub-confirmed.ts'
 import { notizSeite } from './kanal-titel.ts'
 import type { GtiBelegt } from './prime-gleiche-gti.ts'
@@ -48,7 +48,7 @@ export function baueSeitenUrteil(
   gti: GtiBelegt,
 ): (meldung: GelesenMeldung, adresse: string | null) => boolean {
   const gelesen = geleseneSeitenJeAdresse(meldungen, belege)
-  const gtiVon = (url: string): string | undefined => gtiAus(url) ?? gti[adressKern(url)]
+  const gtiVon = (url: string): string | undefined => gtiDerAdresse(url, gti)
   return (meldung, adresse) => {
     if (meldung.plattform !== 'primevideo' || !meldung.seite || !adresse) return true
     const seite = amazonTitelAdresse(meldung.seite)

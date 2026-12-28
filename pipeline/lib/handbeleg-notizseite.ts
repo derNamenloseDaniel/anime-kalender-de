@@ -5,9 +5,14 @@
  * und die Adressen in `prime-zugeordnet.json` (bei Staffelreitern `…#n` die gemessene `seite`) — nie ein aus der Meldung gelesener Kennungswert (`asin`), der von der Adresse
  * abweichen kann. Seiten mit `sharedWith` und Seiten mit mehr als einem Besitzer (pendelnde Zuordnung) zählen nicht. Blöcke mit `dub: false` zählen mit (eine fremde Seite ist auch als Nein-Beleg falsch).
  * Geteilt ist auch eine Seite, die mindestens zwei Titel selbst gemessen haben (`kanalMessung: ja`, Staffelseite mit mehreren Teilen).
+ * Eigen ist auch eine Seite mit derselben belegten gti wie eine Seite des Titels: gleiche gti heißt dieselbe Ausgabe (28.12.2026, Tokyo Ghoul
+ * 20605 führt B0CHZ951SV, gelesen wurde B0GVJFZD1W; der Bestandsbau stellte den Beleg zurück, sobald eine Meldung die zweite Seite trug).
  * Hinweis: Das Urteil hängt am Besitz, nicht nur am Block — ein unveränderter Block wird neu rot, wenn eine Seite von zwei auf
  * einen Besitzer fällt oder eine besitzerlose Seite einen bekommt; das ist gewollt (dann Beleg entfernen oder Besitz klären).
  */
+import { gtiDerAdresse } from './amazon-gti.ts'
+import type { GtiBelegt } from './prime-gleiche-gti.ts'
+
 export interface BlockSeite {
   anilistId?: number
   platform?: string
@@ -31,6 +36,8 @@ export interface Besitz {
   geteilt: Set<string>
   /** Seite → Titel, deren Block sie selbst gemessen hat (`kanalMessung: ja`); hängt nicht an `titles.json`, also nicht an der Quarantäne. */
   gemessen?: Map<string, Set<number>>
+  /** Seite → gti (`data/amazon-gti-belegt.json`) und je gti die Titel, die eine Seite dieser Ausgabe besitzen. */
+  ausgaben?: { belegt: GtiBelegt; titel: Map<string, Set<number>> }
 }
 
 export function asinsAus(text: string | undefined): string[] {
@@ -47,7 +54,7 @@ export function blockSeiten(b: BlockSeite): string[] {
   return [...new Set([...asinsAus(b.url).slice(0, 1), ...(aus ? [aus] : [])])]
 }
 
-export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { titleId: number; seite?: string | null }>, belege: BlockSeite[] = []): Besitz {
+export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { titleId: number; seite?: string | null }>, belege: BlockSeite[] = [], belegt: GtiBelegt = {}): Besitz {
   const gemessen = new Map<string, Set<number>>()
   for (const b of belege) {
     if (b.platform !== 'primevideo' || b.kanalMessung !== 'ja' || typeof b.anilistId !== 'number') continue
@@ -67,7 +74,24 @@ export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { ti
   }
   /* Schlüssel `…#n` ist ein Staffelreiter: die Adresse ist der Einstieg, gemessen wurde `seite` (28.12.2026: `…B0D4KNHDMT#1` → B0FTGLMFP3 nahm Staffel 2 ihre Seite). */
   for (const [adresse, z] of Object.entries(zugeordnet)) for (const a of asinsAus(adresse.includes('#') && z.seite ? z.seite : adresse)) trage(a, z.titleId)
-  return { besitzer, geteilt, gemessen }
+  return { besitzer, geteilt, gemessen, ausgaben: { belegt, titel: titelJeAusgabe(besitzer, belegt) } }
+}
+
+const seitenGti = (asin: string, belegt: GtiBelegt): string | undefined => gtiDerAdresse(`https://www.amazon.de/dp/${asin}`, belegt)
+
+function titelJeAusgabe(besitzer: Besitz['besitzer'], belegt: GtiBelegt): Map<string, Set<number>> {
+  const je = new Map<string, Set<number>>()
+  for (const [asin, ids] of besitzer) {
+    const gti = seitenGti(asin, belegt)
+    if (gti) je.set(gti, new Set([...(je.get(gti) ?? []), ...ids]))
+  }
+  return je
+}
+
+/** Besitzt der Titel eine andere Seite derselben Ausgabe? */
+function eigeneAusgabe(besitz: Besitz, seite: string, id: number): boolean {
+  const gti = besitz.ausgaben && seitenGti(seite, besitz.ausgaben.belegt)
+  return gti !== undefined && besitz.ausgaben!.titel.get(gti)?.has(id) === true
 }
 
 /**
@@ -86,7 +110,7 @@ export function findeFremdeNotizseiten(belege: BlockSeite[], besitz: Besitz): st
     if (b.platform !== 'primevideo' || b.anilistId === undefined) continue
     for (const a of blockSeiten(b)) {
       const o = besitz.besitzer.get(a)
-      if (!o || besitz.geteilt.has(a) || o.size !== 1 || o.has(b.anilistId) || geteiltGemessen(besitz, a, b.anilistId)) continue
+      if (!o || besitz.geteilt.has(a) || o.size !== 1 || o.has(b.anilistId) || geteiltGemessen(besitz, a, b.anilistId) || eigeneAusgabe(besitz, a, b.anilistId)) continue
       treffer.add(`${b.anilistId}@${a}`)
     }
   }

@@ -129,10 +129,11 @@
   releaseType: disc
   publisher: "Kazé Deutschland"
   edition: "Gesamtausgabe: Limited Steelbook Edition Blu-ray"
-  schedule: { firstEpisodeDate: "2027-01-15", estimated: true }
+  schedule: { firstEpisodeDate: "2027-01-15" }
   sources:
     - https://www.anime2you.de/news/1056789/akiba-pass-shop-sailor-moon-und-mehr/
     - https://www.anisearch.de/article/210269,sailor-moon-super-s-gesamtausgabe-limited-steelbook-edition-blu-ray
+    - https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/
 
 - slug: the-devil-is-a-part-timer-ii-2026-09-04
   anilistId: 130592

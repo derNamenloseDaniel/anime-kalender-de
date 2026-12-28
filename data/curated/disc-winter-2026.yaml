@@ -147,8 +147,8 @@
   edition: "Blu-ray"
   hinweis: "Jahr aus dem Artikeldatum abgeleitet."
   buyUrl: https://www.amazon.de/dp/B0HMCLGLNN
-  schedule: { firstEpisodeDate: "2027-01-15", estimated: true }
-  sources: [https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/]
+  schedule: { firstEpisodeDate: "2027-01-15" }
+  sources: [https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/, https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/]
 
 - slug: re-zero-s3-vol3
   anilistId: 163134
@@ -159,8 +159,8 @@
   edition: "Blu-ray"
   hinweis: "Jahr aus dem Artikeldatum abgeleitet."
   buyUrl: https://www.amazon.de/dp/B0HMCG93DS
-  schedule: { firstEpisodeDate: "2027-01-15", estimated: true }
-  sources: [https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/]
+  schedule: { firstEpisodeDate: "2027-01-15" }
+  sources: [https://www.anime2you.de/news/1058300/20-blu-ray-neuheiten-bei-amazon-vorbestellbar/, https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/]
 
 # Anime2You 1046360 (03.09.2026) und 1058300 (12.10.2026): Volume 1 am 27.11.2026 als Limited Edition mit Sammelschuber (Blu-ray, polyband anime).
 # Der Slug des früheren automatischen Eintrags bleibt, die Teilen-Adresse und die Meldung zeigen darauf. Der Handeintrag trägt Hersteller, Ausgabe und zweite Quelle,

@@ -16,7 +16,7 @@ const cover = (id: number | string) => ({ id, genres: [], coverImage: `https://i
 writeFileSync(join(daten, 'entdecken-kopf.json'), JSON.stringify({ titles: [1, 2, 3, 4, 5, 6, 7, 8].map(cover), releases: [] }))
 writeFileSync(join(daten, 'news-kopf.json'), JSON.stringify({ titles: [], releases: [], news: ([[9, 9, 50, '2026-11-10'], [10, '10<', 1, '2026-11-20']] as const).map(([titelId, bild, beliebt, datum]) => ({ am: '2026-11-09', titelId, titel: `T${titelId}`, beliebt, cover: cover(bild).coverImage, meldungen: [{ art: 'kino', platform: 'kino', datum }] })) }))
 const bild = (id: number | string, breite: number, stufen: number[]) => ({ src: `https://image.tmdb.org/t/p/w${stufen.at(-1)}/${id}.jpg`, srcSet: stufen.map((w) => `https://image.tmdb.org/t/p/w${w}/${id}.jpg ${w}w`).join(', '), sizes: `${breite}px` })
-const BILDER = JSON.stringify({ news: [['2026-11-10', bild(9, 180, [92, 154, 185, 342])], ['2026-11-11', bild('10<', 180, [92, 154, 185, 342])]], entdecken: [['', bild(7, 92, [92, 154])], ['', bild(8, 92, [92, 154])]] }).replace(/</g, '\\u003c')
+const BILDER = JSON.stringify({ news: [['2026-11-10', bild(9, 180, [92, 154, 185, 342])], ['2026-11-11', bild('10<', 180, [92, 154, 185, 342])]], entdecken: [['', bild(7, 92, [92])], ['', bild(8, 92, [92])]] }).replace(/</g, '\\u003c')
 writeFileSync(join(daten, 'voices', '1.json'), '{}')
 writeFileSync(join(daten, 'woche-start.json'), JSON.stringify({ erst: { marke: 'aaaa1111' } }))
 writeFileSync(join(daten, 'woche-rest.json'), JSON.stringify({ marke: 'aaaa1111' }))

@@ -95,7 +95,7 @@ const spielSeite = {
 }
 await pruefeFall({ newPage: async () => spielSeite }, () => {}, 1366, 'hell', 'http://ak.test/')
 assert.deepEqual(schritte, [
-  'Pause 1500',
+  'warte zu 1500', // Ausgangsstand: Dock zu und ruhig, spätestens nach der früheren Pause
   'Klick', 'warte auf 800',
   'Klick', 'warte zu 800',
   'Klick', 'warte auf 500',

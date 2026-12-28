@@ -45,6 +45,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-fetch-pruefungen-bausteine.ts': ['data/anbieter-vorschlaege.json'],
   'pipeline/check-fetch-pruefungen-nahtstellen.ts': ['data/anbieter-vorschlaege.json'],
   'pipeline/check-fetch-pruefungen-fremde-adresse.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
+  'pipeline/check-fetch-pruefungen-andere-staffel.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
   'pipeline/check-fetch-pruefungen-unbekannt.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
   'tools/bau-eingaben.test.mjs': ['data/bestand-historie.jsonl'],
   'tools/delta-wache-ausgleich.test.mjs': ['data/bestand-historie.jsonl'],

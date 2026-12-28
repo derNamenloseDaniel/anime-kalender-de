@@ -3,9 +3,11 @@
  * Anlass: Virgin Road Vol. 1 zeigte den 30.10. (Anime2You vom 02.10.), aniSearch nannte seit dem 12.10. den 06.11.
  * Läuft in `check:logic`.
  */
+import { readFileSync } from 'node:fs'
 import type { Release } from '../shared/types.ts'
 import type { DiscIndex } from './lib/disc-ean.ts'
-import { aniSearchDatumAnwenden, aniSearchGewinnt, aniSearchTermin, discTerminFehler, veroeffentlichungstage } from './lib/disc-anisearch-datum.ts'
+import { aniSearchDatumAnwenden, aniSearchGewinnt, aniSearchTermin, discTerminFehler, veroeffentlichungstage, verschiebungstage } from './lib/disc-anisearch-datum.ts'
+import { quellenZusammenfuehren } from './lib/meldungen.ts'
 import { verschiebungenAnwenden } from './lib/disc-verschiebungen.ts'
 import { pruefeErgebnis } from './lib/pruefung.ts'
 
@@ -205,6 +207,52 @@ pruefe('mit älterer bekannter Meldung: aniSearch gewinnt, auch bei späterem Le
 const ohneFehler = discTerminFehler([mitLesung('2026-10-30', '2026-10-01')], HEUTE, { index: gelesen('2026-10-12T05:00:00Z'), veroeffentlicht: OHNE })
 pruefe('Wächter: ohne bekannte Meldung ist der alte Tag rot', ohneFehler.length === 1 && ohneFehler[0]!.includes('2026-11-06'), ohneFehler)
 pruefe('Wächter: ohne bekannte Meldung und ohne Beleg schweigt er', discTerminFehler([virgin()], HEUTE, { index: gelesen('2026-10-12T05:00:00Z'), veroeffentlicht: OHNE }).length === 0)
+
+/*
+ * Eine Verschiebung, die nach der ersten aniSearch-Sichtung des Tages erschien, gewinnt, auch wenn aniSearch danach erneut gelesen wurde
+ * (28.12.2026, Virgin Road Vol. 2 und Takamine Vol. 2; Tage hier in die Kulisse übertragen).
+ */
+const SCHIEB = 'https://www.anime2you.de/news/1070000/neue-verschiebung/'
+const schieb = (am: string) => [{ articleUrl: SCHIEB, publishedAt: am, verschiebungen: [{ titel: 'Virgin Road – Vol. 1', alt: '2026-10-30', neu: '2026-11-13' }] }]
+const seit = (g: string, sagt = '2026-11-06') => ({ 'virgin-road-vol1': [{ url: ARTIKEL, name: 'anisearch.de', gesehenAm: g, sagt, stand: 'aktuell' as const }], 'andere-disc': [] })
+const nachSchieb = (historie: ReturnType<typeof seit>, am = '2026-10-19'): string => {
+  const liste = [virgin('2026-11-13', [A2Y, SCHIEB])]
+  aniSearchDatumAnwenden(liste, gelesen('2026-10-25T05:00:00Z'), veroeffentlichungstage(schieb(am)), HEUTE, historie, verschiebungstage(schieb(am)))
+  return liste[0]!.schedule.firstEpisodeDate!
+}
+pruefe('Verschiebung nach der ersten aniSearch-Sichtung: sie bleibt, trotz späterer Lesung', nachSchieb(seit('2026-10-12')) === '2026-11-13')
+pruefe('aniSearch nennt seinen Tag erst nach der Verschiebung: aniSearch gewinnt', nachSchieb(seit('2026-10-22')) === '2026-11-06')
+pruefe('am selben Tag erschienen wie erstmals gesehen: aniSearch gewinnt', nachSchieb(seit('2026-10-19')) === '2026-11-06')
+pruefe('aniSearch nannte damals einen anderen Tag: der neue Tag ist frisch und gewinnt', nachSchieb(seit('2026-10-12', '2026-10-30')) === '2026-11-06')
+pruefe('nur Artikel mit Verschiebungstabelle zählen', verschiebungstage([...schieb('2026-10-19'), { articleUrl: A2Y, publishedAt: '2026-10-02', verschiebungen: [] }]).size === 1)
+const amEnde = { ...virgin('2026-11-13', [SCHIEB]), quellen: seit('2026-10-12')['virgin-road-vol1'] } as Release
+const wache = { index: gelesen('2026-10-25T05:00:00Z'), veroeffentlicht: veroeffentlichungstage(schieb('2026-10-19')) }
+pruefe('Wächter: mit Verschiebung schweigt er, ohne sie ist er rot', discTerminFehler([amEnde], HEUTE, { ...wache, verschoben: verschiebungstage(schieb('2026-10-19')) }).length === 0 && discTerminFehler([amEnde], HEUTE, wache).length === 1)
+
+/* Die Erstsichtung gilt je Aussage: Nennt die aniSearch-Seite einen neuen Tag, beginnt sie neu; andere Quellen behalten sie. */
+const q0 = (url: string, sagt: string, gesehenAm: string) => ({ url, name: 'x', gesehenAm, sagt, stand: 'aktuell' as const })
+const gesehen = (url: string, sagt: string, folgt = true): string => quellenZusammenfuehren([q0(url, '2026-11-06', '2026-10-01')], [q0(url, sagt, '2026-10-29')], folgt)[0]!.gesehenAm
+pruefe('aniSearch mit neuem Tag: seit heute gesehen', gesehen(ARTIKEL, '2026-11-20') === '2026-10-29')
+pruefe('aniSearch mit demselben Tag: Erstsichtung bleibt', gesehen(ARTIKEL, '2026-11-06') === '2026-10-01')
+pruefe('andere Quelle mit neuem Tag: Erstsichtung bleibt', gesehen(A2Y, '2026-11-20') === '2026-10-01')
+pruefe('ohne `aussageFolgt` (keine Disc) bleibt die Erstsichtung', gesehen(ARTIKEL, '2026-11-20', false) === '2026-10-01')
+const sagt = (folgt: boolean): unknown => quellenZusammenfuehren([q0(ARTIKEL, '2026-11-06', '2026-10-01')], [q0(ARTIKEL, '2026-11-20', '2026-10-29')], folgt)[0]!.sagt
+pruefe('bei Disc gilt die frische Aussage, sonst die erste', sagt(true) === '2026-11-20' && sagt(false) === '2026-11-06')
+const ohneTag = quellenZusammenfuehren([{ url: ARTIKEL, name: 'x', gesehenAm: '2026-10-01', stand: 'aktuell' }], [q0(ARTIKEL, '2026-11-20', '2026-10-29')], true)[0]!
+pruefe('bisher ohne Tag: keine neue Aussage, Erstsichtung bleibt', ohneTag.gesehenAm === '2026-10-01' && ohneTag.sagt === '2026-11-20', ohneTag)
+
+const beide = quellenZusammenfuehren([q0(A2Y, '2026-11-06', '2026-10-01')], [q0(ARTIKEL, '2026-11-20', '2026-10-29')], true)
+pruefe('eine neue Quelle kommt unverändert dazu, die alte bleibt', beide.length === 2 && JSON.stringify(beide.find((q) => q.url === ARTIKEL)) === JSON.stringify(q0(ARTIKEL, '2026-11-20', '2026-10-29')), beide)
+const erneuert = quellenZusammenfuehren([q0(ARTIKEL, '2026-11-06', '2026-10-01')], [{ ...q0(ARTIKEL, '2026-11-20', '2026-10-29'), name: 'neu', stand: 'ueberholt' }], true)
+pruefe('dieselbe Quelle: die übrigen Angaben kommen aus der frischen Lesung', erneuert.length === 1 && erneuert[0]!.url === ARTIKEL && erneuert[0]!.name === 'neu' && erneuert[0]!.stand === 'ueberholt', erneuert)
+
+const zweimal = quellenZusammenfuehren([], [q0(ARTIKEL, '2026-11-06', '2026-10-01'), q0(ARTIKEL, '2026-11-06', '2026-10-29')], true)
+pruefe('dieselbe neue Adresse zweimal ergibt eine Quelle mit der ersten Sichtung', zweimal.length === 1 && zweimal[0]!.gesehenAm === '2026-10-01', zweimal)
+
+/* Der Wächter kennt „heute“: ein aniSearch-Tag, der schon vorbei ist, schlägt keinen kommenden. */
+const vorbei = { index: index([{ datum: '2026-10-23', gelesen: '2026-10-25T05:00:00Z' }]), veroeffentlicht: tage('2026-10-02') }
+pruefe('Wächter: vergangener aniSearch-Tag gegen kommenden Termin schweigt', discTerminFehler([virgin()], HEUTE, vorbei).length === 0)
+pruefe('Phase 08 reicht die Verschiebungstage an den aniSearch-Schritt', readFileSync('pipeline/bau/08-news-tv.ts', 'utf8').includes('quellenHistorieLaden(), verschiebungstage(verschiebungsArtikel))'))
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt`)

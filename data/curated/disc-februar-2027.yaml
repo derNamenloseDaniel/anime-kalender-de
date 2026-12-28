@@ -12,3 +12,15 @@
   hinweis: "Alle 12 Episoden, deutsche und japanische Sprachausgabe (Anime2You)."
   schedule: { firstEpisodeDate: "2027-02-25", estimated: true }
   sources: [https://www.anime2you.de/news/1071412/hell-mode-staffel-1-blu-ray-komplettbox/]
+
+# N185: Anime2You 1068595, Verschiebungstabelle: „Strike Witches (Staffel 2) – Vol. 3 (Limited Edition) | 15.01. | 26.02.“ (alt, neu); die späteren Tabellen nennen Vol. 3 nicht.
+- slug: strike-witches-s2-vol3
+  anilistId: 6381
+  titleDe: "Strike Witches (Staffel 2) – Vol. 3"
+  platform: disc
+  releaseType: disc
+  publisher: "AniMoon Publishing"
+  edition: "Limited Edition"
+  schedule: { firstEpisodeDate: "2027-02-26" }
+  buyUrl: https://animoon-publishing.de/products/strike-witches-staffel-2-vol-3
+  sources: [https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/]

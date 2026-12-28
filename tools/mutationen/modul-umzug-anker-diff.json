@@ -126,13 +126,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Argumente getauscht join",
+    "name": "tools/modul-umzug-anker.mjs:27 Argumente getauscht join",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(pfad, wurzel)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 1
       }
     ],
@@ -141,13 +141,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Parameter am Aufrufort entfernt join (1. von 2)",
+    "name": "tools/modul-umzug-anker.mjs:27 Parameter am Aufrufort entfernt join (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(pfad)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 1
       }
     ],
@@ -156,13 +156,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Parameter am Aufrufort entfernt join (2. von 2)",
+    "name": "tools/modul-umzug-anker.mjs:27 Parameter am Aufrufort entfernt join (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(wurzel)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 1
       }
     ],
@@ -171,13 +171,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Argument → Nachbar join (1. durch 2.)",
+    "name": "tools/modul-umzug-anker.mjs:27 Argument → Nachbar join (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(pfad, pfad)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 1
       }
     ],
@@ -186,13 +186,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Argument → Nachbar join (2. durch 1.)",
+    "name": "tools/modul-umzug-anker.mjs:27 Argument → Nachbar join (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(wurzel, wurzel)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 1
       }
     ],
@@ -243,13 +243,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Argumente getauscht join",
+    "name": "tools/modul-umzug-anker.mjs:27 Argumente getauscht join",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(pfad, wurzel)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 2
       }
     ],
@@ -258,13 +258,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Parameter am Aufrufort entfernt join (1. von 2)",
+    "name": "tools/modul-umzug-anker.mjs:27 Parameter am Aufrufort entfernt join (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(pfad)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 2
       }
     ],
@@ -273,13 +273,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Parameter am Aufrufort entfernt join (2. von 2)",
+    "name": "tools/modul-umzug-anker.mjs:27 Parameter am Aufrufort entfernt join (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(wurzel)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 2
       }
     ],
@@ -288,13 +288,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Argument → Nachbar join (1. durch 2.)",
+    "name": "tools/modul-umzug-anker.mjs:27 Argument → Nachbar join (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(pfad, pfad)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 2
       }
     ],
@@ -303,13 +303,13 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:20 Argument → Nachbar join (2. durch 1.)",
+    "name": "tools/modul-umzug-anker.mjs:27 Argument → Nachbar join (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/modul-umzug-anker.mjs",
         "suche": "join(wurzel, pfad)",
         "ersetze": "join(wurzel, wurzel)",
-        "zeile": 20,
+        "zeile": 27,
         "nr": 2
       }
     ],

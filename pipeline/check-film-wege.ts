@@ -27,7 +27,7 @@ for (const name of ['data/kino-ankuendigungen.yaml', 'data/anisearch-ids-hand.ya
 const { angeboteVon } = await import('./lib/jw-filmkatalog.ts')
 const { schreibeAnimationsfilme } = await import('./bau/animationsfilme.ts')
 const { lagereCartoonHandlungenAus } = await import('./bau/cartoon-handlungen.ts')
-const { filmWege, wegName } = await import('./bau/film-wege.ts')
+const { ergaenzeFilmWege, filmWege, wegName } = await import('./bau/film-wege.ts')
 const { synopsenDatei } = await import('../shared/synopsis-gruppe.ts')
 
 let verletzt = 0
@@ -154,10 +154,10 @@ pruefe('die Titel selbst bleiben unverändert', liste, vorher)
 pruefe('der Name nennt, wen der Weg öffnet', [
   wegName({ name: 'Amazon Video', url: AMAZON }), wegName({ name: 'Kinderwelt Amazon Channel', url: AMAZON }), wegName({ name: 'Ard Plus Apple Tv Channel', url: APPLE }), wegName({ name: 'maxdome', url: MAXDOME }),
 ], ['Amazon Video', 'Amazon Prime (Kinderwelt)', 'Ard Plus über Apple TV', 'maxdome'])
-await still(() => {
-  schreibe('data/animationsfilme.json', {})
-  lagereCartoonHandlungenAus()
-})
+rmSync(join(wurzel, 'data/animationsfilme.json'))
+const eintraege = { [FILM]: { satz: 'Bleibt.' } }
+const stumm = await still(() => ergaenzeFilmWege(eintraege, liste))
+pruefe('ohne Rohdatei: keine Wege, keine Zeile im Protokoll', [eintraege, stumm.includes('Adressen für das Panel')], [{ [FILM]: { satz: 'Bleibt.' } }, false])
 
 console.log('Panel:')
 let auf = (): void => {}
@@ -224,15 +224,19 @@ pruefe('jede Pille sagt, ob es dort Geld kostet: Kauf, Abo, kostenlos', [links(A
 pruefe('ohne Adresse kein Link: freenet meinVOD', dom.wurzel.finde((k: MiniKnoten) => k.tagName === 'A' && /meinVOD/i.test(k.textContent ?? '')).length, 0)
 /* Der erste Durchlauf nach dem Wechsel, noch vor jedem Effekt: Die Wege des vorigen Films dürfen nicht am neuen stehen. */
 const gesehen: number[] = []
-const { useMitFilmWegen } = await import('../web/src/components/detail/film-wege.ts')
+const objekte: unknown[] = []
+const { mitFilmWegen, useMitFilmWegen } = await import('../web/src/components/detail/film-wege.ts')
 const { usePanelSynopse } = await import('../web/src/components/detail/panel-synopse.ts')
 const Sonde = ({ id }: { id: number }) => {
   const t = useMitFilmWegen(data.titleById.get(id), usePanelSynopse(id).synopsis)
   gesehen.push(t!.watchLinks?.length ?? 0)
+  objekte.push(t)
   return null
 }
 await act(async () => baum.render(h(Sonde, { id: FILM })))
 await ruhig()
+await act(async () => baum.render(h(Sonde, { id: FILM })))
+pruefe('neuer Durchlauf ohne neue Daten: dasselbe Titelobjekt, auch bei leerer Liste', [objekte.at(-1) === objekte.at(-2), mitFilmWegen(film1, []) === film1], [true, true])
 const bis = gesehen.length
 await act(async () => baum.render(h(Sonde, { id: ZWEITER })))
 await ruhig()

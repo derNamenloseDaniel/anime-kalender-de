@@ -8,7 +8,10 @@ import { antwortKopf } from '../web/src/components/detail/antwort-kopf.tsx'
 import { ausgabenJeKanal } from '../web/src/components/detail/chips-regeln.ts'
 import { kastenNotizVon } from '../web/src/components/detail/kasten-hinweise.ts'
 import { jpAngabe } from '../web/src/components/detail/kino.tsx'
-import { schreibweisenText } from '../web/src/components/detail/weitere.tsx'
+import { schreibweisenText, WeitereTitel } from '../web/src/components/detail/weitere.tsx'
+import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { translate } from '../web/src/lib/i18n.tsx'
 import '../web/src/lib/i18n-spaet.ts'
 
@@ -37,6 +40,19 @@ pruefe('Kasten: Start vorbei heißt seit', kopf.neben, 'ADN seit 02.10.2026 · d
 
 const ausgabe = (n: number, kanal?: string) => ({ platform: 'primevideo' as const, url: `https://www.amazon.de/dp/B0${n}`, kanal, geprueftAm: '2026-12-27' })
 pruefe('Ausgaben: je Anbieter und Kanal eine, mit Anzahl', ausgabenJeKanal({ ausgabenOhneDe: [ausgabe(1), ausgabe(2, 'ADN'), ausgabe(3)], streams: [] }).map((x) => [x.a.url.slice(-2), x.zahl]), [['01', 2], ['02', 1]])
+
+const pillen = (anzahl: number, kanal?: string): string => {
+  const title = { id: 1, streams: [], ausgabenOhneDe: Array.from({ length: anzahl }, (_, i) => ausgabe(i + 1, kanal)) } as unknown as Title
+  const zeilen = streamZeilen({ sortiertNachZugang: [], title, t: (k, v) => translate(k, v), today: '2026-12-28', folgenAngabeFuer: () => '', dubZeilen: () => [], releaseJePlattform: new Map(), streamReleases: [], releases: [], tvVorbei: [] })
+  return renderToStaticMarkup(createElement('div', null, ...zeilen))
+}
+const texte = (html: string): string[] => ['andere Ausgabe', '2 andere Ausgaben', '1 andere'].filter((s) => html.includes(`>${s}<`))
+pruefe('Ausgaben-Zeile: eine', texte(pillen(1)), ['andere Ausgabe'])
+pruefe('Ausgaben-Zeile: zwei als eine Zeile mit Anzahl', [texte(pillen(2)), pillen(2).split('amazon.de/dp/').length - 1], [['2 andere Ausgaben'], 1])
+pruefe('Ausgaben eines Kanals tragen keine Unterzeile', texte(pillen(2, 'ADN')), [])
+
+const schreibweise = renderToStaticMarkup(createElement(WeitereTitel, { title: { titleRomaji: 'Aaa', titleEn: 'Bbb', titleDe: 'Aaa', genres: [] } as unknown as Title }))
+pruefe('Aufklapper: eine Schreibweise', schreibweise.includes('>1 weitere Schreibweise<'), true)
 
 const termin = (platform: string, tag: string, hinweis: string): Release =>
   ({ slug: `${platform}-${tag}`, titleId: 1, platform, releaseType: 'weekly', hinweis, schedule: { firstEpisodeDate: tag, episodeCount: 2 }, sources: [] }) as unknown as Release

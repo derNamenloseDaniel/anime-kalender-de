@@ -1,5 +1,6 @@
 import { warn } from '../lib/util.ts'
-import { ladeBelegSperren, ladeQuarantaene } from '../lib/quarantaene.ts'
+import { ladeBelegSperren } from '../lib/beleg-sperre.ts'
+import { ladeQuarantaene } from '../lib/quarantaene.ts'
 import { vermerkeGeteilteAdressen } from './geteilte-adressen.ts'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import type { DataMeta, ZurueckgestellterTitel } from '../../shared/meta-typ.ts'

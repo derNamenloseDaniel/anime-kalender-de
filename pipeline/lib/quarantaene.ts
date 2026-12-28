@@ -2,10 +2,9 @@
  * Titel-Quarantäne (18.10.2026, Gate in `tools/quarantaene.mjs`): Prüfungen melden betroffene Titel, der Bau stellt sie zurück,
  * und Prüfungen, die „Titel nicht im Bestand“ melden, kennen die zurückgestellten aus `meta.json`.
  */
-import { readFileSync } from 'node:fs'
 import { markenZeile, type QuarantaeneEintrag } from '../../tools/quarantaene.mjs'
 import type { DataMeta } from '../../shared/types.ts'
-import type { AusgesetzterBeleg } from '../../shared/meta-typ.ts'
+import { ladeBauListe } from './beleg-sperre.ts'
 import { readJson } from './util.ts'
 import type { TerminGedaechtnis } from './news-verlauf.ts'
 
@@ -26,19 +25,9 @@ export function meldeTitel(ids: Iterable<number>, pruefung: string, grund: strin
   for (const id of new Set(ids)) melde(id, pruefung, grund)
 }
 
-/** Die JSON-Liste in der Datei aus `BAU_QUARANTAENE` (setzt nur `tools/commit-data.sh`); ohne Variable nichts. */
-function ladeListe(pfad: string | undefined): QuarantaeneEintrag[] {
-  return pfad ? (JSON.parse(readFileSync(pfad, 'utf8')) as QuarantaeneEintrag[]) : []
-}
-
 /** Die Titel, die der Bau zurückstellen soll (ohne die Beleg-Einträge). */
 export function ladeQuarantaene(pfad = process.env.BAU_QUARANTAENE): QuarantaeneEintrag[] {
-  return ladeListe(pfad).filter((e) => !e.beleg)
-}
-
-/** Die Handbelege (Titel und Seite), die der Bau nicht verwenden soll (`lib/beleg-sperre.ts`). */
-export function ladeBelegSperren(pfad = process.env.BAU_QUARANTAENE): AusgesetzterBeleg[] {
-  return ladeListe(pfad).flatMap(({ titleId, beleg, pruefung, grund }) => (beleg ? [{ titleId, beleg, pruefung, grund }] : []))
+  return ladeBauListe(pfad).filter((e) => !e.beleg)
 }
 
 /** Ohne die Einträge zurückgestellter Titel — für Bau-Schritte, die Titel außerhalb des Hauptbestands führen (`ohne-synchro.json`). */

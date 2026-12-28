@@ -91,7 +91,8 @@ assert.equal(text.status, 0, text.aus)
 assert.ok(text.aus.includes(`2 Handbeleg(e) nicht verwendet: 900031 an ${SEITE}`), text.aus)
 
 // Die Bausteine einzeln: Titel-Einträge sind keine Beleg-Sperren und umgekehrt; ohne Sperren bleibt das Sieb, wie es ist.
-const { ladeBelegSperren, ladeQuarantaene } = await import('../pipeline/lib/quarantaene.ts')
+const { ladeBelegSperren } = await import('../pipeline/lib/beleg-sperre.ts')
+const { ladeQuarantaene } = await import('../pipeline/lib/quarantaene.ts')
 const { oderAusgesetzt } = await import('../pipeline/lib/beleg-sperre.ts')
 const titelEintrag = { titleId: 900034, pruefung: 'p', grund: 'g' }
 const belegEintrag = { titleId: 900031, beleg: SEITE, pruefung: 'p', grund: 'g' }

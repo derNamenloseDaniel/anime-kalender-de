@@ -49185,7 +49185,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-27'
   note: "Tonspuren: Deutsch, English, Español (España), Español (España) [descripción de audio], Español (Latinoamérica), Français, Italiano, Polski, Português (Brasil), 日本語 — Amazon-Seite B0CWKZ91KX: alle 21 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.dcad0caa-9067-40cb-889c-e1d5fa580137 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 # 28.12.2026 (N203): aniverse bei Prime ohne deutschen Ton. Quellen nach Datum: Ankündigung Anime2You 1037014 (02.08., „Synchro“, Deutsch) und Messung 31.08. (Deutsch) sind älter
 # als die Messungen 13.10. und 21.12. (nur Japanisch, alle 17 Folgen) und Anime2You 1043903 (24.08.) und 1068225 (05.11.), die für aniverse nur Japanisch nennen. Die jüngeren gelten.
 - anilistId: 184591
@@ -49196,7 +49195,6 @@
   checkedAt: '2026-12-28'
   zweiteQuelle: "Anime2You 2026-11-05: Der Streaming-Channel aniverse bietet alle Episoden bereits in der japanischen Originalvertonung mit deutschen Untertiteln auf Abruf an. — https://www.anime2you.de/news/1068225/"
   note: "Messungen 13.10. und 21.12. nur Japanisch, Anime2You 05.11. ebenso."
-
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-28 ---
 
 - anilistId: 2759
@@ -49206,7 +49204,6 @@
   dub: true
   checkedAt: '2026-12-28'
   note: "Film, Titelseite ohne Anmeldung (Linkprüfung): Audio Deutsch, Englisch, Spanisch (Spanien), Französisch, Italienisch, Japanisch — gilt für den Film, nicht je Folge"
-
 - anilistId: 3784
   title: "Evangelion: 2.22 - You Can (Not) Advance."
   platform: netflix
@@ -49214,7 +49211,6 @@
   dub: true
   checkedAt: '2026-12-28'
   note: "Film, Titelseite ohne Anmeldung (Linkprüfung): Audio Deutsch, Englisch, Spanisch (Spanien), Französisch, Italienisch, Japanisch — gilt für den Film, nicht je Folge"
-
 - anilistId: 3785
   title: "Evangelion: 3.33 - You Can (Not) Redo."
   platform: netflix
@@ -49222,7 +49218,6 @@
   dub: true
   checkedAt: '2026-12-28'
   note: "Film, Titelseite ohne Anmeldung (Linkprüfung): Audio Deutsch, Englisch, Spanisch (Spanien), Französisch, Italienisch, Japanisch — gilt für den Film, nicht je Folge"
-
 - anilistId: 3786
   title: "Evangelion: 3.0+1.01 Thrice upon a Time"
   platform: netflix
@@ -49230,3 +49225,431 @@
   dub: true
   checkedAt: '2026-12-28'
   note: "Film, Titelseite ohne Anmeldung (Linkprüfung): Audio Deutsch, Englisch, Spanisch (Spanien), Französisch, Italienisch, Japanisch — gilt für den Film, nicht je Folge"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-28 ---
+
+- anilistId: 131520
+  title: "The Quintessential Quintuplets Movie"
+  platform: netflix
+  url: https://www.netflix.com/title/81717895
+  available: false
+  checkedAt: '2026-12-28'
+  note: "Vom Durchgang als nicht bei Netflix gemeldet — Erinnern ohne Datum, bei uns abrufbar: Abgang"
+- anilistId: 21700
+  title: "Akashic Records of Bastard Magical Instructor"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0B8Q9YCN5
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0B8Q9YCN5: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.f7bf61aa-422b-4f3e-ac0a-b5582dfba21e — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 162804
+  title: "Alya Sometimes Hides Her Feelings in Russian"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0D1TGPGCD
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0D1TGPGCD: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.03043794-4536-43c0-aba4-9f1b089a3ddb — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: -100665287
+  title: "Arendelles Weihnachtsfeuer"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-a53dd6d2-88c7-4d51-a74b-d6cb009c5f10
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: en"
+- anilistId: -100200481
+  title: "Der blaue Regenschirm"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-485dfee2-2716-4b71-9be1-4b4c226acd5e
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: ar, da, el, en, es-419, es-ES, fi, fr-CA, he, nl, no, pl, pt-BR, pt-PT, tr"
+- anilistId: -100013930
+  title: "Der Vogelschreck"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-0d4a9072-9fb7-4f70-a0e0-046b403af359
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: da, en, es-419, fi, no, pl, pt-BR, pt-PT, sv"
+- anilistId: -100067571
+  title: "Die Kunst des Skilaufens"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-3df001ac-2bc3-4d0e-9243-919505b959d3
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: ar, ar-EG, cs, da, el, en, fi, he, hu, ja, ko, no, pl, pt-PT, ro, sv, tr, yue"
+- anilistId: 6547
+  title: "Angel Beats!"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/0KNPPCSF2NOMXZFXGQ3HQVUFVK
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite 0KNPPCSF2NOMXZFXGQ3HQVUFVK: alle 13 Folgen geprüft, Abos: animedigitalde, zugang=abo, gti=amzn1.dv.gti.28ee6baa-4b92-4c21-b966-144633824d44 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: -101028851
+  title: "Die Schöne und das Biest: 30 Jahre voller Magie"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-cc582fd2-16d2-41e9-83b3-34d573ad5c32
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: en"
+- anilistId: -100777350
+  title: "Dories Unterwasserkamera"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-26dac2ab-be3e-4799-bc2e-be105dc0b409
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: en"
+- anilistId: -100072962
+  title: "George and A.J."
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-c383df4c-02f3-4d73-a40f-474b1840a4bc
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: ar-EG, cmn-TW, en, ja, ko, tr, yue"
+- anilistId: -100083564
+  title: "La Luna - Mondlicht"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-fad7407a-95a1-492c-9f4c-2f8eb2f7769c
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: da, en, es-419, es-ES, fi, fr-FR, it, ja, ko, nl, no, pl, pt-BR, pt-PT, yue"
+- anilistId: -100116440
+  title: "Maggie Simpson in „Der längste Kita-Tag“"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-066a121a-a89a-44a8-9f2d-56b21f0c7241
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: el, en, he, ja, pl, ro, tr"
+- anilistId: -100673595
+  title: "Maggie Simpson in \"Spiel mit dem Schicksal\""
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-6ea838b5-b5ac-45e0-8980-881d906a91a0
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: el, en, pl, ro, tr"
+- anilistId: -100234862
+  title: "Mr Hublot"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-3109d4c4-b60d-46f6-8396-93a5696fed97
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: en"
+- anilistId: -100013042
+  title: "Presto"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-d2f998e4-4adb-43e6-a3a6-17b7678c9299
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: ar, el, en, es-419, fr-CA, he, nl, pl, pt-BR, tr"
+- anilistId: -100024480
+  title: "Teilweise wolkig"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-dde5c7d0-bba6-422b-82a4-040b271d4660
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: da, en, es-419, fi, ko, nl, no, pl, pt-PT, sv"
+- anilistId: -100379779
+  title: "The Present"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-ec1efd66-3e21-47f9-bed4-62cc72e531ee
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: en"
+- anilistId: -100352812
+  title: "Tick Tock Tale"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-f04b124c-690e-4f0a-ae14-37f8c7261e0f
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: cmn-TW, en, es-419, fr-CA, he, pl, yue"
+- anilistId: 164702
+  title: "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CYKF28KJ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, English [Audio Description], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0CYKF28KJ: nur 12 von 12 Folgen geladen — Rest ungeprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.f267b321-5228-4d48-a08c-841c3b31c08e — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: -100048617
+  title: "Vater und Tochter"
+  platform: disneyplus
+  url: https://www.disneyplus.com/browse/entity-7b9d4bde-e4e9-46c8-8786-362486672e70
+  dub: false
+  checkedAt: '2026-12-28'
+  note: "Folge 1 ohne deutschen Ton — Tonspuren: en"
+- anilistId: 185756
+  title: "As a Reincarnated Aristocrat, I’ll Use My Appraisal Skill to Rise in the World: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HJ82WR5Z
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 11
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    - from: 12
+      to: 12
+      dub: false
+      checked: [12]
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Folgen 1–11 mit deutschem Ton, Folge 12 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0HJ82WR5Z: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.8953ff37-b057-417a-b8c7-b8f2103752d8 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 126047
+  title: "Battle Game in 5 Seconds"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0CGLZSG1P
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0CGLZSG1P: alle 12 Folgen geprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.477a0d9e-ccf0-40a2-bd3a-b82b823aa1da — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 21066
+  title: "Beautiful Bones: Sakurako’s Investigation"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CH5G91JZ
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 11
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    - from: 12
+      to: 12
+      dub: false
+      checked: [12]
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Folgen 1–11 mit deutschem Ton, Folge 12 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0CH5G91JZ: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.d02d4fe9-b131-4a6b-8a73-24d699253796 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 166715
+  title: "Black Butler: Public School Arc"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CWD34LX8
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, 日本語 — Amazon-Seite B0CWD34LX8: alle 11 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.c91ac4b1-c321-45cf-a39b-78935d20aa47 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 106479
+  title: "Bofuri: I Don’t Want to Get Hurt, So I’ll Max Out My Defense."
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0B8NVPWJX
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, 日本語 — Amazon-Seite B0B8NVPWJX: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.e4bbffe8-ac83-4e5a-bf92-00ce5c3effaf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 106479
+  title: "Bofuri: I Don’t Want to Get Hurt, So I’ll Max Out My Defense."
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0H3G5QRTC
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, 日本語 — Amazon-Seite B0H3G5QRTC: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.e4bbffe8-ac83-4e5a-bf92-00ce5c3effaf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 156067
+  title: "Campfire Cooking in Another World with My Absurd Skill"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0BX4FW2GD
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0BX4FW2GD: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.c9c10dd9-d813-4e3f-97c4-6ae3bb439fd3 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 170577
+  title: "Campfire Cooking in Another World with My Absurd Skill: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FY4BV379
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0FY4BV379: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.2ff651be-5236-46b6-9525-904f09f7cdf6 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 156067
+  title: "Campfire Cooking in Another World with My Absurd Skill"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CKNVB7L8
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0CKNVB7L8: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.c9c10dd9-d813-4e3f-97c4-6ae3bb439fd3 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 105156
+  title: "Cautious Hero: The Hero Is Overpowered but Overly Cautious"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJN3VCHV
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, 日本語 — Amazon-Seite B0CJN3VCHV: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.bbe25ecd-4d1c-4100-be6b-4f0f7641a423 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 100977
+  title: "Cells at Work!"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B085X377WQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, 日本語 — Amazon-Seite B085X377WQ: alle 14 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.d1287326-6b07-40b7-a900-bc30d221ac99 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 108631
+  title: "Cells at Work!! Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CGT6HF9H
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, Français, 日本語 — Amazon-Seite B0CGT6HF9H: alle 8 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.79b41d3b-7c25-44d3-91a2-db4cbc76558f — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 117533
+  title: "Cells at Work! Code Black"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CGVTMXJL
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, Français, 日本語 — Amazon-Seite B0CGVTMXJL: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.78b24fd9-7971-47cf-8408-64ab82ebed6b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 108631
+  title: "Cells at Work!! Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CGT6JL89
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, Français, 日本語 — Amazon-Seite B0CGT6JL89: alle 8 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.79b41d3b-7c25-44d3-91a2-db4cbc76558f — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 170130
+  title: "Chillin’ in Another World with Level 2 Super Cheat Powers"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CW872C45
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Français, Português (Brasil), 日本語 — Amazon-Seite B0CW872C45: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.206a031a-8921-420c-8beb-f51142d3b6cd — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 97832
+  title: "Citrus"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHJL15DV
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Русский, 日本語 — Amazon-Seite B0CHJL15DV: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.3a1bfe2b-85b8-4d08-8005-14c4f2e7ee9d — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 146066
+  title: "Classroom of the Elite: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CQ748BQ3
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0CQ748BQ3: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.d4ee8ec9-0dba-4f95-bc81-4978018e8312 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 146066
+  title: "Classroom of the Elite: Staffel 3"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0G75LX98H
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0G75LX98H: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.d4ee8ec9-0dba-4f95-bc81-4978018e8312 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 145545
+  title: "Classroom of the Elite: Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0F1DKXTW7
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0F1DKXTW7: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.a73e5f14-91e1-421e-a347-41c4a979ed8b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 180745
+  title: "Classroom of the Elite 4th Season: Second Year, First Semester"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GYFVBMRM
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, Deutsch [Audiobeschreibung], English, English [Audio Description], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Français, Français [Audiodescription], Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0GYFVBMRM: alle 16 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.7f5745bb-cfc6-4a6b-83eb-3fc1703faa3d — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 99423
+  title: "Darling in the Franxx"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CH3V1LLS
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), Русский, 日本語, English (US) — Amazon-Seite B0CH3V1LLS: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.c498915a-7d41-4ad9-aec8-d73c90d0ac03 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 162803
+  title: "Dead Mount Death Play (Cour 2)"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CGRZ8QVL
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Français, 日本語 — Amazon-Seite B0CGRZ8QVL: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.a65a02bd-937c-4cda-b477-e20815ebcb01 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 97907
+  title: "Death March to the Parallel World Rhapsody"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CHPNCXVH
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), Русский, 日本語 — Amazon-Seite B0CHPNCXVH: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.de4bd98d-06a0-444b-a174-6f74567e8b1c — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 110353
+  title: "Deca-Dence"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CLX69B6F
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), Русский, 日本語 — Amazon-Seite B0CLX69B6F: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.f21939ca-61c6-4c69-b6f6-c4c3770bb20f — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 101922
+  title: "Demon Slayer: Kimetsu no Yaiba"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CG79DT6Y
+  dub: true
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High — Amazon-Seite B0CG79DT6Y: alle 26 Folgen geprüft, Abos: Prime, aniversede, rtlde, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.e24ba63e-4d8d-4d35-abc6-930ca21b5e20"
+- anilistId: 849
+  title: "Die Melancholie der Haruhi Suzumiya"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CGZXLB4V
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 7
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7]
+    - from: 8
+      to: 8
+      dub: false
+      checked: [8]
+    - from: 9
+      to: 11
+      dub: true
+      checked: [9, 10, 11]
+    - from: 12
+      to: 14
+      dub: false
+      checked: [12, 13, 14]
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Folgen 1–7 mit deutschem Ton, Folge 8 ohne deutschen Ton, Folgen 9–11 mit deutschem Ton, Folgen 12–14 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0CGZXLB4V: alle 28 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.75d46ef3-abec-4ad3-a163-24524c536523 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 849
+  title: "Die Melancholie der Haruhi Suzumiya"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0H4D7JPHB
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 7
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7]
+    - from: 8
+      to: 8
+      dub: false
+      checked: [8]
+    - from: 9
+      to: 11
+      dub: true
+      checked: [9, 10, 11]
+    - from: 12
+      to: 14
+      dub: false
+      checked: [12, 13, 14]
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Folgen 1–7 mit deutschem Ton, Folge 8 ohne deutschen Ton, Folgen 9–11 mit deutschem Ton, Folgen 12–14 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0H4D7JPHB: alle 28 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.75d46ef3-abec-4ad3-a163-24524c536523 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 120697
+  title: "Don’t Toy with Me, Miss Nagatoro"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0CJ8HNNWS
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), Русский, 日本語 — Amazon-Seite B0CJ8HNNWS: alle 12 Folgen geprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.a65ff917-b357-40bb-a8d3-927cff47d2c2 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

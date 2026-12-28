@@ -265,6 +265,7 @@ export const TEXTE_SPAET = {
   'saison.hinweisJetzt': '{n} Serien dieser Saison mit deutscher Fassung oder Ankündigung, {de} davon schon auf Deutsch.',
   'saison.hinweisEins': 'Eine Serie dieser Saison mit deutscher Fassung oder Ankündigung.',
   'saison.hinweisZuletzt': 'Letzte Saison: {n} Serien mit deutscher Fassung oder Ankündigung, {de} davon schon auf Deutsch.',
+  'saison.hinweisOffen': 'Noch offen: {n}.',
   'saison.hinweisAusblick': '{n} Serien in Japan, {ohne} davon noch ohne Termin. „Noch offen“ heißt: Wir kennen noch keine deutsche Fassung.',
   'saison.jahrOffen': '{jahr}, Saison offen',
   'saison.ohneTermin': 'Ohne Termin',

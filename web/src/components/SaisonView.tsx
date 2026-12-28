@@ -4,13 +4,12 @@ import { todayIso } from '@shared/time.ts'
 import { loadJson, type Dataset } from '../lib/data.ts'
 import { Ladeplatz } from './Ladeplatz.tsx'
 import { useLang, type TranslationKey } from '../lib/i18n.tsx'
-import { saisonText, saisonVon, versetzt, zeilenDerSaison, type SaisonDatei, type SaisonZeile } from '../lib/saison.ts'
+import { saisonHinweis, saisonText, saisonVon, versetzt, zeilenDerSaison, type SaisonDatei, type SaisonZeile } from '../lib/saison.ts'
 import { SAISON_REITER, type SaisonReiter } from '../lib/router.ts'
 import { SaisonAusblick } from './SaisonAusblick.tsx'
 import { SaisonKarte } from './SaisonKarte.tsx'
 
 const REITER = { jetzt: 'saison.reiterJetzt', zuletzt: 'saison.reiterZuletzt', ausblick: 'saison.reiterAusblick' } as const
-const HINWEIS = { jetzt: 'saison.hinweisJetzt', zuletzt: 'saison.hinweisZuletzt' } as const
 
 /**
  * **Der Saison-Überblick** (Daniel, 07.10.2026, Anordnung 2 mit Reitern): aktuelle, letzte und nächste Anime-Saison in einer Ansicht — was davon auf Deutsch zu sehen ist,
@@ -42,7 +41,6 @@ export function SaisonView({ data, favorites, oeffne, reiter, setReiter }: {
     () => (reiter === 'ausblick' || wartetAufVoll ? [] : zeilenDerSaison(data.titles, data.releasesByTitle, saisons[reiter], datei)),
     [data, datei, reiter, wartetAufVoll, heute.jahr, heute.saison], // eslint-disable-line react-hooks/exhaustive-deps
   )
-  const deutsch = zeilen.filter((z) => z.deutsch).length
   const erschienen = zeilen.filter((z) => z.erschienen)
   const kommt = zeilen.filter((z) => !z.erschienen)
   const gruppe = (titel: TranslationKey | undefined, liste: SaisonZeile[]) =>
@@ -80,7 +78,7 @@ export function SaisonView({ data, favorites, oeffne, reiter, setReiter }: {
         <SaisonAusblick data={data} datei={datei} favorites={favorites} oeffne={oeffne} />
       ) : (
         <>
-          <p className="mt-3 text-sm text-ak-leise">{t(zeilen.length === 1 ? 'saison.hinweisEins' : HINWEIS[reiter], { n: zeilen.length, de: deutsch })}</p>
+          <p className="mt-3 text-sm text-ak-leise">{saisonHinweis(zeilen, reiter, t)}</p>
           {zeilen.length === 0 && <p className="mt-6 rounded-lg border border-dashed border-ak-rand p-4 text-sm text-ak-leise">{t('saison.leer', { saison: saisonText(saisons[reiter]) })}</p>}
           {gruppe(kommt.length > 0 && erschienen.length > 0 ? 'saison.erschienen' : undefined, erschienen)}
           {gruppe(erschienen.length > 0 ? 'saison.kommt' : undefined, kommt)}

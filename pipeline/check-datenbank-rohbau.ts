@@ -16,7 +16,7 @@ import { festeUhr } from '../tools/feste-uhr.ts'
 import { mitRohbau, schreibeRohbau } from './lib/ansicht-rohbau.ts'
 import { DATENBANK_ROHBAU, datenbankHtml } from './lib/datenbank-rohbau.ts'
 import { rohbauMaengel } from './lib/rohbauten.ts'
-import { ROHBAU_SKRIPT } from './lib/rohbau-skript.ts'
+import { ROHBAU_SKRIPT, type RohbauRegeln } from './lib/rohbau-skript.ts'
 
 const HEUTE = '2026-12-28'
 const MORGEN = '2026-12-29'
@@ -84,7 +84,7 @@ const seite = mitRohbau(SEITE, '<i>$1 roh</i>', { tag: HEUTE })
 pruefe('das Bündel lädt vor, startet aber nicht von selbst', seite.includes('<link rel="modulepreload" crossorigin href="/assets/index-A$&.js">') && !seite.includes('<script type="module"'))
 pruefe('der Rohbau steht für Vorlesende stumm vor der App, sein Skript dazwischen', /<div id="ak-rohbau" aria-hidden="true"><i>\$1 roh<\/i><\/div>\s*<script>[^]*<\/script>\s*<div id="root"><\/div>/.test(seite))
 pruefe('unsichtbar, bis das Skript ihn zeigt', seite.includes('#ak-rohbau{display:none;'))
-pruefe('das Skript bekommt Bündel und Tag', seite.includes(`("/assets/index-A$&.js", "${HEUTE}")</script>`))
+pruefe('das Skript bekommt Bündel und Tag', seite.includes(`({"buendel":"/assets/index-A$&.js","tag":"${HEUTE}"})</script>`))
 pruefe('ohne Karten bleibt die Seite, wie sie war', mitRohbau(SEITE, '', { tag: HEUTE }) === SEITE)
 pruefe('ohne Bündel bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('<script type="module"', '<script'), 'x', { tag: HEUTE })))
 pruefe('ohne Platz für die App bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('id="root"', 'id="wurzel"'), 'x', { tag: HEUTE })))
@@ -102,7 +102,7 @@ try {
   pruefe('gilt sie nicht mehr, nicht', (await rohbauMaengel(dist, '2026-12-30')).length === 0)
   pruefe('dann schreibt der Bau auch keinen', (await schreibeRohbau(DATENBANK_ROHBAU, dist, '2026-12-30')).startsWith('datenbank/ ohne') && readFileSync(datei, 'utf8') === SEITE)
   const meldung = await schreibeRohbau(DATENBANK_ROHBAU, dist, HEUTE)
-  pruefe('der Bau schreibt ihn in die Seite', /^datenbank\/ \d+ KB$/.test(meldung) && karten(readFileSync(datei, 'utf8')) === '1234' && readFileSync(datei, 'utf8').includes(`"${HEUTE}")</script>`) && (await rohbauMaengel(dist, HEUTE)).length === 0, meldung)
+  pruefe('der Bau schreibt ihn in die Seite', /^datenbank\/ \d+ KB$/.test(meldung) && karten(readFileSync(datei, 'utf8')) === '1234' && readFileSync(datei, 'utf8').includes(`"tag":"${HEUTE}"})</script>`) && (await rohbauMaengel(dist, HEUTE)).length === 0, meldung)
 } finally {
   rmSync(dist, { recursive: true, force: true })
 }
@@ -117,6 +117,8 @@ interface Lage {
   tag?: string
   lcp?: boolean
   bildDa?: boolean
+  regeln?: Omit<RohbauRegeln, 'tag'>
+  speicher?: Record<string, string>
 }
 type Hoerer = (e: unknown) => void
 interface Karte {
@@ -143,6 +145,7 @@ class Stand {
   hoerer: Record<string, Hoerer> = {}
   wecker: Wecker[] = []
   rahmen: (() => void)[] = []
+  gelesen = false
   klassen = new Set(['ak-laedt', 'ak-geruest'])
   feuere(name: string, e: object = {}): void {
     this.hoerer[name]?.(e)
@@ -168,7 +171,7 @@ function dokumentFuer(b: Stand, vorgeladen: string | null, bildDa: boolean): obj
   const merke = (art: string) => (name: string, f: Hoerer) => void (b.hoerer[`${art}-${name}`] = f)
   const bild = { complete: bildDa, getAttribute: () => '/a.jpg', addEventListener: merke('bild') }
   const stil = { set display(w: string) { b.sichtbar = w === 'block' } }
-  const rohbau = { style: stil, querySelector: () => bild, remove: () => void (b.weg = true), addEventListener: merke('rohbau') }
+  const rohbau = { style: stil, querySelector: (wahl: string) => (wahl === '.ak-ungelesen' ? { remove: () => void (b.gelesen = true) } : bild), remove: () => void (b.weg = true), addEventListener: merke('rohbau') }
   const ziel = (x: number, y: number) => ({ dispatchEvent: (e: { type: string }) => void (b.geklickt = `${e.type} ${x},${y} ${b.weg ? 'danach' : 'davor'}`) })
   const jeId: Record<string, () => object | null> = { 'ak-rohbau': () => rohbau, 'ak-fehler': () => (b.fehler ? {} : null) }
   const jeWahl: Record<string, () => object | null> = {
@@ -186,7 +189,7 @@ function dokumentFuer(b: Stand, vorgeladen: string | null, bildDa: boolean): obj
   }
 }
 
-function browser({ geruest = true, vorgeladen = '/a.jpg', breite = 390, hoehe = 844, art = 'navigate', tag = HEUTE, lcp = true, bildDa = false }: Lage = {}): Stand {
+function browser({ geruest = true, vorgeladen = '/a.jpg', breite = 390, hoehe = 844, art = 'navigate', tag = HEUTE, lcp = true, bildDa = false, regeln = {}, speicher = {} }: Lage = {}): Stand {
   const b = new Stand()
   if (!geruest) b.klassen.delete('ak-geruest')
   class Beobachter {
@@ -202,6 +205,7 @@ function browser({ geruest = true, vorgeladen = '/a.jpg', breite = 390, hoehe = 
   }
   const umwelt = {
     document: dokumentFuer(b, vorgeladen, bildDa),
+    localStorage: { getItem: (k: string) => speicher[k] ?? null },
     innerWidth: breite,
     innerHeight: hoehe,
     performance: { getEntriesByType: () => [{ type: art }] },
@@ -214,7 +218,7 @@ function browser({ geruest = true, vorgeladen = '/a.jpg', breite = 390, hoehe = 
     setInterval: (f: () => void, ms: number) => b.wecker.push({ bei: ms, f, alle: ms }),
     clearInterval: (n: number) => void (b.wecker[n - 1]!.bei = Infinity),
   }
-  new Function(...Object.keys(umwelt), `(${ROHBAU_SKRIPT})('/b.js', '${HEUTE}')`)(...Object.values(umwelt))
+  new Function(...Object.keys(umwelt), `(${ROHBAU_SKRIPT})(${JSON.stringify({ buendel: '/b.js', tag: HEUTE, ...regeln })})`)(...Object.values(umwelt))
   return b
 }
 
@@ -227,6 +231,11 @@ for (const [name, lage] of NICHT) {
   pruefe(`nicht: ${name}; er fällt weg, das Bündel startet sofort`, !b.sichtbar && b.weg && b.start === 1, { sichtbar: b.sichtbar, weg: b.weg, start: b.start })
 }
 pruefe('gerade noch: 639 px breit, 960 px hoch', browser({ breite: 639, hoehe: 960 }).sichtbar)
+const NEWS: RohbauRegeln['ohne'] = [['favorites', '\\d'], ['ecchiZeigen', '1']]
+const gilts = (speicher: Record<string, string>) => browser({ regeln: { ohne: NEWS }, speicher }).sichtbar
+pruefe('News: nicht mit gemerkten Titeln oder eingeschaltetem Ecchi, aber mit leerer Merkliste', !gilts({ favorites: '[21]' }) && !gilts({ ecchiZeigen: '1' }) && gilts({ favorites: '[]', ecchiZeigen: '0' }) && gilts({}))
+const gelesen = (stand: string) => browser({ regeln: { gelesen: ['pn-gesehen', '2026-12-28'] }, speicher: { 'pn-gesehen': stand } })
+pruefe('News: wer alles gelesen hat, sieht keinen Punkt, sonst schon', gelesen('2026-12-28').gelesen && gelesen('2026-12-28').sichtbar && !gelesen('2026-12-27').gelesen && !browser().gelesen)
 
 console.log('\nSkript: wann das Bündel startet')
 let b = browser()

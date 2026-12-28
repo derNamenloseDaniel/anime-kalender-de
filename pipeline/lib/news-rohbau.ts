@@ -8,10 +8,13 @@
  *   stünden vorn.
  */
 import { createElement as h } from 'react'
+import { aufmacherAus } from '../../shared/news-aufmacher.ts'
 import { erstReicht } from '../../shared/news-teil.ts'
 import { START_KOEPFE, type StartKopf } from '../../shared/start-koepfe.ts'
 import type { DataMeta } from '../../shared/types.ts'
+import { istEcchi } from '../../web/src/lib/ecchi.ts'
 import { GESEHEN_SCHLUESSEL } from '../../web/src/lib/gesehen-schluessel.ts'
+import { aufmacherBild } from '../../web/src/lib/news-bild.ts'
 import { nichts, zeichneRohbau, type Rohbau } from './ansicht-rohbau.ts'
 
 /** Kein Tag liegt danach: Mit ihm als erstem ganzen Tag (`NewsErst.ab`) zeichnet die Ansicht keine Ausgabe; auch das Kino dahinter entfällt, es rückte sonst nach oben. */
@@ -26,13 +29,13 @@ function ohneZurueckgezogene(kopf: StartKopf): StartKopf {
 
 /** Das HTML der ersten Bildschirmseite für `heute`; leer ohne große Kachel mit Bild und an einem Tag, für den die Kopfdatei nicht reicht. */
 export async function newsHtml(kopf: StartKopf, meta: DataMeta, heute: string): Promise<string> {
-  if (!kopf.erst || !erstReicht(kopf.erst, heute)) return ''
-  const html = await zeichneRohbau('news', async () => {
+  const ecchi = new Set(kopf.titles.filter(istEcchi).map((t) => t.id))
+  const [grosse] = aufmacherAus(kopf.news ?? [], heute, (id) => ecchi.has(id))
+  if (!kopf.erst || !erstReicht(kopf.erst, heute) || !grosse || !aufmacherBild(grosse.e).src) return ''
+  return zeichneRohbau('news', async () => {
     const [{ NewsView }, { kopfDatensatz }] = await Promise.all([import('../../web/src/components/NewsView.tsx'), import('../../web/src/lib/data.ts')])
     return h(NewsView, { data: kopfDatensatz(ohneZurueckgezogene(kopf), meta), oeffne: nichts })
   })
-  /* Nur die große Kachel trägt schon ein Bild; ohne sie gäbe es nichts, was früher zu sehen wäre. */
-  return html.includes('<img ') ? html : ''
 }
 
 export const NEWS_ROHBAU: Rohbau<StartKopf> = {

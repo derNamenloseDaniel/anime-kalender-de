@@ -186,6 +186,7 @@
 
   function bericht() {
     return {
+      anbieter: 'adn',
       erzeugtAm: new Date().toISOString(),
       version: globalThis.akKontext.version(),
       adresse: location.href,

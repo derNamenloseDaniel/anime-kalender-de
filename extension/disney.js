@@ -828,6 +828,7 @@
       }
     }
     return {
+      anbieter: 'disney',
       erzeugtAm: new Date().toISOString(),
       version: globalThis.akKontext.version(),
       adresse: location.href,

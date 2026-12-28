@@ -6,7 +6,7 @@
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import type { Dataset } from '../web/src/lib/data.ts'
 import { EMPTY_FILTERS, filterEvents, filterTitles } from '../web/src/lib/filters.ts'
-import { sucheMitFundstellen, woerter, type Fundstelle } from '../web/src/lib/search.ts'
+import { ladeSuchVarianten, sucheMitFundstellen, woerter, type Fundstelle } from '../web/src/lib/search.ts'
 import { kuerzelVon, passtZusatz, zerlegeEingabe } from '../web/src/lib/such-varianten.ts'
 
 let fehler = 0
@@ -66,6 +66,10 @@ const kurz = (q: string): number[] => suche(q).map((id) => id - 900000)
 /** Sucht in einer kleinen Liste; je Eintrag alle Namen, der erste ist der sichtbare. Heraus kommen die sichtbaren Namen. */
 const inListe = (liste: string[][], q: string, format?: (n: string[]) => string): string[] =>
   sucheMitFundstellen(liste, q, (n) => n.map((text) => ({ art: 'titel' as const, text })), (n) => n, (n) => n[0]!, format).map((t) => t.item[0]!)
+
+/* Vor dem Paket zählt die Eingabe wörtlich, nichts geht kaputt. */
+pruefe('ohne Paket: wörtliche Suche', [kurz('naruto'), kurz('naruto deutsch'), kurz('mha')], [[6, 5, 7], [], [1]])
+pruefe('das Paket lädt', await ladeSuchVarianten(), true)
 
 /* Nebenwörter schränken nichts ein. */
 const naruto = kurz('naruto')

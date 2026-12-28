@@ -3,8 +3,10 @@
  * fehlen (die zweite Staffel ist nur ein Termin am Werk). Feste Fixtures, kein Datenbestand.
  * Aufruf: npx tsx pipeline/check-suche-staffel-angabe.ts
  */
-import { sucheMitFundstellen, sucheZweistufig, woerter } from '../web/src/lib/search.ts'
+import { ladeSuchVarianten, sucheMitFundstellen, sucheZweistufig, woerter } from '../web/src/lib/search.ts'
 import { zerlegeEingabe } from '../web/src/lib/such-varianten.ts'
+
+await ladeSuchVarianten()
 
 type T = { name: string }
 const titel: T[] = [

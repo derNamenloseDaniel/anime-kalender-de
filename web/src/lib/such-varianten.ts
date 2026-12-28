@@ -1,8 +1,11 @@
 /**
  * Was eine Eingabe außer dem Namen noch sagt („deutsch“, „Staffel 2“, „Film“), und unter welchen Kürzeln ein Name bekannt ist (28.12.2026).
- * Wortlisten kommen aus `woerter()`: klein geschrieben, ohne Umlautpunkte.
+ * Lädt erst mit der ersten Suche (`ladeSuchVarianten`), der Start braucht nichts davon. Wortlisten kommen aus `woerter()`: klein geschrieben, ohne Umlautpunkte.
  */
-import { FUELLWOERTER, woerter } from './such-text.ts'
+import { FUELLWOERTER, normalize, woerter } from './such-text.ts'
+import { fundstellenFuer, mische, sucheStufen, TAKT_MS, type Bewertet, type Fundstelle, type SucheErgebnis, type Suchfeld, type Titelstufe } from './search.ts'
+
+export { tippAbstand, trifftUngefaehr, wortTrifftUngefaehr } from './such-aehnlich.ts'
 
 /** Wörter, die auf dieser Seite für jeden Titel gelten. Sie schränken nichts ein. */
 const NEBENSACHE = new Set(['deutsch', 'deutsche', 'deutscher', 'german', 'ger', 'dub', 'dubbed', 'synchro', 'synchronisation', 'synchronisiert', 'anime', 'serie', 'stream', 'streams', 'streamen', 'streaming'])
@@ -84,7 +87,7 @@ export function passtZusatz(z: Zusatz, eingabe: string[], namen: string[][], for
 }
 
 /** Die Treffer, zu denen Staffel oder Film passt, die passendsten zuerst (`passtZusatz`), sonst in ihrer Reihenfolge. */
-export function waehleNachZusatz<T, E extends { item: T }>(werk: E[], alle: string[], zusatz: Zusatz, titel: (item: T) => string[], format?: (item: T) => string | undefined): E[] {
+function waehleNachZusatz<T, E extends { item: T }>(werk: E[], alle: string[], zusatz: Zusatz, titel: (item: T) => string[], format?: (item: T) => string | undefined): E[] {
   const ohneFuell = (w: string[]) => w.filter((x) => !FUELLWOERTER.has(x))
   const eingabe = ohneFuell(alle)
   const stufen: E[][] = []
@@ -96,7 +99,7 @@ export function waehleNachZusatz<T, E extends { item: T }>(werk: E[], alle: stri
 }
 
 /** Trägt ein Titel auch das Nebenwort im sichtbaren Namen („The Walking Dead Anime Series“), steht er vorn. */
-export function woertlichZuerst<T, E extends { item: T }>(werk: E[], alle: string[], name?: (item: T) => string): E[] {
+function woertlichZuerst<T, E extends { item: T }>(werk: E[], alle: string[], name?: (item: T) => string): E[] {
   if (!name) return werk
   const woertlich = new Set(werk.filter((t) => {
     const da = woerter(name(t.item))
@@ -106,10 +109,10 @@ export function woertlichZuerst<T, E extends { item: T }>(werk: E[], alle: strin
 }
 
 /** Kürzel, die nicht aus den Anfangsbuchstaben entstehen oder mehrere Namen träfen. */
-export const KUERZEL_VON_HAND: Record<string, string> = { csm: 'chainsaw man', bc: 'black clover', ds: 'demon slayer', ygo: 'yu gi oh', tg: 'tokyo ghoul', sds: 'seven deadly sins' }
+const KUERZEL_VON_HAND: Record<string, string> = { csm: 'chainsaw man', bc: 'black clover', ds: 'demon slayer', ygo: 'yu gi oh', tg: 'tokyo ghoul', sds: 'seven deadly sins' }
 /** Hier endet der Werkname: Staffel, Teil und Film gehören nicht ins Kürzel. */
 const NAMENSENDE = /^(season|staffel|teil|part|cour|movie|film|ova|\d+)$/
-export const KUERZEL_WORT = /^\p{L}{2,5}$/u
+const KUERZEL_WORT = /^\p{L}{2,5}$/u
 
 interface Kuerzel {
   kurz: string
@@ -143,13 +146,78 @@ export function kuerzelVon(name: string): Kuerzel[] {
 }
 
 /** Der kürzeste Name, den dieses Suchwort abkürzt („mha“ → „My Hero Academia“). */
-export function kuerzelStelle(namen: string[], suchwort: string): { name: string; teil: string } | undefined {
+export function kuerzelStelle(namen: string[], suchwort: string): Fundstelle | undefined {
   if (!KUERZEL_WORT.test(suchwort)) return undefined
-  let beste: { name: string; teil: string } | undefined
+  let beste: Fundstelle | undefined
   for (const name of namen) {
-    if (beste && beste.name.length <= name.length) continue
+    if (beste && beste.feld.length <= name.length) continue
     const treffer = kuerzelVon(name).find((k) => k.kurz === suchwort)
-    if (treffer) beste = { name, teil: treffer.teil }
+    if (treffer) beste = { art: 'titel', feld: name, wort: treffer.teil, suchwort, teil: treffer.teil }
   }
   return beste
+}
+
+/** Steht jedes Suchwort als ganzes Wort in einem der Felder? */
+export function alsGanzeWoerter(suchwoerter: string[], felder: string[]): boolean {
+  const heu = new Set(felder.flatMap((f) => woerter(f)))
+  return suchwoerter.every((w) => heu.has(w))
+}
+
+/** Länger ist kein Name. Unter Kürzeln steht der kürzeste vorn: „nnt“ meint „Nanatsu no Taizai“, nicht dessen Ableger. */
+const LAENGE_MAX = 10_000
+
+/** Stellt die Titel dazu, deren Name mit der Eingabe abgekürzt wird; der kürzeste Name zuerst. */
+export function* mitKuerzeln<T>(quelle: T[], stufe: Titelstufe<T>, titel: (item: T) => string[]): Generator<void, Titelstufe<T>> {
+  if (!stufe.suchwoerter.some((w) => KUERZEL_WORT.test(w))) return stufe
+  /* Beginnt irgendwo ein Wort mit der Eingabe, ist sie kein Kürzel; „mha“ in „Mahavatar“ zählt nicht. */
+  if (!stufe.suchwoerter.some((w) => KUERZEL_VON_HAND[w]) && stufe.sicher.some((b) => b.rang < 2 || b.abstand < 1000)) return stufe
+  const treffer = new Map<number, Bewertet<T>>()
+  let marke = performance.now()
+  for (let pos = 0; pos < quelle.length; pos++) {
+    if (performance.now() - marke > TAKT_MS) { yield; marke = performance.now() }
+    const item = quelle[pos]!
+    const felder = titel(item)
+    let laenge = 0
+    const passt = stufe.suchwoerter.every((w) => {
+      if (stufe.suchwoerter.length > 1 && felder.some((f) => normalize(f).includes(w))) return true
+      const stelle = kuerzelStelle(felder, w)
+      if (stelle) laenge = Math.min(...felder.map((f) => f.length))
+      return !!stelle
+    })
+    if (passt && laenge) treffer.set(pos, { item, klasse: laenge / LAENGE_MAX, rang: 0, abstand: 0, pos })
+  }
+  const ohne = <E extends { pos: number }>(l: E[]) => l.filter((e) => !treffer.has(e.pos))
+  return { suchwoerter: stufe.suchwoerter, sicher: mische([...treffer.values()], ohne(stufe.sicher)), uebrig: ohne(stufe.uebrig) }
+}
+
+/**
+ * Die Suche: erst der Name, dann was daneben steht (`zerlegeEingabe`). „naruto deutsch“ sucht „naruto“; „Staffel 2“ und „Film“ wählen unter den
+ * Treffern aus, solange etwas passt. Sonst bleibt das Werk stehen: Die Staffel steht oft nur als Termin daran (24.11.2026, „The Mighty Nein Season 2“).
+ */
+export function* sucheMitZusatz<T>(
+  quelle: T[],
+  alle: string[],
+  genau: (item: T) => Suchfeld[],
+  titel: (item: T) => string[],
+  sichtbarerName?: (item: T) => string,
+  format?: (item: T) => string | undefined,
+): Generator<void, SucheErgebnis<T>> {
+  const zusatz = zerlegeEingabe(alle)
+  if (!zusatz) return yield* sucheStufen(quelle, alle, genau, titel, sichtbarerName)
+  if (!zusatz.rest.length) {
+    const voll = yield* sucheStufen(quelle, alle, genau, titel, sichtbarerName)
+    const schraenktEin = zusatz.film || zusatz.staffel !== undefined
+    return schraenktEin || voll.some((t) => t.rang <= 2) ? voll : yield* sucheStufen(quelle, [], genau, titel)
+  }
+  const werk = yield* sucheStufen(quelle, zusatz.rest, genau, titel, sichtbarerName)
+  if (!zusatz.film && zusatz.staffel === undefined) return woertlichZuerst(werk, alle, sichtbarerName)
+  const gewaehlt = waehleNachZusatz(werk, alle, zusatz, titel, format)
+  if (gewaehlt.length) return mitZusatzStellen(gewaehlt, alle, zusatz, genau, titel)
+  return zusatz.blosseZahl ? yield* sucheStufen(quelle, alle, genau, titel, sichtbarerName) : werk
+}
+
+/** Die Fundstellen samt „Staffel 2“ oder „Film“, wo ein Name es trägt. */
+function mitZusatzStellen<T>(treffer: SucheErgebnis<T>, alle: string[], zusatz: Zusatz, genau: (item: T) => Suchfeld[], titel: (item: T) => string[]): SucheErgebnis<T> {
+  const neben = alle.filter((w) => !zusatz.rest.includes(w))
+  return treffer.map((t) => ({ ...t, fundstellen: [...t.fundstellen, ...fundstellenFuer(neben, titel(t.item), genau(t.item)).filter((f) => !f.unscharf)].slice(0, 6) }))
 }

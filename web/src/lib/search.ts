@@ -32,11 +32,14 @@
  * Stufe 2 sieht außerdem **nur Titel an**, nicht Genres, Keywords oder Studios.
  * Ein verrutschtes Genre-Wort träfe sonst hunderte Titel auf einmal.
  */
-import { tippAbstand, trifftUngefaehr, wortTrifftUngefaehr } from './such-aehnlich.ts'
 import { FUELLWOERTER, normalize, ohneSatzzeichen, woerter } from './such-text.ts'
-import { kuerzelStelle, KUERZEL_VON_HAND, KUERZEL_WORT, waehleNachZusatz, woertlichZuerst, zerlegeEingabe, type Zusatz } from './such-varianten.ts'
 
 export { normalize, woerter }
+
+/** Zusatzwörter, Staffeln, Kürzel und Tippfehler (`such-varianten.ts`): ein eigenes Paket, das erst eine Suche lädt. Ohne es zählt die Eingabe wörtlich. */
+let varianten: typeof import('./such-varianten.ts') | undefined
+/** Lädt das Paket; wahr, wenn es da ist. Scheitert der Abruf (offline), sucht die Seite weiter wörtlich. */
+export const ladeSuchVarianten = (): Promise<boolean> => import('./such-varianten.ts').then((m) => !!(varianten = m), () => false)
 
 /**
  * Woher ein Treffer kommt — die Art bestimmt die Beschriftung im Hinweis.
@@ -312,7 +315,7 @@ export function trifftGenau(suchwoerter: string[], felder: string[]): boolean {
  * Zuerst die strenge Sicht (jedes Suchwort irgendwo im Feld), dann für die übrig gebliebenen Wörter
  * die unscharfe (Tippfehler). Höchstens vier Stellen: Ein Hinweis, der zehn nennt, erklärt nichts.
  */
-function fundstellenFuer(
+export function fundstellenFuer(
   suchwoerter: string[],
   titelFelder: string[],
   genaueFelder: Suchfeld[],
@@ -354,13 +357,10 @@ function fundstellenFuer(
   }
   /* Unscharf: Was jetzt noch offen ist, hat als Kürzel oder nur ähnlich getroffen — das tragende Wort benennen. */
   for (const wortTeil of offen) {
-    const kurz = kuerzelStelle(titelFelder, wortTeil)
-    if (kurz) {
-      raus.push({ art: 'titel', feld: kurz.name, wort: kurz.teil, suchwort: wortTeil, teil: kurz.teil })
-      continue
-    }
-    for (const feld of alle) {
-      const wort = woerterOriginal(feld.text).find((w) => wortTrifftUngefaehr(wortTeil, [normalize(w)]))
+    const kurz = varianten?.kuerzelStelle(titelFelder, wortTeil)
+    if (kurz) raus.push(kurz)
+    else for (const feld of alle) {
+      const wort = woerterOriginal(feld.text).find((w) => varianten?.wortTrifftUngefaehr(wortTeil, [normalize(w)]))
       if (!wort) continue
       raus.push({ art: feld.art, feld: feld.text, wort, suchwort: wortTeil, unscharf: true })
       break
@@ -377,11 +377,11 @@ function fundstellenFuer(
  * (Daniel, 07.10.2026; gemessen mit 4-facher CPU-Drosselung: bis zu 3 s am Stück).
  */
 /** Wie lange die Suche am Stück rechnet, bevor sie abgibt; klein gegen die 50-ms-Grenze für „lange Aufgaben", auch bei vierfach gedrosselter CPU. */
-const TAKT_MS = 6
+export const TAKT_MS = 6
 /** Ein Vergleicher für alle Sortierungen — `localeCompare` baut ihn bei jedem Aufruf neu (bei 17.000 Treffern ein Mehrfaches der Zeit). */
 const KOLLATOR = new Intl.Collator('de')
-/** `klasse` geht vor allem anderen: 0 der Name ist genau die Eingabe oder ihr Kürzel, 1 alle Wörter stehen da, 2 nur ähnlich oder als Bruchstück. */
-type Bewertet<T> = { item: T; klasse: number; rang: number; abstand: number; pos: number }
+/** `klasse` geht vor allem anderen: 0 der Name ist genau die Eingabe, dazwischen ihr Kürzel (`mitKuerzeln`), 1 alle Wörter stehen da, 2 nur ähnlich oder als Bruchstück. */
+export type Bewertet<T> = { item: T; klasse: number; rang: number; abstand: number; pos: number }
 
 /** Lässt einen Suchlauf bis zum Ende laufen (die synchrone Fassung). */
 export function treibe<R>(g: Generator<void, R>): R {
@@ -390,19 +390,15 @@ export function treibe<R>(g: Generator<void, R>): R {
   return r.value
 }
 
-/** Zwei nach `pos` geordnete Listen zu einer — ohne Sortieren. */
-function mische<T>(a: Bewertet<T>[], b: Bewertet<T>[]): Bewertet<T>[] {
-  const aus: Bewertet<T>[] = []
-  let i = 0
-  let j = 0
-  while (i < a.length || j < b.length) aus.push(j >= b.length || (i < a.length && a[i]!.pos < b[j]!.pos) ? a[i++]! : b[j++]!)
-  return aus
+/** Zwei nach `pos` geordnete Listen zu einer; für zwei geordnete Stücke braucht `sort` nur einen Durchgang. */
+export function mische<T>(a: Bewertet<T>[], b: Bewertet<T>[]): Bewertet<T>[] {
+  return [...a, ...b].sort((x, y) => x.pos - y.pos)
 }
 
 const BEGINNT_MIT_BUCHSTABE = /^[\p{L}\p{N}]/u
 
 /** Was der strenge Durchgang über die Namen ergibt: die Titeltreffer (Stufen 0 bis 2) und der Rest für `zusatzStufen`. */
-interface Titelstufe<T> {
+export interface Titelstufe<T> {
   suchwoerter: string[]
   sicher: Bewertet<T>[]
   uebrig: { item: T; pos: number }[]
@@ -439,31 +435,8 @@ function* titelStufen<T>(quelle: T[], suchwoerter: string[], alle: string[], tit
     else if (trifftGenau(suchwoerter, felder)) sicher.push({ item, klasse: 1, rang: 2, abstand: keinWortanfang(suchwoerter, felder) * 1000 + kuerzesterName(suchwoerter, felder), pos })
     else uebrig.push({ item, pos })
   }
-  /* Beginnt irgendwo ein Wort mit der Eingabe, ist sie kein Kürzel; „mha“ in „Mahavatar“ zählt nicht. */
-  if (!suchwoerter.some((w) => KUERZEL_VON_HAND[w]) && sicher.some((b) => b.rang < 2 || b.abstand < 1000)) return { suchwoerter, sicher, uebrig }
-  return yield* mitKuerzeln(quelle, { suchwoerter, sicher, uebrig }, titel)
-}
-
-/** Stellt die Titel dazu, deren Name mit der Eingabe abgekürzt wird; der kürzeste Name zuerst. */
-function* mitKuerzeln<T>(quelle: T[], stufe: Titelstufe<T>, titel: (item: T) => string[]): Generator<void, Titelstufe<T>> {
-  if (!stufe.suchwoerter.some((w) => KUERZEL_WORT.test(w))) return stufe
-  const treffer = new Map<number, Bewertet<T>>()
-  let marke = performance.now()
-  for (let pos = 0; pos < quelle.length; pos++) {
-    if (performance.now() - marke > TAKT_MS) { yield; marke = performance.now() }
-    const item = quelle[pos]!
-    const felder = titel(item)
-    let laenge = 0
-    const passt = stufe.suchwoerter.every((w) => {
-      if (stufe.suchwoerter.length > 1 && felder.some((f) => normalize(f).includes(w))) return true
-      const stelle = kuerzelStelle(felder, w)
-      if (stelle) laenge = Math.min(...felder.map((f) => f.length))
-      return !!stelle
-    })
-    if (passt && laenge) treffer.set(pos, { item, klasse: 0, rang: 0, abstand: laenge, pos })
-  }
-  const ohne = <E extends { pos: number }>(l: E[]) => l.filter((e) => !treffer.has(e.pos))
-  return { suchwoerter: stufe.suchwoerter, sicher: mische([...treffer.values()], ohne(stufe.sicher)), uebrig: ohne(stufe.uebrig) }
+  const stufe = { suchwoerter, sicher, uebrig }
+  return varianten ? yield* varianten.mitKuerzeln(quelle, stufe, titel) : stufe
 }
 
 /**
@@ -484,9 +457,9 @@ function* zusatzStufen<T>({ suchwoerter, sicher, uebrig }: Titelstufe<T>, genau:
     const imZusatz = trifftGenau(suchwoerter, zusatz)
     if (titelPasst && !imZusatz) continue
     /* „Steelbook“ als ganzes Wort einer Ausgabe schlägt ähnlich klingende Namen („Steel Ball Run“). */
-    if (!titelPasst && imZusatz && alsGanzeWoerter(suchwoerter, zusatz)) spaet.push({ item, klasse: 1, rang: 4, abstand: 0, pos })
-    else if (trifftUngefaehr(suchwoerter, titel(item))) {
-      if (!titelPasst) spaet.push({ item, klasse: 2, rang: 3, abstand: tippAbstand(suchwoerter, titel(item)), pos })
+    if (!titelPasst && imZusatz && varianten?.alsGanzeWoerter(suchwoerter, zusatz)) spaet.push({ item, klasse: 1, rang: 4, abstand: 0, pos })
+    else if (varianten?.trifftUngefaehr(suchwoerter, titel(item))) {
+      if (!titelPasst) spaet.push({ item, klasse: 2, rang: 3, abstand: varianten.tippAbstand(suchwoerter, titel(item)), pos })
     } else if (imZusatz) spaet.push({ item, klasse: 2, rang: 4, abstand: 0, pos })
   }
   return mische(sicher, spaet)
@@ -504,44 +477,27 @@ export function sucheMitFundstellen<T>(
   return treibe(sucheGen(quelle, suchbegriff, genau, titel, sichtbarerName, format))
 }
 
-type SucheErgebnis<T> = { item: T; rang: number; fundstellen: Fundstelle[] }[]
+export type SucheErgebnis<T> = { item: T; rang: number; fundstellen: Fundstelle[] }[]
 
-/**
- * Die Suche: erst der Name, dann was daneben steht (`zerlegeEingabe`). „naruto deutsch“ sucht „naruto“; „Staffel 2“ und „Film“ wählen unter den
- * Treffern aus, solange etwas passt. Sonst bleibt das Werk stehen: Die Staffel steht oft nur als Termin daran (24.11.2026, „The Mighty Nein Season 2“).
- */
+/** Die Suche in Schritten: mit Zusatzwörtern und Staffeln (`sucheMitZusatz`), sobald das Paket da ist. */
 export function* sucheGen<T>(
   quelle: T[],
   suchbegriff: string,
-  genau: (item: T) => Suchfeld[],
-  titel: (item: T) => string[],
-  sichtbarerName?: (item: T) => string,
-  /** Serie oder Film (`Title.format`), für „Film“ und „Staffel 2“ in der Eingabe. */
-  format?: (item: T) => string | undefined,
+  ...lesen: [
+    genau: (item: T) => Suchfeld[],
+    titel: (item: T) => string[],
+    sichtbarerName?: (item: T) => string,
+    /** Serie oder Film (`Title.format`), für „Film“ und „Staffel 2“ in der Eingabe. */
+    format?: (item: T) => string | undefined,
+  ]
 ): Generator<void, SucheErgebnis<T>> {
+  const [genau, titel, sichtbarerName] = lesen
   const alle = woerter(suchbegriff)
-  const zusatz = zerlegeEingabe(alle)
-  if (!zusatz) return yield* sucheStufen(quelle, alle, genau, titel, sichtbarerName)
-  if (!zusatz.rest.length) {
-    const voll = yield* sucheStufen(quelle, alle, genau, titel, sichtbarerName)
-    const schraenktEin = zusatz.film || zusatz.staffel !== undefined
-    return schraenktEin || voll.some((t) => t.rang <= 2) ? voll : yield* sucheStufen(quelle, [], genau, titel)
-  }
-  const werk = yield* sucheStufen(quelle, zusatz.rest, genau, titel, sichtbarerName)
-  if (!zusatz.film && zusatz.staffel === undefined) return woertlichZuerst(werk, alle, sichtbarerName)
-  const gewaehlt = waehleNachZusatz(werk, alle, zusatz, titel, format)
-  if (gewaehlt.length) return mitZusatzStellen(gewaehlt, alle, zusatz, genau, titel)
-  return zusatz.blosseZahl ? yield* sucheStufen(quelle, alle, genau, titel, sichtbarerName) : werk
-}
-
-/** Die Fundstellen samt „Staffel 2“ oder „Film“, wo ein Name es trägt. */
-function mitZusatzStellen<T>(treffer: SucheErgebnis<T>, alle: string[], zusatz: Zusatz, genau: (item: T) => Suchfeld[], titel: (item: T) => string[]): SucheErgebnis<T> {
-  const neben = alle.filter((w) => !zusatz.rest.includes(w))
-  return treffer.map((t) => ({ ...t, fundstellen: [...t.fundstellen, ...fundstellenFuer(neben, titel(t.item), genau(t.item)).filter((f) => !f.unscharf)].slice(0, 6) }))
+  return yield* varianten ? varianten.sucheMitZusatz(quelle, alle, ...lesen) : sucheStufen(quelle, alle, genau, titel, sichtbarerName)
 }
 
 /** Die Suche in Schritten (siehe oben); `yield*` in der Oberfläche, `treibe` für die synchrone Fassung. */
-function* sucheStufen<T>(
+export function* sucheStufen<T>(
   quelle: T[],
   alle: string[],
   genau: (item: T) => Suchfeld[],
@@ -608,8 +564,6 @@ function trefferVergleich<T>(
   name?: (item: T) => string,
 ): number {
   if (a.klasse !== b.klasse) return a.klasse - b.klasse
-  /* Unter Kürzeln zählt der kürzeste Name: „nnt“ meint „Nanatsu no Taizai“, nicht dessen Ableger. */
-  if (a.klasse === 0 && a.abstand !== b.abstand) return a.abstand - b.abstand
   const punkte = schluesselVergleich(a.schluessel, b.schluessel)
   if (punkte) return punkte
   if (a.rang !== b.rang) return a.rang - b.rang
@@ -633,12 +587,6 @@ export function sucheZweistufig<T>(
   return sucheMitFundstellen(quelle, suchbegriff, (item) => genau(item).map((text) => ({ art: 'titel' as FundstelleArt, text })), titel).map((t) => t.item)
 }
 
-
-/** Steht jedes Suchwort als ganzes Wort in einem der Felder? */
-function alsGanzeWoerter(suchwoerter: string[], felder: string[]): boolean {
-  const heu = new Set(felder.flatMap((f) => woerter(f)))
-  return suchwoerter.every((w) => heu.has(w))
-}
 
 /** Wie viele Suchwörter nur mitten in einem Wort stehen — „dai" in „Samurai" zählt schwächer als „Dai". */
 function keinWortanfang(suchwoerter: string[], titelFelder: string[]): number {

@@ -11,7 +11,7 @@ import type { Title } from '../shared/types.ts'
 import { loadAllTitles, loadCartoons, loadDataset, loadSynonyme } from '../web/src/lib/data.ts'
 import { groupByFranchise } from '../web/src/lib/db-gruppen.ts'
 import { EMPTY_FILTERS, titelFuerAnsichtGen } from '../web/src/lib/filters.ts'
-import { treibe } from '../web/src/lib/search.ts'
+import { ladeSuchVarianten, treibe } from '../web/src/lib/search.ts'
 import { titelQuelle } from '../web/src/lib/titel-quelle.ts'
 import { ROOT } from './lib/util.ts'
 
@@ -53,6 +53,7 @@ globalThis.fetch = (async (adresse: string) => {
 const daten = await loadDataset()
 const [anime, cartoons] = [await loadAllTitles(daten), await loadCartoons(daten)]
 await loadSynonyme()
+await ladeSuchVarianten()
 const quelle = titelQuelle(daten.titles, anime, undefined, false, cartoons)
 const vorhanden = new Map(quelle.map((t) => [t.id, t]))
 const suche = (wort: string, gruppiert: boolean): Title[] =>

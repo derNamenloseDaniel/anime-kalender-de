@@ -5,9 +5,11 @@
  */
 import type { Title } from '../shared/types.ts'
 import { EMPTY_FILTERS, filterEvents, filterTitles } from '../web/src/lib/filters.ts'
-import { trifftGenau, type Fundstelle } from '../web/src/lib/search.ts'
+import { ladeSuchVarianten, trifftGenau, type Fundstelle } from '../web/src/lib/search.ts'
 import { passtGenau } from '../web/src/lib/suchhinweis-zaehlen.ts'
 import { eigeneNamen } from '../web/src/lib/eigene-namen.ts'
+
+await ladeSuchVarianten()
 
 const titel = (id: number, namen: Partial<Title>): Title =>
   ({ id, genres: [], keywords: [], streams: [], dubConfidence: 'high', format: 'TV', ...namen }) as unknown as Title

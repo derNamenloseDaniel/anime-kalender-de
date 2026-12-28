@@ -106,6 +106,7 @@ async function zahlen({ dom, bis, zeige }: ZahlenBuehne): Promise<Record<string,
   await zeige(false, ['Drama'])
   await bis(mitZahl)
   const nachWahl = mitZahl()
+  await zeige(false)
   await tippe()
   const zu = !offen()
   await tippe()

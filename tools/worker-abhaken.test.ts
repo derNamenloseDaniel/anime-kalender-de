@@ -250,6 +250,15 @@ console.log('Wiederöffnen und Löschen in Disney+-Größe: 215 Titel, unter den
   await aufruf(a.env, wieder)
   pruefe(z.geschrieben === 0, `Wiederholung schreibt nichts (${z.geschrieben})`)
 
+  /* Verdrängte Altzeilen liest niemand mehr: Wiederöffnen lässt sie erledigt, ohne Titelzeile geht es wie bisher. */
+  const v = baue()
+  const alt = v.db.prepare("INSERT INTO pruefung (id, plattform, url, befund, gemeldet_am, uebernommen) VALUES (?, 'disneyplus', ?, 'dub', ?, 1)")
+  alt.run(1, 'https://www.disneyplus.com/series/1', AM)
+  alt.run(2, 'https://www.disneyplus.com/series/ohne', AM)
+  await aufruf(v.env, wieder)
+  const offeneIds = (v.db.prepare('SELECT id FROM pruefung WHERE uebernommen = 0 ORDER BY id').all() as { id: number }[]).map((r) => r.id).join()
+  pruefe(offeneIds === '2', `Wiederöffnen lässt verdrängte Altzeilen erledigt (offen: ${offeneIds})`)
+
   const b = baue()
   let einmal = true
   z.dazwischen = () => {

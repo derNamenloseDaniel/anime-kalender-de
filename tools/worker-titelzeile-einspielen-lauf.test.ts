@@ -99,7 +99,7 @@ console.log('Probelauf: Schwelle')
   pruefe(protokoll.length === 4 && seiten.every((s) => / id > 0 /.test(s)), `nur die Probeseiten gelesen (${protokoll.length} Abfragen)`)
   pruefe(!existsSync(`${zweiter}/pruefung-bis.json`) && dateien(zweiter, /^titel_zeile-/).length === 0, 'keine Marke, keine Titelzeilen gelesen')
   const weiter = einspielLauf('netflix', zweiter, abfrageAus(db), true)
-  pruefe(weiter.neu.pruefung === 1500 && weiter.sql.length === 25, `nächster Lauf setzt hinter der Probeseite fort (${weiter.neu.pruefung} neu, ${weiter.sql.length} Anweisungen)`)
+  pruefe(weiter.neu.pruefung === 1500 && weiter.sql.length === 50, `nächster Lauf setzt hinter der Probeseite fort (${weiter.neu.pruefung} neu, ${weiter.sql.length} Anweisungen)`)
   rmSync(zweiter, { recursive: true })
 }
 
@@ -252,7 +252,7 @@ console.log('Ohne rows_read')
   rmSync(ordner, { recursive: true })
   const lokal = neuerOrdner()
   const l = einspielLauf('netflix', lokal, ohne, false)
-  pruefe(l.sql.length === 25 && l.gelesen === 0, `ohne Tor (lokal): läuft (${l.sql.length} Anweisungen)`)
+  pruefe(l.sql.length === 50 && l.gelesen === 0, `ohne Tor (lokal): läuft (${l.sql.length} Anweisungen)`)
   rmSync(lokal, { recursive: true })
 }
 

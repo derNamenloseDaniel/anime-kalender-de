@@ -55,7 +55,7 @@ function lauf(db: ReturnType<typeof neueDatenbank>, pruefung: PruefZeile[]) {
   const vorhanden = db.prepare(exportSql('titel_zeile', 'netflix')).all() as Vorhanden[]
   const sql = einspielAnweisungen('netflix', pruefung, [], vorhanden)
   for (const a of sql) db.exec(a)
-  return sql
+  return sql.filter((a) => a.includes('titel_zeile SET') || a.startsWith('INSERT'))
 }
 /** Eine Hand-Meldung an den Worker (Netflix, Folge `nr`), wie `extension/melder.js` sie schickt. */
 const workerMeldung = (nr: number) => ({
@@ -220,6 +220,24 @@ console.log('Gleicher Zeitpunkt wie die Titelzeile')
   lauf(db, [...export1, ...gleichAlt, meldung(3, 4, tag(5), { titel: 'Aus Altzeile' })])
   const nachher = lies(zeile(db).daten)
   pruefe(folge(nachher, 4) !== undefined && nachher.t === 'Vom Worker', `neue Folge kommt dazu, Kopf vom gleichen Zeitpunkt nicht (t = ${nachher.t})`)
+}
+
+console.log('Altzeilen nach dem Umzug abgehakt')
+{
+  const db = neueDatenbank()
+  const alt = db.prepare("INSERT INTO pruefung (id, plattform, url, befund, gemeldet_am, staffel, folge_nr, uebernommen) VALUES (?, ?, ?, 'dub', ?, 1, ?, 0)")
+  const FREMD = 'https://www.netflix.com/title/81000010'
+  for (const [id, plattform, url] of [[1, 'netflix', U], [2, 'netflix', U], [3, 'netflix', FREMD], [4, 'netflix', U]] as const) alt.run(id, plattform, url, tag(1), id)
+  const offen = () => (db.prepare('SELECT id FROM pruefung WHERE uebernommen = 0 ORDER BY id').all() as { id: number }[]).map((r) => r.id).join()
+  const export1 = [meldung(1, 1, tag(1)), meldung(2, 2, tag(1))]
+  const sql = einspielAnweisungen('netflix', export1, [], [])
+  db.exec(sql.at(-1)!)
+  pruefe(offen() === '1,2,3,4', `ohne Titelzeile bleibt alles offen (${offen()})`)
+  for (const a of sql) db.exec(a)
+  pruefe(offen() === '3,4', `exportierte Altzeilen erledigt, fremde Adresse und Nachzügler offen (${offen()})`)
+  pruefe(lies(zeile(db).daten).f.every((e) => e[10] === 0), 'in der Titelzeile bleiben die Folgen offen')
+  const erledigt = einspielAnweisungen('netflix', export1.map((z) => ({ ...z, uebernommen: 1 })), [], [])
+  pruefe(erledigt.length === 1, `nichts offen: keine Anweisung zum Abhaken (${erledigt.length})`)
 }
 
 if (fehler) {

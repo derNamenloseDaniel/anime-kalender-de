@@ -10,7 +10,7 @@ import type { StreamLink, Title, WatchLink } from '../shared/types.ts'
 import { KastenPillen } from '../web/src/components/detail/antwort-kasten-teile.tsx'
 import { zeilenGruppen } from '../web/src/components/detail/legende-zeilen.ts'
 import { AbBlase, KopfSagtOffen, Pille } from '../web/src/components/detail/pille.tsx'
-import { anbieterDesShops } from '../web/src/components/detail/pille-name.ts'
+import { anbieterDesShops } from '../web/src/lib/anbieter-des-wegs.ts'
 import { AlsOption } from '../web/src/components/detail/sammel-pille.tsx'
 import { gruppeVon } from '../web/src/components/detail/stream-pillen.ts'
 import { sichtbareWege } from '../web/src/components/detail/wege-sichtbar.ts'
@@ -104,6 +104,12 @@ const biest = bereiche(kasten(film([stream('primevideo', 'https://www.amazon.de/
 const prime = biest.abo?.filter((a) => /^(?:Prime Video|Amazon Prime)/.test(a.kopf)) ?? []
 pruefe('Biest: genau eine Prime-Pille unter „Abo“, RTL+ und Mubi bleiben eigene', prime.length === 1 && biest.abo?.length === 3, koepfe(biest.abo))
 pruefe('Biest: „In Prime enthalten“ zuerst, jeder Kanal mit eigener Adresse', JSON.stringify(prime[0]?.optionen.map((o) => [o.text, seitenName(o.href)])) === JSON.stringify([['In Prime enthalten', 'B0PRIME'], ['Aniverse-Kanal', 'B0KANAL'], ['Rtl+ Max-Kanal', 'rtlmax'], ['Mubi-Kanal', 'mubikanal']]), prime[0]?.optionen)
+
+/* „Pinocchio im Zauberdorf“: drei Angebote auf watch.amazon.de ohne gemeinsamen Namen; der erste darf den anderen nicht seinen geben. */
+const dorfSeite = 'https://watch.amazon.de/detail?gti=probe'
+const dorf = bereiche(kasten(film([], [weg('Die Biene Maja & Friends', dorfSeite, 'abo'), weg('Amazon Prime (ZDF Select)', dorfSeite, 'abo'), weg('Amazon Prime (ZDFtivi)', dorfSeite, 'abo')])))
+pruefe('Zauberdorf: Biene Maja und Prime Video sind zwei Pillen', dorf.abo?.length === 2, koepfe(dorf.abo))
+pruefe('Zauberdorf: die Prime-Pille nennt beide Kanäle', koepfe(dorf.abo)?.includes('Prime Video ZDF Select-Kanal ZDFtivi-Kanal'), koepfe(dorf.abo))
 
 /* Gleiche Anbieter unter anderem Namen; verschiedene Angebote bleiben getrennt. */
 const namen = ['Netflix', 'Netflix standard with Ads', 'Animation Digital Network', 'Amazon Prime', 'Amazon Prime Video', 'Paramount+ (über TMDB)', 'Wow']

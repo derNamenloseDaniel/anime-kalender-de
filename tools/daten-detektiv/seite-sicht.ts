@@ -8,7 +8,7 @@ import { titelMitTerminBereichen } from '../../web/src/components/detail/stream-
 import { EMPTY_FILTERS, filterTitles } from '../../web/src/lib/filters.ts'
 import { verfuegbarLautPanel } from '../../web/src/lib/verpasst-stream.ts'
 import type { Verfuegbar } from '../../web/src/lib/verpasst.ts'
-import { kartenPlattform } from '../../web/src/lib/wege-filter.ts'
+import { kartenPlattform } from '../../web/src/lib/karten-plattform.ts'
 import { fuerBesucher } from '../../shared/nur-deutsch.ts'
 import type { Release, ReleaseEvent, Title } from '../../shared/types.ts'
 import { jeTitel, jetztVon, tagUndUhr, type SeitenBestand } from './seite-hilfen.ts'

@@ -1,7 +1,7 @@
 import { leseAuslieferbarePatchnotes } from '../lib/patchnotes.ts'
 import { ergaenzeStudiosAusArchiv } from './studio-aus-archiv.ts'
 import { ladeStudioVonHand, setzeStudiosVonHand } from '../lib/studio-von-hand.ts'
-import { type PlatformId, type DataMeta, type Title, type Release, type ReleaseEvent } from '../../shared/types.ts'
+import { type DataMeta, type Title, type Release, type ReleaseEvent } from '../../shared/types.ts'
 
 /**
  * Die Jahre des Filters, neueste zuerst, ohne Lücke: Ein Titel ohne Termin filtert über sein Erscheinungsjahr (`wege-filter.ts`). Nur die Jahre
@@ -19,6 +19,12 @@ const ERSTES_EINZELJAHR = 2000
 /** Die einzelnen Jahre des Filters: immer bis 2000 zurück, auch wenn der älteste Termin jünger oder älter ist. */
 export const jahreImFilter = (termine: number[]): number[] => jahreOhneLuecke([ERSTES_EINZELJAHR, ...termine]).filter((j) => j >= ERSTES_EINZELJAHR)
 
+/** Die Anbieter des Kalenderfilters und der Abos: nur wer einen Termin im Kalender hat. Anbieter, die Titel nur als Weg nennen, ergänzt die Datenbank (`anbieterDerDatenbank`). */
+export function anbieterMitTermin(releases: Pick<Release, 'platform'>[], events: Pick<ReleaseEvent, 'platform'>[]): Release['platform'][] {
+  const mitTermin = new Set(events.map((e) => e.platform))
+  return [...new Set(releases.map((r) => r.platform))].filter((p) => mitTermin.has(p))
+}
+
 export function baueMeta({ titles, releases, events, motnBelege }: {
   titles: Map<number, Title>
   releases: Release[]
@@ -30,7 +36,7 @@ export function baueMeta({ titles, releases, events, motnBelege }: {
   const allTitles = [...titles.values()]
   const genres = [...new Set(allTitles.flatMap((t) => t.genres))].sort((a, b) => a.localeCompare(b, 'de'))
   const keywords = [...new Set([...allTitles.flatMap((t) => t.keywords), 'Cartoon'])].sort((a, b) => a.localeCompare(b, 'de'))
-  const platforms = [...new Set(releases.map((r) => r.platform))] as PlatformId[]
+  const platforms = anbieterMitTermin(releases, events)
   const years = jahreImFilter(releases.map((r) => r.year))
 
   // Bezugsquellen jenseits der neun bekannten Plattformen — maxdome, Apple TV,

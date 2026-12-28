@@ -30,8 +30,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/gleiche-wege.ts",
-        "suche": "shop: e.label ?",
-        "ersetze": "shop: !e.label ?"
+        "suche": "(e.label ?",
+        "ersetze": "(!e.label ?"
       }
     ],
     "tests": [
@@ -107,9 +107,9 @@
     "name": "Kanal geht am Anbieter verloren",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": "if (kanal) return { id: 'primevideo', kanal }",
-        "ersetze": "if (kanal) return { id: 'primevideo' }"
+        "datei": "web/src/lib/anbieter-des-wegs.ts",
+        "suche": ", kanal: prime[1] }",
+        "ersetze": " }"
       }
     ],
     "tests": [
@@ -120,9 +120,9 @@
     "name": "„Amazon Prime“ ist ein eigener Anbieter",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": "if (PRIME_NAMEN.test(name))",
-        "ersetze": "if (PRIME_NAMEN.test(name) && !name)"
+        "datei": "web/src/lib/anbieter-des-wegs.ts",
+        "suche": "if (prime) return",
+        "ersetze": "if (prime?.[1]) return"
       }
     ],
     "tests": [
@@ -133,7 +133,7 @@
     "name": "„Amazon Prime Video“ ist ein eigener Anbieter",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-des-wegs.ts",
         "suche": "Amazon Prime(?: Video)?|",
         "ersetze": "Amazon Prime|"
       }
@@ -146,7 +146,7 @@
     "name": "TMDB-Zusatz trennt die Plattform",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
+        "datei": "web/src/lib/anbieter-des-wegs.ts",
         "suche": "const name = shop.replace(/ \\((?:über|via) TMDB\\)$/, '')",
         "ersetze": "const name = shop"
       }
@@ -159,9 +159,9 @@
     "name": "„über Apple TV“ wird zu Paramount+",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": "/\\(| über /i.test(name) ?",
-        "ersetze": "/\\(/i.test(name) ?"
+        "datei": "web/src/lib/anbieter-des-wegs.ts",
+        "suche": "const klein = name.toLowerCase()",
+        "ersetze": "const klein = name.toLowerCase().split(' über ')[0]!"
       }
     ],
     "tests": [
@@ -172,9 +172,9 @@
     "name": "Zusatz in Klammern wird abgeschnitten",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": "/\\(| über /i.test(name) ?",
-        "ersetze": "/ über /i.test(name) ?"
+        "datei": "web/src/lib/anbieter-des-wegs.ts",
+        "suche": "const klein = name.toLowerCase()",
+        "ersetze": "const klein = name.toLowerCase().split(' (')[0]!"
       }
     ],
     "tests": [
@@ -185,9 +185,9 @@
     "name": "Plattform nur über Zweitnamen erkannt",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": "PLATFORMS[p].name.toLowerCase() === name.toLowerCase()",
-        "ersetze": "PLATFORMS[p].name === name.toLowerCase()"
+        "datei": "web/src/lib/anbieter-des-wegs.ts",
+        "suche": "PLATFORMS[p].name.toLowerCase() === klein",
+        "ersetze": "PLATFORMS[p].name === klein"
       }
     ],
     "tests": [
@@ -198,9 +198,9 @@
     "name": "Zweitname bleibt eigener Anbieter",
     "aenderungen": [
       {
-        "datei": "web/src/components/detail/pille-name.ts",
-        "suche": ": plattformVonWegName(name)) ?? name",
-        "ersetze": ": undefined) ?? name"
+        "datei": "web/src/lib/anbieter-des-wegs.ts",
+        "suche": "Object.hasOwn(ALIASE, klein) ? ALIASE[klein]! : name",
+        "ersetze": "name"
       }
     ],
     "tests": [
@@ -435,6 +435,32 @@
         "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
         "suche": "value={teilsDeutsch(teil)}",
         "ersetze": "value={true}"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "fremder Name: alle Wege eines Hosts heißen wie der erste (alter Fehler)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "shop: e.name ?? (",
+        "ersetze": "shop: ("
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "fremder Name: Gruppe gibt den eigenen Namen nicht weiter",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pillen.tsx",
+        "suche": "{ name: l.name, ...eintragVon(l) }",
+        "ersetze": "eintragVon(l)"
       }
     ],
     "tests": [

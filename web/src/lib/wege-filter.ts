@@ -1,7 +1,8 @@
 import type { PlatformId, Release, ReleaseStatus, ReleaseType, Title } from '@shared/types.ts'
 import { releaseStatus, titleStatus } from '@shared/logic.ts'
 import { erstausgabeIstDiscWeg } from '@shared/verlag-anbieter.ts'
-import { istStreaming } from '@shared/zweitanbieter.ts'
+import { streamNurOmu } from '@shared/nur-deutsch.ts'
+import { anbieterDesShops } from './anbieter-des-wegs.ts'
 import type { FilterState, ModusFeld } from './filters.ts'
 import { jahrzehnt } from './jahr-filter.ts'
 
@@ -17,8 +18,10 @@ import { jahrzehnt } from './jahr-filter.ts'
 export type ModusVon = (feld: ModusFeld) => 'und' | 'oder'
 
 export interface Weg {
-  /** Plattform-Kennung; bei `link` der Anzeigename des Anbieters; bei `titel` leer. */
+  /** Der Anbieter, unter dem die Titelansicht den Weg zeigt (`anbieterDesShops`): Plattform-Kennung, sonst der Name des Shops; bei `titel` leer. */
   plattform: string
+  /** Nur bei `link`: der Name des Bezugswegs, nach dem „Bezugsquelle“ filtert. */
+  name?: string
   art?: ReleaseType
   status?: ReleaseStatus
   jahr?: number
@@ -28,16 +31,18 @@ export interface Weg {
   quelle: 'release' | 'stream' | 'link' | 'titel' | 'erstausgabe'
 }
 
-const wegeMerker = new WeakMap<Title, { releases: Release[]; heute: string; wege: Weg[] }>()
+const wegeMerker = new WeakMap<Title, { releases: Release[]; nurOmu?: Release[]; heute: string; wege: Weg[] }>()
 
 /**
  * Die Wege eines Titels, einmal je Titel und Stichtag berechnet. Streams und Links erben `movie`
  * vom Werk (`format: MOVIE`); Kauflinks sind kein Weg („Disc aus" blendet den Handel aus).
+ * Ein Stream, den die Titelansicht als „nur Untertitel“ ausblendet, ist keiner (`streamNurOmu`; `nurOmu`: die Termine mit Untertiteln allein,
+ * die `data.ts` aus `releases` heraushält).
  */
-export function wegeVon(t: Title, releases: Release[], heute: string): Weg[] {
+export function wegeVon(t: Title, releases: Release[], heute: string, nurOmu?: Release[]): Weg[] {
   const alt = wegeMerker.get(t)
   /* Titel ohne Release bekommen den Wert aus `?? []`, also jedes Mal ein neues leeres Feld: zwei leere Felder gelten als gleich, sonst rechnet die Datenbank (7252 Aufrufe je Start) jeden Titel jedes Mal neu. */
-  if (alt && alt.heute === heute && (alt.releases === releases || (alt.releases.length === 0 && releases.length === 0))) return alt.wege
+  if (alt && alt.heute === heute && alt.nurOmu === nurOmu && (alt.releases === releases || (alt.releases.length === 0 && releases.length === 0))) return alt.wege
   const ohneRelease = releases.length === 0
   const art: ReleaseType | undefined = t.format === 'MOVIE' ? 'movie' : undefined
   /* Ohne Release trägt der Titel Jahr und Status selbst; die Streams erben sie. „Erschienen“ erben sie auch neben einem künftigen Termin (Neuausgabe), sonst fände der Filter die Pille nicht. */
@@ -45,20 +50,20 @@ export function wegeVon(t: Title, releases: Release[], heute: string): Weg[] {
   const titelStatus = titleStatus(releases, heute, t)
   const status = ohneRelease || titelStatus === 'erschienen' ? titelStatus : undefined
   const wege: Weg[] = releases.map((r) => ({
-    plattform: r.platform,
+    plattform: r.sprache === 'erwartet' ? '' : r.platform, // „erwartet“ ist kein deutscher Termin, die Titelansicht nennt den Anbieter dort nicht (`sichtbareTermine`)
     art: r.releaseType,
     status: releaseStatus(r, heute),
     jahr: r.year,
     quelle: 'release',
   }))
-  for (const s of t.streams) wege.push({ plattform: s.platform, art, status, jahr, frei: s.zugang === 'kostenlos', quelle: 'stream' })
+  for (const s of t.streams) if (!streamNurOmu(t, s, releases.concat(nurOmu ?? []))) wege.push({ plattform: s.platform, art, status, jahr, frei: s.zugang === 'kostenlos', quelle: 'stream' })
   for (const w of t.watchLinks ?? []) {
-    if (w.kind === 'stream') wege.push({ plattform: w.name, art, status, jahr, frei: w.zugang === 'kostenlos', quelle: 'link' })
+    if (w.kind === 'stream') wege.push({ plattform: anbieterDesShops(w.name).id, name: w.name, art, status, jahr, frei: w.zugang === 'kostenlos', quelle: 'link' })
   }
   /* Die aniSearch-Erstausgabe ist ein Disc-Weg, wenn ihr Verlag Discs herausgibt (F156, 23.11.2026); `istDiscWeg` ist weiter unten definiert, läuft aber erst beim Aufruf. */
   if (erstausgabeIstDiscWeg(t.deErstausgabe) && (!wege.some(istDiscWeg) || (!ohneRelease && status))) wege.push({ plattform: 'disc', art: 'disc', status, jahr, quelle: 'erstausgabe' })
   const ergebnis = wege.length || !ohneRelease ? wege : [{ plattform: '', status, jahr, quelle: 'titel' as const }]
-  wegeMerker.set(t, { releases, heute, wege: ergebnis })
+  wegeMerker.set(t, { releases, nurOmu, heute, wege: ergebnis })
   return ergebnis
 }
 
@@ -66,12 +71,12 @@ export function wegeVon(t: Title, releases: Release[], heute: string): Weg[] {
 export const istDiscWeg = (w: Weg) => w.plattform === 'disc' || w.art === 'disc'
 
 const hatArt = (w: Weg, a: ReleaseType) => (a === 'disc' ? istDiscWeg(w) : w.art === a)
-const hatPlattform = (w: Weg, p: PlatformId) => w.quelle !== 'link' && w.plattform === p
+const hatPlattform = (w: Weg, p: PlatformId) => w.plattform === p
 
 /** Trifft ein Ausschluss (Plattform, Anbieter, Art) diesen Weg? */
 export function trifftAusschluss(w: Weg, x: FilterState['excluded']): boolean {
   if (x.platforms.some((p) => hatPlattform(w, p))) return true
-  if (w.quelle === 'link' && x.providers.includes(w.plattform)) return true
+  if (x.providers.includes(w.name!)) return true
   return x.releaseTypes.some((a) => hatArt(w, a))
 }
 
@@ -130,12 +135,16 @@ function passtEinschluss(t: Title, wege: Weg[], f: FilterState, modus: ModusVon)
   )
 }
 
+const WEG_LISTEN = ['platforms', 'providers', 'releaseTypes', 'years', 'statuses'] as const
+
 /**
  * Alle Weg-Filter eines Titels: Plattform, Anbieter, Art, Jahr, Status. Anbieter im Einschluss
  * bleiben Titel-Eigenschaft (Wer nach „maxdome" filtert, will auch den Kauf sehen).
  */
-export function passtWege(t: Title, releases: Release[], f: FilterState, heute: string, modus: ModusVon): boolean {
-  const wege = wegeVon(t, releases, heute)
+export function passtWege(t: Title, releases: Release[], f: FilterState, heute: string, modus: ModusVon, nurOmu?: Release[]): boolean {
+  /* Ohne Weg-Filter keine Wege: Die Wochenansicht rechnet die Datenbankliste mit, ihre Startdatei trägt nicht alle Felder dafür (`ankuendigung`). */
+  if (WEG_LISTEN.every((k) => !f[k].length && !f.excluded[k].length)) return true
+  const wege = wegeVon(t, releases, heute, nurOmu)
   if (!passtAusschluss(t, releases, wege, f, heute)) return false
   if (f.providers.length) {
     const anbieter = new Set((t.watchLinks ?? []).map((w) => w.name))
@@ -143,17 +152,4 @@ export function passtWege(t: Title, releases: Release[], f: FilterState, heute: 
     if (!(modus('providers') === 'und' ? f.providers.every(hat) : f.providers.some(hat))) return false
   }
   return passtEinschluss(t, wege, f, modus)
-}
-
-/**
- * Die Plattform auf der Kachel: wo man den Titel sehen kann, unter den Wegen, die kein Ausschluss trifft (Regel R5, umsetzungsplan.md).
- * Reihenfolge: das erste Release, wenn es ein Streaming-Termin ist; sonst ein Stream mit deutscher Fassung (Disc, TV und Kino sind nur
- * ein Termin, 22.12.2026: 157 Kacheln nannten die Disc trotz Stream); sonst das erste Release; sonst der erste Stream.
- */
-export function kartenPlattform(t: Title, releases: Release[], x: FilterState['excluded']): PlatformId | undefined {
-  const frei = (plattform: PlatformId, art?: ReleaseType) => !trifftAusschluss({ plattform, art, quelle: 'release' }, x)
-  const erstes = releases.find((r) => frei(r.platform, r.releaseType))
-  if (erstes && istStreaming(erstes)) return erstes.platform
-  const streams = t.streams.filter((s) => frei(s.platform))
-  return (streams.find((s) => s.dub === true) ?? erstes ?? streams[0])?.platform
 }

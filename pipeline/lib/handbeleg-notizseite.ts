@@ -2,7 +2,7 @@
  * Handbeleg-Block (Prime) gegen den Besitzer seiner Seite (02.11.2026, Anlass PR 2701 und 2704: Haganai, Classroom of the
  * Elite 4, K: Return of Kings, Yashahime). Eine Seite des Blocks (Adresse oder „Amazon-Seite X“ in der Notiz) gilt als fremd,
  * wenn im Bestand genau ein anderer Titel sie besitzt. Besitz: nur die Adresse eines Prime-Wegs in `titles.json` (`url`, `seite`)
- * und die Adressen in `prime-zugeordnet.json` — nie ein aus der Meldung gelesener Kennungswert (`asin`), der von der Adresse
+ * und die Adressen in `prime-zugeordnet.json` (bei Staffelreitern `…#n` die gemessene `seite`) — nie ein aus der Meldung gelesener Kennungswert (`asin`), der von der Adresse
  * abweichen kann. Seiten mit `sharedWith` und Seiten mit mehr als einem Besitzer (pendelnde Zuordnung) zählen nicht. Blöcke mit `dub: false` zählen mit (eine fremde Seite ist auch als Nein-Beleg falsch).
  * Geteilt ist auch eine Seite, die mindestens zwei Titel selbst gemessen haben (`kanalMessung: ja`, Staffelseite mit mehreren Teilen).
  * Hinweis: Das Urteil hängt am Besitz, nicht nur am Block — ein unveränderter Block wird neu rot, wenn eine Seite von zwei auf
@@ -47,7 +47,7 @@ export function blockSeiten(b: BlockSeite): string[] {
   return [...new Set([...asinsAus(b.url).slice(0, 1), ...(aus ? [aus] : [])])]
 }
 
-export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { titleId: number }>, belege: BlockSeite[] = []): Besitz {
+export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { titleId: number; seite?: string | null }>, belege: BlockSeite[] = []): Besitz {
   const gemessen = new Map<string, Set<number>>()
   for (const b of belege) {
     if (b.platform !== 'primevideo' || b.kanalMessung !== 'ja' || typeof b.anilistId !== 'number') continue
@@ -65,7 +65,8 @@ export function baueBesitz(titel: BesitzTitel[], zugeordnet: Record<string, { ti
       }
     }
   }
-  for (const [adresse, z] of Object.entries(zugeordnet)) for (const a of asinsAus(adresse)) trage(a, z.titleId)
+  /* Schlüssel `…#n` ist ein Staffelreiter: die Adresse ist der Einstieg, gemessen wurde `seite` (28.12.2026: `…B0D4KNHDMT#1` → B0FTGLMFP3 nahm Staffel 2 ihre Seite). */
+  for (const [adresse, z] of Object.entries(zugeordnet)) for (const a of asinsAus(adresse.includes('#') && z.seite ? z.seite : adresse)) trage(a, z.titleId)
   return { besitzer, geteilt, gemessen }
 }
 

@@ -84,6 +84,34 @@ async function main(): Promise<void> {
     return rs[0]!.schedule.firstEpisodeDate
   }
   pruefe('Bau nach einem Lauf, der aniSearch schon angewendet hat: der Tag bleibt der von aniSearch', nachAngewendetem() === '2999-11-06')
+
+
+  await pruefeUebersicht(ergaenzeTermineAusNewsUndTv, titles)
+}
+
+async function pruefeUebersicht(
+  ergaenzeTermineAusNewsUndTv: typeof import('./bau/08-news-tv.ts').ergaenzeTermineAusNewsUndTv,
+  titles: Map<number, unknown>,
+): Promise<void> {
+  /* Monatsübersicht: Vorschlag mit `discZeilen` → der geschätzte Disc-Tag im Bau ist bestätigt; die Zeile mit anderem Tag bestätigt nichts. */
+  const UEBERSICHT = 'https://www.anime2you.de/news/900008/disc-neuheiten-januar-2999/'
+  const zeile2 = (titel: string, datum: string) => ({ datum, titel, label: 'x', format: 'serie', medium: 'blu-ray', edition: '' })
+  writeFileSync(
+    join(wurzel, 'data', 'proposals', 'anime2you.json'),
+    JSON.stringify({ proposals: [{ articleTitle: 'Disc-Neuheiten Januar 2999', articleUrl: UEBERSICHT, publishedAt: '2026-10-02', category: 'disc', platforms: [], dates: [], dub: 'unklar', discZeilen: [zeile2('Sternenhund – Vol. 1', '2999-01-15'), zeile2('Mondkatze – Vol. 1', '2999-01-16')] }] }),
+  )
+  schreibe('quellen-historie.json', {})
+  const geschaetzt = (id: number, name: string) => ({ slug: name, titleId: id, name, platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: '2999-01-15', estimated: true }, year: 2999, sources: ['https://x.example/a'] })
+  const zwei = [geschaetzt(900008, 'Sternenhund – Vol. 1'), geschaetzt(900009, 'Mondkatze – Vol. 1')]
+  const alt3 = console.log
+  console.log = () => undefined
+  try {
+    ergaenzeTermineAusNewsUndTv({ titles, releases: zwei } as unknown as Parameters<typeof ergaenzeTermineAusNewsUndTv>[0])
+  } finally {
+    console.log = alt3
+  }
+  pruefe('Bau: die Übersicht nennt den Tag → nicht mehr geschätzt, sie steht bei den Quellen', !zwei[0]!.schedule.estimated && zwei[0]!.sources.includes(UEBERSICHT), zwei[0])
+  pruefe('Bau: die Übersicht nennt einen anderen Tag → bleibt geschätzt', zwei[1]!.schedule.estimated === true && !zwei[1]!.sources.includes(UEBERSICHT), zwei[1])
 }
 
 try {

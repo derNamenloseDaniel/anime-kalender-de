@@ -318,6 +318,7 @@ pipeline/check-disc-ean.ts
 pipeline/check-disc-folgewirkung.ts
 pipeline/check-disc-geschwister.ts
 pipeline/check-disc-haendler-weg.ts
+pipeline/check-disc-schaetzung-bestaetigt.ts
 pipeline/check-disc-hinweis-termin.ts
 pipeline/check-disc-kaufweg-auto.ts
 pipeline/check-disc-asin-offen.ts
@@ -396,6 +397,7 @@ pipeline/check-fetch-pruefungen-bausteine.ts
 pipeline/check-fetch-pruefungen-seite.ts
 pipeline/check-fetch-pruefungen-staffelseite.ts
 pipeline/check-fetch-pruefungen-staffelzahl.ts
+pipeline/check-fetch-pruefungen-andere-staffel.ts
 pipeline/check-fetch-pruefungen-unbekannt.ts
 pipeline/check-meldungen-liegen.ts
 pipeline/check-film-ohne-weg.ts

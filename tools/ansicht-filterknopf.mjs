@@ -44,7 +44,7 @@ export async function pruefeFall(browser, antworte, breite, thema, adresse) {
   await seite.route('**/*', antworte)
   await seite.goto('about:blank')
   await seite.goto(adresse, { waitUntil: 'networkidle' })
-  await seite.waitForTimeout(1500)
+  await warteAufKnopf(seite, KNOPF, false, 1500)
   const knopf = seite.locator(KNOPF).first()
   await knopf.waitFor({ state: 'visible' })
   const zu = await seite.evaluate(messeKnopf, KNOPF)

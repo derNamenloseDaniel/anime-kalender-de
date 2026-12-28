@@ -45,11 +45,12 @@ import { fensterBeginn, offizielleMeldungen, type OffizielleMeldung } from './ne
 import { aktionenLaden, aktionMeldungen } from './preisaktion-laden.ts'
 import type { Preisaktion } from '../../shared/preisaktion.ts'
 import { kappeNews } from './news-obergrenze.ts'
-import { durchgezaehlteStaffel, titelNachSerienId, waehleStaffel } from './news-cr-zuordnung.ts'
+import { durchgezaehlteStaffel, kennungImPfad, titelNachSerienId, waehleStaffel } from './news-cr-zuordnung.ts'
+import type { KennungVon } from './cr-kennung-gedaechtnis.ts'
 import { staffelDerFolge } from './verpasst-katalog.ts'
 import { rhythmusMeldung } from './news-rhythmus.ts'
 import { ohneDoppelteTakte, taktMeldungen } from './news-takt.ts'
-import { ankuendigungJahre, neuJahre, neuZeile } from './news-neu-zeile.ts'
+import { ankuendigungJahre, folgenBereich, neuJahre, neuZeile } from './news-neu-zeile.ts'
 import { haltFelderFest, type FesteFelder } from './news-felder-fest.ts'
 import { haltPremiereFest, haltWeitererFest, vergissAlte } from './news-einfrieren.ts'
 import { premiereBelegtTv } from '../../shared/premiere.ts'
@@ -193,6 +194,7 @@ function terminMeldungen(
     if (r.widerlegt?.gemeldet || istNurUntertitel(r)) continue
     const quelle = quelleVonRelease(r)
     const datum = r.schedule?.firstEpisodeDate
+    const anderswo = t.streams.some((s) => eigenesJa(s) && s.platform !== r.platform)
     /* Die Folgen nach einem rückwirkend eingetragenen Start stehen schon in dessen Meldung. */
     const folgetermin = !r.nachtrag && (r.schedule?.firstEpisodeNumber ?? 1) > 1 && releases.some((x) => x.titleId === r.titleId && x.nachtrag)
     if (datum && !folgetermin && !laeuftDortSchon(r, releases)) {
@@ -224,9 +226,9 @@ function terminMeldungen(
         datum,
         release: r.slug,
         ...(art === 'disc' && ausgabeKurz(r.edition) ? { ausgabe: ausgabeKurz(r.edition) } : {}),
-        quelle, belege: belegeVonRelease(r), ...(r.schedule?.estimated ? { geschaetzt: true } : {}), ...(art === 'angekuendigt' && (t.deErstausgabe?.synchro || t.streams.some((s) => eigenesJa(s) && s.platform !== r.platform)) ? { weiterer: true } : {}),
+        quelle, belege: belegeVonRelease(r), ...(r.schedule?.estimated ? { geschaetzt: true } : {}), ...(art === 'angekuendigt' && (t.deErstausgabe?.synchro || anderswo) ? { weiterer: true } : {}),
         /* Die Notiz des Releases (`note`) ist intern und kommt nie in eine Meldung. */
-        ...(art === 'angekuendigt' && r.platform !== 'tv' ? ankuendigungJahre(t, r, datum) : {}),
+        ...(art === 'angekuendigt' && r.platform !== 'tv' ? { ...ankuendigungJahre(t, r, datum, anderswo), ...folgenBereich(r) } : {}),
         ...(art === 'angekuendigt' ? terminSprachWort(r, t) : {}),
       })
     }
@@ -450,7 +452,7 @@ function katalogNummern(crNeu: CrNeueFolge[], serienId: string, staffel: number)
 }
 
 /** 2. Neue deutsche Folgen — je Serie und Tag eine Meldung, nicht je Folge. */
-function neueFolgen(titles: Title[], releases: Release[], crNeu: CrNeueFolge[], grenze: string): RohMeldung[] {
+function neueFolgen(titles: Title[], releases: Release[], crNeu: CrNeueFolge[], grenze: string, kennungVon: KennungVon): RohMeldung[] {
   const roh: RohMeldung[] = []
   const jeSerieUndTag = new Map<string, { tag: string; nummern: number[]; staffeln: Set<number> }>()
   for (const f of crNeu) {
@@ -468,13 +470,13 @@ function neueFolgen(titles: Title[], releases: Release[], crNeu: CrNeueFolge[], 
     Serienkennung, unsere Verweise tragen sie in der Adresse. Ohne Treffer gibt
     es keine Meldung — ein Name allein ist keine Zuordnung (CLAUDE.md).
   */
-  const nachSerienId = titelNachSerienId(titles)
+  const nachSerienId = titelNachSerienId(titles, kennungVon)
   for (const [schluessel, eintrag] of jeSerieUndTag) {
     const serienId = schluessel.split('|')[0]!
     const nummern = [...new Set(eintrag.nummern)].sort((a, b) => a - b)
     const kandidaten = nachSerienId.get(serienId)
     const durch = eintrag.staffeln.size === 1 ? durchgezaehlteStaffel(kandidaten ?? [], [...eintrag.staffeln][0]!, nummern, () => katalogNummern(crNeu, serienId, [...eintrag.staffeln][0]!)) : undefined
-    const t = durch?.titel ?? waehleStaffel(kandidaten, releases, serienId, eintrag.tag, nummern)
+    const t = durch?.titel ?? waehleStaffel(kandidaten, releases, serienId, eintrag.tag, nummern, kennungVon)
     if (!t) continue
     const versatz = durch?.versatz ?? 0
     const [von, bis] = [nummern[0], nummern[nummern.length - 1]].map((n) => n && n - versatz)
@@ -488,8 +490,8 @@ function neueFolgen(titles: Title[], releases: Release[], crNeu: CrNeueFolge[], 
       bis,
       ...(versatz ? { versatz } : {}),
       anzahl: nummern.length || undefined,
-      /* Die Seite, auf der die deutschen Folgen stehen — dieselbe Adresse, über die zugeordnet wurde. */
-      quelle: t.streams.find((s) => s.url.includes(serienId))?.url,
+      /* Die Seite, auf der die deutschen Folgen stehen, mit der Serienkennung (an ihr hängt der Beleg der Messung); trägt der Titel sie nur in der alten Form, die einer anderen Staffel. */
+      quelle: [t, ...(kandidaten ?? [])].flatMap((k) => k.streams).find((s) => s.url.includes(serienId))?.url,
     })
   }
   return roh
@@ -581,7 +583,7 @@ export function baueNews(
   crNeu: CrNeueFolge[],
   historie: NewsHistorie,
   vorherige: NewsEintrag[] = [], omuTitel: Title[] = [], nurOriginalton: ReadonlySet<string> = new Set(), offizielle?: OffizielleMeldung[],
-  aktionen: readonly Preisaktion[] = aktionenLaden(process.cwd()),
+  aktionen: readonly Preisaktion[] = aktionenLaden(process.cwd()), kennungVon: KennungVon = kennungImPfad,
 ): NewsEintrag[] {
   const heute = todayIso()
   const grenze = addDays(heute, -FENSTER_TAGE)
@@ -589,7 +591,7 @@ export function baueNews(
   const roh: RohMeldung[] = [
     ...neuAufDeutsch(releases, neuMitSynchro, nachId, heute),
     ...weitereAnbieter(titles, historie, grenze, heute),
-    ...neueFolgen(titles, releases, crNeu, grenze),
+    ...neueFolgen(titles, releases, crNeu, grenze, kennungVon),
   ]
 
   /* 3. Termine: angekündigt, auf Disc, im Kino — und die, die niemand eingehalten hat. */

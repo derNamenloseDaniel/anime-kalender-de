@@ -31,8 +31,8 @@ export function Marke({ tage, t }: { tage: number | undefined; t: Translate }) {
   return <span className="w-fit rounded-full bg-ak-akzent px-3 py-1 text-t4 font-bold whitespace-nowrap text-ak-auf-akzent tabular-nums">{countdown(tage, t)}</span>
 }
 
-/** Der Teil oder die Staffel, wenn die Meldung nicht die ganze Reihe meint. */
-const teil = ({ e, m }: Aufmacher): string | undefined => (m.teil && m.teil !== e.titel ? m.teil : m.staffel)
+/** Der Teil, die Staffel oder die Folgen, wenn die Meldung nicht die ganze Reihe meint: „Shippuden, Folgen 284–348“. */
+export const teil = ({ e, m }: Pick<Aufmacher, 'e' | 'm'>): string | undefined => [m.teil !== e.titel && m.teil, m.staffel].filter(Boolean).join(', ') || undefined
 
 /** Festes Seitenverhältnis: Beide Fassungen des Covers liegen genau übereinander. */
 const COVER_RECHTS = 'absolute top-0 right-0 -z-10 aspect-[2/3] h-full w-auto max-w-[55%] object-cover'

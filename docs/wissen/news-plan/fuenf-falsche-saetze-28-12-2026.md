@@ -1,0 +1,13 @@
+## Fünf falsche Sätze in den Meldungen (28.12.2026)
+
+Gemessen am Bau von c7bbb09bbf (468 Meldungen).
+
+- **„Nach N Jahren endlich im Stream“** stand an 47 Meldungen, an 35 zu Unrecht. `neuJahre()` kennt nur Alter und Disc-Datum. Jetzt entfällt der Satz, wenn vor der Meldung ein deutscher Stream belegt ist: Eintrag in `news-historie.json` (`anbieter`, altert nicht) oder früherer Start in den Terminen (`lib/news-schon-im-stream.ts`). Kauf und Leihe zählen als Stream (Entscheidung vom 03.11.2026). Ein Anbieter, den erst die Vorschau selbst ins Gedächtnis brachte (Trinity Blood, Peter Pan), zählt nicht. Das löst auch die am 03.11. offene Zählung („32 Meldungen“).
+- **Alte Meldungen:** Der Satz fällt auch dort weg, und zwar nur weg. Der Bestandswächter `check-news-felder-bestand.ts` fragt dieselbe Regel; ohne Beleg bleibt das Wegfallen rot.
+- **Folgen an der falschen Staffel** (Aoashi, 7 Meldungen): Adressen der alten Form (`/de/aoashi`) nennen keine Serienkennung. `titelNachSerienId` und `waehleStaffel` lösen sie über `data/crunchyroll-series-ids.json` auf. Gleiche Lücke: 368 Crunchyroll-Wege (354 auflösbar) und 144 Termine (alle auflösbar); eine falsche Zuordnung gab es nur bei Aoashi. Titel ohne Kennung in der Adresse stehen hinten, damit der Rückfall derselbe bleibt.
+- **„Zurückgezogen“** (`lib/news-rueckzug.ts`) nicht mehr, wenn der Anbieter die Synchro ohne Tag weiter ankündigt (11 Winter-Titel, dazu Spice and Wolf II aus demselben Artikel) oder eine Sendung an ihrem Tag noch im Programm stand („Das letzte Einhorn“). Das TV-Programm führt nur Kommendes; `vergangen` merkt sich seitdem mit `wegAm`, wann ein Termin fehlte.
+- **Geprüft und zu Recht zurückgezogen:** Tokyo Godfathers (die Quelle nennt die ZDF-Mediathek, nicht Netflix), Sword Art Online und Haikyu!! (Rabattaktion, keine Disc), X-Men und Shin-chan (nur Kauf, kein Start), Chaika (seit Herbst nicht mehr bei Prime), Exception (lief schon), The Irregular (kein Aniverse-Kanal).
+- **Fortsetzungen** nennen ihre Folgen (`von`, `bis`), wenn der Termin nicht bei Folge 1 beginnt: Naruto Shippuden 284–348, Gachiakuta 13–24, Blue Eye Samurai 9–14. Das Ende nur, wenn alle auf einmal kommen und die Zahl belegt ist. Im Fernsehen nicht.
+- **Selbstablösung** (4 Meldungen): Verschwand ein Termin zweimal, stand er doppelt in `vergangen`, die Kopie galt als Nachfolger. Gleicher Stand hintereinander ist jetzt einer.
+- **Nebenwirkung der Obergrenze (400):** Fallen Meldungen weg, rücken ältere vom Rand nach (hier 23 vom 12. bis 19.11.). Feed und Newsletter gehen nach dem Tag, nichts kommt erneut an.
+- **Wächter:** `check-news-saetze-stimmen.ts` (Regeln, Feed-Kennungen, Newsletter), `check-news-saetze-bau.ts` (Bauschritt), Mutanten `news-saetze-stimmen.json`.

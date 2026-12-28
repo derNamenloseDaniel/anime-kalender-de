@@ -20,6 +20,8 @@ import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { alsMeldung } from '../lib/anime2you-uebernahme.ts'
 import type { GespeicherterVorschlag } from '../lib/anime2you-bestand.ts'
 import { baueNews, type NewsHistorie } from '../lib/news.ts'
+import { ohneFalschesEndlich } from '../lib/news-schon-im-stream.ts'
+import { kennungAusAdresse } from './cr-serie-geteilt.ts'
 import { HAND_ALTBESTAND, traegeAltbestandEin, traegeHandAltbestandEin, vorigeWatchAdressen, type HandAltbestand } from '../lib/news-altbestand.ts'
 import { ladeGeschichten, ohneWiderlegteErstmaligkeit } from '../lib/titel-geschichte.ts'
 import { omuTitelAusKatalog, ohneUntertitelMeldungen } from '../lib/news-omu.ts'
@@ -92,11 +94,11 @@ export function schreibeKernUndNews({ releases, events, titles, meta, bekannteSe
       ).folgen ?? [],
       newsHistorie,
       /* Das zuvor ausgelieferte `news.json` speist beim ersten Lauf den Verlauf. */
-      ladeVorstand<NewsEintrag[]>(`${OUT}/news.json`), omuTitelAusKatalog(OUT), nurOriginaltonAdressen(),
+      ladeVorstand<NewsEintrag[]>(`${OUT}/news.json`), omuTitelAusKatalog(OUT), nurOriginaltonAdressen(), undefined, undefined, kennungAusAdresse(),
     ), readJson<BelegGedaechtnis>('data/beleg-lesungen.json', {}))), belegeNachTermin(releases))
     const geschichten = ladeGeschichten()
     writeJson(`${OUT}/geschichte.json`, geschichten)
-    const sichtbar = ohneWiderlegteErstmaligkeit(ohneUntertitelMeldungen(meldungen), geschichten)
+    const sichtbar = ohneFalschesEndlich(ohneWiderlegteErstmaligkeit(ohneUntertitelMeldungen(meldungen), geschichten), newsHistorie, releases)
     writeJson(`${OUT}/news.json`, sichtbar)
     newsFuerRss = sichtbar
     setzeVerlaufEin(newsHistorie, gehalten)

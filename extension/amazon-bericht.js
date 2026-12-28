@@ -158,13 +158,7 @@ with (globalThis.AK_BERICHT_WELT) {
    * Stelle, an der es vorher ging (27.08.2026).
    */
   const berichtHerunterladen = () => {
-    const daten = JSON.stringify(bericht(), null, 2)
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([daten], { type: 'application/json' }))
-    a.download = `anime-kalender-diagnose-${new Date().toISOString().replace(/[:.]/g, '-')}.json`
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
+    globalThis.akKontext.berichtLaden('diagnose', bericht())
     console.log('[Anime-Kalender] Diagnosebericht heruntergeladen.')
     return 'Bericht heruntergeladen.'
   }

@@ -221,12 +221,7 @@
   }
 
   document.addEventListener('ak-report', () => {
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(bericht(), null, 2)], { type: 'application/json' }))
-    a.download = `anime-kalender-adn-${new Date().toISOString().replace(/[:.]/g, '-')}.json`
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
+    globalThis.akKontext.berichtLaden('adn', bericht())
   })
 
   globalThis.AK_ADN = { bericht, zustand: S }

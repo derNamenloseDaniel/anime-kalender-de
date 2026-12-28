@@ -1,6 +1,6 @@
 # Netflix: was kein Automat beantworten kann
 
-Stand 2026-12-22 · **5 Titel**.
+Stand 2026-12-28 · **8 Titel**.
 
 Netflix gibt seine Tonspuren nur an einen laufenden Player heraus — fünfmal gemessen,
 fünfmal bestätigt. Es gibt keinen Abruf, der das hier abnehmen könnte.
@@ -24,7 +24,10 @@ Erzeugt von `npm run data:netflix-rest`, nicht von Hand pflegen.
 | # | Titel | Folgen | Jahr | Verweis |
 |---|---|---:|---:|---|
 | 1 | Titipo Titipo 2 | 26 | 2019 | [öffnen](https://www.netflix.com/title/81099976) |
-| 2 | My Hero Academia: Vigilantes Staffel 2 | 13 | 2026 | [öffnen](https://www.netflix.com/title/82036361) |
-| 3 | Tougen Anki: Nikko Kegon Falls Arc | 12 | 2026 | [öffnen](https://www.netflix.com/title/81969861) |
-| 4 | JoJo's Bizarre Adventure: Steel Ball Run – 4th–6th STAGE | 12 | 2027 | [öffnen](https://www.netflix.com/title/82116553) |
-| 5 | Bride of the Barrier Master | — | 2027 | [öffnen](https://www.netflix.com/title/82036677) |
+| 2 | Miraculous: Geschichten von Ladybug und Cat Noir | 26 | 2015 | [öffnen](https://www.netflix.com/title/80164216) |
+| 3 | My Hero Academia: Vigilantes Staffel 2 | 13 | 2026 | [öffnen](https://www.netflix.com/title/82036361) |
+| 4 | Sword Art Online: Alicization - War of Underworld | 12 | 2019 | [öffnen](https://www.netflix.com/title/70302573) |
+| 5 | Tougen Anki: Nikko Kegon Falls Arc | 12 | 2026 | [öffnen](https://www.netflix.com/title/81969861) |
+| 6 | Sword Art Online: Alicization - War of Underworld – Teil 2 | 11 | 2020 | [öffnen](https://www.netflix.com/title/70302573) |
+| 7 | The One Piece | 7 | 2027 | [öffnen](https://www.netflix.com/title/81594317) |
+| 8 | Bride of the Barrier Master | — | 2027 | [öffnen](https://www.netflix.com/title/82036677) |

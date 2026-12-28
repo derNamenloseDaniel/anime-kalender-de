@@ -39,6 +39,20 @@ export interface ReleaseEingaben {
 
 type KuratierterPlan = NonNullable<CuratedEntry['schedule']>
 
+/** Folgenzahl ohne AniList: aniSearchs feste Zahl, sonst die Cours-Aussage, sonst aniSearchs vorläufige Zahl (dann `episodeCountAssumed`). Kennt keine Quelle eine, bleibt sie offen. */
+export function ausCoursOderAnisearch(schedule: Schedule, titleId: number | undefined, anisearchEpisodes: ReleaseEingaben['anisearchEpisodes']): void {
+  const ausAnisearch = schedule.episodeCount ? undefined : anisearchEpisodes(titleId)
+  // Eine Cours-Aussage schlägt aniSearchs vorläufige Schätzung und die Pauschale 12 (Devils' Crest, 20.12.2026), nicht aniSearchs feste Zahl.
+  if (ausAnisearch?.estimated !== false) {
+    mitCoursZahl(schedule, titleId)
+  }
+  if (ausAnisearch && !schedule.episodeCount) {
+    schedule.episodeCount = ausAnisearch.count
+    schedule.episodeCountSource = 'anisearch'
+    if (ausAnisearch.estimated) schedule.episodeCountAssumed = true
+  }
+}
+
 /** Folgenzahl eines Wochentakt-Eintrags ergänzen: AniList (nur zeitlich passend), aniSearch, Cours-Aussage, aniSearch vorläufig, zuletzt Standardstaffel. */
 export function ergaenzeFolgenzahl(
   entry: CuratedEntry,
@@ -58,16 +72,7 @@ export function ergaenzeFolgenzahl(
     )
   }
   // Zweiter Versuch bei aniSearch, bevor geraten wird.
-  const ausAnisearch = schedule.episodeCount ? undefined : anisearchEpisodes(title?.id)
-  // Eine Cours-Aussage schlägt aniSearchs vorläufige Schätzung und die Pauschale 12 (Devils' Crest, 20.12.2026), nicht aniSearchs feste Zahl.
-  if (ausAnisearch?.estimated !== false) {
-    mitCoursZahl(schedule, title?.id)
-  }
-  if (ausAnisearch && !schedule.episodeCount) {
-    schedule.episodeCount = ausAnisearch.count
-    schedule.episodeCountSource = 'anisearch'
-    if (ausAnisearch.estimated) schedule.episodeCountAssumed = true
-  }
+  ausCoursOderAnisearch(schedule, title?.id, anisearchEpisodes)
   // Ohne belegte Folgenzahl wird eine Standardstaffel angenommen — das steht
   // als Flag im Datensatz, damit die Oberfläche es nicht als Fakt ausgibt.
   if (!schedule.episodeCount) {

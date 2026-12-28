@@ -6,7 +6,8 @@
  * (Anime2You nennt deutsche Synchronisation) belegt; ihre Fälle bleiben als eingefrorener Stand vor dem Handbeleg erhalten,
  * der heutige Stand steht in "Mit Handbeleg". Aufruf: `npm run check:logic`.
  */
-import { anbieterChips, istLautAnbieter } from '../shared/saison.ts'
+import { anbieterChips } from '../shared/saison-titel.ts'
+import { istLautAnbieter } from '../shared/saison.ts'
 import { kanalErbtVomAnbieter } from './bau/kanal-erbt-anbieter.ts'
 import type { Release, StreamLink, Title } from '../shared/types.ts'
 import { streamStatus } from '../web/src/components/detail/legende-zeilen.ts'

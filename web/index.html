@@ -184,7 +184,8 @@
         }
         function melden() {
           var b = document.getElementById('ak-ladeschirm'), d = document.createElement('div'), t = document.createElement('button')
-          if (!b) return
+          // Ein Vorladen im Kopf scheitert, bevor der Körper gelesen ist.
+          if (!b) return addEventListener('DOMContentLoaded', melden)
           d.id = 'ak-fehler'
           d.setAttribute('role', 'alert')
           d.textContent = 'Die Seite konnte nicht geladen werden.'

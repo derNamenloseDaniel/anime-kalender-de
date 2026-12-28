@@ -43,6 +43,14 @@ pruefe('Prime + Crunchyroll mit Klammer: Crunchyroll-Kanal', kanalDesEintrags({ 
 pruefe('Prime mit Klammer allein: kein Kanal', kanalDesEintrags({ stream: ['Prime Video (ab 6 Uhr)'] }) === undefined)
 pruefe('Prime mit Klammer + ADN: kein Kanal', kanalDesEintrags({ stream: ['Prime Video (ab 6 Uhr)', 'ADN (ab 6 Uhr)'] }) === undefined)
 pruefe('Prime Channel XY + Crunchyroll: kein Kanal (kein unscharfer Treffer)', kanalDesEintrags({ stream: ['Prime Video Channel XY', 'Crunchyroll'] }) === undefined)
+/* „Stream: aniverse“ (Streaming-Guide 1089809, Trinity Blood): Prime Video mit dem Kanal Aniverse. */
+pruefe('Aniverse: Kanal Aniverse', kanalDesEintrags({ stream: ['aniverse'] }) === 'Aniverse')
+pruefe('Aniverse mit Klammer neben ADN: Kanal Aniverse', kanalDesEintrags({ stream: ['ADN', 'Aniverse (ab 6 Uhr)'] }) === 'Aniverse')
+pruefe('Prime Video neben Aniverse: Kanal offen', kanalDesEintrags({ stream: ['Prime Video', 'aniverse'] }) === undefined)
+pruefe('Prime, Crunchyroll und Aniverse: Crunchyroll-Kanal wie bisher', kanalDesEintrags({ stream: ['Prime Video', 'Crunchyroll', 'aniverse'] }) === 'Crunchyroll')
+pruefe('Crunchyroll neben Aniverse: der Kanal gehört zu Prime', kanalDesEintrags({ stream: ['Crunchyroll', 'aniverse'] }) === 'Aniverse')
+const guide = vorschlaegeAusSammelartikel(artikel, leseSammelartikel('31. Dezember: »Testserie«\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: aniverse', '2026-12-27'))
+pruefe('Streaming-Guide: Prime Video mit Kanal Aniverse', guide[0]?.kanal === 'Aniverse' && guide[0].platforms?.join() === 'primevideo', guide)
 
 const gelesen = leseSammelartikel(zeilen('Prime Video, Crunchyroll'), '2026-10-04')
 const vorschlaege = vorschlaegeAusSammelartikel(artikel, gelesen)

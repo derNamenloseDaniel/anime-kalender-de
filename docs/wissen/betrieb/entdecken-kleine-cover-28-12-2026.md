@@ -19,7 +19,7 @@ Ohne PR 8462: 2629 → 2323 (sieben Läufe). Bei echter Drosselung (1,6 Mbit/s, 
 **Nachbau und Live-Seite**
 
 - Cloudflare packt für Chrome mit **zstd** (Stufe 3), nicht mit Brotli: Start-Bündel 153,2 statt 149,7 KB, Stylesheet 20,5 statt 19,5. Der Nachbau nahm bisher Brotli.
-- Mit zstd trifft der Nachbau die Live-Seite: Entdecken 2691 zu 2664, News 2627 zu 2692 ms.
+- Der heutige Stand liegt im Nachbau nah an der Live-Seite: Entdecken 2683 bis 2691 zu 2664, News 2624 bis 2627 zu 2692 ms. Mit Brotli war es ähnlich (2713 und 2622), die Packung allein erklärt also keinen Abstand.
 - News springt in beiden zwischen zwei Stufen (rund 2,62 und 2,77 s). Die 2468 ms aus PR 8443 kamen mit demselben Code nicht wieder, auch nicht mit Brotli Stufe 4 oder 5 oder mit lokalem Bild. Die Ursache ist offen.
 - TMDB liefert dasselbe Banner mal als WebP (26 KB), mal größer (48 KB, Live-Lauf 2). Das kostet eine Stufe. Auch je Tag schwankt das Bild der großen Kachel: 17 bis 56 KB.
 

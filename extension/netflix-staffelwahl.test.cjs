@@ -268,6 +268,38 @@ function parseFaelle() {
   pruefe('Überschrift „Staffel 2: 16“: die 16 ist keine Folgenzahl', ohneWort.nr === 2 && ohneWort.folgen === null, ohneWort)
   pruefe('Überschrift „Kapitel 1:“ mit Kästchen 6 → Nummer 1', lade.akNetflixStaffelNr('Kapitel 1: 6') === 1)
   pruefe('kein Eintrag: leere Liste', lies([]).length === 0)
+  nameDavor(lies, lade.akNetflixStaffelNr)
+}
+
+/** Der Serienname steht vor „Staffel N“ (80227705, wortgleich aus dem Bericht vom 28.12.2026, samt zwei Leerzeichen). */
+function nameDavor(lies, nummer) {
+  const findus = lies(['Pettersson und Findus, Staffel 1  (13 Folgen)', 'Pettersson und Findus, Staffel 2  (13 Folgen)'])
+  pruefe('„Pettersson und Findus, Staffel N“: Nummern 1 und 2, je 13 Folgen', JSON.stringify(findus.map((e) => [e.nr, e.folgen])) === '[[1,13],[2,13]]', findus)
+  const NUMMERN = [
+    ['Pettersson und Findus, Staffel 1', 1],
+    ['Mob Psycho 100, Staffel 2 (13 Folgen)', 2],
+    ['Area 88, Staffel 2 (12 Folgen)', 2],
+    ['86: Season 3', 3],
+    ['Hunter – Staffel 4', 4],
+    ['Hunter - Staffel 12 (9 Folgen)', 12],
+    ['Miraculous, Staffel 2: Teil 1  (12 Folgen)', 2],
+    ['Staffel 2: Teil 1', 2],
+    ['Staffel 5 Part 2  (13 Folgen)', 5],
+    ['Staffel 2: Season 1', 2],
+    ['Season 2: Staffel 1', 2],
+    ['HUNTER: STAFFEL 2', 2],
+    ['Hunter — Staffel 4', 4],
+    ['Findus, Staffel 1: Staffel 2', null],
+    ['Findus, Staffel 3: Staffel 3', 3],
+    ['Pettersson und Findus, Staffel 2026', null],
+    ['Pettersson und Findus, Teil 2', null],
+    ['Pettersson und Findus Staffel 2', null],
+    ['Das Final-Staffel 2', null],
+    ['Mob Psycho 100', null],
+    ['Golden Wind', null],
+    ['Golden Wind (39 Folgen)', null],
+  ]
+  for (const [text, soll] of NUMMERN) pruefe(`„${text}“ → ${soll}`, nummer(text) === soll, nummer(text))
 }
 
 async function meldungsFaelle() {

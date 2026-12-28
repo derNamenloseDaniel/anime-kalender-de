@@ -2,6 +2,7 @@ import { PLATFORMS, type PlatformId } from '@shared/types.ts'
 import type { FilterState } from './filters.ts'
 import type { Einheit } from './suchhinweis-filter.ts'
 import { wertungText } from './filter-wertung.ts'
+import { jahrText } from './jahr-text.ts'
 
 const LISTE: Record<string, string> = {
   platforms: 'Plattform',
@@ -33,6 +34,7 @@ function werteVon(e: Einheit, f: FilterState, tGenre: (g: string) => string): st
   const werte = quelle[e.feld as keyof typeof quelle] as (string | number)[]
   if (e.feld === 'platforms') return werte.map((w) => PLATFORMS[w as PlatformId]?.name ?? String(w))
   if (e.feld === 'genres') return werte.map((w) => tGenre(String(w)))
+  if (e.feld === 'years') return werte.map((w) => jahrText(w as number))
   return werte.map(String)
 }
 

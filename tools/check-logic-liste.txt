@@ -202,9 +202,11 @@ pipeline/check-by-id-eingefroren.ts
 pipeline/check-animationsfilm.ts
 pipeline/check-animationsfilm-anzeige.ts
 pipeline/check-animationsfilm-ausgabe.ts
+pipeline/check-westlich-adressen.ts
 pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
 pipeline/check-quellen-westlich.ts
+pipeline/check-jahrzehnte-filter.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
@@ -725,6 +727,7 @@ pipeline/check-neuigkeiten-panel.ts
 pipeline/check-news-altbestand.ts
 pipeline/check-doppelter-start.ts
 pipeline/check-doppelter-start-ablauf.ts
+pipeline/check-wochenstart-folgenzahl.ts
 pipeline/check-prime-seite-je-staffel.ts
 pipeline/check-erstausgabe-spaetestens.ts
 pipeline/check-erstausgabe-dezember-start.ts
@@ -742,6 +745,8 @@ pipeline/check-preisaktion-fehler.ts
 pipeline/check-preisaktion.ts
 pipeline/check-news-rhythmus.ts
 pipeline/check-news-rueckzug.ts
+pipeline/check-news-saetze-bau.ts
+pipeline/check-news-saetze-stimmen.ts
 pipeline/check-news-staffel-zuordnung.ts
 pipeline/check-norm-schluessel.ts
 pipeline/check-notiz-fassung.ts
@@ -1074,6 +1079,8 @@ pipeline/check-trailer-werk-akzente.ts
 pipeline/check-tv-guide-bau.ts
 pipeline/check-tv-guide.ts
 pipeline/check-tv-hand-belege.ts
+pipeline/check-tv-block.ts
+pipeline/check-tv-zeiten.ts
 pipeline/check-tv-jetzt.ts
 pipeline/check-tv-luecken-spanne.ts
 pipeline/check-einzeltermin.ts
@@ -1305,6 +1312,8 @@ pipeline/check-weg-adresse-katalog.ts
 pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
+pipeline/check-datenbank-paket.ts
+pipeline/check-datenbank-rohbau.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts
@@ -1373,6 +1382,7 @@ tools/ton-nie-gemessen.test.ts
 tools/daten-detektiv-regeln-vollmeldung.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-regeln-skripte.test.ts
+tools/daten-detektiv-regeln-satz.test.ts
 tools/daten-detektiv-entschieden.test.ts
 pipeline/check-gesehen-bis-stapel.ts
 pipeline/check-gesehen-abgleich.ts
@@ -1428,4 +1438,6 @@ pipeline/check-pruefliste-filme-lauf.ts
 tools/dringend-zuerst.test.ts
 tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts
+pipeline/check-saison-ankuendigung.ts
 tools/handkennungen-takt.test.ts
+tools/saison-dateien-schreiben.test.ts

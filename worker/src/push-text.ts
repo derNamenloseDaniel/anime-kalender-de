@@ -20,6 +20,8 @@ export interface WeitererAnbieter {
   id: number
   name: string
   anbieter: string
+  /** Tag der Meldung (JJJJ-MM-TT). */
+  am?: string
 }
 
 /** Text einer gebündelten Push-Nachricht; `null`, wenn es nichts zu melden gibt. */

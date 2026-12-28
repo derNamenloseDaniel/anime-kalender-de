@@ -20,7 +20,7 @@ assert.deepEqual(funde(/hover:border-ak-akzent/, alle).map((f) => f.split(':')[0
 const PRIMAER = 'hover:bg-ak-akzent-hover'
 assert.match(lies('components/filter/filter-abschnitte.tsx'), new RegExp(`text-ak-auf-akzent ${PRIMAER}"`), 'Fertig im gemeinsamen Filterfuß')
 for (const datei of ['components/filter/DbWerkzeug.tsx', 'components/kalender/FilterFeld.tsx']) assert.match(lies(datei), /<FilterFuss\s/, `${datei}: Fertig kommt aus dem gemeinsamen Filterfuß`)
-assert.match(lies('components/kalender/KalenderKopf.tsx'), new RegExp(`'border-ak-akzent bg-ak-akzent text-ak-auf-akzent ${PRIMAER}'`), 'Filterknopf offen (Handy und Kopf)')
+assert.match(lies('components/filter/filter-farbe.ts'), new RegExp(`'border-ak-akzent bg-ak-akzent text-ak-auf-akzent ${PRIMAER}'`), 'Filterknopf offen (Handy und Kopf)')
 assert.match(lies('components/ui.tsx'), new RegExp(`'bg-ak-akzent text-ak-auf-akzent ${PRIMAER}'`), 'Button primary (Abo, Newsletter, Installieren)')
 
 // Dunkle Fenster in beiden Themen tragen die Dunkelfassung der Tokens, die ihr Hover braucht.

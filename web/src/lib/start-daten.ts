@@ -9,6 +9,7 @@ import { ladeWochenStart, useWochenRest } from './wochen-rest.ts'
 import { saisonLage, saisonStartMoeglich } from './saison-start.ts'
 import { ansichtLage, ansichtStartFuer, ladeAnsichtStart, listeBrauchtVoll, mitPaket, type AnsichtStart } from './ansicht-start.ts'
 import { istVorgabe } from './datenbank-kopf-start.ts'
+import { bildFertig } from './bild-fertig.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { setzeTabTitelQuelle, type AppRoute } from './router.ts'
 import { tabTitelFuerId } from './tab-titel.ts'
@@ -76,7 +77,7 @@ function sichtbareBilderFertig(bilder: string): boolean {
     const r = b.getBoundingClientRect()
     return r.top < window.innerHeight && r.bottom > 0
   })
-  return karten.length > 0 && karten.every((b) => b.complete)
+  return karten.length > 0 && karten.every(bildFertig)
 }
 
 /**

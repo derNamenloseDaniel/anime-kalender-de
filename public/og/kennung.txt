@@ -243,7 +243,7 @@ auto-143598-primevideo 94162bba10
 auto-14713-primevideo e086f807b7
 auto-148969-disc 53fa530843
 auto-15-tv-prosieben-maxx a905974750
-auto-150672-joyn 13df9422a7
+auto-150672-joyn 711fd019e0
 auto-153288-disc 86e472f344
 auto-15377-primevideo 57962c4771
 auto-154587-tv-prosieben-maxx 282382e993
@@ -259,7 +259,7 @@ auto-164-disc 462705ef6b
 auto-164-tv-prosieben-maxx 2302c4ad41
 auto-16498-primevideo 9c0d32090f
 auto-165159-rtlplus-staffel-3 0104334ca5
-auto-165159-tv-toggo-plus 635f812453
+auto-165159-tv-toggo-plus 8c2ceaa17f
 auto-16592-primevideo db0e4176bf
 auto-166216-netflix 8b838a152a
 auto-166477-disc d56fde8b28
@@ -290,6 +290,7 @@ auto-183291-disc 434fb60bb9
 auto-183423-tv-prosieben-maxx e29d493b0b
 auto-184591-disc 90f559cc42
 auto-186541-primevideo 7a8b23b931
+auto-186794-disc 8402f2a334
 auto-187331-primevideo 1dc014ec09
 auto-187663-disc 1a4bd65437
 auto-189123-netflix d54917fb46
@@ -380,7 +381,6 @@ auto-a2y-178025-disneyplus-folge-13-24 c1f98af90e
 auto-a2y-178869-disc-2027-02-05 ae320a3652
 auto-a2y-179054-disc-2026-12-04 9860a62f50
 auto-a2y-180746-disc-2027-01-29 d3ba8e7abc
-auto-a2y-186794-disc-2027-03-05 8402f2a334
 auto-a2y-197619-netflix 342e1f75dd
 auto-a2y-198113-disc-2027-01-29 f5326a762f
 auto-a2y-20701-aniverse b024a8df6e
@@ -415,13 +415,14 @@ beelzebub-netflix 6afc8af439
 berserk-1997-part1-primevideo 78e83640d9
 berserk-1997-part2-primevideo 5f3a91e9a3
 beyblade-x-s2-teil-2-disneyplus d623a7b95e
+beyblade-x-toggo-plus-2027-01-02 c499160164
 black-butler-emerald-witch-arc-crunchyroll-de-2025-04-26 934c8ff2e2
 black-butler-emerald-witch-vol1 72022c5175
 black-butler-public-school-arc-crunchyroll-de-2024-05-05 4596704e55
 black-clover-s1-disneyplus 3ec6d00ccb
 black-clover-s2-crunchyroll-synchro b6767ce1d8
 black-clover-s3-bundle c64ee42bce
-black-clover-s4-prosieben-maxx a62306adc9
+black-clover-s4-prosieben-maxx 453d7a786c
 black-fox-crunchyroll-de-2021-11-24 5eb2ae5b7c
 black-torch edbc230ec0
 bleach-diamonddust-rebellion-adn ac1b2bd46e
@@ -570,6 +571,7 @@ dr-stone-science-future-part2 c93a8b26a9
 dragon-ball-daima-rtlplus c9c6f81009
 dragon-ball-daima-toggo-plus 92b6230fde
 dragon-ball-daima-toggo-plus-2026-12 da60104619
+dragon-ball-daima-toggo-plus-2027-01 f3ae8d19a2
 dragon-ball-super-broly-crunchyroll-de-2023-07-07 1ac91bdfe8
 dragon-ball-super-super-hero-crunchyroll-de-2023-07-13 066bd87710
 dragon-ball-super-super-hero-prosieben-maxx-2026-12-31 5d812771af
@@ -799,6 +801,7 @@ motn-101337-primevideo 1dcc9dab72
 motn-102939-primevideo f08307bc0a
 motn-102977-crunchyroll 509584b9b0
 motn-103275-netflix d86011c274
+motn-103572-primevideo 52adbbe33e
 motn-105119-primevideo eb9f2bdeb0
 motn-105228-crunchyroll 4e5ed61504
 motn-105310-crunchyroll 275b7a2f2f
@@ -832,6 +835,7 @@ motn-146850-primevideo b57946e3fb
 motn-14719-primevideo f5786682af
 motn-151801-crunchyroll aeebbab546
 motn-1530-primevideo 8bf5f3842a
+motn-15451-primevideo 0b339f14fb
 motn-1548-primevideo d2a90ed0cf
 motn-1663-primevideo e82da52028
 motn-166610-crunchyroll 2841c67140
@@ -870,6 +874,7 @@ motn-5962-primevideo e4c0cd74c4
 motn-8410-primevideo 1227686555
 motn-8624-primevideo 9823360af1
 motn-97592-crunchyroll cb5f5ef9fa
+motn-98436-primevideo fa7ab972e7
 motn-99423-crunchyroll 12b10017bb
 motn-99699-crunchyroll 3ecc6be813
 motn-99726-crunchyroll a5df905450
@@ -922,7 +927,7 @@ nukitashi-vol2 7b19586801
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx f2bcaa5583
+one-piece-whole-cake-island-prosieben-maxx 37dcb926d3
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 orient-cour-2-crunchyroll-de-2022-09-19 aa819bfd4b
@@ -954,8 +959,8 @@ pokemon-die-anfaenge-staffel-1-2-dvd 9539228e4b
 pokemon-die-macht-in-uns-rtlplus 6c99bb3a44
 pokemon-du-bist-dran-rtlplus 054d136793
 pokemon-horizonte-s4-rtlplus 5c53be0b79
-pokemon-horizonte-super-rtl-2027-01-02 8c95a87ab6
-pokemon-horizonte-toggo-plus-2027-01-02 8c95a87ab6
+pokemon-horizonte-super-rtl-2027-01-02 0b016d9b9e
+pokemon-horizonte-toggo-plus-2027-01-02 9ab3ef04fb
 pokemon-reisen-staffel-23-25-dvd bc530dd479
 pokemon-rubin-und-saphir-staffel-6-9-dvd 6bc28c6dcb
 pokemon-schwarz-und-weiss-staffel-14-16-dvd dc95f5bc02

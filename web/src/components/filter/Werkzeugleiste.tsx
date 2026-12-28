@@ -1,7 +1,7 @@
 import { forwardRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useLang } from '../../lib/i18n.tsx'
-import { filterFarbe } from '../kalender/KalenderKopf.tsx'
+import { filterFarbe } from './filter-farbe.ts'
 import { FilterZeichen } from '../kalender/Zeichen.tsx'
 
 /**
@@ -10,16 +10,17 @@ import { FilterZeichen } from '../kalender/Zeichen.tsx'
  */
 export function Werkzeugleiste({ children }: { children: ReactNode }) {
   const { t } = useLang()
-  return createPortal(
+  const leiste = (
     <div
       role="toolbar"
       aria-label={t('filter.button')}
       className="fixed inset-x-0 bottom-0 z-30 box-content flex h-12 items-center gap-2 max-[359px]:gap-1 border-t border-ak-rand bg-ak-flaeche pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] md:hidden"
     >
       {children}
-    </div>,
-    document.body,
+    </div>
   )
+  /* Der Bau zeichnet die Leiste ohne Dokument an Ort und Stelle (`pipeline/lib/datenbank-rohbau.ts`). */
+  return document.body ? createPortal(leiste, document.body) : leiste
 }
 
 /** Der runde Filter-Knopf mit dem Wort „Filter": Das Symbol allein ist nicht eindeutig. Zähler der aktiven Filter als Badge, `aria-expanded`, steuert das Filterfenster. */

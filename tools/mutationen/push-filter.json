@@ -997,13 +997,13 @@
     ]
   },
   {
-    "name": "worker/src/push.ts:166 && → ||",
+    "name": "worker/src/push.ts:170 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/push.ts",
         "suche": "favoriten.has(e.titleId) && !istErschienen(e, seit) && terminSichtbar(e, filter)",
         "ersetze": "favoriten.has(e.titleId) && !istErschienen(e, seit) || terminSichtbar(e, filter)",
-        "zeile": 166
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1011,13 +1011,13 @@
     ]
   },
   {
-    "name": "worker/src/push.ts:166 && → ||",
+    "name": "worker/src/push.ts:170 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/push.ts",
         "suche": "favoriten.has(e.titleId) && !istErschienen(e, seit)",
         "ersetze": "favoriten.has(e.titleId) || !istErschienen(e, seit)",
-        "zeile": 166
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1025,13 +1025,13 @@
     ]
   },
   {
-    "name": "worker/src/push.ts:166 Argumente getauscht istErschienen",
+    "name": "worker/src/push.ts:170 Argumente getauscht istErschienen",
     "aenderungen": [
       {
         "datei": "worker/src/push.ts",
         "suche": "istErschienen(e, seit)",
         "ersetze": "istErschienen(seit, e)",
-        "zeile": 166
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1039,13 +1039,13 @@
     ]
   },
   {
-    "name": "worker/src/push.ts:166 Argumente getauscht terminSichtbar",
+    "name": "worker/src/push.ts:170 Argumente getauscht terminSichtbar",
     "aenderungen": [
       {
         "datei": "worker/src/push.ts",
         "suche": "terminSichtbar(e, filter)",
         "ersetze": "terminSichtbar(filter, e)",
-        "zeile": 166
+        "zeile": 170
       }
     ],
     "tests": [

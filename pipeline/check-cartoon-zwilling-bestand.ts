@@ -9,10 +9,11 @@ import { findeZwillinge, tmdbJeAnimeAus, ZWILLING_AUSNAHMEN } from './lib/cartoo
 import { cartoonUmzug, ladeAkVon } from './lib/ausgabe-kennung.ts'
 import { umleiteKarte, umleiteListe } from '../web/src/lib/ak-umleiten.ts'
 import { loadDubChecks, neinHandbelege } from './lib/dub-confirmed.ts'
-import { alsTitel, type CartoonEintrag } from './lib/cartoons.ts'
+import type { CartoonEintrag } from './lib/cartoons.ts'
+import { readJson } from './lib/util.ts'
 import { ohneTote, SERIE_VON_HAND } from './lib/cartoon-aufnahme.ts'
 import { meldeTitel, mitZurueckgestellten } from './lib/quarantaene.ts'
-import { fehlendeAnbieter } from './bau/cartoon-zu-anime.ts'
+import { cartoonsAusRoh, fehlendeAnbieter } from './bau/cartoon-zu-anime.ts'
 import { urteilJaJeWeg } from './bau/urteil-schliesst-luecken.ts'
 
 let verletzt = 0
@@ -60,7 +61,8 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   const roh = ohneTote(lies<Record<string, CartoonEintrag>>('data/cartoons.json'))
   const nachId = new Map(anime.map((a) => [a.id, a]))
   const handNein = neinHandbelege(loadDubChecks())
-  const fehlend = umzug.flatMap(([c, a]) => (roh[String(c)] && nachId.get(a) ? fehlendeAnbieter(alsTitel(roh[String(c)]!), nachId.get(a)!, handNein).map((s) => [c, a, s.platform]) : []))
+  const ausRoh = new Map(cartoonsAusRoh(roh, readJson('data/justwatch-audio.json', {})).map((t) => [t.id, t]))
+  const fehlend = umzug.flatMap(([c, a]) => (ausRoh.get(c) && nachId.get(a) ? fehlendeAnbieter(ausRoh.get(c)!, nachId.get(a)!, handNein).map((s) => [c, a, s.platform]) : []))
   keiner('Umzug: kein Anbieter des umgezogenen Cartoons fehlt am Anime-Titel', fehlend.map(([, a]) => a as number), fehlend)
   const gemessen = urteilJaJeWeg()
   const spracheErlaubt = (a: Title, t: Title['streams'][number]) => t.dub === undefined || (t.dub === true && gemessen.has(`${a.id}|${t.platform}`))

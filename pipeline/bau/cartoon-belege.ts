@@ -4,6 +4,7 @@ import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
 import { mitGesperrten } from '../lib/staffelseite-gesperrt.ts'
 import { loadWatchLinks, type CuratedWatch } from '../lib/curated.ts'
 import { handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from '../lib/erstausgabe-von-hand.ts'
+import { istFilmKennung } from '../../shared/film-kennung.ts'
 import type { PlatformId, Title } from '../../shared/types.ts'
 
 export type CartoonBeleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges'>
@@ -24,7 +25,8 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[], ges
     const t = nachId.get(b.anilistId)
     if (!t || b.available === false || b.dub === false) continue
     if (b.dub !== true && !b.url) continue
-    let s = t.streams.find((x) => x.platform === b.platform)
+    /* Ein Kanal ist ein eigener Weg: Der Beleg zu Prime selbst gilt ihm nicht (`westlich-adressen.ts`). */
+    let s = t.streams.find((x) => x.platform === b.platform && !x.kanal)
     if (!s) {
       s = { platform: b.platform as PlatformId, url: '' }
       t.streams.push(s)
@@ -68,13 +70,16 @@ function totLautHandbeleg(): IstTot {
   return baueIstTot(new Set(mitGesperrten(loadDubChecks()).flatMap((c) => (c.available === false && c.url ? [c.url] : []))), () => false)
 }
 
+/** Die Handeinträge der westlichen Filme oder alle übrigen: Serien und Filme liegen in getrennten Dateien, sonst meldete jede Seite die Einträge der anderen als fehlend. */
+export const erstausgabenVonHand = (film: boolean): ErstausgabeVonHand[] => ladeErstausgabeVonHand().filter((e) => istFilmKennung(e.anilistId!) === film)
+
 /**
  * Titelbeleg ohne Weg (26.12.2026, Die Simpsons und South Park standen ohne Deutsch da): Die deutsche Erstausstrahlung aus
  * `data/erstausgabe-von-hand.yaml` (negative Kennung) kommt an den Cartoon. Ein Handbeleg in `dub-confirmed.yaml` braucht einen
  * Anbieter, ein Sendetag von früher belegt aber keine Tonspur bei einem Anbieter — deshalb `deErstausgabe`, nie `dub` am Weg.
  * Ohne `sources` oder Datum zählt ein Eintrag nicht. Westliche Einträge (negative Kennung), die nirgends landen, kommen mit Kennung zurück.
  */
-export function setzeCartoonErstausgabe(titel: Title[], eintraege: ErstausgabeVonHand[] = ladeErstausgabeVonHand()): { gesetzt: number; uebersprungen: number[] } {
+export function setzeCartoonErstausgabe(titel: Title[], eintraege: ErstausgabeVonHand[] = erstausgabenVonHand(false)): { gesetzt: number; uebersprungen: number[] } {
   const nachId = new Map(titel.map((t) => [t.id, t]))
   let gesetzt = 0
   const uebersprungen: number[] = []

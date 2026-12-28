@@ -132,7 +132,7 @@ export function rolleTermineAus({ releases, titles, jpStart }: {
   const jetztWiderlegt = widerlegeDurchZweiteQuelle(releases, befunde, todayIso())
   if (jetztWiderlegt.length) log(`${jetztWiderlegt.length} Neuzugang/-zugänge durch die zweite Quelle widerlegt: ${jetztWiderlegt.join(', ')}`)
   const joynAusTv = leiteJoynAusTv(releases)
-  if (joynAusTv.length) log(`${joynAusTv.length} Joyn-Termin(e) aus dem belegten TV-Sendeplan abgeleitet: ${joynAusTv.join(', ')}`)
+  if (joynAusTv.length) log(`${joynAusTv.length} Joyn-Termin(e) aus TV-Sendeplan oder TV-Pause abgeleitet: ${joynAusTv.join(', ')}`)
   const mitFolgentagen = setzeFolgentage(releases, readJson(FOLGENTAGE_DATEI, {}), (r) => adresseDesWegs(r, titles.get(r.titleId)) ?? r.platformUrl)
   if (mitFolgentagen.length) log(`${mitFolgentagen.length} Prime-Wochenserie(n) mit gemessenen Folgentagen: ${mitFolgentagen.join(', ')}`)
   const folgenzahlBelegt = loeseFolgenzahlAnnahmen(releases)

@@ -1,7 +1,8 @@
 /**
  * Doppelter Start durch den echten Ablauf (Issue 8049 E, Gunslinger Girl 3231): Phase 08 baut aus Meldung (Prime, Kanal Aniverse, geschätzt) und
  * Claude-Lesung (Anbieter Aniverse, belegt), `schliesseWegeAb` macht Aniverse danach zum Prime-Kanal. Es bleibt ein Start, und der Terminverlauf
- * meldet den zusammengelegten nicht als zurückgezogen. Wegwerf-Wurzel, Kennungen ab 900000 erfunden, ohne Netz.
+ * meldet den zusammengelegten nicht als zurückgezogen. Dazu Trinity Blood (31.12.2026): Streaming-Guide „Stream: aniverse“ und Claude-Lesung nennen
+ * denselben Tag, keine Prime-Seite bekannt: ein Termin bei Aniverse. Wegwerf-Wurzel, Kennungen ab 900000 erfunden, ohne Netz.
  *
  *   npx tsx pipeline/check-doppelter-start-ablauf.ts
  */
@@ -51,17 +52,20 @@ const lesungsUrl = (id: number) => `https://www.anime2you.de/news/${id + 1000}/g
 const titles = new Map<number, Title>(
   FAELLE.map((f) => [f.id, { id: f.id, titleDe: f.name, titleRomaji: f.name, franchiseId: f.id, format: 'TV', jpYear: 2008, keywords: [], genres: [], watchLinks: [], streams: [{ platform: 'primevideo', url: prime(f.id), dub: true, zugang: 'abo' }] } as unknown as Title]),
 )
+const GUIDE = { id: 900005, name: 'Titel Epsilon', belegt: '2026-12-31' }
+titles.set(GUIDE.id, { id: GUIDE.id, titleDe: GUIDE.name, titleRomaji: GUIDE.name, franchiseId: GUIDE.id, format: 'TV', jpYear: 2005, episodes: 24, keywords: [], genres: [], watchLinks: [], streams: [] } as unknown as Title)
+const guideMeldung = { articleTitle: 'Streaming-Guide: 16 Neuzugänge bei Netflix und Co.', articleUrl: meldungsUrl(GUIDE.id), publishedAt: '2026-12-20', category: 'streaming', platforms: ['crunchyroll', 'netflix'], dates: [], dub: 'unklar', sammel: [{ titel: GUIDE.name, datum: GUIDE.belegt, deutsch: true, woechentlich: false, stream: ['aniverse'], folgen: 24 }] }
 writeFileSync(
   join(vorschlaege, 'anime2you.json'),
   JSON.stringify({
-    proposals: FAELLE.map((f) => ({ articleTitle: `»${f.name}« ab sofort bei Prime`, articleUrl: meldungsUrl(f.id), publishedAt: MELDETAG, category: 'streaming', titleId: f.id, platforms: ['primevideo'], kanal: f.kanal, dub: 'zugesagt', dates: [{ iso: MELDETAG, context: `Ab sofort: »${f.name}« auf Deutsch`, geschaetzt: true }] })),
+    proposals: [guideMeldung, ...FAELLE.map((f) => ({ articleTitle: `»${f.name}« ab sofort bei Prime`, articleUrl: meldungsUrl(f.id), publishedAt: MELDETAG, category: 'streaming', titleId: f.id, platforms: ['primevideo'], kanal: f.kanal, dub: 'zugesagt', dates: [{ iso: MELDETAG, context: `Ab sofort: »${f.name}« auf Deutsch`, geschaetzt: true }] }))],
   }),
 )
 writeFileSync(
   join(vorschlaege, 'anime2you-extraktion.json'),
   JSON.stringify({
     gelesen: {},
-    vorschlaege: FAELLE.map((f) => ({ artikelId: String(f.id), artikel: 'Streaming-Guide', quelle: lesungsUrl(f.id), veroeffentlicht: '2026-12-13', gelesenAm: '2026-12-13', titel: f.name, art: 'start', datum: f.belegt, plattform: 'aniverse', sprache: 'deutsch', warnungen: [], zitat: `${f.belegt}: »${f.name}« Sprache: Deutsch Stream: aniverse` })),
+    vorschlaege: [...FAELLE, GUIDE].map((f) => ({ artikelId: String(f.id), artikel: 'Streaming-Guide', quelle: lesungsUrl(f.id), veroeffentlicht: '2026-12-13', gelesenAm: '2026-12-13', titel: f.name, art: 'start', datum: f.belegt, plattform: 'aniverse', sprache: 'deutsch', warnungen: [], zitat: `${f.belegt}: »${f.name}« Sprache: Deutsch Stream: aniverse` })),
   }),
 )
 
@@ -100,6 +104,8 @@ for (const [i, tag] of [[0, '2026-12-17'], [1, '2026-12-07']] as const) {
   pruefe(`${f.name}: beide Artikel als Quelle`, [...(von(f.id)[0]?.sources ?? [])].sort().join() === [meldungsUrl(f.id), lesungsUrl(f.id)].sort().join(), von(f.id)[0]?.sources)
 }
 pruefe('15 Tage Abstand: beide bleiben', kurz(900003).join() === '2026-12-06 primevideo/Aniverse,2026-12-21 primevideo/Aniverse', kurz(900003))
+pruefe('Guide und Lesung am selben Tag, keine Prime-Seite: ein Termin bei Aniverse', kurz(GUIDE.id).join() === '2026-12-31 aniverse/undefined', kurz(GUIDE.id))
+pruefe('… mit beiden Artikeln', [...(von(GUIDE.id)[0]?.sources ?? [])].sort().join() === [meldungsUrl(GUIDE.id), lesungsUrl(GUIDE.id)].sort().join(), von(GUIDE.id)[0]?.sources)
 pruefe('anderer Kanal: beide bleiben', kurz(900004).join() === '2026-12-17 primevideo/Aniverse,2026-12-21 primevideo/ADN', kurz(900004))
 
 /* Der Terminverlauf kennt aus früheren Läufen den geschätzten Termin samt abgelöster Fassung; beides darf nichts mehr melden. */

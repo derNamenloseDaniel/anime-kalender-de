@@ -126,6 +126,7 @@
 {"datei":"pipeline/check-cartoon-wege-bestand.ts","liest":"data/cartoons.json","grund":"Bestandsteil (Z.30): alle Cartoon-Einträge (ohneTote) gegen ADN-Shows für die Wegprüfung, kein fester Schlüssel"}
 {"datei":"pipeline/check-cartoon-zwilling-bestand.ts","liest":"data/cartoon-umzug.json","grund":"Bestandsprüfung (Z.39): Umzugspaare als Ganzes auf Vollständigkeit geprüft, kein fester Schlüssel"}
 {"datei":"pipeline/check-cartoon-zwilling-bestand.ts","liest":"data/cartoons.json","grund":"Bestandsprüfung (Z.47): Roheinträge (ohneTote) gegen Anime-Zwillinge, kein fester Schlüssel"}
+{"datei":"pipeline/check-cartoon-zwilling-bestand.ts","liest":"data/justwatch-audio.json","grund":"Bestandsprüfung (cartoonsAusRoh): Adresse des Amazon-Kanals je umgezogenem Cartoon wie im Bau, kein fester Schlüssel"}
 {"datei":"pipeline/check-cartoon-zwilling-bestand.ts","liest":"data/kennungen.json","grund":"Bestandsprüfung (Z.43-44): ladeAkVon und cartoonUmzug lesen die Kennungsdatei als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-cartoon-zwilling-bestand.ts","liest":"data/tmdb-titles.json","grund":"Bestandsprüfung (Z.29): TMDB-Kennung je Anime für die Zwillingssuche (tmdbJeAnimeAus), kein fester Schlüssel"}
 {"datei":"pipeline/check-cover-luecken-bestand.ts","liest":"data/cover-luecken.json","grund":"Bestandsprüfung (Z.32): Lückenliste (Kennung zu Grund) als Ganzes gegen den Bestand, Ratsche, kein fester Schlüssel"}
@@ -181,6 +182,7 @@
 {"datei":"pipeline/check-netflix-quellen-bestand.ts","liest":"data/justwatch-audio.json","grund":"Bestandsprüfung (Z.33): Standardpfad des Arguments, JustWatch-Befunde als Ganzes für Netflix-Quellen, kein fester Schlüssel"}
 {"datei":"pipeline/check-netflix-umleitung-bestand.ts","liest":"data/anbieter-staffeln.json","grund":"Bestandsprüfung (Z.11): Standardpfad des Arguments, Staffellisten der Anbieter als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-news-einfrieren-bestand.ts","liest":"data/news-historie.json","grund":"Bestandsprüfung (Z.14): zuerst-Datum je Meldung als Ganzes gegen news.json im Bestand, Historie fällt nie weg, kein fester Schlüssel"}
+{"datei":"pipeline/check-news-felder-bestand.ts","liest":"data/news-historie.json","grund":"Bestandsprüfung (main): Gedächtnis der Anbieter als Ganzes, ob vor einer Meldung schon ein deutscher Stream belegt war (`schonImStream`), kein fester Schlüssel"}
 {"datei":"pipeline/check-nur-omu-bestand.ts","liest":"data/anisearch-dubs.json","grund":"Bestandswächter: deutschMarke (lib/anisearch-marke.ts Z.32) liest die Auszug-Marken als Ganzes, jeder Titel einzeln, kein fester Schlüssel"}
 {"datei":"pipeline/check-pokemon-staffeln-bestand.ts","liest":"data/tmdb-folgen.json","grund":"Bestandsprüfung (Z.20): liest den festen Schlüssel 527 (TMDB-Folgenliste der Pokémon-Serie, Z.20) für die Staffelgrenzen; gemessen: Eintrag mit 1291 Folgen in 1040 Einträgen vorhanden, kein Zeitfenster, Fehlen wäre ein echter Befund"}
 {"datei":"pipeline/check-prime-gleiche-gti-bestand.ts","liest":"data/amazon-gti-belegt.json","grund":"Bestandsprüfung (Z.12): Belegliste der Amazon-GTIs als Ganzes auf gleiche GTI, kein fester Schlüssel"}
@@ -258,3 +260,5 @@
 {"datei":"pipeline/check-animationsfilm-ausgabe.ts","liest":"data/animationsfilme.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-animationsfilm-ausgabe.ts","liest":"data/tmdb-titles.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-film-reihen-bau.ts","liest":"data/kennungen.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-tv-zeiten.ts","liest":"data/tv-programm.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-tv-zeiten-bestand.ts","liest":"data/tv-programm.json","grund":"Bestandsprüfung: hält das gespeicherte Fernsehprogramm gegen den gebauten Kalender, nur Warnung"}

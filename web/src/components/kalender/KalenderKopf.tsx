@@ -3,6 +3,7 @@ import type { ViewId } from '../../lib/router.ts'
 import { addDays, addMonths, diffDays, formatDateLong, monthName, startOfWeek, todayIso } from '@shared/time.ts'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
 import { DatumSprung } from '../DatumSprung.tsx'
+import { filterFarbe, GETOENT } from '../filter/filter-farbe.ts'
 import { FilterZeichen, LinksZeichen, RechtsZeichen } from './Zeichen.tsx'
 import { Tooltip } from '../ui.tsx'
 import { useHeuteLage, type HeuteLage } from '../../lib/heute-im-bild.ts'
@@ -138,18 +139,6 @@ export function SteuerElemente(p: SteuerProps & { filterKnopf?: ReactNode }) {
       </span>
     </>
   )
-}
-
-/**
- * Orange heißt nur „aktiv/geöffnet". Was eingestellt oder anzusteuern ist, trägt die Tönung der heutigen
- * Tagesspalte samt Rand in Akzent-Text — der Rand trägt die Abgrenzung, weil die Fläche kaum von der Leiste absticht.
- */
-export const GETOENT = 'border-ak-akzent-text bg-ak-heute text-ak-akzent-text'
-
-/** Farben des Filter-Knopfs: offen = orange, Filter gesetzt = getönt, sonst neutral. */
-export function filterFarbe(offen: boolean, anzahl: number, neutralHover = ''): string {
-  if (offen) return 'border-ak-akzent bg-ak-akzent text-ak-auf-akzent hover:bg-ak-akzent-hover'
-  return anzahl ? GETOENT : `border-ak-rand bg-ak-flaeche text-ak-text ${neutralHover}`.trim()
 }
 
 export const HEUTE_TEXT = {

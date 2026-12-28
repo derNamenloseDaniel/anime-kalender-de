@@ -216,6 +216,24 @@ async function gemischtUndWeitere() {
   pruefe(zeilen(db, 'SELECT offen FROM push_abo')[0]!.offen === null, 'ein Abo, das die Meldung schon trägt (zuvor bedient, Marke blieb stehen), bekommt sie nicht noch einmal')
 }
 
+/** An der Obergrenze der News rücken alte Meldungen nach, die in keiner Marke stehen (28.12.2026: drei Zeilen, rund 40 Tage alt). */
+async function alteMeldungRuecktNach() {
+  console.log('„Jetzt auch bei“ rückt an der Obergrenze nach:')
+  const db = neueDatenbank()
+  const env = await umgebung(db)
+  const lauf = async (am: string) => {
+    abos(db, 1, { favoriten: 'ak:77' })
+    marke(db, VORHER, '1:Netflix')
+    nullen()
+    await pushVersand(env, JETZT, [], istErschienen, [{ id: 1, name: 'Bekannt', anbieter: 'Netflix', am: '2026-10-22' }, { id: 77, name: 'Serie', anbieter: 'Netflix', am }])
+    return pushAbrufe.length
+  }
+  pruefe((await lauf('2026-09-13')) === 0 && aboLesen() === 0, 'eine 40 Tage alte Meldung löst keinen Push aus und kostet keine Abo-Lesezeile')
+  pruefe((await lauf('2026-10-15')) === 0, 'acht Tage alt: kein Push')
+  pruefe((await lauf('2026-10-17')) === 1, 'sechs Tage alt: ein Push')
+  pruefe((await lauf('2026-10-23')) === 1, 'vom selben Tag: ein Push')
+}
+
 async function netzfehler() {
   console.log('Push-Abruf wirft (Netzfehler):')
   const db = neueDatenbank()
@@ -352,6 +370,7 @@ await vieleMitNeuigkeit()
 await netzfehler()
 await alteMarkeEinFehler()
 await gemischtUndWeitere()
+await alteMeldungRuecktNach()
 await folgeLaeufe()
 await ohneNeuigkeit()
 await sonderfaelle()

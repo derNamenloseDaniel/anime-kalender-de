@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Anime-Kalender: Synchro melden",
   "description": "Meldet bei Netflix, Amazon, Disney+ und ADN die Tonspuren der Titel, deren deutsche Synchro im Anime-Kalender noch offen ist. Bei allen anderen Seiten bleibt sie still.",
-  "version": "4.32.298",
+  "version": "4.32.299",
   "permissions": [
     "storage"
   ],
@@ -86,6 +86,7 @@
         "netflix-durchlauf-meldung.js",
         "netflix-staffel.js",
         "netflix-staffel-sicher.js",
+        "netflix-titelfenster.js",
         "netflix-erinnern.js",
         "netflix-film-knopf.js",
         "netflix-durchgang-steuerung.js",

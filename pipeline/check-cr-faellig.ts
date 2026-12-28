@@ -22,6 +22,7 @@ import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { erschieneneSpanne, planGeschaetzt } from '../web/src/components/detail/folgen-spanne.ts'
 import { faelligText } from '../web/src/components/detail/kasten-texte.ts'
+import { abstandImSatz } from '../web/src/lib/abstand.ts'
 import { antwortKopf } from '../web/src/components/detail/antwort-kopf.tsx'
 import { translate, type TranslationKey } from '../web/src/lib/i18n.tsx'
 
@@ -136,6 +137,7 @@ function kastenZeile(jetzt: Date): { text: unknown; farbe: unknown } {
     folgenZahl: undefined,
     deSeitNeben: '',
     title: titel(6),
+    today: TAG,
   })
   return { text: kopf.haupt, farbe: undefined }
 }
@@ -168,6 +170,7 @@ const nachSichtung = antwortKopf({
   folgenZahl: undefined,
   deSeitNeben: '',
   title: titel(7),
+  today: TAG,
 })
 pruefe('Kasten nach Sichtung: keine Fälligkeitszeile', typeof (nachSichtung.haupt as any)?.props?.children !== 'string' || !String((nachSichtung.haupt as any).props.children).includes('fällig'))
 
@@ -195,11 +198,27 @@ const f7 = folge(ohne7, 7)
 pruefe('15:00 bis 17:00: fällig', [new Date('2026-11-15T14:04:59Z'), UHR_15_05, new Date('2026-11-15T15:59:59Z'), UHR_17_00].every((u) => istFaellig(f7, u)))
 pruefe('vor 15:00: nicht fällig', !istFaellig(f7, UHR_15_00))
 const T = (k: string, v?: Record<string, string | number>): string =>
-  ({ 'antwort.faellig': 'F {n} {wann}' })[k]!.replace('{n}', String(v!.n)).replace('{wann}', String(v!.wann))
+  ({ 'antwort.faellig': 'F {n} {wann}', 'antwort.relHeute': 'heute' })[k]!.replace('{n}', String(v?.n)).replace('{wann}', String(v?.wann))
 pruefe('Text heute: nur Uhrzeit', faelligText(f7, true, T) === 'F 7 15:00 Uhr', faelligText(f7, true, T))
 pruefe('Text anderer Tag: mit Datum', faelligText(f7, false, T) === 'F 7 15.11.2026, 15:00 Uhr', faelligText(f7, false, T))
 pruefe('Text mit geschätzter Uhrzeit: „≈“', faelligText({ ...f7, timeEstimated: true }, true, T) === 'F 7 ≈ 15:00 Uhr', faelligText({ ...f7, timeEstimated: true }, true, T))
 pruefe('Text ohne Uhrzeit: nur Datum', faelligText({ ...f7, time: undefined }, false, T) === 'F 7 15.11.2026', faelligText({ ...f7, time: undefined }, false, T))
+
+pruefe('Text heute ohne Uhrzeit: nie „seit“ allein', faelligText({ ...f7, time: undefined }, true, T) === 'F 7 heute', faelligText({ ...f7, time: undefined }, true, T))
+/* Am Morgen danach: Der Abstand im Satz heißt für jeden vergangenen Tag „heute“ (`abstandGrob`), der Kasten braucht das Datum. */
+const morgens: any = antwortKopf({
+  antwort: berechneAntwort({ title: titel(6), releases: [ohne7], today: '2026-11-16', jetzt: new Date('2026-11-16T05:00:00Z') }) as any,
+  relativImSatz: (d) => abstandImSatz('2026-11-16', d, (k, v) => translate(k as TranslationKey, v)),
+  T: (k, v) => translate(k as TranslationKey, v),
+  betont: (t) => t,
+  ohneSprachbeleg: undefined,
+  releases: [ohne7],
+  folgenZahl: undefined,
+  deSeitNeben: '',
+  title: titel(6),
+  today: '2026-11-16',
+})
+pruefe('Kasten am Tag danach: Folge 7 seit mit Datum', morgens.haupt === 'Folge 7 seit 15.11.2026, 15:00 Uhr', String(morgens.haupt))
 
 // Termin ohne Uhrzeit: der Tag zählt ab 23:59 Berlin (22:59 UTC) als verstrichen.
 const zeitlos = { date: TAG, ohneSichtung: true }

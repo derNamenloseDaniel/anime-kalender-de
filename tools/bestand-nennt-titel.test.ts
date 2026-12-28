@@ -210,8 +210,24 @@ const geteilt = (platform: string, liste: string, extra: Record<string, unknown>
 
 const saisonTitel = (id: number, rest: object) => titel(id, { format: 'TV', jpYear: 2026, jpSeason: 'FALL', ...rest })
 const mitTon = { streams: [weg('netflix', { dub: true, dubRanges: [deutsch(1, 3)] })] }
+const ANGEKUENDIGT = { synchroAnkuendigung: { anbieter: 'KSM', zeitraum: '2099', quelle: 'https://example.invalid/a', stand: '2026-12-15' } }
+
+/* Ein Weg und ein Termin auf fremdem Rechner; Aniverse hat keine eigene Seite und darf bei Amazon liegen. */
+const AMAZON = 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.0'
+const FREMDER_RECHNER: Fall = {
+  pruefung: 'pipeline/check-weg-fremder-rechner-bestand.ts',
+  dateien: {
+    [`${D}titles.json`]: [titel(900001, { streams: [weg('aniverse', { url: AMAZON })] }), titel(900002, { streams: [weg('crunchyroll', { url: AMAZON })] })],
+    [`${D}cartoons.json`]: [titel(-900003, { streams: [weg('rtlplus', { url: AMAZON })] }), titel(-900004, { streams: [weg('rtlplus', { url: '' })] })],
+    [`${D}animationsfilme.json`]: [titel(-900005, { streams: [weg('primevideo', { url: AMAZON, kanal: 'RTL+ Max' })] })],
+    [`${D}ohne-synchro.json`]: [titel(900006)],
+    [`${D}releases.json`]: [release(900007, 'r7', { platformUrl: 'https://www.netflix.com/title/1' }), release(900008, 'r8', { platformUrl: AMAZON })],
+  },
+  marken: [900002, -900003, 900008],
+}
 
 const ANIME: Fall[] = [
+  FREMDER_RECHNER,
   {
     pruefung: 'pipeline/check-adn-film-bestand.ts',
     dateien: { [`${D}titles.json`]: [titel(900001, { format: 'MOVIE', titleEn: 'Alpha' }), titel(900002, { format: 'MOVIE', titleEn: 'Beta', titleNative: 'Beta Movie 2' }), titel(900003, { format: 'TV', titleEn: 'Gamma' })] },
@@ -329,6 +345,20 @@ const ANIME: Fall[] = [
       [`${D}saison.json`]: { jp: {}, katalog: [] },
     },
     marken: [900002, 900003],
+  },
+  {
+    /* Zu 900002 gilt die Meldung „Synchro angekündigt“, der Titel trägt die Ankündigung nicht; 900001 hat sie, 900003 weder noch. */
+    pruefung: 'pipeline/check-saison-ankuendigung-bestand.ts',
+    dateien: {
+      [`${D}titles-core.json`]: [saisonTitel(900001, ANGEKUENDIGT), saisonTitel(900002, {}), saisonTitel(900003, {})],
+      [`${D}titles.json`]: [saisonTitel(900001, ANGEKUENDIGT), saisonTitel(900002, {}), saisonTitel(900003, {})],
+      [`${D}ohne-synchro.json`]: [],
+      [`${D}releases.json`]: [],
+      [`${D}franchises.json`]: {},
+      [`${D}saison.json`]: { jp: {}, katalog: [] },
+      [`${D}news.json`]: [900001, 900002].map((titelId) => ({ am: '2026-12-15', titelId, meldungen: [{ art: 'angekuendigt', omu: 'synchro-angekuendigt', zeitraum: '2099' }] })),
+    },
+    marken: [900002],
   },
   {
     pruefung: 'tools/sprache-netz-bestand-pruefen.mjs',

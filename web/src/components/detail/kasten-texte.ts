@@ -49,7 +49,8 @@ export function ausgebliebenTerminText(
 export function faelligText(e: ReleaseEvent, heute: boolean, T: (k: string, v?: Record<string, string | number>) => string): string {
   const uhr = e.time ? `${e.timeEstimated ? '≈ ' : ''}${e.time} Uhr` : ''
   const wann = [heute ? '' : formatDate(e.date), uhr].filter(Boolean).join(', ')
-  return T('antwort.faellig', { n: e.episode ?? '', wann })
+  /* Ohne Uhrzeit bliebe am selben Tag nur „Folge n seit“ stehen. */
+  return T('antwort.faellig', { n: e.episode ?? '', wann: wann || T('antwort.relHeute') })
 }
 
 /** Ein widerlegter Termin sagt nicht „erscheint heute“ (02.10.2026). Kopf, Nebenzeile und Dämpfung bei widerlegtem Termin: widerlegt ist der Termin, nicht die Ankündigung (`terminOffen`). */

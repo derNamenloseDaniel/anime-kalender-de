@@ -89,6 +89,7 @@ const { EMPTY_FILTERS } = await import('../web/src/lib/filters.ts')
 const { nachZahlGeordnet, genreAnzeige } = await import('../web/src/lib/filter-liste.ts')
 const { ohneEcchiEinstiege } = await import('../web/src/lib/empfehlung-daten.ts')
 const { EcchiZeile } = await import('../web/src/components/Einstellungen.tsx')
+const { DbLeer } = await import('../web/src/components/db-bedienung.tsx')
 const { EcchiHinweis, useVersteckteEcchi } = await import('../web/src/components/EcchiHinweis.tsx')
 const { FilterSuchHinweis } = await import('../web/src/components/filter/such-hinweis.tsx')
 const { bereichsSuche } = await import('../web/src/lib/filter-suche.ts')
@@ -166,11 +167,15 @@ pruefe('Hinweis: Suche trifft einen versteckten Titel → 1', zaehle('seduction'
 pruefe('Hinweis: ohne Suchbegriff → 0', zaehle('') === 0 && zaehle('   ') === 0)
 pruefe('Hinweis: Suche ohne Ecchi-Treffer → 0', zaehle('chronicle') === 0)
 pruefe('Hinweis: versteckter Titel ohne Synchro zählt erst mit dem Schalter', zaehle('salzmond') === 0 && zaehle('salzmond', true) === 1)
-const zahlDesHakens = (s: string, ohne: boolean) => {
-    let zahl = -1
-    renderToStaticMarkup(h(() => ((zahl = useVersteckteEcchi({ data, filters: suche(s), favorites: new Set<number>(), ohneSynchro: ohne, titles: alle })), null)))
-    return zahl
+const zahlDesHakens = (s: string, ohne: boolean, mehr: Partial<Parameters<typeof useVersteckteEcchi>[0]> = {}) => {
+  let zahl = -1
+  renderToStaticMarkup(h(() => ((zahl = useVersteckteEcchi({ data, filters: suche(s), favorites: new Set<number>(), ohneSynchro: ohne, titles: alle, ...mehr })), null)))
+  return zahl
 }
+const nurFavoriten = { filters: { ...suche('seduction'), favoritesOnly: true } }
+pruefe('Haken: rechnet mit den Favoriten', [zahlDesHakens('', false, { ...nurFavoriten, favorites: new Set([900001]) }), zahlDesHakens('', false, nurFavoriten)].join() === '1,0')
+const kommt = { schedule: { firstEpisodeDate: '2999-01-01' }, slug: 'r-1', titleId: 900001, platform: 'netflix', year: 2999, releaseType: 'weekly', sources: [] }
+pruefe('Haken: rechnet mit dem heutigen Tag (Status „angekündigt“)', zahlDesHakens('', false, { data: { ...data, releasesByTitle: new Map([[900001, [kommt]]]) } as never, filters: { ...suche('seduction'), statuses: ['tba'] } }) === 1)
 pruefe('Haken: zählt wie die Rechnung, mit Suche und Schalter', [zahlDesHakens('', false), zahlDesHakens('seduction', false), zahlDesHakens('seduction', true)].join() === '0,1,2', zahlDesHakens('seduction', false))
 pruefe('Hinweis: ohne Treffer steht nichts da', renderToStaticMarkup(h(EcchiHinweis, { anzahl: 0 })) === '')
 const mitSuche = renderToStaticMarkup(h(EcchiHinweis, { anzahl: 1 }))
@@ -309,6 +314,17 @@ pruefe('Leere Suche mit verstecktem Treffer: der Hinweis steht einmal, kein Rat 
 pruefe('… ohne den Titel zu nennen und ohne Knopf für den Bestand ohne Synchro', !nurVersteckt.includes('Frostwind') && !nurVersteckt.includes('Auch Anime ohne deutsche Synchro zeigen'))
 const garNichts = renderToStaticMarkup(h(DatabaseView, { ...datenbankProps('gibtesnicht'), titles: [] } as never))
 pruefe('Leere Suche ohne versteckten Treffer: der Rat bleibt, kein Hinweis', garNichts.includes(RAT) && garNichts.includes('Auch Anime ohne deutsche Synchro zeigen') && wieOft(garNichts) === 0)
+const mitSchalter = leereSuche([], { ohneSynchro: true })
+pruefe('… mit Schalter „ohne Synchro“ zählt auch der versteckte Titel ohne Synchro', mitSchalter.includes('2 ausgeblendete Ecchi-Titel passen'), mitSchalter)
+const schonAn = renderToStaticMarkup(h(DatabaseView, { ...datenbankProps('gibtesnicht'), titles: [], ohneSynchro: true } as never))
+pruefe('Schalter schon an: der Rat bleibt, der Knopf zum Schalter entfällt', schonAn.includes(RAT) && !schonAn.includes('Auch Anime ohne deutsche Synchro zeigen'))
+const geschaltet: unknown[] = []
+const ansicht = baumVon(() => DatabaseView({ ...datenbankProps('gibtesnicht'), titles: [], onOhneSynchroChange: (an: boolean) => void geschaltet.push(an) } as never))
+const legeUm = finde(ansicht, (e) => e.type === DbLeer)?.props.onOhneSynchro as (() => void) | undefined
+legeUm?.()
+pruefe('Der Knopf im leeren Kasten legt den Schalter um', JSON.stringify(geschaltet) === '[true]', geschaltet)
+const favoritenFilter = { filters: { ...EMPTY_FILTERS, search: 'seduction', favoritesOnly: true } }
+pruefe('Nur Favoriten: ein versteckter Favorit zählt, ein anderer nicht', wieOft(leereSuche([], { ...favoritenFilter, favorites: new Set([900001]) })) === 1 && wieOft(leereSuche([], favoritenFilter)) === 0)
 const mitTreffer = leereSuche(alle)
 pruefe('Treffer und versteckter Treffer: der Hinweis steht einmal über der Liste', wieOft(mitTreffer) === 1 && !mitTreffer.includes(RAT))
 const laedt = leereSuche([], { ohneSynchroLaedt: true })

@@ -27,7 +27,7 @@ export function EcchiHinweis({ anzahl }: { anzahl: number }) {
   const satz = anzahl === 1 ? t('db.ecchi1' as TranslationKey) : t('db.ecchiN' as TranslationKey, { count: anzahl.toLocaleString('de-DE') })
   return (
     <p role="status" data-ecchi-hinweis className="text-sm text-ak-leise">
-      {satz} ·{' '}
+      {satz}.{' '}
       <button type="button" onClick={() => window.dispatchEvent(new Event(EINSTELLUNGEN_EREIGNIS))} className="cursor-pointer font-semibold text-ak-akzent-text underline-offset-2 hover:underline">
         {t('db.ecchiEinstellungen' as TranslationKey)}
       </button>

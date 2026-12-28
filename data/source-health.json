@@ -5,9 +5,9 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2026-12-28T09:02:15.904Z",
-    "lastRun": "2026-12-28T09:02:15.904Z",
-    "lastCount": 41
+    "lastOk": "2026-12-28T10:02:38.449Z",
+    "lastRun": "2026-12-28T10:02:38.449Z",
+    "lastCount": 42
   },
   "anisearch": {
     "lastOk": "2026-12-28T05:06:18.140Z",
@@ -83,7 +83,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-28T06:28:42.158Z",
-    "lastRun": "2026-12-28T09:30:05.866Z",
+    "lastRun": "2026-12-28T10:09:52.476Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -112,14 +112,13 @@
     "lastCount": 11
   },
   "vorfaelle": {
-    "lastOk": "2026-12-28T09:29:58.691Z",
-    "lastRun": "2026-12-28T09:29:58.691Z",
-    "lastCount": 0,
-    "leerSeit": "2026-12-28T04:48:08.891Z"
+    "lastOk": "2026-12-28T10:09:46.737Z",
+    "lastRun": "2026-12-28T10:09:46.737Z",
+    "lastCount": 1
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-28T09:01:46.278Z",
-    "lastRun": "2026-12-28T09:01:46.278Z",
+    "lastOk": "2026-12-28T10:02:13.216Z",
+    "lastRun": "2026-12-28T10:02:13.216Z",
     "lastCount": 268
   },
   "cartoons": {
@@ -138,8 +137,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2026-12-28T09:02:20.032Z",
-    "lastRun": "2026-12-28T09:02:20.032Z",
+    "lastOk": "2026-12-28T10:02:42.055Z",
+    "lastRun": "2026-12-28T10:02:42.055Z",
     "lastCount": 288
   },
   "tv-de": {
@@ -175,8 +174,9 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T09:01:44.502Z",
-    "lastRun": "2026-12-28T09:01:44.502Z",
-    "lastCount": 46
+    "lastRun": "2026-12-28T10:02:11.128Z",
+    "lastCount": 0,
+    "lastError": "Kein Wochenprogramm-Artikel in der Kategorie gefunden"
   },
   "adn-news": {
     "lastOk": "2026-12-28T02:01:19.968Z",
@@ -184,8 +184,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2026-12-28T09:02:18.590Z",
-    "lastRun": "2026-12-28T09:02:18.590Z",
+    "lastOk": "2026-12-28T10:02:40.760Z",
+    "lastRun": "2026-12-28T10:02:40.760Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -255,8 +255,8 @@
     "lastCount": 5
   },
   "tv-guide": {
-    "lastOk": "2026-12-28T09:02:20.019Z",
-    "lastRun": "2026-12-28T09:02:20.019Z",
+    "lastOk": "2026-12-28T10:02:42.047Z",
+    "lastRun": "2026-12-28T10:02:42.047Z",
     "lastCount": 372
   }
 }

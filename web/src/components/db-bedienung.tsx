@@ -7,6 +7,7 @@ import { DbKarte, type DbKarteProps } from './db-karte.tsx'
 import type { ListenEintrag, ListenZahlen } from '../lib/db-liste.ts'
 import { DemnaechstBereiche } from './db-demnaechst.tsx'
 import { KachelBildFreigabe } from './kachel-bild.tsx'
+import { EcchiHinweis } from './EcchiHinweis.tsx'
 
 /** Zählzeile links, Sortierung rechts. */
 export function DbZaehlzeile({ ergebnisse, mitSynchro, suche, sort, onSortChange, hinweis }: {
@@ -75,13 +76,14 @@ export function DbSortWahl({ sort, onChange, suche, kompakt }: { sort: DbSort; o
 /**
  * Kein Treffer: Die Zählzeile sagt schon „0 Ergebnisse für …" — hier steht nur, was jetzt helfen kann. Leise, ohne
  * Signalfarbe; der Schalter für den Bestand ohne Synchro als Knopf, weil er der häufigste Grund für eine leere Liste ist.
+ * Passt ein ausgeblendeter Ecchi-Titel (`versteckt`), steht nur das da: Die Schreibweise stimmt dann schon.
  */
-export function DbLeer({ ohneSynchro, onOhneSynchro }: { ohneSynchro: boolean; onOhneSynchro: () => void }) {
+export function DbLeer({ versteckt, ohneSynchro, onOhneSynchro }: { versteckt: number; ohneSynchro: boolean; onOhneSynchro: () => void }) {
   const { t } = useLang()
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl border border-dashed border-ak-rand px-6 py-10 text-center">
-      <p className="text-sm text-ak-leise">{t('db.leerTipps')}</p>
-      {!ohneSynchro && (
+      {versteckt ? <EcchiHinweis anzahl={versteckt} /> : <p className="text-sm text-ak-leise">{t('db.leerTipps')}</p>}
+      {!versteckt && !ohneSynchro && (
         <button
           type="button"
           onClick={onOhneSynchro}

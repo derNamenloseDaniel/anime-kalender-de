@@ -5,7 +5,7 @@
  * Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-wochen-start-grenze.ts`.
  */
 import { randomBytes } from 'node:crypto'
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
@@ -44,13 +44,7 @@ function baue(woche: WochenDatei, heute: string) {
     const kopie = uebersetzteKopie(wurzel)
     const html = `<script type="module" src="/a.js"></script><link rel="stylesheet" href="/a.css">${vorladeSkript({ base: '/', kennungen: {}, ersatz: 'x', woche: { von: woche.von, bis: woche.bis } })}`
     const namen = (JSON.parse(/teil = (\[[^\]]*\])/.exec(html)![1]!) as string[]).map((n) => `${n}.json`)
-    const lies = (name: string, ordner = kopie): string | undefined => {
-      try {
-        return readFileSync(join(ordner, name), 'utf8')
-      } catch {
-        return undefined
-      }
-    }
+    const lies = (name: string, ordner = kopie): string | undefined => (existsSync(join(ordner, name)) ? readFileSync(join(ordner, name), 'utf8') : undefined)
     writeFileSync(join(dist, 'index.html'), html)
     writeFileSync(join(dist, 'a.js'), randomBytes(174 * 1024)) // ein Bündel, so groß wie das heutige samt CSS und meta.json
     writeFileSync(join(dist, 'a.css'), '')

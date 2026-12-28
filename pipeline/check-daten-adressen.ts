@@ -140,10 +140,10 @@ for (const [name, da, vorgeladen, teil] of [['ganz', true, true, ''], ['ohne Dat
 
 /* Die geteilte Woche: Beide Teile tragen dieselbe Marke, und ohne Vermerk gibt es keinen Rest. */
 for (const [name, start, rest, teil] of [
-  ['ohne Rest', { erst: { marke: 'aaaa1111' } }, null, 'data/woche-rest.json (fehlt) gehört nicht zu woche-start.json (aaaa1111)'],
-  ['mit fremdem Rest', { erst: { marke: 'aaaa1111' } }, { marke: 'bbbb2222' }, 'data/woche-rest.json (bbbb2222) gehört nicht zu woche-start.json (aaaa1111)'],
-  ['ganz, aber mit altem Rest', {}, { marke: 'aaaa1111' }, 'data/woche-rest.json (aaaa1111) gehört nicht zu woche-start.json (ganze Woche)'],
-  ['ohne Startdatei', null, { marke: 'aaaa1111' }, 'data/woche-start.json fehlt'],
+  ['ohne Rest', { erst: { marke: 'aaaa1111' } }, null, 'woche-rest.json (fehlt) gehört nicht zu woche-start.json (aaaa1111)'],
+  ['mit fremdem Rest', { erst: { marke: 'aaaa1111' } }, { marke: 'bbbb2222' }, 'woche-rest.json (bbbb2222) gehört nicht zu woche-start.json (aaaa1111)'],
+  ['ganz, aber mit altem Rest', {}, { marke: 'aaaa1111' }, 'woche-rest.json (aaaa1111) gehört nicht zu woche-start.json (ganze Woche)'],
+  ['ohne Startdatei', null, { marke: 'aaaa1111' }, 'woche-start.json fehlt'],
 ] as const) {
   const woche = gut()
   woche.nachBau = (d) => {

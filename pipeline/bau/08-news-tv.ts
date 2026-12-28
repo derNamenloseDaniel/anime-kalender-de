@@ -88,11 +88,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
   schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   stelleGeschaetzteDoppelstartsEin(releases)
-  if (ausMeldungen.length)
-    log(
-      `${ausMeldungen.length} Termine automatisch aus Anime2You übernommen: ` +
-        ausMeldungen.map((r) => `${r.name} (${r.platform}, ${r.schedule.firstEpisodeDate})`).join(', '),
-    )
+  meldeUebernommene(ausMeldungen)
 
   // --- Termine aus dem TV-Programm (RTL+) -------------------------------------
   // Nach den Handeinträgen: Ein gepflegter TV-Termin kennt die Folgennummern und gewinnt.
@@ -118,6 +114,10 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (ausTv.length) log(`${ausTv.length} TV-Termine aus Programmseiten und TV-Guides: ${ausTv.map((r) => `${r.name} (${r.sender})`).join(', ')}`)
 
   quellenPflegen(releases)
+}
+
+function meldeUebernommene(neu: Release[]): void {
+  if (neu.length) log(`${neu.length} Termine automatisch aus Anime2You übernommen: ${neu.map((r) => `${r.name} (${r.platform}, ${r.schedule.firstEpisodeDate})`).join(', ')}`)
 }
 
 /** Woher `folgenListen` liest; im Test ersetzt. */

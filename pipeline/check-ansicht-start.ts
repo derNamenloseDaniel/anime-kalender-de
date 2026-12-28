@@ -409,6 +409,7 @@ console.log('\nDas größte Bild')
   pruefe('News: steht morgen eine andere groß, hat jeder Tag sein Bild', gleich(wechsel.news?.map(([tag, x]) => [tag, x.src.slice(-10)]), [[HEUTE, '900001.jpg'], [MORGEN, '900002.jpg']]), wechsel.news?.map(([tag, x]) => [tag, x.src]))
   pruefe('… ohne Banner das Cover, ohne beides und ohne Meldungen keins', kopfAnsichtBilder({ news: kopfMit(kino(900001, MORGEN, { banner: undefined, cover: tmdb('c1') })) }, HEUTE).news?.[0]?.[1].src.endsWith('/c1.jpg') === true && [kopfMit(kino(900001, MORGEN, { banner: undefined })), kopfMit(), { ...newsKopf, news: undefined }].every((news) => gleich(kopfAnsichtBilder({ news }, HEUTE), { news: [] })))
   pruefe('Entdecken: das siebte und achte Cover des Mosaiks', gleich(b.entdecken?.map(([tag, x]) => [tag, x.src.slice(-10), x.sizes]), [['', '900113.jpg', '92px'], ['', '900115.jpg', '92px']]), b.entdecken)
+  pruefe('… in der kleinsten Breite, ohne größere zur Auswahl', gleich(b.entdecken?.map(([, x]) => x.srcSet), [900113, 900115].map((id) => `https://image.tmdb.org/t/p/w92/${id}.jpg 92w`)) && b.entdecken!.every(([, x]) => x.srcSet === `${x.src} 92w`), b.entdecken)
   pruefe('ohne Kopfdateien keine Bilder', gleich(kopfAnsichtBilder({}, HEUTE), {}))
 }
 

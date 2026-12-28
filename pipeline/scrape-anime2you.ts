@@ -27,7 +27,8 @@ import { eingearbeiteteAdressen } from './lib/eingearbeitet.ts'
 import type { PlatformId } from '../shared/types.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 import { ANBIETER_SAMMELARTIKEL, artikelZeilen, leseSammelartikel, mitPrimeSeiten, zaehleSammelVerwurf, sammelFaellig, type SammelEintrag } from './lib/sammelartikel.ts'
-import { SAMMELARTIKEL, leseVerschiebungstabelle, verschiebungenFaellig, type Verschiebung } from './lib/disc-verschiebungen.ts'
+import { mitTabelle } from './lib/disc-zeilen-zusatz.ts'
+import { SAMMELARTIKEL, verschiebungenFaellig, type Verschiebung } from './lib/disc-verschiebungen.ts'
 import { DISC_UEBERSICHT, leseDiscUebersicht, type DiscZeile } from './lib/disc-uebersicht.ts'
 import { deutschlandBezug, dubBefund, type Sprachbefund } from './lib/sprachbefund.ts'
 import { vorschlaegeMitBestand } from './lib/proposals-bestand.ts'
@@ -138,6 +139,7 @@ export interface Proposal {
   /** Abrufe ohne Tabellenzeile und Tag des letzten (`verschiebungenFaellig`): begrenzt das erneute Holen einer leeren Liste. */
   verschiebungenVersuche?: number
   verschiebungenGelesen?: string
+  verschiebungenMitZusatz?: boolean
   /** Einträge eines Anbieter-Sammelartikels („Netflix: Alle Anime-Neuzugänge …", `lib/sammelartikel.ts`). */
   sammel?: SammelEintrag[]
   /** Wann der Sammelartikel zuletzt gelesen wurde — Anime2You trägt Titel nach. */
@@ -196,10 +198,7 @@ async function verschiebungenNachholen(alle: Proposal[], heute: string): Promise
       aus.push(p)
       continue
     }
-    const zeilen = leseVerschiebungstabelle(html.slice(html.indexOf('<article'), html.indexOf('</article>')), p.publishedAt)
-    log(`Verschiebungen in „${p.articleTitle}": ${zeilen.length} Zeilen`)
-    /* Eine leere Liste ist „Seite noch ohne Tabelle“, kein Endstand: Der Versuch wird gezählt (`verschiebungenFaellig`). */
-    aus.push({ ...p, verschiebungen: zeilen, ...(zeilen.length ? {} : { verschiebungenVersuche: (p.verschiebungenVersuche ?? 0) + 1, verschiebungenGelesen: heute }) })
+    aus.push(mitTabelle(p, html, heute))
   }
   return aus
 }

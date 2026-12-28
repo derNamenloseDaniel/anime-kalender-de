@@ -206,7 +206,7 @@ async function laufUeberNeuladen() {
   const zwei = await seiteMit()
   zwei.karte.set('13', 'keine Folgenliste in 20 s')
   const drei = await seiteMit()
-  const ende = kontext.akNetflixEnde('kein offener Auftrag mehr', drei.karte, drei.fertige, 3, { 11: { staffeln: [{ offen: true }] } }, new Set())
+  const ende = kontext.akNetflixEnde('kein offener Auftrag mehr', drei.karte, drei.fertige, ['11', '12', '13'], { 11: { staffeln: [{ offen: true }] } }, new Set())
   pruefe('nach zwei Neuladungen: gemessen 1 (nicht 0), zwei übersprungene Titel mit Grund', ende.zaehlung.gemessen === 1 && ende.zaehlung.uebersprungen === 2 && ende.uebersprungenText.includes("übersprungen: 2 (1× ") && !ende.rot, ende)
   pruefe('die übersprungenen zählen nicht noch einmal als „zurückgestellt“', drei.karte.zurueckAnzahl() === 0, drei.karte.zurueckAnzahl())
   drei.karte.clear()

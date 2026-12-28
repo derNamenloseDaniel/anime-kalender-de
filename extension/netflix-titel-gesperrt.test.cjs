@@ -245,7 +245,7 @@ ergebnis.grenze = selbstGrenze`,
     const z = { reset: 0, gezeigt: [], besitz: [] }
     const welt = { selbstAn: true, bremse: { zuruecksetzen: () => z.reset++ }, taktTun: { aufraeumen: () => z.gezeigt.push(null), schreiben: (b) => z.besitz.push(b) }, durchgangBesitzer: besitzer, meinTab: 'a' }
     new Function(
-      'selbstAn', 'bremse', 'taktTun', 'durchgangBesitzer', 'meinTab', 'DURCHLAUF', 'durchlaufKnopfZeigen', 'sessionStorage', 'LAUF_SCHLUESSEL', 'console', 'akNetflixEnde', 'selbstUebersprungen', 'fertigeTitel', 'selbstGezaehlt', 'offeneTitel', 'vorfallMelden', 'durchgangEndeZeigen',
+      'selbstAn', 'bremse', 'taktTun', 'durchgangBesitzer', 'meinTab', 'DURCHLAUF', 'durchlaufKnopfZeigen', 'sessionStorage', 'LAUF_SCHLUESSEL', 'console', 'akNetflixEnde', 'selbstUebersprungen', 'gesendeteTitel', 'selbstGezaehlt', 'offeneTitel', 'vorfallMelden', 'durchgangEndeZeigen',
       `let durchgangEnde = null\n${funktionText('function laufBeenden(grund)')}\nlaufBeenden('von Hand')`,
     )(welt.selbstAn, welt.bremse, welt.taktTun, welt.durchgangBesitzer, 'a', {}, () => {}, { removeItem() {} }, 'k', { log() {} }, () => ({}), new Map(), new Set(), 0, {}, () => {}, () => {})
     return z
@@ -264,9 +264,9 @@ ergebnis.grenze = selbstGrenze`,
     let reset = 0
     const gemerkt = []
     const ok = new Function(
-      'titelDerAdresse', 'gemeinteReihe', 'offeneTitel', 'naechsterAuftrag', 'bremse', 'selbstUebersprungen', 'selbstStaffelnGeprueft', 'selbstGesammelt', 'selbstVersuche', 'fertigeTitel', 'durchgangEndeZeigen', 'sessionStorage', 'LAUF_SCHLUESSEL', 'Date', 'dialogSchliessen', 'vielleichtSelbstStarten', 'selbstWeiter', 'akNetflixZaehlerSetze', 'akNetflixBericht', 'fertig',
+      'titelDerAdresse', 'gemeinteReihe', 'offeneTitel', 'naechsterAuftrag', 'bremse', 'selbstUebersprungen', 'selbstStaffelnGeprueft', 'selbstGesammelt', 'selbstVersuche', 'fertigeTitel', 'gesendeteTitel', 'durchgangEndeZeigen', 'sessionStorage', 'LAUF_SCHLUESSEL', 'Date', 'dialogSchliessen', 'vielleichtSelbstStarten', 'selbstWeiter', 'akNetflixZaehlerSetze', 'akNetflixBericht', 'fertig',
       `let selbstAn = false, selbstGezaehlt = 9, selbstGrenze = null, selbstVersucht = 'x', selbstSammelStand = 1, durchgangEnde = 1\n${funktionText('function laufStarten()')}\nreturn laufStarten() && selbstAn && selbstGezaehlt === 0`,
-    )(() => null, () => null, offeneTitel, () => '1', { zuruecksetzen: () => reset++ }, eigene.uebersprungen ?? { clear() {}, nichtOffen: (id) => erledigt.includes(id) || (eigene.zurueck ?? []).includes(id), zurueckgestellt: () => false }, { clear() {} }, { clear() {} }, { clear() {} }, eigene.fertig ?? { clear() {} }, () => {}, { setItem() {} }, 'k', jetzt(1000), () => {}, () => {}, () => {}, (g, n) => gemerkt.push([g, n]), kontext.akNetflixBericht, (id) => erledigt.includes(id))
+    )(() => null, () => null, offeneTitel, () => '1', { zuruecksetzen: () => reset++ }, eigene.uebersprungen ?? { clear() {}, nichtOffen: (id) => erledigt.includes(id) || (eigene.zurueck ?? []).includes(id), zurueckgestellt: () => false, staffelFehlt: () => false }, { clear() {} }, { clear() {} }, { clear() {} }, eigene.fertig ?? { clear() {} }, eigene.gesendet ?? { clear() {} }, () => {}, { setItem() {} }, 'k', jetzt(1000), () => {}, () => {}, () => {}, (g, n) => gemerkt.push([g, n]), kontext.akNetflixBericht, (id) => erledigt.includes(id))
     return { ok, reset, gemerkt }
   }
   let s = starten({ 1: {}, 2: {}, 3: {} })
@@ -274,14 +274,15 @@ ergebnis.grenze = selbstGrenze`,
   pruefe('laufStarten merkt Zähler 0 und Nenner (3 offene Titel) im Speicher: Neuladen vor dem ersten Sprung behält den Nenner, ein Rest eines alten Laufs wird überschrieben', JSON.stringify(s.gemerkt) === '[[0,3]]', s.gemerkt)
   /* Ein nicht sauber beendeter Lauf (Tab-Absturz, Frist) lässt seinen Stand im sessionStorage; der Start räumt ihn über die echte laufStarten-Zeile (Prüfer 3841 R2, A1). */
   {
-    const sitzung = new Map([['ak-netflix-fertig', '["1"]'], ['ak-netflix-uebersprungen', '[["2","keine Folgenliste in 20 s"]]']])
+    const sitzung = new Map([['ak-netflix-fertig', '["1"]'], ['ak-netflix-gesendet', '["1"]'], ['ak-netflix-uebersprungen', '[["2","keine Folgenliste in 20 s"]]']])
     const ss = { getItem: (k) => (sitzung.has(k) ? sitzung.get(k) : null), setItem: (k, w) => void sitzung.set(k, String(w)), removeItem: (k) => void sitzung.delete(k) }
     const fertig = kontext.akNetflixFertigSet(ss)
+    const gesendet = kontext.akNetflixGesendetSet(ss)
     const Karte = kontext.akNetflixLaufMap(ss, 'ak-netflix-uebersprungen')
-    const karte = Object.assign(new Karte(), { nichtOffen: () => false, zurueckgestellt: () => false })
-    const vorher = [fertig.size, karte.size]
-    starten({ 1: {} }, [], { fertig, uebersprungen: karte })
-    pruefe('laufStarten räumt den Stand eines nicht beendeten Laufs: Set, Merkliste und beide Schlüssel leer', vorher.join() === '1,1' && fertig.size === 0 && karte.size === 0 && !sitzung.has('ak-netflix-fertig') && !sitzung.has('ak-netflix-uebersprungen'), [vorher, fertig.size, karte.size, [...sitzung.keys()]])
+    const karte = Object.assign(new Karte(), { nichtOffen: () => false, zurueckgestellt: () => false, staffelFehlt: () => false })
+    const vorher = [fertig.size, karte.size, gesendet.size]
+    starten({ 1: {} }, [], { fertig, gesendet, uebersprungen: karte })
+    pruefe('laufStarten räumt den Stand eines nicht beendeten Laufs: beide Sets, Merkliste und die drei Schlüssel leer', vorher.join() === '1,1,1' && fertig.size === 0 && gesendet.size === 0 && !sitzung.has('ak-netflix-gesendet') && karte.size === 0 && !sitzung.has('ak-netflix-fertig') && !sitzung.has('ak-netflix-uebersprungen'), [vorher, fertig.size, karte.size, [...sitzung.keys()]])
   }
   /* Bericht 14.11.2026: „13 von 233 geprüft", die Liste hatte 163 offene — der Nenner zählte alle Titel der Prüfliste statt der offenen. */
   s = starten({ 1: {}, 2: {}, 3: {}, 4: {}, 5: {} }, ['2', '4'])

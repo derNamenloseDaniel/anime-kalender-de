@@ -106,16 +106,16 @@ async function haupt() {
     ['81717895', 'Erinnern-Knopf mit Datum (25.11.)'],
     ['81947352', 'Erinnern-Knopf ohne Datum'],
   ])
-  const ende = (g, besucht = 6, nichtDa = 0) => kontext.akNetflixEnde('kein offener Auftrag mehr', g, new Set(), besucht, {}, new Set(), null, { size: nichtDa })
+  const ende = (g, besucht = [...g.keys()], nichtDa = new Map()) => kontext.akNetflixEnde('kein offener Auftrag mehr', g, new Set(), besucht, {}, new Set(), null, nichtDa)
   const e = ende(gruende)
   pruefe('sechs Erinnern-Titel, nichts gemessen: KEIN „NICHTS GEMESSEN"', !e.rot && !/NICHTS GEMESSEN/.test(e.text), e.text)
   pruefe('… die Zählung nennt sie als Auskunft', e.zaehlung.uebersprungen === 6 && /Erinnern-Knopf 6 \(zurückgestellt\)/.test(e.text), e.zaehlung)
   pruefe('… die Kopfzeile fasst die Daten zu einer Art zusammen', /4× Erinnern-Knopf ohne Datum, 2× Erinnern-Knopf mit Datum/.test(e.uebersprungenText), e.uebersprungenText)
-  const stoerung = ende(new Map([['1', 'Netflix zeigt ihn nicht (E103)'], ['2', 'keine Folgenliste in 20 s'], ['3', 'Titelfenster ohne Inhalt in 8 s']]), 3)
+  const stoerung = ende(new Map([['1', 'Netflix zeigt ihn nicht (E103)'], ['2', 'keine Folgenliste in 20 s'], ['3', 'Titelfenster ohne Inhalt in 8 s']]))
   pruefe('Gegenprobe: Störung, Notausgang und leeres Fenster bleiben „NICHTS GEMESSEN"', stoerung.rot && /NICHTS GEMESSEN/.test(stoerung.text), stoerung.text)
-  const nichts = ende(new Map(), 1)
+  const nichts = ende(new Map(), ['1'])
   pruefe('Gegenprobe: besucht 1, nichts übersprungen, nichts gemessen: rot', nichts.rot)
-  const nichtDa = ende(new Map([['1', 'Netflix zeigt ihn nicht (E103)']]), 1, 1)
+  const nichtDa = ende(new Map([['1', 'Netflix zeigt ihn nicht (E103)']]), ['1', '2'], new Map([['2', 'Umleitung auf Startseite']]))
   pruefe('Gegenprobe: ein Urteil „nicht bei Netflix" bleibt eine Auskunft', !nichtDa.rot)
 
   console.log('')

@@ -25,8 +25,8 @@
    "aenderungen": [
     {
      "datei": "extension/netflix-durchgang-steuerung.js",
-     "suche": "globalThis.akNetflixLaufSchreiben(speicher, FERTIG_SCHLUESSEL, [...this])",
-     "ersetze": "void 0"
+     "suche": "super.add(k)\n      globalThis.akNetflixLaufSchreiben(speicher, schluessel, [...this])",
+     "ersetze": "super.add(k)"
     }
    ],
    "tests": [
@@ -38,8 +38,8 @@
    "aenderungen": [
     {
      "datei": "extension/netflix-durchgang-steuerung.js",
-     "suche": "super.clear()\n      globalThis.akNetflixLaufSchreiben(speicher, FERTIG_SCHLUESSEL, [])",
-     "ersetze": "super.clear()"
+     "suche": "super.clear()\n      globalThis.akNetflixLaufSchreiben(speicher, schluessel, [])\n    }\n  }\n  return new Fertig()",
+     "ersetze": "super.clear()\n    }\n  }\n  return new Fertig()"
     }
    ],
    "tests": [
@@ -51,7 +51,7 @@
    "aenderungen": [
     {
      "datei": "extension/netflix-durchgang-steuerung.js",
-     "suche": "super(globalThis.akNetflixLaufLesen(speicher, FERTIG_SCHLUESSEL))",
+     "suche": "super(globalThis.akNetflixLaufLesen(speicher, schluessel))",
      "ersetze": "super()"
     }
    ],
@@ -142,8 +142,8 @@
    "aenderungen": [
     {
      "datei": "extension/netflix-durchgang-steuerung.js",
-     "suche": "super.clear()\n      globalThis.akNetflixLaufSchreiben(speicher, schluessel, [])\n    }\n  }",
-     "ersetze": "super.clear()\n    }\n  }"
+     "suche": "super.clear()\n      globalThis.akNetflixLaufSchreiben(speicher, schluessel, [])\n    }\n  }\n\n/** Ende",
+     "ersetze": "super.clear()\n    }\n  }\n\n/** Ende"
     }
    ],
    "tests": [

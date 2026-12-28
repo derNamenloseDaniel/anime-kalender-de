@@ -30,7 +30,7 @@ function dialogEintraege() {
    * Briefkasten liegen — bis dahin steht ein abgearbeiteter Titel weiter drin.
    * Er soll dann wenigstens nicht mehr obenauf liegen.
    */
-  return Object.entries(offeneTitel).sort((a, b) => {
+  return Object.entries(offeneTitel).filter(([id]) => !selbstUebersprungen.staffelFehlt(id)).sort((a, b) => {
     const rang = ([id, e]) => Number(fertig(id, e)) * 2 + Number(selbstUebersprungen.zurueckgestellt(id))
     const d = rang(a) - rang(b)
     return d || a[1].titel.localeCompare(b[1].titel, 'de')

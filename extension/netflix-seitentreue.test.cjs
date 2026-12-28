@@ -55,6 +55,7 @@ async function lauf({ durchlauf, hier, aufruf }) {
     stand: { reihe: hier, staffeln: null },
     letztesMenue: [],
     frischGemeldetNetflix: new Set(),
+    gesendeteTitel: new Set(),
     titelDerAdresse: () => hier,
     gemeinteReihe: () => hier,
     staffelFuerFolge: () => 2,

@@ -1,12 +1,12 @@
 /**
  * Zusicherungen zum Anbieter-Filter der Datenbank (28.12.2026): Er liest den Anbieter eines Bezugswegs mit derselben Funktion wie die Titelansicht
  * (`anbieterDesShops`) und lässt weg, was sie als „nur Untertitel“ ausblendet. Geprüft über den echten Weg: `filterTitles`, die Zählung samt Rahmen,
- * die Pillen im Filterfeld (Datenbank mit, Kalender ohne Anbieter, die nur Wege haben) und der Bau (`baueMeta`). Der Vergleich am Bestand steht in
+ * die Pillen im Filterfeld (Datenbank mit, Kalender ohne Anbieter, die nur Wege haben) und die Anbieter des Kalenderfilters im Bau (`anbieterMitTermin`; `baueMeta` liest die Git-Historie, die der Merger nicht hat). Der Vergleich am Bestand steht in
  * `check-anbieter-filter-bestand.ts`. Aufruf: `npm run check:logic`.
  */
 import { act, createElement as h, useContext } from 'react'
 import type { DataMeta, PlatformId, Release, ReleaseEvent, Title } from '../shared/types.ts'
-import { baueMeta } from './bau/12-meta.ts'
+import { anbieterMitTermin } from './bau/12-meta.ts'
 import { FilterZaehlungContext } from '../web/src/lib/filter-zaehlung-kontext.ts'
 import type { FilterZaehlung } from '../web/src/lib/filter-zaehlung.ts'
 import { EMPTY_FILTERS, emptyLists, filterTitles, type FilterState } from '../web/src/lib/filters.ts'
@@ -115,11 +115,7 @@ pruefe('… ein gesetzter Name aus einem alten Link bleibt abwählbar', bezugsqu
 
 console.log('Bau:')
 const termin = { platform: 'netflix' } as ReleaseEvent
-/* `baueMeta` meldet je Handeintrag einen fehlenden Titel; hier ist der Bestand mit Absicht leer. */
-const drucke = console.log
-console.log = () => {}
-const { platforms } = baueMeta({ titles: new Map(), releases: [release(1, 'wow'), release(2, 'netflix')], events: [termin], motnBelege: 0 }).meta
-console.log = drucke
+const platforms = anbieterMitTermin([release(1, 'wow'), release(2, 'netflix')], [termin])
 pruefe('Kalenderfilter: ein Anbieter ohne Termin im Kalender bekommt keine Pille', platforms, ['netflix'])
 
 if (verletzt) {

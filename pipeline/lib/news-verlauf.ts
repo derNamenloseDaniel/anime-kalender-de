@@ -27,8 +27,10 @@ import { buendelKennung } from '../../shared/film-kennung.ts'
 import { addDays } from '../../shared/time.ts'
 import { traegtFestgehaltenesWeiterer } from './news-einfrieren.ts'
 import { verschobeneDiscs } from './news-verschoben.ts'
+import { gleicheAussage, istTermin, legeAb, nachfolgerVon, synchroBleibtAngekuendigt, wurdeGesendet } from './news-rueckzug.ts'
 import { GRUND_NUR_ORIGINALTON } from '../../shared/news-typen.ts'
 import { istNurUntertitel } from '../../shared/nur-deutsch.ts'
+import { hostVon } from '../../shared/quelle.ts'
 import type { NewsArt, NewsEintrag, NewsMeldung, PlatformId, Release, Title } from '../../shared/types.ts'
 
 /** Was zuletzt zu einem Termin auf der Nachrichtenseite stand. */
@@ -51,6 +53,8 @@ export interface TerminVerlauf {
   taktAngaben?: Pick<NewsMeldung, 'takt' | 'von' | 'bis' | 'anzahl' | 'abstand'>
   /** Tag, an dem die Meldung zuerst dastand. */
   am: string
+  /** Nur in `vergangen`: Tag des Baus, in dem der Termin fehlte. */
+  wegAm?: string
 }
 
 /** Das Gedächtnis des Verlaufs — Teil von `NewsHistorie`. */
@@ -164,7 +168,7 @@ export function pflegeTerminverlauf({
       /* Wird eine Ankündigung rückwirkend zum Eintrag, ist sie nicht zurückgezogen, sondern dieselbe Linie. */
       const treffer = neue.find((n) => (n.art === alt.art || (n.art === 'nachgetragen' && alt.art === 'angekuendigt')) && tag(n.datum) === tag(alt.datum))
       if (treffer) behalten.push(ausMeldung(treffer, name, wurzel))
-      else vergangen[release] = [...(vergangen[release] ?? []), alt]
+      else vergangen[release] = legeAb(vergangen[release], alt, heute)
     }
     for (const n of neue) {
       const v = ausMeldung(n, name, wurzel)
@@ -178,7 +182,7 @@ export function pflegeTerminverlauf({
     verlauf[release] = neue.map((n) => ausMeldung(n, name, wurzel))
   }
   const nurOmu = new Set((releases ?? []).filter(istNurUntertitel).map((r) => r.slug))
-  return verlaufsKette({ vergangen, verlauf, jetztProRelease, nachId, grenze, heute, nurOriginalton, nurOmu, kennungen: new Set((releases ?? []).map((r) => r.slug)), verschoben: verschobeneDiscs(releases ?? []) }).map((m) => traegtFestgehaltenesWeiterer(historie.weiterer, m))
+  return verlaufsKette({ zugesagt: synchroBleibtAngekuendigt(datiert, vergangen), vergangen, verlauf, jetztProRelease, nachId, grenze, heute, nurOriginalton, nurOmu, kennungen: new Set((releases ?? []).map((r) => r.slug)), verschoben: verschobeneDiscs(releases ?? []) }).map((m) => traegtFestgehaltenesWeiterer(historie.weiterer, m))
 }
 
 /**
@@ -186,8 +190,6 @@ export function pflegeTerminverlauf({
  * Disc-Ausgabe zusammengelegt), stehen Titel, Anbieter und Tag weiter da; „zurückgezogen“ daneben wäre falsch (23.12.2026: 16 von 49 Meldungen).
  * Nur Terminaussagen: Takt, Rhythmus, Verspätung sagen mehr als den Tag.
  */
-const istTermin = (art: NewsArt): boolean => art === 'angekuendigt' || art === 'nachgetragen' || art === 'disc'
-
 function terminAussage(titelId: number, platform: PlatformId | undefined, art: NewsArt, datum: string | undefined): string {
   return istTermin(art) && platform ? `${titelId}|${platform}|${tag(datum)}` : ''
 }
@@ -216,6 +218,7 @@ function verlaufsKette({
   nurOmu,
   kennungen,
   verschoben,
+  zugesagt,
 }: {
   vergangen: Record<string, TerminVerlauf[]>
   verlauf: Record<string, TerminVerlauf[]>
@@ -229,6 +232,8 @@ function verlaufsKette({
   /** Kennungen aller Termine dieses Baus. */
   kennungen: ReadonlySet<string>
   verschoben: ReturnType<typeof verschobeneDiscs>
+  /** Die Synchro ist beim selben Anbieter weiter angekündigt. */
+  zugesagt: (alt: TerminVerlauf) => boolean
 }): DatiertNews[] {
   const raus: DatiertNews[] = []
   const geltend = new Set([...jetztProRelease.values()].flat().map((n) => terminAussage(n.titel.id, n.platform, n.art, n.datum)))
@@ -240,17 +245,23 @@ function verlaufsKette({
     for (let i = 0; i < kette.length; i++) {
       const alt = kette[i]!
       if (alt.am < grenze) continue
-      const titel =
-        nachId.get(alt.titelId) ??
-        ({ id: alt.titelId, franchiseId: alt.wurzel, titleDe: alt.name, coverImage: alt.cover } as unknown as Title)
-      /* Takt-Meldungen sind je Tag eigene Aussagen: eine andere Takt-Meldung löst sie nicht ab. */
-      const nachfolger = alt.art === 'takt' ? undefined : (kette.slice(i + 1).find((k) => k.art === alt.art) ?? aktuell.find((n) => n.art === alt.art))
+      /* Derselbe Stand kam wieder: Er steht weiter hinten in der Kette oder gilt heute. */
+      const spaetere = [...kette.slice(i + 1), ...aktuell]
+      if (spaetere.some((k) => gleicheAussage(k, alt))) continue
+      const titel = nachId.get(alt.titelId) ?? titelAusStand(alt)
+      const nachfolger = nachfolgerVon(alt, spaetere)
       /* „Nachgereicht“ unter einer Kennung, die es nicht mehr gibt, zählt wie ihr Termin: Die neue Ankündigung nennt den Tag (Black Clover). */
       const art = alt.art === 'nachgereicht' && !kennungen.has(release) ? 'angekuendigt' : alt.art
       if (!nachfolger && geltend.has(terminAussage(alt.titelId, alt.platform, art, alt.datum))) continue
       const umgehaengt = nachfolger ? undefined : imArtikel.get(artikelAussage(alt.wurzel, alt))
       if (umgehaengt) {
         umgehaengt.am = alt.am < umgehaengt.am ? alt.am : umgehaengt.am
+        continue
+      }
+      const verschwunden = !nachfolger && !kennungen.has(release)
+      if (verschwunden && zugesagt(alt)) continue
+      if (verschwunden && wurdeGesendet(alt)) {
+        raus.push(gesendet(alt, release, titel))
         continue
       }
       const umgezogen = !nachfolger && alt.platform === 'disc' && istTermin(alt.art) ? verschoben(alt.titelId, tag(alt.datum)) : undefined
@@ -275,6 +286,23 @@ function verlaufsKette({
   vergissAltes(vergangen, heute)
   vergissAltes(verlauf, heute)
   return raus
+}
+
+/** Der Titel einer Meldung, wenn der Bestand ihn nicht mehr führt. */
+const titelAusStand = (alt: TerminVerlauf): Title => ({ id: alt.titelId, franchiseId: alt.wurzel, titleDe: alt.name, coverImage: alt.cover }) as unknown as Title
+
+/** Die Meldung zu einer gelaufenen Sendung, wie sie dastand. Ohne `release`: Der Termin ist nicht mehr im Bestand, der Verweis ginge ins Leere. */
+function gesendet(alt: TerminVerlauf, release: string, titel: Title): DatiertNews {
+  return {
+    art: alt.art,
+    platform: alt.platform,
+    datum: alt.datum,
+    quelle: alt.quelle,
+    ...(alt.quelle ? { belege: [{ url: alt.quelle, name: hostVon(alt.quelle) }] } : {}),
+    am: alt.am,
+    titel,
+    schluessel: `${alt.art}:${release}:${alt.datum}`,
+  }
 }
 
 /** Was älter als 400 Tage ist, fällt aus dem Gedächtnis. */

@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { newsWert } from '../../shared/news-aufmacher.ts'
 import { addDays } from '../../shared/time.ts'
-import type { NewsEintrag, Release, Title } from '../../shared/types.ts'
+import type { NewsEintrag, NewsMeldung, Release, Title } from '../../shared/types.ts'
 
 /**
  * **Woran die News-Seite erkennt, was groß gezeigt wird** (27.12.2026): Beliebtheit, Banner und gemeinsames Studio je Eintrag. Im Seitenbau, nicht im Datenbau: Es
@@ -61,12 +61,17 @@ export function mitNewsGesicht(news: NewsEintrag[], titel: ReadonlyMap<number, T
   return news.map((e) => neu.get(e) ?? e)
 }
 
-/** „Staffel 2“ aus dem Vermerk des Termins: Ohne sie läse sich der Start der zweiten Staffel wie der des ganzen Titels. */
+/** „Folgen 284–348“ oder „ab Folge 13“ einer Ankündigung, die nicht bei Folge 1 beginnt. */
+const folgenVon = (m: NewsMeldung): string | undefined =>
+  m.art !== 'angekuendigt' || !m.von ? undefined : m.bis && m.bis !== m.von ? `Folgen ${m.von}–${m.bis}` : m.bis ? `Folge ${m.von}` : `ab Folge ${m.von}`
+
+/** „Staffel 2“ aus dem Vermerk des Termins, sonst die Folgen: Ohne sie läse sich der Start der zweiten Staffel wie der des ganzen Titels. */
 export function mitStaffel(news: NewsEintrag[], releases: readonly Pick<Release, 'slug' | 'hinweis'>[]): NewsEintrag[] {
   const jeRelease = new Map(releases.flatMap((r) => { const s = /^Staffel \d+(?=[,:. ])/.exec(r.hinweis ?? '')?.[0]; return s ? [[r.slug, s] as const] : [] }))
   return news.map((e) => {
-    if (!e.meldungen.some((m) => !m.teil && m.release && jeRelease.has(m.release))) return e
-    return { ...e, meldungen: e.meldungen.map((m) => (!m.teil && m.release && jeRelease.has(m.release) ? { ...m, staffel: jeRelease.get(m.release)! } : m)) }
+    const teilVon = (m: NewsMeldung) => (m.teil || !m.release ? undefined : (jeRelease.get(m.release) ?? folgenVon(m)))
+    if (!e.meldungen.some(teilVon)) return e
+    return { ...e, meldungen: e.meldungen.map((m) => (teilVon(m) ? { ...m, staffel: teilVon(m)! } : m)) }
   })
 }
 

@@ -101,6 +101,7 @@ with (globalThis.AK_BERICHT_WELT) {
       gtisImQuelltext: sicher(() => [
         ...new Set(String(seitenHtml() ?? '').match(/amzn1\.dv\.gti\.[0-9a-f-]{36}/g) ?? []),
       ].slice(0, 80)),
+      anbieter: 'amazon',
       erzeugtAm: new Date().toISOString(),
       version: globalThis.akKontext.version() ?? 'unbekannt',
       /* Der Durchgang und wie der letzte endete — die Spur überlebt den Seitenwechsel. */
@@ -158,7 +159,7 @@ with (globalThis.AK_BERICHT_WELT) {
    * Stelle, an der es vorher ging (27.08.2026).
    */
   const berichtHerunterladen = () => {
-    globalThis.akKontext.berichtLaden('diagnose', bericht())
+    globalThis.akKontext.berichtLaden('amazon', bericht())
     console.log('[Anime-Kalender] Diagnosebericht heruntergeladen.')
     return 'Bericht heruntergeladen.'
   }

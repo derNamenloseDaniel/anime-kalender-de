@@ -4791,6 +4791,7 @@ function nfBericht() {
     }
   }
   return {
+    anbieter: 'netflix',
     erzeugtAm: new Date().toISOString(),
     version: globalThis.akKontext.version(),
     adresse: location.pathname + location.search,

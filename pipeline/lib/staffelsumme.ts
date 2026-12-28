@@ -105,10 +105,14 @@ export function offeneListen(
     .sort()
 }
 
-/** Ratsche: die offenen Adressen müssen genau der Liste entsprechen — eine neue offene ist rot, eine inzwischen umgerechnete (und in der Staffelliste bekannte) muss aus der Liste. */
+/** Ratsche: eine inzwischen umgerechnete (und in der Staffelliste bekannte) Adresse muss aus der Liste. */
 export function verletzteRatsche(offen: string[], erlaubt: readonly string[], listen: StaffelListen): string[] {
-  return [
-    ...offen.filter((k) => !erlaubt.includes(k)).map((k) => `Netflix ${k}: Liste ab Staffel > 1 ohne Umrechnungsvermerk, steht nicht unter den offenen Fällen`),
-    ...erlaubt.filter((k) => listen[k] && !offen.includes(k)).map((k) => `Netflix ${k}: steht unter den offenen Fällen, ist aber umgerechnet – Eintrag in OFFEN_OHNE_ZUORDNUNG streichen`),
-  ]
+  return erlaubt.filter((k) => listen[k] && !offen.includes(k)).map((k) => `Netflix ${k}: steht unter den offenen Fällen, ist aber umgerechnet – Eintrag in OFFEN_OHNE_ZUORDNUNG streichen`)
 }
+
+/**
+ * Offene Adressen, die nicht in der Liste stehen: eine frische Meldung, die noch nichts zuordnet. Sie wird gemeldet, hält aber den Bestand nicht an (28.12.2026:
+ * SpongeBob, Netflix ab Staffel 8, stoppte den Bau und damit die Auslieferung). Falsches steht dadurch nicht im Bestand: Ihre Belege schreibt `fetch-pruefungen.ts` nicht,
+ * und einen Beleg in Netflix-Zählung hält `findeAnbieterZaehlung` weiter an.
+ */
+export const neuOffen = (offen: string[], erlaubt: readonly string[]): string[] => offen.filter((k) => !erlaubt.includes(k))

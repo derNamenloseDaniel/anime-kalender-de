@@ -63,6 +63,16 @@ pruefe('Staffelsumme ohne Bestätigung: Exit 1 mit dem Befund', ohneMerkmal.stat
 const mitMerkmal = lauf('Folgen 52–100 — Umrechnung: Staffelsumme – Staffel 2 beginnt bei unserer Folge 52; bestätigt durch: Folgentitel (14 von 15, RTL+)')
 pruefe('Staffelsumme mit Bestätigung: Lauf geht durch', mitMerkmal.status === 0 && mitMerkmal.text.includes('nennt ihr bestätigendes Merkmal'), mitMerkmal)
 
+/* Neue Liste ohne Staffel 1 (SpongeBob, Netflix ab Staffel 8, 28.12.2026): ohne Beleg nur gemeldet, mit Beleg in Netflix-Zählung weiter rot. */
+const SPAETE_LISTE = { ...STAFFELN_BEYBLADE, 70155547: { staffeln: [{ seq: 8, name: '', folgen: 26, erste: 1 }, { seq: 9, name: '', folgen: 26, erste: 1 }], gemeldetAm: '2026-12-27' } }
+const spaeterTitel = { id: 900387, slug: 'spaeter', format: 'TV', streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/70155547', dub: true, dubRanges: [{ from: 1, to: 26, dub: true }] }] }
+const mitVermerk = beleg('Folgen 53–99 — Umrechnung: Staffel 2 beginnt bei unserer Folge 52')
+const nurGemeldet = lauf('', mitVermerk, [...titel, spaeterTitel], SPAETE_LISTE)
+pruefe('neue Liste ab Staffel 8 ohne Beleg: Lauf geht durch und nennt die Adresse', nurGemeldet.status === 0 && nurGemeldet.text.includes('davon 1 neu: 70155547'), nurGemeldet)
+const spaeterBeleg = mitVermerk + beleg('Folgen 2–48 mit deutschem Ton').replaceAll('900165', '900387')
+const falschGezaehlt = lauf('', spaeterBeleg, [...titel, spaeterTitel], SPAETE_LISTE)
+pruefe('dieselbe Liste mit Beleg in Netflix-Zählung: Exit 1', falschGezaehlt.status === 1 && falschGezaehlt.text.includes('Netflix-Staffelzählung statt unserer Zählung'), falschGezaehlt)
+
 /* Halbierte Zählweise (Titipo): der Aufruf von `findeHalbierteZaehlung` in `check-handbelege.ts` ist die einzige Verdrahtung des Wächters. */
 const kurz = (kennung: string, id: number) => ({ id, slug: `kurz-${id}`, format: 'TV_SHORT', episodes: 26, streams: [{ platform: 'netflix', url: `https://www.netflix.com/title/${kennung}`, dub: true, dubRanges: [{ from: 1, to: 13, dub: true }] }] })
 const kurzBeleg = (id: number, kennung: string, bis: number, note: string): string => `- anilistId: ${id}

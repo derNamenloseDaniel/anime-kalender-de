@@ -25,7 +25,7 @@ import { recordSource } from './lib/health.ts'
 import { schliesseRohfolgenAb, type Offen, type Zugeordnet } from './lib/rohfolgen-abschluss.ts'
 import { sortiereKanalGruppenAus, type ZugeordneteSeiten } from './lib/kanal-aussortieren.ts'
 import { leseZugeordnet } from './lib/prime-meldung-riegel.ts'
-import { ladeHandbelege } from './lib/dub-confirmed.ts'
+import { ladeHandbelege, type DubCheck } from './lib/dub-confirmed.ts'
 import { kanalWissen } from './lib/kanal-wissen.ts'
 import { bereinigeAltbestand } from './lib/rohfolgen-staffelmisch.ts'
 import { ladeFremdeMeldungen } from './lib/netflix-fremde-meldung.ts'
@@ -39,6 +39,8 @@ import {
 } from './lib/rohfolgen-cartoons.ts'
 import { baueFolgenKarten, baueSuchZuTitel } from './lib/rohfolgen-titelwahl.ts'
 import { bearbeiteAlle } from './lib/rohfolgen-ordnen.ts'
+import { ladeGtiLage, titelUeberGti, type GtiUrteil } from './lib/prime-gti-titel.ts'
+import { hatDeutschenTon } from '../shared/sprachen-ton.ts'
 import { nummernLageAus } from './lib/rohfolgen-nummern.ts'
 import type { Rohfolge, TmdbEintrag } from './lib/rohfolgen-zeile.ts'
 import { FOLGENTAGE_DATEI, merkeFolgentage } from './lib/prime-folgentage.ts'
@@ -105,6 +107,24 @@ async function holeRohfolgen(): Promise<Rohfolge[] | null> {
   return folgen
 }
 
+/** Cartoons und westliche Filme: Sie stehen nicht in titles.json. */
+const ladeWestliche = (): Title[] => [...readJson<Title[]>('public/data/cartoons.json', []), ...readJson<Title[]>('public/data/animationsfilme.json', [])]
+
+/** Kennt kein Weg die Adresse einer Gruppe: der Titel, der dieselbe Ausgabe führt, über die belegte gti. */
+function baueGtiUrteil(titel: Title[], belege: DubCheck[]): (liste: Rohfolge[]) => GtiUrteil {
+  const lage = ladeGtiLage({ titel, belege, fuerRohfolgen: true })
+  return (liste) =>
+    titelUeberGti(
+      {
+        url: liste[0]!.url,
+        seite: liste.find((f) => f.seiten_kennung)?.seiten_kennung,
+        name: liste.find((f) => f.serientitel)?.serientitel ?? (liste.length === 1 ? liste[0]!.titel : null),
+        deutsch: liste.some((f) => hatDeutschenTon(JSON.parse(f.sprachen ?? '[]') as string[])),
+      },
+      lage,
+    )
+}
+
 async function main(): Promise<void> {
   let folgen = await holeRohfolgen()
   if (!folgen) return
@@ -149,8 +169,11 @@ async function main(): Promise<void> {
   const zugeordnet: Record<string, Zugeordnet> = {}
   /** Die Rohfolgen-Kennungen, die verwertet wurden — sie werden danach abgehakt. */
   const erledigt: number[] = []
+  const westliche = ladeWestliche()
+  const wissen = kanalWissen(ladeHandbelege())
   const kontext = {
     titles,
+    gtiUrteil: baueGtiUrteil([...titles, ...westliche], wissen),
     suchZuTitel: baueSuchZuTitel(titles),
     karten: baueFolgenKarten(titles, asKennung, asFolgen, tmdbFolgen),
     /** Alle Anker eines Titels: aniSearch, dann TMDB (`shared/folgen-anker.ts`). */
@@ -161,10 +184,11 @@ async function main(): Promise<void> {
   /* Cartoons, westliche Filme und Handbeleg-Adressen zuerst: sie stehen nicht in titles.json (F20, 16.10.2026). */
   const cartoonLauf = ordneCartoonsZu(
     jeUrl,
-    [...readJson<Title[]>('public/data/cartoons.json', []), ...readJson<Title[]>('public/data/animationsfilme.json', [])],
+    westliche,
     handbelegAdressen(yaml.load(readFileSync(resolve(ROOT, 'data/dub-confirmed.yaml'), 'utf8')) as Parameters<typeof handbelegAdressen>[0]),
     readJson<CartoonFolgenDatei>('data/cartoon-folgen.json', {}),
     animeZugehoerigkeit(titles),
+    kontext.gtiUrteil,
   )
   Object.assign(zugeordnet, cartoonLauf.zugeordnet)
   offen.push(...cartoonLauf.offen)
@@ -178,8 +202,7 @@ async function main(): Promise<void> {
 
   const bearbeitet = new Set(erledigt)
   const offeneGruppen = [...cartoonLauf.uebrig.values()].filter((liste) => !liste.every((f) => bearbeitet.has(f.id)))
-  const bisherZugeordnet = leseZugeordnet<ZugeordneteSeiten[string]>()
-  const kanalWeg = sortiereKanalGruppenAus(offeneGruppen, kanalWissen(ladeHandbelege()), bisherZugeordnet)
+  const kanalWeg = sortiereKanalGruppenAus(offeneGruppen, wissen, leseZugeordnet<ZugeordneteSeiten[string]>())
   schliesseRohfolgenAb({ kanalWeg, zugeordnet, offen, erledigt, veraltet, zaehler: anime.zaehler })
 }
 

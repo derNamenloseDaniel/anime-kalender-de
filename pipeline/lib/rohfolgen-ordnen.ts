@@ -87,7 +87,7 @@ export function bearbeiteAlle(gruppen: Iterable<[string, Rohfolge[]]>, ctx: Zuor
 /** Eine Adresse (die Folgen einer Gruppe) einem Titel und seinen Folgen zuordnen. */
 export function bearbeiteGruppe(schluessel: string, liste: Rohfolge[], ctx: ZuordnerKontext): GruppenErgebnis {
   const titelwahl = waehleTitel(liste, ctx)
-  if (titelwahl.treffer.length !== 1) return ergebnis({ offen: offenOhneTitel(liste, titelwahl.treffer) })
+  if (titelwahl.treffer.length !== 1) return ergebnis({ offen: offenOhneTitel(liste, titelwahl.treffer, titelwahl.gtiGrund) })
   const titel = titelwahl.treffer[0]!
   /*
     **Anker suchen: aniSearch, dann TMDB.**

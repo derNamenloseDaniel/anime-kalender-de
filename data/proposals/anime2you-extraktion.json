@@ -4711,6 +4711,15 @@
       "am": "2026-12-28",
       "vorschlaege": 0,
       "grund": "nur japanischer Termin, Simulcast unklar"
+    },
+    "1089971": {
+      "am": "2026-12-28",
+      "vorschlaege": 2
+    },
+    "1090005": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "grund": "Ankündigung ohne Termin und ohne Deutschland-Bezug"
     }
   },
   "vorschlaege": [
@@ -34190,6 +34199,48 @@
       "veroeffentlicht": "2026-12-28",
       "gelesenAm": "2026-12-28",
       "kauf": "https://www.amazon.de/dp/B0HW7XYPX6"
+    },
+    {
+      "titel": "Dragon Ball Super: Beerus",
+      "zitat": "Die 13. Episode von »Dragon Ball Super: Beerus« wird nicht am 3. Januar, sondern erst am 10. Januar 2027 im japanischen Fernsehen ausgestrahlt und voraussichtlich am selben Tag bei Crunchyroll und ADN im Simulcast gezeigt.",
+      "art": "pause",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": "Artikel nennt den Streaming-Termin bei Crunchyroll/ADN nur als \"voraussichtlich\".",
+      "wochentag": "Sonntag",
+      "warnungen": [],
+      "artikelId": "1089971",
+      "artikel": "»Dragon Ball Super: Beerus« legt Pause vor Episode 13 ein",
+      "quelle": "https://www.anime2you.de/news/1089971/dragon-ball-super-beerus-pause-vor-episode-13/",
+      "veroeffentlicht": "2026-12-28",
+      "gelesenAm": "2026-12-28"
+    },
+    {
+      "titel": "Dragon Ball Super: Beerus",
+      "zitat": "Die 13. Episode von »Dragon Ball Super: Beerus« wird nicht am 3. Januar, sondern erst am 10. Januar 2027 im japanischen Fernsehen ausgestrahlt und voraussichtlich am selben Tag bei Crunchyroll und ADN im Simulcast gezeigt.",
+      "art": "pause",
+      "sprache": "unklar",
+      "plattform": "adn",
+      "datum": "2027-01-10",
+      "uhrzeit": null,
+      "anbieter": "ADN",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "13",
+      "unsicher": "Artikel nennt den Streaming-Termin bei Crunchyroll/ADN nur als \"voraussichtlich\".",
+      "wochentag": "Sonntag",
+      "warnungen": [],
+      "artikelId": "1089971",
+      "artikel": "»Dragon Ball Super: Beerus« legt Pause vor Episode 13 ein",
+      "quelle": "https://www.anime2you.de/news/1089971/dragon-ball-super-beerus-pause-vor-episode-13/",
+      "veroeffentlicht": "2026-12-28",
+      "gelesenAm": "2026-12-28"
     }
   ]
 }

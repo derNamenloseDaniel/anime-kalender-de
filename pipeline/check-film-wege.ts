@@ -247,7 +247,8 @@ async function stufe(t: Title): Promise<string> {
 pruefe('solange die Gruppe fehlt, steht der Kasten eines Films nicht fest; bei Serie und Anime-Film schon', [await stufe(film1), await stufe({ ...film1, format: 'TV' }), await stufe({ ...film1, westlich: undefined })], ['offen', 'kasten', 'kasten'])
 pruefe('die Hülle darunter ist so lange unsichtbar', ruheKlasse('offen', 'kasten'), 'invisible contents')
 const text = (): MiniKnoten | undefined => dom.wurzel.finde((k: MiniKnoten) => k.getAttribute('data-ohne-adresse') !== null)[0]
-const verdeckt = (): boolean => /(^| )invisible( |$)/.test(text()?.getAttribute('class') ?? '')
+const ruhe = (): string | null | undefined => dom.wurzel.finde((k: MiniKnoten) => k.getAttribute('data-ruhe') !== null)[0]?.getAttribute('data-ruhe')
+const verdeckt = (): boolean => ruhe() === 'offen' && (text()?.getAttribute('class') ?? '').split(' ').includes('[[data-ruhe=offen]_&]:invisible')
 const kopf = (): boolean => (dom.wurzel.textContent ?? '').includes('Deutsche Fassung laut JustWatch')
 await oeffne(OHNE_TEXT)
 const kopfVorher = kopf()
@@ -259,6 +260,7 @@ await ruhig()
 pruefe('mit der Gruppe: ein Link je Anbieter, auch wo Kauf und Leihe dieselbe Seite haben', [links(APPLE).length, links(MAXDOME).length, links(AMAZON).length], [1, 1, 2])
 pruefe('der Link nennt den Anbieter und behauptet kein Deutsch', [links(APPLE)[0]!.includes('Apple TV'), /DE\s*✓/.test(links(APPLE)[0]!)], [true, false])
 pruefe('jede Pille sagt, ob es dort Geld kostet: Kauf, Abo, kostenlos', [links(APPLE)[0]!.includes('Kauf / Leihe'), links(AMAZON).map((x) => [x.includes('Abo'), x.includes('Kauf / Leihe')]), links('https://www.youtube.com/watch?v=abc')[0]!.includes('Kostenlos')], [true, [[true, false], [false, true]], true])
+pruefe('danach verdeckt nichts mehr', [ruhe() === 'offen', ruhe() === undefined], [false, false])
 pruefe('mit der Gruppe entfällt der Text: Jeder genannte Anbieter hat seine Pille', text() === undefined, true)
 pruefe('ohne Adresse kein Link: freenet meinVOD', dom.wurzel.finde((k: MiniKnoten) => k.tagName === 'A' && /meinVOD/i.test(k.textContent ?? '')).length, 0)
 /* Der erste Durchlauf nach dem Wechsel, noch vor jedem Effekt: Die Wege des vorigen Films dürfen nicht am neuen stehen. */

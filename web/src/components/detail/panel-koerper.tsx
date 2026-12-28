@@ -17,7 +17,6 @@ import type { useReihenWechsel, useDiscAusgaben } from './panel-laden.ts'
 import type { usePanelSynopse } from './panel-synopse.ts'
 import { KEYWORD_PREVIEW } from './hilfen.tsx'
 import { fragtKinoZuletzt } from './kino-zuletzt.ts'
-import { WegeKommen } from './jw-ohne-adresse.tsx'
 import { ruheKlasse, usePanelRuhe } from './panel-ruhe.ts'
 import type { DetailPanelProps } from './panel-props.ts'
 
@@ -52,36 +51,34 @@ export function PanelKoerper(p: PanelKoerperProps) {
   const ruhe = usePanelRuhe(p.title, fragtKinoZuletzt(p.a.antwort))
   const { title, today, jetzt, releases, favorites, verbindung, onToggleFavorite, a } = p
   return (
-    <div className="relative flex flex-col gap-3 px-4 pb-8">
+    <div data-ruhe={ruhe} className="relative flex flex-col gap-3 px-4 pb-8">
       {/* Antwortzeile: erster Block nach der Bühne; der Kino-Banner trägt die Auskunft, dann schweigt der Kasten (design-regeln/detail-panel-reihenfolge-der-abschnitte-und-ihre-gruende-23.md, „Detail-Panel“). */}
       {title && a.kinoRelease && <KinoBanner release={a.kinoRelease} title={title} today={today} t={t as never} />}
-      <WegeKommen.Provider value={ruhe === 'offen'}>
-        <AntwortBereichOderNichts
-          antwort={a.antwort}
-          sortiertNachZugang={a.sortiertNachZugang}
-          ohneSprachbeleg={a.ohneSprachbeleg}
-          streamReleases={a.streamReleases}
-          terminReleases={a.terminReleases}
-          title={title}
-          t={t}
-          today={today}
-          jetzt={jetzt}
-          wegeHinweis={a.wegeHinweis}
-          tvVorbei={a.tvVorbei}
-          kastenNotiz={a.kastenNotiz}
-          folgenLuecke={a.folgenLuecke}
-          verbindung={verbindung}
-          favorites={favorites}
-          onToggleFavorite={onToggleFavorite}
-          folgenAngabeFuer={a.folgenAngabeFuer}
-          dubZeilen={a.dubZeilen}
-          releaseJePlattform={a.releaseJePlattform}
-          releases={releases}
-          discAusgaben={p.discAusgaben}
-          discReleases={a.discReleases}
-          discZuerst={p.discZuerst}
-        />
-      </WegeKommen.Provider>
+      <AntwortBereichOderNichts
+        antwort={a.antwort}
+        sortiertNachZugang={a.sortiertNachZugang}
+        ohneSprachbeleg={a.ohneSprachbeleg}
+        streamReleases={a.streamReleases}
+        terminReleases={a.terminReleases}
+        title={title}
+        t={t}
+        today={today}
+        jetzt={jetzt}
+        wegeHinweis={a.wegeHinweis}
+        tvVorbei={a.tvVorbei}
+        kastenNotiz={a.kastenNotiz}
+        folgenLuecke={a.folgenLuecke}
+        verbindung={verbindung}
+        favorites={favorites}
+        onToggleFavorite={onToggleFavorite}
+        folgenAngabeFuer={a.folgenAngabeFuer}
+        dubZeilen={a.dubZeilen}
+        releaseJePlattform={a.releaseJePlattform}
+        releases={releases}
+        discAusgaben={p.discAusgaben}
+        discReleases={a.discReleases}
+        discZuerst={p.discZuerst}
+      />
       <UnterDerAntwort
         data={p.data}
         title={title}

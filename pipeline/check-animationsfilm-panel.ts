@@ -128,7 +128,6 @@ const zeichne = async (element: ReturnType<typeof h>): Promise<{ text: string; a
 pruefe('Zeilen als Text, nicht antippbar, ohne „Link folgt“', await zeichne(h(JwWeitere, { title: titel(coco), t: translate as never })), { text: 'Kostenlos bei NetzkinoKauf und Leihe bei Apple TV Store, maxdome Store', antippbar: false })
 const roh = (o: Partial<Title>): string => renderToStaticMarkup(h(JwWeitere, { title: titel(o), t: translate as never }))
 pruefe('ohne offene Anbieter kein Element', roh(WEG), '')
-pruefe('fehlt nichts mehr, ist der Text sichtbar', [roh(coco).includes('data-ohne-adresse'), roh(coco).includes('invisible')], [true, false])
 const imKasten = await zeichne(h(AntwortKasten, { antwort: { art: 'film', hatSynchro: false, raus: 1, ohneWeg: false, imKino: false } as never, title: titel(coco), t: translate as never, today: '2026-12-28', stream: [h('a', { key: 'w', href: 'https://www.disneyplus.com/x' }, 'WegMitLink')] }))
 pruefe('im Kasten stehen die Zeilen nach den Wegen', imKasten.text.indexOf('WegMitLink') >= 0 && imKasten.text.indexOf('Kauf und Leihe bei') > imKasten.text.indexOf('WegMitLink'), true)
 

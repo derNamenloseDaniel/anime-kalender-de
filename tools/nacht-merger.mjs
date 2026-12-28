@@ -17,6 +17,7 @@
  * Zeit je PR (N-149, 12.12.2026, Lauf 48868666275 mit 0 Merges in 15 min): jeder PR bekommt eine Zeile `ZEIT #n: lesen …, nachrechnen …, status …, anker …, bau …, merge …`
  * (`nacht-merger-zeit.mjs`); billig gelesen wird zuerst, absehbar langsame Bereite (Kopf hinter der zug-Spitze) kommen nach allen anderen an die teuren Tore, ein Abruffehler
  * oder eine Überschreitung von `PR_LIMIT_MS` überspringt nur den einen PR, und ein dauerhaftes „unklar“ der Ankerprüfung wird nicht nach 20 s wiederholt.
+ * Überschneiden sich PR und zug nur in Mutantenlisten, entscheidet der gemergte Stand (`listenStand`, 28.12.2026): in Ordnung heißt kein Nachzug.
  * Auf zug laufen vor dem Merge die Prüfungen, die am PR und an seit der Merge-Basis geänderten zug-Dateien hängen (`zug-tests.mjs`, 22.12.2026); rot sperrt.
  * Exit 0 sonst, 1 wenn ein Merge scheiterte, 2 bei Aufruffehlern.
  */
@@ -31,6 +32,7 @@ import { PR_LIMIT_MS, messe, neueZeiten, summeOhneKaltstart, zeitZeile } from '.
 import { FAHRT_ZWEIG } from './zug.mjs'
 import { pruefLaufAmKopf, pruefLaufText } from './pruefer-laeuft.mjs'
 import { ZUG } from './zug-aktiv.mjs'
+import { nurListen } from './zug-listen-stand.mjs'
 
 export const HOECHSTENS_VORGABE = 3
 /**
@@ -322,12 +324,17 @@ export function mitVorgaengern(welt, voll) {
 /**
  * Einzelprüfung eines Vor-Kandidaten (4 bis 6 Abrufe): Kandidat mit Grund oder Abweisung mit Grund ins Protokoll; null bei Abweisung. Fehlt nur die
  * zug-Spitze im Kopf (`hinterZug`), kommt der PR ohne Zeile in `z.hinterZug`: `zugNachzug` zieht nach der Merge-Runde den ersten nach und meldet alle.
+ * Stehen nur Mutantenlisten im Weg, urteilt `kandidat` ein zweites Mal mit dem Beleg am gemergten Stand (`welt.listenStand`).
  */
 function pruefeKandidat(welt, pr, z) {
   let voll = messe(welt, zeitenVon(z, pr.nummer), 'lesen', () => welt.details(pr))
   let urteil = kandidat(voll)
   if (urteil.freigabeFehlt === true) {
     voll = mitVorgaengern(welt, voll)
+    urteil = kandidat(voll)
+  }
+  if (urteil.hinterZug === true && nurListen(voll.zugUeberschneidung)) {
+    voll = { ...voll, ...messe(welt, zeitenVon(z, pr.nummer), 'listen', () => welt.listenStand(voll)) }
     urteil = kandidat(voll)
   }
   z.gelesen.set(pr.nummer, voll)

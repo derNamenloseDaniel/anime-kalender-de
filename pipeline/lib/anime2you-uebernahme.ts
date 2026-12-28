@@ -151,7 +151,7 @@ function teilPasst(v: Pick<GespeicherterVorschlag, 'titel' | 'zitat'>, t: Title)
  * Der Titel einer Lesung und ob er die genannte Staffel trägt. Eine Disc-Zeile zählt mit dem Produkt aus dem Zitat (`discZeile`), nicht mit dem ganzen Zitat: in
  * einer Liste gehören die übrigen Staffeln und Filme zu anderen Titeln. Erst wenn das keinen passenden Titel ergibt, sucht `discTitel` in der Reihe.
  */
-function titelUndTeil(v: GespeicherterVorschlag, z: DiscZeile | undefined, tag: string, index: NamenIndex): { t: Title | 'ohneTitel' | 'mehrdeutig'; passt: boolean; zeile?: DiscZeile } {
+export function titelUndTeil(v: GespeicherterVorschlag, z: DiscZeile | undefined, tag: string, index: NamenIndex): { t: Title | 'ohneTitel' | 'mehrdeutig'; passt: boolean; zeile?: DiscZeile } {
   const t = zuordnen(z?.name ?? v.titel, tag, index)
   const passt = typeof t !== 'string' && teilPasst(z ? { titel: z.name, zitat: '' } : v, t)
   const zeile = z ?? (passt ? undefined : streamStaffel(v))
@@ -161,7 +161,7 @@ function titelUndTeil(v: GespeicherterVorschlag, z: DiscZeile | undefined, tag: 
 }
 
 /** Der genaue Namensindex und der schwächere der zweiten Stufe (nur Filme, `weicheNamen`). */
-interface NamenIndex {
+export interface NamenIndex {
   genau: Map<string, Title[]>
   weich: Map<string, Title[]>
   titel: Title[]
@@ -182,7 +182,7 @@ function schreibweisen(titel: Title[]): Map<string, Title[]> {
   return index
 }
 
-function nameIndex(titel: Title[], synonyme: Map<number, string[]>): NamenIndex {
+export function nameIndex(titel: Title[], synonyme: Map<number, string[]>): NamenIndex {
   const genau = new Map<string, Title[]>()
   const weich = new Map<string, Title[]>()
   const kurz = filmKurznamen(titel)

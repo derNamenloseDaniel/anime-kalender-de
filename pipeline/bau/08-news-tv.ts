@@ -9,6 +9,7 @@ import { verschiebungsArtikelVonHand, mitHandartikeln } from '../lib/disc-versch
 import { discIndexLaden } from '../lib/disc-ean.ts'
 import { discAufGeschwisterUmhaengen } from '../lib/disc-geschwister.ts'
 import type { DiscAusgabe } from '../lib/disc-termin.ts'
+import { discsAusListenImBau } from '../lib/disc-aus-uebersicht.ts'
 import { aniSearchDatumAnwenden, veroeffentlichungstage, verschiebungstage } from '../lib/disc-anisearch-datum.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { meldungenFuerBau } from '../lib/deutsch-termin-offen.ts'
@@ -80,19 +81,17 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   const verschiebungsArtikel = mitHandartikeln(rohVorschlaege.proposals ?? [], verschiebungsArtikelVonHand())
   const verschoben = verschiebungenAnwenden(releases, verschiebungsArtikel, todayIso(), titles, discIndexLaden())
   if (verschoben.length) log(`${verschoben.length} Disc-Termine laut Anime2You verschoben: ${verschoben.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
+  /* Erst nach den Verschiebungen (die vorhandenen Discs tragen ihren Tag) und vor dem aniSearch-Tag: der gilt auch für die neuen Ausgaben. */
+  const listenOffen = discsAusListenImBau(releases, titles, verschiebungsArtikel, quellenHistorieLaden())
   const neuerBeiAniSearch = aniSearchDatumAnwenden(releases, discIndexLaden(), veroeffentlichungstage(rohVorschlaege.proposals ?? []), todayIso(), quellenHistorieLaden(), verschiebungstage(verschiebungsArtikel))
   if (neuerBeiAniSearch.length) log(`${neuerBeiAniSearch.length} Disc-Termine laut aniSearch (später gelesen als die Anime2You-Meldung): ${neuerBeiAniSearch.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   juengereMeldungImBau(releases, rohVorschlaege.proposals ?? [])
   discSchaetzungBestaetigen(releases, rohVorschlaege.proposals ?? [], todayIso())
   const claudeDoppelt = claudeDiscDoppelteEntfernen(releases)
   if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
-  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles, undefined, undefined, claudeDoppelt), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
+  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles, undefined, undefined, claudeDoppelt), ...listenOffen, ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   stelleGeschaetzteDoppelstartsEin(releases)
-  if (ausMeldungen.length)
-    log(
-      `${ausMeldungen.length} Termine automatisch aus Anime2You übernommen: ` +
-        ausMeldungen.map((r) => `${r.name} (${r.platform}, ${r.schedule.firstEpisodeDate})`).join(', '),
-    )
+  meldeUebernommene(ausMeldungen)
 
   // --- Termine aus dem TV-Programm (RTL+) -------------------------------------
   // Nach den Handeinträgen: Ein gepflegter TV-Termin kennt die Folgennummern und gewinnt.
@@ -118,6 +117,10 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (ausTv.length) log(`${ausTv.length} TV-Termine aus Programmseiten und TV-Guides: ${ausTv.map((r) => `${r.name} (${r.sender})`).join(', ')}`)
 
   quellenPflegen(releases)
+}
+
+function meldeUebernommene(neu: Release[]): void {
+  if (neu.length) log(`${neu.length} Termine automatisch aus Anime2You übernommen: ${neu.map((r) => `${r.name} (${r.platform}, ${r.schedule.firstEpisodeDate})`).join(', ')}`)
 }
 
 /** Woher `folgenListen` liest; im Test ersetzt. */

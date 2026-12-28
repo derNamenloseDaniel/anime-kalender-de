@@ -10,9 +10,10 @@
 import { isDeepStrictEqual } from 'node:util'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
+import { synchroAngekuendigtBei } from '../shared/ankuendigung.ts'
 import { baueSaisonKopf } from '../shared/saison-kopf-bau.ts'
 import { saisonDesTitels } from '../shared/saison-titel.ts'
-import { saisonVon, versetzt } from '../shared/saison.ts'
+import { gleicheSaison, saisonVon, versetzt } from '../shared/saison.ts'
 import { staffelZusatz } from '../shared/staffel-zusatz.ts'
 import type { Release, Title } from '../shared/types.ts'
 import { ignoriereCss } from '../tools/mini-dom.ts'
@@ -107,6 +108,7 @@ pruefe('ein Verlag ist kein Anbieter', eintrag(900303), [true, undefined])
 pruefe('Simulcast mit Synchro: seine Plattform', eintrag(900304), [true, ['adn']])
 pruefe('Simulcast ohne Synchro: nicht angekündigt', eintrag(900305), [undefined, undefined])
 pruefe('Kleinschreibung zählt gleich', eintrag(900306), [true, ['crunchyroll']])
+pruefe('Simulcast mit Synchro geht vor der Ankündigung ohne Tag', synchroAngekuendigtBei({ ankuendigung: simulcast('angekuendigt'), synchroAnkuendigung: synchroAnkuendigung('Netflix') }), 'adn')
 pruefe('Titel mit eigener Zeile: angekündigt ohne Tag', stufeVon(titel(900310, { synchroAnkuendigung: synchroAnkuendigung('KSM') }), undefined, '2026-12-28'), 'angekuendigt')
 pruefe('westliche Titel haben keine Ankündigung', stufeVon(titel(900311, { westlich: true, synchroAnkuendigung: synchroAnkuendigung('KSM') }), undefined, '2026-12-28'), 'offen')
 
@@ -125,6 +127,7 @@ pruefe('morgen noch nicht', wann({ jpYear: 2026 }, [release(900500, '2026-12-29'
 pruefe('ein geschätzter nie', wann({ jpYear: 2026 }, [release(900500, '2026-11-01', { schedule: { firstEpisodeDate: '2026-11-01', estimated: true } } as Partial<Release>)]), undefined)
 pruefe('ein deutscher Start in einem anderen Jahr macht keine Serie der Saison', wann({ jpYear: 2025 }, [release(900500, '2026-11-01')]), undefined)
 pruefe('westlich ohne Saison: keine', wann({ jpYear: 2026, westlich: true }, [release(900500, '2026-11-01')], '2026-11-01'), undefined)
+pruefe('gleiche Saison: Jahr und Name, nie bei unbekannter', [gleicheSaison({ jahr: 2026, saison: 'FALL' }, { jahr: 2026, saison: 'FALL' }), gleicheSaison({ jahr: 2025, saison: 'FALL' }, { jahr: 2026, saison: 'FALL' }), gleicheSaison({ jahr: 2026, saison: 'SUMMER' }, { jahr: 2026, saison: 'FALL' }), gleicheSaison(undefined, { jahr: 2026, saison: 'FALL' })], [true, false, false, false])
 const kopf = (stand: string, jp?: Record<string, string>) => baueSaisonKopf(KERN, RELEASES, stand, jp).titles.map((t) => t.id - 900000)
 pruefe('die Kopfdatei trägt dieselben Titel wie der Reiter', kopf('2026-12-31'), [401, 405, 408, 409])
 pruefe('mit dem Japan-Tag aus saison.json gehört der erste zum Sommer', kopf('2026-12-31', dateien('2026-12-31').saison.jp), [405, 408, 409])

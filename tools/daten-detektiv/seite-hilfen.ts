@@ -6,7 +6,7 @@ import { ladeYaml } from '../../pipeline/lib/lauf-speicher.ts'
 import { leseZugeordnet } from '../../pipeline/lib/prime-meldung-riegel.ts'
 import { ladeKatalogBelegEintraege, type KatalogBelegEintrag } from '../../pipeline/lib/katalog-belege.ts'
 import { berlinToUtc, toIsoDate, todayIso, utcZeitInBerlin } from '../../shared/time.ts'
-import type { DiscAusgabe, Geschichten } from '../../shared/types.ts'
+import type { DiscAusgabe, Geschichten, Title } from '../../shared/types.ts'
 import { ladeBestand, WURZEL, type Bestand } from './laden.ts'
 import type { Meldungen } from '../ton-nie-gemessen.ts'
 import type { AussageKurz } from './regeln-seite-rueckkehr.ts'
@@ -87,6 +87,9 @@ export function tagUndUhr(jetzt: Date): { heute: string; uhr: string } {
   const iso = jetzt.toISOString()
   return { heute: toIsoDate(jetzt), uhr: utcZeitInBerlin(iso.slice(0, 10), iso.slice(11, 16)) }
 }
+
+/** Jeder Titel, dessen Panel sich öffnen lässt: Anime, Cartoons und Animationsfilme (28.12.2026, The Mighty Nein lief an den Panel-Regeln vorbei). */
+export const panelTitelAlle = (b: Pick<SeitenBestand, 'titles' | 'cartoons' | 'filme'>): Title[] => [...b.titles, ...(b.cartoons ?? []), ...(b.filme ?? [])]
 
 /** Je Titelkennung die Einträge einer Liste (Releases oder Termine). */
 export function jeTitel<T extends { titleId: number }>(liste: T[]): Map<number, T[]> {

@@ -19,7 +19,7 @@ import type { StreamLink, Title } from '../../shared/types.ts'
 import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
 import { folgenDesKastens } from './regeln-seite-panel.ts'
-import { jeTitel, tagUndUhr, type SeitenBestand as Bestand } from './seite-hilfen.ts'
+import { jeTitel, panelTitelAlle, tagUndUhr, type SeitenBestand as Bestand } from './seite-hilfen.ts'
 import { ausstehende, hoechstensAngaben, kastenVon, type Bereich, type KastenSicht, type Option } from './seite-kasten.ts'
 import { sichtVon } from './seite-sicht.ts'
 
@@ -73,7 +73,7 @@ const zielText = (o: Option): string => o.href?.replace(/^https?:\/\//, '').slic
 export function anbieterMehrfach(b: Bestand, kasten: KastenSicht = kastenVon(b)): Regel {
   const treffer: Treffer[] = []
   let geprueft = 0
-  for (const t of b.titles) {
+  for (const t of panelTitelAlle(b)) {
     if (hoechstensAngaben(b, t) < 2) continue
     for (const { gruppe, angaben } of kasten(t)) {
       if (!EINMAL.includes(gruppe) || angaben.length < 2) continue
@@ -106,7 +106,7 @@ const wegeDerOption = (t: Title, gruppe: Bereich['gruppe'], o: Option): StreamLi
 export function kalenderknopfOhneTermin(b: Bestand, kasten: KastenSicht = kastenVon(b)): Regel {
   const treffer: Treffer[] = []
   let geprueft = 0
-  for (const t of b.titles) {
+  for (const t of panelTitelAlle(b)) {
     const offen = ausstehende(b, t)
     if (!offen.length) continue
     for (const { gruppe, angaben } of kasten(t)) for (const a of angaben) for (const o of a.optionen) {
@@ -154,7 +154,7 @@ export function gesehenBisFalsch(b: Bestand, feld: FeldHtml = feldVon(b), kasten
   const { heute, uhr } = tagUndUhr(s.jetzt)
   const treffer: Treffer[] = []
   let geprueft = 0
-  for (const t of b.titles) {
+  for (const t of panelTitelAlle(b)) {
     const bis = hoechstwertImFeld(feld(t))
     if (bis === undefined && !zeigtDeutsch(b, t, kasten)) continue
     geprueft++

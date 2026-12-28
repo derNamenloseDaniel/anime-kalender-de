@@ -196,7 +196,7 @@ function verschwundenSeitAuslieferung(): string[] {
   const vorher: Stand = { titel: ausHead(ROOT, 'titles'), releases: ausHead(ROOT, 'releases') }
   const jetzt: Stand = { titel: titelJetzt(), releases: lies<Stand['releases']>('public/data/releases.json', []) }
   const kennungen = lies<{ titel?: number[][] }>('data/kennungen.json', {}).titel ?? []
-  const erklaert = new Set([...lies<Title[]>('public/data/ohne-synchro.json', []).map((t) => t.id), ...umgeleiteteKennungen(kennungen)])
+  const erklaert = new Set([...lies<Title[]>('public/data/ohne-synchro.json', []).map((x) => x.id), ...umgeleiteteKennungen(kennungen)])
   return verschwunden({ vorher, jetzt, erklaert, zurueckgestellt: lies<Partial<DataMeta>>('public/data/meta.json', {}).quarantaene ?? [], heute: todayIso() })
 }
 

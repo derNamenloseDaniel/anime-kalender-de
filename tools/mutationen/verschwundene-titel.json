@@ -9,5 +9,5 @@
   {"name":"Fehlt: keine Obergrenze","aenderungen":[{"datei":"pipeline/lib/bestand-fehlt.ts","suche":"const HOECHSTENS = 20","ersetze":"const HOECHSTENS = 21"}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
   {"name":"Fehlt: Historie ruft die Meldung nicht auf","aenderungen":[{"datei":"pipeline/bestand-historie.ts","suche":"auffaellig.push(...verschwundenSeitAuslieferung())","ersetze":""}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
   {"name":"Fehlt: Zusammenlegung zählt nicht als Erklärung","aenderungen":[{"datei":"pipeline/bestand-historie.ts","suche":", ...umgeleiteteKennungen(kennungen)])","ersetze":"])"}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
-  {"name":"Fehlt: ohne-synchro zählt nicht als Erklärung","aenderungen":[{"datei":"pipeline/bestand-historie.ts","suche":"lies<Title[]>('public/data/ohne-synchro.json', []).map((t) => t.id), ","ersetze":""}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]}
+  {"name":"Fehlt: ohne-synchro zählt nicht als Erklärung","aenderungen":[{"datei":"pipeline/bestand-historie.ts","suche":"lies<Title[]>('public/data/ohne-synchro.json', []).map((x) => x.id), ","ersetze":""}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]}
 ]

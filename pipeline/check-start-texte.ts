@@ -99,6 +99,13 @@ pruefe('kein Schlüssel steht in zwei späten Tafeln', spaet.size === [...jeTafe
   pruefe('Fall: Schlüssel in jeder Anführung und über den Anfang einer Vorlage', genannteSchluessel("t('a.b') + t(\"a.c\") + t(`news.art.${x}`) + t('fremd.wort')", s).join() === 'a.b,a.c,news.art.neu,news.art.disc', genannteSchluessel("t('a.b') + t(`news.art.${x}`)", s))
 }
 const frueh = readdirSync(LIB).filter((n) => /^i18n(-[a-z]+)?\.tsx?$/.test(n) && !/spaet|knoten|antwort|filter|herkunft|sprecher|tv|zeilen/.test(n)).flatMap((n) => schluessel(quellen.get(join(LIB, n)) ?? ''))
+{
+  /* `T` im Panel nimmt jeden String, der Typ fängt einen verlorenen Text dort nicht. */
+  const bekannt = new Set([...frueh, ...spaet])
+  const benannt = [...quellen].filter(([p]) => !/[\\/]i18n[^\\/]*$/.test(p)).flatMap(([p, t]) => [...t.matchAll(/'((?:antwort|detail|kostenlos)\.\w+)'/g)].map((m) => [m[1]!, p.replace(SRC, '')] as const))
+  const ohneText = benannt.filter(([k]) => !bekannt.has(k))
+  pruefe('jeder Text, den das Panel beim Namen nennt, steht in einer Tafel', benannt.length > 150 && ohneText.length === 0, [benannt.length, ohneText])
+}
 pruefe('die späten Texte sind nicht leer', spaet.size > 400, spaet.size)
 pruefe('kein Schlüssel steht in der frühen und der späten Tafel', frueh.every((k) => !spaet.has(k)), frueh.filter((k) => spaet.has(k)))
 pruefe('Fall: Wurzel ohne Import wird erkannt', nachgeladeneWurzeln(new Map([['/x/a.tsx', "x(() => import('./B.tsx'))"]])).join() === resolve('/x/B.tsx'))

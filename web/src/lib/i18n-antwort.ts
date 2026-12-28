@@ -126,7 +126,8 @@ export const TEXTE_ANTWORT = {
     das eine noch das andere wahr — es kommt der ganze Block.
   */
   'antwort.abwurfFolgen': 'Folgen {von}–{bis}',
-  'antwort.alleFolgen': 'Alle {count} Folgen', 'antwort.alleFolgenOhneZahl': 'Alle Folgen',
+  'antwort.alleFolgen': 'Alle {count} Folgen',
+  'antwort.alleFolgenOhneZahl': 'Alle Folgen',
   // Nur noch diese eine steht aus.
   // Ohne relative Angabe (Kino, Angebot) trägt das Datum allein.
   // Die Uhrzeit hängt hinten an, wo eine bekannt ist — „voraussichtlich", weil

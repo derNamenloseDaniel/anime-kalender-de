@@ -49205,3 +49205,36 @@
   checkedAt: '2026-12-28'
   zweiteQuelle: "Anime2You 2026-11-05: Der Streaming-Channel aniverse bietet alle Episoden bereits in der japanischen Originalvertonung mit deutschen Untertiteln auf Abruf an. — https://www.anime2you.de/news/1068225/"
   note: "Messung 21.12. nur Japanisch (kanalMessung nein), Anime2You 05.11. ebenso."
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-28 ---
+
+- anilistId: 2759
+  title: "Evangelion: 1.11 - You Are (Not) Alone."
+  platform: netflix
+  url: https://www.netflix.com/title/83162991
+  dub: true
+  checkedAt: '2026-12-28'
+  note: "Film, Titelseite ohne Anmeldung (Linkprüfung): Audio Deutsch, Englisch, Spanisch (Spanien), Französisch, Italienisch, Japanisch — gilt für den Film, nicht je Folge"
+
+- anilistId: 3784
+  title: "Evangelion: 2.22 - You Can (Not) Advance."
+  platform: netflix
+  url: https://www.netflix.com/title/70129020
+  dub: true
+  checkedAt: '2026-12-28'
+  note: "Film, Titelseite ohne Anmeldung (Linkprüfung): Audio Deutsch, Englisch, Spanisch (Spanien), Französisch, Italienisch, Japanisch — gilt für den Film, nicht je Folge"
+
+- anilistId: 3785
+  title: "Evangelion: 3.33 - You Can (Not) Redo."
+  platform: netflix
+  url: https://www.netflix.com/title/70297628
+  dub: true
+  checkedAt: '2026-12-28'
+  note: "Film, Titelseite ohne Anmeldung (Linkprüfung): Audio Deutsch, Englisch, Spanisch (Spanien), Französisch, Italienisch, Japanisch — gilt für den Film, nicht je Folge"
+
+- anilistId: 3786
+  title: "Evangelion: 3.0+1.01 Thrice upon a Time"
+  platform: netflix
+  url: https://www.netflix.com/title/83163001
+  dub: true
+  checkedAt: '2026-12-28'
+  note: "Film, Titelseite ohne Anmeldung (Linkprüfung): Audio Deutsch, Englisch, Spanisch (Spanien), Französisch, Italienisch, Japanisch — gilt für den Film, nicht je Folge"

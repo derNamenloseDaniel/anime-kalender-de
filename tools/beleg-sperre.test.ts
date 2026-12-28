@@ -91,12 +91,14 @@ assert.equal(text.status, 0, text.aus)
 assert.ok(text.aus.includes(`2 Handbeleg(e) nicht verwendet: 900031 an ${SEITE}`), text.aus)
 
 // Die Bausteine einzeln: Titel-Einträge sind keine Beleg-Sperren und umgekehrt; ohne Sperren bleibt das Sieb, wie es ist.
-const { ladeBelegSperren } = await import('../pipeline/lib/beleg-sperre.ts')
+const { ladeBauListe, ladeBelegSperren } = await import('../pipeline/lib/beleg-sperre.ts')
 const { ladeQuarantaene } = await import('../pipeline/lib/quarantaene.ts')
 const { oderAusgesetzt } = await import('../pipeline/lib/beleg-sperre.ts')
 const titelEintrag = { titleId: 900034, pruefung: 'p', grund: 'g' }
 const belegEintrag = { titleId: 900031, beleg: SEITE, pruefung: 'p', grund: 'g' }
 writeFileSync(pfad('gemischt.json'), JSON.stringify([titelEintrag, belegEintrag]))
+assert.deepEqual(ladeBauListe(pfad('gemischt.json')), [titelEintrag, belegEintrag], 'die Liste selbst sortiert nichts aus')
+assert.deepEqual(ladeBauListe(undefined), [], 'ohne BAU_QUARANTAENE stellt der Bau nichts zurück')
 assert.deepEqual(ladeQuarantaene(pfad('gemischt.json')), [titelEintrag])
 assert.deepEqual(ladeBelegSperren(pfad('gemischt.json')), [belegEintrag])
 assert.deepEqual(ladeBelegSperren(''), [])

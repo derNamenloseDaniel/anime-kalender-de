@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T06:29:30.995Z",
+  "stand": "2026-12-28T07:09:47.317Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -8065,28 +8065,6 @@
       "letzterWeg": true
     },
     {
-      "titleId": 3092,
-      "titel": "Junjo Romantica",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/series/GRMGM57VR/junjo-romantica",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-28",
-      "letzterWeg": false
-    },
-    {
-      "titleId": 4814,
-      "titel": "Junjo Romantica 2",
-      "plattform": "crunchyroll",
-      "url": "https://www.crunchyroll.com/de/series/GRMGM57VR/junjo-romantica",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2026-12-28",
-      "letzterWeg": false
-    },
-    {
       "titleId": 128223,
       "titel": "When Will Ayumu Make His Move?",
       "plattform": "adn",
@@ -8193,6 +8171,28 @@
       "seriesId": "G6X0P133Y",
       "grund": "der Anbieter führt unter dieser Adresse eine Folge einer anderen Staffel",
       "geprueftAm": "2026-12-14",
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 3092,
+      "titel": "Junjo Romantica",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/series/GRMGM57VR/junjo-romantica",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 4814,
+      "titel": "Junjo Romantica 2",
+      "plattform": "crunchyroll",
+      "url": "https://www.crunchyroll.com/de/series/GRMGM57VR/junjo-romantica",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
       "entferntAm": "2026-12-28",
       "letzterWeg": false
     },

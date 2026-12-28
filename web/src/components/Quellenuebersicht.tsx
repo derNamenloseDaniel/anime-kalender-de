@@ -3,6 +3,7 @@ import type { Release, Title } from '@shared/types.ts'
 import { istLink } from '@shared/quelle.ts'
 import { istEigenerTitel } from '@shared/eigene-titel.ts'
 import { useLang } from '../lib/i18n.tsx'
+import { tmdbSeite } from './detail/verweise.ts'
 
 interface QuellenZeile {
   name: string
@@ -29,6 +30,9 @@ function quellenZeilen(
     })),
     ...(title.al && !istEigenerTitel(title.al) ? [{ name: 'AniList', url: `https://anilist.co/anime/${title.al}`, speist: t('quellen.feedWerk') }] : []),
   ]
+  /* Westliche Titel kommen von TMDB, nicht von aniSearch (28.12.2026: Ray Gunn nannte keine Quelle, andere aniSearch). */
+  const tmdb = tmdbSeite(title)
+  if (tmdb) raus.push({ name: NAME_ORIGINAL, url: tmdb, speist: t('quellen.feedWerk') })
   /*
     **Verlinkt, wo wir eine Kennung haben.** Daniels Vorgabe vom 29.08.2026:
     „beschrieben und verlinkt, wo möglich". Die Kennungen lagen im Bestand
@@ -38,7 +42,7 @@ function quellenZeilen(
     Ohne Kennung bleibt der Name ohne Verweis stehen; eine geratene Adresse
     wäre schlechter als keine.
   */
-  if (title.titleDe) {
+  if (title.titleDe && (!title.westlich || title.anisearchId)) {
     raus.push({
       name: 'aniSearch',
       url: asZiel ?? (title.anisearchId ? `https://www.anisearch.de/anime/${title.anisearchId}` : undefined),
@@ -123,6 +127,7 @@ export function Quellenuebersicht({ title, releases, asZiel, legende }: { title:
   const terminQuellen = useMemo(() => terminQuellenJeHost(releases), [releases])
   const zeilen = useMemo(() => quellenZeilen(title, terminQuellen, asZiel, t), [terminQuellen, title, t])
 
+  if (!zeilen.length) return null
   return (
     <div className="mt-2 border-t border-ak-rand pt-2">
       <button
@@ -193,6 +198,7 @@ const ANZEIGENAME: Record<string, string> = {
   'anisearch.com': 'aniSearch',
   'anilist.co': 'AniList',
   'animenewsnetwork.com': 'Anime News Network',
+  'themoviedb.org': 'TMDB',
 }
 
 const NAME_ORIGINAL = 'TMDB'

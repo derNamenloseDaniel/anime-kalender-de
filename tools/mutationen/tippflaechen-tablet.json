@@ -448,13 +448,13 @@
     ]
   },
   {
-    "name": "web/src/components/db-bedienung.tsx:104 Weitere-anzeigen ohne Klasse",
+    "name": "web/src/components/db-bedienung.tsx:106 Weitere-anzeigen ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/db-bedienung.tsx",
         "suche": "ak-tz mx-auto",
         "ersetze": "mx-auto",
-        "zeile": 104
+        "zeile": 106
       }
     ],
     "tests": [
@@ -462,13 +462,13 @@
     ]
   },
   {
-    "name": "web/src/components/db-bedienung.tsx:58 Sortierwahl ohne Klasse",
+    "name": "web/src/components/db-bedienung.tsx:59 Sortierwahl ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/db-bedienung.tsx",
         "suche": "ak-tz-feld ml-auto",
         "ersetze": "ml-auto",
-        "zeile": 58
+        "zeile": 59
       }
     ],
     "tests": [

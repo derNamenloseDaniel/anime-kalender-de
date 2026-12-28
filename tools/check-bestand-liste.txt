@@ -158,3 +158,4 @@ pipeline/check-film-name-bestand.ts
 pipeline/check-tv-zeile-ohne-tag-bestand.ts
 pipeline/check-tv-zeiten-bestand.ts
 pipeline/check-anime2you-gesperrt-bestand.ts
+pipeline/check-anbieter-filter-bestand.ts

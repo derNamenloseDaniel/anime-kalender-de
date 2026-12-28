@@ -61,7 +61,7 @@ export function DatenbankBereich(p: DatenbankBereichProps) {
   /* Mit der Kopfdatei allein wären die Zahlen falsch (60 statt rund 3.500 Titel): ohne Zählung zeigt das Filterfenster keine. */
   const teilweise = p.teil !== undefined
   const herkunftZaehlung = useMemo(() => (teilweise ? undefined : zaehleHerkunft(p.quelle)), [p.quelle, teilweise])
-  const kern = useMemo(() => (teilweise ? undefined : { titel: p.quelle, releasesByTitle: data.releasesByTitle, gruppiert: p.grouped, sort: route.sort ?? 'relevanz', suche: route.filters.search }), [teilweise, p.quelle, data.releasesByTitle, p.grouped, route.sort, route.filters.search])
+  const kern = useMemo(() => (teilweise ? undefined : { titel: p.quelle, releasesByTitle: data.releasesByTitle, nurUntertitelByTitle: data.nurUntertitelByTitle, gruppiert: p.grouped, sort: route.sort ?? 'relevanz', suche: route.filters.search }), [teilweise, p.quelle, data.releasesByTitle, data.nurUntertitelByTitle, p.grouped, route.sort, route.filters.search])
   const ansicht = (
     <>
       {p.geladen ? (

@@ -1568,13 +1568,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:66 && → ||",
+    "name": "shared/ankuendigung.ts:54 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "!t.westlich && (t.ankuendigung?.synchro === 'angekuendigt' || t.synchroAnkuendigung !== undefined)",
         "ersetze": "!t.westlich || (t.ankuendigung?.synchro === 'angekuendigt' || t.synchroAnkuendigung !== undefined)",
-        "zeile": 66
+        "zeile": 54
       }
     ],
     "tests": [
@@ -1586,13 +1586,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:66 || → &&",
+    "name": "shared/ankuendigung.ts:54 || → &&",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "t.ankuendigung?.synchro === 'angekuendigt' || t.synchroAnkuendigung !== undefined",
         "ersetze": "t.ankuendigung?.synchro === 'angekuendigt' && t.synchroAnkuendigung !== undefined",
-        "zeile": 66
+        "zeile": 54
       }
     ],
     "tests": [
@@ -1604,13 +1604,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:66 === → !==",
+    "name": "shared/ankuendigung.ts:54 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "t.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "t.ankuendigung?.synchro !== 'angekuendigt'",
-        "zeile": 66
+        "zeile": 54
       }
     ],
     "tests": [
@@ -1622,12 +1622,138 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:66 !== → ===",
+    "name": "shared/ankuendigung.ts:54 !== → ===",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "t.synchroAnkuendigung !== undefined",
         "ersetze": "t.synchroAnkuendigung === undefined",
+        "zeile": 54
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:57 Zahl 365 → 0",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "365",
+        "ersetze": "0",
+        "zeile": 57
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:64 Parameter am Aufrufort entfernt (zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "(zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map(Number)",
+        "ersetze": "(zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map()",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:64 Parameter am Aufrufort entfernt (zeitraum ?? '').match (1. von 1)",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "(zeitraum ?? '').match(/\\b20\\d\\d\\b/g)",
+        "ersetze": "(zeitraum ?? '').match()",
+        "zeile": 64
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:65 Argumente getauscht addDays",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "addDays(stand, OHNE_JAHR_TAGE)",
+        "ersetze": "addDays(OHNE_JAHR_TAGE, stand)",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:65 Parameter am Aufrufort entfernt addDays (1. von 2)",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "addDays(stand, OHNE_JAHR_TAGE)",
+        "ersetze": "addDays(OHNE_JAHR_TAGE)",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:65 Parameter am Aufrufort entfernt addDays (2. von 2)",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "addDays(stand, OHNE_JAHR_TAGE)",
+        "ersetze": "addDays(stand)",
+        "zeile": 65
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
+      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
+      "npx tsx pipeline/check-termin-offen-karte.ts",
+      "npx tsx pipeline/check-synchro-termin-offen.ts",
+      "npx tsx pipeline/check-omu-ohne-termin.ts"
+    ]
+  },
+  {
+    "name": "shared/ankuendigung.ts:66 Anweisung → if (false)",
+    "aenderungen": [
+      {
+        "datei": "shared/ankuendigung.ts",
+        "suche": "return addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)",
+        "ersetze": "{ if (false) return addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE) }",
         "zeile": 66
       }
     ],
@@ -1640,139 +1766,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:69 Zahl 365 → 0",
-    "aenderungen": [
-      {
-        "datei": "shared/ankuendigung.ts",
-        "suche": "365",
-        "ersetze": "0",
-        "zeile": 69
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "shared/ankuendigung.ts:76 Parameter am Aufrufort entfernt (zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "shared/ankuendigung.ts",
-        "suche": "(zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map(Number)",
-        "ersetze": "(zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map()",
-        "zeile": 76
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "shared/ankuendigung.ts:76 Parameter am Aufrufort entfernt (zeitraum ?? '').match (1. von 1)",
-    "aenderungen": [
-      {
-        "datei": "shared/ankuendigung.ts",
-        "suche": "(zeitraum ?? '').match(/\\b20\\d\\d\\b/g)",
-        "ersetze": "(zeitraum ?? '').match()",
-        "zeile": 76
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "shared/ankuendigung.ts:77 Argumente getauscht addDays",
-    "aenderungen": [
-      {
-        "datei": "shared/ankuendigung.ts",
-        "suche": "addDays(stand, OHNE_JAHR_TAGE)",
-        "ersetze": "addDays(OHNE_JAHR_TAGE, stand)",
-        "zeile": 77
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "shared/ankuendigung.ts:77 Parameter am Aufrufort entfernt addDays (1. von 2)",
-    "aenderungen": [
-      {
-        "datei": "shared/ankuendigung.ts",
-        "suche": "addDays(stand, OHNE_JAHR_TAGE)",
-        "ersetze": "addDays(OHNE_JAHR_TAGE)",
-        "zeile": 77
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "shared/ankuendigung.ts:77 Parameter am Aufrufort entfernt addDays (2. von 2)",
-    "aenderungen": [
-      {
-        "datei": "shared/ankuendigung.ts",
-        "suche": "addDays(stand, OHNE_JAHR_TAGE)",
-        "ersetze": "addDays(stand)",
-        "zeile": 77
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "shared/ankuendigung.ts:78 Anweisung → if (false)",
-    "aenderungen": [
-      {
-        "datei": "shared/ankuendigung.ts",
-        "suche": "return addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)",
-        "ersetze": "{ if (false) return addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE) }",
-        "zeile": 78
-      }
-    ],
-    "tests": [
-      "npx tsx pipeline/check-synchro-ohne-tag-news.ts",
-      "npx tsx pipeline/check-synchro-ohne-tag-leser.ts",
-      "npx tsx pipeline/check-termin-offen-karte.ts",
-      "npx tsx pipeline/check-synchro-termin-offen.ts",
-      "npx tsx pipeline/check-omu-ohne-termin.ts"
-    ]
-  },
-  {
-    "name": "shared/ankuendigung.ts:78 Argumente getauscht addDays",
+    "name": "shared/ankuendigung.ts:66 Argumente getauscht addDays",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)",
         "ersetze": "addDays(ANKUENDIGUNG_FRIST_TAGE, `${Math.max(...jahre)}-12-31`)",
-        "zeile": 78
+        "zeile": 66
       }
     ],
     "tests": [
@@ -1784,13 +1784,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:78 Parameter am Aufrufort entfernt addDays (1. von 2)",
+    "name": "shared/ankuendigung.ts:66 Parameter am Aufrufort entfernt addDays (1. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)",
         "ersetze": "addDays(ANKUENDIGUNG_FRIST_TAGE)",
-        "zeile": 78
+        "zeile": 66
       }
     ],
     "tests": [
@@ -1802,13 +1802,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:78 Parameter am Aufrufort entfernt addDays (2. von 2)",
+    "name": "shared/ankuendigung.ts:66 Parameter am Aufrufort entfernt addDays (2. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)",
         "ersetze": "addDays(`${Math.max(...jahre)}-12-31`)",
-        "zeile": 78
+        "zeile": 66
       }
     ],
     "tests": [
@@ -1820,13 +1820,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:78 Parameter am Aufrufort entfernt Math.max (1. von 1)",
+    "name": "shared/ankuendigung.ts:66 Parameter am Aufrufort entfernt Math.max (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "Math.max(...jahre)",
         "ersetze": "Math.max()",
-        "zeile": 78
+        "zeile": 66
       }
     ],
     "tests": [
@@ -1838,13 +1838,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 && → ||",
+    "name": "shared/ankuendigung.ts:74 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "m.omu === 'synchro-angekuendigt' && m.datum === undefined && heute <= synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "m.omu === 'synchro-angekuendigt' && m.datum === undefined || heute <= synchroOhneTagGiltBis(m.zeitraum, am)",
-        "zeile": 86
+        "zeile": 74
       }
     ],
     "tests": [
@@ -1856,13 +1856,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 && → ||",
+    "name": "shared/ankuendigung.ts:74 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "m.omu === 'synchro-angekuendigt' && m.datum === undefined",
         "ersetze": "m.omu === 'synchro-angekuendigt' || m.datum === undefined",
-        "zeile": 86
+        "zeile": 74
       }
     ],
     "tests": [
@@ -1874,13 +1874,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 === → !==",
+    "name": "shared/ankuendigung.ts:74 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "m.omu === 'synchro-angekuendigt'",
         "ersetze": "m.omu !== 'synchro-angekuendigt'",
-        "zeile": 86
+        "zeile": 74
       }
     ],
     "tests": [
@@ -1892,13 +1892,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 === → !==",
+    "name": "shared/ankuendigung.ts:74 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "m.datum === undefined",
         "ersetze": "m.datum !== undefined",
-        "zeile": 86
+        "zeile": 74
       }
     ],
     "tests": [
@@ -1910,13 +1910,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 <= → <",
+    "name": "shared/ankuendigung.ts:74 <= → <",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "heute <= synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "heute < synchroOhneTagGiltBis(m.zeitraum, am)",
-        "zeile": 86
+        "zeile": 74
       }
     ],
     "tests": [
@@ -1928,13 +1928,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 <= → >",
+    "name": "shared/ankuendigung.ts:74 <= → >",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "heute <= synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "heute > synchroOhneTagGiltBis(m.zeitraum, am)",
-        "zeile": 86
+        "zeile": 74
       }
     ],
     "tests": [
@@ -1946,13 +1946,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 Argumente getauscht synchroOhneTagGiltBis",
+    "name": "shared/ankuendigung.ts:74 Argumente getauscht synchroOhneTagGiltBis",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "synchroOhneTagGiltBis(am, m.zeitraum)",
-        "zeile": 86
+        "zeile": 74
       }
     ],
     "tests": [
@@ -1964,13 +1964,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (1. von 2)",
+    "name": "shared/ankuendigung.ts:74 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (1. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "synchroOhneTagGiltBis(am)",
-        "zeile": 86
+        "zeile": 74
       }
     ],
     "tests": [
@@ -1982,13 +1982,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (2. von 2)",
+    "name": "shared/ankuendigung.ts:74 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (2. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "synchroOhneTagGiltBis(m.zeitraum)",
-        "zeile": 86
+        "zeile": 74
       }
     ],
     "tests": [
@@ -2000,13 +2000,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:89 Parameter am Aufrufort entfernt [a.anbieter, a.zeitraum].filter(Boolean).join (1. von 1)",
+    "name": "shared/ankuendigung.ts:77 Parameter am Aufrufort entfernt [a.anbieter, a.zeitraum].filter(Boolean).join (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "[a.anbieter, a.zeitraum].filter(Boolean).join(' · ')",
         "ersetze": "[a.anbieter, a.zeitraum].filter(Boolean).join()",
-        "zeile": 89
+        "zeile": 77
       }
     ],
     "tests": [
@@ -2018,13 +2018,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:89 Parameter am Aufrufort entfernt [a.anbieter, a.zeitraum].filter (1. von 1)",
+    "name": "shared/ankuendigung.ts:77 Parameter am Aufrufort entfernt [a.anbieter, a.zeitraum].filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "[a.anbieter, a.zeitraum].filter(Boolean)",
         "ersetze": "[a.anbieter, a.zeitraum].filter()",
-        "zeile": 89
+        "zeile": 77
       }
     ],
     "tests": [
@@ -2036,13 +2036,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:92 Parameter am Aufrufort entfernt [`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join (1. von 1)",
+    "name": "shared/ankuendigung.ts:80 Parameter am Aufrufort entfernt [`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "[`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join(', ')",
         "ersetze": "[`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join()",
-        "zeile": 92
+        "zeile": 80
       }
     ],
     "tests": [
@@ -2054,13 +2054,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:92 Parameter am Aufrufort entfernt [`bei ${a.anbieter}`, a.zeitraum].filter (1. von 1)",
+    "name": "shared/ankuendigung.ts:80 Parameter am Aufrufort entfernt [`bei ${a.anbieter}`, a.zeitraum].filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "[`bei ${a.anbieter}`, a.zeitraum].filter(Boolean)",
         "ersetze": "[`bei ${a.anbieter}`, a.zeitraum].filter()",
-        "zeile": 92
+        "zeile": 80
       }
     ],
     "tests": [
@@ -2072,13 +2072,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 ?: Zweige vertauscht",
+    "name": "shared/ankuendigung.ts:94 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt' ? t.ankuendigung : undefined",
         "ersetze": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt' ? undefined : t.ankuendigung",
-        "zeile": 106
+        "zeile": 94
       }
     ],
     "tests": [
@@ -2090,13 +2090,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 && → ||",
+    "name": "shared/ankuendigung.ts:94 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "antwortArt === 'ohne' && !t.westlich || t.ankuendigung?.synchro === 'angekuendigt'",
-        "zeile": 106
+        "zeile": 94
       }
     ],
     "tests": [
@@ -2108,13 +2108,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 && → ||",
+    "name": "shared/ankuendigung.ts:94 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne' && !t.westlich",
         "ersetze": "antwortArt === 'ohne' || !t.westlich",
-        "zeile": 106
+        "zeile": 94
       }
     ],
     "tests": [
@@ -2126,13 +2126,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 === → !==",
+    "name": "shared/ankuendigung.ts:94 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne'",
         "ersetze": "antwortArt !== 'ohne'",
-        "zeile": 106
+        "zeile": 94
       }
     ],
     "tests": [
@@ -2144,13 +2144,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 === → !==",
+    "name": "shared/ankuendigung.ts:94 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "t.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "t.ankuendigung?.synchro !== 'angekuendigt'",
-        "zeile": 106
+        "zeile": 94
       }
     ],
     "tests": [

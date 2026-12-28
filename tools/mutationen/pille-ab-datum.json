@@ -494,13 +494,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:109 && → ||",
+    "name": "web/src/components/detail/antwort-kopf.tsx:114 && → ||",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneSprachbeleg && !lautJustwatch && (antwort.art === 'fertig' || antwort.art === 'film')",
         "ersetze": "ohneSprachbeleg && !lautJustwatch || (antwort.art === 'fertig' || antwort.art === 'film')",
-        "zeile": 109
+        "zeile": 114
       }
     ],
     "tests": [

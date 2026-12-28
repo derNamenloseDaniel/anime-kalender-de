@@ -44,22 +44,27 @@ const bestand: Title[] = [
   titel(900020, 'Chainsaw Man'),
   titel(900021, 'Demon Slayer: Kimetsu no Yaiba'),
   titel(900022, 'Spy × Family'),
-  titel(900023, 'Die Rückkehr der Simpsons'),
+  titel(900023, 'Die Simpsons gegen die Zukunft: Der Film', { format: 'MOVIE' }),
   titel(900024, 'Die Simpsons'),
   titel(900025, 'Tarzan'),
   titel(900026, 'Tarzan of the Apes'),
   titel(900027, 'Dschungelkind'),
 ]
 const steelbook = { slug: 'r-1', titleId: 900011, name: 'Overlord Vol. 1', publisher: 'KSM Anime', edition: 'Limited Steelbook', platform: 'disc', releaseType: 'batch', schedule: { firstEpisodeDate: '2026-10-01' } } as unknown as Release
+const imKino = { ...steelbook, slug: 'r-2', titleId: 900007, name: 'Boruto: Naruto the Movie', publisher: undefined, edition: undefined } as unknown as Release
 const daten = {
-  releases: [steelbook],
+  releases: [steelbook, imKino],
   releasesByTitle: new Map([[900011, [steelbook]]]),
   titleById: new Map(bestand.map((t) => [t.id, t])),
-  events: [{ releaseSlug: 'r-1', platform: 'disc', releaseType: 'batch' } as unknown as ReleaseEvent],
+  events: ['r-1', 'r-2'].map((releaseSlug) => ({ releaseSlug, platform: 'disc', releaseType: 'batch' }) as unknown as ReleaseEvent),
 } as unknown as Dataset
 const suche = (q: string, stellen?: Map<string, Fundstelle[]>): number[] =>
   filterTitles(bestand, daten, { ...EMPTY_FILTERS, search: q }, '2026-12-28', new Set(), stellen).map((t) => t.id)
 const kurz = (q: string): number[] => suche(q).map((id) => id - 900000)
+
+/** Sucht in einer kleinen Liste; je Eintrag alle Namen, der erste ist der sichtbare. Heraus kommen die sichtbaren Namen. */
+const inListe = (liste: string[][], q: string, format?: (n: string[]) => string): string[] =>
+  sucheMitFundstellen(liste, q, (n) => n.map((text) => ({ art: 'titel' as const, text })), (n) => n, (n) => n[0]!, format).map((t) => t.item[0]!)
 
 /* Nebenwörter schränken nichts ein. */
 const naruto = kurz('naruto')
@@ -108,8 +113,17 @@ pruefe('kuerzelVon: je Namensteil, ohne Artikel und Staffel', ['The Seven Deadly
 pruefe('Die Simpsons: der ganze Name vor dem Bruchstück', kurz('die simpsons')[0], 24)
 pruefe('tarzan of: „Tarzan“ ist nicht genau das Getippte', kurz('tarzan of')[0], 26)
 pruefe('tarzan', kurz('tarzan'), [25, 26])
-const exakt = [{ sicht: 'Eule Eva', namen: ['Eule Eva'] }, { sicht: 'Neon Genesis Evangelion', namen: ['Neon Genesis Evangelion', 'EVA'] }]
-pruefe('ein genauer Zweitname schlägt ein Wort im sichtbaren Namen', sucheMitFundstellen(exakt, 'eva', (t) => t.namen.map((text) => ({ art: 'titel' as const, text })), (t) => t.namen, (t) => t.sicht).map((t) => t.item.sicht), ['Neon Genesis Evangelion', 'Eule Eva'])
+pruefe('zusammengeschrieben ist genau, auch wenn ein anderer Name so beginnt', inListe([['Sandlandia'], ['Sand Land']], 'sandland'), ['Sand Land', 'Sandlandia'])
+pruefe('zusammengeschrieben mit Satzzeichen am Anfang', inListe([['Hacker'], ['.hack//SIGN']], 'hacksign'), ['.hack//SIGN'])
+pruefe('Kürzel nur, wenn kein Wort so beginnt', [inListe([['Made in Abyss'], ['Mia and Me']], 'mia'), inListe([['Made in Abyss'], ['Monster Mia']], 'mia'), inListe([['Made in Abyss'], ['Damian']], 'mia')], [['Mia and Me'], ['Monster Mia'], ['Made in Abyss', 'Damian']])
+pruefe('Kürzel: der kürzeste Name zuerst, nicht der alphabetisch erste', inListe([['Zeta Kino Oberwelten'], ['Zeta Kino Omega']], 'zko'), ['Zeta Kino Omega', 'Zeta Kino Oberwelten'])
+pruefe('Name und Kürzel zusammen', inListe([['Bleach'], ['Bleach: Thousand-Year Blood War'], ['The Year Blue Wood']], 'bleach tybw'), ['Bleach: Thousand-Year Blood War'])
+pruefe('ein Treffer steht nur einmal da', inListe([['My Hero Academia', 'Xmha'], ['Baumhaus']], 'mha'), ['My Hero Academia', 'Baumhaus'])
+pruefe('nur eine Staffel in der Eingabe: der Name, der sie trägt, der sichtbare zuerst', inListe([['Anderer', 'Serie Staffel 2'], ['Serie Staffel 2'], ['Nichts']], 'staffel 2'), ['Serie Staffel 2', 'Anderer'])
+pruefe('Kürzel von Hand', ['bc', 'tg', 'sds', 'ygo', 'csm'].map((k) => inListe([['Blaue Chroniken'], ['Turm Garten'], ['Sieben der Sieben'], ['Yes Good Old'], ['Cool Super Mix'], ['Black Clover'], ['Tokyo Ghoul'], ['The Seven Deadly Sins'], ['Yu-Gi-Oh!'], ['Chainsaw Man']], k)), [['Black Clover'], ['Tokyo Ghoul'], ['The Seven Deadly Sins'], ['Yu-Gi-Oh!'], ['Chainsaw Man']])
+pruefe('römische Zahlen zwei bis sechs', [2, 3, 4, 6].map((nr) => inListe([['Reihe'], ['Reihe II'], ['Reihe III'], ['Reihe IV'], ['Reihe VI']], `reihe staffel ${nr}`)), [['Reihe II'], ['Reihe III'], ['Reihe IV'], ['Reihe VI']])
+pruefe('Füllwörter in Name und Eingabe zählen bei Staffeln nicht', inListe([['Haus der Lichter', 'Haus Lichter Staffel 2 Neu'], ['Ein Haus der Lichter Staffel 2']], 'haus der lichter staffel 2'), ['Ein Haus der Lichter Staffel 2', 'Haus der Lichter'])
+pruefe('ein genauer Zweitname schlägt ein Wort im sichtbaren Namen', inListe([['Eule Eva'], ['Neon Genesis Evangelion', 'EVA']], 'eva'), ['Neon Genesis Evangelion', 'Eule Eva'])
 
 /* Verlag und Ausgabe */
 pruefe('steelbook: die Ausgabe vor ähnlichen Namen', kurz('steelbook'), [11, 8])
@@ -117,7 +131,8 @@ pruefe('ksm: der Verlag', kurz('ksm'), [11])
 suche('steelbook', stellen)
 pruefe('die Fundstelle nennt die Ausgabe', stellen.get('900011')?.map((f) => [f.art, f.wort]), [['ausgabe', 'Steelbook']])
 pruefe('Name und Ausgabe zusammen', kurz('overlord steelbook'), [11])
-pruefe('Kalender: Termin über Kürzel und Nebenwort', ['overlord deutsch', 'ksm'].map((q) => filterEvents(daten, { ...EMPTY_FILTERS, search: q }, '2026-12-28', new Set()).length), [1, 1])
+pruefe('Kalender: Nebenwort, Verlag, Film', ['overlord deutsch', 'ksm', 'naruto film', 'overlord film'].map((q) => filterEvents(daten, { ...EMPTY_FILTERS, search: q }, '2026-12-28', new Set()).map((e) => e.releaseSlug)), [['r-1'], ['r-1'], ['r-2'], ['r-1']])
+pruefe('ein Bruchstück der Ausgabe schlägt den ähnlichen Namen nicht', kurz('steelb'), [8, 11])
 
 /* Zerlegen */
 const z = (q: string) => zerlegeEingabe(woerter(q))

@@ -159,6 +159,11 @@ function arten(rec) {
   assert.equal(genannteKennungen('Staffel 2, Titel 2 und Titel 120, Titel 2026, Titel 1234').size, 0, 'zu kurze Zahlen nennen nichts')
   assert.equal(genannteKennungen('Untertitel 169754 und Serientitel 20954').size, 0, 'Titel nur als eigenes Wort')
   assert.equal(genannteKennungen('Titel 1697541234').has(169754), false, 'ganze Zahl, kein Anfang')
+  // PR 8480: westliche Titel tragen negative Kennungen (Gegenfälle: Bereich mit Bindestrich, falsches Vorzeichen)
+  assert.deepEqual([...genannteKennungen('Kennungen: -101619903')], [-101619903], 'negative Kennung allein')
+  assert.deepEqual([...genannteKennungen('Kennungen: -89092, 12 und -335643')], [-89092, 12, -335643], 'gemischte Liste')
+  assert.deepEqual([...genannteKennungen('Kennungen: 100-200')], [100], 'der Bindestrich im Bereich ist kein Minus')
+  assert.ok(!textNennt('Kennungen: 101619903', rec(-101619903, undefined)) && !textNennt('Kennungen: -101619903', rec(101619903, undefined)), 'das Vorzeichen zählt')
   const fall6582 = [{ id: 169754, slug: 'x-1', namen: [], arten: { weg: { richtung: '-' } } }, { id: 20954, slug: 'y-1', namen: [], arten: { weg: { richtung: '-' } } }]
   assert.equal(erklaere(fall6582, { text: 'Titel 169754 und Titel 20954 verlieren je einen Weg.' }).rest, 0, 'Fall 6582 erklärt über den PR-Text')
   assert.equal(erklaere(fall6582, { text: 'Staffel 2, Titel 2 verliert einen Weg.' }).rest, 2, 'Gegenfall: nichts erklärt')

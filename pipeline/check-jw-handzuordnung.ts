@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url'
 import type { Title } from '../shared/types.ts'
 import { handFaellig, handNachTitel, pruefeHandliste, type HandZuordnung } from './lib/jw-handzuordnung.ts'
 import { warteschlange } from './lib/jw-schlange.ts'
-import { widerlegteAndereWerke, type AndereWerke } from './lib/ohne-weg-andere-werke.ts'
+import { ohneVerworfenen, widerlegteAndereWerke, type AndereWerke } from './lib/ohne-weg-andere-werke.ts'
 
 const REPO = join(import.meta.dirname, '..')
 
@@ -92,15 +92,24 @@ pruefe('Wächter-Gegenfall: andere jwId im Eintrag', widerlegteAndereWerke(besta
 pruefe('Wächter-Gegenfall: unser Titel ohne TMDB-Kennung', widerlegteAndereWerke(bestand, [andere(2, 'ts2')], () => undefined).length === 0)
 pruefe('Wächter: leere Liste', widerlegteAndereWerke(bestand, [], tmdbVon).length === 0)
 
+/* Gelistete Seite: gesperrt nur für genau diesen Titel und genau diese Kennung. */
+const sperren = [andere(1, 'ts1'), andere(2, 'ts2')]
+pruefe('ohneVerworfenen: gelisteter Titel und Seite', ohneVerworfenen(sperren, 2, { id: 'ts2' }) === undefined)
+pruefe('ohneVerworfenen: andere Seite bleibt', ohneVerworfenen(sperren, 2, { id: 'ts1' })?.id === 'ts1')
+pruefe('ohneVerworfenen: anderer Titel bleibt', ohneVerworfenen(sperren, 3, { id: 'ts2' })?.id === 'ts2')
+pruefe('ohneVerworfenen: ohne Treffer bleibt ohne', ohneVerworfenen(sperren, 1, undefined) === undefined)
+
 /* Abruf als Prozess: 900002 hat einen Handeintrag (Knoten zum Pfad trägt die Kennung H, JustWatch-TMDB 77 ≠ unsere 5), 900003 einen mit falscher Kennung am Knoten, 900004 keinen. */
 const film = (id: number, tmdbId: number) => ({ id, tmdbId, titleEn: `Titel ${id}`, format: 'TV', streams: [{ platform: 'netflix', url: `https://www.netflix.com/title/${id}`, dub: true }], watchLinks: [] })
 const ATTRAPPE = `
 const knoten = (id, tmdb) => ({ id, objectType: 'SHOW', content: { title: 'X', originalReleaseYear: 2020, fullPath: '', ageCertification: '12', externalIds: { tmdbId: tmdb } }, offers: [{ monetizationType: 'FLATRATE', audioLanguages: ['de'], subtitleLanguages: [], standardWebURL: 'https://tv.apple.com/x', package: { clearName: 'Apple TV' } }], seasons: [] })
+const SUCHTREFFER = { 'Titel 900005': knoten('V', 8), 'Titel 900006': knoten('W', 9), 'Titel 900007': knoten('V', 10) }
 globalThis.fetch = async (_u, opt) => {
   const b = JSON.parse(opt.body)
+  const treffer = SUCHTREFFER[b.variables.q]
   const antwort = b.query.includes('urlV2')
     ? { data: { urlV2: { node: b.variables.p === '/de/Serie/hand-ok' ? knoten('H', 77) : knoten('Y', 5) } } }
-    : { data: { popularTitles: { edges: [] } } }
+    : { data: { popularTitles: { edges: treffer ? [{ node: treffer }] : [] } } }
   return new Response(JSON.stringify(antwort), { status: 200 })
 }
 `
@@ -110,7 +119,8 @@ function lauf(): { text: string; status: number | null; bestand: Record<string, 
   try {
     mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
     mkdirSync(join(wurzel, 'data'), { recursive: true })
-    writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify([film(900002, 5), film(900003, 6), film(900004, 7)]))
+    writeFileSync(join(wurzel, 'public', 'data', 'titles.json'), JSON.stringify([film(900002, 5), film(900003, 6), film(900004, 7), film(900005, 8), film(900006, 9), film(900007, 10)]))
+    writeFileSync(join(wurzel, 'data', 'jw-namenstreffer-andere-werke.json'), JSON.stringify([andere(900005, 'V'), andere(900006, 'V')]))
     writeFileSync(join(wurzel, 'public', 'data', 'releases.json'), '[]')
     writeFileSync(join(wurzel, 'data', 'justwatch-audio.json'), '{}')
     writeFileSync(join(wurzel, 'data', 'tmdb-von-hand.yaml'), '[]\n')
@@ -119,7 +129,7 @@ function lauf(): { text: string; status: number | null; bestand: Record<string, 
     const uhr = pathToFileURL(join(REPO, 'tools', 'feste-uhr.ts')).href
     const huelle = join(wurzel, 'huelle.mts')
     writeFileSync(huelle, `import { festeUhr } from '${uhr}'\nfesteUhr('2026-11-30T12:00:00Z')\n${ATTRAPPE}\nawait import('${ziel}')\n`)
-    const r = spawnSync(process.execPath, [join(REPO, 'node_modules', 'tsx', 'dist', 'cli.mjs'), huelle, '--limit', '5', '--alter', '0'], {
+    const r = spawnSync(process.execPath, [join(REPO, 'node_modules', 'tsx', 'dist', 'cli.mjs'), huelle, '--limit', '11', '--alter', '0'], {
       cwd: wurzel,
       env: { ...process.env, AK_ROOT: wurzel },
       encoding: 'utf8',
@@ -141,6 +151,14 @@ pruefe('900003: Knoten trägt andere Kennung als der Eintrag — nicht zugeordne
 pruefe('900003: Warnung nennt die Handzuordnung', /Handzuordnung 900003/.test(r.text), r.text.slice(-400))
 const c = r.bestand['900004']
 pruefe('900004: ohne Eintrag bleibt ohneTreffer', c?.ohneTreffer === true && !c.jwId, c)
+
+const d = r.bestand['900005']
+pruefe('900005: die als „anderes Werk“ gelistete Seite wird trotz TMDB-Treffer nicht zugeordnet', d?.ohneTreffer === true && !d.jwId, d)
+const e = r.bestand['900006']
+pruefe('900006: Eintrag nennt eine andere Seite — Treffer wird zugeordnet', e?.jwId === 'W' && !e.ohneTreffer, e)
+
+const f = r.bestand['900007']
+pruefe('900007: Eintrag eines anderen Titels sperrt die Seite nicht', f?.jwId === 'V' && !f.ohneTreffer, f)
 
 if (fehler) {
   console.error(`${fehler} Fehler`)

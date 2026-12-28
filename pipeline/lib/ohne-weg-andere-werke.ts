@@ -1,6 +1,7 @@
 /**
  * **Verworfene Namenstreffer** (19.11.2026, `data/jw-namenstreffer-andere-werke.json`): Findet JustWatch unter unserem Namen nur ein anderes Werk (`namenTreffer.gleicherName`,
  * Film statt Serie, anderes Jahr), von Hand als „anderes Werk“ belegt, gilt der Befund wie `ohneTreffer` ohne Namensvetter (Grund `kein-angebot` bzw. `nur-disc`).
+ * Seit dem 27.12.2026 ordnet auch der Abruf die gelistete Seite dem Titel nicht mehr zu (`ohneVerworfenen`: JustWatch führte die Barbie-Serie von 2018 an der von 2026).
  * Der Eintrag gilt nur für genau diesen Kandidaten (`jwId`); nennt der nächste Abruf einen anderen, ist der Titel wieder `offen` und wird neu geprüft.
  */
 import type { JwBefund } from './jw-vertrauen.ts'
@@ -18,6 +19,11 @@ export interface AndereWerke {
 
 /** Die Handliste; liegt hier und nicht im Bauschritt, weil `check-workflows` jedes `data/…`-Literal in einer schreibenden Datei als Schreibziel zählt. */
 export const ladeAndereWerke = (): AndereWerke[] => readJson('data/jw-namenstreffer-andere-werke.json', [])
+
+/** Die Seite, die der Abruf einem Titel nicht zuordnen darf: `undefined`, wenn sie für ihn als „anderes Werk“ gelistet ist. */
+export function ohneVerworfenen<T extends { id: string }>(liste: readonly AndereWerke[], anilistId: number, knoten: T | undefined): T | undefined {
+  return knoten && liste.some((e) => e.anilistId === anilistId && e.jwId === knoten.id) ? undefined : knoten
+}
 
 export type BefundMitKennung = JwBefund & { tmdbId?: number; ueberName?: boolean }
 

@@ -15,7 +15,7 @@ export interface Nachschub {
 /** Wächst dieselbe Liste, stehen zuerst nur `sofort` mehr; eine andere Liste steht sofort ganz. */
 export function neuesZiel(alt: Nachschub, name: string, ziel: number, sofort: number): Nachschub {
   if (alt.name === name && alt.ziel === ziel) return alt
-  const waechst = alt.name === name && ziel > alt.ziel
+  const waechst = alt.name === name
   return { name, ziel, steht: waechst ? Math.min(ziel, alt.steht + sofort) : ziel }
 }
 

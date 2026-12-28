@@ -2647,6 +2647,8 @@ const selbstStartHelfer = {
   standHolen,
   folgenJeStaffel,
   staffelnDerGruppe,
+  gruppeOffen,
+  gemerktesMenue: (reihe) => akNetflixMenue(letztesMenue, reihe),
   durchlaufStarten,
   randPruefungen,
 }
@@ -4791,6 +4793,7 @@ function nfBericht() {
     }
   }
   return {
+    anbieter: 'netflix',
     erzeugtAm: new Date().toISOString(),
     version: globalThis.akKontext.version(),
     adresse: location.pathname + location.search,
@@ -4864,13 +4867,7 @@ function nfBericht() {
 
 try {
   document.addEventListener('ak-report', () => {
-    const daten = JSON.stringify(nfBericht(), null, 2)
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([daten], { type: 'application/json' }))
-    a.download = `anime-kalender-netflix-${new Date().toISOString().replace(/[:.]/g, '-')}.json`
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
+    globalThis.akKontext.berichtLaden('netflix', nfBericht())
     console.log('[Anime-Kalender] Netflix-Diagnosebericht heruntergeladen.')
   })
 } catch {

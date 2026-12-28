@@ -655,10 +655,10 @@
       })),
     )
     try {
-      const blob = new Blob([JSON.stringify(raus, null, 1)], { type: 'application/json' })
+      const blob = new Blob([JSON.stringify({ anbieter: 'netflix', ...raus }, null, 1)], { type: 'application/json' })
       const a = document.createElement('a')
       a.href = URL.createObjectURL(blob)
-      a.download = 'ak-diagnose.json'
+      a.download = `anime-kalender-netflix-leser-${new Date().toISOString().replace(/[:.]/g, '-')}.json`
       a.click()
     } catch {
       /* Ohne Datei bleibt die Ausgabe in der Konsole. */

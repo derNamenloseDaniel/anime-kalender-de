@@ -127,9 +127,13 @@ type Uebersetze = (k: string, v?: Record<string, string | number>) => string
  * „Netflix ab 25.06.2027 · deutsche Fassung noch offen“ (bei nur genanntem Monat „ab Januar 2027“); hat die Vorstaffel beim selben Anbieter
  * deutschen Ton belegt (`erwartet`, Daniel, 06.12.2026), steht „· deutsche Synchro erwartet“ — nie „angekündigt“. Sagt der Kalendertermin desselben
  * Anbieters „Synchro offen“ (`termine`, Hand-Eintrag mit Vorrang vor „erwartet“), bleibt die Zeile bei „offen“: Kasten und Kalender sagen dasselbe.
+ * Liegt der Start vor `today`, heißt es „seit“ (28.12.2026, Tougen Anki: „ADN ab 02.10.2026“ stand noch im Dezember).
  */
-export const ankuendigungOffenZeile = (a: Ankuendigung, T: Uebersetze, termine: readonly Pick<Release, 'platform' | 'sprache'>[] = []): string =>
-  T(a.erwartet && !termine.some((r) => r.platform === a.platform && r.sprache === 'offen') ? 'antwort.ankuendigungErwartet' : 'antwort.ankuendigungOffen', { anbieter: PLATFORMS[a.platform]?.name ?? a.platform, datum: omuDatumText(a.omuAb) })
+export const ankuendigungOffenZeile = (a: Ankuendigung, T: Uebersetze, termine: readonly Pick<Release, 'platform' | 'sprache'>[] = [], today?: string): string => {
+  const schluessel = a.erwartet && !termine.some((r) => r.platform === a.platform && r.sprache === 'offen') ? 'antwort.ankuendigungErwartet' : 'antwort.ankuendigungOffen'
+  const vorbei = today !== undefined && omuLetzterTag(a.omuAb) < today
+  return T(vorbei ? `${schluessel}Seit` : schluessel, { anbieter: PLATFORMS[a.platform]?.name ?? a.platform, datum: omuDatumText(a.omuAb) })
+}
 
 /** Anbieter und Stand der Synchro; der Start mit Untertiteln steht nie da (`shared/nur-deutsch.ts`). */
 export function ankuendigungZeile(a: Ankuendigung, T: Uebersetze): string {

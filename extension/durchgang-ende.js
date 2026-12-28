@@ -7,17 +7,24 @@
   graue Zeile. Jetzt liefert jede Plattform nur Daten (`daten`, Aufbau unten), Ort, Aufbau und Farbe kommen von hier.
 
   `daten`: { fertig, grund, fehler?, zahlen: [{ n, wort, achtung? }], gruppen: [{ art, eintraege: [{ titel, url?, grund? }] }], hinweis? }
-  `art`: 'pruefen' (selbst prüfen), 'uebersprungen', 'zurueck' (zurückgestellt), 'gemeldet'.
+  `art`: 'pruefen' (selbst prüfen), 'uebersprungen', 'wartet' (schon gemeldet), 'zurueck' (zurückgestellt), 'gemeldet'.
+  Gelb macht nur, was der Mensch tun kann: 'pruefen', 'uebersprungen' und Zahlen mit `achtung`.
 */
 {
   /* Reihenfolge der Gruppen: was Arbeit macht, zuerst (design-regeln E4: Häufiges und Grobes zuerst). */
   const GRUPPEN = [
     ['pruefen', 'selbst prüfen'],
     ['uebersprungen', 'übersprungen, bleiben offen'],
+    ['wartet', 'schon gemeldet, wird noch zugeordnet'],
     ['zurueck', 'zurückgestellt'],
     ['gemeldet', 'gemeldet'],
   ]
   const ZEICHEN = { gut: '✓', neutral: '■', pruefen: '!', fehler: '✕' }
+  /* Was bei einer gelben Gruppe zu tun ist. */
+  const TUN = {
+    pruefen: 'Titel anklicken und auf der Seite nachsehen.',
+    uebersprungen: 'Noch einmal durchgehen; bleibt einer stehen, Titel anklicken.',
+  }
   /* Abbruch von Hand und Tageslimit sind keine Fehler; jeder andere Abbruchgrund ist einer (Störung, Schutz, kein Token …). */
   const KEIN_FEHLER = /^(?:von Hand|abgebrochen$|Tageslimit)/
   /* Ab so vielen Einträgen bleibt eine Gruppe zu (design-regeln E4: Listen über 12 klappen ein). */
@@ -94,6 +101,7 @@
     const s = el(doc, 'summary', 'ak-ende-gruppenkopf', g.name)
     s.appendChild(el(doc, 'span', 'ak-ende-anzahl', g.eintraege.length))
     d.appendChild(s)
+    if (TUN[g.art]) d.appendChild(el(doc, 'div', 'ak-ende-tun', TUN[g.art]))
     const ul = el(doc, 'ul', 'ak-ende-liste')
     for (const e of g.eintraege) ul.appendChild(eintragBauen(doc, e))
     d.appendChild(ul)

@@ -28,7 +28,7 @@ import { staffelAngabe } from './staffel-angabe.ts'
 import { pillenAngabenMitFolge } from './pille-naechste-folge.tsx'
 import { pillenHinweis } from './kasten-hinweise.ts'
 import type { StaffelZeile } from '@shared/staffel-folge.ts'
-import { ausgabenOhneDeSichtbar, kanalTerminQuelle } from './chips-regeln.ts'
+import { ausgabenJeKanal, kanalTerminQuelle } from './chips-regeln.ts'
 import { kuenftigerTeil, terminZumMerken, termineDesWegs } from './weg-termine.ts'
 import { NAECHSTER_TEIL } from './stream-pillen.ts'
 import { abBlasenAngabe } from './seit-datum.ts'
@@ -222,7 +222,7 @@ function NaechsterTeil({ anbieter, s, naechster, today, t }: {
 
 /** Ausgaben derselben Staffel ohne Deutsch, als durchgestrichene Pille. */
 function ausgabePillen(title: Title, t: Translate) {
-  return ausgabenOhneDeSichtbar(title).map((a) => (
+  return ausgabenJeKanal(title).map(({ a, zahl }) => (
     <Pille
       key={`ausgabe-${a.url}`}
       name={PLATFORMS[a.platform]?.name ?? a.platform}
@@ -230,7 +230,7 @@ function ausgabePillen(title: Title, t: Translate) {
       farbe={PLATFORMS[a.platform]?.color}
       ziel={wegZiel(a.platform, a.url)}
       durchgestrichen
-      unten={a.kanal ? undefined : t('detail.ausgabeAndere')}
+      unten={a.kanal ? undefined : zahl > 1 ? t('detail.ausgabenAndere', { n: zahl }) : t('detail.ausgabeAndere')}
       titel={t('detail.ausgabeTitel', { anbieter: PLATFORMS[a.platform]?.name ?? a.platform })}
       status={<DubStatus art="nurOmu" />}
     />

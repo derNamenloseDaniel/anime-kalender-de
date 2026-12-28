@@ -54,8 +54,8 @@ function welt(extra = {}) {
   return { w, k }
 }
 
-/** Ein Frame, dessen Knopf der Zweig `weg` versteckt hat (`text`: stattdessen sichtbar mit diesem Text). */
-function frame({ weg, text, seiteOffen }) {
+/** Ein Frame, dessen Knopf der Zweig `weg` versteckt hat (`text`: stattdessen sichtbar mit diesem Text; `lose`: er hängt nicht im Kasten). */
+function frame({ weg, text, seiteOffen, lose = false }) {
   const { w, k } = welt({
     asin: () => SEITE,
     sendetGerade: false,
@@ -72,6 +72,7 @@ function frame({ weg, text, seiteOffen }) {
   vm.runInContext(schneide(amazon, '  const frameZustand = ', '  function primeTakt()'), k)
   k.knopf.textContent = text ?? '✓ melden'
   if (weg) k.akPrimeKnopfAus(k.knopf, weg)
+  k.knopf.isConnected = !lose
   for (let t = 0; t < 12 && !w.gepostet.length; t++) {
     vm.runInContext('frameSchritt()', k)
     w.uhr += 500
@@ -81,7 +82,7 @@ function frame({ weg, text, seiteOffen }) {
 
 console.log('Frame: was er ohne Versand mitschickt')
 const belegt = frame({ weg: 'staffel-gemeldet', seiteOffen: false })
-pruefe('Zweig, Haken-Kennung, Haken und Zielseite stehen in der Antwort', JSON.stringify(belegt?.ohne) === JSON.stringify({ weg: 'staffel-gemeldet', schonGemeldet: true, listenId: GTI, haken: ['1'], ziel: `/gp/video/detail/${SEITE}` }), belegt?.ohne)
+pruefe('Zweig, Haken-Kennung, Haken und Zielseite stehen in der Antwort', JSON.stringify(belegt?.ohne) === JSON.stringify({ weg: 'staffel-gemeldet', schonGemeldet: true, seiteGemeldet: true, text: '✓ melden', listenId: GTI, haken: ['1'], ziel: `/gp/video/detail/${SEITE}` }), belegt?.ohne)
 for (const weg of ['alles-gemeldet', 'seite-gemeldet']) {
   pruefe(`${weg}: mit Beleg schon gemeldet`, frame({ weg, seiteOffen: false })?.ohne?.schonGemeldet === true)
 }
@@ -92,7 +93,15 @@ for (const weg of ['falsche-staffel', 'unbekannt', 'kein-prime', 'suchseite']) {
 const sichtbar = frame({ text: '✓ Staffel 1 gemeldet', seiteOffen: false })
 pruefe('sichtbarer Knopf „gemeldet“ mit Beleg zählt ebenso, ohne Versteck-Zweig', sichtbar?.ohne?.schonGemeldet === true && sichtbar.ohne.weg === null, sichtbar?.ohne)
 
+const lose = frame({ seiteOffen: false, lose: true })
+pruefe('Knopf nicht im Kasten, Briefkasten führt die Seite: schon gemeldet (11 Filme, 28.12.2026)', lose?.ohne?.schonGemeldet === true && lose.ohne.weg === 'nicht-im-kasten', lose?.ohne)
+const loseOffen = frame({ seiteOffen: true, lose: true })
+pruefe('Gegenprobe: ohne Beleg bleibt es offen, der Bericht nennt den fehlenden Knopf', loseOffen?.ohne?.schonGemeldet === false && loseOffen.ohne.seiteGemeldet === false && loseOffen.ohne.weg === 'nicht-im-kasten', loseOffen?.ohne)
+const loseFalsch = frame({ weg: 'falsche-staffel', seiteOffen: false, lose: true })
+pruefe('Gegenprobe: versteckt und lose, der Zweig entscheidet', loseFalsch?.ohne?.schonGemeldet === false && loseFalsch.ohne.weg === 'falsche-staffel', loseFalsch?.ohne)
+
 console.log('Handliste: Wortlaut je Ursache')
+pruefe('Knopf fehlt ohne Beleg: die Ursache steht da', /nichts gesendet \(der Melde-Knopf fehlt auf der Seite\)/.test(handliste(loseOffen?.ohne).zeile), handliste(loseOffen?.ohne).zeile)
 function handliste(ohne) {
   const { k } = welt()
   const lauf = { titel: GTI, uebersprungen: [] }

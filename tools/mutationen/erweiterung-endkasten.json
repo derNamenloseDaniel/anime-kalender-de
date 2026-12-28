@@ -95,8 +95,8 @@
     "aenderungen": [
       {
         "datei": "extension/prime-region.js",
-        "suche": "versteckt ? GEMELDET_WEGE.includes(weg) :",
-        "ersetze": "versteckt ? true :"
+        "suche": "(versteckt ? GEMELDET_WEGE.includes(weg) :",
+        "ersetze": "(versteckt ? true :"
       }
     ],
     "tests": [
@@ -322,6 +322,71 @@
     ],
     "tests": [
       "node --require ./extension/test-kontext.cjs extension/netflix-ohne-lauf.test.cjs"
+    ]
+  },
+  {
+    "name": "loser Knopf nicht erkannt",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-region.js",
+        "suche": "knopf.isConnected ? null : NICHT_IM_KASTEN",
+        "ersetze": "null"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "loser Knopf zählt nie als gemeldet",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-region.js",
+        "suche": "weg === NICHT_IM_KASTEN || (versteckt",
+        "ersetze": "false || (versteckt"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Beleg fehlt im Bericht",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-region.js",
+        "suche": "seiteGemeldet: Boolean(seiteGemeldet),",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Knopftext fehlt im Bericht",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-region.js",
+        "suche": "        text,\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
+    ]
+  },
+  {
+    "name": "Wortlaut für den fehlenden Knopf weg",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "  'nicht-im-kasten': 'der Melde-Knopf fehlt auf der Seite',\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
     ]
   }
 ]

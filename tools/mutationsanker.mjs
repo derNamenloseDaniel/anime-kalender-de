@@ -60,7 +60,7 @@ export function ankerFehler(listeName, listeText, lies, cwd = process.cwd()) {
       const pfad = normalisierePfad(a.datei, cwd)
       if (originale.has(pfad)) continue
       const text = lies(a.datei)
-      if (text !== null) originale.set(pfad, Buffer.from(text, 'utf8'))
+      if (text !== null) originale.set(pfad, text) // Text statt Bytes: planeMutant wandelt sonst je Mutant die ganze Datei um
     }
   }
   for (const m of liste) {
@@ -76,6 +76,15 @@ export function ankerFehler(listeName, listeText, lies, cwd = process.cwd()) {
 }
 
 const leseDatei = (pfad) => (existsSync(pfad) ? readFileSync(pfad, 'utf8') : null)
+
+/** Lesefunktion, die jede Datei nur einmal liest: viele Listen zeigen auf dieselbe Quelle. */
+export function gemerkt(lies) {
+  const texte = new Map()
+  return (pfad) => {
+    if (!texte.has(pfad)) texte.set(pfad, lies(pfad))
+    return texte.get(pfad)
+  }
+}
 
 /** Prüft die genannten Listen auf der Platte; Rückgabe { fehler, anzahl } (anzahl = geprüfte Mutanten). */
 export function pruefeListen(listen, lies = leseDatei) {
@@ -252,11 +261,14 @@ function main() {
   const args = process.argv.slice(2).filter((a) => a !== '--umhaengen')
   if (args.includes('--alle')) {
     const alle = listenAufPlatte()
+    const lies = gemerkt(leseDatei)
+    const gesamt = { fehler: [], anzahl: 0 }
     for (const name of alle) {
-      const { fehler, anzahl } = pruefeListen([name])
+      const { fehler, anzahl } = pruefeListen([name], lies)
       console.log(`${name}: ${anzahl} Mutanten, ${fehler.length} ohne Anker`)
+      gesamt.fehler.push(...fehler)
+      gesamt.anzahl += anzahl
     }
-    const gesamt = pruefeListen(alle)
     for (const f of gesamt.fehler) console.error(`  ✖ ${f}`)
     if (gesamt.fehler.length) {
       const { geaendert: n, mehrdeutig } = schlageVor(alle, umhaengen)

@@ -180,8 +180,9 @@ function herkuenfte(git, anfragen) {
 }
 
 /** `@@`-Hunks zweier Texte über `git diff --no-index` in einem Wegwerfordner (ohne Repo, deshalb schnell); gleiche Texte: keine. */
-function hunksZwischen(ordner, alt, neu) {
+export function hunksZwischen(alt, neu) {
   if (alt === neu) return []
+  const ordner = mkdtempSync(join(tmpdir(), 'anker-bezug-'))
   writeFileSync(join(ordner, 'alt'), alt)
   writeFileSync(join(ordner, 'neu'), neu)
   try {
@@ -190,6 +191,8 @@ function hunksZwischen(ordner, alt, neu) {
   } catch (e) {
     if (e.status !== 1) throw e // Status 1 heißt „verschieden“, alles andere ist ein echter Fehler
     return leseHunks(e.stdout.toString())
+  } finally {
+    rmSync(ordner, { recursive: true, force: true })
   }
 }
 
@@ -219,14 +222,7 @@ export function bezugAusGit(anfragen, wurzel = process.cwd()) {
       return null
     }
     const neu = ohneCr(quelle)
-    if (!hunks.has(stelle)) {
-      const ordner = mkdtempSync(join(tmpdir(), 'anker-bezug-'))
-      try {
-        hunks.set(stelle, hunksZwischen(ordner, alt, neu))
-      } finally {
-        rmSync(ordner, { recursive: true, force: true })
-      }
-    }
+    if (!hunks.has(stelle)) hunks.set(stelle, hunksZwischen(alt, neu))
     return zielZeile(alt, neu, hunks.get(stelle), a)
   }
   return Object.assign(bezug, { ohne })

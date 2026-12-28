@@ -26,6 +26,7 @@ import { verarbeiteStapel } from './pruefung-stapel.ts'
 import { speichereRohfolgen } from './pruefung-rohfolgen-speichern.ts'
 import { istMeldung, mitTagesdeckel, type Zeilen } from './tagesdeckel.ts'
 import { exporteVerwerfen } from './export-speicher.ts'
+import { abzugOderNull } from './netflix-abzug.ts'
 import { loescheOffene } from './pruefung-ersetzen.ts'
 import { fuegePruefungEin } from './pruefung-einfuegen.ts'
 import { rohfolgeFuerMeldung, rohfolgeFuerZeile } from './pruefung-rohfolge-spalte.ts'
@@ -50,7 +51,7 @@ export async function speicherePruefung(kontext: Kontext) {
   try {
     const beiZeilen = (z: Zeilen) => void (geschrieben.zeilen = z.geschrieben)
     return await mitTagesdeckel({ ...kontext, beiZeilen }, async (k) => {
-      const folgen = typeof daten.url === 'string' ? [folgeVon(daten)] : []
+      const folgen = typeof daten.url === 'string' && daten.abzug === undefined ? [folgeVon(daten)] : []
       return await speichereDaten({ ...k, offene: await ladeOffeneHashes(k.env, folgen) }, daten)
     })
   } finally {
@@ -81,6 +82,9 @@ async function speichereAuftrag(kontext: Kontext, daten: Record<string, unknown>
 
 /** Eine geparste Meldung — oder ein Auftrag der Pipeline (abhaken, wieder öffnen) — speichern. */
 export async function speichereDaten({ request, antwort, token, env, ctx, offene, ohneTitelzeile }: Kontext, daten: Record<string, unknown>) {
+  /* Der Abzug eines Netflix-Titels: eigener Weg, auch ohne Staffel (netflix-abzug.ts). */
+  const abzug = await abzugOderNull({ env, ctx, antwort }, daten)
+  if (abzug) return abzug
   const titelzeile = ohneTitelzeile ? null : await titelzeileOderNull({ env, ctx, antwort }, daten)
   if (titelzeile) return titelzeile
   /*

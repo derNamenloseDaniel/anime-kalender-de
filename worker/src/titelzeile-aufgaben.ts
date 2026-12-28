@@ -6,6 +6,7 @@
  * über die Versionsprüfung (`titelzeile-zeile.ts`); das Abhaken schreibt gesammelt im Stapel (`aendereFolgen`).
  */
 import { type Env } from './env.ts'
+import { abzugSchluessel } from './netflix-abzug-schluessel.ts'
 import { AM, ausId, FASSUNG, lies, MELDUNG_UEBERNOMMEN, NUMMER, ROHFOLGE_UEBERNOMMEN, STAFFEL, TITEL_ID_AB, type Eintrag, type TitelDaten } from './titelzeile-format.ts'
 import { adressen, aendereGebuendelt, JE_STAPEL, type Gelesen } from './titelzeile-buendel.ts'
 import { aendereTitelzeile, aktualisierung } from './titelzeile-zeile.ts'
@@ -109,8 +110,8 @@ export async function loescheTitelFolgen(env: Env, wahl: { ids: number[] } | { u
   return { entfernt, urls }
 }
 
-/** Die Titelzeile einer Adresse ganz entfernen (`DELETE /pruefung` mit `url`). */
+/** Die Titelzeile einer Adresse ganz entfernen (`DELETE /pruefung` mit `url`), bei Netflix samt ihrem Abzug. */
 export async function loescheTitelzeile(env: Env, url: string): Promise<number> {
-  const r = await env.DB.prepare('DELETE FROM titel_zeile WHERE url = ?1').bind(url).run()
+  const r = await env.DB.prepare('DELETE FROM titel_zeile WHERE url IN (?1, ?2)').bind(url, abzugSchluessel(url) ?? url).run()
   return Number(r.meta?.changes ?? 0)
 }

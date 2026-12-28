@@ -5,7 +5,7 @@
  * Dazu Bände, die eine Reihe über ihre Teile durchzählt („Sakamoto Days: Teil 2 – Vol. 3", `teilKette`).
  */
 import type { Title } from '../../shared/types.ts'
-import { anzeigeName, zaehlgruppeVon } from '../../shared/titles.ts'
+import { grundName, zaehlgruppeVon } from '../../shared/titles.ts'
 import { staffelStandVon } from '../../shared/staffel-zaehlung.ts'
 import { einzigeStaffelDerLinie, remakeVonDerReihe } from '../bau/remake-von.ts'
 import { unterreihenBeginne } from '../bau/unterreihe.ts'
@@ -56,7 +56,7 @@ export function staffelNummer(t: Title, reihen: Map<number, Title[]>, remakeQuel
   const lauf = staffelnDesFranchise(gruppe, t.franchiseId).filter((x) => !x.eigenesWerk)
   const stelle = lauf.findIndex((x) => x.id === t.id) + 1
   if (!stelle) return undefined
-  const teile = lauf.map((x) => ({ id: x.id, name: anzeigeName(x), format: x.format, episodes: x.episodes, jpYear: x.jpYear, jpStart: x.jpStart, beiwerk: x.beiwerk }))
+  const teile = lauf.map((x) => ({ id: x.id, name: grundName(x), format: x.format, episodes: x.episodes, jpYear: x.jpYear, jpStart: x.jpStart, beiwerk: x.beiwerk }))
   const stand = staffelStandVon(teile, t.id)
   if (!stand) return einzigeStaffelDerLinie(reihen.get(t.franchiseId) ?? [], remakeVon, t.id, beginne) ? 1 : undefined
   return stand.teil === undefined && stand.staffel === stelle ? stelle : undefined

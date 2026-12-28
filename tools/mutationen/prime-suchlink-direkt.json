@@ -441,12 +441,12 @@
     ]
   },
   {
-    "name": "pipeline/bau/13-3-termin-suchen.ts:21 Parameter am Aufrufort entfernt anzeigeName (1. von 1)",
+    "name": "pipeline/bau/13-3-termin-suchen.ts:21 Parameter am Aufrufort entfernt grundName (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/bau/13-3-termin-suchen.ts",
-        "suche": "anzeigeName(titel)",
-        "ersetze": "anzeigeName()",
+        "suche": "grundName(titel)",
+        "ersetze": "grundName()",
         "zeile": 21
       }
     ],

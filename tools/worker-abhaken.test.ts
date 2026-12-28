@@ -13,7 +13,8 @@
  */
 import { DatabaseSync } from 'node:sqlite'
 import { handlePruefung } from '../worker/src/pruefung.ts'
-import { PRUEFUNG_ID_AB } from '../worker/src/rohfolgen-seiten.ts'
+import { abhakAnweisungen } from '../worker/src/rohfolgen-abhaken.ts'
+import { offeneRohfolgen, PRUEFUNG_ID_AB } from '../worker/src/rohfolgen-seiten.ts'
 import { eintragsId, type Eintrag } from '../worker/src/titelzeile-format.ts'
 import { loescheTitelFolgen } from '../worker/src/titelzeile-aufgaben.ts'
 import { lies, loesche, neueDatenbank, post, zahl } from './worker-titelzeile-hilfe.ts'
@@ -287,6 +288,31 @@ console.log('Wiederöffnen und Löschen in Disney+-Größe: 215 Titel, unter den
   const { urls, entfernt } = await loescheTitelFolgen(d.env, { ids: d.ids })
   const erwartet = Array.from({ length: DISNEY - 1 }, (_, i) => `https://www.disneyplus.com/series/${i + 1}`).sort()
   pruefe(entfernt === GELOESCHT && JSON.stringify([...urls].sort()) === JSON.stringify(erwartet), `die Adressen der geänderten Titelzeilen (${urls.length}), ohne den unveränderten`)
+}
+
+/* 28.12.2026: Der Abruf der offenen Rohfolgen durchsuchte bei jedem Bau ganz `pruefung` (23.947 Zeilen), das Abhaken las je 50 Ids alle offenen Meldungen (12.562). */
+console.log('Lesepläne: offene Rohfolgen über den Teilindex, Abhaken über die Kennung')
+{
+  const db = neueDatenbank()
+  const sqls: string[] = []
+  const env = {
+    DB: {
+      prepare: (sql: string) => {
+        const a = { sql, bind: () => a, all: async () => (sqls.push(sql), { results: [] }) }
+        return a
+      },
+    },
+  } as never
+  const plan = (sql: string) => (db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all() as { detail: string }[]).map((z) => z.detail)
+  await offeneRohfolgen(env, 0)
+  const ausMeldung = sqls.find((q) => /FROM pruefung\s+WHERE/.test(q)) ?? ''
+  const p1 = plan(ausMeldung)
+  pruefe(p1.some((d) => d.includes('USING INDEX pruefung_roh_offen')) && !p1.some((d) => /TEMP B-TREE FOR ORDER BY/.test(d)), `offene Rohfolgen aus \`pruefung\`: ${p1.join(' · ')}`)
+  for (const [tabelle, spalte] of [['pruefung', 'uebernommen'], ['pruefung', 'roh_uebernommen'], ['prime_folge', 'uebernommen']] as const) {
+    const [a] = abhakAnweisungen(env, tabelle, spalte, [1, 2, 3]) as unknown as { sql: string }[]
+    const p = plan(a!.sql)
+    pruefe(p.length === 1 && p[0]!.includes('USING INTEGER PRIMARY KEY (rowid=?)'), `${tabelle}.${spalte} abhaken: ${p.join(' · ')}`)
+  }
 }
 
 if (fehler) {

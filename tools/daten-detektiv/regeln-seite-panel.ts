@@ -8,7 +8,7 @@ import { istKommend, variantenVon } from '../../web/src/components/detail/disc-v
 import { folgenAuskunft } from '../../web/src/components/detail/folgen-angabe.ts'
 import { kanalQuelle } from '../../web/src/components/detail/prime-kanal.ts'
 import { translate } from '../../web/src/lib/i18n.tsx'
-import { anzeigeName } from '../../shared/titles.ts'
+import { grundName } from '../../shared/titles.ts'
 import { anbieterName, type Release, type StreamLink, type Title } from '../../shared/types.ts'
 import { titelName } from './laden.ts'
 import { regel, type Regel, type Treffer } from './regel.ts'
@@ -28,7 +28,7 @@ export function discZeileGegenKalender(b: Bestand): Regel {
   for (const t of b.titles) {
     const discs = s.releasesVon(t.id).filter((r) => r.releaseType === 'disc')
     if (!discs.some((r) => istKommend(r.schedule.firstEpisodeDate, s.heute))) continue
-    for (const v of variantenVon(discAusgabenVon(b.discAusgaben?.[t.id] ?? [], discs, t), anzeigeName(t))) {
+    for (const v of variantenVon(discAusgabenVon(b.discAusgaben?.[t.id] ?? [], discs, t), grundName(t))) {
       const kalender = v.release?.schedule.firstEpisodeDate
       if (!kalender || !istKommend(kalender, s.heute)) continue
       geprueft++

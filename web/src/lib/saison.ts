@@ -14,6 +14,7 @@ export interface SaisonKatalogTitel {
   titleRomaji?: string
   titleEn?: string
   titleDe?: string
+  namensZusatz?: string
   coverImage?: string
   episodes?: number
   /** Japan-Start so genau wie bekannt (`JJJJ-MM-TT`, `JJJJ-MM`, `JJJJ`); fehlt, wenn AniList keinen nennt. */

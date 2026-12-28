@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { anzeigeName } from '@shared/titles.ts'
 import { loadAllTitles, loadOhneSynchro, type Dataset } from '../lib/data.ts'
 
 /**
@@ -13,12 +14,12 @@ export function useUebernommeneNamen(uebernommen: number[], data: Dataset): Map<
   useEffect(() => {
     if (!uebernommen.length) return
     let alive = true
-    const sammeln = (quelle: { id: number; titleDe?: string; titleEn?: string; titleRomaji?: string }[]) => {
+    const sammeln = (quelle: Parameters<typeof anzeigeName>[0][]) => {
       if (!alive) return
       setNamen((bisher) => {
         const neu = new Map(bisher)
         for (const t of quelle) {
-          if (uebernommen.includes(t.id)) neu.set(t.id, t.titleDe ?? t.titleEn ?? t.titleRomaji ?? `#${t.id}`)
+          if (uebernommen.includes(t.id)) neu.set(t.id, anzeigeName(t))
         }
         return neu
       })

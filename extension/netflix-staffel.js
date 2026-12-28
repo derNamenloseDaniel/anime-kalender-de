@@ -9,13 +9,22 @@
   **Die Beschriftung zählt nicht** (Daniel, 16.10.2026, Unicorn Academy: „Kapitel 1" statt „Staffel 1"): Die
   Nummer ist die Zahl nach dem ersten Wort des Eintrags, nachdem „(M Folgen)" abgezogen ist. Ob „Staffel",
   „Kapitel", „Teil", „Volume" oder „Season" davorsteht, ist gleich. Benannte Staffeln („Golden Wind") haben keine.
+
+  **Steht der Serienname davor** (28.12.2026, 80227705: „Pettersson und Findus, Staffel 1  (13 Folgen)"), zählt die Zahl
+  nach „Staffel" oder „Season" hinter Komma, Doppelpunkt oder freistehendem Strich, nie eine Zahl im Namen („Mob Psycho 100").
 */
 
 const FOLGEN_ZAHL = /(?<!\d)(\d+)\s*(?:Folgen|Folge|Episoden|Episode|Episodes)\b/i
+const BEGINNT_MIT_STAFFEL = /^\s*(?:Staffel|Season)\s*\d/i
+const NACH_DEM_NAMEN = /(?:[,:]|\s[-–—])\s*(?:Staffel|Season)\s+(\d{1,3})(?!\d)/gi
 
-/** Die Nummer eines Staffeleintrags, gleich wie er heißt; `null` ohne Zahl („Golden Wind"). */
+/** Die Nummer eines Staffeleintrags, gleich wie er heißt; `null` ohne Zahl („Golden Wind") und bei zwei verschiedenen hinter dem Namen. */
 globalThis.akNetflixStaffelNr = (roh) => {
   const ohneZahl = String(roh ?? '').replace(FOLGEN_ZAHL, ' ')
+  if (!BEGINNT_MIT_STAFFEL.test(ohneZahl)) {
+    const hinten = new Set([...ohneZahl.matchAll(NACH_DEM_NAMEN)].map((m) => Number(m[1])))
+    if (hinten.size) return hinten.size === 1 ? [...hinten][0] : null
+  }
   const nr = /^\s*(?:\p{L}+\.?\s*)?(\d{1,3})(?!\d)/u.exec(ohneZahl)
   return nr ? Number(nr[1]) : null
 }

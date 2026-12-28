@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { buildIcs } from '../../shared/ics.ts'
-import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
+import { anbieterName, PLATFORMS, type PlatformId } from '../../shared/types.ts'
 
 export function feedPlattformen(angeboten: readonly PlatformId[]): PlatformId[] {
   const bekannt = (Object.keys(PLATFORMS) as PlatformId[]).filter((p) => p !== 'unbekannt')
@@ -15,7 +15,7 @@ export function feedPlattformen(angeboten: readonly PlatformId[]): PlatformId[] 
 }
 
 export const plattformFeed = (platform: PlatformId): string => `platform-${platform}.ics`
-export const plattformKalender = (platform: PlatformId): string => `Anime-Kalender DE – ${platform}`
+export const plattformKalender = (platform: PlatformId): string => `Anime-Kalender DE – ${anbieterName(platform)}`
 
 /**
  * Seitenbau: Die ausgelieferten Daten können älter sein als die Regel oben. Was in `<datenOrdner>/feeds/` fehlt, entsteht als

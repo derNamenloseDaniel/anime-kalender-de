@@ -131,6 +131,9 @@ const RON = [block('Meisterdetektiv Ron Kamonohashi', 13, '2024-02-14T04:00:00Z'
 const RON_2 = ['Ron Kamonohashi’s Forbidden Deductions Season 2', 'Meisterdetektiv Ron Kamonohashi Season 2']
 pruefe(wahl(RON, { nummern: [2], namen: RON_2, folgen: 13, geteilt: false }) === '-|mehrere Blöcke, keiner eindeutig', 'Ron Kamonohashi 2: nie der Block der Vorstaffel')
 pruefe(wahl(RON, { nummern: [1], namen: ['Meisterdetektiv Ron Kamonohashi'], folgen: 13, geteilt: false }) === 'Meisterdetektiv Ron Kamonohashi|name', 'Ron Kamonohashi 1 bekommt seinen Block')
+// Als Staffel 1 gezählt greift die Vorstaffel-Sperre nicht: Dann hält allein der Namensschluss den Block am Namensanfang fern.
+const ANFANG = [block('Serie Eins', 2, '2024-02-14T04:00:00Z'), block('Andere Folgen', 5, '2024-10-28T09:00:00Z')]
+pruefe(wahl(ANFANG, { nummern: [1], namen: ['Serie Eins Nachspiel'], folgen: 2, geteilt: true }) === `-|${MEHRERE}`, 'Blockname am Namensanfang mit gleicher Folgenzahl zählt nicht')
 
 // Ein Block, der eine andere Staffel nennt, kommt nie in Frage (Black Clover Staffel 2 gegen „Season 1 Part 4“; MHA Vigilantes).
 pruefe(wahl([block('Season 1 Part 4', 16, '2024-08-14T15:00:00Z')], { nummern: [2], namen: ['Black Clover – Staffel 2'], geteilt: false }) === '-|alle Blöcke tragen eine andere Staffelnummer', 'Season 1 Part 4 gehört nicht zu Staffel 2')

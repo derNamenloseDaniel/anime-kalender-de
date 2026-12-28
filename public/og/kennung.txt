@@ -196,6 +196,7 @@ as-a-reincarnated-aristocrat-s2-vol1 dee40b98cb
 as-a-reincarnated-aristocrat-s2-vol2 6d7cb414b2
 atelier-of-witch-hat-crunchyroll-de-2026-04-06 7e7cf1509e
 attack-on-titan-final-season-steelbook e10230742d
+attack-on-titan-the-last-attack-bluray 9aec5ad2d9
 auto-10012621-tv-super-rtl 2ea340da33
 auto-10012621-tv-toggo-plus 2ea340da33
 auto-10016008-tv-super-rtl ea7b15f09a
@@ -230,6 +231,7 @@ auto-1313-disc a0a9dee10f
 auto-13161-primevideo 92df14905d
 auto-132405-disc 16aaa0c148
 auto-133845-primevideo e944bb0f36
+auto-133898-joyn ade6f84c0a
 auto-134-primevideo d80ce4f5f1
 auto-139630-tv-prosieben-maxx 8ce60d329a
 auto-141391-netflix 3a5d45bab2
@@ -237,6 +239,7 @@ auto-14175-primevideo 152810d752
 auto-142770-disc c3508c7bd6
 auto-142770-disneyplus 43d0284ab6
 auto-143103-kino 2812d1e911
+auto-143598-primevideo 94162bba10
 auto-14713-primevideo e086f807b7
 auto-148969-disc 53fa530843
 auto-15-tv-prosieben-maxx a905974750
@@ -252,7 +255,6 @@ auto-158871-tv-super-rtl a1f8e39f92
 auto-158871-tv-toggo-plus a1f8e39f92
 auto-158927-disc 91d069ceee
 auto-161964-tv-prosieben-maxx ba6ff317ad
-auto-1638-primevideo 949f2b8240
 auto-164-disc 462705ef6b
 auto-164-tv-prosieben-maxx 2302c4ad41
 auto-16498-primevideo 9c0d32090f
@@ -350,6 +352,7 @@ auto-8964-tv-disney-channel 1a66122cf4
 auto-9041-disc 5ee064731e
 auto-9181-primevideo 658c520eaf
 auto-97682-primevideo 8b29e34269
+auto-97981-joyn 1ad0e8b39b
 auto-98659-disneyplus 7e701f48e6
 auto-99263-disneyplus 527972b216
 auto-a2y-100181-tv-prosieben-maxx 5047d5cc5a
@@ -365,8 +368,8 @@ auto-a2y-12477-tv-prosieben-maxx 3a332d71c9
 auto-a2y-128715-disc-2027-02-19 34c8486626
 auto-a2y-128893-disc-2027-03-05 8654ec9637
 auto-a2y-133845-aniverse 4114579a3d
-auto-a2y-133898-joyn ade6f84c0a
 auto-a2y-151801-disc-2027-02-05 9ee4dfa625
+auto-a2y-1638-aniverse 949f2b8240
 auto-a2y-164-tv-prosieben-maxx 737e1368f8
 auto-a2y-170695-primevideo 296dcbb2d4
 auto-a2y-1735-disneyplus-folge-284-348 d3e65c1a95
@@ -578,7 +581,7 @@ dragon-ball-z-filmbox-2-angriff-der-cyborgs bd68e1bdcd
 dragon-ball-z-filmbox-2-coolers-rueckkehr f6e77bb409
 dragon-ball-z-filmbox-2-der-legendaere-super-saiyajin f3d064add7
 dragon-ball-z-filmbox-2-rache-fuer-freezer bc83955ab4
-dragon-ball-z-movies-box-3 ec337113b0
+dragon-ball-z-movies-box-3 4b928117c7
 dragon-maid-lonely-dragon-movie-disc a3bd1d7a40
 dragon-maid-s1-steelbook 9069bf501a
 ein-fremder-am-strand-crunchyroll-de-2022-08-12 44e8f0ee74
@@ -719,6 +722,7 @@ kino-film-656618 b36d4ab908
 kino-film-748865 e0d0b8b81f
 kino-film-911916 ab6bb9e443
 kino-film-9385 7f7023f77f
+kino-film-947474 ab0772b527
 kino-film-947493 01e8f1015b
 kino-film-9929 f7e27ee661
 kishibe-rohan-netflix-2021 7932e4a071
@@ -743,8 +747,8 @@ log-horizon-s3-box 5424191c2e
 log-horizon-season-2-crunchyroll-de-2025-01-28 ba4429b47d
 loner-life-vol2 e4ebca9093
 lord-of-mysteries-crunchyroll-de-2025-08-01 63d5cda6d7
-lord-of-mysteries-crunchyroll-de-2026-09-10 b0ba88a55f
 lord-of-mysteries-s1-komplettbox 1714ca1f1a
+lord-of-mysteries-specials-crunchyroll-de-2026-09-10 fe8a443cee
 love-chunibyo-other-delusions-heart-throb-crunchyroll-de-2020-11-24 71727b199d
 love-chunibyo-other-delusions-heart-throb-offenbarung-des-wahren-auge-2020-11-24 6397b4ba2d
 love-hina-komplett-bundle 738552d652
@@ -907,6 +911,7 @@ nina-the-starry-bride-crunchyroll-de-2024-10-07 6d5610430c
 no-guns-life-crunchyroll-de-2021-10-21 3010500ff3
 noblesse-crunchyroll-de-2020-11-18 5efe4adfe5
 nukitashi-vol1 5e45d4f0a3
+nukitashi-vol2 a251f1a03b
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
@@ -935,7 +940,8 @@ plastic-memories-crunchyroll-de-2022-06-01 dacce92a7f
 platinum-end-crunchyroll-de-2021-11-18 9a0c95a482
 play-it-cool-guys-crunchyroll-de-2022-12-19 18a9fd810d
 please-put-them-on-takamine-vol1 fe1616ed8d
-please-put-them-on-takamine-vol2 dcbde76579
+please-put-them-on-takamine-vol2 ca3c92ca76
+please-put-them-on-takamine-vol3 94c480d50f
 pokemon-diamant-und-perl-staffel-10-13-dvd 0da6602acb
 pokemon-die-anfaenge-staffel-1-2-dvd 9539228e4b
 pokemon-die-macht-in-uns-rtlplus 6c99bb3a44
@@ -1052,6 +1058,7 @@ stimme-des-herzens-prosieben-fun-2026-12 e0e35e4fb6
 stimme-des-herzens-prosieben-maxx-2026-12-31 1f5c915891
 strike-witches-s2-vol1 49dace07c3
 strike-witches-s2-vol2 6b3944dcff
+strike-witches-s2-vol3 1268fa613a
 summer-wars-ultimate-edition 6bb9effcd0
 suzume-crunchyroll-de-2023-11-17 c5940a2432
 sweet-reincarnation-crunchyroll-de-2023-07-24 35e0031347
@@ -1143,7 +1150,7 @@ vinland-saga-s2-bundle b8eb9d0b30
 vinland-saga-staffel-2-crunchyroll-de-2023-01-30 c97efbf20b
 viral-hit-crunchyroll-de-2024-05-01 c9043fcfc1
 virgin-road-vol1 b252805e87
-virgin-road-vol2 d992b4d199
+virgin-road-vol2 63592b60ff
 virgin-road-vol3 2b78e822ec
 voltron-verteidiger-des-universums-collection-1-dvd-2008-03-31 881d6fd29b
 voltron-verteidiger-des-universums-collection-2-dvd-2008-08-25 83d02e89f3
@@ -1152,6 +1159,7 @@ voltron-verteidiger-des-universums-collection-4-dvd-2009-01-26 fb40a29fe9
 voltron-verteidiger-des-universums-collection-5-dvd-2010-05-28 0d861d66a4
 voltron-verteidiger-des-universums-collection-6-dvd-2011-04-29 023b41adb1
 vom-landei-zum-schwertheiligen-2 1a6aa4cf64
+when-will-ayumu-komplettbox-dvd c8c34daf7e
 wie-der-wind-sich-hebt-prosieben-fun-2026-12 09f9947bf0
 wind-breaker-crunchyroll-de-2024-04-26 a90a90e2f4
 wind-breaker-s2-vol1 6374960c6f

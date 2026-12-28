@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-12-28T02:35:58.494Z",
+ "erzeugtAm": "2026-12-28T04:51:10.823Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1143,
-   "gesamt": 1329,
+   "gemeldet": 1147,
+   "gesamt": 1333,
    "offen": 186,
    "ohneSeite": 2,
    "suchAdressen": [
@@ -496,6 +496,11 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/B0CH8S3X8J",
+     "titel": "One Punch Man 2 (One-Punch Man Season 2)",
+     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
      "url": "https://www.amazon.de/gp/video/detail/B0CKM5PMH9",
      "titel": "Psycho-Pass 3",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
@@ -805,11 +810,6 @@
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CK5BJZGT",
-     "titel": "Lupin III: Der Höllentrip (Lupin the 3rd: Voyage to Danger)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2e28754a-16b5-4a65-855e-5ab0d31e5ecb",
@@ -2361,8 +2361,8 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 350,
-   "gesamt": 367,
+   "gemeldet": 351,
+   "gesamt": 368,
    "offen": 17,
    "ohneSeite": 15,
    "ziel": "https://www.disneyplus.com/browse/entity-b4164759-c6f0-4a75-a66b-ea37ab71ab6a",
@@ -2443,7 +2443,6 @@
     "6g48QKlgQdWK": 51,
     "870b9187-690d-4a9e-8704-b48564b31322": 49,
     "ef04e263-4751-486c-9001-616f2adf09ba": 59,
-    "d00ee2ba-ca47-49d8-a543-d88c44c15bbb": 12,
     "ceb1fd76-acbe-4269-a1f3-532614807772": 131,
     "484054dc-6486-477a-a31a-87163fbbb65a": 51,
     "1b84d641-1bb3-422d-be4c-8e24c7b547cc": 25,
@@ -2487,7 +2486,7 @@
    ],
    "naechster": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 10
+   "ungeklaert": 11
   }
  ]
 }

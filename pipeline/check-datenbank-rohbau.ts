@@ -80,14 +80,14 @@ delete (globalThis as { window?: unknown }).window
 
 console.log('\nSeite: Bündel und Platz')
 const SEITE = '<html><head><script type="module" crossorigin src="/assets/index-A$&.js"></script></head><body><div id="ak-ladeschirm"></div><div id="root"></div></body></html>'
-const seite = mitRohbau(SEITE, '<i>$1 roh</i>', HEUTE)
+const seite = mitRohbau(SEITE, '<i>$1 roh</i>', { tag: HEUTE })
 pruefe('das Bündel lädt vor, startet aber nicht von selbst', seite.includes('<link rel="modulepreload" crossorigin href="/assets/index-A$&.js">') && !seite.includes('<script type="module"'))
 pruefe('der Rohbau steht für Vorlesende stumm vor der App, sein Skript dazwischen', /<div id="ak-rohbau" aria-hidden="true"><i>\$1 roh<\/i><\/div>\s*<script>[^]*<\/script>\s*<div id="root"><\/div>/.test(seite))
 pruefe('unsichtbar, bis das Skript ihn zeigt', seite.includes('#ak-rohbau{display:none;'))
 pruefe('das Skript bekommt Bündel und Tag', seite.includes(`("/assets/index-A$&.js", "${HEUTE}")</script>`))
-pruefe('ohne Karten bleibt die Seite, wie sie war', mitRohbau(SEITE, '', HEUTE) === SEITE)
-pruefe('ohne Bündel bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('<script type="module"', '<script'), 'x', HEUTE)))
-pruefe('ohne Platz für die App bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('id="root"', 'id="wurzel"'), 'x', HEUTE)))
+pruefe('ohne Karten bleibt die Seite, wie sie war', mitRohbau(SEITE, '', { tag: HEUTE }) === SEITE)
+pruefe('ohne Bündel bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('<script type="module"', '<script'), 'x', { tag: HEUTE })))
+pruefe('ohne Platz für die App bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('id="root"', 'id="wurzel"'), 'x', { tag: HEUTE })))
 
 const dist = mkdtempSync(join(tmpdir(), 'datenbank-rohbau-'))
 try {

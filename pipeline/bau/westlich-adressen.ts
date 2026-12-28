@@ -15,9 +15,8 @@ export type AngebotMitAdresse = { anbieter?: string; art?: string; url?: string 
 
 /** Die Adresse des Anbieters unter den Angeboten eines Titels, Abonnement vor Kauf; `undefined`, wenn keines eine nennt. */
 export function adresseBeim(platform: PlatformId, angebote: AngebotMitAdresse[]): string | undefined {
-  return [...angebote]
-    .sort((a, b) => Number(b.art === 'FLATRATE') - Number(a.art === 'FLATRATE'))
-    .find((a) => a.url && anbieterSelbst(a.anbieter ?? '') === platform && adressePasst(a.url, platform))?.url
+  const passt = (a: AngebotMitAdresse): boolean => Boolean(a.url) && anbieterSelbst(a.anbieter ?? '') === platform && adressePasst(a.url!, platform)
+  return (angebote.find((a) => a.art === 'FLATRATE' && passt(a)) ?? angebote.find(passt))?.url
 }
 
 /** Trägt den Wegen ohne Adresse die des Anbieters nach und gibt ihre Zahl zurück. */

@@ -93,7 +93,7 @@ function cartoons(): void {
   schreibe(['data', 'justwatch-audio.json'], Object.fromEntries([
     ...LAGEN.map((l, i) => [String(-(900_001 + i)), { geprueftAm: HEUTE, angebote: l.jw.map((a) => ({ ...a, audio: [] })) }]),
     [String(-BIENE), { geprueftAm: HEUTE, angebote: [{ anbieter: 'Die Biene Maja & Friends', art: 'FLATRATE', url: gti(4), audio: [] }, { anbieter: 'Sky Go', art: 'FLATRATE', url: 'https://shop.example/sky', audio: [] }, { anbieter: 'Amazon Video', art: 'BUY', url: gti(5), audio: [] }] }],
-    [String(-RTL_JE_STAFFEL), { geprueftAm: HEUTE, jwId: 'ts900092', angebote: [{ ...kanalRtl, ...ton }, echtRtl], staffeln: [staffel(1, [{ ...kanalRtl, ...ton }]), staffel(2, [{ anbieter: 'Netflix', art: 'FLATRATE', url: 'https://www.netflix.com/title/1', ...ton }])] }],
+    [String(-RTL_JE_STAFFEL), { geprueftAm: HEUTE, jwId: 'ts900092', angebote: [{ ...kanalRtl, ...ton }, echtRtl, { anbieter: 'WOW', art: 'FLATRATE', url: 'https://www.wowtv.de/erfunden', audio: [] }], staffeln: [staffel(1, [{ ...kanalRtl, ...ton }]), staffel(2, [{ anbieter: 'Netflix', art: 'FLATRATE', url: 'https://www.netflix.com/title/1', ...ton }])] }],
     [String(-JE_STAFFEL), { geprueftAm: HEUTE, jwId: 'ts900091', angebote: [{ ...kanalRtl, ...ton }], staffeln: [staffel(1, [{ ...kanalRtl, ...ton }]), staffel(2, [{ anbieter: 'Netflix', art: 'FLATRATE', url: 'https://www.netflix.com/title/1', ...ton }])] }],
   ]))
   const zeilen: string[] = []

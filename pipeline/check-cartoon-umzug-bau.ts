@@ -124,6 +124,11 @@ try {
   schreibe('public/data/titles.json', [staffel(900100, 'Zz Insel Probe')])
   still()
   const ausRohem = lies<{ streams: Record<string, string>[] }[]>('public/data/titles.json')[0]!.streams.map((s) => [s.platform, s.kanal, s.url].join(' '))
+  schreibe('data/justwatch-audio.json', {})
+  schreibe('public/data/titles.json', [staffel(900100, 'Zz Insel Probe')])
+  still()
+  const nurTmdb = lies<{ streams: Record<string, string>[] }[]>('public/data/titles.json')[0]!.streams.map((s) => [s.platform, s.kanal, s.url].join(' '))
+  pruefe('… und ohne JustWatch reicht der Name laut TMDB', nurTmdb.join() === 'primevideo RTL+ Max ', nurTmdb)
   pruefe('Cartoon nur noch im rohen Stand: sein Kanal heißt auch dann nicht RTL+ und trägt die Adresse aus JustWatch', ausRohem.join() === `primevideo RTL+ Max ${kanal.url}`, ausRohem)
 
   /* Der Anime ist zurückgestellt: Der Cartoon kommt nicht wieder hervor, der Umzug bleibt. */

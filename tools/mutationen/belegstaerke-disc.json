@@ -1,0 +1,10 @@
+[
+  {"name":"Disc-Ton: hebt nicht","datei":"pipeline/lib/belegstaerke.ts","suche":" || s.disc?.has(t.id) ? 'normal'","ersetze":" ? 'normal'","tests":["npx tsx pipeline/check-belegstaerke-disc.ts"]},
+  {"name":"Disc-Ton: Signal wird nicht geladen","datei":"pipeline/lib/belegstaerke.ts","suche":"disc: discTonTitel(releases, heute),","ersetze":"","tests":["npx tsx pipeline/check-belegstaerke-disc.ts"]},
+  {"name":"Disc-Ton: jede Notiz mit Tonspur","datei":"pipeline/lib/belegstaerke.ts","suche":"/^Deutsche Tonspur(?: \\([^)]*\\))?[;,.]/","ersetze":"/Deutsche Tonspur/i","tests":["npx tsx pipeline/check-belegstaerke-disc.ts"]},
+  {"name":"Disc-Ton: ohne Klammer zum Format","datei":"pipeline/lib/belegstaerke.ts","suche":"(?: \\([^)]*\\))?[;,.]/","ersetze":"[;,.]/","tests":["npx tsx pipeline/check-belegstaerke-disc.ts"]},
+  {"name":"Disc-Ton: auch andere Terminarten","datei":"pipeline/lib/belegstaerke.ts","suche":"e.releaseType === 'disc' && ","ersetze":"","tests":["npx tsx pipeline/check-belegstaerke-disc.ts"]},
+  {"name":"Disc-Ton: Tag heute zählt","datei":"pipeline/lib/belegstaerke.ts","suche":"d !== undefined && d < heute","ersetze":"d !== undefined && d <= heute","tests":["npx tsx pipeline/check-belegstaerke-disc.ts"]},
+  {"name":"Disc-Ton: Tag egal","datei":"pipeline/lib/belegstaerke.ts","suche":"mitTon.has(r.slug) && vorbei(r)","ersetze":"mitTon.has(r.slug)","tests":["npx tsx pipeline/check-belegstaerke-disc.ts"]},
+  {"name":"Disc-Ton: Zweitkandidat ignoriert","datei":"pipeline/lib/belegstaerke.ts","suche":", ...(r.disputedDates ?? []).map((d) => d.date)","ersetze":"","tests":["npx tsx pipeline/check-belegstaerke-disc.ts"]}
+]

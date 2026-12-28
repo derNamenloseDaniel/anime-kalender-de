@@ -1894,6 +1894,11 @@
       "am": "2026-11-17",
       "vorschlaege": 0
     },
+    "1072474": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Vorbestellung, keine Preisaktion"
+    },
     "1072493": {
       "am": "2026-11-18",
       "vorschlaege": 5
@@ -2470,6 +2475,11 @@
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1076947": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Figur, kein Anime-Release"
+    },
     "1076950": {
       "am": "2026-11-27",
       "vorschlaege": 0
@@ -2687,6 +2697,11 @@
       "am": "2026-12-25",
       "vorschlaege": 0,
       "grund": "Merchandise ohne Preisaktion, nur Japan-Versand"
+    },
+    "1078859": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "grund": "nur Figur-Ankündigung, kein neuer Termin"
     },
     "1078891": {
       "am": "2026-12-18",
@@ -3225,6 +3240,11 @@
       "am": "2026-12-28",
       "vorschlaege": 0,
       "grund": "Merchandise-Release, keine Preisaktion"
+    },
+    "1082247": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "grund": "Merchandise, Pause ohne Datum und Plattform"
     },
     "1082261": {
       "am": "2026-12-08",
@@ -3830,6 +3850,10 @@
     "1085903": {
       "am": "2026-12-16",
       "vorschlaege": 6
+    },
+    "1085922": {
+      "am": "2026-12-28",
+      "vorschlaege": 1
     },
     "1085945": {
       "am": "2026-12-24",
@@ -4672,6 +4696,21 @@
     "1089860": {
       "am": "2026-12-28",
       "vorschlaege": 8
+    },
+    "1089880": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Termin, kein Deutschland-Bezug"
+    },
+    "1089882": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1089932": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Termin, Simulcast unklar"
     }
   },
   "vorschlaege": [
@@ -34127,6 +34166,30 @@
       "quelle": "https://www.anime2you.de/news/1083957/godzilla-miniatur-aus-gold/",
       "veroeffentlicht": "2026-12-26",
       "gelesenAm": "2026-12-28"
+    },
+    {
+      "titel": "My Status as an Assassin Obviously Exceeds the Hero’s",
+      "zitat": "»My Status as an Assassin Obviously Exceeds the Hero’s« erscheint voraussichtlich am 5. März 2027 in einer Blu-ray-Komplettbox, die alle zwölf Episoden mit deutscher und japanischer Sprachausgabe beinhaltet.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085922",
+      "artikel": "»My Status as an Assassin« erscheint als Blu-ray-Komplettbox + Design",
+      "quelle": "https://www.anime2you.de/news/1085922/my-status-as-an-assassin-blu-ray-komplettbox/",
+      "veroeffentlicht": "2026-12-28",
+      "gelesenAm": "2026-12-28",
+      "kauf": "https://www.amazon.de/dp/B0HW7XYPX6"
     }
   ]
 }

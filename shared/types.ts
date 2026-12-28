@@ -127,13 +127,12 @@ export interface Schedule {
    * „Vom Landei zum Schwertheiligen II": Beobachtet waren nur die Tage von Folge 1 und 5,
    * Folge 10 (09.09.) stand deshalb als „geschätzt" da, obwohl eine Meldung Prime mit den
    * Folgen 1–10 auf Deutsch belegt. Ein Termin nach der frühesten Beobachtung bis zu dieser Folge, der
-   * nicht nach dem Prüftag liegt, ist erschienen (zurückgerechnete Tage davor bleiben geschätzt, 12.10.2026).
+   * nicht nach dem Prüftag liegt, ist erschienen (zurückgerechnete Tage davor bleiben geschätzt, 12.10.2026). `danachOffen`:
+   * Die Meldung ließ die Sprache offen, Deutsch ist nur bis hierher gemessen; spätere Folgen tragen „Synchro offen“ (Twisted-Wonderland, 28.12.2026).
    */
-  belegtBis?: { folge: number; am: string }
+  belegtBis?: { folge: number; am: string; danachOffen?: true }
   /**
-   * **Termine, die der Anbieter nicht eingehalten hat — je Folgennummer.**
-   *
-   * Ein geschätzter Termin verstrich bis zum 31.08.2026 spurlos: Der Kalender
+   * **Termine, die der Anbieter nicht eingehalten hat — je Folgennummer.** Ein geschätzter Termin verstrich bis zum 31.08.2026 spurlos: Der Kalender
    * behauptete „Mushoku Tensei Staffel 3, Folge 6, 30.08.", nichts erschien,
    * und am nächsten Tag stand es unverändert da. Daniel: „falsche infos auf der
    * webseite sind unbedingt zu vermeiden."
@@ -183,7 +182,7 @@ export interface StreamLink extends Meldungsstand {
   messTag?: string // nur im Bau: Tag der Messung, die den Handbeleg hebt
   /** JustWatch spricht nur von der Staffel, nicht von dieser Seite, oder der Wächter hat den Anbieter abgeschaltet: nur Hinweis „laut JustWatch“. */
   dubHintOnly?: true
-  /** Woher der Weg stammt, wenn nicht aus unseren Anime-Quellen: `tmdb` = nur der Anbieter laut TMDB (Deutschland), ohne Sprachangabe (Cartoon-Umzug, 09.10.2026); `termin` = nur der Anbieter eines sicheren Kalendertermins, ohne Tonurteil (11.10.2026); `handbeleg` = Weg eines Titels nur bei aniSearch, den ein Handbeleg „deutsch“ mit Adresse trägt (14.10.2026); `justwatch` = Prime-Kauf-/Leihweg (23.10.2026) oder Joyn-Weg eines Titels nur bei aniSearch (04.11.2026) nur aus JustWatch, meldet nicht „neu“. */
+  /** Woher der Weg stammt, wenn nicht aus unseren Anime-Quellen: `tmdb` = nur der Anbieter laut TMDB (Deutschland), ohne Sprachangabe (Cartoon-Umzug, 09.10.2026); `termin` = nur der Anbieter eines sicheren Kalendertermins, ohne Tonurteil (11.10.2026); `handbeleg` = Weg eines Titels nur bei aniSearch, den ein Handbeleg „deutsch“ mit Adresse (14.10.2026) oder ein von Hand eingetragener Stream (`pipeline/lib/handwege.ts`, 28.12.2026) trägt; `justwatch` = Prime-Kauf-/Leihweg (23.10.2026) oder Joyn-Weg eines Titels nur bei aniSearch (04.11.2026) nur aus JustWatch, meldet nicht „neu“. */
   herkunft?: 'tmdb' | 'termin' | 'handbeleg' | 'justwatch'
   /**
    * Wo in dieser Staffel der deutsche Ton liegt — wenn er nicht überall liegt.

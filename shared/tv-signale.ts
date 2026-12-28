@@ -97,11 +97,13 @@ export function istPremiere(
      Dragon Ball Folge 1 auf ProSieben MAXX 2026 ist nicht deren Premiere (1999). */
   const erst = ersteDeutsch?.[folge]
   if (erst && erst < datum) return false
-  /* Dieselbe Folge lief an einem früheren Termin desselben Senders/Tages (Nachtwiederholung). */
+  /* Dieselbe Folge lief an einem früheren Termin desselben Senders/Tages (Nachtwiederholung). Nennt die Quelle nur den Beginn eines
+     Blocks, tragen alle seine Folgen diese Uhrzeit: Dort geht die niedrigere Nummer voran (Call of the Night, drei Folgen ab 22:15). */
+  const davorAmTag = (e: ReleaseEvent): boolean => (e.time === zeit ? e.episode! < folge : (e.time ?? '') < (zeit ?? ''))
   const frueheresTv = releases
     .filter((r) => r.platform === 'tv')
     .flatMap((r) => entfalte(r))
-    .filter((e) => e.episode && !e.sichtung && (e.date < datum || (e.date === datum && zeit !== undefined && (e.time ?? '') < zeit)))
+    .filter((e) => e.episode && !e.sichtung && (e.date < datum || (e.date === datum && davorAmTag(e))))
   if (frueheresTv.some((e) => e.episode === folge)) return false
   const plattformen = new Set([
     ...(title.streams ?? []).filter((s) => s.dub === true).map((s) => s.platform as string), // dub-lesart: irgendwie – jeder Weg mit Ja zählt (Menge/Weiche), auch ein abgeleiteter

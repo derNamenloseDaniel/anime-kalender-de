@@ -3236,13 +3236,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:59 Anweisung → if (false)",
+    "name": "web/src/components/detail/pille-unten.ts:61 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "return { unten: pilleUnten(e), ab: pilleAb(e) }",
         "ersetze": "{ if (false) return { unten: pilleUnten(e), ab: pilleAb(e) } }",
-        "zeile": 59
+        "zeile": 61
       }
     ],
     "tests": [
@@ -3254,13 +3254,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:59 Objekt-Eigenschaft entfernt unten",
+    "name": "web/src/components/detail/pille-unten.ts:61 Objekt-Eigenschaft entfernt unten",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "unten: pilleUnten(e)",
         "ersetze": "...{}",
-        "zeile": 59
+        "zeile": 61
       }
     ],
     "tests": [
@@ -3272,13 +3272,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:59 Parameter am Aufrufort entfernt pilleUnten (1. von 1)",
+    "name": "web/src/components/detail/pille-unten.ts:61 Parameter am Aufrufort entfernt pilleUnten (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "pilleUnten(e)",
         "ersetze": "pilleUnten()",
-        "zeile": 59
+        "zeile": 61
       }
     ],
     "tests": [
@@ -3290,13 +3290,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:59 Objekt-Eigenschaft entfernt ab",
+    "name": "web/src/components/detail/pille-unten.ts:61 Objekt-Eigenschaft entfernt ab",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "ab: pilleAb(e)",
         "ersetze": "...{}",
-        "zeile": 59
+        "zeile": 61
       }
     ],
     "tests": [
@@ -3308,13 +3308,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/pille-unten.ts:59 Parameter am Aufrufort entfernt pilleAb (1. von 1)",
+    "name": "web/src/components/detail/pille-unten.ts:61 Parameter am Aufrufort entfernt pilleAb (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille-unten.ts",
         "suche": "pilleAb(e)",
         "ersetze": "pilleAb()",
-        "zeile": 59
+        "zeile": 61
       }
     ],
     "tests": [

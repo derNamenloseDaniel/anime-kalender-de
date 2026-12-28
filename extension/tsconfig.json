@@ -33,6 +33,7 @@
     "netflix-durchgang-steuerung.js",
     "netflix-durchlauf-meldung.js",
     "netflix-erinnern.js",
+    "netflix-titelfenster.js",
     "netflix-film-knopf.js",
     "netflix-liste-ansicht.js",
     "netflix-liste-zeile.js",

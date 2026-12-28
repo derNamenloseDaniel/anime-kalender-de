@@ -30,7 +30,7 @@ const mit = cartoons.filter((t) => t.dubHinweis)
 const ohneBeleg = meldeVerletzte(mit, 'cartoon-ton-bestand', 'Ton-Hinweis ohne Flatrate-Beleg', (t) => jwTonAnbieter(jw[String(t.id)]?.angebote).length === 0)
 pruefe('Bestand: jeder Ton-Hinweis hat einen Flatrate-Beleg mit deutschem Ton', !ohneBeleg.length, ohneBeleg.map((t) => t.id).join(', '))
 const fremd = meldeVerletzte(mit, 'cartoon-ton-bestand', 'Ton-Hinweis nennt Anbieter ohne Beleg', (t) =>
-  t.dubHinweis!.anbieter.some((n) => !tonAnbieterNamen(jwTonAnbieter(jw[String(t.id)]?.angebote)).includes(n)),
+  t.dubHinweis!.anbieter.some((n) => !tonAnbieterNamen(jwTonAnbieter(jw[String(t.id)]?.angebote), jw[String(t.id)]?.angebote?.map((a) => a.anbieter ?? '')).includes(n)),
 )
 pruefe('Bestand: Ton-Hinweis nennt nur Anbieter mit Beleg', !fremd.length, fremd.map((t) => t.id).join(', '))
 const doppelt = meldeVerletzte(mit, 'cartoon-ton-bestand', 'Anbieter doppelt im Ton-Hinweis', (t) => new Set(t.dubHinweis!.anbieter).size !== t.dubHinweis!.anbieter.length)

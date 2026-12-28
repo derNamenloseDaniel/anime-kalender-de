@@ -628,6 +628,116 @@
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
     },
     {
+      "titel": "Sakamoto Days – Vol. 2",
+      "artikel": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "tag": "2027-01-15",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "andererTag: Dieselbe Ausgabe steht mit einem anderen Tag im Kalender (Sakamoto Days – Vol. 2, 2026-10-02)"
+    },
+    {
+      "titel": "Fate/Grand Order – Film 1 bis 3",
+      "artikel": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "tag": "2026-12-04",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen"
+    },
+    {
+      "titel": "Magia Record – Staffel 1 bis 3",
+      "artikel": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "tag": "2026-12-04",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen"
+    },
+    {
+      "titel": "Bikini Warriors",
+      "artikel": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "tag": "2026-12-10",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "ohneKaufweg: Die Zeile verlinkt keine Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
+    },
+    {
+      "titel": "Peter Pan",
+      "artikel": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "tag": "2026-12-10",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "ohneKaufweg: Die Zeile verlinkt keine Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
+    },
+    {
+      "titel": "Pokémon – Staffel 3 bis 5",
+      "artikel": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
+      "tag": "2026-12-18",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen"
+    },
+    {
+      "titel": "Call of the Night (Staffel 2) – Vol. 2",
+      "artikel": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
+      "tag": "2026-11-06",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "andererTag: Dieselbe Ausgabe steht mit einem anderen Tag im Kalender (Call of the Night – Staffel 2 – Vol. 2, 2026-11-20)"
+    },
+    {
+      "titel": "Inazuma Eleven – The Movie (Limited Edition)",
+      "artikel": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
+      "tag": "2026-12-18",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen"
+    },
+    {
+      "titel": "Dragon Ball Z – Vol. 4",
+      "artikel": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
+      "tag": "2026-11-20",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "ausgabeUnklar: Der Kalender führt eine Disc dieses Titels ohne klare Nummer: ob es dieselbe Ausgabe ist, bleibt offen (Dragon Ball Z, 2027-02-19)"
+    },
+    {
+      "titel": "DAN DA DAN (Staffel 2) – Sammelschuber (Exklusiv)",
+      "artikel": "https://www.anime2you.de/news/1043751/disc-neuheiten-september-2026/",
+      "tag": "2026-09-30",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "keineDisc: Die Zeile ist ein leerer Schuber, keine Disc"
+    },
+    {
+      "titel": "DAN DA DAN (Staffel 2) – Vol. 1 (Exklusiv)",
+      "artikel": "https://www.anime2you.de/news/1043751/disc-neuheiten-september-2026/",
+      "tag": "2026-09-30",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc-Liste",
+      "grund": "andererTag: Dieselbe Ausgabe steht mit einem anderen Tag im Kalender (DAN DA DAN (Staffel 2) – Vol. 1, 2026-08-31)"
+    },
+    {
       "titel": "One Punch Man",
       "artikel": "https://www.anime2you.de/news/1075866/disney-plus-one-punch-man-ab-sofort/",
       "tag": "2026-11-25",

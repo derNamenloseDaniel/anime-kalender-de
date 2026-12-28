@@ -1,0 +1,9 @@
+[
+  {"name": "D-26 Nein in anderer Zeile zählt nicht", "datei": "pipeline/lib/kanal-titel.ts", "suche": "return nein === undefined || nein < (c.checkedAt ?? '')", "ersetze": "return true", "tests": ["npx tsx pipeline/check-invarianten.ts"]},
+  {"name": "D-26 älteres Nein zählt auch", "datei": "pipeline/lib/kanal-titel.ts", "suche": "return nein === undefined || nein < (c.checkedAt ?? '')", "ersetze": "return nein === undefined", "tests": ["npx tsx pipeline/check-invarianten.ts"]},
+  {"name": "D-26 Nein vom selben Tag zählt nicht", "datei": "pipeline/lib/kanal-titel.ts", "suche": "nein < (c.checkedAt ?? '')", "ersetze": "nein <= (c.checkedAt ?? '')", "tests": ["npx tsx pipeline/check-invarianten.ts"]},
+  {"name": "D-26 „nicht verfügbar“ zählt nicht", "datei": "pipeline/lib/kanal-titel.ts", "suche": "(c.dub !== false && c.available !== false)", "ersetze": "c.dub !== false", "tests": ["npx tsx pipeline/check-invarianten.ts"]},
+  {"name": "D-26 dub: false zählt nicht", "datei": "pipeline/lib/kanal-titel.ts", "suche": "(c.dub !== false && c.available !== false)", "ersetze": "c.available !== false", "tests": ["npx tsx pipeline/check-invarianten.ts"]},
+  {"name": "D-26 letztes statt jüngstes Nein", "datei": "pipeline/lib/kanal-titel.ts", "suche": "if (am >= (neinAm.get(k) ?? '')) neinAm.set(k, am)", "ersetze": "neinAm.set(k, am)", "tests": ["npx tsx pipeline/check-invarianten.ts"]},
+  {"name": "D-26 Ja zählt wie Nein", "datei": "pipeline/lib/kanal-titel.ts", "suche": "(c.dub !== false && c.available !== false)", "ersetze": "(c.dub === undefined && c.available !== false)", "tests": ["npx tsx pipeline/check-invarianten.ts"]}
+]

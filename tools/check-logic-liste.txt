@@ -1320,6 +1320,7 @@ pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-datenbank-paket.ts
 pipeline/check-datenbank-rohbau.ts
+pipeline/check-news-rohbau.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts
@@ -1386,6 +1387,7 @@ tools/daten-detektiv-regeln-geschichte.test.ts
 tools/daten-detektiv-regeln-ungemessen.test.ts
 tools/ton-nie-gemessen.test.ts
 tools/daten-detektiv-regeln-vollmeldung.test.ts
+tools/daten-detektiv-regeln-westlich.test.ts
 tools/daten-detektiv-seite-laden.test.ts
 tools/daten-detektiv-regeln-skripte.test.ts
 tools/daten-detektiv-regeln-satz.test.ts
@@ -1403,6 +1405,7 @@ tools/geraet-code-seite.test.ts
 pipeline/check-cr-folge-staffel.ts
 pipeline/check-cr-folgenweg.ts
 pipeline/check-titelart.ts
+pipeline/check-titelansicht-texte.ts
 pipeline/check-merken-menue-lage.ts
 pipeline/check-tv-staffelwechsel.ts
 pipeline/check-tv-staffelwechsel-direkt.ts

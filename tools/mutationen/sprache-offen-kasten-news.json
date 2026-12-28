@@ -43,7 +43,7 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ankuendigungOffenZeile(offen, T, releases)",
+        "suche": "ankuendigungOffenZeile(offen, T, releases, today)",
         "ersetze": "ankuendigungOffenZeile(offen, T)"
       }
     ],

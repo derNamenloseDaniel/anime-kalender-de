@@ -3,7 +3,7 @@ import { useLang } from '../../lib/i18n.tsx'
 import { Tooltip } from '../ui.tsx'
 import { KopfPlatz, useErsterKopf } from './kopf-platz.tsx'
 import type { fskAngabeVon } from './kopf-texte.ts'
-import { WeitereTitel, weitereSchreibweisen } from './weitere.tsx'
+import { WeitereTitel, schreibweisenText, weitereSchreibweisen } from './weitere.tsx'
 
 /**
  * Der Text neben dem Poster: Name, Teil der Reihe samt Altersfreigabe, Laufzeit/Start/Studio und die weiteren Titel.
@@ -22,7 +22,7 @@ export function KopfText({ title, name, unter, fsk, meta, unterzeileKommt }: {
   const erster = useErsterKopf(title.id, {
     name,
     unter: [unter, fsk?.text].filter(Boolean).join(' · '),
-    meta: [meta, weitere ? t('detail.otherTitles', { count: weitere }) : ''].filter(Boolean).join(' · '),
+    meta: [meta, weitere ? schreibweisenText(weitere, t) : ''].filter(Boolean).join(' · '),
   }, unterzeileKommt)
   return (
     <div className="grid min-w-0 grid-cols-1 content-start pt-[80px] min-[512px]:pt-[92px]">

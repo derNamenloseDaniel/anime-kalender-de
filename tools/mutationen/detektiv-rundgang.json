@@ -1,7 +1,7 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx tools/daten-detektiv-regeln-rundgang.test.ts","npx tsx tools/daten-detektiv-seite-laden.test.ts"]},
   {"name":"Hand: Kasten rechnet mit dem rohen Titel (Fehlalarm Ranma ½)","aenderungen":[{"datei":"tools/daten-detektiv/seite-sicht.ts","suche":"title: panelTitel(t), releases","ersetze":"title: t, releases"}],"tests":["npx tsx tools/daten-detektiv-regeln-rundgang.test.ts"]},
-  {"name":"Hand: Panel-Regel DD-41 liest den rohen Titel","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-panel.ts","suche":"b.titles.map(s.panelTitel)","ersetze":"b.titles"}],"tests":["npx tsx tools/daten-detektiv-regeln-rundgang.test.ts"]},
+  {"name":"Hand: Panel-Regel DD-41 liest den rohen Titel","aenderungen":[{"datei":"tools/daten-detektiv/regeln-seite-panel.ts","suche":"panelTitelAlle(b).map(s.panelTitel)","ersetze":"b.titles"}],"tests":["npx tsx tools/daten-detektiv-regeln-rundgang.test.ts"]},
   {"name":"Hand: Releases mit Untertiteln allein zählen mit","aenderungen":[{"datei":"tools/daten-detektiv/seite-sicht.ts","suche":"const releases = fuerBesucher(b.releases)","ersetze":"const releases = b.releases"}],"tests":["npx tsx tools/daten-detektiv-regeln-rundgang.test.ts"]},
   {"name":"Hand: Sicht wird nicht gemerkt","aenderungen":[{"datei":"tools/daten-detektiv/seite-sicht.ts","suche":"SICHTEN.set(b, neu)","ersetze":"void 0"}],"tests":["npx tsx tools/daten-detektiv-regeln-rundgang.test.ts"]},
   {"name":"Hand: Antwort wird nicht gemerkt","aenderungen":[{"datei":"tools/daten-detektiv/seite-sicht.ts","suche":"if (!je.has(t)) je.set","ersetze":"je.set"}],"tests":["npx tsx tools/daten-detektiv-regeln-rundgang.test.ts"]},

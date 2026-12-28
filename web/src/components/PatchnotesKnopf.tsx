@@ -56,7 +56,7 @@ export function PatchnotesKnopf({ stand }: { stand?: string }) {
         {PT.knopf}
         {neu && (
           <>
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ak-akzent" />
+            <span aria-hidden="true" className="ak-ungelesen h-1.5 w-1.5 rounded-full bg-ak-akzent" />
             <span className="sr-only">{PT.neu}</span>
           </>
         )}

@@ -1,5 +1,5 @@
 /**
- * Stil und Skript des Rohbaus in `/datenbank/` (`datenbank-rohbau.ts`). Beide stehen nur in dieser einen Seite, nicht im Start-Bündel.
+ * Stil und Skript des Rohbaus (`ansicht-rohbau.ts`). Beide stehen nur in den Seiten mit Rohbau, nicht im Start-Bündel.
  *
  * Das Skript läuft vor dem ersten Zeichnen und entscheidet, ob der Rohbau gilt. Gilt er nicht, fällt er weg und das Bündel startet sofort. Sonst:
  * - Das Bündel startet, sobald das erste Cover gezeichnet ist, spätestens nach `BUENDEL_FRIST_MS`. Am langsamen Handy ist es dann noch unterwegs, dort wartet niemand.
@@ -18,14 +18,24 @@ export const ROHBAU_FRIST_MS = 8000
 /** Über dem Ladeschirm (`web/index.html`); sichtbar macht ihn das Skript. */
 export const ROHBAU_STIL = '#ak-rohbau{display:none;position:fixed;inset:0;overflow:hidden;z-index:10000;background:var(--ak-grund)}'
 
-/** Als Text, nicht als Funktion: Der Übersetzer des Baus hängte an `toString()` eigene Helfer an, die es im Browser nicht gibt. Aufruf mit Adresse des Bündels und Tag des Baus. */
-export const ROHBAU_SKRIPT = `function (buendel, tag) {
+/** Was das Skript von der Seite wissen muss. */
+export interface RohbauRegeln {
+  /** Der Tag des Baus: Nur an ihm stimmt, was vorn steht. */
+  tag: string
+  /** Gemerktes, mit dem die Seite anders aussieht: Name im Speicher und Muster, auf das sein Wert passt. */
+  ohne?: [schluessel: string, muster: string][]
+  /** Name im Speicher und Wert, mit dem der Punkt „ungelesen“ entfällt. */
+  gelesen?: [schluessel: string, stand: string]
+}
+
+/** Als Text, nicht als Funktion: Der Übersetzer des Baus hängte an `toString()` eigene Helfer an, die es im Browser nicht gibt. Aufruf mit der Adresse des Bündels und den `RohbauRegeln`. */
+export const ROHBAU_SKRIPT = `function (p) {
 var d = document, h = d.documentElement, r = d.getElementById('ak-rohbau'), bild = r.querySelector('img'), gestartet, fertig, frei, tipp, takt, gilt = false;
 function start() {
 if (gestartet) return;
 gestartet = 1;
 var s = d.createElement('script');
-s.type = 'module'; s.crossOrigin = ''; s.src = buendel;
+s.type = 'module'; s.crossOrigin = ''; s.src = p.buendel;
 d.head.appendChild(s);
 }
 function naechstesBild(f) { requestAnimationFrame(function () { requestAnimationFrame(f); }); }
@@ -52,7 +62,9 @@ try {
 var v = d.querySelector('link[rel=preload][as=image]');
 gilt = h.classList.contains('ak-geruest') && bild && v && v.getAttribute('href') === bild.getAttribute('src')
 && innerWidth < ${ROHBAU_BREITE} && innerHeight <= ${ROHBAU_HOEHE} && performance.getEntriesByType('navigation')[0].type === 'navigate'
-&& new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) === tag;
+&& new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) === p.tag
+&& !(p.ohne || []).some(function (o) { return new RegExp(o[1]).test(localStorage.getItem(o[0]) || ''); });
+if (p.gelesen && localStorage.getItem(p.gelesen[0]) === p.gelesen[1]) r.querySelector('.ak-ungelesen').remove();
 } catch (e) {}
 if (!gilt) { r.remove(); return start(); }
 r.style.display = 'block';

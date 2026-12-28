@@ -33,6 +33,7 @@ Teile von `docs/wissen/daten-detektiv.md` in der Reihenfolge der Quelle (ungefä
 - [Weg nennt weniger deutsche Folgen als belegt: DD-59 (23.12.2026)](seiten-detektiv-vollmeldung.md)
 - [Start als deutsch geführt, Ton nie gemessen: DD-58 (23.12.2026)](seiten-detektiv-ungemessen.md)
 - [„Neu bei …“ trotz Rückkehr: DD-55 (23.12.2026)](seiten-detektiv-rueckkehr.md)
+- [Panel-Regeln auch für Cartoons und Animationsfilme (28.12.2026)](seiten-detektiv-westlich.md)
 - [DD-52: fällige Termine mit „≈“ oder „offen“ (23.12.2026)](seiten-detektiv-faellig.md)
 - [DD-02: Termin mit mehr Folgen als der Titel, 9 → 5 (24.12.2026)](dd-02-folgen-ueber-der-titelzahl-24-12-2026.md)
 - [Anbieter eines gleichnamigen Titels: DD-63 (26.12.2026)](seiten-detektiv-namensvetter.md)

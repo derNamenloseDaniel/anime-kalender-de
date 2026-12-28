@@ -23,6 +23,16 @@ export interface DataMeta {
   anbieterStand?: Record<string, { gemeldet: number; bestaetigt: number; widerlegt: number }>
   /** Vom Bestandsbau zurückgestellte Titel samt ihren Releases (`tools/quarantaene.mjs`); fehlt ohne Quarantäne. */
   quarantaene?: ZurueckgestellterTitel[]
+  /** Handbelege, die der Bestandsbau nicht verwendet hat: Seite gehört einem anderen Titel. Der Titel selbst bleibt. */
+  belegeZurueckgestellt?: AusgesetzterBeleg[]
+}
+
+export interface AusgesetzterBeleg {
+  titleId: number
+  /** Seitenkennung (Amazon `B…`) des Belegs. */
+  beleg: string
+  pruefung: string
+  grund: string
 }
 
 /** Ein Titel, dessen Daten eine Prüfung verletzt haben: Er fehlt in diesem Datensatz, bis ein Bau ihn sauber liefert. */

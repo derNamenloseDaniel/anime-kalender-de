@@ -1934,6 +1934,7 @@ html.ak-icon-da.ak-eingeklappt .ak-uebersicht.ak-amazon-uebersicht:not(.ak-ueber
 .ak-ende-gruppenkopf { cursor: pointer; color: #c9d1d9; font-weight: 600; }
 .ak-ende-g-pruefen > .ak-ende-gruppenkopf,
 .ak-ende-g-uebersprungen > .ak-ende-gruppenkopf { color: #e3b341; }
+.ak-ende-tun { margin-top: 2px; color: #8b949e; }
 .ak-ende-anzahl { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #30363d; color: #e6edf3; font-weight: 600; }
 .ak-ende-liste { margin: 4px 0 0; padding: 0 0 0 14px; }
 .ak-ende-eintrag { margin: 2px 0; overflow-wrap: anywhere; }

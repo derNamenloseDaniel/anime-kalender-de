@@ -486,20 +486,6 @@
     ]
   },
   {
-    "name": "tools/modul-umzug-anker.mjs:65 Zahl 1 → 0",
-    "aenderungen": [
-      {
-        "datei": "tools/modul-umzug-anker.mjs",
-        "suche": "1",
-        "ersetze": "0",
-        "zeile": 65, "zeilentext": "* Führt `aufgabe` (den Umzug) aus und prüft danach die Anker unter `wurzel`. Gibt den Exit-Code zurück: 0 ohne neuen Befund, sonst 1."
-      }
-    ],
-    "tests": [
-      "node tools/modul-umzug-anker.test.mjs"
-    ]
-  },
-  {
     "name": "tools/modul-umzug-anker.mjs:64 Parameter-Vorgabe → 0 ausgabe",
     "aenderungen": [
       {

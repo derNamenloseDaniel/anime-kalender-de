@@ -245,7 +245,7 @@ const EB = 'x\nfoo\nbar\nfoo\n'
 const mitBezug = (antwort) => verankere(`[\n ${anker('b', 'e.ts', 'foo', 2)}\n]\n`, (p) => (p === 'e.ts' ? EB : null), null, () => antwort)
 const b4 = mitBezug({ zeile: 4 })
 pruefe('Bezug nennt Zeile 4: der Anker folgt, obwohl Zeile 2 den Suchtext noch trägt', b4.geaendert === 1 && b4.text.includes('"zeile": 4, "zeilentext": "bar\\nfoo"}') && b4.fehler.length === 0)
-const bu = mitBezug({ unklar: [4] })
+const bu = mitBezug({ unklar: [4] }) // die alte Nummer 2 trifft noch
 pruefe('Bezug ist unklar: Anker bleibt, Meldung mit Kandidaten und Grund', bu.geaendert === 0 && bu.fehler.length === 1 && bu.fehler[0].startsWith('mehrdeutig: #b Kandidaten Zeile 4 (e.ts') && bu.fehler[0].includes('passt nur noch zufällig'))
 pruefe('Bezug ohne Nachfolgezeile: die Meldung sagt das', mitBezug({ unklar: [] }).fehler[0]?.startsWith('mehrdeutig: #b keine Nachfolgezeile (e.ts'))
 pruefe('ohne Bezug (null) bleibt es bei der Zeilennummer', nurZeilen(mitBezug(null).text).includes('"zeile": 2}') && mitBezug(null).fehler.length === 0)

@@ -45,10 +45,9 @@ function stelleDesAnkers(quelle, a) {
 
 /**
  * Stelle eines Ankers samt Bezugsstand (N73, `bezug(anker, quelle)` aus tools/mutationsanker-bezug.mjs): steht der Suchtext auf mehreren Zeilen, folgt der Anker
- * der Zeile, auf der er zuletzt richtig stand, auch wenn die alte Nummer zufällig noch passt. Ist die Nachfolgezeile nicht eindeutig und die alte Nummer
- * passte nur noch zufällig, bleibt er stehen und wird gemeldet (`unklar`); findet schon die übliche Suche die Stelle nicht, gilt deren Regel im Umfeld der Zeile, an
- * der die von damals heute läge (`nahe`; die alte Nummer selbst kann seit Langem überholt sein). Ein `zeilentext`, der noch passt, entscheidet allein; passt er
- * nicht mehr, sagt der Verlauf, wohin die Zeile ging; ohne klare Antwort bleibt der Anker und wird gemeldet.
+ * der Zeile, auf der er zuletzt richtig stand, auch wenn die alte Nummer zufällig noch passt. Ist sie geändert oder weg und die Nachfolgezeile nicht eindeutig,
+ * bleibt er stehen und wird gemeldet (`unklar`); die Suche im Umfeld der alten Nummer gilt nur noch ohne Bezug (28.12.2026: sie setzte „1“ aus einer gelöschten
+ * Bedingung still auf einen Kommentar). Ein `zeilentext`, der noch passt, entscheidet allein; passt er nicht mehr, sagt der Verlauf, wohin die Zeile ging.
  */
 function stelleMitBezug(quelle, anker, bezug) {
   if (!brauchtBezug(quelle, anker)) return stelleDesAnkers(quelle, anker)
@@ -58,8 +57,7 @@ function stelleMitBezug(quelle, anker, bezug) {
   const b = bezug?.(a, quelle)
   if (!b) return zeilentext === undefined || ueblich.fehler ? ueblich : bewegt(zeileVon(quelle, ueblich.index))
   if (b.zeile !== undefined) return b.zeile === a.zeile && zeilentext === undefined ? ueblich : bewegt(b.zeile)
-  if (zeilentext !== undefined || (!ueblich.fehler && !ueblich.verrutscht)) return { fehler: 'unklar', unklar: b.unklar }
-  return { ...stelleDesAnkers(quelle, { ...a, zeile: b.nahe }), ohneNachbarn: true }
+  return { fehler: 'unklar', unklar: b.unklar, zufall: zeilentext === undefined && !ueblich.fehler && !ueblich.verrutscht }
 }
 
 /** Findet die Suche den Anker, ohne dass die Nummer mitentscheidet (eine einzige Fundzeile oder passender `zeilentext`)? */
@@ -154,10 +152,10 @@ export function ankereListeText(listeText, lies, nurDatei = null, cwd = process.
     let stelle = e.stelle
     if (stelle.unklar) {
       const wohin = stelle.unklar.length ? `Kandidaten Zeile ${stelle.unklar.join(', ')}` : 'keine Nachfolgezeile'
-      fehler.push(`${MEHRDEUTIG}#${mutantName(i)} ${wohin} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, ${a.zeilentext === undefined ? `alte zeile ${a.zeile} passt nur noch zufällig` : 'zeilentext passt nicht mehr'}: die Zeile von damals ist geändert oder weg)`)
+      fehler.push(`${MEHRDEUTIG}#${mutantName(i)} ${wohin} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, ${stelle.zufall ? `alte zeile ${a.zeile} passt nur noch zufällig: ` : ''}die Zeile von damals ist geändert oder weg)`)
       continue
     }
-    if (stelle.kandidaten && !stelle.ohneNachbarn) stelle = waehleNachNachbarn(e, eintraege, cwd, lies(a.datei)) ?? stelle
+    if (stelle.kandidaten) stelle = waehleNachNachbarn(e, eintraege, cwd, lies(a.datei)) ?? stelle
     if (stelle.kandidaten) {
       fehler.push(`${MEHRDEUTIG}#${mutantName(i)} Kandidaten Zeile ${stelle.kandidaten.join(', ')} (${a.datei}, Anker „${a.suche.slice(0, 60)}“, alte zeile ${a.zeile})${stelle.gleichwertig ? `; Abstand zu den Nachbarankern gleich für Zeile ${stelle.gleichwertig.join(', ')}` : ''}`)
       continue

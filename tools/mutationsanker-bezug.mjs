@@ -36,13 +36,13 @@ export function leseHunks(diff) {
   return [...diff.matchAll(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm)].map((m) => ({ alt: Number(m[1]), altZahl: Number(m[2] ?? 1), neu: Number(m[3]), neuZahl: Number(m[4] ?? 1) }))
 }
 
-/** Alte Zeile -> { zeile } (unverändert, nur verschoben) oder { bereich, nahe } (Zeile geändert oder gelöscht: die Zeilen, die ihren Block ersetzt haben, und wo er begann). */
+/** Alte Zeile -> { zeile } (unverändert, nur verschoben) oder { bereich } (Zeile geändert oder gelöscht: die Zeilen, die ihren Block ersetzt haben). */
 export function kartiere(hunks, zeile) {
   let versatz = 0
   for (const h of hunks) {
     // altZahl 0: reine Einfügung NACH Zeile `alt`.
     if (h.altZahl === 0 ? h.alt < zeile : h.alt + h.altZahl - 1 < zeile) versatz += h.neuZahl - h.altZahl
-    else if (h.altZahl > 0 && h.alt <= zeile) return { bereich: Array.from({ length: h.neuZahl }, (_, i) => h.neu + i), nahe: h.neu }
+    else if (h.altZahl > 0 && h.alt <= zeile) return { bereich: Array.from({ length: h.neuZahl }, (_, i) => h.neu + i) }
     else break
   }
   return { zeile: zeile + versatz }
@@ -64,12 +64,12 @@ function klarAehnlichste(wortlaut, zeilen, kandidaten) {
 }
 
 /**
- * Neue Zeile eines Ankers, der in `alt` auf `a.zeile` stand: { zeile } oder { unklar: Kandidaten, nahe: Zeile, um die herum er läge }. Geänderte Zeile: zuerst die einzige wortgleiche
+ * Neue Zeile eines Ankers, der in `alt` auf `a.zeile` stand: { zeile } oder { unklar: Kandidaten }. Geänderte Zeile: zuerst die einzige wortgleiche
  * (ohne Einrückung) Zeile der neuen Quelle, sofern es sie auch vorher nur einmal gab (sonst ist sie vielleicht der übrig gebliebene Zwilling), sonst im Ersatzblock die einzige oder klar ähnlichste Zeile, auf der der Anker steht.
  */
 export function zielZeile(alt, neu, hunks, a) {
   const k = kartiere(hunks, a.zeile)
-  if (k.zeile !== undefined) return stehtAuf(neu, a, k.zeile) ? { zeile: k.zeile } : { unklar: [], nahe: k.zeile }
+  if (k.zeile !== undefined) return stehtAuf(neu, a, k.zeile) ? { zeile: k.zeile } : { unklar: [] }
   const alte = alt.split('\n').map((z) => z.trim())
   const wortlaut = alte[a.zeile - 1]
   const zwilling = alte.indexOf(wortlaut) !== alte.lastIndexOf(wortlaut)
@@ -78,7 +78,7 @@ export function zielZeile(alt, neu, hunks, a) {
   if (gleich.length === 1 && !zwilling) return { zeile: gleich[0] }
   const imBlock = k.bereich.filter((z) => stehtAuf(neu, a, z))
   const treffer = imBlock.length === 1 ? imBlock[0] : klarAehnlichste(wortlaut, zeilen, imBlock)
-  return treffer ? { zeile: treffer } : { unklar: imBlock.length ? imBlock : gleich, nahe: k.nahe }
+  return treffer ? { zeile: treffer } : { unklar: imBlock.length ? imBlock : gleich }
 }
 
 /** Die Anker einer Listenfassung als Schlüsselmenge; unlesbare oder alte Fassungen enthalten nichts. */
@@ -207,7 +207,7 @@ export function hunksZwischen(alt, neu) {
 
 /**
  * Bezug für die Anker eines Repos. `anfragen` = [{ liste, a }] aller Anker, die gefragt werden; Rückgabe `bezug(liste, anker, quelleJetzt)` ->
- * { zeile } | { unklar, nahe } | null. `bezug.ohne` sammelt die gefragten Anker ohne Bezugsstand, damit der Lauf sie nennt.
+ * { zeile } | { unklar } | null. `bezug.ohne` sammelt die gefragten Anker ohne Bezugsstand, damit der Lauf sie nennt.
  */
 export function bezugAusGit(anfragen, wurzel = process.cwd()) {
   const git = gitIn(wurzel)

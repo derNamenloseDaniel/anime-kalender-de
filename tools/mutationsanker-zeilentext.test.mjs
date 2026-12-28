@@ -173,8 +173,7 @@ try {
     const z = Array.from({ length: 54 }, (_, i) => `z${i + 1}`)
     const r = repo([...z.slice(0, 49), 'ziel(1)', ...z.slice(49)].join('\n'), eintrag('m', 'ziel', 5))
     r.schreibe('q.ts', [...z.slice(0, 5), 'x ziel', ...z.slice(5), 'y ziel'].join('\n'))
-    r.ankern()
-    pruefe('gelöschte Zeile: gesucht wird, wo sie heute läge, nicht um die überholte Nummer', r.orte(), [[56, 'y ziel']])
+    pruefe('gelöschte Zeile: kein anderer Treffer wird genommen, weder an der überholten Nummer noch an der Lücke', [r.ankern().status, r.orte()], [1, [[5, null]]])
   }
   {
     const r = repo(Q, eintrag('m', 'return', 5, { zeilentext: 'return 1' }))
@@ -187,7 +186,7 @@ try {
     const w = repo('b\nreturn 1\nc\nreturn 2\n', eintrag('m', 'return', 4, { zeilentext: 'return 2' }))
     w.schreibe('q.ts', 'b\nreturn 1\nc\n')
     const f = w.ankern()
-    pruefe('gemeinte Zeile gelöscht, nur ein Nachbar trägt den Suchtext noch: der Anker bleibt und wird gemeldet', [f.status, w.orte(), /mehrdeutig: tools\/mutationen\/l\.json#m keine Nachfolgezeile .*zeilentext passt nicht mehr/.test(f.stderr)], [1, [[4, 'return 2']], true])
+    pruefe('gemeinte Zeile gelöscht, nur ein Nachbar trägt den Suchtext noch: der Anker bleibt und wird gemeldet', [f.status, w.orte(), /mehrdeutig: tools\/mutationen\/l\.json#m keine Nachfolgezeile .*die Zeile von damals ist geändert oder weg/.test(f.stderr)], [1, [[4, 'return 2']], true])
   }
   {
     const r = repo('ja(1)\nb\nja(1)\n', eintrag('m', 'ja', 3))

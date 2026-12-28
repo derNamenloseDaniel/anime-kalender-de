@@ -60,6 +60,7 @@ const wirft = (f) => {
   }
 }
 const pur = (roh) => verrutschteStellen(roh, lies, { liste: roh, lies })
+pruefe('jede Stelle nennt Mutant, Datei, gemeinte und getroffene Zeile', JSON.stringify(verrutschteStellen(text([a('z4', 'zwei', 4)]), () => schieb, { liste: text([a('z4', 'zwei', 4)]), lies: () => QUELLE })) === '[{"name":"z4","datei":"a.ts","soll":6,"ist":4}]')
 pruefe('Paar-Listen (zwei Fälle) und Kontrollmutant: 0, ohne Wurf', pur(text([['a', 'b']])).length === 0 && pur(text([['a', 'b'], ['c', 'd']])).length === 0 && pur(text([{ name: 'Kontrolle', aenderungen: [] }])).length === 0)
 pruefe('kaputtes JSON und Mutant ohne suche (zwei Fälle): wirft statt still 0', wirft(() => pur('{ kaputt')) && wirft(() => pur(text([{ name: 'x', datei: 'a.ts' }]))))
 

@@ -148,5 +148,11 @@ const kurz = (e: VerpasstEintrag | undefined) => e && [e.bereich, e.folgen, e.an
   const mitStapel = (bereiche?: [number, number, boolean][]) =>
     verfuegbarLautPanel({ titleById: new Map([[900420, titel([weg('netflix', bereiche)])]]), releasesByTitle: new Map([[900420, stapel('2026-12-01')]]) }, HEUTE, JETZT)(900420, 0)?.folgen
   assert.deepEqual([mitStapel(), mitStapel([[1, 12, true]])], [7, 12], 'ohne Bereiche zählt der Stapel mit 7, mit Bereichen die 12 des Wegs')
+
+  /* Ein Film ist ein Film, ob die Titelansicht den Stream kennt oder nur den Starttag. */
+  const film = (streams: unknown[]) => ({ ...titel(streams), format: 'MOVIE', episodes: 1 }) as unknown as Title
+  const filmStart = [{ ...releases('2026-12-01')[0]!, releaseType: 'batch', schedule: { firstEpisodeDate: '2026-12-01', episodeCount: 1, rhythm: 'once', time: '18:00' } }] as unknown as Release[]
+  const istFilm = (streams: unknown[], liste: Release[]) => verfuegbarLautPanel({ titleById: new Map([[900420, film(streams)]]), releasesByTitle: new Map([[900420, liste]]) }, HEUTE, JETZT)(900420, 0)?.film
+  assert.deepEqual([istFilm([weg('netflix')], []), istFilm([], filmStart)], [true, true], 'Film mit Stream, Film nur mit Starttag')
 }
 console.log('check-verpasst-katalogtermin: ok')

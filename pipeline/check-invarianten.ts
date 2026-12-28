@@ -212,7 +212,7 @@ if (process.argv.includes('--bestand')) {
     ...reihenVerweiseAufgeloest(auslieferung),
     ...geplantNichtDeutschHeute(releases, titles, ladeGeplantQuelle()), // uhr-echt: Bestandsprüfung gegen den heutigen Tag
     ...kanalFehler(titles.values(), releases),
-    ...kanalWegeVorhanden(titles),
+    ...kanalWegeVorhanden(titles, undefined, JSON.parse(readFileSync(join(ROOT, 'data', 'amazon-gti-belegt.json'), 'utf8')) as Record<string, string>),
   ]
   console.log(`Auslieferung (DD-06, DD-15, D-24, D-25, D-26, D-27): ${a.length} Fehler`)
   for (const t of a.slice(0, 10)) console.log('  ', t)

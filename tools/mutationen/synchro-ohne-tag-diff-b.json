@@ -2685,7 +2685,7 @@
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "synchroOhneTagZeile(ohneTag)",
         "ersetze": "synchroOhneTagZeile()",
-        "zeile": 509, "zeilentext": ": ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases) : deSeitZeile(title, T, !premiere)"
+        "zeile": 509, "zeilentext": ": ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases, today) : deSeitZeile(title, T, !premiere)"
       }
     ],
     "tests": [

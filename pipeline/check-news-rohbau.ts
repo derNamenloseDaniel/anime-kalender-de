@@ -6,6 +6,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { createElement as h } from 'react'
 import type { StartKopf } from '../shared/start-koepfe.ts'
 import type { DataMeta, NewsEintrag, NewsMeldung, Title } from '../shared/types.ts'
@@ -53,6 +54,7 @@ pruefe('die neueste Ausgabe steht darunter, ältere Tage nicht', html.includes('
 pruefe('der Reiter News ist gewählt, im Rahmen der App', /bg-ak-gewaehlt[^>]*>(?:(?!<\/button>)[^])*>News<\/span>/.test(html) && html.includes(`<div class="${HAUPT_RAHMEN}">`))
 pruefe('der Punkt „ungelesen“ ist zu finden: Wer alles gelesen hat, sieht ihn nicht', html.split('ak-ungelesen').length === 2)
 pruefe('keine Kennungen und Marken der echten Seite', !/ (?:id|href|role|aria-[a-z]+|data-[a-z-]+)="/.test(html) && !/<main|<link|<script/.test(html))
+pruefe('… und kein Rest des Aufräumens', !html.includes('undefined'))
 
 console.log('\nNie eine Meldung, die nicht gilt')
 pruefe('ein ausgeblendeter Titel (Ecchi) steht nicht darin, obwohl die Kopfdatei ihn trägt', JSON.stringify(kopf).includes('Ausgeblendeter Titel') && !html.includes('Ausgeblendeter Titel'))
@@ -85,6 +87,12 @@ const SEITE = '<html><head><script type="module" crossorigin src="/assets/index-
 const dist = mkdtempSync(join(tmpdir(), 'news-rohbau-'))
 try {
   for (const ordner of ['data', 'news']) mkdirSync(join(dist, ordner))
+  /* Je Versuch eine eigene Datei: Node merkt sich auch gescheiterte. */
+  const laedtCss = (name: string): Promise<boolean> => {
+    writeFileSync(join(dist, name), 'a{}')
+    return import(pathToFileURL(join(dist, name)).href).then(() => true, () => false)
+  }
+  pruefe('ein Stylesheet lädt nur, solange gezeichnet wird', !(await laedtCss('vor.css')) && (await zeichneRohbau('news', async () => h('p', null, String(await laedtCss('dabei.css'))))).includes('<p>true</p>') && !(await laedtCss('nach.css')))
   const datei = join(dist, 'news/index.html')
   const daten = join(dist, 'data', 'news-kopf.json')
   writeFileSync(join(dist, 'data', 'meta.json'), JSON.stringify(meta))

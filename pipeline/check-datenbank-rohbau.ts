@@ -15,7 +15,7 @@ import { HAUPT_RAHMEN } from '../web/src/lib/haupt-rahmen.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { mitRohbau, schreibeRohbau } from './lib/ansicht-rohbau.ts'
 import { DATENBANK_ROHBAU, datenbankHtml } from './lib/datenbank-rohbau.ts'
-import { rohbauMaengel } from './lib/rohbauten.ts'
+import { rohbauMaengel, schreibeRohbauten } from './lib/rohbauten.ts'
 import { ROHBAU_SKRIPT, type RohbauRegeln } from './lib/rohbau-skript.ts'
 
 const HEUTE = '2026-12-28'
@@ -103,6 +103,9 @@ try {
   pruefe('dann schreibt der Bau auch keinen', (await schreibeRohbau(DATENBANK_ROHBAU, dist, '2026-12-30')).startsWith('datenbank/ ohne') && readFileSync(datei, 'utf8') === SEITE)
   const meldung = await schreibeRohbau(DATENBANK_ROHBAU, dist, HEUTE)
   pruefe('der Bau schreibt ihn in die Seite', /^datenbank\/ \d+ KB$/.test(meldung) && karten(readFileSync(datei, 'utf8')) === '1234' && readFileSync(datei, 'utf8').includes(`"tag":"${HEUTE}"})</script>`) && (await rohbauMaengel(dist, HEUTE)).length === 0, meldung)
+  writeFileSync(datei, SEITE)
+  const alle = await schreibeRohbauten(dist, HEUTE)
+  pruefe('… auch über die Liste aller Ansichten, die News ohne Kopfdatei bleiben aus', alle[0] === meldung && alle[1]!.startsWith('news/ ohne') && karten(readFileSync(datei, 'utf8')) === '1234', alle)
 } finally {
   rmSync(dist, { recursive: true, force: true })
 }

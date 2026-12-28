@@ -67,11 +67,9 @@ function kostenloseWege(title: FreierTitel): Partial<WatchLink & StreamLink>[] {
   ]
 }
 
-/** `undefined`, wenn es keinen kostenlosen Weg gibt — oder nur TOGGO mit gerade geschlossenem Fenster. Die Uhr liest nur, wer einen hat: Der Filter fragt für jeden Titel. */
-export function kostenloseFolgen(title: FreierTitel, zeitpunkt?: string): Kostenlos | undefined {
+/** `undefined`, wenn es keinen kostenlosen Weg gibt — oder nur TOGGO mit gerade geschlossenem Fenster. */
+export function kostenloseFolgen(title: FreierTitel, jetzt = jetztBerlin()): Kostenlos | undefined {
   const wege = kostenloseWege(title)
-  if (!wege.length) return undefined
-  const jetzt = zeitpunkt ?? jetztBerlin()
   const nummern = new Set<number>()
   let ohneNummer = 0
   let unbekannt = false

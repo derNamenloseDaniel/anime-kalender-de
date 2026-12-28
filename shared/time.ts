@@ -113,13 +113,10 @@ export function todayIso(): string {
  *
  * Bewusst im selben Format wie `schedule.time`, damit sich beides mit einem
  * schlichten Zeichenketten-Vergleich ordnen lässt — `"18:30" >= "17:45"` stimmt,
- * solange beide Seiten zweistellig sind. Wie `toIsoDate` ohne Intl, solange die EU-Regel gilt (die Woche fragt je Kachel).
+ * solange beide Seiten zweistellig sind.
  */
 export function nowHhMm(): string {
-  const d = new Date()
-  const eu = euOffsetMinuten(d)
-  if (eu !== undefined) return new Date(d.getTime() + eu * 60000).toISOString().slice(11, 16)
-  const parts = partsFormatter().formatToParts(d)
+  const parts = partsFormatter().formatToParts(new Date())
   const get = (t: string) => parts.find((p) => p.type === t)!.value
   return `${get('hour') === '24' ? '00' : get('hour')}:${get('minute')}`
 }

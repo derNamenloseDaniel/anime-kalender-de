@@ -141,7 +141,8 @@ const UMLEITUNG_SPEICHER = ['favorites', 'hidden', 'favorites:seit', 'gesehenBis
 /**
  * Die Kachelbilder der Datenbank im Kopf der Seite (N-843, 20.12.2026): Lighthouse (Lantern) fand das LCP-Bild erst, wenn das Bündel gelaufen war (Anfrage bei rund 3,5 s,
  * „Request is discoverable in initial document: false“), das Bild kam eine Kette später als nötig. Wählt das Skript die Kopfdatei der Datenbank (`nimm === db`), holt es
- * die ersten Kachelbilder gleich mit, mit hohem Vorrang und mit demselben `srcset` und `sizes` wie die Kachel (`kopfBilder`), sonst lädt der Browser das Bild doppelt.
+ * das erste Kachelbild gleich mit, mit hohem Vorrang und mit demselben `srcset` und `sizes` wie die Kachel (`kopfBilder`), sonst lädt der Browser das Bild doppelt.
+ * Das zweite folgt erst danach (`kachel-bild.ts`), liegt aber oft auf einem anderen Rechner (AniList, TMDB): Dorthin steht die Verbindung dann schon.
  * Nicht bei Titel in der Adresse oder gemerkten Listen (`uk`): dann kann die erste Karte eine andere sein (versteckte Titel). Leer ohne Bilder.
  * `morgen`: die Bilder der ersten Karten am Folgetag des Baus; sie stehen nur im Skript, wenn sie andere sind.
  */
@@ -149,6 +150,11 @@ function bilderSkript(bilder: KopfBild[], morgen: KopfBild[]): string {
   if (bilder.length === 0) return ''
   const text = (b: KopfBild[]): string => JSON.stringify(b).replace(/</g, '\\u003c')
   const daten = morgen.length === 0 || text(morgen) === text(bilder) ? text(bilder) : `(heute === K.von ? ${text(bilder)} : ${text(morgen)})`
-  return `        if (nimm === db && !uk) ${daten}.forEach(bild);
+  return `        if (nimm === db && !uk) ${daten}.forEach(function (b, i) {
+          if (!i) return bild(b);
+          var l = document.createElement('link');
+          l.rel = 'preconnect'; l.href = new URL(b.src).origin;
+          document.head.appendChild(l);
+        });
 `
 }

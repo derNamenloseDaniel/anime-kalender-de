@@ -110,11 +110,13 @@ export function MehrKnopf({ schritt, rest, onClick }: { schritt: number; rest: n
 }
 
 /** Das Kachelraster der Datenbank, in der Relevanz-Ansicht mit Gruppenüberschriften; „Demnächst“ teilt sich in Bereiche. */
-export function DbRaster({ liste, zahlen, platz, ...rest }: Omit<DbKarteProps, 'main' | 'members' | 'gruppe' | 'ab' | 'titelId' | 'staffel' | 'demnaechst' | 'nr'> & {
+export function DbRaster({ liste, zahlen, platz, ausKopf = false, ...rest }: Omit<DbKarteProps, 'main' | 'members' | 'gruppe' | 'ab' | 'titelId' | 'staffel' | 'demnaechst' | 'nr'> & {
   liste: ListenEintrag[]
   zahlen: ListenZahlen
   /** Höhe der Karten, die bei der Rückkehr erst nach dem ersten Bild kommen (`usePlatzhalter`). */
   platz?: Map<number, number>
+  /** Die Liste steht erst aus der Kopfdatei: Ihre ersten Cover laden nacheinander. */
+  ausKopf?: boolean
 }) {
   const wurzel = useRef<HTMLDivElement>(null)
   const karte = ({ main, members, art, ab, titelId, staffel, bereich, auchDisc, zeitraum }: ListenEintrag, i: number) => platz?.has(i) ? <div aria-hidden="true" data-karte={i} style={{ height: platz.get(i) }} className="rounded-xl border border-ak-rand bg-ak-flaeche" /> : (
@@ -125,7 +127,7 @@ export function DbRaster({ liste, zahlen, platz, ...rest }: Omit<DbKarteProps, '
   const erste = liste.findIndex((e) => e.bereich)
   return (
     <div ref={wurzel} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
-      <KachelBildFreigabe raster={wurzel}>
+      <KachelBildFreigabe raster={wurzel} ausKopf={ausKopf}>
         {liste.map((e, i) => {
           if (e.bereich && i !== erste) return null
           return (

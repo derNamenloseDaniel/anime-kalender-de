@@ -11,7 +11,8 @@ export interface Graph {
 }
 
 const KALENDER = '/web/src/components/kalender/KalenderBereich.tsx'
-const DATENBANK = '/web/src/components/DatenbankBereich.tsx'
+/** Die Datenbank und ihr Filterpaket, das nur sie nachlädt. */
+const DATENBANK = ['/web/src/components/DatenbankBereich.tsx', '/web/src/components/filter/DbFilter.tsx']
 /** Lädt die Pakete nur auf Vorrat, ist also kein eigener Nutzer. */
 const VORWAERMEN = '/web/src/lib/nachlade-vorwaermen.ts'
 /** Bis zu dieser Länge (Zeichen im Quelltext) bleibt ein geteilter Baustein im Start-Bündel: Eine eigene Datei kostet mehr, als sie spart. */
@@ -50,7 +51,7 @@ export function buendelSchnitt(graph: Graph): Map<string, string> {
     if (start.has(id)) continue
     const auch = jeAnsicht.filter(([, h]) => h.has(id)).map(([w]) => w)
     if (auch.length === 0) ziel.set(id, 'KalenderBereich')
-    else if (auch.every((w) => w.endsWith(DATENBANK))) ziel.set(id, 'Werkzeug')
+    else if (auch.every((w) => DATENBANK.some((d) => w.endsWith(d)))) ziel.set(id, 'Werkzeug')
     else if ((graph.getModuleInfo(id)?.code?.length ?? Infinity) <= KLEIN) ziel.set(id, 'index')
   }
   return ziel

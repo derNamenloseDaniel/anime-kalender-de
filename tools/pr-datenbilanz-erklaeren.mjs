@@ -20,11 +20,11 @@ function nenntWort(text, wort) {
   return new RegExp(`${RAND}${maskiere(wort)}${RAND_ENDE}`, 'iu').test(text)
 }
 
-/** Kennungen aus Listen wie „Kennungen: 12, 13 und 14“ oder „titleId 7“ oder „Titel 169754“ (Bereiche „10–20“ zählen nicht, sie wären geraten). */
+/** Kennungen aus Listen wie „Kennungen: 12, 13 und 14“ oder „titleId 7“ oder „Titel 169754“ (Bereiche „10–20“ zählen nicht, sie wären geraten). Mit Minus: westliche Titel (PR 8480). */
 export function genannteKennungen(text) {
   const ids = new Set()
-  const liste = /(?<![\p{L}\p{N}])(?:Kennung(?:en)?|IDs?|titleIds?|Titel-?IDs?)\s*[:=#]?\s*((?:#?\d+(?:\s*(?:,|und|\/)\s*)?)+)/giu
-  for (const m of text.matchAll(liste)) for (const z of m[1].matchAll(/\d+/g)) ids.add(Number(z[0]))
+  const liste = /(?<![\p{L}\p{N}])(?:Kennung(?:en)?|IDs?|titleIds?|Titel-?IDs?)\s*[:=#]?\s*((?:#?(?:(?<!\d)-)?\d+(?:\s*(?:,|und|\/)\s*)?)+)/giu
+  for (const m of text.matchAll(liste)) for (const z of m[1].matchAll(/-?\d+/g)) ids.add(Number(z[0]))
   // „Titel 169754“ (PR 6582): nur ab MIN_ZIFFERN_TITEL Ziffern, sonst nennte „Staffel 2, Titel 2“ oder „Titel 120“ eine Kennung.
   for (const m of text.matchAll(TITEL_NUMMER)) ids.add(Number(m[1]))
   return ids

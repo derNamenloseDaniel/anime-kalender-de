@@ -12,9 +12,9 @@
   { "name": "alte Zeile: Link wieder auf die Titelseite", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
     "aenderungen": [{ "datei": "extension/amazon.js", "suche": "globalThis.akPrimeEintragAdresse(f.kennung, () => {})", "ersetze": "liste[lauf.titel]?.url" }] },
   { "name": "Gruppen: Gesperrtes bleibt unter „selbst prüfen“", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
-    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "eintraege.filter((e) => !gesperrt(e))", "ersetze": "eintraege" }] },
+    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "|| /in dieser Region gesperrt$/.test(grund)", "ersetze": "" }] },
   { "name": "Gruppen: Gesperrtes fällt ganz heraus", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
-    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "eintraege: eintraege.filter(gesperrt)", "ersetze": "eintraege: []" }] },
+    "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "['pruefen', 'wartet', 'zurueck']", "ersetze": "['pruefen', 'wartet']" }] },
   { "name": "Gruppen: Eintrag ohne Grund bricht", "tests": ["node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"],
     "aenderungen": [{ "datei": "extension/prime-titelseite.js", "suche": "test(e.grund ?? '')", "ersetze": "test(e.grund.trim())" }] }
 ]

@@ -24,6 +24,8 @@ export interface Kandidat {
   duell?: true
   /** Staffelnummer, wenn der Einstieg nicht der erste Teil der Reihe ist („Beginnt mit Staffel n"). */
   ab?: number
+  /** Nur neben `ab`: Zu Teil 1 der Reihe ist keine deutsche Fassung bekannt. Fehlt es, gibt es Teil 1 auf Deutsch, nur nicht im Pool (Disc, schwache Wertung). */
+  ohne1?: true
 }
 
 export interface EmpfehlungsDatei {
@@ -91,12 +93,12 @@ function anbieter(t: Title): Kandidat['p'] {
   return liste
 }
 
-/** `duell`: Teil 1 der Reihe liegt im Pool (oder die Reihe kennt keinen anderen); sonst `ab`: die Staffelnummer des Einstiegs, soweit zählbar. */
-function reihenMerkmal(t: Title, teile: FranchiseMember[], poolIds: Set<number>, kopf: Title | undefined): Pick<Kandidat, 'duell' | 'ab'> {
+/** `duell`: Teil 1 der Reihe liegt im Pool (oder die Reihe kennt keinen anderen); sonst `ab`: die Staffelnummer des Einstiegs, soweit zählbar, mit `ohne1` nach derselben Marke wie „✕ DE“ in der Reihenliste. */
+function reihenMerkmal(t: Title, teile: FranchiseMember[], poolIds: Set<number>, kopf: Title | undefined): Pick<Kandidat, 'duell' | 'ab' | 'ohne1'> {
   const erster = ersterTeil(teile)
   if (!erster || poolIds.has(erster.id) || ausstrahlungsZeit(t) <= ausstrahlungsZeit(erster)) return { duell: true }
   const nr = staffelNummer(t, teile, kopf)
-  return nr && nr >= 2 ? { ab: nr } : {}
+  return nr && nr >= 2 ? { ab: nr, ...(erster.ohneSynchro && { ohne1: true as const }) } : {}
 }
 
 /** Baut die Pool-Datei aus den ausgelieferten Titeln und den Reihen. Reine Funktion, deterministisch. */
@@ -152,6 +154,7 @@ export function pruefeEmpfehlung(d: EmpfehlungsDatei, titles: Title[]): string[]
     const t = nachId.get(k.id)
     if (!t || !imEmpfehlungsPool(t)) fehler.push(`Einstieg ${k.id} liegt nicht im Pool`)
     if (k.ab !== undefined && (k.duell || k.ab < 2)) fehler.push(`Einstieg ${k.id}: ab ${k.ab} bei duell=${k.duell ?? false}`)
+    if (k.ohne1 && k.ab === undefined) fehler.push(`Einstieg ${k.id}: ohne1 ohne ab`)
     if (k.g.some((i) => !d.genres[i]) || k.k.some((i) => !d.keywords[i])) fehler.push(`Einstieg ${k.id}: Index außerhalb der Wörterbücher`)
   }
   for (const [id, einstieg] of Object.entries(d.reihe)) {

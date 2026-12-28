@@ -1,5 +1,5 @@
 /**
- * Die ersten Karten der Datenbank im HTML (`lib/datenbank-rohbau.ts`, `lib/rohbau-skript.ts`, 28.12.2026):
+ * Die ersten Karten der Datenbank im HTML (`lib/datenbank-rohbau.ts`, gemeinsam mit den News `lib/ansicht-rohbau.ts` und `lib/rohbau-skript.ts`, 28.12.2026):
  * 1. Der Bau zeichnet mit den echten Bausteinen genau die ersten vier Karten des Tages, ohne Kennungen und Marken, an denen App und Prüfungen die echte Liste finden.
  * 2. In der Seite lädt das Start-Bündel weiter sofort, startet aber nur über das Skript.
  * 3. Das Skript läuft hier im nachgebauten Browser: wann der Rohbau gilt, wann das Bündel startet, wann er geht, und dass kein Tippen verloren geht.
@@ -13,8 +13,10 @@ import type { DatenbankKopf } from '../shared/datenbank-kopf.ts'
 import type { DataMeta } from '../shared/types.ts'
 import { HAUPT_RAHMEN } from '../web/src/lib/haupt-rahmen.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
-import { mitRohbau, rohbauHtml, rohbauMaengel, schreibeDatenbankRohbau } from './lib/datenbank-rohbau.ts'
-import { ROHBAU_SKRIPT } from './lib/rohbau-skript.ts'
+import { mitRohbau, schreibeRohbau } from './lib/ansicht-rohbau.ts'
+import { DATENBANK_ROHBAU, datenbankHtml } from './lib/datenbank-rohbau.ts'
+import { rohbauMaengel, schreibeRohbauten } from './lib/rohbauten.ts'
+import { ROHBAU_SKRIPT, type RohbauRegeln } from './lib/rohbau-skript.ts'
 
 const HEUTE = '2026-12-28'
 const MORGEN = '2026-12-29'
@@ -53,13 +55,13 @@ const alsMorgen = async <T>(f: () => Promise<T>): Promise<T> => {
 }
 
 console.log('\nBau: die ersten Karten aus der Kopfdatei')
-const html = await rohbauHtml(kopf, meta, HEUTE)
+const html = await datenbankHtml(kopf, meta, HEUTE)
 pruefe('genau die ersten vier Karten in ihrer Reihenfolge', karten(html) === '1234', karten(html))
 pruefe('die Zahlen der ganzen Liste', html.includes('6.609 Ergebnisse') && html.includes('6.509 mit'))
-pruefe('am Folgetag des Baus dessen Karten und Zahlen', await alsMorgen(async () => { const m = await rohbauHtml(kopf, meta, MORGEN); return karten(m) === '6123' && m.includes('6.610 Ergebnisse') }))
-pruefe('danach keine', await rohbauHtml(kopf, meta, '2026-12-30') === '')
-pruefe('mit weniger als vier Titeln keine: Die zweite Reihe bliebe leer', await rohbauHtml({ ...kopf, titles: titles.slice(0, 3), morgen: undefined } as unknown as DatenbankKopf, meta, HEUTE) === '')
-pruefe('mit genau vier Titeln schon', karten(await rohbauHtml({ ...kopf, titles: titles.slice(0, 4), morgen: undefined } as unknown as DatenbankKopf, meta, HEUTE)) === '1234')
+pruefe('am Folgetag des Baus dessen Karten und Zahlen', await alsMorgen(async () => { const m = await datenbankHtml(kopf, meta, MORGEN); return karten(m) === '6123' && m.includes('6.610 Ergebnisse') }))
+pruefe('danach keine', await datenbankHtml(kopf, meta, '2026-12-30') === '')
+pruefe('mit weniger als vier Titeln keine: Die zweite Reihe bliebe leer', await datenbankHtml({ ...kopf, titles: titles.slice(0, 3), morgen: undefined } as unknown as DatenbankKopf, meta, HEUTE) === '')
+pruefe('mit genau vier Titeln schon', karten(await datenbankHtml({ ...kopf, titles: titles.slice(0, 4), morgen: undefined } as unknown as DatenbankKopf, meta, HEUTE)) === '1234')
 const bilder = [...html.matchAll(/<img[^>]*>/g)].map((m) => / src="[^"]*bild(\d)/.exec(m[0])?.[1] ?? '-').join('')
 pruefe('nur das erste Cover hat eine Quelle, die anderen warten wie in der Ansicht', bilder === '1---', bilder)
 pruefe('Kopfleiste und Werkzeugleiste des Handys sind dabei', html.includes('Alle Anbieter. Auf Deutsch.') && html.includes('Entdecken') && html.includes('fixed inset-x-0 bottom-0'))
@@ -72,20 +74,20 @@ pruefe('keine Kennungen, Adressen und Marken der echten Liste', marken === null,
 pruefe('keine zweite Hauptregion, keine Überschrift nur für Vorlesende, kein eigenes Vorladen', !/<main|<h1|<link|<script/.test(html))
 pruefe('danach ist wieder kein Browser da', typeof (globalThis as { window?: unknown }).window === 'undefined' && typeof (globalThis as { document?: unknown }).document === 'undefined')
 Object.assign(globalThis, { window: 'vorher' })
-await rohbauHtml(kopf, meta, HEUTE)
+await datenbankHtml(kopf, meta, HEUTE)
 pruefe('ein vorhandenes window bleibt', (globalThis as { window?: unknown }).window === 'vorher')
 delete (globalThis as { window?: unknown }).window
 
 console.log('\nSeite: Bündel und Platz')
 const SEITE = '<html><head><script type="module" crossorigin src="/assets/index-A$&.js"></script></head><body><div id="ak-ladeschirm"></div><div id="root"></div></body></html>'
-const seite = mitRohbau(SEITE, '<i>$1 roh</i>', HEUTE)
+const seite = mitRohbau(SEITE, '<i>$1 roh</i>', { tag: HEUTE })
 pruefe('das Bündel lädt vor, startet aber nicht von selbst', seite.includes('<link rel="modulepreload" crossorigin href="/assets/index-A$&.js">') && !seite.includes('<script type="module"'))
 pruefe('der Rohbau steht für Vorlesende stumm vor der App, sein Skript dazwischen', /<div id="ak-rohbau" aria-hidden="true"><i>\$1 roh<\/i><\/div>\s*<script>[^]*<\/script>\s*<div id="root"><\/div>/.test(seite))
 pruefe('unsichtbar, bis das Skript ihn zeigt', seite.includes('#ak-rohbau{display:none;'))
-pruefe('das Skript bekommt Bündel und Tag', seite.includes(`("/assets/index-A$&.js", "${HEUTE}")</script>`))
-pruefe('ohne Karten bleibt die Seite, wie sie war', mitRohbau(SEITE, '', HEUTE) === SEITE)
-pruefe('ohne Bündel bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('<script type="module"', '<script'), 'x', HEUTE)))
-pruefe('ohne Platz für die App bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('id="root"', 'id="wurzel"'), 'x', HEUTE)))
+pruefe('das Skript bekommt Bündel und Tag', seite.includes(`({"buendel":"/assets/index-A$&.js","tag":"${HEUTE}"})</script>`))
+pruefe('ohne Karten bleibt die Seite, wie sie war', mitRohbau(SEITE, '', { tag: HEUTE }) === SEITE)
+pruefe('ohne Bündel bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('<script type="module"', '<script'), 'x', { tag: HEUTE })))
+pruefe('ohne Platz für die App bricht der Bau ab', await wirft(() => mitRohbau(SEITE.replace('id="root"', 'id="wurzel"'), 'x', { tag: HEUTE })))
 
 const dist = mkdtempSync(join(tmpdir(), 'datenbank-rohbau-'))
 try {
@@ -94,13 +96,16 @@ try {
   const datei = join(dist, 'datenbank/index.html')
   writeFileSync(join(dist, 'data', 'meta.json'), JSON.stringify(meta))
   writeFileSync(datei, SEITE)
-  pruefe('ohne Kopfdatei bleibt die Seite, wie sie war, und die Wache still', (await schreibeDatenbankRohbau(dist, HEUTE)).startsWith('keiner') && readFileSync(datei, 'utf8') === SEITE && rohbauMaengel(dist, HEUTE).length === 0)
+  pruefe('ohne Kopfdatei bleibt die Seite, wie sie war, und die Wache still', (await schreibeRohbau(DATENBANK_ROHBAU, dist, HEUTE)).startsWith('datenbank/ ohne') && readFileSync(datei, 'utf8') === SEITE && (await rohbauMaengel(dist, HEUTE)).length === 0)
   writeFileSync(join(dist, 'data', 'datenbank-kopf.json'), JSON.stringify(kopf))
-  pruefe('Wache nach dem Bau: fehlt der Rohbau, obwohl die Kopfdatei gilt, ist das ein Mangel, auch am Folgetag', rohbauMaengel(dist, HEUTE).length === 1 && rohbauMaengel(dist, MORGEN).length === 1)
-  pruefe('gilt sie nicht mehr, nicht', rohbauMaengel(dist, '2026-12-30').length === 0)
-  pruefe('dann schreibt der Bau auch keinen', (await schreibeDatenbankRohbau(dist, '2026-12-30')).startsWith('keiner') && readFileSync(datei, 'utf8') === SEITE)
-  const meldung = await schreibeDatenbankRohbau(dist, HEUTE)
-  pruefe('der Bau schreibt ihn in die Seite', meldung.startsWith('4 Karten') && karten(readFileSync(datei, 'utf8')) === '1234' && readFileSync(datei, 'utf8').includes(`"${HEUTE}")</script>`) && rohbauMaengel(dist, HEUTE).length === 0, meldung)
+  pruefe('Wache nach dem Bau: fehlt der Rohbau, obwohl die Kopfdatei gilt, ist das ein Mangel, auch am Folgetag', (await rohbauMaengel(dist, HEUTE)).length === 1 && (await alsMorgen(() => rohbauMaengel(dist, MORGEN))).length === 1)
+  pruefe('gilt sie nicht mehr, nicht', (await rohbauMaengel(dist, '2026-12-30')).length === 0)
+  pruefe('dann schreibt der Bau auch keinen', (await schreibeRohbau(DATENBANK_ROHBAU, dist, '2026-12-30')).startsWith('datenbank/ ohne') && readFileSync(datei, 'utf8') === SEITE)
+  const meldung = await schreibeRohbau(DATENBANK_ROHBAU, dist, HEUTE)
+  pruefe('der Bau schreibt ihn in die Seite', /^datenbank\/ \d+ KB$/.test(meldung) && karten(readFileSync(datei, 'utf8')) === '1234' && readFileSync(datei, 'utf8').includes(`"tag":"${HEUTE}"})</script>`) && (await rohbauMaengel(dist, HEUTE)).length === 0, meldung)
+  writeFileSync(datei, SEITE)
+  const alle = await schreibeRohbauten(dist, HEUTE)
+  pruefe('… auch über die Liste aller Ansichten, die News ohne Kopfdatei bleiben aus', alle[0] === meldung && alle[1]!.startsWith('news/ ohne') && karten(readFileSync(datei, 'utf8')) === '1234', alle)
 } finally {
   rmSync(dist, { recursive: true, force: true })
 }
@@ -115,6 +120,8 @@ interface Lage {
   tag?: string
   lcp?: boolean
   bildDa?: boolean
+  regeln?: Omit<RohbauRegeln, 'tag'>
+  speicher?: Record<string, string>
 }
 type Hoerer = (e: unknown) => void
 interface Karte {
@@ -141,6 +148,7 @@ class Stand {
   hoerer: Record<string, Hoerer> = {}
   wecker: Wecker[] = []
   rahmen: (() => void)[] = []
+  gelesen = false
   klassen = new Set(['ak-laedt', 'ak-geruest'])
   feuere(name: string, e: object = {}): void {
     this.hoerer[name]?.(e)
@@ -166,7 +174,7 @@ function dokumentFuer(b: Stand, vorgeladen: string | null, bildDa: boolean): obj
   const merke = (art: string) => (name: string, f: Hoerer) => void (b.hoerer[`${art}-${name}`] = f)
   const bild = { complete: bildDa, getAttribute: () => '/a.jpg', addEventListener: merke('bild') }
   const stil = { set display(w: string) { b.sichtbar = w === 'block' } }
-  const rohbau = { style: stil, querySelector: () => bild, remove: () => void (b.weg = true), addEventListener: merke('rohbau') }
+  const rohbau = { style: stil, querySelector: (wahl: string) => (wahl === '.ak-ungelesen' ? { remove: () => void (b.gelesen = true) } : bild), remove: () => void (b.weg = true), addEventListener: merke('rohbau') }
   const ziel = (x: number, y: number) => ({ dispatchEvent: (e: { type: string }) => void (b.geklickt = `${e.type} ${x},${y} ${b.weg ? 'danach' : 'davor'}`) })
   const jeId: Record<string, () => object | null> = { 'ak-rohbau': () => rohbau, 'ak-fehler': () => (b.fehler ? {} : null) }
   const jeWahl: Record<string, () => object | null> = {
@@ -184,7 +192,7 @@ function dokumentFuer(b: Stand, vorgeladen: string | null, bildDa: boolean): obj
   }
 }
 
-function browser({ geruest = true, vorgeladen = '/a.jpg', breite = 390, hoehe = 844, art = 'navigate', tag = HEUTE, lcp = true, bildDa = false }: Lage = {}): Stand {
+function browser({ geruest = true, vorgeladen = '/a.jpg', breite = 390, hoehe = 844, art = 'navigate', tag = HEUTE, lcp = true, bildDa = false, regeln = {}, speicher = {} }: Lage = {}): Stand {
   const b = new Stand()
   if (!geruest) b.klassen.delete('ak-geruest')
   class Beobachter {
@@ -200,6 +208,7 @@ function browser({ geruest = true, vorgeladen = '/a.jpg', breite = 390, hoehe = 
   }
   const umwelt = {
     document: dokumentFuer(b, vorgeladen, bildDa),
+    localStorage: { getItem: (k: string) => speicher[k] ?? null },
     innerWidth: breite,
     innerHeight: hoehe,
     performance: { getEntriesByType: () => [{ type: art }] },
@@ -212,7 +221,7 @@ function browser({ geruest = true, vorgeladen = '/a.jpg', breite = 390, hoehe = 
     setInterval: (f: () => void, ms: number) => b.wecker.push({ bei: ms, f, alle: ms }),
     clearInterval: (n: number) => void (b.wecker[n - 1]!.bei = Infinity),
   }
-  new Function(...Object.keys(umwelt), `(${ROHBAU_SKRIPT})('/b.js', '${HEUTE}')`)(...Object.values(umwelt))
+  new Function(...Object.keys(umwelt), `(${ROHBAU_SKRIPT})(${JSON.stringify({ buendel: '/b.js', tag: HEUTE, ...regeln })})`)(...Object.values(umwelt))
   return b
 }
 
@@ -225,6 +234,11 @@ for (const [name, lage] of NICHT) {
   pruefe(`nicht: ${name}; er fällt weg, das Bündel startet sofort`, !b.sichtbar && b.weg && b.start === 1, { sichtbar: b.sichtbar, weg: b.weg, start: b.start })
 }
 pruefe('gerade noch: 639 px breit, 960 px hoch', browser({ breite: 639, hoehe: 960 }).sichtbar)
+const NEWS: RohbauRegeln['ohne'] = [['favorites', '\\d'], ['ecchiZeigen', '1']]
+const gilts = (speicher: Record<string, string>) => browser({ regeln: { ohne: NEWS }, speicher }).sichtbar
+pruefe('News: nicht mit gemerkten Titeln oder eingeschaltetem Ecchi, aber mit leerer Merkliste', !gilts({ favorites: '[21]' }) && !gilts({ ecchiZeigen: '1' }) && gilts({ favorites: '[]', ecchiZeigen: '0' }) && gilts({}))
+const gelesen = (stand: string) => browser({ regeln: { gelesen: ['pn-gesehen', '2026-12-28'] }, speicher: { 'pn-gesehen': stand } })
+pruefe('News: wer alles gelesen hat, sieht keinen Punkt, sonst schon', gelesen('2026-12-28').gelesen && gelesen('2026-12-28').sichtbar && !gelesen('2026-12-27').gelesen && !browser().gelesen)
 
 console.log('\nSkript: wann das Bündel startet')
 let b = browser()

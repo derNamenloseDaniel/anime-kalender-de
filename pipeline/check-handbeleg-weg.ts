@@ -16,7 +16,7 @@ import { ordneCrSerienZu } from './bau/09-4-1-serien.ts'
 import { schliesseWegeAb } from './bau/11-wege-abschluss.ts'
 import { kennzeichneDeutschLautJustwatch } from './bau/11-6-jw-vertrauen.ts'
 import { suchadressenInTemp } from './lib/suchadressen-temp.ts'
-import { behalteNurHandbelegteWege, kanalHandbelegWege } from './lib/handbeleg-weg.ts'
+import { behalteNurHandbelegteWege, handbelegteWege, kanalHandbelegWege } from './lib/handbeleg-weg.ts'
 import { verschmelze, type DubCheck } from './lib/dub-confirmed.ts'
 import { ohneKanalSprache } from './lib/kanal-titel.ts'
 import { baueNews, type NewsHistorie } from './lib/news.ts'
@@ -113,7 +113,7 @@ pruefe('Gegenprobe: ein „nicht verfügbar“ des deutschen Katalogs entfernt a
 console.log('\nTitel nur bei aniSearch (behalteNurHandbelegteWege):')
 const behalten = (checks: DubCheck[], streams: StreamLink[]): StreamLink[] => {
   const t = titel(OVA, streams)
-  behalteNurHandbelegteWege(t, checks)
+  behalteNurHandbelegteWege(t, handbelegteWege(checks))
   return t.streams
 }
 const mitHerkunft = behalten([ja()], [weg(URL_BELEG), weg('https://www.netflix.com/title/1', { platform: 'netflix' })])
@@ -184,7 +184,7 @@ const primeWeg = (url: string, rest: Partial<StreamLink> = {}): StreamLink => we
 const ASIN_URL = 'https://www.amazon.de/gp/video/detail/B0KANALTST'
 const jwTitel = (id: number, checks: DubCheck[], gti: string, nurHandbeleg = true): StreamLink => {
   const t = titel(id, [primeWeg(ASIN_URL)])
-  if (nurHandbeleg) behalteNurHandbelegteWege(t, checks)
+  if (nurHandbeleg) behalteNurHandbelegteWege(t, handbelegteWege(checks))
   for (const s of t.streams) s.url = gti
   const titles = new Map([[id, t]])
   kennzeichneDeutschLautJustwatch({ titles, tmdbMehrdeutig: new Set(), alleChecks: checks })

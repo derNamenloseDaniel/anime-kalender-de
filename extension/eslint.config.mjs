@@ -90,6 +90,7 @@ export default [
         akNetflixRandUneinheitlich: 'readonly',
         akNetflixGrenzeVersuchen: 'readonly',
         akNetflixListeWarten: 'readonly',
+        akNetflixTitelArt: 'readonly',
         akNetflixGrundOffen: 'readonly',
         akNetflixStoerung: 'readonly',
         akNetflixTitelUeberspringen: 'readonly',

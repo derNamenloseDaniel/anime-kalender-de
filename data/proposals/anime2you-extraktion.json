@@ -1894,6 +1894,11 @@
       "am": "2026-11-17",
       "vorschlaege": 0
     },
+    "1072474": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Vorbestellung, keine Preisaktion"
+    },
     "1072493": {
       "am": "2026-11-18",
       "vorschlaege": 5
@@ -2687,6 +2692,11 @@
       "am": "2026-12-25",
       "vorschlaege": 0,
       "grund": "Merchandise ohne Preisaktion, nur Japan-Versand"
+    },
+    "1078859": {
+      "am": "2026-12-28",
+      "vorschlaege": 0,
+      "grund": "nur Figur-Ankündigung, kein neuer Termin"
     },
     "1078891": {
       "am": "2026-12-18",

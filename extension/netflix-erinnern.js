@@ -157,12 +157,16 @@ const filmFenster = (wartet, o, tun) => {
   return { ...wartet, filmFrei: true }
 }
 
+/** Grund je Titelart, die keine Folgenliste verspricht (`akNetflixTitelArt`); eine Serie und ein Aufruf ohne Art stehen nicht darin. */
+const GRUND_OHNE_FOLGENLISTE = { film: 'Film ohne Zuordnung zur Prüfliste', offen: 'Film oder Serie unklar' }
+const ohneFolgenliste = (art) => art in GRUND_OHNE_FOLGENLISTE
+
 /** Wie `listeWartenSchritt`, dazu die Frist dieses Wartens (leeres Titelfenster, auch das eines Films: `LEER_NACH_MS`, sonst `o.frist`) für die Anzeige. */
 globalThis.akNetflixListeWarten = (wartet, o, tun) => {
   const neu = listeWartenSchritt(wartet, o, tun)
   if (!neu || neu.entschieden || neu.filmFrei) return neu
   const kurz = globalThis.akNetflixTitelfensterLeer?.(o.merkmale?.())
-  return { ...neu, film: Boolean(o.film), frist: kurz ? Math.min(LEER_NACH_MS, o.frist) : o.frist }
+  return { ...neu, film: Boolean(o.film) || ohneFolgenliste(o.art), frist: kurz ? Math.min(LEER_NACH_MS, o.frist) : o.frist }
 }
 
 /** Die erste Handlung des Titelfensters (Text des Dialogs) ist „Erinnern": Netflix zeigt dort keine Folgenliste und kein „Abspielen". */
@@ -180,7 +184,7 @@ globalThis.akNetflixWartetText = (wartet, jetzt) => {
 
 /**
  * Ein Takt des Wartens auf die Folgenliste. `wartet`: `{ seite, seit, entschieden? }` oder `null`;
- * `o`: `{ seite, reihe, erinnern, frist, jetzt, durchlauf, merkmale? }` (`merkmale()`: Seitenmerkmale für die Spur); `tun`: `{ spur, uebersprungen (Map Kennung → Grund), weiter, bremse? }` (`bremse`: `netflix-durchgang-steuerung.js`).
+ * `o`: `{ seite, reihe, erinnern, art?, frist, jetzt, durchlauf, merkmale? }` (`merkmale()`: Seitenmerkmale für die Spur); `tun`: `{ spur, uebersprungen (Map Kennung → Grund), weiter, bremse? }` (`bremse`: `netflix-durchgang-steuerung.js`).
  * Gibt den neuen Wartestand zurück.
  */
 const listeWartenSchritt = (wartet, o, tun) => {
@@ -234,8 +238,8 @@ const listeWartenSchritt = (wartet, o, tun) => {
     tun.weiter()
     return { ...wartet, entschieden: true }
   }
-  tun.spur('keine Folgenliste', { ...dazu, seite: merkmale })
-  tun.uebersprungen.set(o.reihe, `keine Folgenliste in ${Math.round(o.frist / 1000)} s`)
+  tun.spur('keine Folgenliste', { ...dazu, art: o.art, seite: merkmale })
+  tun.uebersprungen.set(o.reihe, `${GRUND_OHNE_FOLGENLISTE[o.art] ?? 'keine Folgenliste'} in ${Math.round(o.frist / 1000)} s`)
   tun.weiter()
   return null
 }

@@ -25,6 +25,18 @@ export const GUIDE_NAMEN: Record<string, number> = {
   'tranen der erinnerung': 1029,
   'stimme des herzens': 585,
   'detektiv conan das 1 million dollar pentagram': 169754,
+  'oshi no ko mein star': 150672,
+  'pokemon reisen': 112153,
+}
+
+/**
+ * Staffelnamen, unter denen der Guide wieder bei 1 zählt, während unser Titel durchzählt: `davor` sind die Folgen der Staffeln davor
+ * (`data/curated/horizonte-staffeln.yaml`, `pokemon-staffeln.yaml`). Geprüft an den Guides KW 45 bis 52/2026: jede Folge gleich dem Programm von RTL+.
+ */
+export const GUIDE_STAFFELN: Record<string, { titleId: number; davor: number }> = {
+  'pokemon horizonte gute aussichten': { titleId: 158871, davor: 89 },
+  'pokemon horizonte wunder in sicht': { titleId: 158871, davor: 136 },
+  'pokemon meister reisen': { titleId: 112153, davor: 48 },
 }
 
 /**
@@ -67,14 +79,16 @@ function kandidaten(guides: Guides, { titles, zuordnen }: GuideKontext, meldunge
   const aus: Kandidat[] = []
   for (const g of Object.values(guides)) {
     for (const e of g.eintraege) {
-      const basisId = GUIDE_NAMEN[namensKern(e.titel)] ?? zuordnen(e.titel)
+      const kern = namensKern(e.titel)
+      const staffel = GUIDE_STAFFELN[kern]
+      const basisId = staffel?.titleId ?? GUIDE_NAMEN[kern] ?? zuordnen(e.titel)
       const titel = basisId === undefined ? undefined : titles.get(basisId)
       /* Ein Film und eine Serie können gleich heißen: Nur ein Film-Eintrag ohne Nummer gehört zu einem Film. */
       if (!titel || (titel.format === 'MOVIE') !== (e.nr === undefined)) {
         fremd.add(e.titel)
         continue
       }
-      const ziel = e.nr === undefined ? { titleId: titel.id } : staffelDerNummer(titel.id, e.nr, titles)
+      const ziel = e.nr === undefined ? { titleId: titel.id } : staffelDerNummer(titel.id, e.nr + (staffel?.davor ?? 0), titles)
       if (ziel) aus.push({ ...e, gelesenAm: g.gelesenAm, link: g.link, start: zeitpunkt(e.tag, e.zeit), basisId: titel.id, ziel })
       else jenseits.push(kurz(e))
     }

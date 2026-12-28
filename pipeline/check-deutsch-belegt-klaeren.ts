@@ -9,6 +9,9 @@ import { anbieterJaTrotzOffen, deutschBelegtTrotzOffen } from './lib/deutsch-bel
 import { SPRACH_NOTIZEN } from './lib/meldungen.ts'
 import { schlussFehler } from './lib/pruefung.ts'
 import type { Release, Title } from '../shared/types.ts'
+import { ergaenzteFolgen, expandEvents } from '../shared/logic.ts'
+import { waehleTageshighlight } from '../shared/tages-highlight.ts'
+import { folgenAuskunft } from '../web/src/components/detail/folgen-angabe.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -97,6 +100,40 @@ console.log('\nAutomatischer Termin mit Handbeleg (Fool Night 213457):')
   pruefe('Handbeleg mit dub:false zählt nicht', lauf2(termin(), belegt, [{ ...beleg, dub: false }]).length === 0)
   const ohneAdresse = termin({ platformUrl: undefined })
   pruefe('Termin ohne Adresse: Beleg des Anbieters genügt, Adresse aus dem Beleg', lauf2(ohneAdresse, belegt, [beleg]).length === 1 && ohneAdresse.sources.includes(NETFLIX))
+}
+
+console.log('\nWochenserie, nur die ersten Folgen gemessen (Twisted-Wonderland Staffel 2, 28.12.2026):')
+{
+  const beleg: DubCheck = { anilistId: 7, platform: 'netflix', url: NETFLIX, dub: true, checkedAt: '2026-11-26' }
+  const plan = (mehr: Partial<Release['schedule']> = {}) => ({ firstEpisodeDate: '2026-11-23', episodeCount: 4, belegtBis: { folge: 2, am: '2026-11-26' }, ...mehr }) as Release['schedule']
+  const serie = (mehr: Partial<Release['schedule']> = {}, extra: Partial<Release> = {}) => termin({ releaseType: 'weekly', schedule: plan(mehr), ...extra })
+  const klaere = (r: Release, zusagen: string[] = []) => {
+    klaereDeutschBelegteTermine([r], new Map([[7, belegt]]), new Set(zusagen), [beleg], HEUTE)
+    return expandEvents(r).map((e) => e.sprache ?? 'deutsch').join()
+  }
+  const teil = serie()
+  pruefe('bis Folge 2 gemessen: 1 und 2 deutsch, ab 3 „Synchro offen“', klaere(teil) === 'deutsch,deutsch,offen,offen' && teil.sprache === undefined, expandEvents(teil))
+  const alle = serie({ belegtBis: { folge: 4, am: '2026-11-26' } })
+  pruefe('alle Folgen gemessen: keine offen, kein Vermerk', klaere(alle) === 'deutsch,deutsch,deutsch,deutsch' && alle.schedule.belegtBis?.danachOffen === undefined)
+  pruefe('nur die letzte fehlt: sie ist offen', klaere(serie({ belegtBis: { folge: 3, am: '2026-11-26' } })) === 'deutsch,deutsch,deutsch,offen')
+  const spaeter = serie({ firstEpisodeNumber: 3, belegtBis: { folge: 5, am: '2026-11-26' } })
+  pruefe('Zählung ab Folge 3: Folge 6 ist die letzte und offen', klaere(spaeter) === 'deutsch,deutsch,deutsch,offen', expandEvents(spaeter))
+  pruefe('die Meldung sagt die Synchro zu: keine Folge offen', klaere(serie(), ['https://a/']) === 'deutsch,deutsch,deutsch,deutsch')
+  pruefe('ein Termin von Hand: keine Folge offen', klaere(serie({}, { automatisch: undefined })) === 'deutsch,deutsch,deutsch,deutsch')
+  const stapel = termin({ schedule: plan() })
+  klaere(stapel)
+  pruefe('alle Folgen auf einmal: kein Vermerk', stapel.schedule.belegtBis?.danachOffen === undefined)
+  const ohneZahl = serie({ episodeCount: undefined })
+  klaere(ohneZahl)
+  pruefe('ohne Folgenzahl: kein Vermerk', ohneZahl.schedule.belegtBis?.danachOffen === undefined)
+  /* Nach dem Start: Eine offene Folge zählt nirgends als deutsche. */
+  const jetzt = new Date('2026-12-08T12:00:00Z')
+  pruefe('ergaenzteFolgen: nur bis zum Beleg', ergaenzteFolgen([{ from: 1, to: 1, dub: true }], [teil], 'netflix', jetzt).join() === '2' && ergaenzteFolgen([{ from: 1, to: 1, dub: true }], [alle], 'netflix', jetzt).join() === '2,3')
+  const pille = (r: Release) =>
+    folgenAuskunft({ title: titel([{ platform: 'netflix', url: NETFLIX, dub: true, dubRanges: [{ from: 1, to: 2, dub: true }] } as never], { episodes: 4 }), releases: [r], releaseJePlattform: new Map([['netflix', r]]), today: '2026-12-08', jetzt, t: (k: string, w?: Record<string, unknown>) => `${k} ${JSON.stringify(w ?? {})}` } as never)({ platform: 'netflix', url: NETFLIX, dub: true, dubRanges: [{ from: 1, to: 2, dub: true }] } as never)
+  pruefe('Pille: zwei erschienene Folgen, nicht drei', pille(teil).includes('1–2') && pille(alle).includes('1–3'), [pille(teil), pille(alle)])
+  const highlight = (heute: string) => waehleTageshighlight([{ ...teil, sources: ['https://a/'] } as Release], new Map([[7, { ...belegt, dubConfidence: 'high' } as Title]]), heute)?.folge
+  pruefe('Tageshighlight: eine offene Folge ist keins', highlight('2026-11-30') === 'Folge 2' && highlight('2026-12-07') === undefined, [highlight('2026-11-30'), highlight('2026-12-07')])
 }
 
 console.log('\nHandtermin „offen“, Anbieter führt Deutsch an anderer Adresse (Mugen Train, 23.12.2026):')

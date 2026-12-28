@@ -206,6 +206,8 @@ function stellenVon(
   alle: string[],
 ): Map<string, number> {
   const wo = new Map<string, number>()
+  /* Ein Wort allein hat keine Reihenfolge (`zusammenPunkte`); kurze Eingaben haben tausende Treffer. */
+  if (alle.length < 2) return wo
   for (const f of fundstellen) {
     const i = woerterOriginal(f.feld).indexOf(f.wort)
     if (i >= 0 && !wo.has(f.suchwort)) wo.set(f.suchwort, i)
@@ -441,7 +443,7 @@ function fundstellenFuer(
     bliebe im Namen blass, was den Treffer mitbegründet. Unscharf werden sie **nicht** gesucht:
     „a" ≈ „e" wäre in jedem zweiten Titel ein Treffer.
   */
-  for (const feld of alle) {
+  for (const feld of fueller.length ? alle : []) {
     for (const wort of woerterOriginal(feld.text)) {
       const nWort = normalize(wort)
       for (const teil of fueller) {

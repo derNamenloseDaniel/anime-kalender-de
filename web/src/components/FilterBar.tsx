@@ -2,7 +2,7 @@ import { useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import type { DataMeta } from '@shared/types.ts'
 import { activeFilterCount, type FilterState } from '../lib/filters.ts'
 import { useLang } from '../lib/i18n.tsx'
-import { FilterDetailsFeld } from './FilterDetails.tsx'
+import { DbFilterFeldLazy } from './filter/DbFilterLazy.tsx'
 import { FilterZaehlungsrahmen, type ZaehlKern } from './filter/FilterZaehlungsrahmen.tsx'
 
 /**
@@ -72,7 +72,7 @@ export function FilterBar({
       {open && (
         <div id={DOCK_FELD_ID} className="flex min-h-0 flex-1 flex-col animate-fade-in border-b border-ak-linie">
           <FilterZaehlungsrahmen kern={kern}>
-            <FilterDetailsFeld
+            <DbFilterFeldLazy
               meta={meta}
               filters={filters}
               onChange={onChange}

@@ -13,8 +13,6 @@ export const TEXTE_SPRECHER = {
   'filter.sprecher.mehr': '… {n} weitere – weiter eingrenzen',
   'filter.sprecher.laedt': 'Lädt …',
   'filter.sprecher.fehler': 'Die Sprecherliste konnte nicht geladen werden.',
-  'filter.sprecher.nochmal': 'Erneut versuchen',
   'filter.sprecher.datenLaedt': 'Titel der Sprecher werden geladen …',
-  'filter.sprecher.datenFehler': 'Die Titel der gewählten Sprecher konnten nicht geladen werden.',
   'filter.sprecher.hinweis': 'Zeigt Titel mit mindestens einem „mit“-Sprecher und ohne alle „ohne“-Sprecher.',
 }

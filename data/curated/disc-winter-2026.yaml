@@ -282,3 +282,110 @@
   buyUrl: https://animoon-publishing.de/products/strike-witches-staffel-2-vol-2
   schedule: { firstEpisodeDate: "2027-01-15" }
   sources: [https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/]
+
+# ---------------------------------------------------------------- peppermint-Komplettsets 04.12.2026 (N194)
+# Anime2You 1065912 (30.10.2026): „neue Komplett-Bundles … »Saekano« … »Magia Record« und »Fate/Grand Order«. Die Veröffentlichung aller vier Bundles ist für den 4. Dezember 2026 geplant.“
+# Dezember-Übersicht 1073705: „Fate/Grand Order – Film 1 bis 3“, „Magia Record – Staffel 1 bis 3“, „Saekano – Staffel 1 & 2 + Film“, je 04.12.2026. aniSearch nennt denselben Tag, die
+# enthaltenen Titel und „Deutsch“ als Tonspur (data/anisearch-artikel.json). Ein Eintrag je Titel, wie bei den Dragon-Ball-Z-Filmboxen. Kaufweg: in der Übersicht verlinkte Produktseite.
+
+# Fate/Grand Order (Artikel 222660 bei aniSearch: Camelot, 2 Filme, und Final Singularity)
+- slug: fate-grand-order-filmset-camelot-wandering-agateram
+  anilistId: 103276
+  titleDe: "Fate/Grand Order: The Movie - Divine Realm of the Round Table: Camelot - Wandering; Agateram"
+  platform: disc
+  releaseType: disc
+  publisher: "peppermint anime"
+  edition: "Komplettset mit allen drei Filmen, Limited Edition, Blu-ray"
+  buyUrl: https://akibapassshop.de/products/26p79-fate-grand-order-limited-movie-gesamtausgabe-bundle-bluray
+  schedule: { firstEpisodeDate: "2026-12-04" }
+  sources: [https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/, https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/, 'https://www.anisearch.de/article/222660,fate-grand-order-the-movie-divine-realm-of-the-round-table-camelot-final-singularity-set-limited-edition-blu-ray-3-filme']
+
+- slug: fate-grand-order-filmset-camelot-paladin-agateram
+  anilistId: 103277
+  titleDe: "Fate/Grand Order: The Movie - Divine Realm of the Round Table: Camelot - Paladin; Agateram"
+  platform: disc
+  releaseType: disc
+  publisher: "peppermint anime"
+  edition: "Komplettset mit allen drei Filmen, Limited Edition, Blu-ray"
+  buyUrl: https://akibapassshop.de/products/26p79-fate-grand-order-limited-movie-gesamtausgabe-bundle-bluray
+  schedule: { firstEpisodeDate: "2026-12-04" }
+  sources: [https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/, https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/, 'https://www.anisearch.de/article/222660,fate-grand-order-the-movie-divine-realm-of-the-round-table-camelot-final-singularity-set-limited-edition-blu-ray-3-filme']
+
+- slug: fate-grand-order-filmset-final-singularity-solomon
+  anilistId: 116756
+  titleDe: "Fate/Grand Order: Final Singularity - The Grand Temple of Time: Solomon"
+  platform: disc
+  releaseType: disc
+  publisher: "peppermint anime"
+  edition: "Komplettset mit allen drei Filmen, Limited Edition, Blu-ray"
+  buyUrl: https://akibapassshop.de/products/26p79-fate-grand-order-limited-movie-gesamtausgabe-bundle-bluray
+  schedule: { firstEpisodeDate: "2026-12-04" }
+  sources: [https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/, https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/, 'https://www.anisearch.de/article/222660,fate-grand-order-the-movie-divine-realm-of-the-round-table-camelot-final-singularity-set-limited-edition-blu-ray-3-filme']
+
+# Magia Record (Artikel 222667: alle drei Staffeln)
+- slug: magia-record-komplettset-staffel-1
+  anilistId: 104051
+  titleDe: "Magia Record: Puella Magi Madoka Magica Side Story"
+  platform: disc
+  releaseType: disc
+  publisher: "peppermint anime"
+  edition: "Komplettset mit allen drei Staffeln, DVD & Blu-ray"
+  buyUrl: https://akibapassshop.de/products/26p78-magia-record-gesamtausgabe-bluray
+  schedule: { firstEpisodeDate: "2026-12-04" }
+  sources: [https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/, https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/, 'https://www.anisearch.de/article/222667,magia-record-puella-magi-madoka-magica-side-story-staffel-1-3-komplettset-blu-ray']
+
+- slug: magia-record-komplettset-staffel-2
+  anilistId: 117002
+  titleDe: "Magia Record: Puella Magi Madoka Magica Side Story Staffel 2 - The Eve of Awakening"
+  platform: disc
+  releaseType: disc
+  publisher: "peppermint anime"
+  edition: "Komplettset mit allen drei Staffeln, DVD & Blu-ray"
+  buyUrl: https://akibapassshop.de/products/26p78-magia-record-gesamtausgabe-bluray
+  schedule: { firstEpisodeDate: "2026-12-04" }
+  sources: [https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/, https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/, 'https://www.anisearch.de/article/222667,magia-record-puella-magi-madoka-magica-side-story-staffel-1-3-komplettset-blu-ray']
+
+- slug: magia-record-komplettset-final-season
+  anilistId: 136080
+  titleDe: "Magia Record: Puella Magi Madoka Magica Side Story Final Season - Dawn of a Shallow Dream"
+  platform: disc
+  releaseType: disc
+  publisher: "peppermint anime"
+  edition: "Komplettset mit allen drei Staffeln, DVD & Blu-ray"
+  buyUrl: https://akibapassshop.de/products/26p78-magia-record-gesamtausgabe-bluray
+  schedule: { firstEpisodeDate: "2026-12-04" }
+  sources: [https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/, https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/, 'https://www.anisearch.de/article/222667,magia-record-puella-magi-madoka-magica-side-story-staffel-1-3-komplettset-blu-ray']
+
+# Saekano (Artikel 222661: beide Staffeln, zwei Specials und der Film)
+- slug: saekano-komplettset-staffel-1
+  anilistId: 20657
+  titleDe: "Saekano: How to Raise a Boring Girlfriend"
+  platform: disc
+  releaseType: disc
+  publisher: "peppermint anime"
+  edition: "Komplettset mit beiden Staffeln und Film, DVD & Blu-ray"
+  buyUrl: https://akibapassshop.de/products/26p76-saekano-how-to-raise-a-boring-girlfriend-bundle-bluray
+  schedule: { firstEpisodeDate: "2026-12-04" }
+  sources: [https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/, https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/, 'https://www.anisearch.de/article/222661,saekano-how-to-raise-a-boring-girlfriend-staffel-1-2-film-komplettset-blu-ray']
+
+- slug: saekano-komplettset-staffel-2
+  anilistId: 21180
+  titleDe: "Saekano: How to Raise a Boring Girlfriend.flat"
+  platform: disc
+  releaseType: disc
+  publisher: "peppermint anime"
+  edition: "Komplettset mit beiden Staffeln und Film, DVD & Blu-ray"
+  buyUrl: https://akibapassshop.de/products/26p76-saekano-how-to-raise-a-boring-girlfriend-bundle-bluray
+  schedule: { firstEpisodeDate: "2026-12-04" }
+  sources: [https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/, https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/, 'https://www.anisearch.de/article/222661,saekano-how-to-raise-a-boring-girlfriend-staffel-1-2-film-komplettset-blu-ray']
+
+- slug: saekano-komplettset-film
+  anilistId: 100675
+  titleDe: "Saekano the Movie: Finale"
+  platform: disc
+  releaseType: disc
+  publisher: "peppermint anime"
+  edition: "Komplettset mit beiden Staffeln und Film, DVD & Blu-ray"
+  buyUrl: https://akibapassshop.de/products/26p76-saekano-how-to-raise-a-boring-girlfriend-bundle-bluray
+  schedule: { firstEpisodeDate: "2026-12-04" }
+  sources: [https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/, https://www.anime2you.de/news/1065912/vier-peppermint-blu-ray-bundles-vorbestellbar/, 'https://www.anisearch.de/article/222661,saekano-how-to-raise-a-boring-girlfriend-staffel-1-2-film-komplettset-blu-ray']

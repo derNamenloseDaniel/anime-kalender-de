@@ -32,6 +32,7 @@
  * Stufe 2 sieht außerdem **nur Titel an**, nicht Genres, Keywords oder Studios.
  * Ein verrutschtes Genre-Wort träfe sonst hunderte Titel auf einmal.
  */
+import { ohneStaffelAngabe } from './such-varianten.ts'
 
 /**
  * Woher ein Treffer kommt — die Art bestimmt die Beschriftung im Hinweis.
@@ -510,13 +511,6 @@ function fundstellenFuer(
 }
 
 /**
- * Die Stufen 0 bis 4 je Eintrag (Rangfolge siehe `sucheMitFundstellen`).
- *
- * **Die teure ungefähre Stufe läuft nur, wo ihr Ergebnis noch zählt** (Daniel, 07.10.2026: „abc" über 18.863 Titel blockierte
- * die Seite 300 ms). Sie fragt für jeden Eintrag jedes Wort mit Tippabstand ab. Passt schon ein Titel streng, werden ihre Treffer
- * ohnehin verworfen; dann genügt sie für die wenigen Einträge, die sonst Stufe 4 wären — Ergebnis und Reihenfolge bleiben gleich.
- */
-/**
  * Die Suche arbeitet in **Schritten**: Alle `*Gen`-Funktionen sind Generatoren und geben nach `TAKT_MS` Millisekunden ab (`yield`) — nach Zeit statt
  * nach Anzahl, denn ein Eintrag kostet je nach Namensfülle ein Vielfaches des anderen. Wer sie
  * zu Ende laufen lässt (`treibe`), bekommt das alte, synchrone Verhalten; die Oberfläche lässt dazwischen den Hauptfaden frei und
@@ -545,19 +539,15 @@ function mische<T>(a: Bewertet<T>[], b: Bewertet<T>[]): Bewertet<T>[] {
   return aus
 }
 
-/**
- * Die Stufen 0 bis 4 je Eintrag (Rangfolge siehe `sucheGen`).
- *
- * **Die teure ungefähre Stufe läuft nur, wo ihr Ergebnis noch zählt** (Daniel, 07.10.2026: „abc" über 18.863 Titel blockierte
- * die Seite 300 ms). Sie fragt für jeden Eintrag jedes Wort mit Tippabstand ab. Passt schon ein Titel streng, werden ihre Treffer
- * ohnehin verworfen; dann genügt sie für die wenigen Einträge, die sonst Stufe 4 wären — Ergebnis und Reihenfolge bleiben gleich.
- */
-function* stufenGen<T>(
-  quelle: T[],
-  suchwoerter: string[],
-  genau: (item: T) => Suchfeld[],
-  titel: (item: T) => string[],
-): Generator<void, Bewertet<T>[]> {
+/** Was der strenge Durchgang über die Namen ergibt: die Titeltreffer (Stufen 0 bis 2) und der Rest für `zusatzStufen`. */
+interface Titelstufe<T> {
+  suchwoerter: string[]
+  sicher: Bewertet<T>[]
+  uebrig: { item: T; pos: number }[]
+}
+
+/** Die Stufen 0 bis 2 (Rangfolge siehe `sucheStufen`): nur Namen, nur wörtlich, deshalb billig. */
+function* titelStufen<T>(quelle: T[], suchwoerter: string[], titel: (item: T) => string[]): Generator<void, Titelstufe<T>> {
   const ganz = suchwoerter.join(' ')
   /*
     **Zusammengeschrieben ist dasselbe wie getrennt** (21.09.2026). „sandland" traf „Sand Land:
@@ -574,15 +564,28 @@ function* stufenGen<T>(
   for (let pos = 0; pos < quelle.length; pos++) {
     if (performance.now() - marke > TAKT_MS) { yield; marke = performance.now() }
     const item = quelle[pos]!
-    const namen = titel(item).map(normalize)
+    const felder = titel(item)
+    const namen = felder.map(normalize)
     const namenKompakt = kompaktZaehlt ? namen.map(kompakt) : []
     if (namen.some((n) => n === ganz) || namenKompakt.some((n) => n === ganzKompakt)) sicher.push({ item, rang: 0, abstand: 0, pos })
     else if (namen.some((n) => n.startsWith(ganz)) || namenKompakt.some((n) => n.startsWith(ganzKompakt))) sicher.push({ item, rang: 1, abstand: 0, pos })
-    else if (trifftGenau(suchwoerter, titel(item))) sicher.push({ item, rang: 2, abstand: keinWortanfang(suchwoerter, titel(item)) * 1000 + kuerzesterName(suchwoerter, titel(item)), pos })
+    else if (trifftGenau(suchwoerter, felder)) sicher.push({ item, rang: 2, abstand: keinWortanfang(suchwoerter, felder) * 1000 + kuerzesterName(suchwoerter, felder), pos })
     else uebrig.push({ item, pos })
   }
+  return { suchwoerter, sicher, uebrig }
+}
+
+/**
+ * Die Stufen 3 und 4 zu den Titeltreffern dazu.
+ *
+ * **Die teure ungefähre Stufe läuft nur, wo ihr Ergebnis noch zählt** (Daniel, 07.10.2026: „abc" über 18.863 Titel blockierte
+ * die Seite 300 ms). Sie fragt für jeden Eintrag jedes Wort mit Tippabstand ab. Passt schon ein Titel streng, werden ihre Treffer
+ * ohnehin verworfen; dann genügt sie für die wenigen Einträge, die sonst Stufe 4 wären — Ergebnis und Reihenfolge bleiben gleich.
+ */
+function* zusatzStufen<T>({ suchwoerter, sicher, uebrig }: Titelstufe<T>, genau: (item: T) => Suchfeld[], titel: (item: T) => string[]): Generator<void, Bewertet<T>[]> {
   const titelPasst = sicher.length > 0
   const spaet: Bewertet<T>[] = []
+  let marke = performance.now()
   for (let k = 0; k < uebrig.length; k++) {
     if (performance.now() - marke > TAKT_MS) { yield; marke = performance.now() }
     const { item, pos } = uebrig[k]!
@@ -608,22 +611,6 @@ export function sucheMitFundstellen<T>(
 
 type SucheErgebnis<T> = { item: T; rang: number; fundstellen: Fundstelle[] }[]
 
-const STAFFEL_WORT = /^(season|staffel|saison)$/
-const ZAHL_WORT = /^\d{1,2}(st|nd|rd|th)?$/
-
-/** Die Suchwörter ohne Staffelangabe („season 2“, „staffel 3“, „2. staffel“); `undefined`, wenn keine dabei war oder nichts übrig bliebe. */
-export function ohneStaffelAngabe(suchbegriff: string): string | undefined {
-  const w = woerter(suchbegriff)
-  const weg = new Set<number>()
-  w.forEach((x, i) => {
-    if (!STAFFEL_WORT.test(x)) return
-    if (ZAHL_WORT.test(w[i + 1] ?? '')) { weg.add(i); weg.add(i + 1) }
-    else if (ZAHL_WORT.test(w[i - 1] ?? '')) { weg.add(i); weg.add(i - 1) }
-  })
-  const rest = w.filter((_, i) => !weg.has(i))
-  return weg.size && rest.length ? rest.join(' ') : undefined
-}
-
 /**
  * Die Suche mit Rückfall (24.11.2026, „The Mighty Nein Season 2“): Findet der volle Begriff keinen Titel (rang ≤ 2), wird ohne
  * Staffelangabe noch einmal gesucht — die Staffel steht oft nur als Termin am Werk. Trägt ein Name die Angabe („… Season 2“), gewinnt der volle Begriff.
@@ -637,9 +624,9 @@ export function* sucheGen<T>(
 ): Generator<void, SucheErgebnis<T>> {
   const voll = yield* sucheStufen(quelle, suchbegriff, genau, titel, sichtbarerName)
   if (voll.some((t) => t.rang <= 2)) return voll
-  const kurz = ohneStaffelAngabe(suchbegriff)
+  const kurz = ohneStaffelAngabe(woerter(suchbegriff))
   if (kurz === undefined) return voll
-  const ohne = yield* sucheStufen(quelle, kurz, genau, titel, sichtbarerName)
+  const ohne = yield* sucheStufen(quelle, kurz.join(' '), genau, titel, sichtbarerName)
   return ohne.some((t) => t.rang <= 2) ? ohne : voll
 }
 
@@ -674,7 +661,7 @@ function* sucheStufen<T>(
     (nach Tippabstand) · 4 nur in Studio, Genre oder Keyword. Stufe 3 kommt nur hinzu,
     wenn kein Titel wörtlich passt — sonst hinge an „frieren" eine Liste ähnlicher Namen.
   */
-  const bewertet = yield* stufenGen(quelle, suchwoerter, genau, titel)
+  const bewertet = yield* zusatzStufen(yield* titelStufen(quelle, suchwoerter, titel), genau, titel)
   const titelPasst = bewertet.some((b) => b.rang <= 2)
   const behalten = bewertet.filter((b) => !titelPasst || b.rang !== 3)
   /*

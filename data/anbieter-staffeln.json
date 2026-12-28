@@ -1,4 +1,27 @@
 {
+ "70155547": {
+  "staffeln": [
+   {
+    "seq": 8,
+    "name": "Staffel 8  (26 Folgen)",
+    "folgen": 26,
+    "erste": 1
+   },
+   {
+    "seq": 9,
+    "name": "Staffel 9  (26 Folgen)",
+    "folgen": 26,
+    "erste": 1
+   },
+   {
+    "seq": 11,
+    "name": "Staffel 11  (26 Folgen)",
+    "folgen": 26,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2026-12-28"
+ },
  "70171942": {
   "staffeln": [
    {
@@ -103,7 +126,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "70180088": {
   "staffeln": [
@@ -253,7 +276,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "70252973": {
   "staffeln": [
@@ -300,7 +323,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "70254353": {
   "staffeln": [
@@ -369,7 +392,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "70297439": {
   "staffeln": [
@@ -1059,7 +1082,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "80057250": {
   "staffeln": [
@@ -1642,7 +1665,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "80115338": {
   "staffeln": [
@@ -2562,7 +2585,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "80201451": {
   "staffeln": [
@@ -2933,7 +2956,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "80225085": {
   "staffeln": [
@@ -3118,7 +3141,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "80238012": {
   "staffeln": [
@@ -3182,7 +3205,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "80240585": {
   "staffeln": [
@@ -3204,7 +3227,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "80242184": {
   "staffeln": [
@@ -3459,7 +3482,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "80994336": {
   "staffeln": [
@@ -3493,7 +3516,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "80994692": {
   "staffeln": [
@@ -3895,7 +3918,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81017193": {
   "staffeln": [
@@ -3923,7 +3946,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81019775": {
   "staffeln": [
@@ -4037,7 +4060,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81033445": {
   "staffeln": [
@@ -4059,7 +4082,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81035568": {
   "staffeln": [
@@ -4184,7 +4207,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81050064": {
   "staffeln": [
@@ -4307,7 +4330,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81058649": {
   "staffeln": [
@@ -4335,7 +4358,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81067223": {
   "staffeln": [
@@ -4387,7 +4410,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81076952": {
   "staffeln": [
@@ -4643,7 +4666,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81095103": {
   "staffeln": [
@@ -4716,7 +4739,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81103133": {
   "staffeln": [
@@ -4761,7 +4784,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81133419": {
   "staffeln": [
@@ -4901,7 +4924,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81161575": {
   "staffeln": [
@@ -5165,7 +5188,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81246530": {
   "staffeln": [
@@ -5249,7 +5272,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81273085": {
   "staffeln": [
@@ -5395,7 +5418,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81280926": {
   "staffeln": [
@@ -5406,7 +5429,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81280998": {
   "staffeln": [
@@ -5614,7 +5637,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81306319": {
   "staffeln": [
@@ -5826,7 +5849,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81398721": {
   "staffeln": [
@@ -6015,7 +6038,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81459282": {
   "staffeln": [
@@ -6225,7 +6248,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81557031": {
   "staffeln": [
@@ -6356,7 +6379,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81580433": {
   "staffeln": [
@@ -6373,7 +6396,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81588208": {
   "staffeln": [
@@ -6395,7 +6418,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81604827": {
   "staffeln": [
@@ -6451,7 +6474,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81612719": {
   "staffeln": [
@@ -6502,7 +6525,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81637333": {
   "staffeln": [
@@ -6606,7 +6629,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81642998": {
   "staffeln": [
@@ -6823,7 +6846,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81712068": {
   "staffeln": [
@@ -6897,7 +6920,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81732000": {
   "staffeln": [
@@ -6936,7 +6959,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81788312": {
   "staffeln": [
@@ -7003,7 +7026,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81936702": {
   "staffeln": [
@@ -7014,7 +7037,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81937398": {
   "staffeln": [
@@ -7031,7 +7054,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "81943491": {
   "staffeln": [
@@ -7148,7 +7171,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2026-12-27"
+  "gemeldetAm": "2026-12-28"
  },
  "82145299": {
   "staffeln": [

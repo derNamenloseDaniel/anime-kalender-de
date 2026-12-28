@@ -53,7 +53,8 @@ async function fall(name: string): Promise<void> {
   const cover = () => dom.wurzel.finde((k) => k.localName === 'img').map((k) => k.getAttribute('src') !== null).join()
   const melde = (stand: object) => console.log(`FALL ${JSON.stringify(stand)}`)
   await datenbankVorab()
-  const nachVorab = { ansicht: da('DatenbankBereich.tsx'), filter: da('filter/DbFilter.tsx') }
+  const platz = (datei: string) => module.findIndex((u) => u.includes(`/components/${datei}`))
+  const nachVorab = { ansicht: da('DatenbankBereich.tsx'), filter: da('filter/DbFilter.tsx'), zugleich: platz('filter/DbFilter.tsx') < platz('DatabaseView.tsx') }
   const wurzel = createRoot(dom.wurzel as unknown as Element)
   /* Ein Zug, ohne auf Nachgeladenes zu warten: Was hier fehlt, stünde im Browser erst nach dem Platzhalter. */
   act(() => wurzel.render(h(DatenbankBereichLazy, props(name !== 'filter'))))
@@ -114,6 +115,7 @@ console.log('\nJeder andere Start')
 {
   const f = fahre('filter')
   pruefe('die Ansicht wartet auf ihr Filterpaket', f.nachVorab?.ansicht === true && f.nachVorab.filter === true, f)
+  pruefe('… beide laden zugleich, nicht nacheinander', f.nachVorab?.zugleich === true, f)
   pruefe('… und zeigt den gesetzten Filter schon beim ersten Zeichnen', f.erst?.karten === true && f.erst.chips === true && f.erst.sofort === true, f)
   pruefe('… die frühen Cover laden zugleich', f.erst?.cover === 'true,true', f)
 }

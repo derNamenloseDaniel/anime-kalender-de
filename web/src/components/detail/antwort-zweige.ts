@@ -47,7 +47,9 @@ export function filmAntwort({ title, releases, today, hatSynchro, raus, gesamt }
   const angekuendigt = jp
     ? !jpErschienen(jp, today) || jp >= addDays(today, -365)
     : title.jpStatus === 'NOT_YET_RELEASED' || title.jpStatus === 'RELEASING' || Boolean(title.kino)
-  if (!hatSynchro && KINO_LAND[land] && title.kino?.kinofilm !== false && angekuendigt) {
+  /* Hat der Film einen deutschen Kinostart, nennt ihn das Banner: „Termin noch offen“ darunter wäre falsch (Apothekerin-Film, 28.12.2026). */
+  const kinostartBekannt = releases.some((r) => r.platform === 'kino' && !r.widerlegt && r.schedule?.firstEpisodeDate)
+  if (!kinostartBekannt && !hatSynchro && KINO_LAND[land] && title.kino?.kinofilm !== false && angekuendigt) {
     return {
       art: 'kino' as const,
       jp,

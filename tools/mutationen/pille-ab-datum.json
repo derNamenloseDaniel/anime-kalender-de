@@ -498,8 +498,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": "ohneSprachbeleg && (antwort.art === 'fertig' || antwort.art === 'film')",
-        "ersetze": "ohneSprachbeleg || (antwort.art === 'fertig' || antwort.art === 'film')",
+        "suche": "ohneSprachbeleg && !lautJustwatch && (antwort.art === 'fertig' || antwort.art === 'film')",
+        "ersetze": "ohneSprachbeleg && !lautJustwatch || (antwort.art === 'fertig' || antwort.art === 'film')",
         "zeile": 109
       }
     ],

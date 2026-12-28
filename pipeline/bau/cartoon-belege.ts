@@ -69,9 +69,8 @@ function totLautHandbeleg(): IstTot {
   return baueIstTot(new Set(mitGesperrten(loadDubChecks()).flatMap((c) => (c.available === false && c.url ? [c.url] : []))), () => false)
 }
 
-/** Die westlichen Handeinträge (negative Kennung) einer Art: Serien und Filme liegen in getrennten Dateien, jede Seite sieht nur ihre. */
-export const erstausgabenWestlich = (art: 'serie' | 'film'): ErstausgabeVonHand[] =>
-  ladeErstausgabeVonHand().filter((e) => (e.anilistId ?? 0) < 0 && istFilmKennung(e.anilistId!) === (art === 'film'))
+/** Die Handeinträge der westlichen Filme oder alle übrigen: Serien und Filme liegen in getrennten Dateien, sonst meldete jede Seite die Einträge der anderen als fehlend. */
+export const erstausgabenVonHand = (film: boolean): ErstausgabeVonHand[] => ladeErstausgabeVonHand().filter((e) => istFilmKennung(e.anilistId!) === film)
 
 /**
  * Titelbeleg ohne Weg (26.12.2026, Die Simpsons und South Park standen ohne Deutsch da): Die deutsche Erstausstrahlung aus
@@ -79,7 +78,7 @@ export const erstausgabenWestlich = (art: 'serie' | 'film'): ErstausgabeVonHand[
  * Anbieter, ein Sendetag von früher belegt aber keine Tonspur bei einem Anbieter — deshalb `deErstausgabe`, nie `dub` am Weg.
  * Ohne `sources` oder Datum zählt ein Eintrag nicht. Westliche Einträge (negative Kennung), die nirgends landen, kommen mit Kennung zurück.
  */
-export function setzeCartoonErstausgabe(titel: Title[], eintraege: ErstausgabeVonHand[] = erstausgabenWestlich('serie')): { gesetzt: number; uebersprungen: number[] } {
+export function setzeCartoonErstausgabe(titel: Title[], eintraege: ErstausgabeVonHand[] = erstausgabenVonHand(false)): { gesetzt: number; uebersprungen: number[] } {
   const nachId = new Map(titel.map((t) => [t.id, t]))
   let gesetzt = 0
   const uebersprungen: number[] = []

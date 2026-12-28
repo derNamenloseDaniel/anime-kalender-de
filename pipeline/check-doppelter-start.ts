@@ -82,6 +82,9 @@ fall('Wochentakt bleibt', () => [bleiben(prime({ releaseType: 'weekly' }), anive
 fall('ein geschätzter Aniverse-Termin ersetzt keinen belegten', () => bleiben(aniverse({ schedule: { firstEpisodeDate: '2026-12-31', estimated: true } }), prime()), ['prime'])
 fall('zwei Prime-Termine am selben Tag bleiben, keiner ist genauer', () => bleiben(prime(), start('zweiter', '2026-12-31')), ['prime', 'zweiter'])
 
+fall('zwei Aniverse-Termine am selben Tag bleiben, keiner ist genauer', () => bleiben(aniverse(), aniverse({ slug: 'zweiter' })), ['aniverse', 'zweiter'])
+fall('Kino, Disc und Fernsehen sind kein Anbieterstart', () => ['kino', 'disc', 'tv'].map((platform) => bleiben(belegt({ platform, releaseType: 'movie', kanal: undefined }), geschaetzt({ platform, releaseType: 'movie', kanal: undefined })).length), [2, 2, 2])
+
 /** Die Protokollzeilen eines Aufrufs. */
 const protokoll = (fn: () => unknown): string => {
   const zeilen: string[] = []

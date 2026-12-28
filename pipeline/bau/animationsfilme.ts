@@ -18,7 +18,7 @@ import { istSuchadresse } from '../../shared/pillen-ziel.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { PlatformId, Release, StreamLink, Title } from '../../shared/types.ts'
 import { PHYSISCHE_SHOPS } from './11-2-2-wege-ohne-weg.ts'
-import { erstausgabenWestlich, setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
+import { erstausgabenVonHand, setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { OUT } from './grundlagen.ts'
 
@@ -164,7 +164,7 @@ export function schreibeAnimationsfilme(anime: Title[]): Release[] {
   const index = animeFilmIndex([...anime, ...ohneSynchro], mitHandvorrang(readJson('data/tmdb-titles.json', {})))
   const gemerkt = mitGefuehrtemStart(roh, readJson<Release[]>(`${OUT}/releases.json`, []))
   const { titel, filme } = baueFilmTitel(gemerkt, index, loadDubChecks(), todayIso())
-  const erst = setzeCartoonErstausgabe(titel, erstausgabenWestlich('film'))
+  const erst = setzeCartoonErstausgabe(titel, erstausgabenVonHand(true))
   if (erst.uebersprungen.length) warn(`${erst.uebersprungen.length} Film-Erstausgaben nicht gesetzt (Film fehlt in ${FILME_AUSGABE}, Quelle oder Datum fehlt): ${erst.uebersprungen.join(', ')}`)
   const releases = filmKinoReleases(filme, new Set(titel.filter(synchroBelegt).map((t) => t.id)))
   vergibSeiten(titel, new Set(releases.map((r) => r.titleId)))

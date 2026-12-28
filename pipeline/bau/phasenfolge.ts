@@ -79,8 +79,8 @@ export function bauePhasenfolge(quellen: ReturnType<typeof ladeQuellen>): Phasen
     seenSlugs,
   })
   ergaenzeTermineAusNewsUndTv({ titles, releases })
-  ergaenzeWochenstarts(releases, titles, anisearchEpisodes)
   haengeEigeneUm(titles, releases)
+  ergaenzeWochenstarts(releases, titles, anisearchEpisodes)
   haltePunkt('08-news-tv', titles)
 
   const synchro = pruefeSynchroJePlattform({

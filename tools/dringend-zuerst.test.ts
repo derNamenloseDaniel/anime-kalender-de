@@ -91,7 +91,7 @@ lauf(
   ({ adressen, lies }) => {
     assert.deepEqual([...adressen.matchAll(/externalId\]=(\d+)/g)].map((m) => m[1]), ['112'], 'nur der laufende, dessen Abfrage lange genug her ist')
     assert.deepEqual(lies('data/kitsu-folgen.json')[12], { ...kitsuAlt, am: HEUTE }, 'eine leere Antwort nimmt nichts weg und zählt als gefragt')
-    assert.ok(lies('data/source-health.json')['kitsu-folgen'].lastOk?.startsWith(HEUTE), 'eine Wiederholung ohne Fund ist kein Ausfall')
+    assert.ok(lies(join('data', 'source-health.json'))['kitsu-folgen'].lastOk?.startsWith(HEUTE), 'eine Wiederholung ohne Fund ist kein Ausfall')
   },
 )
 

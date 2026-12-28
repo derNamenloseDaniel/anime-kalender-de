@@ -1525,7 +1525,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stoesstBauAn(daten)",
         "ersetze": "stoesstBauAn()",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -1539,7 +1539,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "ctx?.waitUntil(stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e)))",
         "ersetze": "void 0",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -1553,7 +1553,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "ctx?.waitUntil(stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e)))",
         "ersetze": "ctx?.waitUntil()",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -1567,7 +1567,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e))",
         "ersetze": "stosseBauAn(env).catch()",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -1581,7 +1581,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stosseBauAn(env)",
         "ersetze": "stosseBauAn()",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -1595,7 +1595,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog(e, '[bau-anstoss]')",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -1609,7 +1609,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog(e)",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -1623,7 +1623,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog('[bau-anstoss]')",
-        "zeile": 148
+        "zeile": 149
       }
     ],
     "tests": [
@@ -1637,7 +1637,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stapel.some((m, i) => stoesstBauAn(m) && ergebnisse[i]?.ok)",
         "ersetze": "stapel.some()",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -1651,7 +1651,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stoesstBauAn(m) && ergebnisse[i]?.ok",
         "ersetze": "stoesstBauAn(m) || ergebnisse[i]?.ok",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -1665,7 +1665,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stoesstBauAn(m)",
         "ersetze": "stoesstBauAn()",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -1679,7 +1679,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "ctx?.waitUntil(stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e)))",
         "ersetze": "void 0",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -1693,7 +1693,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "ctx?.waitUntil(stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e)))",
         "ersetze": "ctx?.waitUntil()",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -1707,7 +1707,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e))",
         "ersetze": "stosseBauAn(env).catch()",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -1721,7 +1721,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stosseBauAn(env)",
         "ersetze": "stosseBauAn()",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -1735,7 +1735,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog(e, '[bau-anstoss]')",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -1749,7 +1749,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog(e)",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [
@@ -1763,7 +1763,7 @@
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog('[bau-anstoss]')",
-        "zeile": 301
+        "zeile": 302
       }
     ],
     "tests": [

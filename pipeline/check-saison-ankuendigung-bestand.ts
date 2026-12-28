@@ -6,22 +6,26 @@
  * Westliche Serien ohne Saison sind ausgenommen: ob sie in die Saison gehören, ist nicht entschieden.
  */
 import { readFileSync } from 'node:fs'
-import { titelSynchroAngekuendigt } from '../shared/ankuendigung.ts'
+import { synchroOhneTagGilt, titelSynchroAngekuendigt } from '../shared/ankuendigung.ts'
 import { saisonDesTitels } from '../shared/saison-titel.ts'
 import { deutscherTermin, hatDeutsch, istSerie, saisonVon, saisonZeitraum, versetzt } from '../shared/saison.ts'
 import { addDays, todayIso } from '../shared/time.ts'
+import { synchroBelegt } from '../shared/vermutung-beleg.ts'
 import type { FranchiseMember, NewsEintrag, Release, Title } from '../shared/types.ts'
 import { ausblickGruppen } from '../web/src/lib/saison-ausblick.ts'
 import { zeilenDerSaison, type SaisonZeile } from '../web/src/lib/saison.ts'
 import { baueSaisonDateien } from './bau/saison-datei.ts'
 import { releasesNachTitel } from './bau/saison-deutsch.ts'
+import { meldeTitel } from './lib/quarantaene.ts'
 import { spaetesterTag } from './lib/start-tag.ts'
 
 let fehler = 0
-function pruefe(name: string, falsch: unknown[]): void {
-  if (falsch.length === 0) return void console.log(`  ✓ ${name}`)
+const name = (t: Title): string => `${t.titleDe ?? t.titleEn ?? t.titleRomaji} (${t.id})`
+function pruefe(was: string, falsch: Title[], zusatz: (t: Title) => unknown = () => ''): void {
+  if (falsch.length === 0) return void console.log(`  ✓ ${was}`)
   fehler++
-  console.error(`  ✖ ${name} — ${falsch.length}: ${falsch.slice(0, 30).join('; ')}`)
+  meldeTitel(falsch.map((t) => t.id), 'saison-ankuendigung', 'Saison-Ansicht widerspricht der Ankündigung oder lässt den Titel aus')
+  console.error(`  ✖ ${was} — ${falsch.length}: ${falsch.slice(0, 30).map((t) => `${name(t)} ${zusatz(t)}`.trim()).join('; ')}`)
 }
 
 const lies = <T>(name: string): T => JSON.parse(readFileSync(`public/data/${name}`, 'utf8')) as T
@@ -59,7 +63,6 @@ function erwartet(t: Title, heute: string): boolean {
   return start !== undefined && spaetesterTag(start) >= saisonZeitraum(versetzt(saisonVon(heute), 1))[0]
 }
 
-const name = (t: Title): string => `${t.titleDe ?? t.titleEn ?? t.titleRomaji} (${t.id})`
 const alle = [...new Map([...ohneSynchro, ...kern, ...titles].map((t) => [t.id, t])).values()]
 const heute = todayIso()
 const erster = saisonZeitraum(versetzt(saisonVon(heute), 1))[0]
@@ -72,23 +75,24 @@ for (const [tag, gebaut] of tage) {
   const anzahl = new Map<number, number>()
   for (const z of zeilen) anzahl.set(z.id, (anzahl.get(z.id) ?? 0) + 1)
   const soll = alle.filter((t) => erwartet(t, tag))
-  pruefe(`${tag}, Dateien vom ${gebaut}: jede der ${soll.length} Serien steht in genau einem Reiter`, soll.filter((t) => anzahl.get(t.id) !== 1).map((t) => `${name(t)} ${anzahl.get(t.id) ?? 0}-mal`))
+  pruefe(`${tag}, Dateien vom ${gebaut}: jede der ${soll.length} Serien steht in genau einem Reiter`, soll.filter((t) => anzahl.get(t.id) !== 1), (t) => `${anzahl.get(t.id) ?? 0}-mal`)
   const stufen = new Map(zeilen.map((z) => [z.id, z.stufe]))
   const angekuendigt = alle.filter((t) => stufen.has(t.id) && titelSynchroAngekuendigt(t))
-  pruefe(`${tag}: keine der ${angekuendigt.length} angekündigten Synchros heißt „noch offen“`, angekuendigt.filter((t) => ['offen', 'termin', 'ungeklaert'].includes(stufen.get(t.id)!)).map((t) => `${name(t)} ${stufen.get(t.id)}`))
+  pruefe(`${tag}: keine der ${angekuendigt.length} angekündigten Synchros heißt „noch offen“`, angekuendigt.filter((t) => ['offen', 'termin', 'ungeklaert'].includes(stufen.get(t.id)!)), (t) => stufen.get(t.id))
 }
 
 console.log('Saison, News und Titelansicht')
 {
   const stufen = new Map(reiterAm(heute, heute).map((z) => [z.id, z.stufe]))
-  const inNews = new Set(lies<NewsEintrag[]>('news.json').flatMap((e) => e.meldungen.flatMap((m) => (m.omu === 'synchro-angekuendigt' ? [m.teilId ?? e.titelId] : []))))
-  const beide = alle.filter((t) => stufen.has(t.id) && inNews.has(t.id))
-  pruefe(`keine der ${beide.length} Serien mit der Meldung „Synchro angekündigt“ heißt in der Saison „noch offen“`, beide.filter((t) => stufen.get(t.id) === 'offen').map(name))
-  pruefe('und die Titelansicht sagt bei ihnen dasselbe oder schon „auf Deutsch“', beide.filter((t) => !titelSynchroAngekuendigt(t) && !hatDeutsch(t) && !deutscherTermin(t, nachTitel.get(t.id))).map(name))
+  /* Nur geltende Meldungen, und nur, solange kein deutscher Weg da ist: Dann trägt der Bau die Ankündigung nicht mehr (`urteilSynchroAnkuendigung`). */
+  const inNews = new Set(lies<NewsEintrag[]>('news.json').flatMap((e) => e.meldungen.flatMap((m) => (!m.zurueckgezogen && synchroOhneTagGilt(m, e.am, heute) ? [m.teilId ?? e.titelId] : []))))
+  const beide = alle.filter((t) => stufen.has(t.id) && inNews.has(t.id) && !synchroBelegt(t))
+  pruefe(`keine der ${beide.length} Serien mit der Meldung „Synchro angekündigt“ heißt in der Saison „noch offen“`, beide.filter((t) => stufen.get(t.id) === 'offen'))
+  pruefe('und die Titelansicht sagt bei ihnen dasselbe oder nennt schon den Termin', beide.filter((t) => !titelSynchroAngekuendigt(t) && !deutscherTermin(t, nachTitel.get(t.id))))
   const ohneTag = alle.filter((t) => stufen.has(t.id) && t.synchroAnkuendigung && titelSynchroAngekuendigt(t))
-  pruefe(`jede der ${ohneTag.length} Ankündigungen ohne Tag steht auch in den News`, ohneTag.filter((t) => !inNews.has(t.id)).map(name))
+  pruefe(`jede der ${ohneTag.length} Ankündigungen ohne Tag steht auch in den News`, ohneTag.filter((t) => !inNews.has(t.id)))
   const nurSaison = alle.filter((t) => stufen.get(t.id) === 'angekuendigt' && !titelSynchroAngekuendigt(t) && !deutscherTermin(t, nachTitel.get(t.id)))
-  pruefe('kein Titel heißt nur in der Saison „Deutsch angekündigt“', nurSaison.map(name))
+  pruefe('kein Titel heißt nur in der Saison „Deutsch angekündigt“', nurSaison)
 }
 
 if (fehler) {

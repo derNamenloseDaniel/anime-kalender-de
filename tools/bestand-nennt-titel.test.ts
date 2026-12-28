@@ -210,6 +210,7 @@ const geteilt = (platform: string, liste: string, extra: Record<string, unknown>
 
 const saisonTitel = (id: number, rest: object) => titel(id, { format: 'TV', jpYear: 2026, jpSeason: 'FALL', ...rest })
 const mitTon = { streams: [weg('netflix', { dub: true, dubRanges: [deutsch(1, 3)] })] }
+const ANGEKUENDIGT = { synchroAnkuendigung: { anbieter: 'KSM', zeitraum: '2099', quelle: 'https://example.invalid/a', stand: '2026-12-15' } }
 
 const ANIME: Fall[] = [
   {
@@ -329,6 +330,20 @@ const ANIME: Fall[] = [
       [`${D}saison.json`]: { jp: {}, katalog: [] },
     },
     marken: [900002, 900003],
+  },
+  {
+    /* Zu 900002 gilt die Meldung „Synchro angekündigt“, der Titel trägt die Ankündigung nicht; 900001 hat sie, 900003 weder noch. */
+    pruefung: 'pipeline/check-saison-ankuendigung-bestand.ts',
+    dateien: {
+      [`${D}titles-core.json`]: [saisonTitel(900001, ANGEKUENDIGT), saisonTitel(900002, {}), saisonTitel(900003, {})],
+      [`${D}titles.json`]: [saisonTitel(900001, ANGEKUENDIGT), saisonTitel(900002, {}), saisonTitel(900003, {})],
+      [`${D}ohne-synchro.json`]: [],
+      [`${D}releases.json`]: [],
+      [`${D}franchises.json`]: {},
+      [`${D}saison.json`]: { jp: {}, katalog: [] },
+      [`${D}news.json`]: [900001, 900002].map((titelId) => ({ am: '2026-12-15', titelId, meldungen: [{ art: 'angekuendigt', omu: 'synchro-angekuendigt', zeitraum: '2099' }] })),
+    },
+    marken: [900002],
   },
   {
     pruefung: 'tools/sprache-netz-bestand-pruefen.mjs',

@@ -146,11 +146,11 @@ try {
 
   // A33: das Profil `live` misst zusätzlich fünf Reiter, `pr` bleibt bei vier Seiten; ein unbekanntes Profil misst nichts.
   assert.equal(gut.aufrufe.length, 8, 'pr: vier Seiten, je zwei Läufe')
-  assert.ok(!gut.aufrufe.some((a) => /\/(saison|entdecken|news|abo|verpasst)\//.test(a)), 'pr misst keinen Reiter')
+  assert.ok(!gut.aufrufe.some((a) => /\/(datenbank|saison|entdecken|news|abo|verpasst)\//.test(a)), 'pr misst keinen Reiter')
   const live = lauf('live', 900, { profil: 'live' })
   assert.equal(live.status, 0, `live in den Grenzen: Exit 0\n${live.stdout}${live.stderr}`)
-  assert.equal(live.aufrufe.length, 18, 'live: neun Seiten, je zwei Läufe')
-  for (const r of ['saison', 'entdecken', 'news', 'abo', 'verpasst']) assert.equal(live.aufrufe.filter((a) => a.includes(` http://127.0.0.1:9/${r}/ --output=json`)).length, 2, `live misst /${r}/`)
+  assert.equal(live.aufrufe.length, 20, 'live: zehn Seiten, je zwei Läufe')
+  for (const r of ['datenbank', 'saison', 'entdecken', 'news', 'abo', 'verpasst']) assert.equal(live.aufrufe.filter((a) => a.includes(` http://127.0.0.1:9/${r}/ --output=json`)).length, 2, `live misst /${r}/`)
   assert.equal(JSON.parse(readFileSync(live.ausgabe, 'utf8')).laeufe.News.length, 2, 'Einzelläufe der Reiter im Ausgabe-JSON')
   assert.match(live.md, /\| News \| 900 \(≤ 3300\) /, 'Reiter in der Tabelle mit seiner Grenze')
   const fremd = lauf('fremd', 900, { profil: 'quatsch' })
@@ -211,7 +211,7 @@ try {
   // A33: `live` verlangt auch die Reiter-Seiten im Build.
   const liveOhne = lauf('live-ohne-bau', 900, { dist: distOhne, profil: 'live' })
   assert.deepEqual([liveOhne.status, liveOhne.aufrufe.length], [1, 0], 'Reiter-Seiten fehlen im Build: Exit 1 vor der Messung')
-  assert.match(liveOhne.stderr, /Seitenbau fehlt: Saison: .*saison[\\/]index\.html fehlt; Entdecken: /, 'Meldung nennt die fehlenden Reiter')
+  assert.match(liveOhne.stderr, /Seitenbau fehlt: Datenbankseite: .*datenbank[\\/]index\.html fehlt; Saison: .*saison[\\/]index\.html fehlt; Entdecken: /, 'Meldung nennt die fehlenden Reiter')
 
   // Zeitleiste (N-844): nur mit `--zeitleiste`; Fall A mit Kette, Fall B nur Teilzeiten (Baum fehlt), Fall ohne Audits (Negativfall); das Urteil bleibt (Exit 0).
   const zA = lauf('zeit-a', 900, { zeit: 'A', zeitleiste: true })

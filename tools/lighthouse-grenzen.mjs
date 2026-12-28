@@ -22,8 +22,9 @@ export const SEITEN = {
 /**
  * Nur im Profil `live` gemessen (A33, 23.12.2026; `ladezeiten.yml`): die Reiter unter ihrer echten Adresse (`shared/ansicht-seiten.ts`,
  * der Seitenbau schreibt `dist/<reiter>/index.html`). Nicht in `pr`: die PR-Kette soll nicht länger dauern.
+ * `Datenbankseite` (28.12.2026): `#/datenbank` liefert die Startseite aus, die ersten Karten im HTML stehen nur in `/datenbank/`. Die Raute bleibt als eigene Reihe für alte Links.
  */
-export const SEITEN_NUR_LIVE = { Saison: 'saison/', Entdecken: 'entdecken/', News: 'news/', Abo: 'abo/', Verpasst: 'verpasst/' }
+export const SEITEN_NUR_LIVE = { Datenbankseite: 'datenbank/', Saison: 'saison/', Entdecken: 'entdecken/', News: 'news/', Abo: 'abo/', Verpasst: 'verpasst/' }
 
 /** Welche Seiten ein Profil misst. */
 export const SEITEN_JE_PROFIL = { pr: SEITEN, live: { ...SEITEN, ...SEITEN_NUR_LIVE } }
@@ -73,10 +74,11 @@ const mitTitelseite = (basis) => ({ ...basis, Titelseite: { ...basis.Titel } })
  * (alle fünf warten auf den Datensatz oder Teile davon). SEO 69: die Reiter-Seiten tragen absichtlich `noindex` (`pipeline/lib/ansicht-seiten.ts`).
  * Fängt nur den groben Rückfall (Verdopplung). Nachschärfen nach 7 Tagesläufen (Tabelle „Lighthouse mobil“ im Protokoll des Jobs `live`):
  * LCP = höchster Median × 1,15, Bytes = kleinstes Minimum × 1,1; strenger lässt die Ratsche immer durch.
+ * Datenbankseite: LCP 2500 ist das Ziel aus ZIELE.md, Bytes vorläufig wie News (Zahlen: docs/wissen/betrieb/datenbank-live-gemessen-28-12-2026.md).
  * News, LCP seit 27.12.2026: 3300 = Median des einen Laufs mit der neuen Seite (52166250647: 2796) × 1,15, aufgerundet; vorläufig wie die übrigen.
  */
 const reiter = (lcp, bytes) => ({ lcp, cls: 0.1, ...BAND_DATENBANK, bytes, accessibility: 100, 'best-practices': 96, seo: 69 })
-const BASIS_REITER = { Saison: reiter(11500, 1700000), Entdecken: reiter(12500, 2100000), News: reiter(3300, 2000000), Abo: reiter(5500, 1000000), Verpasst: reiter(11000, 1500000) }
+const BASIS_REITER = { Datenbankseite: reiter(2500, 2000000), Saison: reiter(11500, 1700000), Entdecken: reiter(12500, 2100000), News: reiter(3300, 2000000), Abo: reiter(5500, 1000000), Verpasst: reiter(11000, 1500000) }
 
 export const GRENZEN = {
   pr: mitTitelseite(BASIS_PR),

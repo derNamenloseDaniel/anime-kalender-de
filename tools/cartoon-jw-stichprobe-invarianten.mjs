@@ -10,19 +10,23 @@ const ohneDoppelte = (liste, schluessel) => new Set(liste.map(schluessel)).size 
 
 const SOLL_VOLL = { 'jw-deutsch': 50, 'jw-ohne-deutsch': 50 }
 
-/** Eindeutige Adressen je Gruppe, gezählt aus den Kandidaten selbst (nicht über `waehleStichprobe`); eine Adresse zählt einmal, in der Gruppe ihres niedrigsten Schlüssels. */
+/** Ziehbare Wege je Gruppe, gezählt aus den Kandidaten selbst (nicht über `waehleStichprobe`); jede Adresse und jeder Weg (Titel, Anbieter) zählt einmal, in der Gruppe des niedrigsten Schlüssels. */
 export function adressenJeGruppe(kandidatenListe) {
   const gruppeJeAdresse = new Map()
+  const wege = new Set()
   for (const k of [...kandidatenListe].sort((a, b) => (a.sort < b.sort ? -1 : 1))) {
     const adresse = `${k.plattform}|${k.url}`
-    if (!gruppeJeAdresse.has(adresse)) gruppeJeAdresse.set(adresse, k.richtung)
+    const weg = `${k.id}|${k.plattform}`
+    if (gruppeJeAdresse.has(adresse) || wege.has(weg)) continue
+    gruppeJeAdresse.set(adresse, k.richtung)
+    wege.add(weg)
   }
   const zahl = { 'jw-deutsch': 0, 'jw-ohne-deutsch': 0 }
   for (const richtung of gruppeJeAdresse.values()) zahl[richtung]++
   return zahl
 }
 
-/** Sollzahl je Gruppe im Bestand: min(50, Adressen im Pool). */
+/** Sollzahl je Gruppe im Bestand: min(50, ziehbare Wege im Pool). */
 export function sollAusPool(kandidatenListe) {
   return Object.fromEntries(Object.entries(adressenJeGruppe(kandidatenListe)).map(([richtung, n]) => [richtung, Math.min(50, n)]))
 }

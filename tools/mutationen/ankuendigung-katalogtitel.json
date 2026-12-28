@@ -225,8 +225,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
-        "suche": ": offen ? ankuendigungOffenZeile(offen, T, releases) :",
-        "ersetze": ": false ? ankuendigungOffenZeile(offen, T, releases) :"
+        "suche": ": offen ? ankuendigungOffenZeile(offen, T, releases, today) :",
+        "ersetze": ": false ? ankuendigungOffenZeile(offen, T, releases, today) :"
       }
     ],
     "tests": [

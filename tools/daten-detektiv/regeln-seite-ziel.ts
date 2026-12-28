@@ -6,7 +6,7 @@ import type { Title } from '../../shared/types.ts'
 import { titelName } from './laden.ts'
 import type { Regel, Treffer } from './regel.ts'
 import { anbieterMehrfach } from './regeln-seite-meldungen.ts'
-import type { SeitenBestand } from './seite-hilfen.ts'
+import { panelTitelAlle, type SeitenBestand } from './seite-hilfen.ts'
 import { hoechstensAngaben, kastenVon, type Bereich, type KastenSicht } from './seite-kasten.ts'
 
 /** TMDBs Übersicht nennt mehrere Anbieter auf einer Seite; sie ist keine Seite des Anbieters. */
@@ -29,5 +29,5 @@ function gleichesZiel(t: Title, bereiche: Bereich[]): Treffer[] {
 /** DD-45 ganz: mehrere Pillen eines Anbieters in einem Bereich, dazu mehrere seiner Knöpfe zur selben Seite. */
 export function anbieterOderZielMehrfach(b: SeitenBestand, kasten: KastenSicht = kastenVon(b)): Regel {
   const r = anbieterMehrfach(b, kasten)
-  return { ...r, treffer: [...r.treffer, ...b.titles.filter((t) => hoechstensAngaben(b, t) > 1).flatMap((t) => gleichesZiel(t, kasten(t)))] }
+  return { ...r, treffer: [...r.treffer, ...panelTitelAlle(b).filter((t) => hoechstensAngaben(b, t) > 1).flatMap((t) => gleichesZiel(t, kasten(t)))] }
 }

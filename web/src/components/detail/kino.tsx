@@ -293,8 +293,9 @@ export function jpAngabe(jpStart: string | undefined, jpYear: number | undefined
   /* Nur „JP" steht als Vorsatz; jedes andere Land nennt die Zeile „Herkunft" unter „Zum Werk" (keine Angabe doppelt). */
   const vor = land === 'JP' ? 'JP ' : ''
   if (jpStart) {
-    const [jahr, monat, tag] = jpStart.split('-')
-    if (tag) return `${vor}${tag}.${monat}.${jahr}`
+    /* aniSearch schreibt Unbekanntes als `00` („1978-00-00“): das ist kein Tag und kein Monat. */
+    const [jahr, monat, tag] = jpStart.split('-').map((x) => (x === '00' ? undefined : x))
+    if (monat && tag) return `${vor}${tag}.${monat}.${jahr}`
     if (monat) return `${vor}${monat}.${jahr}`
     return `${vor}${jahr}`
   }

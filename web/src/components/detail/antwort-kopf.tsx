@@ -454,7 +454,7 @@ function ohneTagQuelle(ohneTag: SynchroAnkuendigung, T: KopfEingabe['T']): strin
 }
 
 /** Antwortart „ohne“. */
-function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> & { antwort: Extract<Antwort, { art: 'ohne' }> }): KopfTeile {
+function kopfOhne({ antwort, T, title, releases, today }:Omit<KopfEingabe, 'antwort'> & { antwort: Extract<Antwort, { art: 'ohne' }> }): KopfTeile {
   let haupt: ReactNode, neben: string, anteil: number | undefined, zaehl: ReactNode, fakten: Fakt[] | undefined, gedaempft = false, nebenTitel: string | undefined
   /*
     Dieselbe Dopplung wie oben, nur verneint: „Noch keine deutsche Fassung",
@@ -501,7 +501,7 @@ function kopfOhne({ antwort, T, title, releases }: Omit<KopfEingabe, 'antwort'> 
   const offen = ankuendigungOffen(title, antwort.art)
   neben = title.dubHinweis && !premiere
     ? T(title.format === 'MOVIE' ? 'antwort.filmJwNeben' : 'antwort.westlichJwNeben', { anbieter: title.dubHinweis.anbieter.join(', ') })
-    : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases) : deSeitZeile(title, T, !premiere)
+    : ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases, today) : deSeitZeile(title, T, !premiere)
   nebenTitel = ohneTag
     ? ohneTagQuelle(ohneTag, T)
     : offen

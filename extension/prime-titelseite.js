@@ -95,13 +95,22 @@ globalThis.akPrimeEndeDaten = (ende) => ({
   gruppen: globalThis.akPrimeEndeGruppen((ende.uebersprungen ?? []).map(globalThis.akPrimeHandEintrag)),
 })
 
-/* „selbst prüfen“ nennt nur, was ein Mensch nachsehen kann: Eine in der Region gesperrte Seite bleibt offen, zu prüfen ist nichts. */
+/*
+  „selbst prüfen“ nennt nur, was ein Mensch tun kann. Ruhig und eingeklappt, mit Zahl und Link, steht: was schon gemeldet ist und auf den
+  Datenbau wartet, eine in der Region gesperrte Seite und eine Staffel ohne Folgen (Amazon führt dort nichts; keine Meldung als „kein
+  Deutsch“ oder toter Link, der nächste Durchgang sieht wieder nach). Fehlen nur einzelne Folgen (Zusatz „von n fehlen …“), bleibt es Handarbeit.
+*/
+const OHNE_FOLGEN = /führt bei Amazon keine Folgen$/
 globalThis.akPrimeEndeGruppen = (eintraege) => {
-  const gesperrt = (e) => /in dieser Region gesperrt$/.test(e.grund ?? '')
-  return [
-    { art: 'pruefen', eintraege: eintraege.filter((e) => !gesperrt(e)) },
-    { art: 'uebersprungen', eintraege: eintraege.filter(gesperrt) },
-  ]
+  const art = (grund) => {
+    if (/^schon gemeldet/.test(grund)) return 'wartet'
+    return OHNE_FOLGEN.test(grund) || /in dieser Region gesperrt$/.test(grund) ? 'zurueck' : 'pruefen'
+  }
+  const kurz = (e) => (OHNE_FOLGEN.test(e.grund ?? '') ? { ...e, grund: 'Amazon zeigt hier keine Folgen, nichts zu melden' } : e)
+  return ['pruefen', 'wartet', 'zurueck'].map((a) => ({
+    art: a,
+    eintraege: eintraege.filter((e) => art(e.grund ?? '') === a).map(kurz),
+  }))
 }
 
 /*
@@ -140,9 +149,19 @@ globalThis.akPrimeFrameBauen = (name, adresse) => {
   „Alles geprüft“, 1/10, nach dem Neuladen wieder offen). Gibt den Grund zurück, sonst `null`.
 */
 globalThis.akPrimeNichtGesendet = (lauf, frameKennung, daten, url, standZiele) =>
-  daten?.ok && !daten.gesendet && url && frameKennung === lauf.titel && standZiele?.has(url)
-    ? `nichts gesendet (${String(daten.grund ?? 'ohne Angabe')}), der Worker führt die Seite weiter offen`
-    : null
+  daten?.ok && !daten.gesendet && url && frameKennung === lauf.titel && standZiele?.has(url) ? grundNichtGesendet(daten) : null
+
+const WEG_WORTE = {
+  'falsche-staffel': 'andere Staffel geöffnet',
+  unbekannt: 'Seite nicht erkannt',
+  'kein-prime': 'kein Prime-Video-Angebot auf der Seite',
+  suchseite: 'auf einer Suchseite gelandet',
+}
+
+const grundNichtGesendet = (daten) =>
+  daten.ohne?.schonGemeldet
+    ? 'schon gemeldet, wird noch zugeordnet'
+    : `nichts gesendet (${WEG_WORTE[daten.ohne?.weg] ?? String(daten.grund ?? 'ohne Angabe')}), der Worker führt die Seite weiter offen`
 
 /* Bucht die Antwort eines Frames: Seitenzahl, Karten-Haken (auch gesichert) und Handliste. `sichern(kennung)` schreibt den Haken fort. */
 globalThis.akPrimeFrameVerbuchen = (lauf, kennung, daten, url, standZiele, selbstGemeldet, name, sichern) => {
@@ -156,7 +175,10 @@ globalThis.akPrimeFrameVerbuchen = (lauf, kennung, daten, url, standZiele, selbs
     }
   }
   const grund = globalThis.akPrimeNichtGesendet(lauf, kennung, daten, url, standZiele)
-  if (grund) globalThis.akPrimeUebersprungenDazu(lauf, kennung, globalThis.akPrimeUebersprungen(name, lauf.staffelNr?.[kennung], grund, url))
+  if (!grund) return
+  globalThis.akPrimeUebersprungenDazu(lauf, kennung, globalThis.akPrimeUebersprungen(name, lauf.staffelNr?.[kennung], grund, url))
+  /* Für den Diagnosebericht: die Spur behält solche Seiten (`ok`) nur unter den letzten 80. */
+  if (daten.ohne) (lauf.ohne ??= []).push({ kennung, ...daten.ohne })
 }
 
 /* Startkennung eines Titels: die gti aus JustWatchs Adresse, sonst die Kennung der Titelseite. */
@@ -264,6 +286,12 @@ globalThis.akPrimeFrameStumm = (leben, adresse) =>
   leben
     ? `Frame antwortet nicht (Skript lebte, kein Ergebnis in 90 s) · Adresse ${leben.href || adresse || '(unbekannt)'} · Seitentitel „${String(leben.titel ?? '').trim() || '(leer)'}“`
     : `Frame antwortet nicht (nichts empfangen: das Skript im Frame meldete sich nie) · ${adresse ? `Frame-Adresse ${adresse}` : 'Frame-Adresse nicht lesbar'}`
+
+/*
+  „Keine Folgen“ ist ein Endzustand des Knopfes (er erscheint erst nach 8 s ohne Fortschritt): Steht er weitere 5 s, wartet der Frame
+  nicht bis zur Frist von 60 s (28.12.2026: sechs solche Seiten, je rund 60 s je Besuch).
+*/
+globalThis.akPrimeLeerSteht = (text, stillMs) => stillMs >= 5000 && /führt bei Amazon keine Folgen$/.test(String(text ?? ''))
 
 /* Frist-Ergebnis als [ok, grund] für `frameFertig`; Gelesenes aus dem Stand (`gesehen`) benennt, was fehlt. */
 globalThis.akPrimeFrist = (text, gesehen) => {

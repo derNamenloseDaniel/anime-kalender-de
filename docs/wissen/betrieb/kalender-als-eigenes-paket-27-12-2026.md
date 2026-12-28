@@ -31,3 +31,10 @@ Befund: Der Kalender steckte mit 16 KB im Start-Bündel. Wer News, „Entdecken�
 **Verworfen:** das Vorlade-Skript vor Bündel und Stylesheet stellen. Die Dateien starten dann früher, teilen sich aber die Leitung mit dem Bündel; der Kalender wurde 40 ms langsamer, News und „Entdecken“ blieben im Streubereich.
 
 **Preis:** Wer in der ersten Sekunde nach dem Öffnen der News in den Kalender wechselt, wartet 3,6 statt 3,4 s. Beide Male fehlen noch die vollen Dateien (500 KB), jetzt kommt das Paket dazu. Danach steht der Kalender beim Wechsel so schnell da wie vorher (0,34 statt 0,33 s).
+
+**Nachgemessen am 28.12.2026**, nach dem Umbau der News (PR 8443) und der Wochendatei (PR 8442), auf einem Rechner, der nebenher anderes baute:
+
+- Start-Bündel 148,9 → 128,9 KB gzip. Die Startseite selbst (`tools/start-budget.mjs`, Kalender mitgezählt) 187,8 → 187,2 KB: Dort lädt das Paket ja mit.
+- Echte Drosselung wie oben, Median: erste Karte der Woche 1,87 → 1,85 s (17 Läufe), große Kachel der News 1,84 → 1,72 s, Abo erste Zeichnung 1,71 → 1,56 s (je 4 bis 5 Läufe).
+- Lighthouse, Median aus drei: Kalender 1,05 → 1,00 s, News 3,12 → 3,01 s, „Entdecken“ 2,74 → 2,60 s, Abo 2,48 → 2,39 s.
+- **Falle beim Messen:** Kennt der Bau die laufende Woche nicht mehr (Montag früh, Datenstand vom Sonntag), startet der Kalender aus den vollen Dateien, die erste Karte kommt erst nach 4,5 s. Dann misst man den Ersatzweg, nicht den Start.

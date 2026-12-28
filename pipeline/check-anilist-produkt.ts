@@ -4,11 +4,13 @@
  * - Bewertung: ohne `scoreQuelle` ist jeder Wert der Klarwert der aniSearch-Seite des Titels; TMDB (Cartoons) und der AniList-Rückfall (`anilist`, `check-anilist-wertung.ts`) sind gekennzeichnet.
  * - Stimmen: keine Bewertung bei weniger als `MIN_STIMMEN_BEWERTUNG` Stimmen auf der aniSearch-Seite (`bau/produkt-regel.ts`).
  * - Schlagworte: keins außerhalb der festen Liste (`shared/schlagworte.ts`).
- * - Banner: nur das TMDB-Bild aus `data/tmdb-banner.json` oder, wo TMDB keins hat, das markierte Übergangs-Banner von AniList.
+ * - Banner: nur das TMDB-Bild aus `data/tmdb-banner.json` oder, wo TMDB keins hat, das markierte Übergangs-Banner von AniList. Titel ab 18 behalten ihr
+ *   angesehenes AniList-Banner, auch wenn TMDB inzwischen eins hat (`lib/ab18-bild.ts`; Daten-PR 8496 war daran rot).
  *
  * Aufruf: `npx tsx pipeline/check-anilist-produkt.ts` (Einheiten, `check:logic`) und `… --bestand` (gebauter Datensatz, `check:anilist-bestand`)
  */
 import { readJson } from './lib/util.ts'
+import { ladeGeprueft, nurEigenesGeprueft } from './lib/ab18-bild.ts'
 import { ladeBewertungen, parseKlarwert, parseSchlagworte, parseStimmen } from './lib/anisearch-bewertung.ts'
 import { MIN_STIMMEN_BEWERTUNG, serienDaten } from './bau/produkt-regel.ts'
 import { serienbildFremd } from './bau/banner-serienbild.ts'
@@ -54,7 +56,10 @@ function einheiten(): void {
   pruefe('Wächter Banner: AniList neben TMDB-Eintrag bei fremdem Serienbild ist erlaubt', bannerErlaubt(AL, tm, true))
   pruefe('Wächter Banner: AniList neben TMDB-Eintrag, Einzelstaffel mit eigenem TMDB-Bild, bleibt Verstoß', !bannerErlaubt(AL, tm, false))
   pruefe('Wächter Banner: TMDB-Bild nur das gewählte', bannerErlaubt(bannerAdresse(tm), tm, false) && !bannerErlaubt(bannerAdresse('/b.jpg'), tm, true))
-  pruefe('Wächter Banner: fremder Host nie', !bannerErlaubt('https://example.com/x.jpg', undefined, true))
+  pruefe('Wächter Banner: fremder Host nie', !bannerErlaubt('https://example.com/x.jpg', undefined, true) && !bannerErlaubt('https://example.com/x.jpg', tm, false, true))
+  pruefe('Wächter Banner: ab 18 bleibt das angesehene AniList-Bild neben dem TMDB-Eintrag', bannerErlaubt(AL, tm, false, true))
+  const liste = new Map([[1, {}], [2, { tmdb: true }], [3, { nurCover: true }]])
+  pruefe('ab 18: nur angesehene ohne `tmdb: true` behalten das eigene Bild', [1, 2, 3, 4].map((id) => nurEigenesGeprueft(id, liste)).join() === 'true,false,true,false')
 }
 
 const host = (u: string): string => {
@@ -65,15 +70,16 @@ const host = (u: string): string => {
   }
 }
 
-/** TMDB-Bild nur das gewählte; AniList-Banner nur wo TMDB keins hat oder dessen Serienbild einen anderen Teil zeigt (`serienbildFremd`, `bau/produkt-regel.ts`). */
-function bannerErlaubt(bannerImage: string, tmdb: string | undefined, fremd: boolean): boolean {
+/** TMDB-Bild nur das gewählte; AniList-Banner nur wo TMDB keins hat oder dessen Serienbild einen anderen Teil zeigt (`serienbildFremd`, `bau/produkt-regel.ts`) oder nur das AniList-Bild angesehen ist (`eigen`). */
+function bannerErlaubt(bannerImage: string, tmdb: string | undefined, fremd: boolean, eigen = false): boolean {
   if (host(bannerImage) === 'image.tmdb.org') return tmdb !== undefined && bannerImage === bannerAdresse(tmdb)
-  return host(bannerImage) === 's4.anilist.co' && (tmdb === undefined || fremd)
+  return host(bannerImage) === 's4.anilist.co' && (tmdb === undefined || fremd || eigen)
 }
 
 function pruefeTitel(datei: string, titel: Title[], banner: TmdbBanner): void {
   const bewertungen = ladeBewertungen()
   const erlaubt = new Set(Object.values(SCHLAGWORT_LISTE))
+  const geprueft = ladeGeprueft()
   const schlecht = { score: [] as number[], wenigStimmen: [] as string[], schlagwort: [] as string[], banner: [] as number[] }
   /* Cartoons (negative Kennung) tragen TMDB-Schlagworte und -Banner und laufen nicht durch die Regeln (`bau/produkt-regel.ts`). */
   for (const t of titel.filter((x) => x.id >= 0)) {
@@ -87,7 +93,7 @@ function pruefeTitel(datei: string, titel: Title[], banner: TmdbBanner): void {
     const tmdb = banner[String(lesekennung(t))]?.p /* Staffel-Titel: Banner liegt am Sammeltitel */
     const { zuordnung, folgen, geteilt } = serienDaten()
     const fremd = tmdb !== undefined && serienbildFremd({ id: lesekennung(t), episodes: t.episodes }, zuordnung, folgen, geteilt)
-    if (!bannerErlaubt(t.bannerImage, tmdb, fremd)) schlecht.banner.push(t.id)
+    if (!bannerErlaubt(t.bannerImage, tmdb, fremd, nurEigenesGeprueft(t.id, geprueft))) schlecht.banner.push(t.id)
   }
   pruefe(`${datei}: jede Bewertung ist der aniSearch-Klarwert (keine von AniList)`, schlecht.score.length === 0, schlecht.score.slice(0, 5))
   pruefe(`${datei}: keine Bewertung unter ${MIN_STIMMEN_BEWERTUNG} Stimmen (Titel:Stimmen)`, schlecht.wenigStimmen.length === 0, schlecht.wenigStimmen.slice(0, 5))

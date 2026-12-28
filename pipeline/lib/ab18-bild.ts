@@ -20,6 +20,9 @@ export function ladeGeprueft(wurzel: string = ROOT): Geprueft {
   return new Map(zeilen.map((z) => [z.id, z]))
 }
 
+/** Angesehen, aber nur das eigene Bild (kein `tmdb: true`): ein TMDB-Bild tritt nicht an seine Stelle. */
+export const nurEigenesGeprueft = (id: number, geprueft: Geprueft): boolean => geprueft.has(id) && !geprueft.get(id)!.tmdb
+
 /**
  * MAL-Kennungen, deren Anime ab 18 schon als aniSearch-Zeile mit deutscher Fassung dasteht (ohne Vermerk `a18`: vor F194 gesammelt, `isAdult` kannte nur
  * AniList). Sie behalten ihre Zeile; ein AniList-Titel daneben wäre dasselbe Werk unter zweiter Kennung und Adresse.
@@ -36,7 +39,7 @@ export function setzeAb18Sperre(ab18: Iterable<number>, geprueft: Geprueft = lad
   const alle = [...new Set(ab18)]
   ohneCover = new Set(alle.filter((id) => !geprueft.has(id)))
   ohneBanner = new Set(alle.filter((id) => !geprueft.has(id) || geprueft.get(id)!.nurCover))
-  ohneTmdb = new Set(alle.filter((id) => geprueft.has(id) && !geprueft.get(id)!.tmdb))
+  ohneTmdb = new Set(alle.filter((id) => nurEigenesGeprueft(id, geprueft)))
   return ohneCover.size
 }
 

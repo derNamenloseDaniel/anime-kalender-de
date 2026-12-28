@@ -43,6 +43,7 @@ import { gruendeJeMeldung, GRUND_UMLEITUNG, GRUND_WEG, schreibeLiegen, type Verw
 import { seiteFremd } from './lib/meldung-seite.ts'
 import { passtZuAndererStaffel } from './lib/folgenzahl-andere-staffel.ts'
 import { ladePruefTitel } from './lib/pruef-titel.ts'
+import { KEIN_GTI_URTEIL, ladeGtiLage, titelDerPruefung, titelUeberGti } from './lib/prime-gti-titel.ts'
 import { OFFEN, PRUEFUNGEN_ABHAKEN, quittiereGemerkte } from './lib/spaeter-quittieren.ts'
 import { schalterOderAbbruch } from './lib/schalter.ts'
 import { gemeldeteFolgen, pruefeFolgenzahl, titelMitName } from './lib/meldungs-auffaelligkeiten.ts'
@@ -187,6 +188,9 @@ for (const t of liste.filter((x) => !x.westfilm)) {
 const heute = berlinDatum(new Date().toISOString())
 const handbelege = loadDubChecks()
 const kanalJa = ladeKanalJa(handbelege, ROOT)
+const gtiLage = ladeGtiLage({ titel: liste, belege: handbelege, fuerRohfolgen: false })
+/** Meldungen, deren Titel nur die gti der Seite nannte (`lib/prime-gti-titel.ts`). */
+let ueberGti = 0
 const zeilen: string[] = []
 /** Kanal-Meldungen ohne Urteil und ohne neue Adresse — sie würden nur verdecken. */
 let ausgelassenKanal = 0
@@ -325,6 +329,14 @@ for (const gruppe of jeAdresse.values()) {
       ausSuchadresseZugeordnet++
     }
   }
+  const gti = ids.length ? KEIN_GTI_URTEIL : titelDerPruefung(p, gtiLage)
+  if (gti.art === 'titel') {
+    ids = [gti.id]
+    ueberGti++
+  } else if (gti.art === 'offen' && gti.ids.some((id) => id < 0)) {
+    liegenGeblieben(offenGeblieben, ohneZuordnung, p, gti.grund, gti.ids, 'Titel der Ausgabe von Hand wählen')
+    continue
+  }
   const unbekannt = istUnbekannteSeite(gruppe.map((m) => m.notiz))
   if (unbekannt && ids.length) unbekanntZaehler.ueberAdresse++
   if (!ids.length) {
@@ -357,7 +369,7 @@ for (const gruppe of jeAdresse.values()) {
       // Kasten „Nicht auf der Prüfliste": Grund und Zähler statt der Standardzeile (`urteileUnbekannt`).
       const urteil = unbekannt ? urteileUnbekannt(eindeutig, katalogTreffer(ROOT, name), widerspruch) : null
       if (urteil) unbekanntZaehler[urteil.art]++
-      ohneZuordnung.push({ url: p.url, name, plattform: p.plattform, befund: p.befund, vorschlag: urteil?.vorschlag ?? eindeutig, ...(urteil && { zuTun: urteil.zuTun }) })
+      ohneZuordnung.push({ url: p.url, name, plattform: p.plattform, befund: p.befund, vorschlag: urteil?.vorschlag ?? eindeutig, ...(urteil && { zuTun: urteil.zuTun }), ...(gti.art === 'offen' && { zuTun: `Nicht zugeordnet: ${gti.grund}` }) })
       offenGeblieben.push(
         `${p.url} — im Datensatz nicht gefunden${eindeutig.length ? ` (Vorschlag: ${eindeutig.join(', ')})` : ''}`,
       )
@@ -475,7 +487,8 @@ for (const gruppe of jeAdresse.values()) {
         const ausSeite = /^[A-Z0-9]{10,26}$/.test(kennung)
           ? (nachUrl.get(schluesselAdresse(amazonTitelAdresse(kennung))) ?? [])
           : []
-        const eindeutig = [...new Set(ausSeite)]
+        const seitenGti = ausSeite.length || !kennung ? KEIN_GTI_URTEIL : titelUeberGti({ url: amazonTitelAdresse(kennung), deutsch: false }, gtiLage)
+        const eindeutig = seitenGti.art === 'titel' ? [seitenGti.id] : [...new Set(ausSeite)]
         /*
           **Kennt die Adresse Netflix' eigene Staffelaufteilung, verteilt die weiter unten**
           (22.09.2026). Haikyu!! TO THE TOP ist bei Netflix „Staffel 4" (E1–13, E14–25, OVA
@@ -769,7 +782,7 @@ if (!TROCKEN) schreibeRoh(anbieterRoh)
 const folgenStaffeln = readJson<StaffelIndex>(resolve(ROOT, INDEX_DATEI), {})
 if (merkeFolgenStaffeln(folgenStaffeln, offene) && !TROCKEN) writeFileSync(resolve(ROOT, INDEX_DATEI), indexText(folgenStaffeln))
 
-berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute })
+berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, ueberGti, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute })
 if (TROCKEN) {
   console.log(zeilen.join('\n'))
   log(String(erledigteIds.size) + " Meldungen waeren abgehakt worden (Trockenlauf: der Briefkasten bleibt, wie er ist)")

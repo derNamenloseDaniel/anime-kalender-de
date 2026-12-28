@@ -79,6 +79,19 @@ pruefe('Staffelreiter: die Einstiegsadresse gehört ihm nicht', !reiter('B0REITE
 pruefe('Staffelreiter ohne seite: die Adresse zählt wie bisher', reiter().besitzer.has('B0REITER01'))
 pruefe('ohne Reiter bleibt die Adresse, auch mit anderer seite', baueBesitz([], { 'https://www.amazon.de/dp/B0REITER03': { titleId: 900002, seite: 'B0REITER04' } }).besitzer.has('B0REITER03'))
 
+// Gleiche gti (28.12.2026, Tokyo Ghoul): Der Titel führt eine Seite, gelesen wurde eine zweite derselben Ausgabe, und eine Meldung gab sie einem anderen.
+const AUSGABE = { 'amazon:b0ausgabe1': 'amzn1.dv.gti.a', 'amazon:b0ausgabe2': 'amzn1.dv.gti.a', 'amazon:b0andere01': 'amzn1.dv.gti.b', 'amazon:b0ausgabe3': 'amzn1.dv.gti.a' }
+const zweiteSeite = (note: string, belegt: Record<string, string> = AUSGABE, [id, eigen] = [20605, 'B0AUSGABE1'] as [number, string]) =>
+  findeFremdeNotizseiten(
+    [block(id, `https://www.amazon.de/dp/${eigen}`, `Amazon-Seite ${note}: alle 12 Folgen`)],
+    baueBesitz([{ id: 20605, streams: [weg('https://www.amazon.de/dp/B0AUSGABE1')] }, { id: 100240, streams: [weg('https://www.amazon.de/dp/B0AUSGABE3')] }], { 'https://www.amazon.de/dp/B0AUSGABE2': { titleId: 100240 }, 'https://www.amazon.de/dp/B0ANDERE01': { titleId: 100240 } }, [], belegt),
+  ).join()
+pruefe('gleiche gti wie die eigene Seite: kein Treffer', zweiteSeite('B0AUSGABE2') === '', zweiteSeite('B0AUSGABE2'))
+pruefe('… auch für den zweiten Titel, der eine Seite der Ausgabe besitzt', zweiteSeite('B0AUSGABE1', AUSGABE, [100240, 'B0AUSGABE3']) === '')
+pruefe('ohne belegte gti bleibt der Fall Treffer', zweiteSeite('B0AUSGABE2', {}) === '20605@B0AUSGABE2')
+pruefe('andere gti: Treffer', zweiteSeite('B0ANDERE01') === '20605@B0ANDERE01')
+pruefe('gleiche gti, aber keine Seite davon gehört dem Titel: Treffer', findeFremdeNotizseiten([block(249, 'https://www.amazon.de/dp/B0AUSGABE1')], baueBesitz([{ id: 20605, streams: [weg('https://www.amazon.de/dp/B0AUSGABE1')] }], {}, [], AUSGABE)).join() === '249@B0AUSGABE1')
+
 const liste = (n: number) => Array.from({ length: n }, (_, i) => `${i}@B0X`)
 pruefe('Ratsche: die echte Altfall-Liste hat höchstens 5 Einträge', !ratscheVerletzt(ALTFAELLE, 5), ALTFAELLE.length)
 pruefe('Ratsche: genau an der Grenze ist grün', !ratscheVerletzt(liste(7), 7))

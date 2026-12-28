@@ -11,7 +11,6 @@ import { registerHooks } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { act, createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
-import { renderToStaticMarkup } from 'react-dom/server'
 import type { Title } from '../shared/types.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke } from '../tools/mini-dom.ts'
@@ -55,10 +54,11 @@ async function fall(name: string): Promise<void> {
   const melde = (stand: object) => console.log(`FALL ${JSON.stringify(stand)}`)
   await datenbankVorab()
   const nachVorab = { ansicht: da('DatenbankBereich.tsx'), filter: da('filter/DbFilter.tsx') }
-  /* Ein Zug ohne Nachladen: Was hier fehlt, stünde im Browser erst nach dem Platzhalter. */
-  const sofort = renderToStaticMarkup(h(DatenbankBereichLazy, props(name !== 'filter'))).includes('Gesetzte Filter')
   const wurzel = createRoot(dom.wurzel as unknown as Element)
-  await act(async () => wurzel.render(h(DatenbankBereichLazy, props(name !== 'filter'))))
+  /* Ein Zug, ohne auf Nachgeladenes zu warten: Was hier fehlt, stünde im Browser erst nach dem Platzhalter. */
+  act(() => wurzel.render(h(DatenbankBereichLazy, props(name !== 'filter'))))
+  const sofort = gezeigt('Gesetzte Filter')
+  await act(async () => {})
   const erst = { karten: dom.wurzel.textContent.includes('Titel 900002'), filter: da('filter/DbFilter.tsx'), chips: gezeigt('Gesetzte Filter'), sofort, cover: cover() }
   if (name === 'filter') return melde({ nachVorab, erst })
   if (name === 'tippt') klicke(dom.wurzel, dom.wurzel.finde((k) => k.getAttribute('data-filter-knopf') !== null)[0]!)

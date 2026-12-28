@@ -332,6 +332,7 @@ pipeline/check-disc-termin-frische-lauf.ts
 pipeline/check-disc-termin-frische.ts
 pipeline/check-disc-uebersicht-teile.ts
 pipeline/check-disc-aus-uebersicht.ts
+pipeline/check-disc-aus-uebersicht-bau.ts
 pipeline/check-disc-oger-termin.ts
 pipeline/check-disc-verschiebung-passend.ts
 pipeline/check-disc-verschiebung-staffel.ts

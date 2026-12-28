@@ -95,7 +95,7 @@ const quelle08 = readFileSync(new URL('./bau/08-news-tv.ts', import.meta.url), '
 const stelle = (s: string): number => quelle08.indexOf(s)
 pruefe('der Aufruf steht hinter den Feed-Meldungen und vor den Eigenen Titeln', stelle('releases.push(...ausMeldungen)') >= 0 && stelle('termineAusClaude(titles, releases)') > stelle('releases.push(...ausMeldungen)') && stelle('termineAusClaude(titles, releases)') < stelle('termineAusEigenen(ladeEigeneTitel(), releases)'))
 pruefe('die Termine werden in `releases` aufgenommen', quelle08.includes('releases.push(...ausClaude.releases)'))
-pruefe('die Verluste gehen an schreibeUnzugeordnet', quelle08.includes('schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])'))
+pruefe('die Verluste gehen an schreibeUnzugeordnet', quelle08.includes('schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles), ...listenOffen, ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])'))
 pruefe('die Disc-Termine ohne Produktseite werden erst nach dem Entfernen der Doppelten zurückgehalten', stelle('discsAbschliessen(releases, titles)') > stelle('claudeDiscDoppelteEntfernen(releases)'))
 pruefe('der Nachlauf steht hinter den Disc-Schritten (Verschiebungen, aniSearch-Datum): erst dann tragen die Handeinträge ihren Tag', stelle('claudeDiscDoppelteEntfernen(releases)') > stelle('aniSearchDatumAnwenden(releases') && stelle('aniSearchDatumAnwenden(releases') > stelle('verschiebungenAnwenden(releases') && stelle('verschiebungenAnwenden(releases') > stelle('termineAusClaude(titles, releases)'))
 

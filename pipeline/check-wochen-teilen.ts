@@ -7,6 +7,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
+import { gzipSync } from 'node:zlib'
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { terminSorte } from '../shared/termin-sorte.ts'
 import type { WochenDatei } from '../shared/wochen-datei.ts'
@@ -39,9 +40,10 @@ const VOLL = wochenKulisse(24)
 
 console.log('\nWelche Tage')
 {
-  pruefe('die Grenze sind 10 KB', WOCHE_START_GRENZE === 10240)
+  pruefe('die Grenze sind 10 KB, gemessen wie im Start-Budget', WOCHE_START_GRENZE === 10240 && gzipGroesse(VOLL) === gzipSync(JSON.stringify(VOLL), { level: 9 }).length)
   const lage = (heute: string) => { const { von, bis } = teileWoche(VOLL, heute).start.erst!; return `${von} ${bis}` }
   pruefe('ab heute vorwärts: vergangene Tage nie', TAGE.every((t) => lage(t).startsWith(t)), TAGE.map(lage))
+  pruefe('bis sie voll ist: am Anfang der Woche mehrere Tage, sonntags einer', TAGE.slice(0, 5).every((t) => lage(t).slice(11) > t) && lage(TAGE[6]).slice(11) === TAGE[6], TAGE.map(lage))
   pruefe('ein Stand vor der Woche füllt ab Montag, einer danach den Sonntag', lage('2026-12-20') === lage(TAGE[0]) && lage('2027-01-03') === `${TAGE[6]} ${TAGE[6]}`, [lage('2026-12-20'), lage('2027-01-03')])
   const bis = teileWoche(VOLL, TAGE[1]).start.erst!.bis
   const groesse = (grenze: number) => teileWoche(VOLL, TAGE[1], grenze)
@@ -88,7 +90,8 @@ console.log('\nZahlen der übrigen Tage')
   const omu = kulisseRelease(900001, { slug: 'r-omu', sprache: 'omu' } as never)
   const ecchi = kulisseTitel(900777, { genres: ['Action', 'Ecchi'] })
   const eRelease = kulisseRelease(900777)
-  const woche: WochenDatei = { ...VOLL, titles: [...VOLL.titles, ecchi], releases: [...VOLL.releases, omu, eRelease], events: [...VOLL.events, kulisseTermin(omu, TAGE[4], 9, { sprache: 'omu' } as never), kulisseTermin(eRelease, TAGE[4], 2)] }
+  const tv = VOLL.releases.find((r) => r.platform === 'tv')!
+  const woche: WochenDatei = { ...VOLL, titles: [...VOLL.titles, ecchi], releases: [...VOLL.releases, omu, eRelease], events: [...VOLL.events, kulisseTermin(omu, TAGE[4], 9, { sprache: 'omu' } as never), kulisseTermin(eRelease, TAGE[4], 2), kulisseTermin(tv, TAGE[4], 8)] }
   const d = baueDataset(roh(woche.titles), roh(woche.releases), roh(woche.events), META)
   const lauf = eventsFuerAnsichtGen(d, EMPTY_FILTERS, TAGE[0], new Set(), false)
   let schritt = lauf.next()
@@ -96,7 +99,7 @@ console.log('\nZahlen der übrigen Tage')
   const { liste } = schritt.value
   const soll = TAGE.map((tag) => ['stream', 'tv', 'disc'].map((s) => liste.filter((e) => e.date === tag && terminSorte(e) === s).length))
   const ist = zahlenJeTag(woche)
-  pruefe('dieselben wie in der echten Ansicht der Vorgabe: ohne Untertitel-Fassungen, ohne Ecchi', isDeepStrictEqual(TAGE.map((t) => ist.get(t)), soll) && soll[4]!.join() !== '0,0,0', [soll, [...ist.values()]])
+  pruefe('dieselben wie in der echten Ansicht der Vorgabe: ohne Untertitel-Fassungen, ohne Ecchi', isDeepStrictEqual(TAGE.map((t) => ist.get(t)), soll) && soll[4]![1] === soll[4]![2]! + 1, [soll, [...ist.values()]])
   const { erst } = teileWoche(woche, TAGE[1]).start
   pruefe('sie stehen für jeden Tag dabei, der nicht ganz da ist, und nur für die', Object.keys(erst!.zahlen).join() === TAGE.filter((t) => t < erst!.von || t > erst!.bis).join() && isDeepStrictEqual(erst!.zahlen[TAGE[0]], soll[0]), erst)
   pruefe('ein Tag ohne Termine steht mit Nullen da', zahlenJeTag({ ...woche, events: [] }).get(TAGE[3])?.join() === '0,0,0')
@@ -128,11 +131,14 @@ console.log('\nMeldung, Marke, Dateien')
   const ordner = mkdtempSync(join(tmpdir(), 'wochen-teile-'))
   try {
     const pfad = (n: string) => join(ordner, `${n}.json`)
+    /* 23:30 UTC ist in Berlin schon der nächste Tag. */
+    const META_DATEI = JSON.stringify({ generatedAt: '2026-12-22T23:30:00Z' })
+    writeFileSync(pfad('meta'), META_DATEI)
     pruefe('ohne Kachel-Datei entsteht nichts', ergaenzeWochenTeile(ordner) === undefined && !existsSync(pfad('woche-start')))
+    rmSync(pfad('meta'))
     writeFileSync(pfad('woche-kacheln'), JSON.stringify(packeKachel(VOLL)))
     pruefe('ohne meta.json auch nicht', ergaenzeWochenTeile(ordner) === undefined && !existsSync(pfad('woche-start')))
-    /* 23:30 UTC ist in Berlin schon der nächste Tag. */
-    writeFileSync(pfad('meta'), JSON.stringify({ generatedAt: '2026-12-22T23:30:00Z' }))
+    writeFileSync(pfad('meta'), META_DATEI)
     ergaenzeWochenTeile(ordner)
     const lies = (n: string) => JSON.parse(readFileSync(pfad(n), 'utf8'))
     pruefe('sonst beide, ab dem Berliner Tag der Daten', lies('woche-start').erst.von === '2026-12-23' && lies('woche-rest').marke === lies('woche-start').erst.marke, lies('woche-start').erst)

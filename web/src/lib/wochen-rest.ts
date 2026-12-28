@@ -9,6 +9,7 @@ import { kalenderFilter } from './kalender-filter.ts'
 import { listenfilterLesen } from './kalender-listen-speicher.ts'
 import { gemerkt } from './lade-neuversuch.ts'
 import { BERUEHRUNG } from './lesestelle.ts'
+import { nachSprung } from './reiter-stelle.ts'
 import type { AppRoute } from './router.ts'
 import { speicherLesen } from './speicher.ts'
 
@@ -76,7 +77,7 @@ export function useWochenRest(teil: WochenStart | undefined, sichtbar: boolean, 
     let aus = false
     const hole = () =>
       void ganzeWoche(teil).then(
-        (w) => aus || startTransition(() => setze(w)),
+        (w) => nachSprung(() => aus || startTransition(() => setze(w))),
         () => {
           starteVoll()
           if (!aus) setVersuche((n) => n + 1)

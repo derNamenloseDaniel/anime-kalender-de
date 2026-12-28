@@ -69,17 +69,17 @@ Object.assign(globalThis, {
 })
 const uhr = attrappeUhr()
 const hoerer = new Map<string, Set<() => void>>()
-/** Sprünge zu „heute“: weich oder sofort. */
+/** Sprünge zu „heute“. */
 const gesprungen: string[] = []
 const gerollt: { top: number; behavior: string }[] = []
-const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: lager, location: ort, setInterval: () => 0, clearInterval() {}, innerHeight: 800, innerWidth: 1200, scrollY: 900, scrollTo: (o: { behavior: string }) => void gesprungen.push(o.behavior), navigator: { userAgent: 'mini-dom' } } as never, () => ({}))
+const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: lager, location: ort, setInterval: () => 0, clearInterval() {}, innerHeight: 800, innerWidth: 1200, scrollY: 780, scrollTo: (o: { behavior: string }) => void gesprungen.push(o.behavior), navigator: { userAgent: 'mini-dom' } } as never, () => ({}))
 Object.assign(window, {
   addEventListener: (art: string, f: () => void) => void hoerer.set(art, (hoerer.get(art) ?? new Set()).add(f)),
   removeEventListener: (art: string, f: () => void) => void hoerer.get(art)?.delete(f),
   requestAnimationFrame: (f: () => void) => bilder.push(f),
   scrollBy: (o: { top: number; behavior: string }) => void gerollt.push(o),
 })
-/** Seitenaufbau: Ein Tag mit Plätzen ist 400 hoch, mit Karten 100 mehr; die Seite steht 900 weit unten. */
+/** Seitenaufbau: Ein Tag mit Plätzen ist 400 hoch, mit Karten 100 mehr; die Seite steht 780 weit unten: Über heute ragen 20 von gestern herein. */
 const sektionen = () => dom.wurzel.finde((k) => k.tagName === 'SECTION' && k.hasAttribute('data-datum'))
 const hoehe = (s: MiniKnoten) => (s.hasAttribute('aria-busy') ? 400 : 500)
 Object.defineProperty(MiniKnoten.prototype, 'dataset', { get(this: MiniKnoten) { return { datum: this.getAttribute('data-datum') } } })
@@ -92,7 +92,7 @@ Object.assign(MiniKnoten.prototype, {
   getBoundingClientRect(this: MiniKnoten) {
     const alle = sektionen()
     const i = alle.indexOf(this)
-    const top = alle.slice(0, Math.max(0, i)).reduce((s, x) => s + hoehe(x), 0) - 900
+    const top = alle.slice(0, Math.max(0, i)).reduce((s, x) => s + hoehe(x), 0) - 780
     return { top, bottom: top + hoehe(this), height: hoehe(this), left: 0, right: 0, width: 0 }
   },
 })
@@ -151,8 +151,7 @@ await ruhe()
   pruefe('nirgends steht „kein Termin“', !NICHTS.test(dom.wurzel.textContent), NICHTS.exec(dom.wurzel.textContent)?.[0])
   pruefe('geladen ist nur die Startdatei', gefragt.join() === 'woche-start.json,meta.json', gefragt)
   await act(async () => zeichne())
-  await uhr.schiebe(0, (f) => act(async () => f()))
-  pruefe('der Sprung zu heute geschieht sofort, nicht weich an den Plätzen vorbei', gesprungen.join() === 'auto', gesprungen)
+  pruefe('die Woche rollt weich zu heute, wie mit allen Karten', gesprungen.join() === 'smooth', gesprungen)
 }
 
 console.log('\nDas Filterfeld')
@@ -197,11 +196,14 @@ console.log('\nDie nächste Bedienung')
   kaputt = []
   await act(async () => tippe())
   await ruhe()
+  pruefe('solange die Seite noch zu heute rollt, bleiben die Plätze stehen (sonst bräche das Rollen ab)', lage().some((x) => x.wartet) && gefragt.includes('woche-rest.json'))
+  await act(async () => [...(hoerer.get('scrollend') ?? [])].forEach((f) => f()))
+  await ruhe()
   const l = lage()
   pruefe('holt den Rest noch einmal: alle Tage mit Karten und denselben Zahlen', gefragt.includes('woche-rest.json') && l.every((x) => !x.wartet && x.karten > 0 && x.text.includes(zahlText(x.tag))), l.map((x) => [x.tag, x.wartet, x.karten]))
   await ruhe()
   pruefe('das offene Filterfeld zählt jetzt die ganze Woche', dom.wurzel.textContent.includes(TREFFER), /.{10}von \d.{30}/.exec(dom.wurzel.textContent)?.[0])
-  /* Vorher: zwei Tage zu 400 über heute, heute bei -100. Danach 500 je Tag: heute rutschte um 200. */
+  /* Vorher: zwei Tage zu 400 über heute, heute bei 20. Danach 500 je Tag: heute rutschte um 200, gestern selbst nur um 100. */
   pruefe('heute bleibt im Bild stehen: die Seite rollt um den Zuwachs darüber mit, ohne Bewegung', JSON.stringify(gerollt) === '[{"top":200,"behavior":"instant"}]', gerollt)
   gefragt = []
   await act(async () => bildZuSehen())
@@ -221,6 +223,21 @@ console.log('\nWann der Anfang reicht')
   const da = async (f: object, heute: string = HEUTE, date: string = heute) => (await ladeWochenStart({ date, filters: f } as never, heute)).data.wocheErst !== undefined
   pruefe('der Start kommt dann mit beiden Teilen, sonst als Anfang', (await da(EMPTY_FILTERS)) && !(await da({ ...EMPTY_FILTERS, favoritesOnly: true })) && !(await da(EMPTY_FILTERS, TAGE[0])), [await da(EMPTY_FILTERS), await da(EMPTY_FILTERS, TAGE[0])])
   pruefe('außerhalb der Woche holt er den Rest nicht (die vollen Dateien folgen)', await da(EMPTY_FILTERS, '2027-01-05'))
+}
+
+console.log('\nNach dem Sprung')
+{
+  const { meldeSprung, nachSprung } = await import('../web/src/lib/reiter-stelle.ts')
+  let los = 0
+  nachSprung(() => void los++)
+  pruefe('ohne Sprung sofort', los === 1)
+  meldeSprung(300)
+  nachSprung(() => void los++)
+  const vorher = los
+  await uhr.schiebe(1500, async (f) => f())
+  pruefe('ohne `scrollend` (älteres Safari) nach höchstens 1,5 s, einmal', vorher === 1 && los === 2, [vorher, los])
+  for (const f of [...(hoerer.get('scrollend') ?? [])]) f()
+  pruefe('danach ist abgebaut', los === 2)
 }
 
 console.log('\nDas erste Bild')
@@ -284,6 +301,7 @@ console.log('\nDas Skript im Kopf der Seite')
     ['mit Mindestwertung beide', lauf('', { lager: { 'vorlieben.kalender.listen': '{"v":1,"eingeschlossen":{"platforms":[]},"minScore":70}' } }), BEIDE],
     ['mit denselben Schlüsseln ohne Wahl nur der Anfang', lauf('', { lager: { tvAus: '0', ecchiZeigen: '0', 'vorlieben.kalender': '{"favoritesOnly":false}', 'vorlieben.kalender.listen': '{"v":1,"eingeschlossen":{"platforms":[]},"minScore":0,"ohneWertungAus":false}' } }), ANFANG],
     ['hinter dem Panel einer Titelseite nur der Anfang, auch mit Filter', lauf('#/woche?t=21', { pfad: '/t/21/', titelStart: 21, lager: { tvAus: '1' } }), `ak-umleitung,${ANFANG}`],
+    ['eine andere Ansicht holt ihn nie', lauf('#/monat', { lager: { tvAus: '1' } }), 'meta,titles-core,releases,events false'],
     ['ist die Woche nicht geteilt, kennt es keinen Rest', lauf('#/woche?fav=1', { geteilt: false }), ANFANG],
   ]
   for (const [name, ist, s] of soll) pruefe(name, ist === s, ist)

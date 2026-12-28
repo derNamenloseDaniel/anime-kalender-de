@@ -92,7 +92,7 @@ export function WeekView(p: WocheProps) {
   const monday = startOfWeek(p.anchorDate)
   const days = useMemo(() => tageDerWoche(p.events, monday), [p.events, monday])
   const { erst } = p
-  const { landingId, landingRef, now } = useSprungZuHeute({ days, today, monday, sofort: !!erst && today > monday })
+  const { landingId, landingRef, now } = useSprungZuHeute({ days, today, monday })
   useZielTag(days.map((d) => d.date))
   const total = days.reduce((s, d) => s + d.stream.length + d.tv.length, 0)
 

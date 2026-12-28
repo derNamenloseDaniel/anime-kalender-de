@@ -39,7 +39,7 @@ export function handwegSchluessel(wege: readonly Handweg[], nein: ReadonlySet<st
 /** Steht die Adresse am Titel? Eine auf JustWatchs Form umgestellte Prime-Adresse trägt die eingetragene in `seite`. */
 function stehtAmTitel(w: Handweg, t: Title): boolean {
   const kern = adressKern(w.url)
-  const gleich = (url: string | undefined): boolean => Boolean(url) && adressKern(url) === kern
+  const gleich = (url: string | undefined): boolean => adressKern(url) === kern
   return (t.streams ?? []).some((s) => gleich(s.url) || gleich(s.seite)) || (t.watchLinks ?? []).some((l) => gleich(l.url))
 }
 
@@ -60,8 +60,7 @@ export interface HandwegOhneWirkung {
 function grundFuer(w: Handweg, lage: HandwegLage): string | undefined {
   if (lage.hinterToggle.has(w.id)) return 'Titel ohne Synchro'
   if (lage.istTot(w.url)) return 'Seite tot oder gesperrt'
-  if (w.platform && wegVerneint(lage.nein, w.id, w.platform, w.url)) return 'Nein-Handbeleg'
-  return undefined
+  return w.platform && wegVerneint(lage.nein, w.id, w.platform, w.url) ? 'Nein-Handbeleg' : undefined
 }
 
 /** Jeder Handweg, der seinen Titel im fertigen Datensatz nicht erreicht, mit dem Grund, soweit eine Quelle ihn nennt. */

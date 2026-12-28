@@ -81,7 +81,7 @@ try {
   ])
 
   const { schliesseWegeAb } = await import('./bau/11-wege-abschluss.ts')
-  const { ladeHandwege, handwegeOhneWirkung } = await import('./lib/handwege.ts')
+  const { ladeHandwege, handwegSchluessel, handwegeOhneWirkung } = await import('./lib/handwege.ts')
   const { meldeHandwege } = await import('./bau/13-16-handwege.ts')
   type Checks = Parameters<typeof schliesseWegeAb>[0]['alleChecks']
 
@@ -142,8 +142,14 @@ try {
   erwarte('ein eigener Titel behält seinen Handweg', wege(EIGEN), [['crunchyroll', cr('GEIGEN'), 'handbeleg', undefined]])
   erwarte('AniList-Titel: unberührt, ohne Herkunft', wege(ANILIST), [['netflix', nf(1), undefined, undefined], ['crunchyroll', cr('GANILIST'), undefined, undefined]])
 
-  console.log('Einträge ohne Wirkung (handwegeOhneWirkung):')
   const hw = (id: number, url: string, platform?: string) => ({ id, datei: 'watch-links.yaml', name: platform ?? 'Probeshop', url, platform })
+  erwarte(
+    'ein Nein zu einer Adresse lässt die anderen desselben Anbieters stehen; Bezugswege geben keinen Schlüssel',
+    [...handwegSchluessel([hw(A, nf(31), 'netflix'), hw(A, nf(32), 'netflix'), hw(A, nf(33), 'netflix'), hw(A, 'https://shop.example.org/box')], new Set([`${A}|netflix|netflix.com/title/32`]))],
+    [`${A}|netflix|netflix.com/title/31`, `${A}|netflix|netflix.com/title/33`],
+  )
+
+  console.log('Einträge ohne Wirkung (handwegeOhneWirkung):')
   const lage = {
     titel: new Map<number, Title>([
       titel(1, [weg('primevideo', 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.1', { seite: 'https://www.amazon.de/dp/B0PROBE001' })]),
@@ -152,18 +158,20 @@ try {
       titel(4, [weg('netflix', nf(4))]),
     ]),
     hinterToggle: new Set([7]),
-    nein: new Set(['2|netflix']),
+    nein: new Set(['2|netflix', '4|netflix|netflix.com/title/42']),
     istTot: (url: string) => url === nf(22),
   }
   const gruende = (w: ReturnType<typeof hw>[]) => handwegeOhneWirkung(w, lage).map((o) => [o.weg.id, o.grund])
   erwarte('am Titel: Adresse in `seite`, Bezugsweg und gleiche Seite in anderer Schreibweise', gruende([hw(1, 'https://www.amazon.de/dp/B0PROBE001', 'primevideo'), hw(3, 'https://shop.example.org/box'), hw(4, 'https://netflix.com/title/4?x=1', 'netflix')]), [])
-  erwarte('jeder Grund einzeln, unbekannt bleibt leer', gruende([hw(7, nf(7), 'netflix'), hw(2, nf(22), 'disneyplus'), hw(2, nf(23), 'netflix'), hw(2, nf(24), 'disneyplus'), hw(2, 'https://shop.example.org/weg'), hw(8, nf(8), 'netflix')]), [
+  erwarte('jeder Grund einzeln, unbekannt bleibt leer', gruende([hw(7, nf(7), 'netflix'), hw(2, nf(22), 'disneyplus'), hw(2, nf(23), 'netflix'), hw(2, nf(24), 'disneyplus'), hw(2, 'https://shop.example.org/weg'), hw(8, nf(8), 'netflix'), hw(4, nf(41), 'netflix'), hw(4, nf(42), 'netflix')]), [
     [7, 'Titel ohne Synchro'],
     [2, 'Seite tot oder gesperrt'],
     [2, 'Nein-Handbeleg'],
     [2, undefined],
     [2, undefined],
     [8, undefined],
+    [4, undefined],
+    [4, 'Nein-Handbeleg'],
   ])
 
   console.log('Meldung am Bauende (meldeHandwege):')

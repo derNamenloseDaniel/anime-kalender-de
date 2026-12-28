@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-28 · 12 offen_
+_Stand 2026-12-28 · 11 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -21,14 +21,6 @@ hinter einem /dp/ kann eine DVD liegen.
 - Anbieter: **primevideo** · unser Titel 885
 - war verlinkt als: <https://www.amazon.de/s?k=Angel%E2%80%99s%20Egg&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/dp/B0GYJGQQY5?tag=anisearch.de-21> — passt das?
-- **Antwort:** 
-
-## Demon Slayer: Kimetsu no Yaiba - Hashira Training Arc
-
-- Anbieter: **primevideo** · unser Titel 166240
-- war verlinkt als: <https://www.amazon.de/s?k=Demon%20Slayer%3A%20Kimetsu%20no%20Yaiba%20-%20Hashira%20Training%20Arc&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0DTQDMQSS?tag=anisearch.de-21> — passt das?
-- aniSearch nennt: <https://www.amazon.de/dp/B0CYGQ9WSF?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
 ## Die Biene Maja

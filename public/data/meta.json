@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T00:22:52.132Z",
-  "titleCount": 2947,
-  "belegtCount": 2665,
-  "releaseCount": 1194,
-  "eventCount": 5169,
+  "generatedAt": "2026-12-28T00:49:20.333Z",
+  "titleCount": 2945,
+  "belegtCount": 2663,
+  "releaseCount": 1193,
+  "eventCount": 5168,
   "genres": [
     "Action",
     "Adventure",
@@ -238,7 +238,6 @@
     "Flimmerkistetv Amazon Channel",
     "Kika",
     "ZDF",
-    "ADN",
     "Amasia+ Amazon Channel",
     "Amazon (Blu-ray)",
     "Amazon (DVD)",
@@ -247,6 +246,7 @@
     "Lionsgate+ Amazon Channel",
     "Verleihshop (Leih-DVD)",
     "Videobuster (Leih-Disc)",
+    "ADN",
     "Amazon",
     "ARD Plus",
     "Behind The Tree",
@@ -317,9 +317,25 @@
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
   ],
+  "quarantaene": [
+    {
+      "titleId": 20958,
+      "pruefung": "handbeleg-notizseite",
+      "grund": "Handbeleg-Block an der Seite eines anderen Titels",
+      "releases": []
+    },
+    {
+      "titleId": 97668,
+      "pruefung": "handbeleg-notizseite",
+      "grund": "Handbeleg-Block an der Seite eines anderen Titels",
+      "releases": [
+        "one-punch-man-s2-disneyplus"
+      ]
+    }
+  ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 47,
+      "gemeldet": 46,
       "bestaetigt": 151,
       "widerlegt": 3
     },

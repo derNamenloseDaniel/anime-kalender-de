@@ -1,14 +1,14 @@
 import type { PlatformId, Release, Title } from '@shared/types.ts'
 import { ankuendigungOffen, titelSynchroAngekuendigt } from '@shared/ankuendigung.ts'
 import { saisonDesTitels } from '@shared/saison-titel.ts'
-import { deutscherTermin, gleicheSaison, hatDeutsch, istSerie, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
+import { deutscherTermin, gleicheSaison, hatDeutsch, istSerie, saisonVon, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
 import { todayIso } from '@shared/time.ts'
 import type { Translate } from './i18n.tsx'
 
 export { anbieterChips, anbieterVon } from '@shared/saison-titel.ts'
 export { ersterTermin, hatDeutsch, saisonText, saisonVon, versetzt } from '@shared/saison.ts'
 
-/** Die Titel, die `saison.json` für den Ausblick mitbringt: Katalogtitel hinter dem Schalter mit angekündigtem Japan-Start. */
+/** Die Titel, die `saison.json` für „Aktuelle“ und den Ausblick mitbringt: Katalogtitel hinter dem Schalter mit bekanntem Japan-Start. */
 export interface SaisonKatalogTitel {
   id: number
   titleRomaji?: string
@@ -91,9 +91,12 @@ export function katalogZeile(k: SaisonKatalogTitel, heute: string): SaisonZeile 
   return { id: k.id, katalog: k, deutsch: true, stufe: erschienen ? 'auf-deutsch' : 'bestaetigt', erschienen, jp: k.jpStart, de: k.deVon }
 }
 
+/** Ein Titel hinter dem Schalter, von dem wir nur den Japan-Start kennen: Er steht bis zum Ende seiner Saison da, in „Letzte“ nicht mehr (auch nicht mit der Datei vom Vortag). */
+const nurJapan = (k: SaisonKatalogTitel): boolean => !k.deutsch && !k.angekuendigt && !k.jpYear
+
 /**
  * **Die Fernseh- und Web-Serien einer Saison** (Daniel, 07.10.2026: Saison-Überblick). Titel mit japanischem Start in dieser Saison, geordnet nach Stufe (`nachStufe`), dann nach
- * erstem deutschen Termin. Der Ausblick (`ausblick`) nimmt zusätzlich die Katalogtitel mit angekündigtem Japan-Start aus `saison.json` auf. **Ein deutscher Termin allein macht keinen Titel zur
+ * erstem deutschen Termin. Dazu die Katalogtitel mit Japan-Start in dieser Saison aus `saison.json`, ohne deutsche Fassung oder Ankündigung ganz unten als „noch offen“. **Ein deutscher Termin allein macht keinen Titel zur
  * Serie der Saison** (07.10.2026: „Afro Samurai", 2007, stand wegen einer Disc-Neuausgabe im März 2027 als Serie des Winters 2027 da) — lieber „noch nichts bekannt" als ein alter Titel als neuer.
  */
 export function zeilenDerSaison(
@@ -103,7 +106,7 @@ export function zeilenDerSaison(
   datei: SaisonDatei | undefined,
   heute = todayIso(),
 ): SaisonZeile[] {
-  const [von, bis] = saisonZeitraum(s)
+  const vorbei = saisonZeitraum(s)[1] < heute
   const zeilen: SaisonZeile[] = []
   for (const t of titles) {
     if (!istSerie(t.format)) continue
@@ -116,7 +119,10 @@ export function zeilenDerSaison(
   }
   {
     const bekannt = new Set(zeilen.map((z) => z.id))
-    for (const k of datei?.katalog ?? []) if (!bekannt.has(k.id) && (k.jpSeason ? k.jpYear === s.jahr && k.jpSeason === s.saison : k.jpStart && k.jpStart >= von && k.jpStart <= bis)) zeilen.push(katalogZeile(k, heute))
+    for (const k of datei?.katalog ?? []) {
+      const dabei = k.jpSeason ? k.jpYear === s.jahr && k.jpSeason === s.saison : k.jpStart && gleicheSaison(saisonVon(k.jpStart), s)
+      if (dabei && !bekannt.has(k.id) && !(vorbei && nurJapan(k))) zeilen.push(katalogZeile(k, heute))
+    }
   }
   return zeilen.sort((a, b) => Number(b.erschienen) - Number(a.erschienen) || nachStufe(a, b) || (a.de ?? a.jp ?? '9').localeCompare(b.de ?? b.jp ?? '9') || a.id - b.id)
 }

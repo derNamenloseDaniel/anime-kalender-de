@@ -45,6 +45,9 @@ const ohne = [
   titel(900814, { jpStart: '2026-10-01', synchroAnkuendigung }),
   titel(900815, { jpStart: '2026-09-30', synchroAnkuendigung }),
   titel(900816, { jpStart: '2027-09' }),
+  titel(900817, { jpStart: '2026-12-31' }),
+  titel(900818, { jpStart: '2027-01' }),
+  titel(900819, { jpStart: '2027' }),
 ]
 
 try {
@@ -57,10 +60,10 @@ try {
   schreibeSaisonDatei(new Map(titles.map((t) => [t.id, t])), releases)
   const saison = lies('saison.json') as { jp: Record<string, string>; katalog: SaisonKatalogTitel[] }
   assert.deepEqual(saison.jp, { 900801: '2027-01-01', 900802: '2026-10-01', 900803: '2027-06-31' }, 'Japan-Tage bis zum letzten Tag des Fensters')
-  assert.deepEqual(saison.katalog.map((k) => k.id), [900803, 900811, 900812, 900814], 'Frühling, dazu die angekündigte Serie des Herbstes; der Kern steht nicht darin')
+  assert.deepEqual(saison.katalog.map((k) => k.id), [900803, 900811, 900812, 900813, 900814, 900818], 'Winter und Frühling samt den offenen, vom Herbst nur die angekündigte; der Kern steht nicht darin')
   assert.deepEqual(saison.katalog[0], { id: 900803, titleRomaji: 'Titel 900803', jpStart: '2027-06-31', jpSeason: 'SPRING', jpYear: 2027, deutsch: true, deVon: '2027-06-20', anbieter: ['netflix'] }, 'belegtes Deutsch mit Tag und Anbieter')
-  assert.deepEqual(saison.katalog[3], { id: 900814, titleRomaji: 'Titel 900814', jpStart: '2026-10-01', angekuendigt: true, anbieter: ['crunchyroll'] }, 'Ankündigung mit Anbieter')
-  assert.deepEqual((lies('saison-ausblick.json') as { katalog: SaisonKatalogTitel[] }).katalog.map((k) => k.id), [900804, 900816], 'Ausblick: was danach startet, ohne die Titel aus saison.json')
+  assert.deepEqual(saison.katalog[4], { id: 900814, titleRomaji: 'Titel 900814', jpStart: '2026-10-01', angekuendigt: true, anbieter: ['crunchyroll'] }, 'Ankündigung mit Anbieter')
+  assert.deepEqual((lies('saison-ausblick.json') as { katalog: SaisonKatalogTitel[] }).katalog.map((k) => k.id), [900804, 900816, 900819], 'Ausblick: was danach startet, ohne die Titel aus saison.json')
 
   schreibeSaisonKopf()
   const kopf = lies('saison-kopf.json') as { stand: string; titles: Title[]; releases: Release[] }

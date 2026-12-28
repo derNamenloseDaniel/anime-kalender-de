@@ -1,8 +1,8 @@
 /**
  * Zusicherungen zur Saison-Ansicht (28.12.2026) mit erfundenen Titeln und gestellten Tagen, vom Bau (`baueSaisonDateien`) bis zur Zeile:
  * 1. Eine angekündigte Synchro ohne Tag heißt „Deutsch angekündigt“ und nennt ihren Anbieter, auch hinter dem Schalter; ein Verlag ist kein Anbieter.
- * 2. Sie bleibt am 31.12., 01.01. und 04.01. in einem Reiter; eine offene Serie der neuen Saison wird behandelt wie vorher.
- * 3. Ein erschienener Titel ohne Saison steht in der Saison seines Starts, nicht im Ausblick; ein westlicher bleibt, wo er war.
+ * 2. Sie bleibt am 31.12., 01.01. und 04.01. in einem Reiter; eine offene Serie steht bis zum Ende ihrer Saison in „Aktuelle“, auch wenn nur ihr Monat bekannt ist.
+ * 3. Ein erschienener Titel ohne Saison steht in der Saison seines Starts, nicht im Ausblick; ein westlicher bleibt im Ausblick, auch über Neujahr.
  * 4. Fortsetzungen tragen den deutschen Namen der Reihe, und die Staffel wird auf der Karte nicht gekürzt.
  * 5. Ein Start mit offener Sprache (JoJo: Steel Ball Run 4–6) steht als „Start …“ auf der Karte.
  * Den echten Bestand prüft `check-saison-ankuendigung-bestand.ts`. Aufruf: `npx tsx pipeline/check-saison-ankuendigung.ts`
@@ -41,7 +41,7 @@ const synchroAnkuendigung = (anbieter: string) => ({ anbieter, quelle: 'https://
 const simulcast = (synchro: 'angekuendigt' | 'offen') => ({ platform: 'adn' as const, omuAb: '2027-01-05', synchro, quellen: ['https://example.invalid/b'], stand: '2026-12-15' })
 const dub = [{ platform: 'netflix', url: 'https://example.invalid/n', dub: true }] as Title['streams']
 
-/* Hinter dem Schalter: offen, angekündigt (Anbieter), angekündigt (Verlag), Simulcast mit und ohne Synchro, nur Jahr, Frühling, Herbst davor. */
+/* Hinter dem Schalter: offen, angekündigt (Anbieter), angekündigt (Verlag), Simulcast mit und ohne Synchro, nur Jahr, Frühling, Herbst davor; offen mit Monat, offen im Herbst und Sommer. */
 const OHNE = [
   titel(900301, { jpStart: '2027-01-05' }),
   titel(900302, { jpStart: '2027-01-09', synchroAnkuendigung: synchroAnkuendigung('Crunchyroll') }),
@@ -52,8 +52,11 @@ const OHNE = [
   titel(900307, { jpStart: '2027-04-03', synchroAnkuendigung: synchroAnkuendigung('Crunchyroll') }),
   titel(900308, { jpStart: '2026-06-30', synchroAnkuendigung: synchroAnkuendigung('Crunchyroll') }),
   titel(900309, { jpStart: '2027-01-05', format: 'MOVIE', synchroAnkuendigung: synchroAnkuendigung('Crunchyroll') }),
+  titel(900312, { jpStart: '2027-01' }),
+  titel(900313, { jpStart: '2026-12-31' }),
+  titel(900314, { jpStart: '2026-09-30' }),
 ]
-/* Kern: ohne Saison mit Japan-Tag, nur mit deutschem Start (Sommer, Frühling), westlich, noch nicht erschienen, geschätzt, aus dem Vorjahr. */
+/* Kern: ohne Saison mit Japan-Tag, nur mit deutschem Start (Sommer, Frühling), westlich, noch nicht erschienen, geschätzt, aus dem Vorjahr, westlich aus dem Vorjahr. */
 const KERN = [
   titel(900401, { jpYear: 2026, jpStartTag: '2026-07-09', streams: dub }),
   titel(900402, { jpYear: 2026, streams: dub }),
@@ -65,9 +68,10 @@ const KERN = [
   titel(900408, { jpYear: 2026, jpSeason: 'FALL', streams: dub, titleDe: 'Der Achte' }),
   titel(900409, { jpYear: 2026, streams: dub }),
   titel(900410, { jpYear: 2026, jpSeason: 'SUMMER', jpStartTag: '2026-07-03', streams: dub }),
+  titel(900412, { jpYear: 2025, streams: dub, westlich: true }),
 ]
-/* Hauptbestand außerhalb des Kerns (kein Termin). */
-const AUSSER = [titel(900411, { jpYear: 2027, jpSeason: 'WINTER', jpStartTag: '2027-01-20', titleRomaji: 'Titel 900408 3rd Season' })]
+/* Hauptbestand außerhalb des Kerns (kein Termin): Winter, westlich ohne Saison. */
+const AUSSER = [titel(900411, { jpYear: 2027, jpSeason: 'WINTER', jpStartTag: '2027-01-20', titleRomaji: 'Titel 900408 3rd Season' }), titel(900413, { jpYear: 2026, westlich: true }), titel(900414, { jpYear: 2025, westlich: true })]
 const RELEASES = [
   release(900401, '2026-10-29'), release(900402, '2026-09-10'), release(900403, '2026-05-12'), release(900404, '2026-10-09'), release(900405, '2026-12-31'),
   release(900406, '2026-11-01', { schedule: { firstEpisodeDate: '2026-11-01', estimated: true } } as Partial<Release>), release(900407, '2026-11-01'), release(900408, '2026-10-09'), release(900409, '2026-11-03'), release(900410, '2026-07-03'),
@@ -85,16 +89,19 @@ function reiter(heute: string, gebaut = heute): { jetzt: string; zuletzt: string
 }
 
 console.log('Reiter über den Jahreswechsel')
-const FRUEHLING = '2027-04-01[307:angekuendigt] 2027[306:angekuendigt]'
+const FRUEHLING = '2027-04-01[307:angekuendigt] 2026[404:auf-deutsch 406:ungeklaert 413:offen] 2027[306:angekuendigt]'
 pruefe('31.12.: Winter im Ausblick, Erschienene in der Saison ihres Starts', reiter('2026-12-31'), {
-  jetzt: '405:auf-deutsch 408:auf-deutsch 409:auf-deutsch',
+  jetzt: '313:offen 405:auf-deutsch 408:auf-deutsch 409:auf-deutsch',
   zuletzt: '401:auf-deutsch 402:auf-deutsch 410:auf-deutsch',
-  ausblick: '2027-01-01[301:offen 302:angekuendigt 303:angekuendigt 304:angekuendigt 305:offen 411:offen] 2027-04-01[307:angekuendigt] 2026[404:auf-deutsch 406:ungeklaert] 2027[306:angekuendigt]',
+  ausblick: '2027-01-01[301:offen 302:angekuendigt 303:angekuendigt 304:angekuendigt 305:offen 312:offen 411:offen] 2027-04-01[307:angekuendigt] 2026[404:auf-deutsch 406:ungeklaert 413:offen] 2027[306:angekuendigt]',
 })
-const NEU = { jetzt: '302:angekuendigt 303:angekuendigt 304:angekuendigt 411:offen', zuletzt: '405:auf-deutsch 408:auf-deutsch 409:auf-deutsch', ausblick: FRUEHLING }
-pruefe('01.01. mit neuen Dateien: Angekündigte sind da, offene wie bisher nicht', reiter('2027-01-01'), NEU)
+const NEU = { jetzt: '301:offen 302:angekuendigt 303:angekuendigt 304:angekuendigt 305:offen 312:offen 411:offen', zuletzt: '405:auf-deutsch 408:auf-deutsch 409:auf-deutsch', ausblick: FRUEHLING }
+pruefe('01.01. mit neuen Dateien: Angekündigte und offene stehen in „Aktuelle“, westliche weiter im Ausblick, die offenen des Herbstes sind weg', reiter('2027-01-01'), NEU)
 pruefe('04.01.: unverändert', reiter('2027-01-04'), NEU)
-pruefe('01.01. mit den Dateien vom Vortag: dazu die offenen', reiter('2027-01-01', '2026-12-31'), { ...NEU, jetzt: '301:offen 302:angekuendigt 303:angekuendigt 304:angekuendigt 305:offen 411:offen' })
+pruefe('01.01. mit den Dateien vom Vortag: genauso', reiter('2027-01-01', '2026-12-31'), NEU)
+pruefe('31.03.: der letzte Tag der Saison zählt noch', [reiter('2027-03-31').jetzt, reiter('2027-03-31').ausblick], [NEU.jetzt, FRUEHLING])
+const APRIL = { jetzt: '307:angekuendigt', zuletzt: '302:angekuendigt 303:angekuendigt 304:angekuendigt 411:offen', ausblick: '2027[306:angekuendigt]' }
+pruefe('01.04.: Der nächste Wechsel geht genauso, das Vorjahr ist vorbei', [reiter('2027-04-01'), reiter('2027-04-01', '2027-03-31')], [APRIL, { ...APRIL, ausblick: '2026[413:offen] 2027[306:angekuendigt]' }])
 pruefe('Japan-Tage vor dem Fenster nur, wo AniList keine Saison nennt', dateien('2027-01-01').saison.jp, { 900401: '2026-07-09', 900411: '2027-01-20' })
 
 console.log('Eintrag und Zeile')

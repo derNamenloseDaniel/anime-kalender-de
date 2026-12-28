@@ -8,8 +8,8 @@ import type { PlatformId, Release, Title } from './types.ts'
 
 /**
  * **Die Saison eines Titels**, eine Regel für „Aktuelle“, „Letzte“, „Ausblick“ und die Kopfdatei: laut AniList, sonst aus dem Japan-Start. Nennt AniList beides nicht,
- * gilt bei einem erschienenen Titel der deutsche Start, wenn er im selben Jahr liegt: sieben Serien standen sonst als „2026, Saison offen“ im Ausblick (28.12.2026).
- * Westliche Serien ohne Saison bleiben, wie sie sind: ob und wie sie hierher gehören, ist nicht entschieden.
+ * gilt bei einem erschienenen Titel der deutsche Start, wenn er im selben Jahr liegt: sieben Serien standen sonst ohne Saison im Ausblick (28.12.2026).
+ * Westliche Serien ohne Saison laut AniList bekommen keine: Sie stehen im Ausblick unter ihrem Jahr.
  */
 export function saisonDesTitels(t: Title, releases: Release[] | undefined, jpStart: string | undefined, heute: string): SaisonTag | undefined {
   if (t.jpYear && t.jpSeason) return { jahr: t.jpYear, saison: t.jpSeason as Saison }

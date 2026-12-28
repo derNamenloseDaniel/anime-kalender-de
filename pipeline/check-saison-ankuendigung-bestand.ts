@@ -1,14 +1,14 @@
 /**
  * Zusicherungen zur Saison-Ansicht auf den gebauten Daten (28.12.2026), gerechnet wie der Bau (`baueSaisonDateien`), nicht aus der schon erzeugten `saison.json`:
  * 1. „Synchro angekündigt“ steht in Saison, News und Titelansicht gleich: Wer angekündigt ist, ist in der Saison nie „noch offen“ (One Punch Man, Sekiro).
- * 2. Kein Titel mit belegter oder angekündigter Synchro fällt aus allen Reitern: heute, am letzten Tag der Saison, am ersten der nächsten und drei Tage danach,
- *    am ersten Tag auch mit den Dateien vom Vortag. Eine Serie bleibt bis zum Ende der folgenden Saison („Letzte“).
- * Westliche Serien ohne Saison sind ausgenommen: ob sie in die Saison gehören, ist nicht entschieden.
+ * 2. Keine Serie fällt aus allen Reitern: heute, am letzten Tag der Saison, am ersten der nächsten und drei Tage danach, am ersten Tag auch mit den Dateien vom Vortag.
+ *    Mit belegter oder angekündigter Synchro bleibt sie bis zum Ende der folgenden Saison („Letzte“), eine offene bis zum Ende ihrer eigenen („Aktuelle“),
+ *    eine westliche ohne Saison unter ihrem Jahr, solange die letzte Saison darin liegt.
  */
 import { readFileSync } from 'node:fs'
 import { synchroOhneTagGilt, titelSynchroAngekuendigt } from '../shared/ankuendigung.ts'
 import { saisonDesTitels } from '../shared/saison-titel.ts'
-import { deutscherTermin, hatDeutsch, istSerie, saisonVon, saisonZeitraum, versetzt } from '../shared/saison.ts'
+import { deutscherTermin, gleicheSaison, hatDeutsch, istSerie, saisonVon, saisonZeitraum, versetzt } from '../shared/saison.ts'
 import { addDays, todayIso } from '../shared/time.ts'
 import { synchroBelegt } from '../shared/vermutung-beleg.ts'
 import type { FranchiseMember, NewsEintrag, Release, Title } from '../shared/types.ts'
@@ -40,6 +40,7 @@ const kern = lies<Title[]>('titles-core.json')
 const releases = lies<Release[]>('releases.json')
 const nachTitel = releasesNachTitel(releases)
 const kernIds = new Set(kern.map((t) => t.id))
+const ohneIds = new Set(ohneSynchro.map((t) => t.id))
 const dateienAm = (tag: string) => baueSaisonDateien({ titles, releases, ohneSynchro, kern: kernIds, heute: tag })
 
 /** Alle Zeilen aller Reiter am Tag `heute`, mit den Dateien des Tages `gebaut`. */
@@ -53,13 +54,14 @@ function reiterAm(heute: string, gebaut: string): SaisonZeile[] {
   ]
 }
 
-/** Gehört die Serie an `heute` in einen Reiter? Saison ab „Letzte“; ohne Saison eine angekündigte, deren Start noch bevorstehen kann. */
+/** Gehört die Serie an `heute` in einen Reiter? Saison ab „Letzte“, offene ab „Aktuelle“; ohne Saison eine, deren Start noch bevorstehen kann. */
 function erwartet(t: Title, heute: string): boolean {
-  if (!istSerie(t.format) || (t.westlich && !t.jpSeason)) return false
-  if (!titelSynchroAngekuendigt(t) && !hatDeutsch(t) && !deutscherTermin(t, nachTitel.get(t.id))) return false
+  if (!istSerie(t.format)) return false
+  if (t.westlich && !t.jpSeason) return (t.jpYear ?? 0) >= versetzt(saisonVon(heute), -1).jahr
+  const offen = !titelSynchroAngekuendigt(t) && !hatDeutsch(t) && !deutscherTermin(t, nachTitel.get(t.id))
   const start = t.jpStart ?? t.jpStartTag
   const saison = saisonDesTitels(t, nachTitel.get(t.id), start && start.length >= 7 ? start : undefined, heute)
-  if (saison) return saisonZeitraum(saison)[0] >= saisonZeitraum(versetzt(saisonVon(heute), -1))[0]
+  if (saison) return saisonZeitraum(saison)[0] >= saisonZeitraum(offen ? saisonVon(heute) : versetzt(saisonVon(heute), -1))[0]
   return start !== undefined && spaetesterTag(start) >= saisonZeitraum(versetzt(saisonVon(heute), 1))[0]
 }
 
@@ -69,13 +71,17 @@ const erster = saisonZeitraum(versetzt(saisonVon(heute), 1))[0]
 const letzter = addDays(erster, -1)
 const tage: [string, string][] = [[heute, heute], [letzter, letzter], [erster, letzter], [erster, erster], [addDays(erster, 3), addDays(erster, 3)]]
 
-console.log('Belegte und angekündigte Synchros über den Saisonwechsel')
+console.log('Alle Serien über den Saisonwechsel')
 for (const [tag, gebaut] of tage) {
   const zeilen = reiterAm(tag, gebaut)
   const anzahl = new Map<number, number>()
   for (const z of zeilen) anzahl.set(z.id, (anzahl.get(z.id) ?? 0) + 1)
   const soll = alle.filter((t) => erwartet(t, tag))
   pruefe(`${tag}, Dateien vom ${gebaut}: jede der ${soll.length} Serien steht in genau einem Reiter`, soll.filter((t) => anzahl.get(t.id) !== 1), (t) => `${anzahl.get(t.id) ?? 0}-mal`)
+  const laufend = zeilenDerSaison(kern, nachTitel, saisonVon(tag), dateienAm(gebaut).saison, tag)
+  const offene = soll.filter((t) => ohneIds.has(t.id) && !titelSynchroAngekuendigt(t) && t.jpStart !== undefined && gleicheSaison(saisonVon(t.jpStart), saisonVon(tag)))
+  const unten = new Set(laufend.slice(laufend.findLastIndex((z) => z.stufe !== 'offen') + 1).map((z) => z.id))
+  pruefe(`${tag}: die ${offene.length} offenen Serien der laufenden Saison stehen in „Aktuelle“ ganz unten`, offene.filter((t) => !unten.has(t.id)))
   const stufen = new Map(zeilen.map((z) => [z.id, z.stufe]))
   const angekuendigt = alle.filter((t) => stufen.has(t.id) && titelSynchroAngekuendigt(t))
   pruefe(`${tag}: keine der ${angekuendigt.length} angekündigten Synchros heißt „noch offen“`, angekuendigt.filter((t) => ['offen', 'termin', 'ungeklaert'].includes(stufen.get(t.id)!)), (t) => stufen.get(t.id))

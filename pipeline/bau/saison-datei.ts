@@ -1,6 +1,6 @@
 import { log, readJson, writeJson } from '../lib/util.ts'
 import type { Release, Title } from '../../shared/types.ts'
-import { istSerie, saisonVon, saisonZeitraum, versetzt, type SaisonTag } from '../../shared/saison.ts'
+import { gleicheSaison, istSerie, saisonVon, saisonZeitraum, versetzt, type SaisonTag } from '../../shared/saison.ts'
 import { todayIso } from '../../shared/time.ts'
 import { spaetesterTag } from '../lib/start-tag.ts'
 import { titelSynchroAngekuendigt } from '../../shared/ankuendigung.ts'
@@ -54,21 +54,31 @@ export function baueSaisonDateien(e: SaisonEingabe) {
 }
 
 /**
+ * Steht eine Serie hinter dem Schalter in `saison.json`? Bis zum Ende ihrer Saison jede, deren Monat in Japan bekannt ist, danach noch eine Saison lang („Letzte“), wenn ihre
+ * Synchro angekündigt ist. Bis 28.12.2026 zählte nur die nächste Saison: Am ersten Tag der neuen wären alle offenen Serien aus allen Reitern gefallen.
+ */
+function imKatalog(t: Title, heute: SaisonTag): boolean {
+  if (!t.jpStart || !/^\d{4}-\d{2}(-\d{2})?$/.test(t.jpStart)) return false
+  const saison = saisonVon(t.jpStart)
+  const erlaubt = [heute, versetzt(heute, 1), ...(titelSynchroAngekuendigt(t) ? [versetzt(heute, -1)] : [])]
+  return erlaubt.some((s) => gleicheSaison(saison, s))
+}
+
+/**
  * **`saison.json` für den Saison-Überblick** (Daniel, 07.10.2026): der japanische Starttag der Serien im Fenster „letzte bis nächste Saison" (`jp`, nur Hauptbestand —
- * ausgeliefert wird er sonst nicht) und die Serien der nächsten Saison, die hinter dem Schalter liegen (`katalog`, ohne Deutsch). Ist ihre Synchro angekündigt, bleiben sie
- * im ganzen Fenster: am 01.01. wird aus „nächste“ die laufende Saison, und 13 angekündigte Winter-Serien 2027 stünden in keinem Reiter mehr. Die Ansicht
+ * ausgeliefert wird er sonst nicht) und die Serien der laufenden und der nächsten Saison, die hinter dem Schalter liegen (`katalog`, ohne Deutsch; `imKatalog`). Die Ansicht
  * lädt die Datei erst beim Öffnen; sie ist wenige Kilobyte groß, die große Katalogdatei bleibt zu.
  */
 function saisonDatei({ titles, ohneSynchro, kern }: SaisonEingabe & { titles: Title[] }, heute: SaisonTag, form: Form) {
   const [von] = saisonZeitraum(versetzt(heute, -1))
-  const [naechsteVon, bis] = saisonZeitraum(versetzt(heute, 1))
+  const [, bis] = saisonZeitraum(versetzt(heute, 1))
   const imFenster = titles.filter((t) => istSerie(t.format) && t.jpStartTag && t.jpStartTag >= von && t.jpStartTag <= bis)
   const jp: Record<string, string> = {}
   /* Ohne Saison laut AniList entscheidet der Japan-Tag (`saisonDesTitels`), auch noch, wenn er vor dem Fenster liegt. */
   const nurTag = titles.filter((t) => istSerie(t.format) && !t.jpSeason && t.jpStartTag && t.jpStartTag < von && t.jpStartTag >= `${heute.jahr - 1}-01-01`)
   for (const t of [...imFenster, ...nurTag]) jp[String(t.id)] = t.jpStartTag!
   const katalog = ohneSynchro
-    .filter((t) => istSerie(t.format) && t.jpStart && /^\d{4}-\d{2}-\d{2}$/.test(t.jpStart) && t.jpStart >= (titelSynchroAngekuendigt(t) ? von : naechsteVon) && t.jpStart <= bis)
+    .filter((t) => istSerie(t.format) && imKatalog(t, heute))
     .map(form.ohneSynchro)
   /* Serien des Fensters, die nicht im Kern-Datensatz stehen (Ankündigung ohne Termin): ohne sie fehlt etwa eine laufende Staffel 2 in der Liste ihrer Saison. */
   const ausBestand = imFenster.filter((t) => !kern.has(t.id)).map(form.bestand)
@@ -78,7 +88,7 @@ function saisonDatei({ titles, ohneSynchro, kern }: SaisonEingabe & { titles: Ti
 /**
  * **`saison-ausblick.json`** (Daniel, 09.10.2026): alle Serien ohne Synchro, die nach der laufenden Saison starten — mit Japan-Start so genau, wie AniList ihn kennt
  * (`JJJJ-MM-TT`, `JJJJ-MM`, `JJJJ`), und die ohne jedes Datum. Liegt neben `saison.json`, damit nur der Reiter „Ausblick" die rund 70 KB lädt. Titel, die schon in
- * `saison.json` stehen (Tag in der nächsten Saison), fehlen hier. Dazu die Serien des Hauptbestands, die nicht im Kern stehen (kein Release; „Im Angebot seit“-Titel stehen seit 13.10.2026 darin, `13-7-angebot-termine.ts`), mit Jahr und Saison:
+ * `saison.json` stehen (Tag oder Monat in der nächsten Saison), fehlen hier. Dazu die Serien des Hauptbestands, die nicht im Kern stehen (kein Release; „Im Angebot seit“-Titel stehen seit 13.10.2026 darin, `13-7-angebot-termine.ts`), mit Jahr und Saison:
  * die Seite rechnet nur auf dem Kern, ohne sie fiele etwa „Devil May Cry: Staffel 2“ (Jahr 2026, keine Saison) aus dem Ausblick.
  */
 function ausblickDatei(ohneSynchro: Title[], heute: SaisonTag, schonDrin: Set<number>, ausserKern: Title[], form: Form) {
@@ -88,7 +98,7 @@ function ausblickDatei(ohneSynchro: Title[], heute: SaisonTag, schonDrin: Set<nu
     .filter((t) => (t.jpStart ? /^\d{4}(-\d{2}(-\d{2})?)?$/.test(t.jpStart) && spaetesterTag(t.jpStart) > ende : t.jpStatus === 'NOT_YET_RELEASED'))
     .map(form.ohneSynchro)
   const ausBestand = ausserKern
-    .filter((t) => istSerie(t.format) && !schonDrin.has(t.id) && t.jpYear && (t.jpSeason ? saisonZeitraum({ jahr: t.jpYear, saison: t.jpSeason as SaisonTag['saison'] })[0] > ende : t.jpYear >= heute.jahr))
+    .filter((t) => istSerie(t.format) && !schonDrin.has(t.id) && t.jpYear && (t.jpSeason ? saisonZeitraum({ jahr: t.jpYear, saison: t.jpSeason as SaisonTag['saison'] })[0] > ende : t.jpYear >= versetzt(heute, -1).jahr))
     .map(form.bestand)
   return { katalog: [...ausBestand, ...katalog] }
 }

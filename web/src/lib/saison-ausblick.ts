@@ -1,6 +1,6 @@
 import type { Release, Title } from '@shared/types.ts'
 import { saisonDesTitels } from '@shared/saison-titel.ts'
-import { deutscherTermin, istSerie, saisonVon, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
+import { deutscherTermin, istSerie, saisonVon, saisonZeitraum, versetzt, type SaisonTag } from '@shared/saison.ts'
 import { hatDeutsch, katalogZeile, nachStufe, offenerStart, stufeVon, type SaisonDatei, type SaisonKatalogTitel, type SaisonZeile } from './saison.ts'
 
 /** Eine Gruppe des Ausblicks: eine Saison, ein Jahr ohne bekannte Saison oder „ohne Termin". */
@@ -35,6 +35,8 @@ export function ausblickGruppen(
 ): AusblickGruppe[] {
   const jetzt = saisonVon(heute)
   const nach = saisonZeitraum(jetzt)[1]
+  /* Ohne Saison gilt das Jahr, solange noch die letzte Saison darin liegt: Vier westliche Serien von 2026 fielen sonst am 01.01. heraus. */
+  const abJahr = versetzt(jetzt, -1).jahr
   const saisonen = new Map<string, AusblickGruppe>()
   const jahre = new Map<number, AusblickGruppe>()
   const ohne: AusblickGruppe = { schluessel: 'ohne', zeilen: [] }
@@ -54,7 +56,7 @@ export function ausblickGruppen(
     if (!istSerie(t.format) || !t.jpYear) continue
     const jp = datei?.jp[String(t.id)]
     const saison = saisonDesTitels(t, releasesByTitle.get(t.id), jp, heute)
-    if (saison ? saisonZeitraum(saison)[0] <= nach : t.jpYear < jetzt.jahr) continue
+    if (saison ? saisonZeitraum(saison)[0] <= nach : t.jpYear < abJahr) continue
     const termin = deutscherTermin(t, releasesByTitle.get(t.id))
     bekannt.add(t.id)
     const stufe = stufeVon(t, termin, heute)

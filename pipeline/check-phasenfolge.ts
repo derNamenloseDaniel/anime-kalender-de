@@ -88,7 +88,7 @@ const PRIME_WEG = `- anilistId: 900001
 /** Handdateien, die der Bau voraussetzt (ohne sie bricht er mit ENOENT ab). */
 const HAND = ['kino-ankuendigungen.yaml', 'ohne-synchro-von-hand.yaml', 'ankuendigungen.yaml', 'anisearch-ids-hand.yaml', 'fanservice-urteil.yaml', 'shop-wege-falsches-ziel.yaml']
 const wurzel = mkdtempSync(join(tmpdir(), 'phasenfolge-'))
-function fahre(name: string, kuratiertYaml: string, umgebung: Record<string, string> = {}, belege = '') {
+function fahre(name: string, kuratiertYaml: string, umgebung: Record<string, string> = {}, belege = '', zusatz: Record<string, unknown> = {}) {
   const ordner = join(wurzel, name)
   mkdirSync(join(ordner, 'data', 'cache'), { recursive: true })
   mkdirSync(join(ordner, 'data', 'curated'), { recursive: true })
@@ -100,14 +100,18 @@ function fahre(name: string, kuratiertYaml: string, umgebung: Record<string, str
   writeFileSync(join(ordner, 'data', 'dub-confirmed.yaml'), `- anilistId: 900001\n  platform: netflix\n  url: ${TOT_HAND}\n  available: false\n  checkedAt: '2026-11-01'\n${belege}`)
   /* Die Markierung eigener Werke läuft in der Folge mit: der Probetitel steht in der Handliste der Spin-offs. */
   writeFileSync(join(ordner, 'data', 'spinoff-von-hand.yaml'), '- ids: [900001]\n  grund: Probe\n  quelle: https://example.org/\n')
+  mkdirSync(join(ordner, 'data', 'proposals'), { recursive: true })
+  for (const [datei, inhalt] of Object.entries(zusatz)) writeFileSync(join(ordner, 'data', datei), JSON.stringify(inhalt))
   const bau = pathToFileURL(join(import.meta.dirname, 'bau')).href
   const skript = join(ordner, 'lauf.mts')
   writeFileSync(
     skript,
     `import { ladeQuellen } from '${bau}/01-quellen.ts'
 import { bauePhasenfolge } from '${bau}/phasenfolge.ts'
+import { festeUhr } from '${pathToFileURL(join(import.meta.dirname, '..', 'tools', 'feste-uhr.ts')).href}'
+festeUhr('2026-12-28T10:00:00Z')
 const e = bauePhasenfolge(ladeQuellen())
-console.log('ERGEBNIS ' + JSON.stringify({ titel: e.titles.size, releases: e.releases.length, events: e.events.length, totPruefung: e.istTot('${TOT_PRUEFUNG}'), totHand: e.istTot('${TOT_HAND}'), lebt: e.istTot('${LEBT}'), eigenesWerk: e.titles.get(900001)?.eigenesWerk === true, plattformen: [e.releases[0]?.platform, ...e.events.map((x) => x.platform)] }))
+console.log('ERGEBNIS ' + JSON.stringify({ titel: e.titles.size, releases: e.releases.length, events: e.events.length, totPruefung: e.istTot('${TOT_PRUEFUNG}'), totHand: e.istTot('${TOT_HAND}'), lebt: e.istTot('${LEBT}'), eigenesWerk: e.titles.get(900001)?.eigenesWerk === true, plattformen: [e.releases[0]?.platform, ...e.events.map((x) => x.platform)], wochenstart: e.events.filter((x) => x.titleId === 900002).map((x) => x.date + ' ' + x.episode + '/' + x.episodeCount) }))
 `,
   )
   return spawnSync(process.execPath, ['--import', 'tsx', skript], {
@@ -139,6 +143,18 @@ try {
   const kanalZeile = kanal.stdout.split('\n').find((z) => z.startsWith('ERGEBNIS '))
   const plattformen: string[] = kanalZeile ? JSON.parse(kanalZeile.slice(9)).plattformen : []
   pruefe('Aniverse mit Prime-Seite: Release und alle Termine nennen Prime', plattformen.length > 2 && plattformen.every((x) => x === 'primevideo'), { plattformen, stderr: kanal.stderr.slice(-300) })
+
+  /* Ein gemeldeter Wochenstart ohne AniList-Zahl bekommt in der Folge aniSearchs vorläufige (28.12.2026, Bride of the Barrier Master); die Handreihe bleibt. */
+  const zweites = { ...medium, id: 900002, idMal: 900102, title: { romaji: 'Wochenstart Probe', english: null, native: null }, episodes: null, seasonYear: 2027, season: 'WINTER', startDate: { year: 2027, month: 1, day: 6 }, status: 'NOT_YET_RELEASED' }
+  const guide = { articleTitle: 'Netflix: Alle Anime-Neuzugänge im Januar 2027', articleUrl: 'https://www.anime2you.de/news/900002/probe/', publishedAt: '2026-12-21', category: 'streaming', platforms: ['netflix'], dates: [], dub: 'unklar', sammel: [{ titel: 'Wochenstart Probe', datum: '2027-01-06', deutsch: true, woechentlich: true, stream: ['Netflix'] }] }
+  const start = fahre('wochenstart', KURATIERT, {}, '', {
+    'cache/anilist-media.json': { '900101': medium, '900102': zweites },
+    'proposals/anime2you.json': { proposals: [guide] },
+    'anisearch.json': { 900002: { anisearchId: 801, info: { episodes: 3, episodesEstimated: true } } },
+  })
+  const startZeile = start.stdout.split('\n').find((z) => z.startsWith('ERGEBNIS '))
+  const termine: string[] = startZeile ? JSON.parse(startZeile.slice(9)).wochenstart : []
+  pruefe('Wochenstart aus der Meldung läuft mit aniSearchs Zahl weiter', termine.join() === '2027-01-06 1/3,2027-01-13 2/3,2027-01-20 3/3', { termine, stderr: start.stderr.slice(-400) })
 
   const leer = fahre('leer', OHNE_TERMIN)
   pruefe('Kuratierter Eintrag ohne Titel: Prozess endet mit Fehler', leer.status !== 0 && !leer.stdout.includes('ERGEBNIS'), { status: leer.status })

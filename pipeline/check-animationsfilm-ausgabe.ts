@@ -17,7 +17,7 @@ for (const ordner of ['data/curated', 'public/data']) mkdirSync(join(wurzel, ord
 // grundlagen.ts liest diese zwei Handdateien schon beim Import.
 for (const name of ['data/kino-ankuendigungen.yaml', 'data/anisearch-ids-hand.yaml']) schreibeDatei(name, '[]')
 
-const { baueFilmTitel, filmKinoReleases, filmTitel, schreibeAnimationsfilme, vergibSeiten } = await import('./bau/animationsfilme.ts')
+const { baueFilmTitel, filmKinoReleases, filmTitel, mitGefuehrtemStart, schreibeAnimationsfilme, vergibSeiten } = await import('./bau/animationsfilme.ts')
 const { lagereCartoonHandlungenAus } = await import('./bau/cartoon-handlungen.ts')
 const { synopsenDatei } = await import('../shared/synopsis-gruppe.ts')
 const { animeFilmIndex } = await import('./lib/animationsfilm-zwilling.ts')
@@ -148,6 +148,17 @@ function pruefeTerminUndSeite(): void {
     },
   ])
   pruefe('ein Kinostart am Stichtag zählt', filmKinoReleases([film({ kinoDe: ['2026-12-25'] })]).length, 1)
+  const imKino: FilmRoh['jw'] = [{ anbieter: 'Netflix', art: 'FLATRATE' }, { anbieter: 'Cinestar', art: 'CINEMA' }]
+  const tag = (o: Partial<FilmRoh>): string | null => filmKinoReleases([film(o)])[0]?.schedule.firstEpisodeDate ?? null
+  pruefe('Neujahr und Silvester zählen, wenn die Kinos den Film führen', [tag({ kinoDe: ['2027-01-01'], jw: imKino }), tag({ kinoDe: ['2027-12-31'], jw: imKino })], ['2027-01-01', '2027-12-31'])
+  pruefe('ohne Kinoprogramm bleiben beide Platzhalter', [tag({ kinoDe: ['2027-01-01'], jw: imKino.slice(0, 1) }), tag({ kinoDe: ['2027-12-31'] })], [null, null])
+  pruefe('im Kinoprogramm ist auch der Starttag echt', filmTitel(film({ start: '2027-01-01', jw: imKino }), HEUTE).jpStart, '2027-01-01')
+  const termin = (bisher: string | undefined, tagNeu: string): string | null => {
+    const vorher = bisher ? filmKinoReleases([film({ kinoDe: [bisher], jw: imKino })]) : []
+    return filmKinoReleases(Object.values(mitGefuehrtemStart({ a: film({ kinoDe: [tagNeu] }) }, vorher)))[0]?.schedule.firstEpisodeDate ?? null
+  }
+  pruefe('Angebot weg, Tag bleibt', termin('2027-01-01', '2027-01-01'), '2027-01-01')
+  pruefe('ein nie geführter oder anderer Stichtag bleibt Platzhalter', [termin(undefined, '2027-01-01'), termin('2027-01-01', '2027-12-31')], [null, null])
   pruefe('ohne deutschen Titel der Originaltitel', filmKinoReleases([film({ titleDe: undefined, kinoDe: ['2027-03-04'] })])[0]!.name, 'The Test Film')
   const slug = (o: Partial<Title>): string => {
     const t = { id: -100000007, slug: '', originalDeutsch: true, streams: [], ...o } as unknown as Title
@@ -209,6 +220,11 @@ async function pruefeSchreiber(): Promise<void> {
   const nach = (n: number) => lies<Title[]>('public/data/animationsfilme.json').find((t) => t.tmdbId === n)
   pruefe('ein Name aus titel-de.yaml steht am Film, am Kinotermin und in der Adresse, der Originaltitel bleibt', [nach(21)?.titleDe, nach(21)?.titleEn, (termine as { name: string }[])[0]?.name, nach(21)?.slug], ['Aufstand', 'Animal', 'Aufstand', 'aufstand-100000021'])
   pruefe('… und nur an diesem Film', nach(23)?.titleDe, 'Anderer')
+  schreibeDatei('data/animationsfilme.json', { a: film({ tmdbId: 25, kinoDe: ['2099-01-01'] }) })
+  schreibeDatei('public/data/releases.json', [{ slug: 'kino-film-25', schedule: { firstEpisodeDate: '2099-01-01' } }])
+  await mitAusgabe(() => (termine = schreibeAnimationsfilme([])))
+  pruefe('der Bau liest den geführten Tag aus releases.json', (termine as { slug: string }[]).map((r) => r.slug), ['kino-film-25'])
+  rmSync(join(wurzel, 'public/data/releases.json'))
 }
 
 function pruefeRegel(): void {

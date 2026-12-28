@@ -44,7 +44,7 @@ const uebersicht = (...discZeilen: DiscZeile[]): ZeilenArtikel => ({ articleUrl:
 const tabelle = (publishedAt: string, ...verschiebungen: Verschiebung[]): ZeilenArtikel => ({ articleUrl: `${TABELLE}${publishedAt}/`, publishedAt, verschiebungen })
 const schub = (t: string, alt: string, neu: string, extra: Partial<Verschiebung> = {}): Verschiebung => ({ titel: t, alt, neu, verlag: 'AniMoon Publishing', kauf: `${SHOP}ware`, ...extra })
 const disc = (titleId: number, name: string, tag: string, edition?: string): Release => ({ slug: `hand-${titleId}-${tag}`, titleId, name, edition, platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: tag }, sources: [] }) as unknown as Release
-const FREMD = disc(900099, 'Ganz etwas anderes – Vol. 2', '2027-01-29')
+const FREMD = disc(900099, 'Ganz etwas anderes – Vol. 2', '2027-01-29', 'Blu-ray')
 
 const lauf = (artikel: ZeilenArtikel[], vorhanden: Release[] = []) => discsAusUebersicht({ artikel, titel: TITEL, vorhanden: [FREMD, ...vorhanden, disc(900098, 'Noch etwas – Vol. 2', '2027-01-29')], heute: HEUTE })
 const kurz = (artikel: ZeilenArtikel[], vorhanden: Release[] = []): string => {
@@ -89,6 +89,7 @@ gleich('gleicher Band an einem anderen Tag', kurz([uebersicht(NUKI2)], [disc(900
 gleich('Band 1 gegen eine Disc ohne Nummer an einem anderen Tag', kurz([uebersicht(zeile('Nukiwelt – Vol. 1'))], [disc(900001, 'Nukiwelt', '2027-02-05')]), 'ausgabeUnklar')
 gleich('Zeile ohne unbekannten Titel, gleicher Name an einem anderen Titel, gleicher Tag', kurz([uebersicht(zeile('Unbekanntes Werk – Vol. 2'))], [disc(900050, 'Unbekanntes Werk – Vol. 2', '2027-01-29')]), '')
 gleich('gleiche Reihe, gleicher Tag, an die andere Staffel gehängt', kurz([uebersicht(zeile('Fliegende Hexen (Staffel 2) – Vol. 3'))], [disc(900003, 'Anders benannt – Vol. 3', '2027-01-29')]), 'ausgabeUnklar')
+gleich('… eine andere Nummer am selben Tag nicht', kurz([uebersicht(zeile('Fliegende Hexen (Staffel 2) – Vol. 3'))], [disc(900003, 'Anders benannt – Vol. 4', '2027-01-29')]), 'Fliegende Hexen (Staffel 2) – Vol. 3 2027-01-29')
 gleich('… an einem anderen Tag nicht', kurz([uebersicht(zeile('Fliegende Hexen (Staffel 2) – Vol. 3'))], [disc(900003, 'Anders benannt – Vol. 3', '2027-01-30')]), 'Fliegende Hexen (Staffel 2) – Vol. 3 2027-01-29')
 gleich('ein Stream desselben Titels deckt keine Disc', kurz([uebersicht(NUKI2)], [{ ...disc(900001, 'Nukiwelt – Vol. 2', '2027-01-29'), platform: 'netflix', releaseType: 'batch' } as Release]), NEU2)
 
@@ -112,7 +113,7 @@ gleich('der Grund nennt den vorhandenen Termin', lauf([uebersicht(NUKI2)], [disc
 const ani = (datum: string, historie?: Record<string, []>, name = 'Nukiwelt – Vol. 2', id = 900001, edition = 'Nukiwelt - Vol. 2/3'): string => {
   const ausgabe = { edition, datum, kurz: 'Vol. 2/3', format: 'Blu-ray', url: 'https://www.anisearch.de/article/77,a' }
   const e = discsAusUebersicht({ artikel: [uebersicht(zeile(name))], titel: TITEL, vorhanden: [], heute: HEUTE, historie, discIndex: { ausgaben: { [id]: [ausgabe] }, artikel: { 77: { publisher: 'A', umfang: 'V', fetchedAt: '2026-12-27T05:00:00Z' } } } })
-  return [...e.releases.map((x) => x.schedule.firstEpisodeDate), ...e.offen.map((o) => o.grund!.replace(/: .*\(/, ' ('))].join()
+  return [...e.releases.map((x) => x.schedule.firstEpisodeDate), ...e.offen.map((o) => o.grund!.replace(/: aniSearch nennt .*\(/, ' ('))].join()
 }
 gleich('aniSearch nennt einen anderen Tag: kein neuer Termin, der Grund nennt ihn', ani('2027-05-14'), 'aniSearchTag (2027-05-14)')
 gleich('… derselbe Tag oder der Platzhalter 31.12.: Termin', [ani('2027-01-29'), ani('2027-12-31')], ['2027-01-29', '2027-01-29'])
@@ -147,6 +148,8 @@ gleich('Werkname ohne Staffel, Band, Klammer und Zeichen', ['Sailor Mond SuperS 
 gleich('Ausgabe aus dem Namen', [ausgabeAus('X – Staffel 2 – Vol. 03'), ausgabeAus('X Season 4 Volume 1'), ausgabeAus('Box 05/10'), ausgabeAus('X (Komplettbox)'), ausgabeAus('X gesamtausgabe')], [{ staffel: 2, vol: 3, komplett: false }, { staffel: 4, vol: 1, komplett: false }, { box: 5, komplett: false }, { komplett: true }, { komplett: true }])
 const v = (name: string, a: string, b: Release): string => vergleicheAusgabe({ name, tag: '2027-01-29', a: ausgabeAus(a) }, [FREMD, b]).art
 gleich('Vergleich nach Namen: andere Staffel, andere Box, leerer Name, Name in der Ausgabe', [v('X Welt', 'Staffel 2', disc(1, 'X Welt – Staffel 1', '2027-01-29')), v('X Welt', 'Box 2', disc(1, 'X Welt – Box 3', '2027-01-29')), v('Staffel 1', 'Staffel 1', disc(1, 'Vol. 1', '2027-01-29')), v('Drachen Movies – Vol. 2', 'Vol. 2', disc(1, 'Drachen: Rache', '2027-01-29', 'Filmbox Movies – Vol. 2'))], ['frei', 'frei', 'frei', 'gedeckt'])
+gleich('Vergleich: der längere Name auf jeder Seite, ein einzelnes Wort genügt', [v('Welt der Wunder Teil Eins', 'Vol. 2', disc(1, 'Welt der Wunder – Vol. 2', '2027-01-29')), v('Welt der Wunder', 'Vol. 2', disc(1, 'Welt der Wunder Teil Eins – Vol. 2', '2027-01-29')), v('Arte', 'Vol. 2', disc(1, 'Arte Florenz – Vol. 2', '2027-01-29'))], ['gedeckt', 'gedeckt', 'gedeckt'])
+gleich('Vergleich: Nummer und Gesamtausgabe zugleich ist kein Widerspruch', [v('X Welt', 'Vol. 2', disc(1, 'X Welt – Vol. 2', '2027-01-29', 'Gesamtausgabe')), v('X Welt', 'Vol. 2 Gesamtausgabe', disc(1, 'X Welt – Vol. 2', '2027-01-29')), v('X Welt', '', disc(1, 'X Welt', '2027-01-29', 'Gesamtausgabe')), v('X Welt', 'Gesamtausgabe', disc(1, 'X Welt', '2027-01-29'))], ['gedeckt', 'gedeckt', 'gedeckt', 'gedeckt'])
 gleich('Vergleich: Staffel 1 und keine Angabe sind dieselbe', v('X Welt', 'Staffel 1 Vol. 2', disc(1, 'X Welt – Vol. 2', '2027-03-01')), 'andererTag')
 gleich('Vergleich: Box gegen Vol. an einem anderen Tag bleibt offen', v('X Welt', 'Vol. 4', disc(1, 'X Welt – Box 4', '2027-03-01')), 'ausgabeUnklar')
 gleich('Ausgabentext: Marken, Klammer der Tabelle, nichts', [ausgabeText({ titel: 'X', edition: 'gesamtausgabe fremd', medium: '4k-blu-ray' }), ausgabeText({ titel: 'X – Vol. 1 (Limited Edition mit Sammelschuber)' }), ausgabeText({ titel: 'X' }), ausgabeText({ titel: 'X', edition: 'limited-edition steelbook sammelschuber' })], ['Gesamtausgabe, 4K-Blu-ray', 'Limited Edition mit Sammelschuber', undefined, 'Limited Edition, Steelbook, Sammelschuber'])
@@ -163,19 +166,22 @@ console.log('Lesen: Produktseite und Verlag')
 const knopf = (href: string): string => `<a class="disc-shop-button" href="${href}">Shop</a>`
 const li = (t: string, knoepfe: string): string => `<li class="disc-title-row" data-disc-title-card data-disc-title="x" data-disc-label="ksm-anime" data-disc-format="serie" data-disc-medium="dvd" data-disc-edition=""> <span class="disc-title-row__title">${t}</span>${knoepfe}</li>`
 const seite = `<article class="disc-day-card"><h3 class="disc-day-card__title">29. Januar 2027</h3>${li('A', knopf('https://partner.jpc.de/go.cgi?x=1'))}${li('B', knopf('https://partner.jpc.de/go.cgi?x=2') + knopf(`${SHOP}b-vol-2?ref=a2y`) + knopf('https://www.amazon.de/dp/B0GP5ZQFDJ?tag=x-21'))}</article>`
+gleich('Übersicht: alle Felder der Zeile', leseDiscUebersicht(seite.replace('data-disc-edition=""', 'data-disc-edition="steelbook"'))[0], { datum: '2027-01-29', titel: 'A', label: 'ksm-anime', format: 'serie', medium: 'dvd', edition: 'steelbook' })
 gleich('Übersicht: Produktseite der eigenen Zeile, ohne Partner-Kennung; Umleitungen zählen nicht', leseDiscUebersicht(seite).map((z) => [z.titel, z.kauf]), [['A', undefined], ['B', `${SHOP}b-vol-2`]])
 const tr = (t: string, href: string): string => `<tr><td><a href="${href}">${t}</a> <small>(Limited Edition)</small></td><td>15.01.</td><td>29.01.</td></tr>`
 const artikel = `<article><h3>AniMoon Publishing:</h3><table>${tr('A – Vol. 1', `${SHOP}a?ref=a2y`)}${tr('B – Vol. 1', `${SHOP}b?ref=a2y`)}${tr('C – Vol. 1', `${SHOP}c1`)}${tr('C – Vol. 1', `${SHOP}c2`)}</table><h3>KSM Anime:</h3><table>${tr('D – Vol. 1', 'https://partner.jpc.de/go.cgi')}</table></article>`
 const roh = ['A', 'B', 'C', 'D', 'E'].map((n) => ({ titel: `${n} – Vol. 1 (Limited Edition)`, alt: '2027-01-15', neu: '2027-01-29' }))
 gleich('Tabelle: jede Zeile mit eigener Seite und Verlag ihrer Überschrift; zwei Seiten zu einem Namen ergeben keine', mitZusatz(roh, artikel).map((z) => [z.titel[0], z.kauf, z.verlag]), [['A', `${SHOP}a`, 'AniMoon Publishing'], ['B', `${SHOP}b`, 'AniMoon Publishing'], ['C', undefined, 'AniMoon Publishing'], ['D', undefined, 'KSM Anime'], ['E', undefined, undefined]])
+gleich('Tabelle: Schreibweise mit anderem Strich und anderer Größe trifft dieselbe Zeile', mitZusatz([{ ...roh[0]!, titel: 'a - vol. 1 (Limited edition)' }], artikel).map((z) => [z.kauf, z.verlag]), [[`${SHOP}a`, 'AniMoon Publishing']])
 gleich('Tabelle ohne Überschrift: der eine Verlag des Vorspanns', mitZusatz(roh.slice(0, 1), `<article><p>Der Publisher KSM Anime verschiebt zwei Termine.</p><table>${tr('A – Vol. 1', `${SHOP}a`)}</table></article>`).map((z) => z.verlag), ['KSM Anime'])
 
 type Stand = Parameters<typeof mitTabelle>[0]
 const stand: Stand = { articleTitle: 'Zwei Termine verschoben', publishedAt: '2026-12-19' }
 const LEER = '<article><p>Folgt.</p></article>'
+const meldungen: string[] = []
 function geholt(vorher: Partial<Stand>, seite: string): Stand {
   const [l, warnung] = [console.log, console.warn]
-  console.log = console.warn = () => undefined
+  console.log = console.warn = (...a: unknown[]) => void meldungen.push(a.join(' '))
   try {
     return mitTabelle<Stand>({ ...stand, ...vorher }, seite, HEUTE)
   } finally {
@@ -183,13 +189,15 @@ function geholt(vorher: Partial<Stand>, seite: string): Stand {
     console.warn = warnung
   }
 }
-const voll = geholt({}, `<p>x</p>${artikel}`)
+const voll = geholt({}, `<p>x</p>${artikel}<table>${tr('F – Vol. 1', `${SHOP}f`)}</table>`)
 gleich('geholte Tabelle: Zeilen mit Seite und Verlag', voll.verschiebungen, mitZusatz(roh.flatMap((z) => (z.titel[0] === 'E' ? [] : z.titel[0] === 'C' ? [z, z] : [z])), artikel))
 gleich('… die erste Zeile im Wortlaut', voll.verschiebungen?.[0], { ...roh[0], kauf: `${SHOP}a`, verlag: 'AniMoon Publishing' })
-gleich('… als nachgelesen vermerkt, kein Versuch gezählt', [voll.verschiebungenMitZusatz, voll.verschiebungenVersuche], [true, undefined])
+gleich('… als nachgelesen vermerkt, kein Versuch gezählt, der Artikel bleibt', [voll.verschiebungenMitZusatz, voll.verschiebungenVersuche, voll.articleTitle], [true, undefined, stand.articleTitle])
 const versuche = [geholt({}, LEER), geholt({ verschiebungen: [], verschiebungenVersuche: 2 }, LEER)]
-gleich('Seite ohne Tabelle: der Versuch zählt', versuche.map((x) => [x.verschiebungen, x.verschiebungenVersuche, x.verschiebungenGelesen]), [[[], 1, HEUTE], [[], 3, HEUTE]])
+gleich('Seite ohne Tabelle: der Versuch zählt', versuche.map((x) => [x.verschiebungen, x.verschiebungenVersuche, x.verschiebungenGelesen, x.articleTitle]), [[[], 1, HEUTE, stand.articleTitle], [[], 3, HEUTE, stand.articleTitle]])
 gleich('Nachlesen ohne Tabelle: die gespeicherten Zeilen bleiben', geholt({ verschiebungen: roh.slice(0, 1) }, LEER), { ...stand, verschiebungen: roh.slice(0, 1), verschiebungenMitZusatz: true })
+const nur = (muster: string): number => meldungen.filter((m) => m.includes(muster)).length
+gleich('Protokoll: jede geholte Seite mit Zahl, die verlorene Tabelle als Warnung', [nur('Zwei Termine verschoben": 5 Zeilen'), nur('Zwei Termine verschoben": 0 Zeilen'), nur('die gespeicherten 1 bleiben')], [1, 3, 1])
 
 console.log(`Disc-Termine aus Übersicht und Tabelle: ${fehler ? 'FEHLER' : 'alle Zusicherungen erfüllt'}`)
 if (fehler) process.exit(1)

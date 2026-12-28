@@ -245,7 +245,7 @@ export function discsAusUebersicht(e: UebersichtEingabe): UebersichtErgebnis {
     const aniTag = aniSearchWiderspricht(x, e)
     const kauf = z.kauf ?? (e.discIndex && discKaufUrl({ releaseType: 'disc' }, x.t.id, z.tag, e.discIndex))
     if (stand.art === 'gedeckt') zaehle('gedeckt')
-    else if (stand.art !== 'frei') melde(z, stand.art, ` (${stand.mit.name}, ${stand.mit.schedule.firstEpisodeDate})`)
+    else if ('mit' in stand) melde(z, stand.art, ` (${stand.mit.name}, ${stand.mit.schedule.firstEpisodeDate})`)
     else if (mehrereTage) melde(z, 'mehrereTage')
     else if (z.jahrUnsicher) melde(z, 'jahrUnsicher')
     else if (!z.verlag) melde(z, 'ohneVerlag')

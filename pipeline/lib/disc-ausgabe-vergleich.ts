@@ -25,7 +25,7 @@ export function ausgabeAus(text: string): Ausgabe {
   return { ...(staffel ? { staffel } : {}), ...(vol ? { vol } : {}), ...(box ? { box } : {}), komplett: /komplettbox|gesamtausgabe|komplette serie|complete edition/i.test(text) }
 }
 
-export type Vergleich = { art: 'frei' } | { art: 'gedeckt' | 'andererTag' | 'ausgabeUnklar'; mit: Release }
+export type Vergleich = { art: 'frei' | 'gedeckt' } | { art: 'andererTag' | 'ausgabeUnklar'; mit: Release }
 
 interface Gesucht {
   name: string
@@ -66,8 +66,7 @@ export function vergleicheAusgabe(g: Gesucht, discs: readonly Release[]): Vergle
     .filter((r) => (g.titleId !== undefined && r.titleId === g.titleId) || gleicherName(g.name, r.name) || (r.edition !== undefined && gleicherName(g.name, `${r.name} ${r.edition}`)))
     .map((r) => ({ r, b: ausgabeAus(`${r.name} ${r.edition ?? ''}`) }))
     .filter(({ b }) => !andereAusgabe(g.a, b))
-  const amTag = kandidaten.find(({ r }) => r.schedule.firstEpisodeDate === g.tag)
-  if (amTag) return { art: 'gedeckt', mit: amTag.r }
+  if (kandidaten.some(({ r }) => r.schedule.firstEpisodeDate === g.tag)) return { art: 'gedeckt' }
   const gleich = kandidaten.find(({ b }) => gleicheAusgabe(g.a, b))
   if (gleich) return { art: 'andererTag', mit: gleich.r }
   const unklar = kandidaten[0]?.r ?? discs.find((r) => g.reihe?.has(r.titleId) && r.schedule.firstEpisodeDate === g.tag && !andereAusgabe(g.a, ausgabeAus(`${r.name} ${r.edition ?? ''}`)))

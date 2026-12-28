@@ -742,6 +742,7 @@ pipeline/check-news-cr-zuordnung.ts
 pipeline/check-news-einfrieren.ts
 pipeline/check-news-felder-bestand-ablauf.ts
 pipeline/check-news-felder-fest.ts
+pipeline/check-namens-zusatz.ts
 pipeline/check-news-name.ts
 pipeline/check-news-offiziell.ts
 pipeline/check-preisaktion-fehler.ts
@@ -1322,6 +1323,7 @@ pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-datenbank-paket.ts
 pipeline/check-datenbank-rohbau.ts
+pipeline/check-datenbank-tippen.ts
 pipeline/check-news-rohbau.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts

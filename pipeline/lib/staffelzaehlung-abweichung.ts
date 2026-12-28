@@ -1,6 +1,6 @@
 import type { Title } from '../../shared/types.ts'
 import { zaehleHauptstaffeln } from '../../shared/staffel-zaehlung.ts'
-import { anzeigeName } from '../../shared/titles.ts'
+import { grundName } from '../../shared/titles.ts'
 import { remakeVonDerReihe } from '../bau/remake-von.ts'
 import { unterreihenBeginne } from '../bau/unterreihe.ts'
 
@@ -20,7 +20,7 @@ export function bewerteAbweichung(
 ): Abweichung {
   if (pipeline === marke) return 'gleich'
   if (remakeVonDerReihe(reihe, remakeQuellen).size || reihe.some((x) => unterreihenBeginne().has(x.id))) return 'neuverfilmung'
-  const { staende } = zaehleHauptstaffeln(reihe.map((x) => ({ ...x, name: anzeigeName(x) })))
+  const { staende } = zaehleHauptstaffeln(reihe.map((x) => ({ ...x, name: grundName(x) })))
   return staende.get(t.id)?.teil !== undefined ? 'teil' : 'unerklaert'
 }
 

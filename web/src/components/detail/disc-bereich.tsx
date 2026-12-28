@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import type { DiscAusgabe, Release, Title } from '@shared/types.ts'
-import { anzeigeName } from '@shared/titles.ts'
+import { anzeigeName, grundName } from '@shared/titles.ts'
 import { useLang, type TranslationKey } from '../../lib/i18n.tsx'
 import { discAusgabenVon } from './disc-ausgaben.ts'
 import { DiscPillen } from './disc-pillen.tsx'
@@ -80,7 +80,7 @@ export interface DiscBereichProps {
 
 export function DiscBereich({ title, today, discAusgaben, discReleases, kaufwege }: DiscBereichProps) {
   const { t } = useLang()
-  const varianten = useMemo(() => variantenVon(discAusgabenVon(discAusgaben, discReleases, title), anzeigeName(title)), [discAusgaben, discReleases, title])
+  const varianten = useMemo(() => variantenVon(discAusgabenVon(discAusgaben, discReleases, title), grundName(title)), [discAusgaben, discReleases, title])
   const { teile, rest: alle } = teileNachAktion(varianten, useLaufendeAktionen(title.id))
   const gruppen = gruppenVon(alle)
   /* Die Zahl erst ab zwei Varianten: „1 Variante“ über einer Pille sagt nichts. */

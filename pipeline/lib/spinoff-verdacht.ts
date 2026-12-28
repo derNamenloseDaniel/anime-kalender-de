@@ -1,5 +1,5 @@
 import type { Title } from '../../shared/types.ts'
-import { anzeigeName } from '../../shared/titles.ts'
+import { anzeigeName, grundName } from '../../shared/titles.ts'
 import { zaehleHauptstaffeln } from '../../shared/staffel-zaehlung.ts'
 
 /**
@@ -13,7 +13,7 @@ export function spinoffVerdacht(titel: Title[]): Title[] {
   for (const t of titel) if (t.franchiseId !== undefined) reihen.set(t.franchiseId, [...(reihen.get(t.franchiseId) ?? []), t])
   const verdacht: Title[] = []
   for (const reihe of reihen.values()) {
-    const { staende } = zaehleHauptstaffeln(reihe.map((t) => ({ ...t, name: anzeigeName(t) })))
+    const { staende } = zaehleHauptstaffeln(reihe.map((t) => ({ ...t, name: grundName(t) })))
     for (const t of reihe) if (t.beiwerk && staende.get(t.id)?.eigenerName === true) verdacht.push(t)
   }
   return verdacht

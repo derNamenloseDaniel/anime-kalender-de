@@ -1,6 +1,6 @@
 import type { Title } from '../../shared/types.ts'
 import { eindeutschenStaffel, ohneStaffelEins } from '../../shared/titles.ts'
-import { staffelZusatz } from '../../shared/staffel-zusatz.ts'
+import { staffelZusatz, zusatzTrenner } from '../../shared/staffel-zusatz.ts'
 
 type Namen = Pick<Title, 'id' | 'titleRomaji' | 'titleEn' | 'titleDe' | 'franchiseId'>
 /** Deutscher Name zu einem Originalnamen; `null`: zwei Titel gleichen Namens heißen auf Deutsch verschieden. */
@@ -43,7 +43,7 @@ export function fortsetzungsName(t: Namen, namen: StammNamen): string | undefine
     if (!original) continue
     const { kopf, zusatz } = staffelZusatz(eindeutschenStaffel(original))
     const reihe = zusatz && namen.get(klein(ohneTrenner(kopf)))
-    if (reihe) return `${reihe.name}${reihe.name.includes(':') ? ' -' : ':'} ${zusatz}`
+    if (reihe) return `${reihe.name}${zusatzTrenner(reihe.name)}${zusatz}`
   }
   /* Ohne Staffelwort nur in derselben Reihe und nur, wo sonst der japanische Name stünde: Der englische („IruMafia Edition“) sagt mehr als der umgebaute. */
   const eigen = t.titleEn || !t.titleRomaji ? undefined : eigenerZusatz(t.titleRomaji)

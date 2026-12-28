@@ -39,3 +39,4 @@ Teile von `docs/wissen/datensatz.md` in der Reihenfolge der Quelle (ungefähr al
 - [Ein belegter Termin holt seinen Titel aus dem Katalog (27.12.2026)](termin-am-katalogtitel-27-12-2026.md)
 - [Filmreihen der westlichen Filme (27.12.2026)](filmreihen-der-westlichen-filme-27-12-2026.md)
 - [Netflix-Abzug: Form und Zuordnung (28.12.2026)](netflix-abzug-form-und-zuordnung-28-12-2026.md)
+- [Gleichnamige Reihenteile bekommen einen Zusatz (28.12.2026)](gleichnamige-reihenteile-namenszusatz-28-12-2026.md)

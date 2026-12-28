@@ -2,7 +2,7 @@ import { istFilmKennung } from '@shared/film-kennung.ts'
 import type { FranchiseMember, Title } from '@shared/types.ts'
 import {
   anzeigeName,
-  eindeutschenStaffel,
+  grundName,
   hauptstaffeln,
   staffelBeschriftungen,
   reihenAnfang,
@@ -39,10 +39,20 @@ export function reihenNameVon(title: Title | undefined, reihe: FranchiseMember[]
  * Der Name im Kopf des Panels: der Reihenname — außer der Titel ist ein eigenes Werk der Reihe (Spin-off, Nachfolgeserie), dann sein
  * eigener Name („Pokémon Horizonte“ statt „Pokémon“ mit Unterzeile „Horizonte“, Daniel 20.11.2026). Die Reihenliste behält den Reihennamen.
  * Ein westlicher Film heißt ebenfalls wie er selbst: Der Reihenname wäre der Titel des ersten Films („Spider-Man: A New Universe“ über Teil 3).
+ * Trennt nur das Jahr den Teil von der Reihe, gehört es an den Namen („Spriggan (1998)“): Als eigene Zeile sagt es nichts.
  */
 export function kopfNameVon(title: Title | undefined, reihe: FranchiseMember[], reihenName: string): string {
   if (!title) return reihenName
-  return istFilmKennung(title.id) || title.eigenesWerk || reihe.some((m) => m.id === title.id && m.eigenesWerk) ? anzeigeName(title) : reihenName
+  return istFilmKennung(title.id) || title.eigenesWerk || reihe.some((m) => m.id === title.id && m.eigenesWerk) || nurJahrTrennt(title, reihenName) ? anzeigeName(title) : reihenName
+}
+
+const nurJahrTrennt = (title: Title, reihenName: string): boolean =>
+  Boolean(title.namensZusatz?.startsWith(' (')) && grundName(title).toLowerCase() === reihenName.toLowerCase()
+
+/** Der Teilname samt Zusatz: Heißt der Teil sonst wie die Reihe, sagt der Zusatz allein, welcher er ist („Staffel 2“); „Gantz 2“ bleibt ganz. */
+function mitZusatz(title: Title, rest: string, voll: string): string {
+  if (rest) return kurzName(rest, voll) + (title.namensZusatz ?? '')
+  return kurzName((title.namensZusatz ?? '').replace(/^[\s:–—-]+/, ''), anzeigeName(title))
 }
 
 /**
@@ -67,7 +77,8 @@ export function kopfNameVon(title: Title | undefined, reihe: FranchiseMember[], 
  */
 export function teilNameVon(title: Title | undefined, reihenName: string, reihenTeile: FranchiseMember[]): string {
   if (!title) return ''
-  const voll = eindeutschenStaffel(anzeigeName(title))
+  if (title.namensZusatz && reihenName === anzeigeName(title)) return reihenName
+  const voll = grundName(title)
   let rest = voll.toLowerCase().startsWith(reihenName.toLowerCase())
     ? voll.slice(reihenName.length).replace(/^[\s:–—-]+/, '').trim()
     : voll
@@ -113,7 +124,7 @@ export function teilNameVon(title: Title | undefined, reihenName: string, reihen
   */
   const beschriftung = staffelBeschriftungen(hauptstaffeln(reihenTeile), reihenName).get(title.id)
   if (beschriftung) return beschriftung
-  return kurzName(rest, voll)
+  return mitZusatz(title, rest, voll)
 }
 
 /** Der Name eines Reihenteils, wie ihn der Kopf des Panels zeigt: Reihenname · Teilname (Teilname nur ab zwei Teilen und wenn er sich unterscheidet). */

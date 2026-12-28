@@ -161,3 +161,4 @@ pipeline/check-tv-zeiten-bestand.ts
 pipeline/check-anime2you-gesperrt-bestand.ts
 pipeline/check-anbieter-filter-bestand.ts
 pipeline/check-saison-ankuendigung-bestand.ts
+pipeline/check-namens-zusatz-bestand.ts

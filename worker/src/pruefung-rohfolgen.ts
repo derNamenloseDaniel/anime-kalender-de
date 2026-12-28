@@ -1,6 +1,6 @@
 import { type Env } from './env.ts'
 import { tokenAusKopf, tokenGleich } from './lauf-token.ts'
-import { ausSpeicher, FRIST_NAMEN_MS } from './export-speicher.ts'
+import { ausSpeicher, FRIST_ALLE_MS, FRIST_NAMEN_MS } from './export-speicher.ts'
 import { serientitelJeAdresse } from './pruefung-serientitel.ts'
 import { probeRohfolgen } from './rohfolgen-probe.ts'
 import { alleRohfolgen, offeneRohfolgen, type Seite } from './rohfolgen-seiten.ts'
@@ -73,7 +73,7 @@ export async function liefereRohfolgen({ request, env, antwort, ausCache }: {
         return { namen: [...(results ?? []), ...(await namenAusTitelzeilen(env))] }
       }, FRIST_NAMEN_MS)
       const seite = (s: Seite) => ({ folgen: s.zeilen, weiter: s.weiter })
-      if (new URL(request.url).searchParams.get('alle') === '1') return ausSpeicher(env, `alle-${Number.isFinite(nach) ? nach : 0}`, async () => seite(await alleRohfolgen(env, nach)))
+      if (new URL(request.url).searchParams.get('alle') === '1') return ausSpeicher(env, `alle-${Number.isFinite(nach) ? nach : 0}`, async () => seite(await alleRohfolgen(env, nach)), FRIST_ALLE_MS)
       return ausSpeicher(env, `offen-${Number.isFinite(nach) ? nach : 0}`, async () => offeneMitSerientitel(env, nach))
 }
 

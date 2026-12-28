@@ -111,7 +111,7 @@ function weitereAusgaben(release: Release, title: Title | undefined, geschwister
    */
   const andere = geschwister.length
     ? `<h2 style="font-size:1.1rem;margin:0 0 .5rem;color:#fff;">Weitere Ausgaben von ${esc(
-        title?.titleDe ?? title?.titleEn ?? title?.titleRomaji ?? release.name,
+        title ? titelName(title) : release.name,
       )}</h2>
       <ul style="margin:0 0 1.5rem;padding-left:1.2rem;">
         ${geschwister.map(ausgabeZeile).join('\n        ')}
@@ -144,7 +144,7 @@ function wegeAufDeutsch(release: Release, title: Title | undefined): string {
   const wege = (title?.streams ?? []).filter((s) => s.dub === true)
   const wegeBlock = wege.length
     ? `<h2 style="font-size:1.1rem;margin:0 0 .5rem;color:#fff;">Wo ${esc(
-        title?.titleDe ?? title?.titleEn ?? title?.titleRomaji ?? release.name,
+        title ? titelName(title) : release.name,
       )} auf Deutsch läuft</h2>
       <ul style="margin:0 0 1.5rem;padding-left:1.2rem;">
         ${wege

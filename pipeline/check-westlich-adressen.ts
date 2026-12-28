@@ -43,6 +43,9 @@ const LAGEN: { name: string; anbieterDe: string[]; jw: { anbieter: string; art: 
   { name: 'Prime führt schon auf dieselbe Seite: ein Weg mit Kanal', anbieterDe: ['Amazon Prime Video', 'RTL+ Max Amazon Channel'], jw: [kanalRtl, prime(1)], soll: [`primevideo [RTL+ Max] ${gti(1)}`] },
   { name: 'Prime auf anderer Seite: zwei Wege', anbieterDe: ['Amazon Prime Video', 'RTL+ Max Amazon Channel'], jw: [kanalRtl, prime(2)], soll: [`primevideo ${gti(2)}`, `primevideo (RTL+ Max) abo ${gti(1)}`] },
   { name: 'ein anderer Anbieter bleibt, wie er ist', anbieterDe: ['Crunchyroll', 'Netflix'], jw: [{ anbieter: 'Crunchyroll', art: 'FLATRATE', url: CR }], soll: [`crunchyroll ${CR}`, 'netflix ohne Adresse'] },
+  { name: 'der Kanal steht zuerst: die Reihenfolge der Wege bleibt', anbieterDe: ['RTL+ Max Amazon Channel', 'Netflix'], jw: [kanalRtl], soll: [`primevideo (RTL+ Max) abo ${gti(1)}`, 'netflix ohne Adresse'] },
+  { name: 'ein Kanal mit Adresse außerhalb von Amazon: Kanal ohne Adresse', anbieterDe: ['RTL+ Max Amazon Channel'], jw: [{ ...kanalRtl, url: RTL }], soll: ['primevideo (RTL+ Max) abo ohne Adresse'] },
+  { name: 'Abo vor Kauf, gleich in welcher Reihenfolge', anbieterDe: ['Netflix', 'Crunchyroll'], jw: [{ anbieter: 'Netflix', art: 'BUY', url: 'https://www.netflix.com/title/1' }, { anbieter: 'Netflix', art: 'FLATRATE', url: 'https://www.netflix.com/title/2' }, { anbieter: 'Crunchyroll', art: 'FLATRATE', url: CR }, { anbieter: 'Crunchyroll', art: 'BUY', url: `${CR}2` }], soll: ['netflix https://www.netflix.com/title/2', `crunchyroll ${CR}`] },
   { name: 'eine Adresse auf fremdem Rechner ist keine Adresse des Anbieters', anbieterDe: ['Netflix'], jw: [{ anbieter: 'Netflix', art: 'FLATRATE', url: gti(3) }], soll: ['netflix ohne Adresse'] },
 ]
 
@@ -63,6 +66,8 @@ function filme(): void {
   const bau = (roh: FilmRoh[], belege: Parameters<typeof baueFilmTitel>[2] = []) => baueFilmTitel(Object.fromEntries(roh.map((f) => [f.id, f])), animeFilmIndex([], {}), belege, HEUTE).titel
   const titel = bau(LAGEN.map((l, i) => film(i, { anbieterDe: l.anbieterDe, jw: l.jw })))
   for (const [i, l] of LAGEN.entries()) pruefe(l.name, kurz(titel[i]), l.soll)
+  const suche = bau([film(53, { anbieterDe: ['Netflix'], jw: [{ anbieter: 'Netflix', art: 'FLATRATE', url: 'https://www.netflix.com/search?q=film' }] })])[0]
+  pruefe('eine Suche ist keine Adresse', kurz(suche), ['netflix ohne Adresse'])
   pruefe('deutsches Original: der Kanal-Weg behält sein Deutsch', kurz(bau([film(50, { sprache: 'de', anbieterDe: ['RTL+ Max Amazon Channel'], jw: [kanalRtl] })])[0]), [`primevideo (RTL+ Max) abo ${gti(1)} deutsch`])
   const beleg = { anilistId: -100_900_051, platform: 'primevideo' as const, dub: true as const, checkedAt: HEUTE, url: gti(7) }
   pruefe('ein Prime-Beleg meint nie den Kanal', kurz(bau([film(51, { anbieterDe: ['RTL+ Max Amazon Channel'], jw: [kanalRtl] })], [beleg])[0]), [`primevideo (RTL+ Max) abo ${gti(1)}`, `primevideo ${gti(7)} deutsch`])
@@ -76,24 +81,37 @@ function cartoons(): void {
   const eintrag = (n: number, o: Record<string, unknown>) => [String(-n), { id: -n, tmdbId: n, titleEn: `Serie ${n}`, genres: ['Animation'], anbieterDe: [], land: ['US'], studios: [], keywords: [], geholtAm: HEUTE, ...o }]
   const BIENE = 900_090
   const JE_STAFFEL = 900_091
+  const RTL_JE_STAFFEL = 900_092
   schreibe(['data', 'cartoons.json'], Object.fromEntries([
     ...LAGEN.map((l, i) => eintrag(900_001 + i, { anbieterDe: l.anbieterDe })),
     eintrag(BIENE, { anbieterDe: ['Netflix'] }),
     eintrag(JE_STAFFEL, { anbieterDe: ['RTL+ Max Amazon Channel'], episodes: 20 }),
+    eintrag(RTL_JE_STAFFEL, { anbieterDe: ['RTL+', 'RTL+ Max Amazon Channel'], episodes: 20 }),
   ]))
   const ton = { audio: ['de'] }
   const staffel = (nr: number, angebote: unknown[]) => ({ nr, folgen: 10, angebote })
   schreibe(['data', 'justwatch-audio.json'], Object.fromEntries([
     ...LAGEN.map((l, i) => [String(-(900_001 + i)), { geprueftAm: HEUTE, angebote: l.jw.map((a) => ({ ...a, audio: [] })) }]),
-    [String(-BIENE), { geprueftAm: HEUTE, angebote: [{ anbieter: 'Die Biene Maja & Friends', art: 'FLATRATE', url: gti(4), audio: [] }, { anbieter: 'Sky Go', art: 'FLATRATE', url: 'https://shop.example/sky', audio: [] }] }],
+    [String(-BIENE), { geprueftAm: HEUTE, angebote: [{ anbieter: 'Die Biene Maja & Friends', art: 'FLATRATE', url: gti(4), audio: [] }, { anbieter: 'Sky Go', art: 'FLATRATE', url: 'https://shop.example/sky', audio: [] }, { anbieter: 'Amazon Video', art: 'BUY', url: gti(5), audio: [] }] }],
+    [String(-RTL_JE_STAFFEL), { geprueftAm: HEUTE, jwId: 'ts900092', angebote: [{ ...kanalRtl, ...ton }, echtRtl], staffeln: [staffel(1, [{ ...kanalRtl, ...ton }]), staffel(2, [{ anbieter: 'Netflix', art: 'FLATRATE', url: 'https://www.netflix.com/title/1', ...ton }])] }],
     [String(-JE_STAFFEL), { geprueftAm: HEUTE, jwId: 'ts900091', angebote: [{ ...kanalRtl, ...ton }], staffeln: [staffel(1, [{ ...kanalRtl, ...ton }]), staffel(2, [{ anbieter: 'Netflix', art: 'FLATRATE', url: 'https://www.netflix.com/title/1', ...ton }])] }],
   ]))
-  schreibeCartoons()
+  const zeilen: string[] = []
+  const { log } = console
+  console.log = (...a: unknown[]) => void zeilen.push(a.join(' '))
+  try {
+    schreibeCartoons()
+  } finally {
+    console.log = log
+  }
   const titel = JSON.parse(readFileSync(join(wurzel, 'public', 'data', 'cartoons.json'), 'utf8')) as Title[]
   const von = (n: number) => titel.find((t) => t.id === -n)
   for (const [i, l] of LAGEN.entries()) pruefe(l.name, kurz(von(900_001 + i)), l.soll)
-  pruefe('Kanal ohne „Amazon“ im Namen: nur der heißt nach Amazon', von(BIENE)?.watchLinks?.map((w) => w.name), ['Amazon Prime (Die Biene Maja & Friends)', 'Sky Go'])
+  pruefe('Kanal ohne „Amazon“ im Namen: nur der heißt nach Amazon', von(BIENE)?.watchLinks?.map((w) => w.name), ['Amazon Prime (Die Biene Maja & Friends)', 'Sky Go', 'Amazon Video'])
   pruefe('je Staffel zählt der Ton des Kanals nur dort, wo JustWatch ihn nennt', von(JE_STAFFEL)?.streams.map((s) => [s.kanal, s.teilBereich?.von, s.dubQuelle ?? '']), [['RTL+ Max', 1, 'justwatch'], ['RTL+ Max', 11, '']])
+  pruefe('RTL+ selbst übernimmt den Ton seines Kanals je Staffel (JustWatch nennt ihn nur dort)', von(RTL_JE_STAFFEL)?.streams.map((s) => [s.platform, s.url, s.teilBereich?.von, s.dubQuelle ?? '']), [['rtlplus', RTL, 1, 'justwatch'], ['rtlplus', RTL, 11, '']])
+  pruefe('Tonhinweis: ohne RTL+ heißt er nach Amazon, mit RTL+ nach RTL+', [JE_STAFFEL, RTL_JE_STAFFEL].map((n) => von(n)?.dubHinweis?.anbieter), [['Amazon Prime (RTL+ Max)'], ['RTL+']])
+  pruefe('der Bau nennt beide Zahlen', zeilen.filter((z) => /mit Adresse von JustWatch|mit Amazon-Kanal/.test(z)).map((z) => z.replace('[pipeline] ', '')), ['7 Cartoon-Verweise mit Adresse von JustWatch', '8 Cartoons mit Amazon-Kanal statt Anbieter (Prime Video mit Kanalname)'])
 }
 
 function namen(): void {

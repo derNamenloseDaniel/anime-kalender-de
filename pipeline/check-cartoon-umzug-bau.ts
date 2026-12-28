@@ -102,8 +102,8 @@ try {
 
   /* Ein Amazon-Kanal des Cartoons (28.12.2026): Hat der Anime den Anbieter dahinter, kommt nichts dazu; sonst behält der Prime-Weg seinen Kanalnamen. */
   const kanal = { platform: 'primevideo', url: 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.1', kanal: 'RTL+ Max', zugang: 'abo' }
-  const mitKanal = (streams: unknown[]) => {
-    schreibe('public/data/cartoons.json', [{ ...cartoon, streams: [kanal] }])
+  const mitKanal = (streams: unknown[], wege: unknown[] = [kanal]) => {
+    schreibe('public/data/cartoons.json', [{ ...cartoon, streams: wege }])
     schreibe('data/cartoon-umzug.json', [[-900001, 900100]])
     schreibe('data/cartoons.json', {})
     schreibe('public/data/titles.json', [{ ...staffel(900100, 'Zz Insel Probe'), streams }])
@@ -114,12 +114,17 @@ try {
   pruefe('Kanal des Anbieters, den der Anime schon hat: kein zweiter Weg', beiRtl.join() === 'rtlplus', beiRtl)
   const ohneRtl = mitKanal([{ platform: 'netflix', url: '' }])
   pruefe('Kanal eines Anbieters, der dem Anime fehlt: Prime mit Kanalname', ohneRtl.join() === 'netflix,primevideo RTL+ Max abo', ohneRtl)
+  const ganz = lies<{ streams: object[] }[]>('public/data/titles.json')[0]!.streams[1]
+  pruefe('… mit Adresse und Herkunft', JSON.stringify(ganz) === JSON.stringify({ platform: 'primevideo', url: kanal.url, herkunft: 'tmdb', zugang: 'abo', kanal: 'RTL+ Max' }), ganz)
+  const doppelt = mitKanal([{ platform: 'netflix', url: '' }], [{ platform: 'netflix', url: '' }, { platform: 'disneyplus', url: '' }])
+  pruefe('ein Anbieter, den der Anime schon hat, kommt nicht noch einmal dazu', doppelt.join() === 'netflix,disneyplus unbekannt', doppelt)
+  schreibe('data/justwatch-audio.json', { '-900001': { angebote: [{ anbieter: 'RTL+ Max Amazon Channel', art: 'FLATRATE', url: kanal.url }] } })
   schreibe('public/data/cartoons.json', [{ ...bleibender, streams: [] }])
   schreibe('data/cartoons.json', { '-900001': { id: -900001, tmdbId: 900001, titleEn: 'Zz Insel Probe', genres: [], anbieterDe: ['RTL+ Max Amazon Channel'], land: ['US'] } })
   schreibe('public/data/titles.json', [staffel(900100, 'Zz Insel Probe')])
   still()
-  const ausRohem = lies<{ streams: Record<string, string>[] }[]>('public/data/titles.json')[0]!.streams.map((s) => [s.platform, s.kanal].join(' '))
-  pruefe('Cartoon nur noch im rohen Stand: sein Kanal heißt auch dann nicht RTL+', ausRohem.join() === 'primevideo RTL+ Max', ausRohem)
+  const ausRohem = lies<{ streams: Record<string, string>[] }[]>('public/data/titles.json')[0]!.streams.map((s) => [s.platform, s.kanal, s.url].join(' '))
+  pruefe('Cartoon nur noch im rohen Stand: sein Kanal heißt auch dann nicht RTL+ und trägt die Adresse aus JustWatch', ausRohem.join() === `primevideo RTL+ Max ${kanal.url}`, ausRohem)
 
   /* Der Anime ist zurückgestellt: Der Cartoon kommt nicht wieder hervor, der Umzug bleibt. */
   aufbau()

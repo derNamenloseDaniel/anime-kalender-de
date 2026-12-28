@@ -258,7 +258,7 @@ auto-161964-tv-prosieben-maxx ba6ff317ad
 auto-164-disc 462705ef6b
 auto-164-tv-prosieben-maxx 2302c4ad41
 auto-16498-primevideo 9c0d32090f
-auto-165159-rtlplus-staffel-3 f8598df2a8
+auto-165159-rtlplus-staffel-3 0104334ca5
 auto-165159-tv-toggo-plus 635f812453
 auto-16592-primevideo db0e4176bf
 auto-166216-netflix 8b838a152a
@@ -657,6 +657,7 @@ inuyasha-der-film-die-insel-hourai-im-flammenmeer-crunchyroll-de-2026-02-26 7ecc
 inuyasha-der-film-die-schwerter-die-die-welt-unterwerfen-crunchyroll-2026-02-26 0510f587fa
 inuyasha-der-film-gefuehle-die-die-zeit-ueberwinden-crunchyroll-de-2026-02-26 943e6bd19f
 inuyasha-the-final-act-crunchyroll-de-2026-02-26 496860b757
+invaders-of-the-rokujyoma-crunchyroll-de-2023-11-28 daa9689ddb
 iwakakeru-sport-climbing-girls-crunchyroll-de-2022-06-16 5d11e49ecf
 josie-der-tiger-und-die-fische-crunchyroll-de-2022-08-12 918d899c72
 jujutsu-kaisen-0-disneyplus 86f9316afd
@@ -665,7 +666,6 @@ jujutsu-kaisen-2027-05-07 bc5ada9a97
 jujutsu-kaisen-hidden-inventory-premature-death-blu-ray 0d66149da8
 junge-und-das-biest-ultimate-edition 5f2e04c0cb
 k-on-extrafolge-livemusik-klub-crunchyroll-de-2021-02-17 6e5b6ba31d
-k-on-plaene-crunchyroll-de-2021-03-17 7d3319901e
 kabaneri-of-the-iron-fortress-crunchyroll-de-2022-11-17 51ae63ed69
 kaiju-no8-mission-recon-steelbook bd2792a701
 kaiju-no8-s2-komplettbox 5881795d1b
@@ -911,7 +911,7 @@ nina-the-starry-bride-crunchyroll-de-2024-10-07 6d5610430c
 no-guns-life-crunchyroll-de-2021-10-21 3010500ff3
 noblesse-crunchyroll-de-2020-11-18 5efe4adfe5
 nukitashi-vol1 5e45d4f0a3
-nukitashi-vol2 a251f1a03b
+nukitashi-vol2 7b19586801
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f

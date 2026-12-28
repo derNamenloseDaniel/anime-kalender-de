@@ -98,7 +98,18 @@ void (() => {
   const keinTokenText = () =>
     lebt() ? 'Kein Token — Rechtsklick aufs Symbol, dann Optionen' : 'Erweiterung neu geladen — Seite neu laden'
 
+  /** Lädt einen Diagnosebericht als Datei `anime-kalender-<name>-<Zeit>.json`. */
+  const berichtLaden = (name, daten) => {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(daten, null, 2)], { type: 'application/json' }))
+    a.download = `anime-kalender-${name}-${new Date().toISOString().replace(/[:.]/g, '-')}.json`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+  }
+
   Object.assign(globalThis.akKontext, {
+    berichtLaden,
     seitenAdresse,
     meldungKopf: () => ({ version: version(), seitenAdresse: seitenAdresse() }),
     keinTokenText,

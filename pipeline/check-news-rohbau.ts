@@ -59,6 +59,7 @@ const widerruf = eintrag(6, 'Heute widerrufen', '2026-12-28', 10, { zurueckgezog
 const mitWiderruf = await newsHtml(kopfAus([...NEWS, widerruf]), meta, HEUTE)
 pruefe('steht eine in der neuesten Ausgabe, fehlt die ganze Ausgabe, die Kacheln bleiben', !mitWiderruf.includes('Heute widerrufen') && !mitWiderruf.includes('Meldungen</span>') && mitWiderruf.includes('Große Kachel'))
 pruefe('… und das Kino rückt nicht an ihre Stelle', !(await newsHtml({ ...kopfAus([...NEWS, widerruf]), erst: { ...kopfAus([...NEWS, widerruf]).erst!, kino: 3 } }, meta, HEUTE)).includes('Kino</h2>') && !mitWiderruf.includes('Jetzt im Kino'))
+pruefe('eine widerrufene älterer Tage nimmt sie nicht weg: Sie steht dort nicht', (await newsHtml({ ...kopf, news: [...kopf.news!, NEWS[1]!] }, meta, HEUTE)).includes('2 Meldungen'))
 pruefe('ein widerrufener Teil unter mehreren zählt auch', !(await newsHtml(kopfAus([...NEWS, { ...widerruf, beliebt: undefined, meldungen: [{ ...widerruf.meldungen[0]!, zurueckgezogen: undefined }, ...widerruf.meldungen] }]), meta, HEUTE)).includes('Heute widerrufen'))
 
 console.log('\nNur, wo es passt')

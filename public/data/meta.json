@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T13:39:59.612Z",
+  "generatedAt": "2026-12-28T17:22:39.756Z",
   "titleCount": 2947,
   "belegtCount": 2665,
   "releaseCount": 1217,
-  "eventCount": 5193,
+  "eventCount": 5207,
   "genres": [
     "Action",
     "Adventure",
@@ -314,7 +314,8 @@
     2004,
     2003,
     2002,
-    2001
+    2001,
+    2000
   ],
   "patchnotesStand": "2026-12-28",
   "attribution": [
@@ -329,7 +330,7 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 46,
+      "gemeldet": 44,
       "bestaetigt": 156,
       "widerlegt": 3
     },

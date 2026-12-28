@@ -133,7 +133,7 @@ function titelVon(name: string): SprecherTitel[] | undefined {
 /** Die Gruppen der angeforderten Namen; `titel(name)` ist erst nach dem Laden gefüllt, ein Abschluss löst ein neues Rendern aus. */
 export function useSprecherGruppen(namen: readonly string[]): Laden & { titel: (name: string) => SprecherTitel[] | undefined; stand: number } {
   const schluessel = [...new Set(namen)].sort().join('\n')
-  const jetzt = useSyncExternalStore(abonniere, () => stand)
+  const jetzt = useSyncExternalStore(abonniere, () => stand, () => stand)
   useEffect(() => {
     if (schluessel) holeFuer(schluessel.split('\n'))
   }, [schluessel])

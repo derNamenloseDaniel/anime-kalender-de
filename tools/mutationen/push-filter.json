@@ -585,13 +585,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:396 Argumente getauscht passtAmTermin",
+    "name": "web/src/lib/filters.ts:401 Argumente getauscht passtAmTermin",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "passtAmTermin(e.platform, e.releaseType, f)",
         "ersetze": "passtAmTermin(e.releaseType, e.platform, f)",
-        "zeile": 396
+        "zeile": 401
       }
     ],
     "tests": [
@@ -599,13 +599,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:515 Argumente getauscht tvSichtbar",
+    "name": "web/src/lib/filters.ts:521 Argumente getauscht tvSichtbar",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "tvSichtbar(e.platform, tvPremiere(e, data), tvAus)",
         "ersetze": "tvSichtbar(tvPremiere(e, data), e.platform, tvAus)",
-        "zeile": 515
+        "zeile": 521
       }
     ],
     "tests": [
@@ -613,13 +613,13 @@
     ]
   },
   {
-    "name": "web/src/lib/filters.ts:515 Argumente getauscht tvPremiere",
+    "name": "web/src/lib/filters.ts:521 Argumente getauscht tvPremiere",
     "aenderungen": [
       {
         "datei": "web/src/lib/filters.ts",
         "suche": "tvPremiere(e, data)",
         "ersetze": "tvPremiere(data, e)",
-        "zeile": 515
+        "zeile": 521
       }
     ],
     "tests": [
@@ -997,13 +997,13 @@
     ]
   },
   {
-    "name": "worker/src/push.ts:166 && → ||",
+    "name": "worker/src/push.ts:170 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/push.ts",
         "suche": "favoriten.has(e.titleId) && !istErschienen(e, seit) && terminSichtbar(e, filter)",
         "ersetze": "favoriten.has(e.titleId) && !istErschienen(e, seit) || terminSichtbar(e, filter)",
-        "zeile": 166
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1011,13 +1011,13 @@
     ]
   },
   {
-    "name": "worker/src/push.ts:166 && → ||",
+    "name": "worker/src/push.ts:170 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/push.ts",
         "suche": "favoriten.has(e.titleId) && !istErschienen(e, seit)",
         "ersetze": "favoriten.has(e.titleId) || !istErschienen(e, seit)",
-        "zeile": 166
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1025,13 +1025,13 @@
     ]
   },
   {
-    "name": "worker/src/push.ts:166 Argumente getauscht istErschienen",
+    "name": "worker/src/push.ts:170 Argumente getauscht istErschienen",
     "aenderungen": [
       {
         "datei": "worker/src/push.ts",
         "suche": "istErschienen(e, seit)",
         "ersetze": "istErschienen(seit, e)",
-        "zeile": 166
+        "zeile": 170
       }
     ],
     "tests": [
@@ -1039,13 +1039,13 @@
     ]
   },
   {
-    "name": "worker/src/push.ts:166 Argumente getauscht terminSichtbar",
+    "name": "worker/src/push.ts:170 Argumente getauscht terminSichtbar",
     "aenderungen": [
       {
         "datei": "worker/src/push.ts",
         "suche": "terminSichtbar(e, filter)",
         "ersetze": "terminSichtbar(filter, e)",
-        "zeile": 166
+        "zeile": 170
       }
     ],
     "tests": [

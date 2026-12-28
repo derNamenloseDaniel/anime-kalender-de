@@ -154,13 +154,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:30 Parameter-Vorgabe → 0 cwd",
+    "name": "tools/mutationsanker-schieben.mjs:37 Parameter-Vorgabe → 0 cwd",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "cwd = process.cwd()",
         "ersetze": "cwd = 0",
-        "zeile": 30
+        "zeile": 37, "zeilentext": "export function schiebeListeText(listeText, ziel, ab, um, lies, cwd = process.cwd()) {"
       }
     ],
     "tests": [
@@ -168,13 +168,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:31 Argumente getauscht normalisierePfad",
+    "name": "tools/mutationsanker-schieben.mjs:38 Argumente getauscht normalisierePfad",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "normalisierePfad(ziel, cwd)",
         "ersetze": "normalisierePfad(cwd, ziel)",
-        "zeile": 31
+        "zeile": 38, "zeilentext": "export function schiebeListeText(listeText, ziel, ab, um, lies, cwd = process.cwd()) {\nconst zielPfad = normalisierePfad(ziel, cwd)"
       }
     ],
     "tests": [
@@ -182,13 +182,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:31 Parameter am Aufrufort entfernt normalisierePfad (1. von 2)",
+    "name": "tools/mutationsanker-schieben.mjs:38 Parameter am Aufrufort entfernt normalisierePfad (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "normalisierePfad(ziel, cwd)",
         "ersetze": "normalisierePfad(cwd)",
-        "zeile": 31
+        "zeile": 38, "zeilentext": "export function schiebeListeText(listeText, ziel, ab, um, lies, cwd = process.cwd()) {\nconst zielPfad = normalisierePfad(ziel, cwd)"
       }
     ],
     "tests": [
@@ -196,13 +196,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:31 Parameter am Aufrufort entfernt normalisierePfad (2. von 2)",
+    "name": "tools/mutationsanker-schieben.mjs:38 Parameter am Aufrufort entfernt normalisierePfad (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "normalisierePfad(ziel, cwd)",
         "ersetze": "normalisierePfad(ziel)",
-        "zeile": 31
+        "zeile": 38, "zeilentext": "export function schiebeListeText(listeText, ziel, ab, um, lies, cwd = process.cwd()) {\nconst zielPfad = normalisierePfad(ziel, cwd)"
       }
     ],
     "tests": [
@@ -210,13 +210,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:33 Zahl 0 → 1",
+    "name": "tools/mutationsanker-schieben.mjs:40 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 33
+        "zeile": 40, "zeilentext": "const fehler = []\nlet geschoben = 0"
       }
     ],
     "tests": [
@@ -224,13 +224,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:35 Zahl 0 → 1",
+    "name": "tools/mutationsanker-schieben.mjs:42 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 35
+        "zeile": 42, "zeilentext": "let ende = 0"
       }
     ],
     "tests": [
@@ -350,13 +350,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:39 !== → ===",
+    "name": "tools/mutationsanker-schieben.mjs:46 !== → ===",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "typeof a.datei !== 'string'",
         "ersetze": "typeof a.datei === 'string'",
-        "zeile": 39
+        "zeile": 46, "zeilentext": "if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab || normalisierePfad(a.datei, cwd) !== zielPfad) continue"
       }
     ],
     "tests": [
@@ -364,13 +364,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:39 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
+    "name": "tools/mutationsanker-schieben.mjs:46 Parameter am Aufrufort entfernt Number.isInteger (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "Number.isInteger(a.zeile)",
         "ersetze": "Number.isInteger()",
-        "zeile": 39
+        "zeile": 46, "zeilentext": "if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab || normalisierePfad(a.datei, cwd) !== zielPfad) continue"
       }
     ],
     "tests": [
@@ -406,13 +406,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:39 !== → ===",
+    "name": "tools/mutationsanker-schieben.mjs:46 !== → ===",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "normalisierePfad(a.datei, cwd) !== zielPfad",
         "ersetze": "normalisierePfad(a.datei, cwd) === zielPfad",
-        "zeile": 39
+        "zeile": 46, "zeilentext": "if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab || normalisierePfad(a.datei, cwd) !== zielPfad) continue"
       }
     ],
     "tests": [
@@ -420,13 +420,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:39 Argumente getauscht normalisierePfad",
+    "name": "tools/mutationsanker-schieben.mjs:46 Argumente getauscht normalisierePfad",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "normalisierePfad(a.datei, cwd)",
         "ersetze": "normalisierePfad(cwd, a.datei)",
-        "zeile": 39
+        "zeile": 46, "zeilentext": "if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab || normalisierePfad(a.datei, cwd) !== zielPfad) continue"
       }
     ],
     "tests": [
@@ -434,13 +434,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:39 Parameter am Aufrufort entfernt normalisierePfad (1. von 2)",
+    "name": "tools/mutationsanker-schieben.mjs:46 Parameter am Aufrufort entfernt normalisierePfad (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "normalisierePfad(a.datei, cwd)",
         "ersetze": "normalisierePfad(cwd)",
-        "zeile": 39
+        "zeile": 46, "zeilentext": "if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab || normalisierePfad(a.datei, cwd) !== zielPfad) continue"
       }
     ],
     "tests": [
@@ -448,13 +448,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:39 Parameter am Aufrufort entfernt normalisierePfad (2. von 2)",
+    "name": "tools/mutationsanker-schieben.mjs:46 Parameter am Aufrufort entfernt normalisierePfad (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "normalisierePfad(a.datei, cwd)",
         "ersetze": "normalisierePfad(a.datei)",
-        "zeile": 39
+        "zeile": 46, "zeilentext": "if (typeof a.datei !== 'string' || !Number.isInteger(a.zeile) || a.zeile < ab || normalisierePfad(a.datei, cwd) !== zielPfad) continue"
       }
     ],
     "tests": [
@@ -560,13 +560,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:43 Objekt-Eigenschaft entfernt ...",
+    "name": "tools/mutationsanker-schieben.mjs:50 Objekt-Eigenschaft entfernt ...",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "...a",
         "ersetze": "...{}",
-        "zeile": 43
+        "zeile": 50, "zeilentext": "const stelle = quelle === null ? { fehler: 'Datei fehlt' } : findeStelle(quelle, { ...a, zeile: neu })"
       }
     ],
     "tests": [
@@ -840,13 +840,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:48 Objekt-Eigenschaft entfernt geschoben",
+    "name": "tools/mutationsanker-schieben.mjs:55 Objekt-Eigenschaft entfernt geschoben",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "geschoben",
         "ersetze": "...{}",
-        "zeile": 48
+        "zeile": 55, "zeilentext": "return { text: ergebnis + listeText.slice(ende), geschoben, fehler }"
       }
     ],
     "tests": [
@@ -854,13 +854,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:48 Objekt-Eigenschaft entfernt fehler",
+    "name": "tools/mutationsanker-schieben.mjs:55 Objekt-Eigenschaft entfernt fehler",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "fehler",
         "ersetze": "...{}",
-        "zeile": 48
+        "zeile": 55, "zeilentext": "return { text: ergebnis + listeText.slice(ende), geschoben, fehler }"
       }
     ],
     "tests": [
@@ -868,13 +868,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:72 Zahl 0 → 1",
+    "name": "tools/mutationsanker-schieben.mjs:79 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 72
+        "zeile": 79, "zeilentext": "export function schiebeAlle(listen, ziel, ab, um, lies, schreibe, ausgelassen = new Set()) {\nlet geschoben = 0"
       }
     ],
     "tests": [
@@ -882,13 +882,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:76 Parameter am Aufrufort entfernt lies (1. von 1)",
+    "name": "tools/mutationsanker-schieben.mjs:83 Parameter am Aufrufort entfernt lies (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "lies(name)",
         "ersetze": "lies()",
-        "zeile": 76
+        "zeile": 83, "zeilentext": "if (ausgelassen.has(name)) continue\nconst text = lies(name)"
       }
     ],
     "tests": [
@@ -896,13 +896,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:77 === → !==",
+    "name": "tools/mutationsanker-schieben.mjs:84 === → !==",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "text === null",
         "ersetze": "text !== null",
-        "zeile": 77
+        "zeile": 84, "zeilentext": "if (ausgelassen.has(name)) continue\nconst text = lies(name)\nif (text === null) continue"
       }
     ],
     "tests": [
@@ -1134,13 +1134,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:83 Objekt-Eigenschaft entfernt geschoben",
+    "name": "tools/mutationsanker-schieben.mjs:90 Objekt-Eigenschaft entfernt geschoben",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "geschoben",
         "ersetze": "...{}",
-        "zeile": 83
+        "zeile": 90, "zeilentext": "return { geschoben, fehler }"
       }
     ],
     "tests": [
@@ -1148,13 +1148,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker-schieben.mjs:83 Objekt-Eigenschaft entfernt fehler",
+    "name": "tools/mutationsanker-schieben.mjs:90 Objekt-Eigenschaft entfernt fehler",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker-schieben.mjs",
         "suche": "fehler",
         "ersetze": "...{}",
-        "zeile": 83
+        "zeile": 90, "zeilentext": "return { geschoben, fehler }"
       }
     ],
     "tests": [
@@ -1192,13 +1192,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker.mjs:250 Zahl 1 → 0",
+    "name": "tools/mutationsanker.mjs:263 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 250,
+        "zeile": 263, "zeilentext": "if (si !== -1) return schiebeMain(process.argv.slice(si + 1), process.argv.includes(MIT_NEUEN))",
         "nr": 1
       }
     ],
@@ -1238,13 +1238,13 @@
     ]
   },
   {
-    "name": "tools/mutationsanker.mjs:250 Zahl 1 → 0",
+    "name": "tools/mutationsanker.mjs:263 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/mutationsanker.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 250,
+        "zeile": 263, "zeilentext": "if (si !== -1) return schiebeMain(process.argv.slice(si + 1), process.argv.includes(MIT_NEUEN))",
         "nr": 2
       }
     ],

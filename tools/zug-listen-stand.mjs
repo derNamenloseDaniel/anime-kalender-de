@@ -2,7 +2,8 @@
  * Überschneidet sich ein freigegebener PR mit zug nur in Mutantenlisten (`tools/mutationen/*.json`), braucht er keinen Nachzug, wenn der gemergte Stand
  * belegt in Ordnung ist (28.12.2026, Lauf 52235319140: 8480 nachgezogen, 8485 wartete, beide nur wegen `animationsfilme-anzeige.json`; in 72 Stunden 13 von 25
  * Nachzügen). Gerechnet wird der echte Merge-Baum, geprüft jede Liste, die der PR gegenüber zug ändert oder deren Quelle er ändert: Alles andere ist dort
- * byte-gleich mit zug. Die Regeln sind die der Kette (Anker, Zeilennummern, Mutantennamen, `tests`-Einträge), hier nur am gemergten Stand gerufen.
+ * byte-gleich mit zug. Die Regeln sind die der Kette (Anker, getroffene Stellen, Mutantennamen, `tests`-Einträge), hier nur am gemergten Stand gerufen.
+ * Die getroffenen Stellen vergleicht sie mit beiden Seiten: mit zug wie die Kette, mit dem Kopf des PR, weil dessen neue Einträge zug noch nicht kennt.
  *
  * Nur ein belegtes „in Ordnung“ macht frei. Andere Datei, Konflikt, Befund, unlesbar: Nachzug wie vorher. Verzeichnisse der Wissensdateien gehören nicht
  * dazu: Beide Seiten hängen unten an, das ist für GitHub immer ein Konflikt (6 von 6 Fällen), und den löst nur ein Push in den Zweig (Union-Nachzug).
@@ -24,7 +25,7 @@ const ersteZeile = (e) => String(e?.message ?? e).split('\n')[0]
 const dateiname = (pfad) => pfad.slice(LISTEN_ORDNER.length)
 
 const ohneTestsJeListe = (listen, lies) => Object.fromEntries(listen.map((l) => [dateiname(l), ohneTestsEintrag(lies(l)).length]))
-/** Die vier Ratschen der Kette: Grenzdatei, Zählung je Liste, Urteil (Ist, Grenze am Stand, Grenze auf zug). */
+/** Die vier Ratschen der Kette: Grenzdatei, Zählung je Liste (gegen den Stand davor), Urteil (Ist, Grenze am Stand, Grenze auf zug). */
 const RATSCHEN = [
   [VERRUTSCHT_PFAD, verrutschtJeListe, zeilenRatscheRot],
   [GRENZE_PFAD, abweichungenJeListe, namenRatscheRot],
@@ -58,16 +59,25 @@ function pruefeStand(buehne, { basis, kopf, spitze, gemeinsam }) {
   const alle = buehne.pfadeUnter(sha, LISTEN_ORDNER).filter(istMutationsliste)
   const texte = buehne.inhalte(sha, alle)
   const listen = alle.filter((l) => geaendert.includes(l) || geaendert.some((p) => texte.get(l).includes(p)))
-  const quellen = buehne.inhalte(sha, [...new Set(listen.flatMap((l) => quellenVon(texte.get(l))))])
+  const quellnamen = [...new Set(listen.flatMap((l) => quellenVon(texte.get(l))))]
+  const quellen = buehne.inhalte(sha, quellnamen)
   const lies = (p) => texte.get(p) ?? quellen.get(p) ?? null
+  /** Lesefunktion für eine der beiden Seiten; was dort gleich ist, wird nicht noch einmal gelesen. */
+  const seite = (stand, anders) => {
+    const dort = buehne.inhalte(stand, [...listen, ...quellnamen].filter((p) => anders.includes(p)))
+    return (p) => (anders.includes(p) ? (dort.get(p) ?? null) : lies(p))
+  }
   const befunde = listen.flatMap((l) => ankerFehler(l, texte.get(l), lies))
   // Eine kaputte Liste können die Zählungen nicht lesen
   if (befunde.length > 0) return { befunde }
   const [aufZug, amKopf] = [buehne.inhalte(spitze, gemeinsam), buehne.inhalte(kopf, gemeinsam)]
-  for (const l of gemeinsam.filter((p) => texte.has(p))) befunde.push(...neuDoppelte(texte.get(l), aufZug.get(l), amKopf.get(l)).map((n) => `${dateiname(l)}: Name „${n}“ doppelt`))
+  const beide = gemeinsam.filter((p) => texte.has(p))
+  for (const l of beide) befunde.push(...neuDoppelte(texte.get(l), aufZug.get(l), amKopf.get(l)).map((n) => `${dateiname(l)}: Name „${n}“ doppelt`))
   const pfade = RATSCHEN.map(([pfad]) => pfad)
   const [grenzen, grenzenZug] = [buehne.inhalte(sha, pfade), buehne.inhalte(spitze, pfade)]
-  for (const [pfad, zaehle, urteile] of RATSCHEN) befunde.push(...urteile(zaehle(listen, lies), JSON.parse(grenzen.get(pfad)), JSON.parse(grenzenZug.get(pfad))))
+  const liesZug = seite(spitze, geaendert)
+  for (const [pfad, zaehle, urteile] of RATSCHEN) befunde.push(...urteile(zaehle(listen, lies, liesZug), JSON.parse(grenzen.get(pfad)), JSON.parse(grenzenZug.get(pfad))))
+  if (befunde.length === 0) befunde.push(...zeilenRatscheRot(verrutschtJeListe(beide, lies, seite(kopf, buehne.verschieden(kopf, sha))), {}, null))
   return { befunde, anzahl: listen.length }
 }
 

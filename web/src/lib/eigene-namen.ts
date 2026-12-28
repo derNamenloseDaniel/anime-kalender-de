@@ -7,6 +7,13 @@ import { anzeigeName } from '@shared/titles.ts'
  * nicht, was auf der Kachel steht. Er steht vorn, damit die Fundstelle auf den sichtbaren Text zeigt.
  */
 export function eigeneNamen(title: Title): string[] {
+  const gemerkt = NAMEN.get(title)
+  if (gemerkt) return gemerkt
   const namen = [anzeigeName(title), title.titleDe, title.titleEn, title.titleRomaji, title.titleNative]
-  return [...new Set(namen.filter((n): n is string => !!n))]
+  const eigene = [...new Set(namen.filter((n): n is string => !!n))]
+  NAMEN.set(title, eigene)
+  return eigene
 }
+
+/** Die Suche fragt bei jedem Tastendruck mehrmals nach den Namen jedes Titels; gebildet werden sie einmal. Titel werden nach dem Laden nicht mehr verändert. */
+const NAMEN = new WeakMap<Title, string[]>()

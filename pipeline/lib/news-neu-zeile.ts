@@ -49,8 +49,21 @@ export function neuJahre(t: Pick<Title, 'id' | 'jpYear' | 'deErstausgabe'>, tag:
 
 /**
  * Die Felder der Ankündigung zu „endlich …“: Startet ein Prime-Kanal bei einem Titel, den der Anbieter schon zum Kauf/zur Leihe führt, ist es
- * kein „endlich im Stream“ (Angel's Egg, 03.11.2026), sondern ein neuer Weg: `schonKaufbar` statt Jahre und Disc-Dauer.
+ * kein „endlich im Stream“ (Angel's Egg, 03.11.2026), sondern ein neuer Weg: `schonKaufbar` statt Jahre und Disc-Dauer. Läuft der Titel schon bei
+ * einem anderen Anbieter auf Deutsch (`anderswo`), stimmt der Satz auch nicht; was davor belegt war, prüft `news-schon-im-stream.ts`.
  */
-export function ankuendigungJahre(t: Pick<Title, 'id' | 'streams' | 'jpYear' | 'deErstausgabe'>, r: Pick<Release, 'platform' | 'kanal' | 'releaseType' | 'sprache'>, tag: string): { schonKaufbar: true } | ReturnType<typeof neuJahre> {
-  return kanalStartBeiKaufweg(t.streams, r) ? { schonKaufbar: true } : neuJahre(t, tag)
+export function ankuendigungJahre(t: Pick<Title, 'id' | 'streams' | 'jpYear' | 'deErstausgabe'>, r: Pick<Release, 'platform' | 'kanal' | 'releaseType' | 'sprache'>, tag: string, anderswo = false): { schonKaufbar: true } | ReturnType<typeof neuJahre> {
+  if (kanalStartBeiKaufweg(t.streams, r)) return { schonKaufbar: true }
+  return anderswo ? {} : neuJahre(t, tag)
+}
+
+/**
+ * Welche Folgen eine Ankündigung meint, wenn sie nicht bei Folge 1 beginnt (Naruto Shippuden 284–348, Gachiakuta 13–24): Ohne sie liest sich die
+ * Fortsetzung wie ein Neustart. Das Ende steht nur da, wenn alle Folgen auf einmal kommen und ihre Zahl belegt ist.
+ */
+export function folgenBereich(r: Pick<Release, 'releaseType' | 'schedule'>): { von?: number; bis?: number } {
+  const von = r.schedule.firstEpisodeNumber ?? 1
+  if (von < 2) return {}
+  const zahl = r.releaseType === 'batch' && !r.schedule.episodeCountAssumed ? r.schedule.episodeCount : undefined
+  return zahl ? { von, bis: von + zahl - 1 } : { von }
 }

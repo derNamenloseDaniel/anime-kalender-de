@@ -1,7 +1,7 @@
 /**
  * Dringende Titel kommen in drei Sammlern mit Obergrenze zuerst dran (N197): TMDB-Angaben (`fetch-tmdb-titles.ts`), Kitsu-Folgen (`fetch-kitsu-folgen.ts`)
  * und aniSearch-Namen (`fetch-anisearch-titel.ts`). Erst jeder Abrufer als Prozess in einer Wegwerf-Wurzel mit gestellter Uhr und einer Attrappe statt des
- * Netzes, dann die Grenzen der Regeln mit festen Tagen. Aufruf: `node --import tsx tools/dringende-zuerst.test.ts`
+ * Netzes, dann die Grenzen der Regeln mit festen Tagen. Aufruf: `node --import tsx tools/dringend-zuerst.test.ts`
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -58,7 +58,7 @@ function lauf(skript: string, dateien: Record<string, unknown>, args: string[], 
 
 const alt = (id: number) => ({ id, titleRomaji: `Alt ${id}`, format: 'TV', jpYear: 2010, jpSeason: 'FALL', jpEnd: '2011-03-20' })
 const herbst = (id: number) => ({ id, titleRomaji: `Herbst ${id}`, format: 'TV', jpYear: 2026, jpSeason: 'FALL' })
-const miss = (tage: number, fehlschlaege?: number) => ({ miss: true, fetchedAt: vorTagen(tage), ...(fehlschlaege ? { fehlschlaege } : {}) })
+const miss = (tage: number, fehlschlaege?: number): { miss: true; fetchedAt: string; fehlschlaege?: number; suchfehler?: true; tmdbId?: number } => ({ miss: true, fetchedAt: vorTagen(tage), ...(fehlschlaege ? { fehlschlaege } : {}) })
 
 // TMDB: zwei Plätze, zwei alte Fehlschläge mit älterem Stand, je ein laufender Titel und einer mit Termin
 lauf(
@@ -109,7 +109,7 @@ lauf(
 )
 
 // Die Grenzen der Regeln
-const { dringendeTitel } = await import('../pipeline/lib/dringend.ts')
+const { dringendeTitel, laeuftOderLief } = await import('../pipeline/lib/dringend.ts')
 const { faelligeTitel } = await import('../pipeline/lib/tmdb-faellig.ts')
 const { nachAbruf } = await import('../pipeline/lib/tmdb-ablauf.ts')
 const { streicheZuordnungen } = await import('../pipeline/lib/tmdb-hauptserie.ts')
@@ -129,6 +129,7 @@ const FAELLE: [object, boolean, string][] = [
   [{}, false, 'ohne Angabe'],
 ]
 for (const [t, soll, was] of FAELLE) assert.equal(dringend(t), soll, was)
+assert.equal(laeuftOderLief({ jpStart: '2027-01-15' }, HEUTE), false, 'ein künftiger Start läuft noch nicht')
 assert.equal(dringend({}, ['2027-02-26']), true, 'Termin in 60 Tagen')
 assert.equal(dringend({}, ['2027-02-27']), false, 'Termin in 61 Tagen')
 assert.equal(dringend({}, [tagVor(60)]), true, 'Termin vor 60 Tagen')
@@ -150,11 +151,12 @@ assert.deepEqual(
   'dringend vorn, der Rest nach Alter',
 )
 
+const zahl = (vorher: object | undefined, neu: object): number | undefined => nachAbruf<any>(vorher, neu, vorTagen(0)).fehlschlaege
 const jetzt = vorTagen(0)
-assert.equal(nachAbruf(undefined, { miss: true }, jetzt).fehlschlaege, undefined, 'der erste')
-assert.equal(nachAbruf(miss(7, 3), { miss: true }, jetzt).fehlschlaege, 4)
-assert.equal(nachAbruf(miss(7, 3), { miss: true, suchfehler: true }, jetzt).fehlschlaege, 3, 'Netzfehler zählt nicht')
-assert.equal(nachAbruf(miss(7, 3), { tmdbId: 5 }, jetzt).fehlschlaege, undefined, 'Treffer beendet die Reihe')
+assert.equal(zahl(undefined, { miss: true }), undefined, 'der erste')
+assert.equal(zahl(miss(7, 3), { miss: true }), 4)
+assert.equal(zahl(miss(7, 3), { miss: true, suchfehler: true }), 3, 'Netzfehler zählt nicht')
+assert.equal(zahl(miss(7, 3), { tmdbId: 5 }), undefined, 'Treffer beendet die Reihe')
 const verworfen: Record<string, any> = { 1: { tmdbId: 5 }, 2: { tmdbId: 5 } }
 streicheZuordnungen(verworfen, [1, 2], jetzt, new Map([[1, 3]]))
 assert.deepEqual([verworfen[1].fehlschlaege, verworfen[2].fehlschlaege], [4, undefined], 'auch die verworfene Zuordnung zählt')
@@ -173,4 +175,4 @@ const q = (jahr: number) => titelWarteschlange(filme, { faellig: () => true, inR
 assert.deepEqual(q(2026), [2026, 2025])
 assert.deepEqual(q(2027), [2026], 'am 1. Januar bleibt der Film vom Dezember')
 
-console.log(`dringende-zuerst: 3 Abrufer, ${FAELLE.length + 4} Fälle „dringend“, Abstände, Kitsu und aniSearch-Auswahl`)
+console.log(`dringend-zuerst: 3 Abrufer, ${FAELLE.length + 4} Fälle „dringend“, Abstände, Kitsu und aniSearch-Auswahl`)

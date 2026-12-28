@@ -30,8 +30,8 @@
     "aenderungen": [
       {
         "datei": "web/src/components/detail/gleiche-wege.ts",
-        "suche": "shop: e.label ?",
-        "ersetze": "shop: !e.label ?"
+        "suche": "(e.label ?",
+        "ersetze": "(!e.label ?"
       }
     ],
     "tests": [
@@ -435,6 +435,32 @@
         "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
         "suche": "value={teilsDeutsch(teil)}",
         "ersetze": "value={true}"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "fremder Name: alle Wege eines Hosts heißen wie der erste (alter Fehler)",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/gleiche-wege.ts",
+        "suche": "shop: e.name ?? (",
+        "ersetze": "shop: ("
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-pille-je-shop.ts"
+    ]
+  },
+  {
+    "name": "fremder Name: Gruppe gibt den eigenen Namen nicht weiter",
+    "aenderungen": [
+      {
+        "datei": "web/src/components/detail/pillen.tsx",
+        "suche": "{ name: l.name, ...eintragVon(l) }",
+        "ersetze": "eintragVon(l)"
       }
     ],
     "tests": [

@@ -105,6 +105,12 @@ const prime = biest.abo?.filter((a) => /^(?:Prime Video|Amazon Prime)/.test(a.ko
 pruefe('Biest: genau eine Prime-Pille unter „Abo“, RTL+ und Mubi bleiben eigene', prime.length === 1 && biest.abo?.length === 3, koepfe(biest.abo))
 pruefe('Biest: „In Prime enthalten“ zuerst, jeder Kanal mit eigener Adresse', JSON.stringify(prime[0]?.optionen.map((o) => [o.text, seitenName(o.href)])) === JSON.stringify([['In Prime enthalten', 'B0PRIME'], ['Aniverse-Kanal', 'B0KANAL'], ['Rtl+ Max-Kanal', 'rtlmax'], ['Mubi-Kanal', 'mubikanal']]), prime[0]?.optionen)
 
+/* „Pinocchio im Zauberdorf“: drei Angebote auf watch.amazon.de ohne gemeinsamen Namen; der erste darf den anderen nicht seinen geben. */
+const dorfSeite = 'https://watch.amazon.de/detail?gti=probe'
+const dorf = bereiche(kasten(film([], [weg('Die Biene Maja & Friends', dorfSeite, 'abo'), weg('Amazon Prime (ZDF Select)', dorfSeite, 'abo'), weg('Amazon Prime (ZDFtivi)', dorfSeite, 'abo')])))
+pruefe('Zauberdorf: Biene Maja und Prime Video sind zwei Pillen', dorf.abo?.length === 2, koepfe(dorf.abo))
+pruefe('Zauberdorf: die Prime-Pille nennt beide Kanäle', koepfe(dorf.abo)?.includes('Prime Video ZDF Select-Kanal ZDFtivi-Kanal'), koepfe(dorf.abo))
+
 /* Gleiche Anbieter unter anderem Namen; verschiedene Angebote bleiben getrennt. */
 const namen = ['Netflix', 'Netflix standard with Ads', 'Animation Digital Network', 'Amazon Prime', 'Amazon Prime Video', 'Paramount+ (über TMDB)', 'Wow']
 pruefe('Schreibweisen führen zur Plattform', namen.map((n) => anbieterDesShops(n).id).join(',') === 'netflix,netflix,adn,primevideo,primevideo,paramountplus,wow', namen.map((n) => anbieterDesShops(n).id))

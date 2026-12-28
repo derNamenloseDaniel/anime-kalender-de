@@ -27,3 +27,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Wer nur Zeilen verschiebt, ändert keine Mutantenliste mehr (28.12.2026)](mutantenlisten-ohne-zeilenrauschen-28-12-2026.md)
 - [Datenbank: die ersten Karten stehen im HTML (28.12.2026)](datenbank-erste-karten-im-html-28-12-2026.md)
 - [Datenbank: Ein Tipp rechnet nur, was sich ändert (28.12.2026)](datenbank-tippen-reagiert-schneller-28-12-2026.md)
+- [News: die großen Kacheln stehen im HTML (28.12.2026)](news-erste-kacheln-im-html-28-12-2026.md)

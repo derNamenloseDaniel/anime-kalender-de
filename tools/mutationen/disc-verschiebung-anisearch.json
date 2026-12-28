@@ -12,5 +12,6 @@
   {"name": "Schätzung: Volume egal", "aenderungen": [{"datei": "pipeline/lib/disc-schaetzung-bestaetigt.ts", "suche": " && teileVertraeglich(zeile, name)", "ersetze": ""}], "tests": ["npx tsx pipeline/check-disc-schaetzung-bestaetigt.ts"]},
   {"name": "Schätzung: jeder Artikel ist Übersicht", "aenderungen": [{"datei": "pipeline/lib/disc-schaetzung-bestaetigt.ts", "suche": "DISC_UEBERSICHT.test(a.articleUrl) && ", "ersetze": ""}], "tests": ["npx tsx pipeline/check-disc-schaetzung-bestaetigt.ts"]},
   {"name": "Schätzung: auch Streams", "aenderungen": [{"datei": "pipeline/lib/disc-schaetzung-bestaetigt.ts", "suche": "r.releaseType !== 'disc' || ", "ersetze": ""}], "tests": ["npx tsx pipeline/check-disc-schaetzung-bestaetigt.ts"]},
-  {"name": "Bau ohne Verschiebungstage", "aenderungen": [{"datei": "pipeline/bau/08-news-tv.ts", "suche": ", verschiebungstage(verschiebungsArtikel))", "ersetze": ")"}], "tests": ["npx tsx pipeline/check-disc-anisearch-datum.ts"]}
+  {"name": "Bau ohne Verschiebungstage", "aenderungen": [{"datei": "pipeline/bau/08-news-tv.ts", "suche": ", verschiebungstage(verschiebungsArtikel))", "ersetze": ")"}], "tests": ["npx tsx pipeline/check-disc-anisearch-datum.ts"]},
+  {"name": "Aufruf in Phase 08 entfernt", "aenderungen": [{"datei": "pipeline/bau/08-news-tv.ts", "suche": "  discSchaetzungBestaetigen(releases, rohVorschlaege.proposals ?? [], todayIso())\n", "ersetze": ""}], "tests": ["npx tsx pipeline/check-disc-anisearch-bau.ts"]}
 ]

@@ -246,6 +246,9 @@ pruefe('eine neue Quelle kommt unverändert dazu, die alte bleibt', beide.length
 const erneuert = quellenZusammenfuehren([q0(ARTIKEL, '2026-11-06', '2026-10-01')], [{ ...q0(ARTIKEL, '2026-11-20', '2026-10-29'), name: 'neu', stand: 'ueberholt' }], true)
 pruefe('dieselbe Quelle: die übrigen Angaben kommen aus der frischen Lesung', erneuert.length === 1 && erneuert[0]!.url === ARTIKEL && erneuert[0]!.name === 'neu' && erneuert[0]!.stand === 'ueberholt', erneuert)
 
+const zweimal = quellenZusammenfuehren([], [q0(ARTIKEL, '2026-11-06', '2026-10-01'), q0(ARTIKEL, '2026-11-06', '2026-10-29')], true)
+pruefe('dieselbe neue Adresse zweimal ergibt eine Quelle mit der ersten Sichtung', zweimal.length === 1 && zweimal[0]!.gesehenAm === '2026-10-01', zweimal)
+
 /* Der Wächter kennt „heute“: ein aniSearch-Tag, der schon vorbei ist, schlägt keinen kommenden. */
 const vorbei = { index: index([{ datum: '2026-10-23', gelesen: '2026-10-25T05:00:00Z' }]), veroeffentlicht: tage('2026-10-02') }
 pruefe('Wächter: vergangener aniSearch-Tag gegen kommenden Termin schweigt', discTerminFehler([virgin()], HEUTE, vorbei).length === 0)

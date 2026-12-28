@@ -1,8 +1,7 @@
 /**
  * Zusicherungen: Nennt die Disc-Monatsübersicht denselben Tag, fällt „geschätzt“ weg (`lib/disc-schaetzung-bestaetigt.ts`, 28.12.2026).
- * Läuft in `check:logic`.
+ * Läuft in `check:logic`. Den Aufruf im Bau prüft `check-disc-anisearch-bau.ts`.
  */
-import { readFileSync } from 'node:fs'
 import type { Release } from '../shared/types.ts'
 import { discSchaetzungBestaetigen } from './lib/disc-schaetzung-bestaetigt.ts'
 
@@ -61,9 +60,6 @@ pruefe('der neue Beleg ist vollständig, der alte bleibt', JSON.stringify(neu) =
 const schon = [disc('Shield Hero', { quellen: [{ url: URL, name: 'x', gesehenAm: '2026-10-01', stand: 'aktuell' }] } as Partial<Release>)]
 discSchaetzungBestaetigen(schon, u, '2026-12-28')
 pruefe('steht die Übersicht schon bei den Quellen, kommt sie nicht doppelt', schon[0]!.quellen!.length === 1, schon[0]!.quellen)
-
-const bau = readFileSync('pipeline/bau/08-news-tv.ts', 'utf8')
-pruefe('Phase 08 ruft es nach den Disc-Terminen', bau.indexOf('juengereMeldungImBau(releases') < bau.indexOf('discSchaetzungBestaetigen(releases'))
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt`)

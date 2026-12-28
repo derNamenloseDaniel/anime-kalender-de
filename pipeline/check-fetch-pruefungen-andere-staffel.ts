@@ -79,7 +79,7 @@ try {
   const geschrieben = (id: number) => belege.includes(`anilistId: ${id}\n`)
   for (const id of [900101, 900102, 900201]) pruefe(`${id}: die Seite gehört einer anderen Staffel, darf nicht geschrieben werden`, !geschrieben(id))
   for (const id of [900301, 900302, 900401, 900501]) pruefe(`${id}: passende Seite muss geschrieben werden`, geschrieben(id))
-  const liste = existsSync(join(tmp, 'daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md')) ? readFileSync(join(tmp, 'daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'), 'utf8') : ''
+  const liste = existsSync(join(tmp, 'daniel-zum-abarbeiten', 'listen', '11-meldungen-ohne-zuordnung.md')) ? readFileSync(join(tmp, 'daniel-zum-abarbeiten', 'listen', '11-meldungen-ohne-zuordnung.md'), 'utf8') : ''
   for (const [kennung, ziel] of [['B0STAFFEL1', 900103], ['B0STAFFEL2', 900202]] as const) {
     const z = liste.split('\n').find((x) => x.includes(seite(kennung))) ?? ''
     pruefe(`${kennung}: Liste nennt Grund und richtigen Titel: ${z}`, z.includes(`nur Titel ${ziel}`))
@@ -106,6 +106,9 @@ const gemischt = [{ ...zeile(10, 'B0STAFFEL9', 25), folgen: null }, zeile(11, 'B
 const abgelegt: Parameters<typeof passtZuAndererStaffel>[5] = []
 pruefe('Gruppe bleibt liegen', passtZuAndererStaffel(gemischt, [1], T, new Map([[1, R]]), [], abgelegt))
 pruefe('Liste nennt, was zu tun ist', abgelegt[0]?.zuTun === 'Seite als Verweis an Titel 3 eintragen' && abgelegt[0].vorschlag.join() === '3')
+const auftrag = [{ ...zeile(13, 'B0STAFFEL9', 25), notiz: 'alle 25 Folgen geprüft' }]
+pruefe('ein einzelner Auftragstitel bleibt, wie er war', !passtZuAndererStaffel(auftrag, [1], T, new Map([[1, R]]), [], []))
+pruefe('zwei Titel an der Adresse zählen auch ohne Kennzeichen', passtZuAndererStaffel(auftrag, [1, 2], T, new Map([[1, R]]), [], []))
 
 if (fehler.length) {
   console.error(`check-fetch-pruefungen-andere-staffel: ${fehler.join('; ')}`)

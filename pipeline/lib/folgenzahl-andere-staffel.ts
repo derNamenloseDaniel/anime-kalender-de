@@ -3,10 +3,12 @@
  * und Staffel 3 (12), weil beide Titel die Adresse schon führten; 25 hat in der Reihe nur Staffel 1. Die Meldung bleibt liegen, wenn die
  * Seite mehr Folgen nennt, als jeder Zieltitel tragen kann (über das 1,5-Fache), die Zieltitel auch zusammen nicht genau so viele haben
  * und ein anderer Titel der Reihe genau so viele. Weniger Folgen ist nie ein Grund: Amazon teilt lange Staffeln.
+ * Nur, wo die Adresse entscheiden soll (mehrere Zieltitel oder `unbekannt=1`); eine einzelne Auftragsmeldung bleibt, wie sie war.
  */
 import { liegenGeblieben, type OhneZuordnung } from './meldungen-liste.ts'
+import { istUnbekannteSeite } from './unbekannte-seite.ts'
 
-type Zeile = Parameters<typeof liegenGeblieben>[2] & { folgen?: unknown }
+type Zeile = Parameters<typeof liegenGeblieben>[2] & { folgen?: unknown; notiz?: string | null }
 type Titel = { id: number; episodes?: number }
 
 export function andereStaffel(gemeldet: number, ids: readonly number[], titel: readonly Titel[], reihe: readonly { id: number }[]): number | null {
@@ -28,6 +30,7 @@ export function passtZuAndererStaffel(
 ): boolean {
   const p = gruppe[gruppe.length - 1]!
   if (p.plattform !== 'primevideo') return false
+  if (ids.length < 2 && !istUnbekannteSeite(gruppe.map((x) => x.notiz))) return false
   const gemeldet = Math.max(...gruppe.map((x) => Number(x.folgen) || 0))
   const andere = andereStaffel(gemeldet, ids, titel, reiheVon.get(ids[0]!) ?? [])
   if (andere === null) return false

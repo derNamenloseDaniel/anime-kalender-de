@@ -3047,3 +3047,12 @@
   spaetestens: true
   sources:
     - https://bluray-disc.de/blu-ray-filme/174541-aufruhr_im_himmelspalast_limited_deluxe_edition_bluray_dvd
+
+# Abruf 12.10.2026 — aniSearch, Disc-Ausgabe vom 19.05.2023, Tonspur „Deutsch“ (data/anisearch-artikel.json, 135073). Von Hand, weil das Komplettset vom 04.12.2026
+# (data/curated/disc-winter-2026.yaml) sonst als eigener Start gilt und dieses Datum verdrängt.
+- anilistId: 136080
+  title: 'Magia Record: Puella Magi Madoka Magica Side Story Final Season - Dawn of a Shallow Dream'
+  von: '2023-05-19'
+  publisher: 'peppermint anime GmbH'
+  sources:
+    - https://www.anisearch.de/article/135073,magia-record-puella-magi-madoka-magica-side-story-dawn-of-a-shallow-dream-blu-ray

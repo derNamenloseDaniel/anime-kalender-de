@@ -156,6 +156,7 @@ export default defineConfig({
   build: {
     outDir: '../dist',
     emptyOutDir: true,
+    minify: 'terser', // packt das Start-Bündel 4 KB kleiner als esbuild (28.12.2026)
     rollupOptions: { output: { onlyExplicitManualChunks: true, manualChunks: kalenderPaket() } },
   },
 })

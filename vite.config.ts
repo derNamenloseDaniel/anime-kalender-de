@@ -18,6 +18,7 @@ import { kopfSeite } from './shared/datenbank-kopf.ts'
 import { saisonKopfFenster } from './shared/saison-kopf.ts'
 import { START_KOEPFE, type StartKopf } from './shared/start-koepfe.ts'
 import { toIsoDate } from './shared/time.ts'
+import { WOCHE_START, type WochenTeil } from './shared/wochen-teil.ts'
 
 // Basis-Pfad: die Seite liegt an der Wurzel ihrer Domain (anime-kalender.de); CI baut mit PAGES_BASE=/
 const base = process.env.PAGES_BASE ?? '/'
@@ -124,7 +125,7 @@ function datenVorladen() {
       const buendel = ctx.bundle as Record<string, Paket> | undefined
       const pakete = buendel ? ansichtPakete(buendel, base) : []
       const panel = buendel ? panelPakete(buendel, base) : []
-      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht, panel, newsErst: news?.erst })}\n  </head>`)
+      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht, panel, newsErst: news?.erst, wocheErst: (lies(WOCHE_START) as WochenTeil | undefined)?.erst })}\n  </head>`)
     },
   }
 }

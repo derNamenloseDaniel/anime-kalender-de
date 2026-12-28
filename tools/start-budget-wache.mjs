@@ -32,7 +32,7 @@ export function startBudgetZeilen(gh, repo) {
       const bau = jobs.find(istBauJob)
       if (!bau) continue
       const luft = luftAusAnnotationen(JSON.parse(gh(['api', `repos/${repo}/check-runs/${bau.id}/annotations`])))
-      return luft === null ? [] : [`WARNUNG start-budget: ${luft} KB Luft (Deploy-Lauf ${lauf.databaseId}); Startdateien verkleinern, bevor der nächste Datenlauf die Grenze reißt`]
+      return luft === null ? [] : [`WARNUNG start-budget: ${luft} KB Luft (Deploy-Lauf ${lauf.databaseId}); Code im Start verkleinern, bevor der nächste PR die Grenze reißt`]
     }
     return [`START-BUDGET? kein erfolgreicher build-Job in den letzten ${ANZAHL_LAEUFE} Deploy-Läufen auf main`]
   } catch (fehler) {

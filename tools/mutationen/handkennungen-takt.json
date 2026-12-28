@@ -1,0 +1,12 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]},
+  {"name":"TMDB: Handtitel nie fällig (alter Stand)","aenderungen":[{"datei":"pipeline/lib/tmdb-faellig.ts","suche":"if (vonHand && !e?.tmdbId) return false","ersetze":"if (vonHand) return false"}],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]},
+  {"name":"TMDB: ohne-Zeilen werden gesucht","aenderungen":[{"datei":"pipeline/lib/tmdb-faellig.ts","suche":"if (vonHand && !e?.tmdbId) return false","ersetze":""}],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]},
+  {"name":"TMDB: nie geholte Handzeile wartet","aenderungen":[{"datei":"pipeline/lib/tmdb-faellig.ts","suche":" || (vonHand && !e.inhaltAm)","ersetze":""}],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]},
+  {"name":"TMDB: Handzeile bei jedem Lauf","aenderungen":[{"datei":"pipeline/lib/tmdb-faellig.ts","suche":"(vonHand && !e.inhaltAm)","ersetze":"vonHand"}],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]},
+  {"name":"TMDB: Handkennung wird gesucht","aenderungen":[{"datei":"pipeline/fetch-tmdb-titles.ts","suche":"handIds.has(title.id) && vorher?.tmdbId ?","ersetze":"false && vorher?.tmdbId ?"}],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]},
+  {"name":"TMDB: halbe Antwort ersetzt den Inhalt","aenderungen":[{"datei":"pipeline/lib/tmdb-titel-lookup.ts","suche":"return { miss: true, suchfehler: true }\n  }\n  return out","ersetze":"return out\n  }\n  return out"}],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]},
+  {"name":"aniSearch: Handseiten ohne Auffrischung (alter Stand)","aenderungen":[{"datei":"pipeline/fetch-anisearch.ts","suche":"const auffrischen = mitHandAbrufen(bruecke, cache)","ersetze":"const auffrischen = bruecke"}],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]},
+  {"name":"aniSearch: auch ungeholte Handseiten","aenderungen":[{"datei":"pipeline/lib/anisearch-verworfen.ts","suche":"abruf[anilist]?.anisearchId === seite","ersetze":"true"}],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]},
+  {"name":"aniSearch: Handzeile schlägt die Brücke","aenderungen":[{"datei":"pipeline/lib/anisearch-verworfen.ts","suche":"return { ...Object.fromEntries(geholt), ...bruecke }","ersetze":"return { ...bruecke, ...Object.fromEntries(geholt) }"}],"tests":["node --import tsx tools/handkennungen-takt.test.ts"]}
+]

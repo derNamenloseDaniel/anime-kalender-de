@@ -75,7 +75,7 @@ async function nachladen(): Promise<void> {
   Object.assign(document, { querySelectorAll: () => [{ ...bild, dataset: { kachelBild: '' } }, bild] })
   Object.assign(window, { innerHeight: 800, setInterval: (f: () => void) => ((takt = f), 1), clearInterval: () => (takt = undefined), setTimeout: (f: () => void) => (f(), 1), clearTimeout() {}, addEventListener() {}, removeEventListener() {} })
   let los = 0
-  planeNachladen(() => void los++, 'main img')
+  planeNachladen(() => void los++, 'main img') // uhr-echt: die Uhr steht über festeUhr in fall()
   takt?.()
   const wartend = los
   bild.dataset.kachelBild = ''

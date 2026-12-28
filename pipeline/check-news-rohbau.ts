@@ -6,10 +6,12 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { createElement as h } from 'react'
 import type { StartKopf } from '../shared/start-koepfe.ts'
 import type { DataMeta, NewsEintrag, NewsMeldung, Title } from '../shared/types.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { HAUPT_RAHMEN } from '../web/src/lib/haupt-rahmen.ts'
+import { rohbauMangel, zeichneRohbau, type Rohbau } from './lib/ansicht-rohbau.ts'
 import { teileNewsKopf } from './lib/news-kopf-teilen.ts'
 import { newsHtml } from './lib/news-rohbau.ts'
 import { rohbauMaengel, schreibeRohbauten } from './lib/rohbauten.ts'
@@ -69,6 +71,15 @@ pruefe('ist die einzige große Kachel ausgeblendet, auch keine', await newsHtml(
 pruefe('trägt sie kein Bild, auch keine: Es gäbe nichts, was früher zu sehen wäre', await newsHtml(kopfAus([{ ...NEWS[3]!, cover: undefined }]), meta, HEUTE) === '')
 pruefe('eine ungeteilte Kopfdatei (ohne sichtbare Meldung) keine', await newsHtml({ titles: [], releases: [], news: [] }, meta, HEUTE) === '')
 
+console.log('\nDer gemeinsame Rahmen')
+const browserDa = (): boolean => 'window' in globalThis || 'document' in globalThis
+const gezeichnet = await zeichneRohbau('datenbank', async () => h('p', { id: 'k', className: browserDa() ? 'am-handy' : 'in-node' }, 'Inhalt'))
+pruefe('der Inhalt steht im Rahmen, ohne Kennung, und seine Bausteine laden mit dem Browser des Handys', gezeichnet.includes(`<div class="${HAUPT_RAHMEN}"><p class="am-handy">Inhalt</p></div>`), gezeichnet.slice(-200))
+const gewaehlt = (seite: string): string | undefined => /bg-ak-gewaehlt[^>]*>(?:(?!<\/button>)[^])*?>([^<>]+)<\/span>/.exec(seite)?.[1]
+pruefe('der Reiter der Ansicht ist gewählt, nicht fest die News', gewaehlt(gezeichnet) === 'Datenbank' && gewaehlt(html) === 'News', [gewaehlt(gezeichnet), gewaehlt(html)])
+const gescheitert = await zeichneRohbau('news', async () => { throw new Error('kaputt') }).then(() => false, (e: Error) => e.message === 'kaputt')
+pruefe('scheitert eine Ansicht, bricht der Bau ab, und danach ist wieder kein Browser da', gescheitert && !browserDa(), gescheitert)
+
 console.log('\nSeite und Wache')
 const SEITE = '<html><head><script type="module" crossorigin src="/assets/index-A.js"></script></head><body><div id="root"></div></body></html>'
 const dist = mkdtempSync(join(tmpdir(), 'news-rohbau-'))
@@ -78,6 +89,12 @@ try {
   const daten = join(dist, 'data', 'news-kopf.json')
   writeFileSync(join(dist, 'data', 'meta.json'), JSON.stringify(meta))
   writeFileSync(daten, JSON.stringify(kopf))
+  writeFileSync(datei, SEITE)
+  const einer = (inhalt: string): Rohbau<StartKopf> => ({ ansicht: 'news', kopfDatei: 'news-kopf', html: async (k, m, tag) => inhalt && `${inhalt} ${k.news!.length} ${m.titleCount} ${tag}` })
+  const mangel = (inhalt: string, seite: string) => { writeFileSync(datei, seite); return rohbauMangel(einer(inhalt), dist, HEUTE) }
+  const genau = `<div id="ak-rohbau" aria-hidden="true">roh ${kopf.news!.length} 5 ${HEUTE}</div>`
+  pruefe('ein Mangel, wenn die Seite nicht genau das trägt, was die Daten ergeben', (await mangel('roh', genau)).length === 0 && (await mangel('roh', genau.replace('</div>', '!</div>'))).join() === '/news/ ohne die erste Bildschirmseite im HTML')
+  pruefe('keiner, wenn die Ansicht an diesem Tag keinen Rohbau hat', (await mangel('', SEITE)).length === 0)
   writeFileSync(datei, SEITE)
   pruefe('fehlt der Rohbau, meldet es die Wache', (await rohbauMaengel(dist, HEUTE)).join().startsWith('/news/'))
   const meldung = await schreibeRohbauten(dist, HEUTE)

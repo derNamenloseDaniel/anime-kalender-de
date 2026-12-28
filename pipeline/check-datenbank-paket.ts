@@ -83,6 +83,13 @@ function alsHandy(wurzel: MiniKnoten): void {
   Object.assign(window, { innerHeight: 844, location: globalThis.location, history })
 }
 
+/** Tippt im offenen Filterfenster auf „mehr Filter“; steht es schon offen, bleibt es so. Das Fenster hängt in der Leiste: Dort hört React zu, nicht am `body`. */
+async function klappeAuf(seite: MiniKnoten): Promise<void> {
+  const knopf = seite.finde((k) => k.localName === 'button' && k.textContent.startsWith('mehr Filter'))[0]
+  if (knopf) klicke(seite.finde((k) => k.getAttribute('role') === 'toolbar')[0]!, knopf)
+  await act(async () => {})
+}
+
 interface ZahlenBuehne {
   dom: ReturnType<typeof installiereMiniDom>
   bis: (ok: () => boolean) => Promise<void>
@@ -100,9 +107,10 @@ async function zahlen({ dom, bis, zeige }: ZahlenBuehne): Promise<Record<string,
   const offen = () => seite.textContent.includes('Termin unbekannt')
   await tippe()
   await bis(offen)
+  /* Die Gruppe „Herkunft“ steht hinter „mehr Filter“ und erst mit Zahlen da: aufgeklappt, sonst fehlte sie auch ohne Warten. */
+  await klappeAuf(seite)
   await zeige(false)
   await act(async () => { await new Promise((f) => setTimeout(f, 50)) })
-  /* Die Gruppe „Herkunft“ steht erst mit Zahlen da. */
   const herkunft = () => seite.textContent.includes('Südkorea')
   const waehrend = offen() && !mitZahl() && !herkunft()
   await zeige(false, ['Drama'])
@@ -113,6 +121,7 @@ async function zahlen({ dom, bis, zeige }: ZahlenBuehne): Promise<Record<string,
   const zu = !offen()
   await tippe()
   await bis(mitZahl)
+  await klappeAuf(seite)
   return { waehrend, nachWahl, zu, wiederOffen: mitZahl() && herkunft() }
 }
 

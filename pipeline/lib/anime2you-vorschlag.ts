@@ -7,6 +7,7 @@
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
 import { weekdayIndex, weekdayName } from '../../shared/time.ts'
 import { findDates } from './feed.ts'
+import { jahrOhneAngabe } from './kalender-tag.ts'
 import { tagDerProgrammzeile } from './anime2you-tagzeile.ts'
 import { dubBefund } from './sprachbefund.ts'
 import { maskiert, PLATTFORM_NAMEN, pruefeName, titelPasst, zeichenfolge } from './anime2you-abgleich.ts'
@@ -103,9 +104,10 @@ function pruefeDatum(v: Vorschlag, bezug: Artikelbezug, ausZeile?: boolean): str
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v.datum)) return 'datum ist kein JJJJ-MM-TT'
   const im = ausZeile || findDates(v.zitat, bezug.veroeffentlicht, true).some((d) => d.iso === v.datum)
   if (!im) return `Tag ${v.datum} steht nicht im Zitat`
-  const jahr = Number(v.datum.slice(0, 4))
+  const [jahr, monat] = v.datum.split('-').map(Number) as [number, number]
   const artikelJahr = Number(bezug.veroeffentlicht.slice(0, 4))
-  return jahr < artikelJahr || jahr > artikelJahr + 3 ? 'Tag außerhalb von Artikeljahr bis +3 Jahre' : undefined
+  /* „Seit dem 28. Dezember“ steht im Januar-Artikel für das Vorjahr; bis zum 28.12.2026 fiel der Vorschlag weg. */
+  return jahr < Math.min(artikelJahr, jahrOhneAngabe(monat, bezug.veroeffentlicht)) || jahr > artikelJahr + 3 ? 'Tag außerhalb von Artikeljahr bis +3 Jahre' : undefined
 }
 
 function pruefeUhrzeit(v: Vorschlag): string | undefined {

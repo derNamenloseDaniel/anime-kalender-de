@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T12:18:21.800Z",
+  "generatedAt": "2026-12-28T13:19:41.721Z",
   "titleCount": 2947,
-  "belegtCount": 2664,
-  "releaseCount": 1215,
-  "eventCount": 5191,
+  "belegtCount": 2665,
+  "releaseCount": 1217,
+  "eventCount": 5193,
   "genres": [
     "Action",
     "Adventure",
@@ -183,10 +183,10 @@
   ],
   "providers": [
     "aniSearch",
-    "Amazon Prime (Crunchyroll)",
     "Apple TV",
     "maxdome",
     "freenet meinVOD",
+    "Amazon Prime (Crunchyroll)",
     "MagentaTV",
     "Videoload",
     "Amazon Prime (Aniverse)",
@@ -194,9 +194,9 @@
     "Akibapass",
     "Amazon (DVD / Blu-ray)",
     "Rakuten TV",
-    "Amazon Video",
     "Sky Store",
     "Videobuster",
+    "Amazon Video",
     "Thalia",
     "RTL+",
     "bücher.de",
@@ -205,8 +205,8 @@
     "YouTube",
     "ProSieben Fun Amazon Channel",
     "Seven Entertainment Amazon Channel",
-    "Aniverse Amazon Channel",
     "Netflix",
+    "Aniverse Amazon Channel",
     "Crunchyroll Amazon Channel",
     "Pluto TV",
     "WOW",
@@ -221,7 +221,6 @@
     "KIXI",
     "Jpc",
     "Shahid VIP",
-    "Amazon Prime (ADN)",
     "Amazon Prime (Pokémon TV)",
     "Hugendubel",
     "Netzkino",
@@ -230,6 +229,7 @@
     "Rakuten Live",
     "Midnight Factory Amazon Channel",
     "ZDF Schatzkiste Amazon Channel",
+    "Amazon Prime (ADN)",
     "Arthouse Cnma Amazon Channel",
     "Buy Zoxs",
     "HBO Max",
@@ -329,8 +329,8 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 47,
-      "bestaetigt": 155,
+      "gemeldet": 46,
+      "bestaetigt": 156,
       "widerlegt": 3
     },
     "Manime": {

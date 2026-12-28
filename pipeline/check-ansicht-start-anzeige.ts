@@ -7,6 +7,7 @@
  * 5. Ein vorab geladenes Paket zeichnet ohne Platzhalter.
  * 6. „News“: Die Meldungen der Kopfdatei stehen sofort, alle übrigen kommen mit dem vollen Datensatz oder auf „Ältere“; zuerst lädt nur das vorderste Kinocover.
  * 7. „News“ aus der geteilten Kopfdatei: Kacheln, neueste Ausgabe und die Zahlen an den Filtern stehen sofort, Kino und übrige Tage folgen nach dem größten Bild.
+ * 8. Der Kalender hat sein eigenes Paket: Die Woche holt es selbst, jeder andere Start vor den vollen Dateien; fehlt es noch, steht das Skelett des Starts da.
  * Schnitt und Vorladen prüft `check-ansicht-start.ts`. Aufruf: `npm run check:logic` oder `npx tsx pipeline/check-ansicht-start-anzeige.ts`.
  */
 import { spawnSync } from 'node:child_process'
@@ -61,6 +62,7 @@ const DATEIEN: Record<string, unknown> = {
   'news-kopf.json': { news: MELDUNGEN.slice(0, 2), titles: [titel(900001)], releases: [{ slug: 'k', titleId: 900001, name: 'x', platform: 'kino', releaseType: 'movie', sources: [], schedule: { firstEpisodeDate: '2026-12-20' } }] },
   'entdecken-kopf.json': { titles: MOSAIK.map(titel), releases: [] },
   'saison-kopf.json': { stand: HEUTE, saison: { jahr: 2026, saison: 'FALL' }, titles: [], releases: [] },
+  'woche-start.json': { von: '2026-12-21', bis: '2026-12-27', titles: [titel(900001)], releases: [], events: [] },
   'empfehlung.json': { pool: 48, genres: ['Action', 'Comedy', 'Drama', 'Sport'], keywords: ['a', 'b', 'c', 'd'], einstiege: EINSTIEGE, reihe: {} },
 }
 const VOLLE = ['titles-core.json', 'releases.json', 'events.json']
@@ -125,6 +127,33 @@ if (process.argv[2] === 'pool-fehlt') {
   process.exit(0)
 }
 
+/* Eigene Prozesse: Hier hat noch niemand das Paket des Kalenders geladen. */
+if (process.argv[2]?.startsWith('kalender')) {
+  const { KalenderBereichLazy, kalenderVorab } = await import('../web/src/components/kalender/KalenderBereichLazy.tsx')
+  const { WochenSkelett } = await import('../web/src/components/StartGeruest.tsx')
+  const { EMPTY_FILTERS } = await import('../web/src/lib/filters.ts')
+  const nichts = () => undefined
+  const zeige = () => renderToStaticMarkup(h(KalenderBereichLazy, { data: baueDataset([], [], [], META as never), route: { view: 'woche', date: HEUTE, filters: EMPTY_FILTERS } as never, navigate: nichts, events: [], favorites: new Set<number>(), hidden: new Set<number>(), onToggleFavorite: nichts, onToggleHidden: nichts, tvAn: true, setTvAn: nichts, termine: { alle: [], sichtbar: [] } }))
+  const da = () => module.some((u) => u.includes('/components/kalender/KalenderBereich.tsx'))
+  if (process.argv[2] === 'kalender-skelett') {
+    const ohne = zeige()
+    await kalenderVorab()
+    const mit = zeige()
+    console.log(`KALENDER ${JSON.stringify({ skelett: ohne.includes(renderToStaticMarkup(h(WochenSkelett))), danach: mit.includes('animate-pulse'), woche: mit.includes(`data-datum="${HEUTE}"`) })}`)
+    process.exit(0)
+  }
+  if (process.argv[2] === 'kalender-ohne-woche') fehlt = 'woche-start.json'
+  const vorher = da()
+  let stand: ReturnType<typeof useStartdaten> | undefined
+  let zuerst: boolean | undefined
+  const Probe = () => { stand = useStartdaten({ view: 'woche', date: HEUTE, filters: {} } as never, HEUTE); if (stand.data) zuerst ??= da(); return null }
+  const wurzel = createRoot(dom.wurzel as never)
+  await act(async () => wurzel.render(h(Probe)))
+  await bis(() => stand?.data !== undefined)
+  console.log(`KALENDER ${JSON.stringify({ vorher, zuerst, voll: VOLLE.filter((d) => gefragt.includes(d)).length })}`)
+  process.exit(0)
+}
+
 /** Der Hook allein, ohne eine Ansicht zu zeichnen. */
 const holtSelbst = async (view: 'abo' | 'news' | 'verpasst', datei: string) => {
   let stand: ReturnType<typeof useStartdaten> | undefined
@@ -138,11 +167,13 @@ const holtSelbst = async (view: 'abo' | 'news' | 'verpasst', datei: string) => {
 
 console.log('\nDas Paket der Ansicht')
 await fehltMeta()
+pruefe('mit den vollen Dateien kommt das Paket des Kalenders, bevor jemand hinwechselt', geladen('kalender/KalenderBereich.tsx'))
 {
   const vorher = geladen('SeitenAnsicht.tsx')
   await paketVorab('datenbank')
   await paketVorab('woche')
-  pruefe('Kalender und Datenbank laden keins', !geladen('SeitenAnsicht.tsx') && !geladen('NewsView.tsx'))
+  await paketVorab('monat')
+  pruefe('Kalender und Datenbank laden kein Paket einer anderen Ansicht', !geladen('SeitenAnsicht.tsx') && !geladen('NewsView.tsx') && !geladen('DatenbankBereich.tsx'))
   await holtSelbst('verpasst', 'verpasst/VerpasstLeer.tsx')
   const bild = (favoriten: number[]) => renderToStaticMarkup(h(SeitenAnsichtLazy, { route: { view: 'verpasst', date: HEUTE } as never, ersetze() {}, data: metaDataset(META as never), favorites: new Set(favoriten), oeffne() {} }))
   pruefe('„Verpasst?“ ohne Favoriten: nur das kleine Paket ist da', bild([]).includes('Markiere Titel') && bild([900001]).includes('data-ladeplatz') && !bild([900001]).includes('verpasst-titel'), [bild([]).slice(0, 80), bild([900001]).slice(0, 80)])
@@ -472,6 +503,20 @@ console.log('\n„Entdecken“')
   const r = spawnSync(process.execPath, ['--import', import.meta.resolve('tsx'), fileURLToPath(import.meta.url), 'pool-fehlt'], { encoding: 'utf8', timeout: 30000 })
   const bild = /^FEHLERBILD (.*)$/m.exec(r.stdout)?.[1] ?? `ABSTURZ ${r.stderr.slice(-300)}`
   pruefe('fehlt der Pool, sagt die Ansicht es statt der Einleitung', !bild.startsWith('ABSTURZ') && bild.includes('nicht') && !bild.includes('Los'), bild)
+}
+
+console.log('\nDer Kalender')
+{
+  const frage = (was: string): string => {
+    const r = spawnSync(process.execPath, ['--import', import.meta.resolve('tsx'), fileURLToPath(import.meta.url), was], { encoding: 'utf8', timeout: 60000 })
+    return /^KALENDER (.*)$/m.exec(r.stdout)?.[1] ?? `ABSTURZ ${r.stderr.slice(-300)}`
+  }
+  const start = frage('kalender')
+  pruefe('die Woche startet aus ihrer Datei und holt sein Paket selbst, nicht erst das Zeichnen', start === '{"vorher":false,"zuerst":true,"voll":0}', start)
+  const ohneWoche = frage('kalender-ohne-woche')
+  pruefe('fehlt die Wochendatei, startet er aus den vollen Dateien', ohneWoche === '{"vorher":false,"zuerst":true,"voll":3}', ohneWoche)
+  const bild = frage('kalender-skelett')
+  pruefe('ist es noch nicht da, steht das Skelett des Starts da, danach die Woche ohne Platzhalter', bild === '{"skelett":true,"danach":false,"woche":true}', bild)
 }
 
 console.log('\nWelches Paket zu welcher Adresse gehört')

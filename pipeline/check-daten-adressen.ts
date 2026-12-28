@@ -27,7 +27,7 @@ const WECHSEL = `if (heute >= '2026-11-16') { W = {"von":"2026-11-16","bis":"202
 
 const echt = dateiKennungen(daten, NACH_DEM_BAU_UMGESCHRIEBEN)
 const vorlade = (v: Record<string, string>) =>
-  `<script>var A = {"meta":"/data/meta.json?v=${v.meta}","titles-core":"/data/titles-core.json?v=${v.core}","releases":"/data/releases.json?v=${v.releases}","events":"/data/events.json?v=${v.events}","cartoon-seiten/0":"/data/cartoon-seiten/0.json?v=${v.cartoons ?? echt['cartoon-seiten/']}","woche-start":"/data/woche-start.json?v=${echt['woche-start.json']}","woche-rest":"/data/woche-rest.json?v=${echt['woche-rest.json']}","woche-start-naechste":"/data/woche-start-naechste.json?v=${echt['woche-start-naechste.json']}","woche-rest-naechste":"/data/woche-rest-naechste.json?v=${echt['woche-rest-naechste.json']}","news-kopf":"/data/news-kopf.json?v=${echt['news-kopf.json']}","entdecken-kopf":"/data/entdecken-kopf.json?v=${echt['entdecken-kopf.json']}"}, kopfBilder = ${BILDER}, pakete = [[["news"],["/assets/index-x.js","/assets/news.css"]],[["abo"],["/assets/index-x.js"]]], nimm = voll; ${WECHSEL} if (fremd) ["/assets/DetailPanel-a.js","/assets/titel-start-laden-b.js"].forEach(paket)</script>`
+  `<script>var A = {"meta":"/data/meta.json?v=${v.meta}","titles-core":"/data/titles-core.json?v=${v.core}","releases":"/data/releases.json?v=${v.releases}","events":"/data/events.json?v=${v.events}","cartoon-seiten/0":"/data/cartoon-seiten/0.json?v=${v.cartoons ?? echt['cartoon-seiten/']}","woche-start":"/data/woche-start.json?v=${echt['woche-start.json']}","woche-rest":"/data/woche-rest.json?v=${echt['woche-rest.json']}","woche-start-naechste":"/data/woche-start-naechste.json?v=${echt['woche-start-naechste.json']}","woche-rest-naechste":"/data/woche-rest-naechste.json?v=${echt['woche-rest-naechste.json']}","news-kopf":"/data/news-kopf.json?v=${echt['news-kopf.json']}","entdecken-kopf":"/data/entdecken-kopf.json?v=${echt['entdecken-kopf.json']}"}, kopfBilder = ${BILDER}, pakete = [[["","woche","monat"],["/assets/KalenderBereich-k.js","/assets/Werkzeug-w.js"]],[["news"],["/assets/index-x.js","/assets/news.css"]],[["abo"],["/assets/index-x.js"]]], nimm = voll; ${WECHSEL} if (fremd) ["/assets/DetailPanel-a.js","/assets/titel-start-laden-b.js"].forEach(paket)</script>`
 
 interface Stand {
   dateien: Record<string, string>
@@ -50,7 +50,7 @@ function lauf(stand: Stand): { status: number | null; text: string } {
   writeFileSync(join(dist, 'version.json'), JSON.stringify({ v: 'v1' }))
   writeFileSync(join(dist, 'index.html'), stand.html)
   writeFileSync(join(dist, 'assets', 'index-x.js'), stand.buendel)
-  for (const paket of ['news.css', 'DetailPanel-a.js', 'titel-start-laden-b.js']) writeFileSync(join(dist, 'assets', paket), '')
+  for (const paket of ['KalenderBereich-k.js', 'Werkzeug-w.js', 'news.css', 'DetailPanel-a.js', 'titel-start-laden-b.js']) writeFileSync(join(dist, 'assets', paket), '')
   stand.nachBau?.(join(dist, 'data'))
   const r = spawnSync(process.execPath, ['tools/daten-adressen-pruefen.mjs', '--dist', dist], { encoding: 'utf8' })
   return { status: r.status, text: r.stdout + r.stderr }
@@ -65,7 +65,7 @@ const erwarte = (name: string, stand: Stand, status: number, teil: string) => {
 }
 
 erwarte('stimmiges dist', gut(), 0, `✓ Daten-Adressen: ${Object.keys(echt).length} Kennungen`)
-erwarte('die Ergebniszeile zählt Links und Paketdateien', gut(), 0, '(11 vorgeladene Links, 4 Paketdateien)')
+erwarte('die Ergebniszeile zählt Links und Paketdateien', gut(), 0, '(11 vorgeladene Links, 6 Paketdateien)')
 
 const ohneDateien = gut()
 ohneDateien.dateien = {}
@@ -182,6 +182,16 @@ erwarte('vorgeladenes Paket liegt nicht im Bau', ohnePaket, 1, 'Vorladen: Paket 
 const keinPaket = gut()
 keinPaket.html = keinPaket.html.replace(/pakete = .*?, nimm/, 'pakete = [], nimm')
 erwarte('kein Paket einer Ansicht im Vorladen', keinPaket, 1, 'Vorladen: kein Paket einer Ansicht')
+
+for (const [name, von, zu] of [['Paket des Kalenders fehlt', '[["","woche","monat"],["/assets/KalenderBereich-k.js","/assets/Werkzeug-w.js"]],', ''], ['Paket des Kalenders heißt anders', 'KalenderBereich-k', 'news'], ['Paket des Kalenders nicht für die Startseite', '["","woche",', '["woche",']] as const) {
+  const ohneKalender = gut()
+  ohneKalender.html = ohneKalender.html.replace(von, zu)
+  erwarte(name, ohneKalender, 1, 'Vorladen: Paket des Kalenders fehlt')
+}
+
+const zerfallen = gut()
+zerfallen.html = zerfallen.html.replace('"/assets/Werkzeug-w.js"]', '"/assets/Werkzeug-w.js","/assets/index-x.js"]')
+erwarte('der Kalender zerfällt in drei Dateien', zerfallen, 1, 'Vorladen: der Kalender besteht aus 3 Dateien statt höchstens zwei')
 
 for (const [paket, zu, teil] of [['DetailPanel-a', 'Anderes-a', 'Paket DetailPanel des Panels fehlt'], ['titel-start-laden-b', 'anderes-b', 'Paket titel-start-laden des Panels fehlt'], ['titel-start-laden-b', 'titel-start-laden-c', 'Paket /assets/titel-start-laden-c.js fehlt im Bau']] as const) {
   const ohnePanel = gut()

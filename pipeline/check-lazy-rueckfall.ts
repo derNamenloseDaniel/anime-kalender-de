@@ -62,7 +62,7 @@ pruefe('import() lehnt ab: kein Wurf, Rückfall, der Knopf lädt die Seite neu',
 /* Verdrahtung: alle Wrapper nehmen den Helfer, keiner `lazy` aus React. */
 const ordner = join(import.meta.dirname, '../web/src/components')
 const dateien = [...readdirSync(ordner), ...readdirSync(join(ordner, 'kalender')).map((d) => join('kalender', d))].filter((d) => d.endsWith('Lazy.tsx'))
-pruefe('alle sieben Lazy-Wrapper gefunden', dateien.length === 7, dateien)
+pruefe('alle acht Lazy-Wrapper gefunden, der Kalender seit 28.12.2026 auch', dateien.length === 8 && dateien.includes(join('kalender', 'KalenderBereichLazy.tsx')), dateien)
 for (const d of dateien) {
   const quelle = readFileSync(join(ordner, d), 'utf8')
   const eigenesLazy = /import\s*\{[^}]*\blazy\b[^}]*\}\s*from\s*'react'/.test(quelle)
@@ -73,4 +73,4 @@ if (verletzt) {
   console.error(`${verletzt} Zusicherung(en) verletzt.`)
   process.exit(1)
 }
-console.log(`check-lazy-rueckfall: ${gezaehlt} Zusicherungen erfüllt (Paket da, undefined, abgelehnt, sieben Wrapper am Helfer)`)
+console.log(`check-lazy-rueckfall: ${gezaehlt} Zusicherungen erfüllt (Paket da, undefined, abgelehnt, acht Wrapper am Helfer)`)

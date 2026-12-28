@@ -46,6 +46,11 @@ for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events.j
 /** Die Paketliste des Vorlade-Skripts (`tools/vite-vorladen-pakete.ts`). */
 const pakete = [...new Set([...(/ pakete = (\[.*?\]), nimm = /.exec(html)?.[1] ?? '').matchAll(/"(\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]))]
 if (pakete.length === 0) fehler.push('Vorladen: kein Paket einer Ansicht')
+/* Ohne ihn fände der Browser den Kalender erst nach dem Bündel, und der Service Worker legte ihn nicht für offline ab. */
+const kalender = / pakete = \[\[\["","woche"[^\]]*\],(\["[^"]*\/KalenderBereich-[^\]]*\])/.exec(html)
+if (!kalender) fehler.push('Vorladen: Paket des Kalenders fehlt')
+/* Ohne den Schnitt (`tools/vite-buendel-schnitt.ts`) zerfällt er in neun Dateien, und sein Start wird langsamer. */
+else if (JSON.parse(kalender[1]).length > 2) fehler.push(`Vorladen: der Kalender besteht aus ${JSON.parse(kalender[1]).length} Dateien statt höchstens zwei`)
 /** Die Pakete des Panels über einem Titel in der Raute (`tools/vite-vorladen-titel.ts`). */
 const panel = JSON.parse(/if \(fremd\) (\[.*?\])\.forEach\(paket\)/.exec(html)?.[1] ?? '[]')
 for (const name of ['DetailPanel', 'titel-start-laden']) if (!panel.some((p) => p.includes(`/${name}-`))) fehler.push(`Vorladen: Paket ${name} des Panels fehlt`)

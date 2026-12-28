@@ -4,15 +4,6 @@
  */
 
 export const TEXTE_KALENDER = {
-  // Kopf ohne Beleg (`antwort-regeln.ts`): auch der Kalender nennt ihn, die übrigen Texte der Anbieterzeilen lädt erst das Panel (`i18n-zeilen.ts`).
-  'detail.statusAnbieter': 'Deutsch laut Anbieter',
-  'antwort.sprachOffen': 'Anbieter, Sprache offen',
-  // Fortsetzung mit eigenem Titel in der Reihenliste, keine Staffel.
-  'detail.gruppeEigene': 'Eigene Serien',
-  // Neuverfilmung einer Serie der Reihe samt ihren Fortsetzungen; zählt für sich (Yaiba 2025).
-  'detail.gruppeNeuverfilmung': 'Neuverfilmung',
-  // Unterreihe mit eigener Staffelfolge (Baki Hanma zählt für sich, nicht als Staffel 5 von Baki).
-  'detail.gruppeUnterreihe': 'Eigene Staffelfolge',
   // Original noch nicht erschienen (Reihenliste, Datenbankkarte).
   'kopf.startseite': 'Anime-Kalender DE — zur aktuellen Woche',
   'kopf.neueVersion': 'Neue Version – hier klicken zum Neuladen',

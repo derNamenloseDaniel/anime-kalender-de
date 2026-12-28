@@ -88,7 +88,7 @@ console.log('\nGesicht des Tages')
 
 console.log('\nGroße Kacheln')
 {
-  const zeige = (liste: object[], frei = true) => male(NewsAufmacher, { liste: liste as never, frei, oeffne: () => {} })
+  const zeige = (liste: object[], frei = true, gezeichnet = frei) => male(NewsAufmacher, { liste: liste as never, gezeichnet, frei, oeffne: () => {} })
   const gross = { e: e(1, [m('angekuendigt', '2030-01-19')], { banner: tmdb('b'), cover: tmdb('c') }), m: m('angekuendigt', '2030-01-19'), tage: 23 }
   const klein = (n: number, mehr: object = {}) => ({ e: e(n, [m('neu')], { cover: tmdb(`k${n}`) }), m: m('neu', undefined, mehr) })
   const h = zeige([gross, klein(2), klein(3, { teil: 'Kapitel 3' }), klein(4, { staffel: 'Staffel 2', teil: 'Titel 4' })])
@@ -100,6 +100,11 @@ console.log('\nGroße Kacheln')
   gleich('allein über die ganze Breite', [zeige([gross]).includes('<ul'), zeige([gross]).includes('lg:grid-cols'), h.includes('lg:grid-cols')], [false, false, true])
   const ohneBanner = zeige([{ ...gross, e: { ...gross.e, banner: undefined } }])
   pruefe('ohne Banner das Cover am Rand', /class="[^"]*right-0[^"]*"/.test(/<img[^>]*>/.exec(ohneBanner)![0]) && ohneBanner.includes('/c.jpg'), ohneBanner.slice(0, 300))
+  const bilder = (gezeichnet: boolean, mehr: object = { banner: undefined }) => [...zeige([{ ...gross, e: { ...gross.e, ...mehr } }], false, gezeichnet).matchAll(/<img[^>]*>/g)].map((x) => x[0])
+  const klasse = (b: string | undefined) => / class="([^"]*)"/.exec(b ?? '')?.[1]
+  gleich('… sobald es zu sehen ist, liegt das scharfe darüber; ein Banner bleibt allein', [bilder(false).length, bilder(true).length, / sizes="([^"]*)"/.exec(bilder(true)[1]!)?.[1], bilder(true, {}).length], [1, 2, '180px', 1])
+  gleich('… genau übereinander: gleiche Klassen, festes Seitenverhältnis', [klasse(bilder(true)[0]) === klasse(bilder(true)[1]), klasse(bilder(true)[0])?.includes('aspect-[2/3]')], [true, true])
+  gleich('… mit hohem Vorrang, aber ohne das Merkmal des ersten Bilds', [/fetchPriority="high"/i.test(bilder(true)[1]!), bilder(true).map((b) => b.includes('data-kachel-bild'))], [true, [true, false]])
   gleich('ohne beides kein Bild', zeige([{ ...gross, e: { ...gross.e, banner: undefined, cover: undefined } }]).includes('<img'), false)
 }
 

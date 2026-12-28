@@ -57,7 +57,7 @@ import { nimmJa } from './lib/dub-bereiche.ts'
 import { findeKonflikte, findeVereinte } from './lib/dub-konflikt.ts'
 import { findeSchrumpf } from './lib/dub-schrumpf.ts'
 import { findeAnbieterZaehlung, findeHalbierteZaehlung, netflixKennungen, UMRECHNUNGS_VERMERK, type StaffelListen } from './lib/handbeleg-anbieter-zaehlung.ts'
-import { findeUnbestaetigteSumme, OFFEN_OHNE_ZUORDNUNG, offeneListen, verletzteRatsche } from './lib/staffelsumme.ts'
+import { findeUnbestaetigteSumme, neuOffen, OFFEN_OHNE_ZUORDNUNG, offeneListen, verletzteRatsche } from './lib/staffelsumme.ts'
 import { findeVoraussichtlichImBestand } from './lib/voraussichtlich-pruefung.ts'
 import { pruefeVerwaiste } from './lib/handbeleg-verwaist.ts'
 import { bezugswegeTrotzNein } from './lib/handbeleg-bezugswege.ts'
@@ -389,7 +389,9 @@ log('✓ Jede eindeutige Handprüfung steht so im Datensatz, wie sie geprüft wu
     console.log(`VERSTÖSSE: ${ratsche.length}`)
     process.exit(1)
   }
-  log(`✓ ${offen.length} Netflix-Liste(n) ab Staffel > 1 ohne Umrechnung, genau die Liste der offenen Fälle (darf nur sinken).`)
+  const neu = neuOffen(offen, OFFEN_OHNE_ZUORDNUNG)
+  for (const k of neu) warn(`WARNUNG Netflix ${k}: Liste ab Staffel > 1, Meldung noch nicht zugeordnet (Umrechnung mit Bestätigung nachtragen); der Bestand läuft weiter`)
+  log(`✓ ${offen.length} Netflix-Liste(n) ab Staffel > 1 ohne Umrechnung, davon ${neu.length} neu${neu.length ? `: ${neu.join(', ')}` : ''}.`)
 }
 
 /* Zwei Meldungen vom selben Tag, die für dieselbe Folge Ja und Nein sagen: `verschmelze` lässt das Nein gelten. Nur ein Hinweis. */

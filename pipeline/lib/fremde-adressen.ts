@@ -1,7 +1,9 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ladeYaml } from './lauf-speicher.ts'
 import { schluesselAdresse } from './zuordnung.ts'
+import { gtiDerAdresse } from './amazon-gti.ts'
+import type { GtiBelegt } from './prime-gleiche-gti.ts'
 import { leseZugeordnet } from './prime-meldung-riegel.ts'
 import { leseFilme } from './pruef-filme.ts'
 
@@ -30,6 +32,12 @@ export function streamAdressen(wurzel: string): Map<string, string[]> {
   return adressen
 }
 
+/** Die Tabelle Seite → gti; ohne Datei zählt nur die Adresse selbst. */
+function belegteGti(wurzel: string): GtiBelegt {
+  const pfad = resolve(wurzel, 'data/amazon-gti-belegt.json')
+  return existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as GtiBelegt) : {}
+}
+
 /**
  * **Adressen, die ein Eintrag außerhalb von `titles.json` führt** (18.10.2026): Streams der Cartoons, der westlichen Filme (27.12.2026) und der Titel ohne
  * Synchro, Prime-Zuordnungen und Handbelege fremder Kennungen. Eine Meldung dort gehört diesem Eintrag und darf über ihren
@@ -39,6 +47,8 @@ export function streamAdressen(wurzel: string): Map<string, string[]> {
  * Titel über den gemeldeten Namen und die Folgenzahl, nicht über die Adresse (Heidi-Seite bei Disney+ → 2225; gemessen
  * 29.10.2026: vier Netflix-Cartoonseiten an Hero Mask, Swordgai ×2, Pokémon, eine Serienseite an einem Film). Ein falscher Handbeleg stützt die Sperre so gegen sich selbst:
  * `check-handbeleg-fremde-adresse-bestand.ts` meldet jeden Beleg an einer fremden Adresse (Ausnahmen: `SAMMELSEITEN`).
+ * Eine Prime-Seite ist auch fremd, wenn ihre belegte gti nur an fremden Streams hängt (28.12.2026): Die Meldung zu einem Film kommt unter der
+ * Seite an, auf die Amazon weiterleitet, und ein Film namens „Opal“ oder „Märchen“ fiele sonst einem gleichnamigen Anime zu.
  */
 export function fremdeAdressen(wurzel: string, bestand: Set<number>): (url: string) => boolean {
   const fremd = new Set<string>()
@@ -46,14 +56,27 @@ export function fremdeAdressen(wurzel: string, bestand: Set<number>): (url: stri
   const dazu = (url: string | undefined) => {
     if (url) fremd.add(ohneSprache(url))
   }
-  for (const schluessel of streamAdressen(wurzel).keys()) fremd.add(schluessel)
+  const belegt = belegteGti(wurzel)
+  const fremdeGti = new Set<string>()
+  for (const schluessel of streamAdressen(wurzel).keys()) {
+    fremd.add(schluessel)
+    const gti = gtiDerAdresse(schluessel, belegt)
+    if (gti) fremdeGti.add(gti)
+  }
   // Meldungen liest leseZugeordnet aus ROOT; der Aufrufer übergibt ROOT (Probe: check-urteil-fremde-adresse über AK_ROOT).
   for (const [url, z] of Object.entries(leseZugeordnet<{ titleId: number }>()))
     if (z.titleId && !bestand.has(z.titleId)) dazu(url)
   const belege = ladeYaml(readFileSync(resolve(wurzel, 'data/dub-confirmed.yaml'), 'utf8')) as { anilistId?: number; url?: string }[]
   for (const b of belege ?? []) {
-    if (b.anilistId && bestand.has(b.anilistId)) belegtEigen.add(ohneSprache(b.url ?? ''))
-    else if (b.anilistId) dazu(b.url)
+    if (b.anilistId && bestand.has(b.anilistId)) {
+      belegtEigen.add(ohneSprache(b.url ?? ''))
+      const gti = gtiDerAdresse(b.url ?? '', belegt)
+      if (gti) fremdeGti.delete(gti)
+    } else if (b.anilistId) dazu(b.url)
   }
-  return (url) => fremd.has(ohneSprache(url)) && !belegtEigen.has(ohneSprache(url))
+  const fremdUeberGti = (url: string): boolean => {
+    const gti = gtiDerAdresse(url, belegt)
+    return gti !== undefined && fremdeGti.has(gti)
+  }
+  return (url) => (fremd.has(ohneSprache(url)) || fremdUeberGti(url)) && !belegtEigen.has(ohneSprache(url))
 }

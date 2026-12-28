@@ -8,6 +8,7 @@ import { restTitel } from './rohfolgen-cartoons.ts'
 import { titelSchluessel, type Rohfolge, type TmdbEintrag } from './rohfolgen-zeile.ts'
 import { folgenKern, type AsFolgeRoh } from '../../shared/folgen-zuordnung.ts'
 import type { Offen } from './rohfolgen-abschluss.ts'
+import { KEIN_GTI_URTEIL, type GtiUrteil } from './prime-gti-titel.ts'
 import type { Title } from '../../shared/types.ts'
 
 /** Welcher Titel führt welche Folgentitel (Kerne), einmal je Lauf gebaut. */
@@ -22,12 +23,14 @@ export interface TitelKontext {
   titles: Title[]
   suchZuTitel: Map<string, Set<number>>
   karten: FolgenKarten
+  /** Der Titel über die belegte gti der Adresse (`prime-gti-titel.ts`); fehlt sie, bleibt die Stufe aus. */
+  gtiUrteil?: (liste: Rohfolge[]) => GtiUrteil
 }
 
 /** Ergebnis der Titelwahl einer Adresse. */
 export interface TitelWahl {
   treffer: Title[]
-  /** Kam der Treffer aus dem Bestand selbst — Kennung oder hinterlegte Adresse? */
+  /** Kam der Treffer aus dem Bestand selbst — Kennung, hinterlegte Adresse oder dieselbe Ausgabe (gti)? */
   ausBestand: boolean
   /**
    * Hat der **Name** genau getroffen (nicht nur als Anfang)? Entscheidet
@@ -36,6 +39,8 @@ export interface TitelWahl {
   nameGenau: boolean
   /** Der Titel wurde allein über seine Folgentitel gefunden. */
   ueberFolgentitel: boolean
+  /** Warum die gti der Adresse keinen Titel ergab, obwohl sie einen trifft. */
+  gtiGrund?: string
 }
 
 /*
@@ -119,7 +124,7 @@ export function baueFolgenKarten(
 }
 
 /**
- * Der Titel einer Adresse: Kennung, Bestand, Suchadresse, Name, zuletzt die Folgentitel. Zwei oder null Treffer
+ * Der Titel einer Adresse: Kennung, Bestand, gleiche Ausgabe (gti), Suchadresse, Name, zuletzt die Folgentitel. Zwei oder null Treffer
  * heißen: nicht entschieden — der Aufrufer legt die Adresse dann offen ab (`offenOhneTitel`).
  */
 export function waehleTitel(liste: Rohfolge[], ctx: TitelKontext): TitelWahl {
@@ -142,6 +147,9 @@ export function waehleTitel(liste: Rohfolge[], ctx: TitelKontext): TitelWahl {
     ? titles.filter((t) => t.id === echteId)
     : titles.filter((t) => (t.streams ?? []).some((s) => s.url === url || s.seite === url)) ||
       []
+  /* Dieselbe Ausgabe unter anderer Adresse; eine gemeldete Kennung hat Vorrang, auch wenn ihr Titel fehlt. */
+  const gti = (treffer.length || gemeldeteId !== null ? undefined : ctx.gtiUrteil?.(liste)) ?? KEIN_GTI_URTEIL
+  if (gti.art === 'titel') treffer.push(...titles.filter((t) => t.id === gti.id))
   const ausBestand = treffer.length === 1
   /*
     **Eine Suchadresse trägt ihre Herkunft im Suchbegriff — sie stammt von uns.**
@@ -184,15 +192,15 @@ export function waehleTitel(liste: Rohfolge[], ctx: TitelKontext): TitelWahl {
       ueberFolgentitel = true
     }
   }
-  return { treffer, ausBestand, nameGenau, ueberFolgentitel }
+  return { treffer, ausBestand, nameGenau, ueberFolgentitel, ...(gti.art === 'offen' ? { gtiGrund: gti.grund } : {}) }
 }
 
 /** Die Adresse bleibt offen: kein oder mehr als ein Titel. `mitKennung` sagt, ob die Meldung eine Kennung brachte. */
-export function offenOhneTitel(liste: Rohfolge[], treffer: Title[]): Offen {
+export function offenOhneTitel(liste: Rohfolge[], treffer: Title[], gtiGrund?: string): Offen {
   return {
     url: liste[0]!.url,
     titel: restTitel(liste),
-    grund: treffer.length ? `${treffer.length} Titel teilen diese Adresse` : 'kein Titel zu dieser Adresse',
+    grund: treffer.length ? `${treffer.length} Titel teilen diese Adresse` : (gtiGrund ?? 'kein Titel zu dieser Adresse'),
     folgen: liste.length,
     /*
       **Ob die Meldung überhaupt eine Kennung mitbrachte.**

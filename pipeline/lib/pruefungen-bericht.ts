@@ -8,7 +8,7 @@ import { appendFileSync } from 'node:fs'
 import { type ListenTitel, type Pruefung } from './pruefungen-hilfen.ts'
 import type { Besitz } from './beleg-fremd-zugeordnet.ts'
 
-export function berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute }: {
+export function berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeordnet, selbstZugeordnet, ueberFolgentitel, ausSuchadresseZugeordnet, ueberGti, nachStaffelZugeordnet, nachFolgentitelZugeordnet, offenGeblieben, ausgelassenKanal, unbekanntZaehler, folgenUngeprueft, auffaellig, TROCKEN, reiheVon, liste, heute }: {
   pruefungen: Pruefung[]
   uebernommen: number
   besitz: Besitz
@@ -16,6 +16,7 @@ export function berichteLauf({ pruefungen, uebernommen, besitz, ausMeldungZugeor
   selbstZugeordnet: number
   ueberFolgentitel: number
   ausSuchadresseZugeordnet: number
+  ueberGti: number
   nachStaffelZugeordnet: number
   nachFolgentitelZugeordnet: number
   offenGeblieben: string[]
@@ -33,6 +34,7 @@ log(
     (ausMeldungZugeordnet ? `, ${ausMeldungZugeordnet} von der Meldung selbst benannt` : '') +
     (selbstZugeordnet ? `, ${selbstZugeordnet} über den Namen zugeordnet` : '') +
     (ueberFolgentitel ? `, ${ueberFolgentitel} Folge(n) über den Folgentitel` : '') +
+    (ueberGti ? `, ${ueberGti} über die gti der Seite` : '') +
     (ausSuchadresseZugeordnet
       ? `, ${ausSuchadresseZugeordnet} über den Titel in der Suchadresse`
       : '') +

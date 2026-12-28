@@ -441,6 +441,19 @@ function pruefeFremdeAdressen(): void {
   pruefe('fremd: Handbeleg einer eigenen Kennung allein macht nichts fremd', !fremd('https://eigen.test/serie/nur-eigen'))
   pruefe('fremd: Handbeleg ohne Kennung macht nichts fremd', !fremd('https://ohne-kennung.test/x'))
   pruefe('fremd: unbekannte Adresse ist nicht fremd', !fremd('https://unbekannt.test/y'))
+  /* Belegte gti (28.12.2026): die Seite, auf die Amazon den Auftrag eines Films weiterleitet. */
+  const gti = (n: number): string => `amzn1.dv.gti.00000000-0000-4000-8000-00000000000${n}`
+  const seite = (kennung: string): string => `https://www.amazon.de/dp/${kennung}`
+  schreibe(oeffentlich('ohne-synchro.json'), JSON.stringify([{ id: -6, streams: [1, 2].map((n) => ({ url: `https://watch.amazon.de/detail?gti=${gti(n)}` })) }]))
+  schreibe(datei('amazon-gti-belegt.json'), JSON.stringify({ 'amazon:0filmseite': gti(1), 'amazon:0beideseite': gti(2), 'amazon:0eigenseite': gti(2), 'amazon:0freieseite': gti(3) }))
+  schreibe(datei('dub-confirmed.yaml'), `- anilistId: 10\n  url: ${seite('0EIGENSEITE')}\n`)
+  const ueberGti = fremdeAdressen(wurzel, new Set([10]))
+  pruefe('fremd: Seite mit der gti eines fremden Streams', ueberGti(seite('0FILMSEITE')))
+  pruefe('fremd: dieselbe gti an einem eigenen Handbeleg hebt die Sperre auf', !ueberGti(seite('0BEIDESEITE')))
+  pruefe('fremd: gti ohne fremden Stream und Seite ohne gti sperren nicht', !ueberGti(seite('0FREIESEITE')) && !ueberGti(seite('0UNBEKANNT')))
+  schreibe(datei('dub-confirmed.yaml'), `- anilistId: 10\n  url: ${seite('0FILMSEITE')}\n`)
+  pruefe('fremd: ein eigener Handbeleg genau dieser Seite geht vor', !fremdeAdressen(wurzel, new Set([10]))(seite('0FILMSEITE')))
+  schreibe(datei('dub-confirmed.yaml'), '- anilistId: 77\n  url: https://hidive.test/serie/fremd\n- anilistId: 10\n  url: https://www.disneyplus.com/browse/entity-AAA\n')
   const andere = fremdeAdressen(wurzel, new Set([77]))
   pruefe('fremd: anderer Bestand, andere Antwort (Prime B0BBB jetzt fremd, hidive eigen)', andere('https://www.amazon.de/dp/B0BBB') && !andere('https://hidive.test/serie/fremd'))
   pruefe('fremd: bei anderem Bestand ist die Disney-Adresse fremd (Beleg gehört Kennung 10)', andere('https://www.disneyplus.com/browse/entity-AAA'))

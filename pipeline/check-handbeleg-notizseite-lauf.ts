@@ -22,7 +22,7 @@ const weg = (asin: string) => ({ platform: 'primevideo', url: `https://www.amazo
 const block = (id: number, asin: string) =>
   `- anilistId: ${id}\n  title: "T${id}"\n  platform: primevideo\n  url: https://www.amazon.de/gp/video/detail/${asin}\n  dub: true\n`
 
-function lauf(titel: object[], yamlText: string, altfaelle: string[] = [], meta?: object): { status: number | null; aus: string } {
+function lauf(titel: object[], yamlText: string, altfaelle: string[] = [], meta?: object, gti: object = {}): { status: number | null; aus: string } {
   const wurzel = mkdtempSync(join(tmpdir(), 'notizseite-'))
   try {
     mkdirSync(join(wurzel, 'public/data'), { recursive: true })
@@ -30,6 +30,7 @@ function lauf(titel: object[], yamlText: string, altfaelle: string[] = [], meta?
     writeFileSync(join(wurzel, 'public/data/titles.json'), JSON.stringify(titel))
     if (meta) writeFileSync(join(wurzel, 'public/data/meta.json'), JSON.stringify(meta))
     writeFileSync(join(wurzel, 'data/prime-zugeordnet.json'), '{}')
+    writeFileSync(join(wurzel, 'data/amazon-gti-belegt.json'), JSON.stringify(gti))
     writeFileSync(join(wurzel, 'data/dub-confirmed.yaml'), yamlText)
     const r = spawnSync(process.execPath, [tsx, skript], { cwd: wurzel, encoding: 'utf8', timeout: 60000, windowsHide: true, env: { ...process.env, AK_NOTIZSEITE_ALTFAELLE: JSON.stringify(altfaelle) } })
     return { status: r.status, aus: `${r.stdout}${r.stderr}` }
@@ -43,6 +44,10 @@ pruefe('Fixture-Altfall in der Ratsche: Exit 0 und Zähler', altfall.status === 
 
 const neu = lauf([{ id: 900011, streams: [weg('B0NEU00001')] }], block(900010, 'B0NEU00001'))
 pruefe('Neuer Treffer: Exit 1 mit Schlüssel im Text', neu.status === 1 && neu.aus.includes('900010@B0NEU00001'), neu)
+
+const gleicheGti = { 'amazon:b0neu00001': 'amzn1.dv.gti.a', 'amazon:b0neu00002': 'amzn1.dv.gti.a' }
+const zweiteSeite = lauf([{ id: 900011, streams: [weg('B0NEU00001')] }, { id: 900010, streams: [weg('B0NEU00002')] }], block(900010, 'B0NEU00001'), [], undefined, gleicheGti)
+pruefe('Zweite Seite derselben Ausgabe (gleiche gti): Exit 0, kein Treffer', zweiteSeite.status === 0 && /0 Treffer/.test(zweiteSeite.aus), zweiteSeite)
 
 const sauber = lauf([{ id: 900011, streams: [weg('B0NEU00001')] }], block(900011, 'B0NEU00001'), ['900099@B0ALT00001'])
 pruefe('Eigene Seite: Exit 0, kein Treffer, Altfall-Warnung', sauber.status === 0 && /0 Treffer/.test(sauber.aus) && sauber.aus.includes('⚠ WARNUNG'), sauber)

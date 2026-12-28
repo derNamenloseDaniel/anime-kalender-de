@@ -14,6 +14,7 @@
 import { folgenZuTitel, unsereFolgen, type CartoonFolge, type UnsereFolge } from './episodentitel-block.ts'
 import { adressKern } from '../../shared/adresse-kern.ts'
 import { hatDeutschenTon } from '../../shared/sprachen-ton.ts'
+import { KEIN_GTI_URTEIL, type GtiUrteil } from './prime-gti-titel.ts'
 import type { Title } from '../../shared/types.ts'
 
 /** Die Felder einer Rohfolge, die dieser Weg liest. */
@@ -166,7 +167,8 @@ export function ordneCartoonAdresse(liste: CartoonRohfolge[], ziel: ZielTitel, f
 
 /**
  * Löst die Gruppen heraus, die zu genau einem Cartoon gehören. Gehört Adresse oder gemeldete Kennung einem Anime
- * (`animeGehoert`), entscheidet der Anime-Weg wie bisher.
+ * (`animeGehoert`), entscheidet der Anime-Weg wie bisher. Kennt kein Verweis und kein Handbeleg die Adresse, entscheidet die belegte gti
+ * (`gtiUrteil`, `prime-gti-titel.ts`), sofern die Ausgabe einem westlichen Titel gehört; Anime prüft sie in `waehleTitel`.
  */
 export function ordneCartoonsZu<T extends CartoonRohfolge>(
   jeUrl: Map<string, T[]>,
@@ -174,6 +176,7 @@ export function ordneCartoonsZu<T extends CartoonRohfolge>(
   belege: HandbelegAdressen,
   folgenDatei: CartoonFolgenDatei,
   animeGehoert: (url: string, gemeldeteId: number | null) => boolean,
+  gtiUrteil: (liste: T[]) => GtiUrteil = () => KEIN_GTI_URTEIL,
 ): CartoonLauf<T> {
   const lauf: CartoonLauf<T> = {
     zugeordnet: {},
@@ -184,12 +187,19 @@ export function ordneCartoonsZu<T extends CartoonRohfolge>(
   for (const [schluessel, liste] of jeUrl) {
     const url = liste[0]!.url
     const gemeldeteId = liste.find((f) => Number.isFinite(f.titel_id))?.titel_id ?? null
-    const treffer = animeGehoert(url, gemeldeteId) ? [] : zielTitelZurAdresse(url, gemeldeteId, cartoons, belege)
+    const anime = animeGehoert(url, gemeldeteId)
+    const direkt = anime ? [] : zielTitelZurAdresse(url, gemeldeteId, cartoons, belege)
+    const gti = anime || direkt.length || gemeldeteId !== null ? KEIN_GTI_URTEIL : gtiUrteil(liste)
+    const treffer = gti.art === 'titel' ? cartoons.filter((c) => c.id === gti.id).map(alsZiel) : direkt
+    const kopf = { url, mitKennung: gemeldeteId !== null, folgen: liste.length }
+    if (gti.art === 'offen' && gti.ids.some((id) => id < 0)) {
+      lauf.offen.push({ ...kopf, titel: restTitel(liste), grund: gti.grund })
+      continue
+    }
     if (!treffer.length) {
       lauf.uebrig.set(schluessel, liste)
       continue
     }
-    const kopf = { url, mitKennung: gemeldeteId !== null, folgen: liste.length }
     if (treffer.length > 1) {
       const grund = `${treffer.length} Titel teilen diese Adresse`
       lauf.offen.push({ ...kopf, titel: restTitel(liste), grund })

@@ -27,6 +27,7 @@ export interface TitelStartDaten {
 export interface TitelStartBestand {
   kern: Title[]
   titles: Title[]
+  /** Westliche Serien und Filme (`cartoons.json`, `animationsfilme.json`). */
   cartoons: Title[]
   reihen: Franchises
   releases: Release[]

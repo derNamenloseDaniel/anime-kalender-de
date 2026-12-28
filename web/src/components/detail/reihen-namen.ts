@@ -1,3 +1,4 @@
+import { istFilmKennung } from '@shared/film-kennung.ts'
 import type { FranchiseMember, Title } from '@shared/types.ts'
 import {
   anzeigeName,
@@ -37,10 +38,11 @@ export function reihenNameVon(title: Title | undefined, reihe: FranchiseMember[]
 /**
  * Der Name im Kopf des Panels: der Reihenname — außer der Titel ist ein eigenes Werk der Reihe (Spin-off, Nachfolgeserie), dann sein
  * eigener Name („Pokémon Horizonte“ statt „Pokémon“ mit Unterzeile „Horizonte“, Daniel 20.11.2026). Die Reihenliste behält den Reihennamen.
+ * Ein westlicher Film heißt ebenfalls wie er selbst: Der Reihenname wäre der Titel des ersten Films („Spider-Man: A New Universe“ über Teil 3).
  */
 export function kopfNameVon(title: Title | undefined, reihe: FranchiseMember[], reihenName: string): string {
   if (!title) return reihenName
-  return title.eigenesWerk || reihe.some((m) => m.id === title.id && m.eigenesWerk) ? anzeigeName(title) : reihenName
+  return istFilmKennung(title.id) || title.eigenesWerk || reihe.some((m) => m.id === title.id && m.eigenesWerk) ? anzeigeName(title) : reihenName
 }
 
 /**

@@ -34,7 +34,7 @@ export function auslieferungsInvarianten(releases: Release[]): string[] {
   const auslieferung = {
     titles: lies<Title[]>('titles.json', []),
     ohneSynchro: lies<Title[]>('ohne-synchro.json', []),
-    cartoons: lies<Title[]>('cartoons.json', []),
+    cartoons: liesWestliche(),
     franchises: lies<Record<string, { id: number; name: string }[]>>('franchises.json', {}),
   }
   /* `nichtImBestand` ist ein bewusst nicht geführter Titel (Amazon-Kanal-Angabe ohne Beleg): kein Handbeleg für den Bestand. */

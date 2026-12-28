@@ -1,3 +1,5 @@
+import { istFilmKennung } from '../../shared/film-kennung.ts'
+
 /** Ein Eintrag der Reihen (`franchises.json`: `cover`) oder der Datenbank (`titles.json`, `ohne-synchro.json`: `coverImage`). */
 type Eintrag = { id: number; cover?: string; coverImage?: string }
 
@@ -8,10 +10,10 @@ export type CoverLuecken = {
   veraltet: number[]
 }
 
-/** Kennungen mit mindestens einem Reihen- oder Datenbank-Eintrag ohne Cover. Streng je Eintrag: Hat nur die Datenbank das Bild, bleibt die Reihen-Kachel leer. */
+/** Kennungen mit mindestens einem Reihen- oder Datenbank-Eintrag ohne Cover. Streng je Eintrag: Hat nur die Datenbank das Bild, bleibt die Reihen-Kachel leer. Westliche Filme zählen nicht: Ihr Bild kommt nur mit dem TMDB-Abruf, die Liste führt Titel, für die jemand eine Quelle sucht. */
 export function ohneCover(reihen: Record<string, Eintrag[]>, datenbank: Eintrag[]): Set<number> {
   const ohne = new Set<number>()
-  for (const e of [...Object.values(reihen).flat(), ...datenbank]) if (!e.cover && !e.coverImage) ohne.add(e.id)
+  for (const e of [...Object.values(reihen).flat(), ...datenbank]) if (!e.cover && !e.coverImage && !istFilmKennung(e.id)) ohne.add(e.id)
   return ohne
 }
 

@@ -23,6 +23,7 @@
  *
  * Liegt in einer eigenen Datei, weil `baueNews` die Längengrenze reißt.
  */
+import { buendelKennung } from '../../shared/film-kennung.ts'
 import { addDays } from '../../shared/time.ts'
 import { traegtFestgehaltenesWeiterer } from './news-einfrieren.ts'
 import { verschobeneDiscs } from './news-verschoben.ts'
@@ -106,7 +107,7 @@ function seedAusVorherige(
         titelId,
         name: e.titel,
         cover: e.cover,
-        wurzel: nachId.get(titelId)?.franchiseId ?? titelId,
+        wurzel: buendelKennung(nachId.get(titelId) ?? { id: titelId }),
         platform: m.platform,
         quelle: m.quelle,
         geschaetzt: m.geschaetzt,
@@ -232,7 +233,7 @@ function verlaufsKette({
   const raus: DatiertNews[] = []
   const geltend = new Set([...jetztProRelease.values()].flat().map((n) => terminAussage(n.titel.id, n.platform, n.art, n.datum)))
   geltend.delete('')
-  const imArtikel = new Map([...jetztProRelease.values()].flat().map((n) => [artikelAussage(n.titel.franchiseId ?? n.titel.id, n), n]))
+  const imArtikel = new Map([...jetztProRelease.values()].flat().map((n) => [artikelAussage(buendelKennung(n.titel), n), n]))
   imArtikel.delete('')
   for (const [release, kette] of Object.entries(vergangen)) {
     const aktuell = jetztProRelease.get(release) ?? []

@@ -157,6 +157,9 @@ console.log('\nNur die eigene Kachel')
   pruefe('ein Stern zeichnet nur seine Kachel neu', [...gefragt].join() === '900008', [...gefragt].slice(0, 5))
   pruefe('… und sie zeigt ihn', stern().some((k) => k.getAttribute('aria-pressed') === 'true') && !karten()[8]!.finde((k) => k.getAttribute('aria-pressed') === 'true').length)
   gefragt.clear()
+  await tippe(knopf(karten()[9]!, 'Titel ausblenden'))
+  pruefe('ebenso das Ausblenden: nur diese Kachel wird zum Platzhalter', [...gefragt].join() === '900010' && karten()[9]!.getAttribute('class')!.includes('border-dashed') && !karten()[10]!.getAttribute('class')!.includes('border-dashed'), [...gefragt].slice(0, 5))
+  gefragt.clear()
   await act(async () => stelle({ ziel: 'neu' }))
   pruefe('zeichnet die Seite aus anderem Grund neu, bleiben alle stehen', gefragt.size === 0, gefragt.size)
   await tippe(karten()[3]!.finde((k) => k.localName === 'button')[0]!)
@@ -188,7 +191,10 @@ console.log('\nWann eine Kachel gleich ist')
   const mit = (b: object) => gleicheKarte(a, { ...a, ...b })
   pruefe('gleicher Inhalt in neuen Listen und Objekten', mit({ members: [main], demnaechst: { bereich: 'woche' }, ausgeschlossen: { ...EMPTY_FILTERS.excluded } }))
   pruefe('fremde Favoriten und Ausgeblendete zählen nicht', mit({ favorites: new Set([900002]), hidden: new Set([900002]) }))
+  const beide = { favorites: new Set([900001]), hidden: new Set([900001]) }
+  pruefe('auch eine gemerkte und eine ausgeblendete Kachel bleiben stehen', gleicheKarte({ ...a, ...beide }, { ...a, favorites: new Set([900001, 5]), hidden: new Set([900001, 6]) }))
   const anders: Record<string, object> = {
+    'tiefer als zwei Ebenen wird nicht verglichen': { data: { ...data, meta: { ...data.meta } } },
     Stern: { favorites: new Set([900001]) },
     ausgeblendet: { hidden: new Set([900001]) },
     Tag: { today: '2026-12-29' },

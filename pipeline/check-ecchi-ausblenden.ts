@@ -89,7 +89,7 @@ const { EMPTY_FILTERS } = await import('../web/src/lib/filters.ts')
 const { nachZahlGeordnet, genreAnzeige } = await import('../web/src/lib/filter-liste.ts')
 const { ohneEcchiEinstiege } = await import('../web/src/lib/empfehlung-daten.ts')
 const { EcchiZeile } = await import('../web/src/components/Einstellungen.tsx')
-const { EcchiHinweis } = await import('../web/src/components/EcchiHinweis.tsx')
+const { EcchiHinweis, useVersteckteEcchi } = await import('../web/src/components/EcchiHinweis.tsx')
 const { FilterSuchHinweis } = await import('../web/src/components/filter/such-hinweis.tsx')
 const { bereichsSuche } = await import('../web/src/lib/filter-suche.ts')
 const { translate } = await import('../web/src/lib/i18n.tsx')
@@ -166,13 +166,18 @@ pruefe('Hinweis: Suche trifft einen versteckten Titel → 1', zaehle('seduction'
 pruefe('Hinweis: ohne Suchbegriff → 0', zaehle('') === 0 && zaehle('   ') === 0)
 pruefe('Hinweis: Suche ohne Ecchi-Treffer → 0', zaehle('chronicle') === 0)
 pruefe('Hinweis: versteckter Titel ohne Synchro zählt erst mit dem Schalter', zaehle('salzmond') === 0 && zaehle('salzmond', true) === 1)
-const ohneSuche = h(EcchiHinweis, { data, filters: suche(''), favorites: new Set<number>(), ohneSynchro: false, titles: alle })
-pruefe('Hinweis: ohne Treffer steht nichts da', renderToStaticMarkup(ohneSuche) === '')
-const mitSuche = renderToStaticMarkup(h(EcchiHinweis, { data, filters: suche('seduction'), favorites: new Set<number>(), ohneSynchro: false, titles: alle }))
-pruefe('Hinweis: Satz mit Zahl und Sprung zu den Einstellungen', mitSuche.includes('Ein Ecchi-Titel ausgeblendet') && mitSuche.includes('>Einstellungen<'), mitSuche)
-const mehr = renderToStaticMarkup(h(EcchiHinweis, { data, filters: suche('seduction'), favorites: new Set<number>(), ohneSynchro: true, titles: alle }))
-pruefe('Hinweis: Mehrzahl mit Zahl', mehr.includes('2 Ecchi-Titel ausgeblendet'), mehr)
-const knopf = finde(baumVon(() => EcchiHinweis({ data, filters: suche('seduction'), favorites: new Set<number>(), ohneSynchro: false, titles: alle })), (e) => e.type === 'button')
+const zahlDesHakens = (s: string, ohne: boolean) => {
+    let zahl = -1
+    renderToStaticMarkup(h(() => ((zahl = useVersteckteEcchi({ data, filters: suche(s), favorites: new Set<number>(), ohneSynchro: ohne, titles: alle })), null)))
+    return zahl
+}
+pruefe('Haken: zählt wie die Rechnung, mit Suche und Schalter', [zahlDesHakens('', false), zahlDesHakens('seduction', false), zahlDesHakens('seduction', true)].join() === '0,1,2', zahlDesHakens('seduction', false))
+pruefe('Hinweis: ohne Treffer steht nichts da', renderToStaticMarkup(h(EcchiHinweis, { anzahl: 0 })) === '')
+const mitSuche = renderToStaticMarkup(h(EcchiHinweis, { anzahl: 1 }))
+pruefe('Hinweis: Satz und Sprung zu den Einstellungen', mitSuche.includes('Ein ausgeblendeter Ecchi-Titel passt') && mitSuche.includes('>In den Einstellungen zeigen<'), mitSuche)
+const mehr = renderToStaticMarkup(h(EcchiHinweis, { anzahl: 2 }))
+pruefe('Hinweis: Mehrzahl mit Zahl', mehr.includes('2 ausgeblendete Ecchi-Titel passen'), mehr)
+const knopf = finde(baumVon(() => EcchiHinweis({ anzahl: 1 })), (e) => e.type === 'button')
 const klickeHinweis = knopf?.props.onClick as (() => void) | undefined
 klickeHinweis?.()
 pruefe('Hinweis: der Knopf löst das Öffnen der Einstellungen aus', ereignisse.join() === 'ak-einstellungen', ereignisse)
@@ -295,8 +300,20 @@ const datenbankProps = (suche: string) => ({
   onHinweisLoesen: nichts,
 })
 const datenbank = (suche: string) => renderToStaticMarkup(h(DatabaseView, datenbankProps(suche) as never))
-pruefe('Datenbank: der Ecchi-Hinweis steht in der Ansicht', datenbank('seduction').includes('Ecchi-Titel ausgeblendet'))
-pruefe('Datenbank: ohne Suche kein Ecchi-Hinweis', !datenbank('').includes('Ecchi-Titel ausgeblendet'))
+/* „Redo of Healer“ (28.12.2026): null Treffer, weil der Titel ausgeblendet ist; die Seite riet zu anderer Schreibweise. */
+const leereSuche = (titles: unknown[], mehr: object = {}) => renderToStaticMarkup(h(DatabaseView, { ...datenbankProps('seduction'), titles, ...mehr } as never))
+const RAT = 'Vielleicht hilft eine andere Schreibweise'
+const nurVersteckt = leereSuche([])
+const wieOft = (html: string) => html.split('data-ecchi-hinweis').length - 1
+pruefe('Leere Suche mit verstecktem Treffer: der Hinweis steht einmal, kein Rat zur Schreibweise', wieOft(nurVersteckt) === 1 && nurVersteckt.includes('Ein ausgeblendeter Ecchi-Titel passt') && !nurVersteckt.includes(RAT), nurVersteckt)
+pruefe('… ohne den Titel zu nennen und ohne Knopf für den Bestand ohne Synchro', !nurVersteckt.includes('Frostwind') && !nurVersteckt.includes('Auch Anime ohne deutsche Synchro zeigen'))
+const garNichts = renderToStaticMarkup(h(DatabaseView, { ...datenbankProps('gibtesnicht'), titles: [] } as never))
+pruefe('Leere Suche ohne versteckten Treffer: der Rat bleibt, kein Hinweis', garNichts.includes(RAT) && garNichts.includes('Auch Anime ohne deutsche Synchro zeigen') && wieOft(garNichts) === 0)
+const mitTreffer = leereSuche(alle)
+pruefe('Treffer und versteckter Treffer: der Hinweis steht einmal über der Liste', wieOft(mitTreffer) === 1 && !mitTreffer.includes(RAT))
+const laedt = leereSuche([], { ohneSynchroLaedt: true })
+pruefe('Während die große Liste lädt: Hinweis ja, leerer Kasten nein', wieOft(laedt) === 1 && !laedt.includes(RAT) && !laedt.includes('rounded-2xl border border-dashed'))
+pruefe('Datenbank: ohne Suche kein Ecchi-Hinweis', wieOft(datenbank('')) === 0)
 
 // A6: gemerkter Genre-Filter „Ecchi“
 const ecchiAdresse = '#/datenbank?g=Ecchi,Comedy&xg=Ecchi'

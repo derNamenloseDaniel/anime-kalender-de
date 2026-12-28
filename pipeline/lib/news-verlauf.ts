@@ -272,15 +272,16 @@ function verlaufsKette({
       })
     }
   }
-  for (const [release, kette] of Object.entries(vergangen)) {
-    const rest = kette.filter((v) => v.am >= addDays(heute, -400))
-    if (rest.length) vergangen[release] = rest
-    else delete vergangen[release]
-  }
-  for (const [release, liste] of Object.entries(verlauf)) {
-    const rest = liste.filter((v) => v.am >= addDays(heute, -400))
-    if (rest.length) verlauf[release] = rest
-    else delete verlauf[release]
-  }
+  vergissAltes(vergangen, heute)
+  vergissAltes(verlauf, heute)
   return raus
+}
+
+/** Was älter als 400 Tage ist, fällt aus dem Gedächtnis. */
+function vergissAltes(gedaechtnis: Record<string, TerminVerlauf[]>, heute: string): void {
+  for (const [release, liste] of Object.entries(gedaechtnis)) {
+    const rest = liste.filter((v) => v.am >= addDays(heute, -400))
+    if (rest.length) gedaechtnis[release] = rest
+    else delete gedaechtnis[release]
+  }
 }

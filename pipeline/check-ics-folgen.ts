@@ -60,6 +60,14 @@ function releaseArt(): void {
     const b = beschreibung(ev(1, { sprache }))
     pruefe(`Sprache ${sprache}: Kurzform „Wöchentlich“, kein „Simuldub“`, b.includes('Release-Art: Wöchentlich\\n') && !b.includes('Simuldub'), b)
   }
+  /* Fernsehen ist kein Simuldub (28.12.2026, 82 Einträge im Abo); Wiederholung nur, wo der Bau sie belegt. */
+  const tv = { platform: 'tv', sender: 'ProSieben MAXX' } as const
+  for (const [tvPremiere, art] of [[false, 'TV-Wiederholung'], [true, 'TV-Ausstrahlung'], [undefined, 'TV-Ausstrahlung']] as const) {
+    const b = beschreibung(ev(1, { ...tv, tvPremiere }))
+    pruefe(`Fernsehen, tvPremiere ${tvPremiere}: „${art}“`, b.split('\\n').includes(`Release-Art: ${art}`) && !b.includes('Simuldub'), b)
+  }
+  const film = beschreibung(ev(0, { ...tv, releaseType: 'movie', episode: undefined }))
+  pruefe('Film im Fernsehen bleibt „Film“', film.split('\\n').includes('Release-Art: Film'), film)
 }
 
 fall()

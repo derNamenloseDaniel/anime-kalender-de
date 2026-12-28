@@ -1,10 +1,10 @@
 /**
  * Holt die TV-Guides von Anime2You (REST) und speichert sie roh im Programmbestand (`data/tv-programm.json`, Feld `guides`). Gelesen wird ein Guide
- * erst wieder, wenn Anime2You ihn ändert; dann ersetzt die neue Lesung die alte (Ausfälle und Korrekturen). Titel und Zählung ordnet erst der Bau zu
+ * erst wieder, wenn Anime2You ihn ändert (oder wir mehr daraus lesen, `LESART`); dann ersetzt die neue Lesung die alte (Ausfälle und Korrekturen). Titel und Zählung ordnet erst der Bau zu
  * (`tv-guide-sendungen.ts`): Ein Titel, den der Bestand später bekommt, zählt so ohne neuen Abruf.
  */
 import { addDays } from '../../shared/time.ts'
-import { guideEintraege, guideWoche, wochenMontag, type GuideEintrag } from './tv-guide-anime2you.ts'
+import { LESART, guideEintraege, guideWoche, wochenMontag, type GuideEintrag } from './tv-guide-anime2you.ts'
 import { log, warn } from './util.ts'
 
 const BASIS = 'https://www.anime2you.de/wp-json/wp/v2/posts'
@@ -19,6 +19,8 @@ export interface Guide {
   /** Änderungsstand bei Anime2You, der gelesen ist. */
   geaendert: string
   gelesenAm: string
+  /** Mit welcher Fassung des Lesers (`LESART`); fehlt bei Lesungen vor dem 28.12.2026. */
+  lesart?: number
   montag: string
   link: string
   sender: string[]
@@ -62,7 +64,7 @@ async function liesGuide(kopf: GuideKopf, u: GuideUmfeld): Promise<Guide> {
   if (!lesung.eintraege.length) throw new Error(`keine Sendung gelesen, Seite umgebaut? ${post.link}`)
   log(`TV-Guide KW ${woche.kw}/${woche.jahr}: ${lesung.eintraege.length} Sendungen gelesen (${lesung.sender.join(', ')})`)
   if (lesung.unklar.length) warn(`TV-Guide KW ${woche.kw}/${woche.jahr}: ${lesung.unklar.length} Zeilen nicht übernommen: ${lesung.unklar.join(' · ')}`)
-  return { geaendert: kopf.modified, gelesenAm: u.heute, montag: wochenMontag(woche.jahr, woche.kw), link: post.link, sender: lesung.sender, eintraege: lesung.eintraege }
+  return { geaendert: kopf.modified, gelesenAm: u.heute, lesart: LESART, montag: wochenMontag(woche.jahr, woche.kw), link: post.link, sender: lesung.sender, eintraege: lesung.eintraege }
 }
 
 /** Die Köpfe der jüngsten Guides; keiner in der Antwort heißt Suche oder Überschrift geändert, nicht „nichts Neues“. */
@@ -73,14 +75,15 @@ async function guideKoepfe(abruf: typeof fetch): Promise<GuideKopf[]> {
   return koepfe
 }
 
-/** Sucht die jüngsten Guides und liest die neuen und geänderten; ein Fehler lässt die gespeicherte Lesung stehen, und der nächste Lauf versucht es wieder. */
+/** Sucht die jüngsten Guides und liest die neuen, die geänderten und die mit einer älteren Lesart; ein Fehler lässt die gespeicherte Lesung stehen, und der nächste Lauf versucht es wieder. */
 export async function guidesLesen(alt: Guides, u: GuideUmfeld): Promise<GuideLauf> {
   const guides: Guides = Object.fromEntries(Object.entries(alt).filter(([, g]) => g.montag >= addDays(u.heute, -HALTEN_TAGE)))
   const fehler: string[] = []
   const pause = u.pause ?? (() => new Promise<void>((ok) => setTimeout(ok, PAUSE_MS)))
   try {
     for (const kopf of await guideKoepfe(u.abruf)) {
-      if (guides[kopf.id]?.geaendert === kopf.modified) continue
+      const da = guides[kopf.id]
+      if (da?.geaendert === kopf.modified && da.lesart === LESART) continue
       await pause()
       try {
         guides[kopf.id] = await liesGuide(kopf, u)

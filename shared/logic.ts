@@ -510,6 +510,7 @@ function folgenTermine(release: Release, s: Plan, base: TerminBasis, skips: Set<
       ...base,
       /* Lief eine TV-Sichtung zu verschiedenen Zeiten, trägt jede Folge ihre eigene. */
       ...(s.zeiten?.[episode] ? { time: s.zeiten[episode] } : {}),
+      ...(s.belegtBis?.danachOffen && episode > s.belegtBis.folge ? { sprache: 'offen' as const } : {}),
       id: `${release.slug}@${date}`,
       date,
       episode,
@@ -768,7 +769,7 @@ export function ergaenzteFolgen(
   const erschienen = releases
     .filter((r) => r.platform === plattform && r.releaseType === 'weekly' && !r.sprache)
     .flatMap((r) => expandEvents(r).map((e) => ({ e, versatz: staffelVersatz(r.schedule, titelFolgen) })))
-    .filter(({ e }) => typeof e.episode === 'number' && istErschienen(e, jetzt))
+    .filter(({ e }) => typeof e.episode === 'number' && !e.sprache && istErschienen(e, jetzt))
     .map(({ e, versatz }) => (e.episode as number) - versatz)
   return [...new Set(erschienen.filter((n) => !gedeckt.has(n)))].sort((a, b) => a - b)
 }

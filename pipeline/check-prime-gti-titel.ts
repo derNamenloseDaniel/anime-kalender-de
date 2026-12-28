@@ -93,6 +93,8 @@ gleich('gelesene Seite mit gleicher oder unbekannter gti', [finde({ url: detail(
 gleich('Serie: eine andere Staffelseite gehört trotzdem ihr', finde({ url: gtiAdresse(71), seite: 'B0SERIE0S3' }), SERIE)
 gleich('Name eines anderen Titels: offen', finde({ url: dp('B0STAFFEL1'), name: 'Probe 2' }), 'gleiche gti wie Titel 900101, aber der Name „Probe 2“ meint einen anderen Titel')
 gleich('Name in der Form der Prüfliste: jede Hälfte zählt', [finde({ url: dp('B0STAFFEL2'), name: 'Probe 2 (Sample 2)' }), finde({ url: dp('B0STAFFEL1'), name: 'Etwas (Probe 2)' })].map((x) => typeof x), ['number', 'string'])
+gleich('… eine passende Hälfte neben einer fremden genügt nicht', typeof finde({ url: dp('B0STAFFEL1'), name: 'Probe (Probe 2)' }), 'string')
+gleich('… eine Lesart ohne bekannten Namen hebt den Widerspruch nicht auf', typeof finde({ url: dp('B0STAFFEL1'), name: 'Etwas (Cour 2) (Probe 2)' }), 'string')
 gleich('Name, den mehrere Titel tragen, darunter dieser', finde({ url: dp('B0STAFFEL1'), name: 'Probe' }), 900101)
 gleich('Name mit Klammer im Titel gilt im Ganzen', titelUeberGti({ url: gtiAdresse(12), name: 'Probe 2 (2018)', deutsch: false }, baueGtiLage({ titel: [titel(900201, 'Probe 2 (2018)', gtiAdresse(12)), titel(900202, 'Probe 2')], belege: [], justwatch: {}, belegt, fuerRohfolgen: true })), { art: 'titel', id: 900201 })
 gleich('Klammer im deutschen Namen: die spätere Grenze zählt auch', titelUeberGti({ url: gtiAdresse(12), name: 'Neue Welt (Cour 2) (New World 2)', deutsch: false }, baueGtiLage({ titel: [titel(900203, 'Neue Welt (Cour 2)', gtiAdresse(12)), titel(900204, 'Neue Welt')], belege: [], justwatch: {}, belegt, fuerRohfolgen: true })), { art: 'titel', id: 900203 })

@@ -48,7 +48,7 @@ const FILM = { ja: 900301, nein: 900302, marke: 900303, kanal: 900304, streit: 9
 /** Eine Serie, deren Weg nach der ersten Meldung schon auf einer Staffelseite steht: Nur JustWatch kennt den Auftrag noch. */
 const SERIE = 900311
 /** Ein Anime, dessen Staffel Prime unter zwei Kennungen führt. */
-const ANIME = { id: 900321, weg: 'B0ANIMEWEG', zweite: 'B0ANIMEZWO', gti: 900321 }
+const ANIME = { id: 900321, weg: 'B0ANIMEWEG', zweite: 'B0ANIMEZWO', dritte: 'B0ANIMEDRI', gti: 900321 }
 /** Staffel 3 derselben Reihe: Die Zählung kennt sie nicht, die Meldung nennt den Auftrag von Staffel 1 und die zweite Seite von Staffel 3. */
 const STAFFEL = { id: 900323, weg: 'B0STAFF3WG', zweite: 'B0STAFF3ZW', gti: 900323 }
 /** Zwei Titel an derselben Ausgabe: Die gti entscheidet nicht. */
@@ -142,6 +142,7 @@ async function holePruefungen(): Promise<string> {
     meldung(auftrag(SERIE), 'B0SERIE0S1', SERIE, { titel: 'Probeserie (Sample)', befund: 'dub', folgen: 13 }),
     meldung(ZWEITE, ANIME.zweite, ANIME.gti, { titel: 'Amazons Animename', befund: 'dub', folgen: 12 }),
     meldung(detail(ANIME.weg), STAFFEL.zweite, STAFFEL.gti, { titel: 'Probeanime', befund: 'dub', folgen: 12, staffel: 3, titelId: ANIME.id }),
+    meldung(detail(ANIME.dritte), ANIME.dritte, ANIME.gti, { titel: 'Probeanime', befund: 'dub', folgen: 12, titelId: ANIME.id }),
     meldung(detail(GETEILT.neu), GETEILT.neu, GETEILT.gti, { titel: 'Amazons Name', befund: 'dub' }),
   ])
   return starte(['--import', mock('meldung-unbekannt-mock.mjs'), join(REPO, 'pipeline/fetch-pruefungen.ts')], { AK_MELDUNGEN: join(wurzel, 'meldungen.json') })
@@ -161,9 +162,9 @@ async function holeRohfolgen(): Promise<void> {
 }
 
 function pruefePruefungen(aus: string): void {
-  assert.match(aus, /9 Prüfungen abgeholt, 7 Einträge geschrieben, 1 von der Meldung selbst benannt, 6 über die gti der Seite, 1 über die Staffelnummer/, aus)
+  assert.match(aus, /10 Prüfungen abgeholt, 8 Einträge geschrieben, 2 von der Meldung selbst benannt, 6 über die gti der Seite, 1 über die Staffelnummer/, aus)
   const belege = [...text('data/dub-confirmed.yaml').matchAll(/- anilistId: (-?\d+)\n[^]*?url: (\S+)/g)].map((m) => [Number(m[1]), m[2]])
-  assert.deepEqual(belege, [...[FILM.ja, FILM.nein, FILM.marke, FILM.kanal].map((n) => [filmId(n), seite(n)]), [-SERIE, detail('B0SERIE0S1')], [ANIME.id, detail(ANIME.zweite)], [STAFFEL.id, detail(STAFFEL.zweite)]])
+  assert.deepEqual(belege, [...[FILM.ja, FILM.nein, FILM.marke, FILM.kanal].map((n) => [filmId(n), seite(n)]), [-SERIE, detail('B0SERIE0S1')], [ANIME.id, detail(ANIME.zweite)], [STAFFEL.id, detail(STAFFEL.zweite)], [ANIME.id, detail(ANIME.dritte)]])
   const liegen = text('daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md')
   assert.match(liegen, /Amazon-Name 900305 \[OV\] — gleiche gti wie Titel -100900305, aber Amazon nennt Deutsch, der Name „Amazon-Name 900305 \[OV\]“ sagt Originalton/)
   assert.match(liegen, new RegExp(`${GETEILT.neu} .*Nicht zugeordnet: 2 Titel teilen diese Ausgabe \\(gleiche gti\\): 900324, 900325`))
@@ -174,7 +175,7 @@ function pruefeRohfolgen(): void {
   assert.deepEqual(Object.values(zugeordnet).map((z) => z.titleId).sort((a, b) => a - b), [filmId(FILM.kanal), filmId(FILM.nein), filmId(FILM.ja), -SERIE, ANIME.id])
   assert.deepEqual(lies<{ url: string; grund: string }[]>('data/prime-unzugeordnet.json').map((o) => [o.url, o.grund.replace(/,.*/, '')]), [[seite(FILM.streit), `gleiche gti wie Titel ${filmId(FILM.streit)}`], [detail(GETEILT.neu), '2 Titel teilen diese Ausgabe (gleiche gti): 900324']])
   assert.deepEqual(lies<number[]>('data/cache/quittung-offen/rohfolgen-abhaken.json').sort(), [1, 2, 4, 5, 6], 'zugeordnete Zeilen werden abgehakt, die strittige nicht')
-  assert.equal(lies<number[]>('data/cache/quittung-offen/pruefungen-abhaken.json').length, 7, 'sieben Prüfungen werden abgehakt')
+  assert.equal(lies<number[]>('data/cache/quittung-offen/pruefungen-abhaken.json').length, 8, 'acht Prüfungen werden abgehakt')
 }
 
 function pruefeNachher(): void {

@@ -6,12 +6,17 @@
  * Verknüpft wird wie in `disc-termin.ts` über dieselbe Nummer (Box, Volume) und nur, wenn aniSearch für diese Nummer genau
  * einen Tag nennt — mehrere Tage (DVD und Blu-ray, Neuauflage) sind keine Aussage. Nicht übernommen werden der Platzhalter
  * 31.12. und ein Tag, der schon vorbei ist, während unser Tag noch bevorsteht (Black Butler: eine frühere Ausgabe).
+ *
+ * **Eine spätere Verschiebung schlägt den unveränderten aniSearch-Tag** (28.12.2026, Virgin Road Vol. 2: aniSearch nennt seit dem 25.11.
+ * „15.01.“, Anime2You verschob am 19.12. vom 17.12. auf den 08.01.; ein erneutes Lesen am 25.12. machte den alten Tag nicht neuer).
  */
 import type { Quelle, Release } from '../../shared/types.ts'
 import { discNummer } from './disc-termin.ts'
 import { buyUrlNachVerschiebung, discIndexLaden, type DiscIndex } from './disc-ean.ts'
 import { quellenName } from './meldungen.ts'
 import { readJson } from './util.ts'
+import { verschiebungsArtikelVonHand, mitHandartikeln } from './disc-verschiebungen-hand.ts'
+import type { VerschiebungsArtikel } from './disc-verschiebungen.ts'
 
 export interface AniSearchTermin {
   datum: string
@@ -75,14 +80,29 @@ function gelesenAm(r: Release, historie?: Record<string, Quelle[]>): string | un
   return eigene.map((q) => q.gesehenAm).sort().at(-1)
 }
 
+/** Adresse → Tag der Veröffentlichung, nur Artikel mit Verschiebungstabelle. */
+export function verschiebungstage(artikel: VerschiebungsArtikel[]): Map<string, string> {
+  return veroeffentlichungstage(artikel.filter((a) => a.verschiebungen?.length))
+}
+
+/** Nennt aniSearch seinen Tag schon länger, als eine Verschiebung dieser Disc alt ist, hat die Verschiebung recht. */
+function verschobenNachAniSearch(r: Release, termin: AniSearchTermin, verschoben: Map<string, string>, historie?: Record<string, Quelle[]>): boolean {
+  const seit = [...(r.quellen ?? []), ...(historie?.[r.slug] ?? [])]
+    .filter((q) => q.sagt === termin.datum && q.gesehenAm && /anisearch\.de/.test(q.url))
+    .map((q) => q.gesehenAm)
+    .sort()[0]
+  return Boolean(seit) && r.sources.some((u) => (verschoben.get(ohneSchraegstrich(u)) ?? '') > seit!)
+}
+
 /**
  * Gilt der aniSearch-Tag für dieses Release? Ohne bekannte Veröffentlichung nur als Verschiebung (aniSearch später als unser Tag) und
  * nur nach dem Lesetag unserer Quellen; ein früherer aniSearch-Tag ist dort nicht belegt (Amazon- gegen Verlagstermin, Format).
  */
-export function aniSearchGewinnt(r: Release, termin: AniSearchTermin, veroeffentlicht: Map<string, string>, heute: string, historie?: Record<string, Quelle[]>): boolean {
+export function aniSearchGewinnt(r: Release, termin: AniSearchTermin, veroeffentlicht: Map<string, string>, heute: string, historie?: Record<string, Quelle[]>, verschoben: Map<string, string> = new Map()): boolean {
   const unserer = r.schedule.firstEpisodeDate
   if (!unserer || termin.datum === unserer || termin.datum.endsWith('-12-31')) return false
   if (termin.datum <= heute && unserer > heute) return false
+  if (verschobenNachAniSearch(r, termin, verschoben, historie)) return false
   const meldung = juengsteMeldung(r, veroeffentlicht)
   if (meldung) return termin.gelesen > meldung
   const lesung = gelesenAm(r, historie)
@@ -99,11 +119,13 @@ function mitAniSearchBeleg(r: Release, termin: AniSearchTermin, heute: string): 
 export interface DiscPruefQuellen {
   index: DiscIndex
   veroeffentlicht: Map<string, string>
+  verschoben?: Map<string, string>
 }
 
 export function discPruefQuellenLaden(): DiscPruefQuellen {
   const vorschlaege = readJson<{ proposals?: { articleUrl: string; publishedAt: string }[] }>('data/proposals/anime2you.json', {})
-  return { index: discIndexLaden(), veroeffentlicht: veroeffentlichungstage(vorschlaege.proposals ?? []) }
+  const artikel = mitHandartikeln((vorschlaege.proposals ?? []) as VerschiebungsArtikel[], verschiebungsArtikelVonHand())
+  return { index: discIndexLaden(), veroeffentlicht: veroeffentlichungstage(vorschlaege.proposals ?? []), verschoben: verschiebungstage(artikel) }
 }
 
 /** Wächter (`pruefeErgebnis`): Disc-Releases, deren angezeigter Tag älter belegt ist als ein abweichender aniSearch-Tag. */
@@ -113,7 +135,7 @@ export function discTerminFehler(releases: Release[], heute: string, quellen?: D
   const q = quellen ?? discPruefQuellenLaden()
   return discs.flatMap((r) => {
     const termin = aniSearchTermin(r, q.index)
-    if (!termin || !aniSearchGewinnt(r, termin, q.veroeffentlicht, heute)) return []
+    if (!termin || !aniSearchGewinnt(r, termin, q.veroeffentlicht, heute, undefined, q.verschoben)) return []
     return [`Disc „${r.name}": angezeigt ${r.schedule.firstEpisodeDate}, aniSearch nennt ${termin.datum} (gelesen ${termin.gelesen}, nach der jüngsten Meldung) — das neuere belegte Datum muss gelten (lib/disc-anisearch-datum.ts)`]
   })
 }
@@ -128,12 +150,13 @@ export function aniSearchDatumAnwenden(
   veroeffentlicht: Map<string, string>,
   heute: string,
   historie?: Record<string, Quelle[]>,
+  verschoben?: Map<string, string>,
 ): { name: string; von: string; nach: string }[] {
   const geaendert: { name: string; von: string; nach: string }[] = []
   releases.forEach((r, i) => {
     if (r.releaseType !== 'disc') return
     const termin = aniSearchTermin(r, index)
-    if (!termin || !aniSearchGewinnt(r, termin, veroeffentlicht, heute, historie)) return
+    if (!termin || !aniSearchGewinnt(r, termin, veroeffentlicht, heute, historie, verschoben)) return
     const buyUrl = buyUrlNachVerschiebung(r.buyUrl, r.titleId, termin.datum, index)
     const sources = [...new Set([...r.sources, termin.url])]
     const schedule = { ...r.schedule, firstEpisodeDate: termin.datum }

@@ -19,6 +19,7 @@
  * `westlich: true` ist das Feld, an dem die Oberfläche beide Sorten
  * unterscheidet — und an dem der Schalter in den Einstellungen hängt.
  */
+import { amazonKanal, amazonKanalName } from './amazon-kanal-name.ts'
 import { PLATFORMS, type PlatformId, type StreamLink, type Title } from '../../shared/types.ts'
 import { slugify } from './util.ts'
 import type { CartoonStaffel } from '../../shared/cartoon-staffeln-typ.ts'
@@ -98,6 +99,9 @@ export function plattformVon(name: string): PlatformId | undefined {
   return ANBIETER.find(([n]) => name.startsWith(n))?.[1]
 }
 
+/** Wie `plattformVon`, aber nur, wenn das Angebot zum Anbieter selbst führt: Ein Amazon-Kanal („RTL+ Max Amazon Channel“) öffnet Amazon. */
+export const anbieterSelbst = (name: string): PlatformId | undefined => (amazonKanal(name) ? undefined : plattformVon(name))
+
 /** Ein Kürzel als Adresse — Umlaute werden umgeschrieben („Häfen“ → „haefen“), Leerzeichen und Satzzeichen fliegen raus. */
 function slugVon(name: string, id: number): string {
   const kern = slugify(name).slice(0, 60).replace(/-$/, '')
@@ -174,8 +178,19 @@ export function jwTonAnbieter(angebote: JwAngebotTon[] | undefined): string[] {
   return [...new Set(namen)]
 }
 
-/** Eigene Anbieternamen statt JustWatchs (Prime Video und Prime Video with Ads sind ein Anbieter), je Anbieter einmal. */
-export function tonAnbieterNamen(roh: string[]): string[] {
-  const ohneZusatz = (n: string) => n.replace(/ (Standard )?with Ads$| Amazon Channel$/, '')
-  return [...new Set(roh.map((n) => { const p = plattformVon(n); return p ? PLATFORMS[p].name : ohneZusatz(n) }))]
+/**
+ * Eigene Anbieternamen statt JustWatchs (Prime Video und Prime Video with Ads sind ein Anbieter), je Anbieter einmal. Der Amazon-Kanal
+ * eines unserer Anbieter steht für ihn nur, wenn er selbst unter allen Angeboten (`alle`) ist, sonst heißt er nach Amazon. JustWatch
+ * nennt den Ton bei RTL+ nie am Anbieter selbst, nur am Kanal (gemessen 28.12.2026: 0 von 295 gegen 287 von 288).
+ */
+export function tonAnbieterNamen(roh: string[], alle: string[] = roh): string[] {
+  const ohneZusatz = (n: string) => n.replace(/ (Standard )?with Ads$| Amazon Channel *$/i, '')
+  const selbst = new Set(alle.map(anbieterSelbst))
+  const name = (n: string): string => {
+    const p = plattformVon(n)
+    const kanal = amazonKanal(n)
+    if (!p) return ohneZusatz(n)
+    return kanal && !selbst.has(p) ? amazonKanalName(kanal) : PLATFORMS[p].name
+  }
+  return [...new Set(roh.map(name))]
 }

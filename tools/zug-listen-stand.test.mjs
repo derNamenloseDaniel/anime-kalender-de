@@ -86,11 +86,15 @@ nurZusammen('dieselbe Listenzeile auf beiden Seiten geändert', zugAnzeige, { [L
 }
 nurZusammen('zug entfernt die Stelle, auf die ein neuer Mutant des PR zeigt', { [ANZEIGE]: quelltext('anzeige').replace('anzeige-3\n', 'anders\n'), [LISTE]: filmListe({ unten: [mutant(FILME, 'film-9', 9)] }) }, { [LISTE]: filmListe({ oben: [mutant(ANZEIGE, 'anzeige-3', 3)] }) }, `1 Befunde am gemergten Stand: ${LISTE}: „anzeige-3 weg“: nicht gefunden (${ANZEIGE}: nicht gefunden)`)
 
-// --- Bedingung 3: Zeilennummern, Mutantennamen, `tests` --------------------------------------------------------------------------------
-nurZusammen('zug schiebt die Datei, der neue Mutant des PR nennt die alte Zeile', zugAnzeige, { [LISTE]: filmListe({ oben: [mutant(ANZEIGE, 'anzeige-3', 3)] }) }, '1 Befunde am gemergten Stand: animationsfilme-anzeige.json: 1 verrutschte Anker, erlaubt 0')
+// --- Bedingung 3: getroffene Stellen, Mutantennamen, `tests` --------------------------------------------------------------------------------
+// „anzeige-“ und „film-“ stehen auf jeder Zeile: Nach dem Schieben trifft die alte Nummer den Nachbarn
+pruefe('zug schiebt die Datei, der Suchtext des neuen Mutanten ist eindeutig: die alte Nummer hält nichts auf', urteil(zugAnzeige, { [LISTE]: filmListe({ oben: [mutant(ANZEIGE, 'anzeige-3', 3)] }) }).frei, true)
+pruefe('… ebenso mit zeilentext', urteil(zugAnzeige, { [LISTE]: filmListe({ oben: [mutant(ANZEIGE, 'anzeige-', 3, { zeilentext: 'anzeige-3' })] }) }).frei, true)
+pruefe('der PR schiebt eine Datei, die neue Liste von zug nennt eindeutige Suchtexte: frei', urteil({ ...zugAnzeige, 'tools/mutationen/neu.json': liste([mutant(FILME, 'film-7', 7)]) }, prFilme).frei, true)
+nurZusammen('zug schiebt die Datei, der neue mehrdeutige Mutant des PR trifft danach den Nachbarn', zugAnzeige, { [LISTE]: filmListe({ oben: [mutant(ANZEIGE, 'anzeige-', 3)] }) }, '1 Befunde am gemergten Stand: animationsfilme-anzeige.json: 1 verrutschte Anker, erlaubt 0')
 nurZusammen(
-  'der PR schiebt eine Datei, auf die eine neue Liste von zug zeigt',
-  { ...zugAnzeige, 'tools/mutationen/neu.json': liste([mutant(FILME, 'film-7', 7), mutant(FILME, 'film-8', 8)]) },
+  'der PR schiebt eine Datei, auf die eine neue Liste von zug mehrdeutig zeigt',
+  { ...zugAnzeige, 'tools/mutationen/neu.json': liste([mutant(FILME, 'film-', 7), mutant(FILME, 'film-', 8)]) },
   prFilme,
   '1 Befunde am gemergten Stand: neu.json: 2 verrutschte Anker, erlaubt 0',
 )
@@ -136,7 +140,7 @@ for (const [art, datei, name, grund] of [
 }
 {
   const kopf = k.commit(basis, prFilme)
-  const [gut, schlecht] = [k.commit(basis, zugAnzeige), k.commit(basis, { ...zugAnzeige, 'tools/mutationen/neu.json': liste([mutant(FILME, 'film-7', 7)]) })]
+  const [gut, schlecht] = [k.commit(basis, zugAnzeige), k.commit(basis, { ...zugAnzeige, 'tools/mutationen/neu.json': liste([mutant(FILME, 'film-', 7)]) })]
   const klon = k.klone(gut)
   const geholt = []
   let gerechnet = 0
@@ -148,7 +152,7 @@ for (const [art, datei, name, grund] of [
   const lage = { basis, kopf, gemeinsam: [LISTE] }
   klon(['fetch', '-q', '--depth=1', 'origin', basis])
   pruefe('zweimal gefragt, einmal gerechnet; geholt wird nur der Kopf, die Basis liegt schon vor', [beleg(lage).frei, beleg(lage).frei, gerechnet, geholt], [true, true, 1, [[kopf]]])
-  const zweiter = k.commit(basis, { [LISTE]: filmListe({ oben: [mutant(ANZEIGE, 'anzeige-3', 3)] }) })
+  const zweiter = k.commit(basis, { [LISTE]: filmListe({ oben: [mutant(ANZEIGE, 'anzeige-', 3)] }) })
   pruefe('ein anderer Kopf an derselben Spitze wird eigens gerechnet', beleg({ ...lage, kopf: zweiter }).frei, false)
   pruefe('genannte Spitze, die nicht geholt ist: nicht feststellbar', beleg({ ...lage, spitze: schlecht }).text, /^nicht feststellbar \(git /)
   k.zugAuf(schlecht)

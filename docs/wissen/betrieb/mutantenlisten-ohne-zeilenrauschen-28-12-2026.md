@@ -12,9 +12,9 @@
 
 **Trifft ein Mutant still einen Nachbarn?** Das sieht man dem Eintrag nicht an, nur dem Vergleich mit der Basis. Die Ratsche `tools/mutationsanker-zeilen.mjs` bildet die Zeile, die der Anker auf der Basis traf, auf die neue Quelle ab. Trifft er jetzt eine andere, ist sie rot. Ohne lesbare Basis ist sie auch rot. Der Merger vergleicht zusätzlich mit dem Kopf des PR.
 
-**Was zu tun ist.** Meldet Wächter oder Vorprüfung etwas: `node tools/mutationsanker.mjs --ankern <datei>`. Der Befehl fasst nur an, was sonst nicht oder falsch träfe, und gibt diesen Einträgen einen `zeilentext`. Sonst nichts nachziehen, auch nicht nach einem Basis-Merge. Neue Listen aus `diff-mutanten.mjs` bringen den `zeilentext` mit; von Hand geschriebene bekommen ihn beim ersten `--ankern`, das sie anfasst.
+**Was zu tun ist.** Meldet Wächter oder Vorprüfung etwas: `node tools/mutationsanker.mjs --ankern <datei>`. Der Befehl fasst nur an, was sonst nicht oder falsch träfe, und gibt diesen Einträgen einen `zeilentext`. Ist die gemeinte Zeile gelöscht, meldet er das und setzt nichts um: Mutant streichen oder von Hand setzen. Sonst nichts nachziehen, auch nicht nach einem Basis-Merge. Neue Listen aus `diff-mutanten.mjs` bringen den `zeilentext` mit; von Hand geschriebene bekommen ihn beim ersten `--ankern`, das sie anfasst.
 
-**Gegenprobe an 38 echten Merges nach zug** (Listen von vor dem Merge gegen die Quellen danach, Wahrheit ist die nachgezogene Liste): 19.550 Anker, 2799 geänderte Nummern. Mit der neuen Regel wären 194 zu setzen gewesen (187 tot, 7 Nachbartreffer), still falsch 0, Falschalarm 1.
+**Gegenprobe an 41 echten Merges nach zug** (Listen von vor dem Merge gegen die Quellen danach, Wahrheit ist die nachgezogene Liste): 22.109 Anker, 3178 geänderte Nummern. Mit der neuen Regel wären 244 zu setzen gewesen (234 tot, 10 Nachbartreffer), still falsch 0, Falschalarm 1.
 
 **Offen: alles auf einmal umschreiben.** `node tools/mutationsanker.mjs --ankern --umschreiben` gibt jedem mehrdeutigen Anker einen `zeilentext` und zieht alle Nummern samt Namen nach. Erst danach ändert auch ein Verschieben über mehrdeutige Anker keine Liste mehr. Das ändert Hunderte Listen, also als eigener PR, wenn kein anderer offen ist, der Listen ändert.
 

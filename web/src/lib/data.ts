@@ -8,7 +8,7 @@ import type { NewsErst } from '@shared/news-teil.ts'
 import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
 import { istFilmKennung } from '@shared/film-kennung.ts'
 import { gruppeVon, synopsenDatei } from '@shared/synopsis-gruppe.ts'
-import { WOCHE_START, type WochenErst, type WochenTeil } from '@shared/wochen-teil.ts'
+import { NAECHSTE_WOCHE, WOCHE_REST, WOCHE_START, type WochenErst, type WochenTeil } from '@shared/wochen-teil.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, kopfSeite, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
 import { todayIso } from '@shared/time.ts'
@@ -55,6 +55,13 @@ declare const __BUILD_ID__: string | undefined
 const BUILD_ID = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev'
 declare const __DATEI_KENNUNGEN__: Record<string, string> | undefined
 const KENNUNGEN = typeof __DATEI_KENNUNGEN__ === 'object' ? __DATEI_KENNUNGEN__ : {}
+
+/** Montag der Woche nach dem Datenstand, in `vite.config.ts` einkompiliert; `null` ohne ihre Dateien. */
+declare const __NAECHSTE_WOCHE__: string | null | undefined
+
+/** Das Dateipaar, das die Woche dieses Tages trägt (`shared/wochen-teil.ts`): dieselbe Wahl wie im Skript im Kopf (`tools/vite-vorladen.ts`). */
+export const wochenPaar = (tag: string): { start: string; rest: string } =>
+  typeof __NAECHSTE_WOCHE__ === 'string' && tag >= __NAECHSTE_WOCHE__ ? NAECHSTE_WOCHE : { start: WOCHE_START, rest: WOCHE_REST }
 
 /**
  * Adresse einer Datendatei — mit der Inhalts-Kennung der Datei (`daten-adresse.ts`).
@@ -107,9 +114,11 @@ export const wochenStart = (teil: WochenTeil, meta: DataMeta): WochenStart => ({
   teil,
 })
 
-/** `woche-start.json` (nur Kachelfelder, `shared/wochen-kacheln.ts`; höchstens `WOCHE_START_GRENZE`) + `meta.json` statt der drei vollen Dateien — für den Erstaufruf der Wochenansicht. */
-export function loadWochenStart(): Promise<WochenStart> {
-  return gemerkt('wochenStart', () => Promise.all([loadJson<WochenTeil>(`${WOCHE_START}.json`), loadMeta()]).then(([gepackt, meta]) => wochenStart(entpackeKachel(gepackt), meta)))
+/** `woche-start.json` (nur Kachelfelder, `shared/wochen-kacheln.ts`; höchstens `WOCHE_START_GRENZE`) + `meta.json` statt der drei vollen Dateien — für den Erstaufruf der Wochenansicht.
+ * Das Paar der Folgewoche fehlt offline, wenn der letzte Besuch in der Woche davor lag: Dann kommen gleich die vollen Dateien aus dem Cache, ohne Pausen dazwischen. */
+export function loadWochenStart(heute: string): Promise<WochenStart> {
+  const { start } = wochenPaar(heute)
+  return gemerkt(start, () => Promise.all([loadJson<WochenTeil>(`${start}.json`, start === WOCHE_START ? undefined : { pausen: [0] }), loadMeta()]).then(([gepackt, meta]) => wochenStart(entpackeKachel(gepackt), meta)))
 }
 
 /** Der Start der Datenbank: die ersten Karten der Vorgabe als kleiner Datensatz (`shared/datenbank-kopf.ts`) samt den Zahlen der ganzen Liste. */

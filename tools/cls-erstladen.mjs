@@ -9,6 +9,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium, devices } from 'playwright'
+import { toIsoDate } from '../shared/time.ts'
+import { NAECHSTE_WOCHE, WOCHE_REST, WOCHE_START } from '../shared/wochen-teil.ts'
 import { BASIS, ausDistLiefern } from './tempo-kern.mjs'
 import { distPruefen } from './dist-frisch.mjs'
 import { browserDa } from './browser-weiche.mjs'
@@ -45,8 +47,18 @@ export const DATEIEN_JE_ROUTE = {
   '#/quellen': SEITEN_DATEIEN,
 }
 
-/** Den Rest der Woche gibt es nur, wenn sie nicht ganz in ihre Startdatei passt (`shared/wochen-teil.ts`); dann baut die Woche nach ihm noch einmal um. */
-export const dateienFuer = (route, dist) => (route === '#/woche' && existsSync(path.join(dist, 'data/woche-rest.json')) ? [...DATEIEN_JE_ROUTE[route], 'woche-rest.json'] : DATEIEN_JE_ROUTE[route])
+/** Das Dateipaar der Woche dieses Berliner Tages: ab dem Montag nach dem Bau das der Folgewoche (`wochenPaar` in `web/src/lib/data.ts`). */
+function wochenPaarAm(dist, tag) {
+  const naechste = path.join(dist, `data/${NAECHSTE_WOCHE.start}.json`)
+  return existsSync(naechste) && tag >= JSON.parse(readFileSync(naechste, 'utf8')).von ? NAECHSTE_WOCHE : { start: WOCHE_START, rest: WOCHE_REST }
+}
+
+/** Den Rest der Woche gibt es nur, wenn sie nicht ganz in ihre Startdatei passt (`shared/wochen-teil.ts`); dann baut die Woche nach ihm noch einmal um. `uhr`: Zeitpunkt der Browser-Uhr in ms. */
+export function dateienFuer(route, dist, uhr = Date.now()) {
+  if (route !== '#/woche') return DATEIEN_JE_ROUTE[route]
+  const rest = `${wochenPaarAm(dist, toIsoDate(new Date(uhr))).rest}.json`
+  return existsSync(path.join(dist, 'data', rest)) ? [...DATEIEN_JE_ROUTE[route], rest] : DATEIEN_JE_ROUTE[route]
+}
 
 /**
  * Dieselbe Messung mit der Browser-Uhr am Tag nach dem Bau: Zwischen Mitternacht und dem nächsten Bau ist der Bestand von gestern. Bis 25.12.2026 fiel ein Fehler
@@ -141,7 +153,7 @@ export async function erstladenMessen({ dist, profil, routen = ROUTEN, uhr = nul
   try {
     const ergebnisse = []
     for (const eintrag of routen) {
-      const { route, dateien = dateienFuer(route, dist) } = typeof eintrag === 'string' ? { route: eintrag } : eintrag
+      const { route, dateien = dateienFuer(route, dist, uhr ?? undefined) } = typeof eintrag === 'string' ? { route: eintrag } : eintrag
       if (!dateien) throw new Error(`cls-erstladen: ${route} ohne Dateiliste (DATEIEN_JE_ROUTE)`)
       const ctx = await browser.newContext({ ...PROFILE[profil](), serviceWorkers: 'block' })
       await ctx.route(/^https?:\/\//, (r) => (`${new URL(r.request().url()).origin}/` === BASIS ? r.fallback() : r.abort()))

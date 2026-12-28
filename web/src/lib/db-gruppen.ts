@@ -1,3 +1,4 @@
+import { buendelKennung } from '@shared/film-kennung.ts'
 import type { Title } from '@shared/types.ts'
 import { nachAusstrahlung, reihenVertreter } from '@shared/titles.ts'
 
@@ -17,7 +18,7 @@ export interface TitleGroup {
 export function groupByFranchise(titles: Title[]): TitleGroup[] {
   const byFranchise = new Map<number, Title[]>()
   for (const t of titles) {
-    const key = t.franchiseId ?? t.id
+    const key = buendelKennung(t)
     const list = byFranchise.get(key)
     if (list) list.push(t)
     else byFranchise.set(key, [t])

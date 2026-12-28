@@ -32,6 +32,8 @@ export interface Bestand {
   titles: Title[]
   ohneSynchro: Title[]
   cartoons: Title[]
+  /** Westliche Animationsfilme; nur für Regeln, die alle ausgelieferten Kennungen kennen müssen. */
+  filme?: Title[]
   releases: Release[]
   events: ReleaseEvent[]
   franchises: Franchises
@@ -136,6 +138,7 @@ export function ladeBestand(heute = todayIso()): Bestand {
     titles: lies('public/data/titles.json', []),
     ohneSynchro: lies('public/data/ohne-synchro.json', []),
     cartoons: lies('public/data/cartoons.json', []),
+    filme: lies('public/data/animationsfilme.json', []),
     releases: lies('public/data/releases.json', []),
     events: lies('public/data/events.json', []),
     franchises: lies('public/data/franchises.json', {}),

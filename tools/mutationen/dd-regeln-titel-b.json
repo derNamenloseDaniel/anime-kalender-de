@@ -263,8 +263,8 @@
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
-        "ersetze": "[...b.titles, ...b.cartoons]",
+        "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons, ...(b.filme ?? [])]",
+        "ersetze": "[...b.titles, ...b.cartoons, ...(b.filme ?? [])]",
         "zeile": 53
       }
     ],
@@ -277,8 +277,8 @@
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
-        "ersetze": "[...b.titles, ...b.ohneSynchro]",
+        "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons, ...(b.filme ?? [])]",
+        "ersetze": "[...b.titles, ...b.ohneSynchro, ...(b.filme ?? [])]",
         "zeile": 53
       }
     ],
@@ -291,8 +291,8 @@
     "aenderungen": [
       {
         "datei": "tools/daten-detektiv/regeln-titel.ts",
-        "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons]",
-        "ersetze": "[...b.ohneSynchro, ...b.cartoons]",
+        "suche": "[...b.titles, ...b.ohneSynchro, ...b.cartoons, ...(b.filme ?? [])]",
+        "ersetze": "[...b.ohneSynchro, ...b.cartoons, ...(b.filme ?? [])]",
         "zeile": 53
       }
     ],

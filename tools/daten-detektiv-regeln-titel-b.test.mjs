@@ -105,6 +105,8 @@ assert.equal(r15.geprueft, 11, 'Nenner = Titel im Bestand')
 
 const sauber = reihenVerweise({ ...b15, titles: [titel(4, { franchiseId: 12 }), titel(5, { franchiseId: 12 })], franchises: { 12: [glied(4), glied(5)] } })
 assert.deepEqual(sauber.treffer, [], 'vollständige Reihe ohne Lücke meldet nichts')
+const mitFilm = reihenVerweise({ ...b15, titles: [], filme: [titel(50), titel(51)], franchises: { 14: [glied(50), glied(51), glied(52)] } })
+assert.deepEqual(mitFilm.treffer.map((t) => t.schluessel), ['reihe:14:52'], 'westliche Filme sind bekannte Titel')
 const nurLeer = reihenVerweise({ ...b15, titles: [titel(1, { franchiseId: 10 })], ohneSynchro: [], cartoons: [], franchises: {} })
 assert.deepEqual(nurLeer.treffer, [], 'ein Glied allein braucht keinen Eintrag')
 console.log('daten-detektiv-regeln-titel-b.test: ok')

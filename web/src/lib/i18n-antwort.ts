@@ -185,7 +185,6 @@ export const TEXTE_ANTWORT = {
   'antwort.widerlegtNeben': 'Am {datum} führt Crunchyrolls Wochenprogramm nur die japanische Fassung.',
   'antwort.widerlegtNebenAnbieter': 'Für {datum} angekündigt, {anbieter} führt nur die japanische Fassung.',
   // Angekündigter Simulcast (data/ankuendigungen.yaml, 25.09.2026) — kurz, der Kasten ist klein.
-  'antwort.synchroAngekuendigt': 'Deutsche Synchro angekündigt',
   'antwort.erwartetGrund': 'Vorstaffel bei {anbieter} auf Deutsch',
   'detail.lastEpisode': 'Letzte Folge',
   // Kopf ohne Beleg (`antwort-regeln.ts`).

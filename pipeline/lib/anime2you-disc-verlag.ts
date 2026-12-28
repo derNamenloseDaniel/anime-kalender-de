@@ -45,6 +45,9 @@ const VERLAGE: [string, string][] = [
 const EINER = `(?:${VERLAGE.map(([m]) => m).join('|')})(?![\\p{L}\\d-])`
 const kanonisch = (name: string): string | undefined => VERLAGE.find(([m]) => new RegExp(`^(?:${m})$`, 'iu').test(name.trim()))?.[1]
 
+/** Der Verlag zur Marke einer Übersichtszeile (`data-disc-label`: „ksm-anime“); unbekannte Marken („pidax“) ergeben keinen. */
+export const verlagAusMarke = (marke: string): string | undefined => kanonisch(marke.replace(/-/g, ' '))
+
 /** Die Formen einer ausdrücklichen Nennung; `(V)` ist der Verlag. */
 const NENNUNGEN = [
   '\\b[Dd]er Publisher (V)',

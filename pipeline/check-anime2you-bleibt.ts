@@ -35,6 +35,10 @@ pruefe('Eingearbeiteter Sammelartikel mit vergangenem Termin bleibt', bleibtImVo
 pruefe('… mit genau einem Sammeleintrag', bleibtImVorrat({ ...JOYN, sammel: [{ datum: '2026-11-03' }] }, HEUTE))
 pruefe('Eingearbeitet ohne Sammeleintrag, ohne Zukunftsdatum: raus', !bleibtImVorrat({ ...JOYN, sammel: [] }, HEUTE))
 pruefe('Eingearbeitet, Feld sammel fehlt: raus', !bleibtImVorrat({ alreadyCurated: true, dates: [] }, HEUTE))
+const UEBERSICHT: VorratKandidat = { alreadyCurated: true, dates: [], discZeilen: [{ datum: '2026-05-01' }, { datum: '2026-08-11' }] }
+pruefe('Eingearbeitete Monatsübersicht bleibt bis 90 Tage nach ihrer letzten Zeile (1062132 fiel mit 48 Zeilen heraus)', bleibtImVorrat(UEBERSICHT, HEUTE))
+pruefe('… am 91. Tag fällt sie heraus', !bleibtImVorrat(UEBERSICHT, '2026-11-10'))
+pruefe('… ohne Zeilen auch', !bleibtImVorrat({ ...UEBERSICHT, discZeilen: [] }, HEUTE))
 pruefe('Nicht eingearbeitet: bleibt', bleibtImVorrat({ alreadyCurated: false, dates: [] }, HEUTE))
 pruefe('Eingearbeitet, Datum heute: bleibt', bleibtImVorrat({ alreadyCurated: true, dates: [{ iso: HEUTE }] }, HEUTE))
 pruefe('Eingearbeitet, Datum gestern: raus', !bleibtImVorrat({ alreadyCurated: true, dates: [{ iso: '2026-11-08' }] }, HEUTE))

@@ -163,11 +163,13 @@ console.log('Abhaken: nur der Auszug der offenen Zeilen wird ungültig')
   pruefe((await zaehle('nach=0', /FROM prime_folge f/)) === 1, '... der Auszug offen-* wird neu gerechnet (1 Abfrage)')
 
   await post(folge(5))
-  minuten(11)
+  minuten(150)
+  pruefe((await zaehle('alle=1&nach=0', /FROM prime_folge WHERE id >/)) === 0, 'nach einer geänderten Meldung gilt alle-* noch in der dritten Stunde (roter Bau lädt nicht stündlich alles neu)')
+  minuten(31)
   pruefe((await zaehle('alle=1&nach=0', /FROM prime_folge WHERE id >/)) === 1, 'nach einer geänderten Meldung und Ablauf der Frist wird alle-* neu gerechnet')
 
   /* Marke bei M, Auszug bei M+12 s, zweite Änderung bei M+30 s (Marke übersprungen): spätestens nach der Frist neu. */
-  minuten(11)
+  minuten(181)
   await post(folge(6))
   uhr += 12_000
   pruefe((await zaehle('alle=1&nach=0', /FROM prime_folge WHERE id >/)) === 1, 'Auszug 12 s nach der Marke neu gerechnet')
@@ -175,7 +177,7 @@ console.log('Abhaken: nur der Auszug der offenen Zeilen wird ungültig')
   const vorMarke = marken()
   await post(folge(7))
   pruefe(marken() === vorMarke, `die zweite Änderung 30 s nach der Marke setzt keine (${marken()})`)
-  minuten(11)
+  minuten(181)
   pruefe((await zaehle('alle=1&nach=0', /FROM prime_folge WHERE id >/)) === 1, 'Auszug kurz nach der Marke gebaut: nach Ablauf der Frist neu gerechnet, die übersprungene Änderung fehlt nicht dauerhaft')
 }
 

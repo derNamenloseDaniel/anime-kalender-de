@@ -1,0 +1,9 @@
+[
+  {"name": "Kontrolle Abhaken (unmutiert)", "aenderungen": [], "tests": ["npx tsx tools/worker-abhaken.test.ts"]},
+  {"name": "Kontrolle Marke (unmutiert)", "aenderungen": [], "tests": ["npx tsx tools/worker-export-marke.test.ts"]},
+  {"name": "Abhaken über den Index der Spalte", "aenderungen": [{"datei": "worker/src/rohfolgen-abhaken.ts", "suche": "WHERE +${spalte} = 0", "ersetze": "WHERE ${spalte} = 0"}], "tests": ["npx tsx tools/worker-abhaken.test.ts"]},
+  {"name": "offene Rohfolgen: Sortierung nach dem Ausgabenamen", "aenderungen": [{"datei": "worker/src/rohfolgen-seiten.ts", "suche": "          ORDER BY pruefung.id", "ersetze": "          ORDER BY id"}], "tests": ["npx tsx tools/worker-abhaken.test.ts"]},
+  {"name": "Teilindex fehlt", "aenderungen": [{"datei": "worker/migrations/069-pruefung-roh-offen.sql", "suche": "WHERE roh_uebernommen = 0;", "ersetze": "WHERE roh_uebernommen = 1;"}], "tests": ["npx tsx tools/worker-abhaken.test.ts"]},
+  {"name": "Frist der Vollauszüge wieder kurz", "aenderungen": [{"datei": "worker/src/pruefung-rohfolgen.ts", "suche": ", FRIST_ALLE_MS)", "ersetze": ")"}], "tests": ["npx tsx tools/worker-export-marke.test.ts"]},
+  {"name": "Frist der Vollauszüge endlos", "aenderungen": [{"datei": "worker/src/export-speicher.ts", "suche": "FRIST_ALLE_MS = 3 * 60", "ersetze": "FRIST_ALLE_MS = 300 * 60"}], "tests": ["npx tsx tools/worker-export-marke.test.ts"]}
+]

@@ -19,13 +19,16 @@ const STAPEL = 50
   schrieb dieselben rund 2.000 Zeilen erneut, die schon auf 1 standen (D1 zählt jede getroffene Zeile). `= 0` macht eine
   Wiederholung schreibfrei. Ein `json_each` in einer Anweisung las in workerd dreimal so viele Zeilen (12.599 statt 4.200
   bei 2.100 Ids). Wächter: `tools/worker-abhaken.test.ts`.
+
+  **Das `+` vor der Spalte** (28.12.2026) nimmt ihr den Index: Ohne es wählte D1 für `pruefung` den Index auf
+  `uebernommen` und las je 50 Ids alle offenen Meldungen (12.562 Zeilen, 125.000 am Tag) statt der 50 über die Kennung.
 */
 export function abhakAnweisungen(env: Env, tabelle: string, spalte: string, ids: number[]): D1PreparedStatement[] {
   const anweisungen: D1PreparedStatement[] = []
   for (let i = 0; i < ids.length; i += STAPEL) {
     const teil = ids.slice(i, i + STAPEL)
     anweisungen.push(
-      env.DB.prepare(`UPDATE ${tabelle} SET ${spalte} = 1 WHERE ${spalte} = 0 AND id IN (${teil.map(() => '?').join(',')})`).bind(...teil),
+      env.DB.prepare(`UPDATE ${tabelle} SET ${spalte} = 1 WHERE +${spalte} = 0 AND id IN (${teil.map(() => '?').join(',')})`).bind(...teil),
     )
   }
   return anweisungen

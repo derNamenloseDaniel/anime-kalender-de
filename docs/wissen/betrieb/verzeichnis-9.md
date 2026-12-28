@@ -29,3 +29,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Datenbank: Ein Tipp rechnet nur, was sich ändert (28.12.2026)](datenbank-tippen-reagiert-schneller-28-12-2026.md)
 - [Datenbank: warum live 2,8 s gemessen wurde statt 1,8 s (28.12.2026)](datenbank-live-gemessen-28-12-2026.md)
 - [News: die großen Kacheln stehen im HTML (28.12.2026)](news-erste-kacheln-im-html-28-12-2026.md)
+- [D1-Lesezeilen: offene Rohfolgen, Abhaken und rote Bauten (28.12.2026)](d1-lesezeilen-offene-rohfolgen-und-abhaken-28-12-2026.md)

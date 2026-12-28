@@ -130,6 +130,25 @@ console.log('Ende des Laufs: die Angaben stehen im gespeicherten Ende (und damit
   pruefe('das Ende trägt `ohne`', ende.ohne?.[0]?.weg === 'staffel-gemeldet', ende.ohne)
 }
 
+console.log('Frame: eine Staffel ohne Folgen wartet nicht bis zur Frist')
+{
+  const leer = (text, ticks) => {
+    const { w, k } = welt({ asin: () => SEITE, sendetGerade: false, meldeSperre: { gesperrt: () => false }, letzteMeldung: null, verbindungLebt: () => true, gesehen: {}, PRIME_RUHE_MS: 1000, PRIME_SEITE_HOECHSTENS_MS: 60_000 })
+    vm.runInContext(schneide(amazon, '  const frameZustand = ', '  function primeTakt()'), k)
+    Object.assign(k.knopf, { textContent: text, disabled: true })
+    for (let t = 0; t <= ticks; t++) {
+      vm.runInContext('frameSchritt()', k)
+      if (t < ticks) w.uhr += 500
+    }
+    return w.gepostet[0]
+  }
+  const text = 'Diese Staffel führt bei Amazon keine Folgen'
+  pruefe('nach 4,5 s Stillstand noch nichts', leer(text, 9) === undefined)
+  const a = leer(text, 10)
+  pruefe('nach 5 s: Antwort mit demselben Grund wie an der Frist', a?.ok === false && a.grund === `Knopf blieb bei: ${text}`, a)
+  pruefe('Gegenprobe: ein anderer Text wartet weiter', leer('Folgen werden geladen …', 30) === undefined)
+}
+
 console.log('Zeichnen: die Versteck-Zweige benennen sich')
 {
   const lage = (name, bis, aufruf, extra) => {

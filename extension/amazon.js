@@ -6872,7 +6872,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       frameZustand.textSeit = jetzt
       frameZustand.tagebuch = globalThis.akPrimeTagebuch(frameZustand.tagebuch, text, jetzt - frameZustand.start)
     }
-    if (jetzt - frameZustand.start > PRIME_SEITE_HOECHSTENS_MS) return frameFertig(...globalThis.akPrimeFrist(text, gesehen))
+    if (jetzt - frameZustand.start > PRIME_SEITE_HOECHSTENS_MS || globalThis.akPrimeLeerSteht?.(text, jetzt - frameZustand.textSeit)) return frameFertig(...globalThis.akPrimeFrist(text, gesehen))
     const hier = String(asin() ?? '')
     if (!hier) return
     const ruhig = jetzt - frameZustand.textSeit >= PRIME_RUHE_MS

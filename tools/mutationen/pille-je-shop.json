@@ -108,8 +108,8 @@
     "aenderungen": [
       {
         "datei": "web/src/lib/anbieter-des-wegs.ts",
-        "suche": "if (kanal) return { id: 'primevideo', kanal }",
-        "ersetze": "if (kanal) return { id: 'primevideo' }"
+        "suche": ", kanal: prime[1] }",
+        "ersetze": " }"
       }
     ],
     "tests": [
@@ -121,8 +121,8 @@
     "aenderungen": [
       {
         "datei": "web/src/lib/anbieter-des-wegs.ts",
-        "suche": "if (PRIME_NAMEN.test(name))",
-        "ersetze": "if (PRIME_NAMEN.test(name) && !name)"
+        "suche": "if (prime) return",
+        "ersetze": "if (prime?.[1]) return"
       }
     ],
     "tests": [

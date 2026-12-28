@@ -1,4 +1,7 @@
 import type { PlatformId, StreamLink } from './types.ts'
+import { anbieterDesKanals } from './kanal-tabelle.ts'
+
+export { anbieterDesKanals }
 
 /* Als Erweiterung hier statt in `types.ts`, die an der Dateigrenze steht (wie `im-angebot.ts`). */
 declare module './types.ts' {
@@ -6,26 +9,6 @@ declare module './types.ts' {
     /** Die jüngste Prüfung dieser Prime-Seite nennt „Prime“ unter den Abos (`bau/13-1-prime-kanal-abos.ts`); fehlt das Feld, ist es nicht belegt. */
     imPrimeAbo?: true
   }
-}
-
-/**
- * **Kanal → Anbieter: Prime-Video-Kanäle, deren Bestand der Anbieter selbst führt** (11.10.2026,
- * Daniel: „die echte Webseite führt den Prime-Kanal“). Schlüssel ist `kanal` klein geschrieben.
- * Beleg je Eintrag: der Kanalname in Amazons Meldung und die Anbieter-Domain des eigenen Weges
- * (crunchyroll.com, animationdigitalnetwork.com); `PLATFORM_LABEL['primevideo-channel-…']` in
- * `shared/mappings-anbieter.ts` führt dieselben Kanäle. Aniverse und RTL+ fehlen hier, weil im Bestand (11.10.2026) kein eigener
- * Weg da war, aus dem ein Ja käme — nicht, weil ihnen eine Webseite fehlt: RTL+ hat eine (plus.rtl.de); Aniverse hat keine
- * (`OHNE_EIGENE_SEITE`). Neuer Kanal erst mit eigenem Weg des Anbieters und Domain-Beleg.
- */
-const KANAL_ANBIETER: Record<string, PlatformId> = {
-  crunchyroll: 'crunchyroll',
-  adn: 'adn',
-}
-
-/** Die Plattform, deren Bestand der Prime-Kanal führt; ohne Eintrag (Aniverse, RTL+ …) `undefined`. */
-export const anbieterDesKanals = (kanal: string | undefined): PlatformId | undefined => {
-  const schluessel = (kanal ?? '').toLowerCase()
-  return Object.hasOwn(KANAL_ANBIETER, schluessel) ? KANAL_ANBIETER[schluessel] : undefined // nur eigene Einträge: „constructor“, „__proto__“ … sind kein Kanal
 }
 
 /** Der Anbieter-Weg desselben Titels (Crunchyroll, ADN), dessen belegtes Ja einen Prime-Kanal-Weg trägt; `entferntAm` markiert einen Weg, der nur noch als Vermerk steht. */

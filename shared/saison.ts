@@ -2,7 +2,7 @@ import type { Release, StreamLink, Title } from './types.ts'
 import { anbieterBelegtKanal } from './kanal-anbieter.ts'
 import { FOLGE, type Saison, type SaisonTag } from './saison-tag.ts'
 
-export { gleicheSaison, istSerie, saisonVon, type Saison, type SaisonTag } from './saison-tag.ts'
+export { gleicheSaison, saisonVon, type Saison, type SaisonTag } from './saison-tag.ts'
 
 export const SAISON_NAME: Record<Saison, string> = { WINTER: 'Winter', SPRING: 'Frühling', SUMMER: 'Sommer', FALL: 'Herbst' }
 
@@ -20,6 +20,9 @@ export function saisonZeitraum(s: SaisonTag): [string, string] {
   const tag = (m: number) => String(m).padStart(2, '0')
   return [`${s.jahr}-${tag(von)}-01`, `${s.jahr}-${tag(von + 2)}-31`]
 }
+
+/** Fernseh- und Web-Serien — Filme, OVAs und Specials gehören nicht in den Saison-Überblick. */
+export const istSerie = (format: string | undefined): boolean => format === 'TV' || format === 'ONA'
 
 /** Der erste Termin je Titel und ob er geschätzt ist. */
 export function ersterTermin(releases: Release[] | undefined): { datum: string; geschaetzt: boolean } | undefined {

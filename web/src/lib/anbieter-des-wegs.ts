@@ -12,11 +12,11 @@ export const ALIASE: Record<string, PlatformId> = {
   'paramount+': 'paramountplus',
 }
 
-/** Der Kanal aus dem Namen eines Prime-Bezugswegs („Amazon Prime (Crunchyroll)“); sonst `undefined`. */
-const kanalAusShop = (shop: string): string | undefined => /^(?:Amazon Prime|Prime Video) \((.+)\)$/i.exec(shop)?.[1]
-
-/** Amazons Stream-Angebot unter seinen Namen als Bezugsweg; „Amazon Video“ (Kaufladen) und „Amazon (DVD / Blu-ray)“ gehören nicht dazu. */
-const PRIME_NAMEN = /^(?:Amazon Prime(?: Video)?|Prime Video)$/i
+/**
+ * Amazons Stream-Angebot unter seinen Namen als Bezugsweg, mit dem Kanal in Gruppe 1 („Amazon Prime (Crunchyroll)“); „Amazon Video“ (Kaufladen) und
+ * „Amazon (DVD / Blu-ray)“ gehören nicht dazu.
+ */
+const PRIME = /^(?:Amazon Prime(?: Video)?|Prime Video)(?: \((.+)\))?$/i
 
 type Anbieter = { id: PlatformId | (string & {}); kanal?: string }
 
@@ -38,10 +38,9 @@ export function anbieterDesShops(shop: string): Anbieter {
 }
 
 function ermittle(shop: string): Anbieter {
-  const kanal = kanalAusShop(shop)
-  if (kanal) return { id: 'primevideo', kanal }
   const name = shop.replace(/ \((?:über|via) TMDB\)$/, '')
-  if (PRIME_NAMEN.test(name)) return { id: 'primevideo' }
+  const prime = PRIME.exec(name)
+  if (prime) return { id: 'primevideo', kanal: prime[1] }
   const klein = name.toLowerCase()
   const plattform = (Object.keys(PLATFORMS) as PlatformId[]).find((p) => PLATFORMS[p].name.toLowerCase() === klein)
   // Nur eigene Einträge: „constructor“ oder „__proto__“ träfe sonst Geerbtes des Objekts.

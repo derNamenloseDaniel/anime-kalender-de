@@ -15,7 +15,4 @@ export function saisonVon(datum: string): SaisonTag {
   return { jahr: Number(datum.slice(0, 4)), saison: FOLGE[Math.min(3, Math.floor((monat - 1) / 3))]! }
 }
 
-/** Fernseh- und Web-Serien — Filme, OVAs und Specials gehören nicht in den Saison-Überblick. */
-export const istSerie = (format: string | undefined): boolean => format === 'TV' || format === 'ONA'
-
 export const gleicheSaison = (a: SaisonTag | undefined, b: SaisonTag): boolean => a?.jahr === b.jahr && a.saison === b.saison

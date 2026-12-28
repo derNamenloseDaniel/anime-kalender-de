@@ -204,6 +204,7 @@ pipeline/check-animationsfilm-ausgabe.ts
 pipeline/check-westlich-adressen.ts
 pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
+pipeline/check-quellen-westlich.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
@@ -1421,5 +1422,6 @@ pipeline/check-lesung-bis-zum-termin.ts
 pipeline/check-termin-nur-katalog.ts
 pipeline/check-pruef-filme.ts
 pipeline/check-pruefliste-filme-lauf.ts
+tools/dringend-zuerst.test.ts
 tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts

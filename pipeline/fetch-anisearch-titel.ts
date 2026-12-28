@@ -22,13 +22,12 @@
  * hat ein zu schneller Lauf die IP gesperrt, und das traf auch Daniel selbst.
  *
  * Aufruf: `tsx pipeline/fetch-anisearch-titel.ts [--limit N] [--alle]`
- * Ohne `--alle` kommen nur TV/ONA ab 2015 dran — dort laufen die Titel, die bei
- * einem Anbieter zu sehen sind und deshalb überhaupt einen deutschen Namen
- * tragen.
+ * Ohne `--alle` kommen Reihenmitglieder, TV/ONA ab 2015 und Filme ab dem Vorjahr dran (`lib/anisearch-titel-auswahl.ts`).
  */
 import { titelAus, type Titelherkunft } from './lib/anisearch-titel.ts'
 import { todayIso } from '../shared/time.ts'
 import { titelFaellig } from './lib/anisearch-faellig.ts'
+import { titelWarteschlange } from './lib/anisearch-titel-auswahl.ts'
 import { ohneAbrufAndererSeite } from './lib/anisearch-hand.ts'
 import { geltendeSeiten } from './lib/anisearch-verworfen.ts'
 import { KENNUNG } from './lib/kennung.ts'
@@ -236,15 +235,7 @@ const faellig = (t: { id: number }): boolean =>
     termin: { heute: todayIso(), tage: (ausgaben[String(t.id)] ?? []).map((a) => a.datum) },
   })
 
-const warteschlange = ohne
-  .filter((t) => bruecke[String(t.id)] && faellig(t))
-  .filter(
-    (t) => ALLE || inReihe.has(t.id) || (['TV', 'ONA'].includes(t.format ?? '') && (t.jpYear ?? 0) >= 2015),
-  )
-  .sort((a, b) => {
-    const r = Number(inReihe.has(b.id)) - Number(inReihe.has(a.id))
-    return r !== 0 ? r : (b.jpYear ?? 0) - (a.jpYear ?? 0)
-  })
+const warteschlange = titelWarteschlange(ohne, { faellig: (t) => Boolean(bruecke[String(t.id)]) && faellig(t), inReihe, alle: ALLE, jahr: Number(todayIso().slice(0, 4)) })
 
 log(`${warteschlange.length} Titel offen, davon kommen ${Math.min(GRENZE, warteschlange.length)} dran`)
 

@@ -224,7 +224,7 @@ async function vergleiche(wurzel, basisRef) {
   for (const k of neu) console.log(`${k}: ${verstoesseText(prRot.get(k))} auf dem PR, ${basisRot.has(k) ? verstoesseText(basisRot.get(k)) : 'grün'} auf der Basis`)
   const kennzeichen = kennzeichenLeser(wurzel)
   const waehle = (liste) => {
-    for (const e of liste) console.log(WAHL + JSON.stringify({ ...e, ...kennzeichen(e.titleId) }))
+    for (const e of liste.filter((x) => !x.beleg)) console.log(WAHL + JSON.stringify({ ...e, ...kennzeichen(e.titleId) }))
   }
   const q = await probeQuarantaene(ausgabeDerPruefungen(ausgaben, neu), (liste) => ohneTitelPruefen(wurzel, liste, basisRot))
   if (q.ok) {

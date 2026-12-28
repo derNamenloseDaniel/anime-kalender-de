@@ -14,6 +14,7 @@ import { resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { vereinigeBereiche, vereinigeGleichzeitige, type DubBereich } from './dub-bereiche.ts'
 import { ladeYaml } from './lauf-speicher.ts'
+import { oderAusgesetzt } from './beleg-sperre.ts'
 import { ROOT } from './util.ts'
 import { adressKern, adressGleich, istSammelKern } from '../../shared/adresse-kern.ts'
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
@@ -242,7 +243,7 @@ function eintragGenuegt(item: DubCheck): boolean {
 export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt' | 'nurArtikel'>[] {
   if (!existsSync(DATEI)) return []
   const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
-  const nurSprung = nurAusAdnSprung()
+  const nurSprung = oderAusgesetzt(nurAusAdnSprung())
   return Array.isArray(raw) ? (raw as DubCheck[]).filter((e) => !nurSprung(e)) : []
 }
 
@@ -257,7 +258,7 @@ export function ladeHandbelege(): DubCheck[] {
   const out: DubCheck[] = []
   // Schlüssel (Titel, Plattform, Adresskern) → Platz in `out`; ein Suchlauf je Eintrag war quadratisch.
   const stelle = new Map<string, number>()
-  const nurSprung = nurAusAdnSprung()
+  const nurSprung = oderAusgesetzt(nurAusAdnSprung())
   const zeilen = (raw as DubCheck[]).filter((e) => !istEinzelneBrowserTotmeldung(e) && !nurSprung(e)).map(ohneKanalSprache)
   const gesperrt = wirksameSperren(zeilen, seitenSchluessel, (c) => !ladefehlerNein(c))
   for (const eintrag of zeilen) {

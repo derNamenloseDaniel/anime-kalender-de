@@ -1197,6 +1197,7 @@ tools/news-historie-hand.mjs
 tools/neuigkeiten-ueberholt.test.tsx
 tools/panel-reiter-sofort.test.tsx
 tools/quarantaene-pruefungen.test.ts
+tools/beleg-sperre.test.ts
 tools/quellen-gesperrt.test.ts
 tools/quellen-gesundheit.test.ts
 tools/quellen-leer.test.ts

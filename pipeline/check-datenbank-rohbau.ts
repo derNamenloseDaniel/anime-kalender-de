@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { DatenbankKopf } from '../shared/datenbank-kopf.ts'
 import type { DataMeta } from '../shared/types.ts'
+import { HAUPT_RAHMEN } from '../web/src/lib/haupt-rahmen.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { mitRohbau, rohbauHtml, rohbauMaengel, schreibeDatenbankRohbau } from './lib/datenbank-rohbau.ts'
 import { ROHBAU_SKRIPT } from './lib/rohbau-skript.ts'
@@ -36,8 +37,9 @@ const wirft = async (f: () => unknown): Promise<boolean> => {
 }
 
 const titles = [1, 2, 3, 4, 5, 6].map((n) => ({ id: 900000 + n, slug: `t${n}`, titleDe: `Karte ${n}`, format: 'TV', genres: ['Action'], keywords: [], streams: [], dubConfidence: 'high', coverImage: `https://image.tmdb.org/t/p/w500/bild${n}.jpg` }))
+const release = (n: number) => ({ slug: `r${n}`, titleId: 900000 + n, name: `Karte ${n}`, platform: 'netflix', releaseType: 'weekly', year: 2026, sources: ['https://example.org/x'], schedule: { firstEpisodeDate: '2026-12-01', lastEpisodeDate: '2027-02-01', episodeCount: 10 } })
 const gesamt = (ergebnisse: number) => ({ ergebnisse, mitSynchro: ergebnisse - 100, zahlen: {} })
-const kopf = { stand: HEUTE, titles, releases: [], gesamt: gesamt(6609), morgen: { tag: MORGEN, folge: [5, 0, 1, 2, 3], gesamt: gesamt(6610) } } as unknown as DatenbankKopf
+const kopf = { stand: HEUTE, titles, releases: [release(1), release(6)], gesamt: gesamt(6609), morgen: { tag: MORGEN, folge: [5, 0, 1, 2, 3], gesamt: gesamt(6610) } } as unknown as DatenbankKopf
 const meta = { genres: ['Action'], keywords: [], platforms: [], providers: [], years: [2026], titleCount: 6 } as unknown as DataMeta
 const karten = (html: string): string => [...html.matchAll(/Karte (\d)/g)].map((m) => m[1]).filter((n, i, l) => n !== l[i - 1]).join('')
 const alsMorgen = async <T>(f: () => Promise<T>): Promise<T> => {
@@ -62,6 +64,9 @@ const bilder = [...html.matchAll(/<img[^>]*>/g)].map((m) => / src="[^"]*bild(\d)
 pruefe('nur das erste Cover hat eine Quelle, die anderen warten wie in der Ansicht', bilder === '1---', bilder)
 pruefe('Kopfleiste und Werkzeugleiste des Handys sind dabei', html.includes('Alle Anbieter. Auf Deutsch.') && html.includes('Entdecken') && html.includes('fixed inset-x-0 bottom-0'))
 pruefe('wartende Cover ohne den grauen Rahmen, den der Browser um ein Bild ohne Quelle zeichnet', [...html.matchAll(/<img[^>]*>/g)].map((m) => / class="[^"]*\binvisible\b/.test(m[0])).join() === 'false,true,true,true')
+pruefe('der Anbieter kommt aus den Terminen der Kopfdatei', />Netflix</i.test(html))
+pruefe('der Reiter Datenbank ist gewählt', /bg-ak-gewaehlt[^>]*>(?:(?!<\/button>)[^])*>Datenbank<\/span>/.test(html))
+pruefe('derselbe Rahmen wie in der App', html.startsWith('<div class="flex min-h-full flex-col"><header') && html.includes(`<div class="${HAUPT_RAHMEN}">`))
 const marken = html.match(/ (?:id|href|role|tabindex|aria-[a-z]+|data-[a-z-]+)="/g)
 pruefe('keine Kennungen, Adressen und Marken der echten Liste', marken === null, marken)
 pruefe('keine zweite Hauptregion, keine Überschrift nur für Vorlesende, kein eigenes Vorladen', !/<main|<h1|<link|<script/.test(html))
@@ -87,14 +92,15 @@ try {
   mkdirSync(join(dist, 'data'))
   mkdirSync(join(dist, 'datenbank'))
   const datei = join(dist, 'datenbank/index.html')
-  writeFileSync(join(dist, 'data', 'datenbank-kopf.json'), JSON.stringify(kopf))
   writeFileSync(join(dist, 'data', 'meta.json'), JSON.stringify(meta))
   writeFileSync(datei, SEITE)
-  pruefe('Wache nach dem Bau: fehlt der Rohbau, obwohl die Kopfdatei gilt, ist das ein Mangel', rohbauMaengel(dist, HEUTE).length === 1)
+  pruefe('ohne Kopfdatei bleibt die Seite, wie sie war, und die Wache still', (await schreibeDatenbankRohbau(dist, HEUTE)).startsWith('keiner') && readFileSync(datei, 'utf8') === SEITE && rohbauMaengel(dist, HEUTE).length === 0)
+  writeFileSync(join(dist, 'data', 'datenbank-kopf.json'), JSON.stringify(kopf))
+  pruefe('Wache nach dem Bau: fehlt der Rohbau, obwohl die Kopfdatei gilt, ist das ein Mangel, auch am Folgetag', rohbauMaengel(dist, HEUTE).length === 1 && rohbauMaengel(dist, MORGEN).length === 1)
   pruefe('gilt sie nicht mehr, nicht', rohbauMaengel(dist, '2026-12-30').length === 0)
   pruefe('dann schreibt der Bau auch keinen', (await schreibeDatenbankRohbau(dist, '2026-12-30')).startsWith('keiner') && readFileSync(datei, 'utf8') === SEITE)
   const meldung = await schreibeDatenbankRohbau(dist, HEUTE)
-  pruefe('der Bau schreibt ihn in die Seite', meldung.startsWith('4 Karten') && karten(readFileSync(datei, 'utf8')) === '1234' && rohbauMaengel(dist, HEUTE).length === 0, meldung)
+  pruefe('der Bau schreibt ihn in die Seite', meldung.startsWith('4 Karten') && karten(readFileSync(datei, 'utf8')) === '1234' && readFileSync(datei, 'utf8').includes(`"${HEUTE}")</script>`) && rohbauMaengel(dist, HEUTE).length === 0, meldung)
 } finally {
   rmSync(dist, { recursive: true, force: true })
 }

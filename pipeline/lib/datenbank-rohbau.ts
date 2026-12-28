@@ -8,13 +8,12 @@
  * Er zeigt sich nur, wo er dasselbe ist: am Handy in zwei Spalten, am Tag des Baus, beim ersten Aufruf ohne gemerkte Listen (`bilderSkript` in `tools/vite-vorladen.ts` hat
  * dann das erste Cover vorgeladen). Sonst bleibt es beim Gerüst. Vorlesende hören ihn nicht (`aria-hidden`), sie bekommen wie bisher „Die Seite wird geladen“.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { DB_KOPF_DATEI, kopfSeite, type DatenbankKopf } from '../../shared/datenbank-kopf.ts'
 import type { DataMeta } from '../../shared/types.ts'
-import { EMPTY_FILTERS } from '../../web/src/lib/filters.ts'
 import { HAUPT_RAHMEN } from '../../web/src/lib/haupt-rahmen.ts'
 import { ROHBAU_SKRIPT, ROHBAU_STIL } from './rohbau-skript.ts'
 
@@ -23,8 +22,8 @@ export const ROHBAU_KARTEN = 4
 
 /** Was die Bausteine beim Laden und beim ersten Zeichnen vom Browser wissen wollen: ein Handy ohne alles Gemerkte. */
 const HANDY = {
-  window: { matchMedia: (q: string) => ({ matches: q.includes('max-width'), addEventListener() {} }), addEventListener() {}, navigator: {}, location: { hash: '', pathname: '/datenbank/' } },
-  document: { documentElement: { classList: { contains: () => true } }, querySelector: () => null },
+  window: { matchMedia: (q: string) => ({ matches: q.includes('max-width'), addEventListener() {} }), addEventListener() {}, navigator: {} },
+  document: { documentElement: { classList: { contains: () => true } } },
 }
 
 /** Führt `f` mit diesem Browser aus und räumt danach auf: Der übrige Bau erkennt Node daran, dass es kein `window` gibt. */
@@ -59,7 +58,13 @@ export async function rohbauHtml(kopf: DatenbankKopf, meta: DataMeta, heute: str
   const nichts = (): undefined => undefined
   const merkliste = { favorites: new Set<number>(), hidden: new Set<number>(), onToggleFavorite: nichts, onToggleHidden: nichts }
   return amHandy(async () => {
-    const [{ DatenbankBereich }, { Header }, { baueDataset }] = await Promise.all([import('../../web/src/components/DatenbankBereich.tsx'), import('../../web/src/components/Header.tsx'), import('../../web/src/lib/data.ts')])
+    /* Erst hier: Sie fragen schon beim Laden nach dem Browser. */
+    const [{ DatenbankBereich }, { Header }, { baueDataset }, { EMPTY_FILTERS }] = await Promise.all([
+      import('../../web/src/components/DatenbankBereich.tsx'),
+      import('../../web/src/components/Header.tsx'),
+      import('../../web/src/lib/data.ts'),
+      import('../../web/src/lib/filters.ts'),
+    ])
     const kopfleiste = h(Header, { view: 'datenbank', onView: nichts, onStart: nichts, startHref: '', hrefFuer: () => '', suche: '', setSuche: nichts, zurSuche: nichts, favorites: merkliste.favorites, einstellungen: nichts })
     const ansicht = h(DatenbankBereich, {
       ...merkliste,
@@ -98,19 +103,28 @@ export function mitRohbau(seite: string, rohbau: string, heute: string): string 
     .replace(WURZEL, () => `<div id="ak-rohbau" aria-hidden="true">${rohbau}</div>\n    <script>(${ROHBAU_SKRIPT})(${JSON.stringify(buendel[1])}, ${JSON.stringify(heute)})</script>\n    ${WURZEL}`)
 }
 
-const lies = <T>(dist: string, name: string): T => JSON.parse(readFileSync(resolve(dist, 'data', `${name}.json`), 'utf8')) as T
+const datenDatei = (dist: string, name: string): string => resolve(dist, 'data', `${name}.json`)
+const lies = <T>(datei: string): T => JSON.parse(readFileSync(datei, 'utf8')) as T
 const seiteVon = (dist: string): string => resolve(dist, 'datenbank/index.html')
+
+/** Die Kopfdatei im Bau, wenn sie an diesem Tag gilt; ohne sie startet die Datenbank aus den vollen Dateien (wie in `vite.config.ts`). */
+function kopfFuer(dist: string, heute: string): DatenbankKopf | undefined {
+  const datei = datenDatei(dist, DB_KOPF_DATEI)
+  if (!existsSync(datei)) return undefined
+  const kopf = lies<DatenbankKopf>(datei)
+  return kopfSeite(kopf, heute).stand === heute ? kopf : undefined
+}
 
 /** Schreibt den Rohbau in `dist/datenbank/index.html`; meldet, was geschah. */
 export async function schreibeDatenbankRohbau(dist: string, heute: string): Promise<string> {
-  const html = await rohbauHtml(lies<DatenbankKopf>(dist, DB_KOPF_DATEI), lies<DataMeta>(dist, 'meta'), heute)
-  if (!html) return `keiner (die Kopfdatei gilt am ${heute} nicht)`
+  const kopf = kopfFuer(dist, heute)
+  if (!kopf) return `keiner (keine Kopfdatei für den ${heute})`
+  const html = await rohbauHtml(kopf, lies<DataMeta>(datenDatei(dist, 'meta')), heute)
   writeFileSync(seiteVon(dist), mitRohbau(readFileSync(seiteVon(dist), 'utf8'), html, heute), 'utf8')
   return `${ROHBAU_KARTEN} Karten, ${Math.round(html.length / 1024)} KB`
 }
 
 /** Nach dem Bau: Gilt die Kopfdatei heute, muss die Seite ihre Karten tragen. Sonst fiele der schnelle Start still weg. */
 export function rohbauMaengel(dist: string, heute: string): string[] {
-  const gilt = kopfSeite(lies<DatenbankKopf>(dist, DB_KOPF_DATEI), heute).stand === heute
-  return gilt && !readFileSync(seiteVon(dist), 'utf8').includes('<div id="ak-rohbau"') ? ['/datenbank/ ohne die ersten Karten im HTML'] : []
+  return kopfFuer(dist, heute) && !readFileSync(seiteVon(dist), 'utf8').includes('<div id="ak-rohbau"') ? ['/datenbank/ ohne die ersten Karten im HTML'] : []
 }

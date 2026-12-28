@@ -130,6 +130,7 @@ pruefe('nur eine Staffel in der Eingabe: der Name, der sie trägt, der sichtbare
 pruefe('Kürzel von Hand', ['bc', 'tg', 'sds', 'ygo', 'csm'].map((k) => inListe([['Blaue Chroniken'], ['Turm Garten'], ['Sieben der Sieben'], ['Yes Good Old'], ['Cool Super Mix'], ['Black Clover'], ['Tokyo Ghoul'], ['The Seven Deadly Sins'], ['Yu-Gi-Oh!'], ['Chainsaw Man']], k)), [['Black Clover'], ['Tokyo Ghoul'], ['The Seven Deadly Sins'], ['Yu-Gi-Oh!'], ['Chainsaw Man']])
 pruefe('römische Zahlen zwei bis sechs', [2, 3, 4, 6].map((nr) => inListe([['Reihe'], ['Reihe II'], ['Reihe III'], ['Reihe IV'], ['Reihe VI']], `reihe staffel ${nr}`)), [['Reihe II'], ['Reihe III'], ['Reihe IV'], ['Reihe VI']])
 pruefe('Füllwörter in Name und Eingabe zählen bei Staffeln nicht', inListe([['Haus der Lichter', 'Haus Lichter Staffel 2 Neu'], ['Ein Haus der Lichter Staffel 2']], 'haus der lichter staffel 2'), ['Ein Haus der Lichter Staffel 2', 'Haus der Lichter'])
+pruefe('ein genauer Zweitname schlägt einen sichtbaren Namen, der so beginnt', inListe([['Eva Abenteuer'], ['Neon Genesis Evangelion', 'EVA']], 'eva'), ['Neon Genesis Evangelion', 'Eva Abenteuer'])
 pruefe('ein genauer Zweitname schlägt ein Wort im sichtbaren Namen', inListe([['Eule Eva'], ['Neon Genesis Evangelion', 'EVA']], 'eva'), ['Neon Genesis Evangelion', 'Eule Eva'])
 
 /* Verlag und Ausgabe */

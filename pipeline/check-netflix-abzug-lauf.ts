@@ -57,6 +57,7 @@ try {
   const datei = readFileSync(join(kulisse, 'data/netflix-abzug.json'), 'utf8')
   gleich('gespeichert ohne Beschreibung und Felder, je Staffel eine Zeile', [Object.keys(JSON.parse(datei) as object), datei.includes('Beschreibung'), datei.includes('runtimeSec'), datei.split('\n').filter((z) => z.includes('"seasonId"')).length], [['80164216', '80227705'], false, false, 10])
   const zugeordnet = lies<Record<string, { titleId: number; folgen: unknown[] }>>('data/prime-zugeordnet.json')!
+  gleich('die Liste ist im Diff lesbar', readFileSync(join(kulisse, LISTE), 'utf8').split('\n').length > 50, true)
   gleich('ein neuer Eintrag, der alte unverändert', [Object.keys(zugeordnet), zugeordnet['https://www.netflix.com/title/5']], [['https://www.netflix.com/title/5', 'https://www.netflix.com/title/80227705#abzug--65740'], ALT['https://www.netflix.com/title/5']])
   const liste = lies<Liste>(LISTE)!
   gleich('Pettersson zugeordnet, Miraculous offen mit Grund', [liste.zugeordnet.map((z) => z.seasonId), liste.offen.length, new Set(liste.offen.map((o) => o.grund))], [['2', '1'], 8, new Set(['kein Titel von uns zu dieser Adresse'])])

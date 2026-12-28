@@ -156,6 +156,8 @@ console.log('Zusammenstoß und Nachricht an die Anzeige')
   await Promise.all(wartet)
   gleich('nur das Menü ist neu: geschrieben, die Anzeige erfährt es', [(await r.json()) as object, gesendet.map((g) => ({ ...(g as object), zeit: 0 }))], [{ ok: true, abzug: '80227705' }, [{ typ: 'pruefung', plattform: 'netflix', zeit: 0 }]])
   gleich('ohne eine Abfrage auf `pruefung`', sql.filter((s) => /FROM pruefung/.test(s)), [])
+  await handlePruefung(post({ stapel: [{ plattform: 'netflix', url: URL_, abzug: abzug() }] }), env)
+  gleich('im Stapel ebenso', sql.filter((s) => /FROM pruefung/.test(s)), [])
 }
 
 console.log('Seitenweise und ab einem Zeitpunkt')
@@ -206,9 +208,11 @@ console.log('Einzelne Meldungen: mit und ohne Abzug dasselbe')
 
 console.log('Prüfliste: gedeckt, sobald der Abzug samt Ton vollständig ist')
 {
-  const offen = async (a: Abzug | null, ziel: Record<string, unknown> = {}) => {
+  const offen = async (a: Abzug | null, ziel: Record<string, unknown> = {}, meldungen: [staffel: number | null, nr: number | null][] = [], am = '') => {
     const w = welt()
     if (a) await w.schicke(a)
+    if (am) w.stelleZurueck(am)
+    for (const [staffel, nr] of meldungen) await w.sende({ plattform: 'netflix', url: URL_, vorhanden: 'ja', ton_de: 'ja', art: 'gemessen', staffel, folge_nr: nr, folge: `9${staffel}${nr}` })
     stand.anbieter = [{ name: 'Netflix', plattform: 'netflix', offen: 1, gesamt: 9, gemeldet: 0, ziele: [{ url: URL_, titel: 'Pettersson und Findus', staffeln: [1, 2], ...ziel }] }]
     const r = (await lies(w.env, 'stand=1')) as { anbieter: { ziele: unknown[] }[] }
     stand.anbieter = []
@@ -227,6 +231,11 @@ console.log('Prüfliste: gedeckt, sobald der Abzug samt Ton vollständig ist')
   gleich('Menüeintrag ohne Folgenzahl: die geladenen Folgen zählen', await offen(aendere((a) => { (a.menue[0] as { folgen: null }).folgen = null })), 0)
   gleich('ohne Menü: eine Staffel genügt', await offen(aendere((a) => { a.menue = []; a.menueLaenge = 0; a.staffeln.pop() })), 0)
   gleich('Wiedervorlage nach dem Abzug: bleibt', await offen(abzug(), { seit: '2999-01-01' }), 1)
+  gleich('… mit demselben Zeitpunkt: gedeckt', await offen(abzug(), { seit: '2026-01-02T10:00:00Z' }, [], '2026-01-02T10:00:00Z'), 0)
+  /* Nach dem Listenbau zählt jede Meldung ohnehin als angekommen; hier geht es um die davor. */
+  stand.erzeugtAm = '2999-01-01T00:00:00.000Z'
+  gleich('einzelne Meldungen decken wie bisher: jede offene Staffel eine', [await offen(null, {}, [[1, 4], [2, 1]]), await offen(null, {}, [[1, 4]]), await offen(null, { staffeln: [1] }, [[null, 3]]), await offen(null, {}, [[1, null], [2, null]]), await offen(null, { seit: '2999-01-01' }, [[1, 4], [2, 1]])], [0, 1, 0, 1, 1])
+  stand.erzeugtAm = '2020-01-02T00:00:00.000Z'
 }
 
 console.log('Löschen')
@@ -234,8 +243,9 @@ console.log('Löschen')
   const w = welt()
   await w.schicke(abzug())
   await w.schicke(abzug(), 'https://www.netflix.com/title/900')
+  await w.sende({ plattform: 'netflix', url: URL_, vorhanden: 'ja', ton_de: 'ja', art: 'gemessen', staffel: 1, folge_nr: 1, folge: '900101' })
   await handlePruefung(loesche({ url: URL_ }), w.env)
-  gleich('die Adresse nimmt ihren Abzug mit, den anderen nicht', (await w.abzuege()).abzuege.map((a) => a.reihe), ['900'])
+  gleich('die Adresse nimmt Folgen und Abzug mit, den anderen Abzug nicht', w.db.prepare('SELECT url FROM titel_zeile').all().map((z) => z.url), ['netflix-abzug:900'])
 }
 
 if (fehler) {

@@ -131,13 +131,11 @@ export function listenMaengel(abzuege: AbzugDatei, liste: AbzugListe): string[] 
   return maengel
 }
 
-/** Die Abzüge als Datei: je Staffel eine Zeile, nach Kennung geordnet. */
+/** Die Abzüge als Datei: je Staffel eine Zeile, nach Kennung geordnet (Zahlen als Schlüssel hält JavaScript aufsteigend). */
 export function abzugText(abzuege: AbzugDatei): string {
-  const zeilen = Object.keys(abzuege)
-    .sort((a, b) => Number(a) - Number(b))
-    .map((k) => {
-      const { staffeln, ...rest } = abzuege[k]!
-      return ` ${JSON.stringify(k)}:${JSON.stringify(rest).slice(0, -1)},"staffeln":[\n${staffeln.map((s) => `  ${JSON.stringify(s)}`).join(',\n')}\n ]}`
-    })
+  const zeilen = Object.entries(abzuege).map(([k, { staffeln, ...rest }]) => {
+    const je = staffeln.map((s) => `  ${JSON.stringify(s)}`).join(',\n')
+    return ` ${JSON.stringify(k)}:${JSON.stringify(rest).slice(0, -1)},"staffeln":[\n${je}\n ]}`
+  })
   return `{\n${zeilen.join(',\n')}\n}\n`
 }

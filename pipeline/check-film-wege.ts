@@ -29,6 +29,7 @@ const { schreibeAnimationsfilme } = await import('./bau/animationsfilme.ts')
 const { lagereCartoonHandlungenAus } = await import('./bau/cartoon-handlungen.ts')
 const { ergaenzeFilmWege, filmWege, wegName } = await import('./bau/film-wege.ts')
 const { synopsenDatei } = await import('../shared/synopsis-gruppe.ts')
+const { baueIstTot } = await import('./lib/adresse-tot.ts')
 const { stripAffiliate } = await import('../shared/mappings-anbieter.ts')
 
 let verletzt = 0
@@ -95,6 +96,9 @@ pruefe('ZDF, ARD, Videobuster, Paramount+, Plex: Seite und Anker bleiben', [
 pruefe('dieselben Namen bei einem anderen Anbieter bleiben', [
   rein('https://shop.invalid/x?at=2&ct=1&campaign=3&at_medium=4&searchReferral=5'), rein('https://notzdf.de/x?at_medium=4'), rein('https://watch.amazon.de/detail?gti=amzn1.dv.gti.1'),
 ], ['https://shop.invalid/x?at=2&ct=1&campaign=3&at_medium=4&searchReferral=5', 'https://notzdf.de/x?at_medium=4', 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.1'])
+const mitKennung = `${SERIE}?at=1000l3V2&ct=app_tv`
+const istTot = baueIstTot(new Set([SERIE]), (url) => url === MAXDOME)
+pruefe('eine tote Adresse gilt auch mit Partnerkennung als tot, eine andere nicht', [istTot(mitKennung), istTot(SERIE), istTot(`${MAXDOME}?utm_source=x`), istTot(`${SERIE}1?at=1`), baueIstTot(new Set([mitKennung]), () => false)(mitKennung)], [true, true, true, false, true])
 
 const FILM = -100900001
 const ZWEITER = -100900033

@@ -1,7 +1,7 @@
 /**
  * Abgleich der Anime2You-Monatsübersichten „Disc-Neuheiten" mit den Disc-Terminen im Kalender: Was die Übersicht nennt und der Kalender nicht kennt,
- * wird aufgelistet (Anlass 06.10.2026: vier KSM-Ultimate-Editions am 22.10. fehlten). Nur Auskunft, Exit 0 — übernommen wird von Hand, nach Prüfung von
- * Titel und Staffel.
+ * wird aufgelistet (Anlass 06.10.2026: vier KSM-Ultimate-Editions am 22.10. fehlten). Nur Auskunft, Exit 0. Was
+ * eindeutig ist, übernimmt der Bau selbst (`lib/disc-aus-uebersicht.ts`, seit 28.12.2026); der Rest braucht einen Handeintrag.
  *
  * Aufruf: npx tsx pipeline/check-disc-uebersicht.ts [--holen]   (--holen liest die Übersichten live, sonst aus data/proposals/anime2you.json;
  * fehlt dort eine Zeilenliste, ruft es nur mit --abrufen, --holen oder in GitHub Actions ab)

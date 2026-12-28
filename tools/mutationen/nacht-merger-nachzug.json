@@ -132,13 +132,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-wahl.mjs:326 Nachzug: Fork zugelassen",
+    "name": "tools/nacht-merger-wahl.mjs:353 Nachzug: Fork zugelassen",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "if (pr.fremd === true) return 'Zweig aus einem Fork: nicht nachziehbar'",
         "ersetze": "if (false) return null",
-        "zeile": 326
+        "zeile": 353
       }
     ],
     "tests": [
@@ -146,13 +146,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-wahl.mjs:328 Nachzug: Workflow-PR zugelassen",
+    "name": "tools/nacht-merger-wahl.mjs:355 Nachzug: Workflow-PR zugelassen",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "if (workflow !== undefined) return `berührt ${workflow}: Workflow-PR nur von Hand`",
         "ersetze": "if (false) return null",
-        "zeile": 328
+        "zeile": 355
       }
     ],
     "tests": [
@@ -160,13 +160,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-wahl.mjs:330 Nachzug: ohne Freigabe",
+    "name": "tools/nacht-merger-wahl.mjs:357 Nachzug: ohne Freigabe",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "return frei.frei ? null : `nicht abgenommen (${frei.grund})`",
         "ersetze": "return null",
-        "zeile": 330
+        "zeile": 357
       }
     ],
     "tests": [
@@ -174,13 +174,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-wahl.mjs:318 nurDirty: auch BLOCKED",
+    "name": "tools/nacht-merger-wahl.mjs:345 nurDirty: auch BLOCKED",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-wahl.mjs",
         "suche": "pr.mergeStateStatus === 'DIRTY' && vorabGrund",
         "ersetze": "pr.mergeStateStatus !== 'CLEAN' && vorabGrund",
-        "zeile": 318
+        "zeile": 345
       }
     ],
     "tests": [
@@ -188,13 +188,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:547 Ablauf: Riegel zählt nicht",
+    "name": "tools/nacht-merger.mjs:551 Ablauf: Riegel zählt nicht",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
         "suche": "  z.nachzuege += 1\n  welt.zeile(nachzugZeile(pr, r))",
         "ersetze": "  welt.zeile(nachzugZeile(pr, r))",
-        "zeile": 547
+        "zeile": 551
       }
     ],
     "tests": [
@@ -202,13 +202,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:530 Ablauf: Vorgänger nie gefragt",
+    "name": "tools/nacht-merger.mjs:534 Ablauf: Vorgänger nie gefragt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
         "suche": "if (nachzugGrund(voll)?.startsWith('nicht abgenommen'))",
         "ersetze": "if (false)",
-        "zeile": 530
+        "zeile": 534
       }
     ],
     "tests": [
@@ -230,13 +230,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger.mjs:668 Ablauf: DIRTY-PRs auf main nie nachgezogen",
+    "name": "tools/nacht-merger.mjs:672 Ablauf: DIRTY-PRs auf main nie nachgezogen",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger.mjs",
         "suche": "for (const pr of dirty.filter((p) => !aufZug(p))) unionNachzugFall(welt, pr, z)",
         "ersetze": "",
-        "zeile": 668
+        "zeile": 672
       }
     ],
     "tests": [
@@ -250,7 +250,7 @@
         "datei": "tools/nacht-merger.mjs",
         "suche": "zugNachzug(welt, z, dirty.filter(aufZug))",
         "ersetze": "zugNachzug(welt, z)",
-        "zeile": 667
+        "zeile": 671
       }
     ],
     "tests": [

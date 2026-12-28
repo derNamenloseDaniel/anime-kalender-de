@@ -24,7 +24,7 @@ export const setzeZeile = (stueck, neu) => stueck.replace(/("zeile"\s*:\s*)\d+/,
 
 /** Ersetzt im Text eines Anker-Objekts `zeile` und setzt `zeilentext` direkt dahinter; `null` nimmt ein vorhandenes Feld weg. */
 export function setzeOrt(stueck, zeile, zeilentext) {
-  const ohne = stueck.replace(/\s*,\s*"zeilentext"\s*:\s*"(?:[^"\\]|\\.)*"/, '')
+  const ohne = stueck.replace(/,\s*"zeilentext"\s*:\s*"(?:[^"\\]|\\.)*"/, '')
   const feld = zeilentext === null ? '' : `, "zeilentext": ${JSON.stringify(zeilentext)}`
   return ohne.replace(/("zeile"\s*:\s*)\d+/, (_, kopf) => kopf + zeile + feld)
 }

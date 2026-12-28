@@ -77,7 +77,8 @@ export function basisLeser(cwd, env, ref, lies) {
     const felder = getrennt(gitGross(['diff', '--name-status', '--no-renames', '-z', stand, '--'], cwd))
     for (let i = 0; i < felder.length; i += 2) vorher.set(felder[i + 1], felder[i] === 'A' ? null : undefined)
     for (const pfad of getrennt(gitGross(['ls-files', '--others', '--exclude-standard', '-z'], cwd))) vorher.set(pfad, null)
-  } catch {
+  } catch (e) {
+    console.warn(`ratsche-basis: Baum der Basis ${stand ?? ref} nicht lesbar (${e.message.split('\n')[0]})`)
     return null
   }
   return (pfad) => {

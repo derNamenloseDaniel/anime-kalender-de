@@ -8,8 +8,11 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import { readJson, ROOT } from './lib/util.ts'
 import type { NewsEintrag } from '../shared/news-typen.ts'
+import type { Release } from '../shared/types.ts'
 import { felderAenderungen } from './lib/news-felder-fest.ts'
 import { fruehererStreamBelegt, ladeGeschichten } from './lib/titel-geschichte.ts'
+import { schonImStream } from './lib/news-schon-im-stream.ts'
+import type { NewsHistorie } from './lib/news.ts'
 
 const DATEI = 'public/data/news.json'
 const git = (...a: string[]): string => execFileSync(process.env.GIT_EXE ?? 'git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -31,7 +34,9 @@ export function main(argv: string[]): number {
     return 1
   }
   const jetzt = readJson<NewsEintrag[]>(DATEI, [])
-  const zeilen = vorstand ? felderAenderungen(vorstand, jetzt, fruehererStreamBelegt(ladeGeschichten())) : []
+  const ausGeschichte = fruehererStreamBelegt(ladeGeschichten())
+  const lief = schonImStream(readJson<NewsHistorie>('data/news-historie.json', { zuerst: {} }), readJson<Release[]>('public/data/releases.json', []))
+  const zeilen = vorstand ? felderAenderungen(vorstand, jetzt, (e, m) => ausGeschichte(e, m) || lief(e, m)) : []
   for (const z of zeilen) console.error(`FEHLER: ${z}`)
   console.log(`check-news-felder-bestand: ${jetzt.length} Einträge gegen ${vorstand ? `${vorstand.length} des Vorstands ${ref}` : `Vorstand ${ref} ohne news.json`}, ${zeilen.length} geänderte Felder`)
   console.log(`VERSTÖSSE: ${zeilen.length}`)

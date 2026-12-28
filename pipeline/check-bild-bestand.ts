@@ -8,10 +8,12 @@ import { readFileSync } from 'node:fs'
 import type { SaisonDatei, SaisonKatalogTitel } from '../web/src/lib/saison.ts'
 import { ausblickGruppen } from '../web/src/lib/saison-ausblick.ts'
 import { todayIso } from '../shared/time.ts'
-import { istSerie, saisonVon, saisonZeitraum, type SaisonTag } from '../shared/saison.ts'
+import { saisonDesTitels } from '../shared/saison-titel.ts'
+import { istSerie, saisonVon, saisonZeitraum } from '../shared/saison.ts'
 import { sortiereNachTitel } from '../web/src/lib/titel-sortierung.ts'
 import { anzeigeName } from '../shared/titles.ts'
-import type { Title } from '../shared/types.ts'
+import type { Release, Title } from '../shared/types.ts'
+import { releasesNachTitel } from './bau/saison-deutsch.ts'
 import { kernOhneCover } from './lib/kern-ohne-cover.ts'
 
 let fehler = 0
@@ -69,12 +71,17 @@ console.log('Saison-Ausblick: nichts fällt weg')
   const voll = jsonDatei<Title[]>('titles.json')
   /* Die Seite rechnet auf dem Kern, nicht auf dem vollen Bestand — sonst bliebe eine Serie ohne Release unbemerkt draußen (Devil May Cry: Staffel 2). */
   const titel = jsonDatei<Title[]>('titles-core.json')
+  const nachTitel = releasesNachTitel(jsonDatei<Release[]>('releases.json'))
   const datei = jsonDatei<SaisonDatei>('saison.json')
   const ausblick = jsonDatei<{ katalog: SaisonKatalogTitel[] }>('saison-ausblick.json').katalog
-  const gruppen = ausblickGruppen(titel, new Map(), datei, ausblick, heute)
+  const gruppen = ausblickGruppen(titel, nachTitel, datei, ausblick, heute)
   const inGruppen = gruppen.flatMap((g) => g.zeilen.map((z) => z.id))
   /* Quellmenge: kommende Serien des Hauptbestands (Saison nach der laufenden, oder ohne Saison im laufenden Jahr oder später) und alle Katalogtitel der Ausblick-Datei. */
-  const kommend = (t: Title) => istSerie(t.format) && Boolean(t.jpYear) && (t.jpSeason ? saisonZeitraum({ jahr: t.jpYear!, saison: t.jpSeason as SaisonTag['saison'] })[0] > saisonZeitraum(saisonVon(heute))[1] : t.jpYear! >= saisonVon(heute).jahr)
+  const kommend = (t: Title) => {
+    if (!istSerie(t.format) || !t.jpYear) return false
+    const saison = saisonDesTitels(t, nachTitel.get(t.id), datei.jp[String(t.id)], heute)
+    return saison ? saisonZeitraum(saison)[0] > saisonZeitraum(saisonVon(heute))[1] : t.jpYear >= saisonVon(heute).jahr
+  }
   const quelle = new Set([...voll.filter(kommend).map((t) => t.id), ...ausblick.map((k) => k.id)])
   pruefe('jede Serie der Quellmenge steht in genau einer Gruppe', inGruppen.length === new Set(inGruppen).size && [...quelle].every((i) => inGruppen.includes(i)), [...quelle].filter((i) => !inGruppen.includes(i)))
 }

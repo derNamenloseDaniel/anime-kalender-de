@@ -12,7 +12,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:cr-GT00383994@2026-12-23@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20261223T151500Z
 DTEND:20261223T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 9/≈24
@@ -23,7 +23,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2026-12-23@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
@@ -34,17 +34,17 @@ CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-161964-tv-prosieben-maxx@2026-12-26@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20261225T231500Z
 DTEND:20261225T234500Z
 SUMMARY:The Eminence in Shadow: Staffel 2 – Folge 12
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: Wöchentlich (Simuldub)
- \nDetails: https://anime-kalender.de/t/14941/
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nDetail
+ s: https://anime-kalender.de/t/14941/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:last-boss-s2-crunchyroll@2026-12-26@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20261226T133000Z
 DTEND:20261226T140000Z
 SUMMARY:A Wild Last Boss Appeared! – Staffel 2 – Folge 11/12
@@ -54,7 +54,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00384006@2026-12-27@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20261227T140000Z
 DTEND:20261227T143000Z
 SUMMARY:Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Stars
@@ -65,7 +65,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-186541-primevideo@2026-12-27@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20261227T150000Z
 DTEND:20261227T153000Z
 SUMMARY:Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Stars
@@ -78,7 +78,7 @@ CATEGORIES:Prime Video
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2026-12-30@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20261230T151500Z
 DTEND:20261230T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 10/≈24
@@ -91,18 +91,19 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2026-12-30@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 2/8
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
+ lge 2/8 (Synchro offen)
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
+ er Termin ist belegt\, eine deutsche Synchro nicht.\nUhrzeit noch nicht be
+ stätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:last-boss-s2-crunchyroll@2027-01-02@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270102T133000Z
 DTEND:20270102T140000Z
 SUMMARY:A Wild Last Boss Appeared! – Staffel 2 – Folge 12/12
@@ -114,7 +115,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-01-06@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270106T151500Z
 DTEND:20270106T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 11/≈24
@@ -127,18 +128,19 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-06@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 3/8
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
+ lge 3/8 (Synchro offen)
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
+ er Termin ist belegt\, eine deutsche Synchro nicht.\nUhrzeit noch nicht be
+ stätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:virgin-road-vol2@2027-01-08@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Virgin Road – Vol. 2 (Disc)
@@ -148,7 +150,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-01-13@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270113T151500Z
 DTEND:20270113T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 12/≈24
@@ -161,18 +163,19 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-13@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 4/8
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
+ lge 4/8 (Synchro offen)
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
+ er Termin ist belegt\, eine deutsche Synchro nicht.\nUhrzeit noch nicht be
+ stätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:shield-hero-s4-vol2@2027-01-15@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:The Rising of the Shield Hero – Staffel 4 – Vol. 2 (Disc)
@@ -182,7 +185,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:as-a-reincarnated-aristocrat-s2-vol2@2027-01-15@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:As a Reincarnated Aristocrat – Staffel 2 – Vol. 2 (Disc)
@@ -193,7 +196,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:re-zero-s3-vol3@2027-01-15@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Re:ZERO – Staffel 3 – Vol. 3 (Disc)
@@ -203,7 +206,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-01-20@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270120T151500Z
 DTEND:20270120T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 13/≈24
@@ -216,18 +219,19 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-20@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 5/8
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
+ lge 5/8 (Synchro offen)
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
+ er Termin ist belegt\, eine deutsche Synchro nicht.\nUhrzeit noch nicht be
+ stätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-01-27@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270127T151500Z
 DTEND:20270127T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 14/≈24
@@ -240,18 +244,19 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-01-27@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 6/8
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
+ lge 6/8 (Synchro offen)
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
+ er Termin ist belegt\, eine deutsche Synchro nicht.\nUhrzeit noch nicht be
+ stätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-171019-disc@2027-01-28@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:Isekai Onsen Paradise (Disc)
@@ -261,7 +266,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:loner-life-vol2@2027-01-29@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Loner Life in Another World – Vol. 2 (Disc)
@@ -272,7 +277,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-03@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270203T151500Z
 DTEND:20270203T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 15/≈24
@@ -285,18 +290,19 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-02-03@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 7/8
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
+ lge 7/8 (Synchro offen)
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
+ er Termin ist belegt\, eine deutsche Synchro nicht.\nUhrzeit noch nicht be
+ stätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:im-standing-on-a-million-lives-s2-box@2027-02-05@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:I'm Standing on a Million Lives – Staffel 2 (Disc)
@@ -307,7 +313,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:mushoku-tensei-s1-gesamtausgabe@2027-02-05@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Mushoku Tensei: Jobless Reincarnation – Staffel 1 (Gesamtausgabe)
@@ -318,7 +324,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-10@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270210T151500Z
 DTEND:20270210T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 16/≈24
@@ -331,18 +337,19 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-202282-disneyplus@2027-02-10@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw – Fo
- lge 8/8
-DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich (Simuldub)\nUhrze
- it noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/17182/
+ lge 8/8 (Synchro offen)
+DESCRIPTION:Plattform: Disney+\nRelease-Art: Wöchentlich\nSynchro offen: D
+ er Termin ist belegt\, eine deutsche Synchro nicht.\nUhrzeit noch nicht be
+ stätigt.\nDetails: https://anime-kalender.de/t/17182/
 CATEGORIES:Disney+
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-17@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270217T151500Z
 DTEND:20270217T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 17/≈24
@@ -355,7 +362,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:tsukimichi-s1-gesamtausgabe@2027-02-19@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:TSUKIMICHI: Moonlit Fantasy – Staffel 1 (Gesamtausgabe) (Disc)
@@ -365,7 +372,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-170577-disc@2027-02-19@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Campfire Cooking in Another World with My Absurd Skill: Staffel 2 (
@@ -377,7 +384,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-24@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270224T151500Z
 DTEND:20270224T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 18/≈24
@@ -390,7 +397,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:hell-mode-staffel-1-komplettbox@2027-02-25@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:Hell Mode – Staffel 1 – Komplettbox (Disc)
@@ -402,7 +409,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-1132-disc@2027-02-25@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:Digimon Frontier (Disc)
@@ -412,7 +419,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:virgin-road-vol3@2027-02-26@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Virgin Road – Vol. 3 (Disc)
@@ -422,7 +429,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-03@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270303T151500Z
 DTEND:20270303T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 19/≈24
@@ -435,7 +442,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-186794-disc@2027-03-05@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:My Status as an Assassin Obviously Exceeds the Hero’s (Disc)
@@ -446,7 +453,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-a2y-176298-disc-2027-03-05@2027-03-05@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Tales of Wedding Rings: Staffel 2 (Disc)
@@ -457,7 +464,7 @@ CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-10@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270310T151500Z
 DTEND:20270310T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 20/≈24
@@ -470,7 +477,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-17@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270317T151500Z
 DTEND:20270317T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 21/≈24
@@ -483,7 +490,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-24@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270324T151500Z
 DTEND:20270324T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 22/≈24
@@ -496,7 +503,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-31@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270331T141500Z
 DTEND:20270331T144500Z
 SUMMARY:Magic Knight Rayearth – Folge 23/≈24
@@ -509,7 +516,7 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-04-07@anime-kalender-de
-DTSTAMP:20261228T133959Z
+DTSTAMP:20261228T151421Z
 DTSTART:20270407T141500Z
 DTEND:20270407T144500Z
 SUMMARY:Magic Knight Rayearth – Folge 24/≈24

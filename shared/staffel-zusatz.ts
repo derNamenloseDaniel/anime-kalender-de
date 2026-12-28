@@ -1,0 +1,11 @@
+/** Die Staffelangabe am Ende eines eingedeutschten Namens („Staffel 3 - Teil 2“, „Finale Staffel“, „Teil 2“, auch in Klammern). */
+const ZUSATZ = /\s(\(?(?:(?:(?:Die )?finale Staffel|Staffel \d+)(?: - Teil \d+(?: & Teil \d+)?)?|Teil \d+)\)?)$/i
+
+/**
+ * Trennt einen Namen (schon durch `eindeutschenStaffel`) in `kopf` und `zusatz`: Eine Karte kürzt nur den Kopf, die Staffel bleibt lesbar. Der Bau
+ * sucht mit dem Kopf den deutschen Namen der Reihe. Ohne Staffelangabe am Ende ist `zusatz` leer.
+ */
+export function staffelZusatz(name: string): { kopf: string; zusatz: string } {
+  const m = ZUSATZ.exec(name)
+  return m ? { kopf: name.slice(0, m.index).trimEnd(), zusatz: m[1]! } : { kopf: name, zusatz: '' }
+}

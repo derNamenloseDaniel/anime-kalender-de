@@ -192,8 +192,8 @@ async function messe(browser, breite, thema, kaputt) {
 /** Die große Kachel ohne Banner, erst mit beiden Bildern, dann nur mit dem leichten; ohne Rollen, sie steht oben. */
 async function messeOhneBanner(browser, breite, thema, kaputt) {
   const seite = await oeffne(browser, breite, thema, antworteOhneBanner)
-  /* Kommt das zweite Bild nicht, meldet `zustandFehler` es. */
-  await seite.waitForFunction(beideDa, null, { timeout: 20_000 }).catch(() => {})
+  /* Kommt das zweite Bild nicht, meldet `zustandFehler` es rot. */
+  await seite.waitForFunction(beideDa, null, { timeout: 20_000 }).catch((e) => console.error(`  ${breite} px ${thema}: zweites Bild nicht da (${e.message.split('\n')[0]})`))
   await seite.evaluate(dekodiere)
   if (kaputt) await seite.addStyleTag({ content: KAPUTT })
   const ergebnisse = []

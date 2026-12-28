@@ -80,6 +80,24 @@ assert.match(startDateien('<html></html>').fehler, /Einstiegsskript/)
 assert.match(startDateien(html().replace(/<link rel="stylesheet"[^>]*>/g, '')).fehler, /Stylesheet/)
 assert.match(startDateien(html().replace(/teil = \[[^\]]*\]/, '')).fehler, /Vorlade-Skript/)
 
+// Zwei Wochen im Skript: Der Besuch lädt eine davon, gezählt wird die größere, und der Code bleibt gleich.
+{
+  const zwei = html().replace('</script></head>', ' if (heute >= "2026-12-28") { teil = ["meta","woche-start-naechste"]; }</script></head>')
+  const beide = startDateien(zwei)
+  assert.deepEqual([beide.dateien, beide.woche, beide.naechste], [IMMER, ['data/woche-start.json'], ['data/woche-start-naechste.json']])
+  assert.deepEqual(start.naechste, [])
+  const urteil = (laufende, naechste) => {
+    const dist = kulisse({ ...alle, 'data/woche-start.json': laufende, ...(naechste ? { 'data/woche-start-naechste.json': naechste } : {}) }, zwei)
+    const r = bewerte(dist)
+    aufraeumen(dist)
+    return r
+  }
+  const [kleiner, groesser] = [urteil(5000, 3000), urteil(3000, 5000)]
+  for (const r of [kleiner, groesser]) assert.match(r.text, /^start-budget: 31\.\d KB gzip, .*\(Code 26\.\d von 180[.]0 KB, Woche 4\.9 von/)
+  assert.deepEqual([urteil(3000, 11000).code, urteil(11000, 3000).code], [1, 1], 'jede der beiden Wochen hält die Grenze')
+  assert.match(urteil(5000).text, /Datei fehlt in .*: data\/woche-start-naechste\.json$/)
+}
+
 // Schreibformen: Reihenfolge der Attribute, Anführungszeichen, klassisches Skript, Font-Preload — jede wird gezählt, keine fehlt still.
 const form = (alt, neu, erwartet) => assert.deepEqual(startDateien(html().replace(alt, neu)).dateien, erwartet, neu)
 form('<link rel="stylesheet" crossorigin href="/assets/index-G.css">', '<link href="/assets/index-G.css" rel="stylesheet">', IMMER)

@@ -7,6 +7,7 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [Titelseite: Das Panel startet aus den Daten der Seite (25.12.2026)](titelseite-startet-aus-der-seite-25-12-2026.md)
 - [Neue große Datendatei: erst die Zeile, dann die Datei (25.12.2026)](neue-datendatei-erst-in-die-quellen-liste-25-12-2026.md)
 - [Zeitprobe: was allein durch Zeitablauf rot wird (25.12.2026)](zeitprobe-25-12-2026.md)
+- [Jahreswechsel durchgespielt (28.12.2026)](jahreswechsel-durchgespielt-28-12-2026.md)
 - [Zug-Tor: 240 s, nahe Prüfungen zuerst, gleicher Inhalt zählt nicht (26.12.2026)](zug-tor-240-s-und-gleicher-inhalt-26-12-2026.md)
 - [Zug-Abfahrt: Der Bestandsbau senkt während der Kette eine Grenze (26.12.2026)](zug-abfahrt-gesenkte-grenzen-26-12-2026.md)
 - [Zug-Herkunft: Läufe nach dem Merge zählen nicht (26.12.2026)](zug-herkunft-nebenlauf-nach-dem-merge-26-12-2026.md)
@@ -17,4 +18,5 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [News und Entdecken: das größte Bild zuerst (27.12.2026)](news-und-entdecken-das-groesste-bild-zuerst-27-12-2026.md)
 - [News startet mit dem Anfang: Kopfdatei und Paket geteilt (27.12.2026)](news-startet-mit-dem-anfang-27-12-2026.md)
 - [Startdatei der Woche mit fester Größe (28.12.2026)](startdatei-der-woche-feste-groesse-28-12-2026.md)
+- [Montags früh aus der Startdatei: die Folgewoche liegt bereit (28.12.2026)](montags-frueh-aus-der-startdatei-28-12-2026.md)
 - [Entdecken unter 2,5 s: kleine Cover im Mosaik (28.12.2026)](entdecken-kleine-cover-28-12-2026.md)

@@ -8,6 +8,11 @@ import type { WochenDatei } from './wochen-datei.ts'
  */
 export const WOCHE_START = 'woche-start'
 export const WOCHE_REST = 'woche-rest'
+/**
+ * Dasselbe Paar für die Woche danach (`pipeline/lib/naechste-woche.ts`): Ab Montag 0 Uhr startet der Kalender daraus, bis der nächste Bau ausgeliefert ist.
+ * Skript im Kopf und App wählen nach der Uhr des Besuchers eines der beiden Paare, geladen wird nur dieses.
+ */
+export const NAECHSTE_WOCHE = { start: `${WOCHE_START}-naechste`, rest: `${WOCHE_REST}-naechste` } as const
 
 /** Obergrenze der Startdatei (gzip); das Start-Budget rechnet mit derselben Zahl (`tools/start-budget.mjs`). */
 export const WOCHE_START_GRENZE = 10 * 1024

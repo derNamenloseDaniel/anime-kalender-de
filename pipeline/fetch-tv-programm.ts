@@ -32,7 +32,7 @@ import { recordSource } from './lib/health.ts'
 import { todayIso } from '../shared/time.ts'
 import { meldeAnClaude } from './lib/meldung.ts'
 import { senderGelesenNeu, senderMeldung, stilleSender, stilleSenderZeilen, type SenderTage } from './lib/tv-sender-wache.ts'
-import { istKalenderTag } from './lib/kalender-tag.ts'
+import { istKalenderTag, jahrOhneAngabe } from './lib/kalender-tag.ts'
 import { guidesLesen, type Guides } from './lib/tv-guide-abruf.ts'
 
 const DATEI = 'data/tv-programm.json'
@@ -237,7 +237,7 @@ export function baldImTv(
     if (zeit[1] === 'Morgen') tag = tagDanach(heute)
     else if (zeit[1] === 'Übermorgen') tag = tagDanach(tagDanach(heute))
     else if (zeit[2]) {
-      const jahr = Number(heute.slice(0, 4)) + (Number(zeit[3]) < Number(heute.slice(5, 7)) - 6 ? 1 : 0)
+      const jahr = jahrOhneAngabe(Number(zeit[3]), heute) // „31.12.“ am 1. Januar ist gestern, nicht in 364 Tagen
       if (!istKalenderTag(jahr, Number(zeit[3]), Number(zeit[2]))) continue
       tag = `${jahr}-${zeit[3]}-${zeit[2]}`
     }

@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url'
 import type { Title } from '../shared/types.ts'
 import { handFaellig, handNachTitel, pruefeHandliste, type HandZuordnung } from './lib/jw-handzuordnung.ts'
 import { warteschlange } from './lib/jw-schlange.ts'
-import { widerlegteAndereWerke, type AndereWerke } from './lib/ohne-weg-andere-werke.ts'
+import { ohneVerworfenen, widerlegteAndereWerke, type AndereWerke } from './lib/ohne-weg-andere-werke.ts'
 
 const REPO = join(import.meta.dirname, '..')
 
@@ -91,6 +91,13 @@ pruefe('Wächter-Gegenfall: ohne deutschen Ton (1), über Namen zugeordnet (3), 
 pruefe('Wächter-Gegenfall: andere jwId im Eintrag', widerlegteAndereWerke(bestand, [andere(2, 'tm7')], tmdbVon).length === 0)
 pruefe('Wächter-Gegenfall: unser Titel ohne TMDB-Kennung', widerlegteAndereWerke(bestand, [andere(2, 'ts2')], () => undefined).length === 0)
 pruefe('Wächter: leere Liste', widerlegteAndereWerke(bestand, [], tmdbVon).length === 0)
+
+/* Gelistete Seite: gesperrt nur für genau diesen Titel und genau diese Kennung. */
+const sperren = [andere(1, 'ts1'), andere(2, 'ts2')]
+pruefe('ohneVerworfenen: gelisteter Titel und Seite', ohneVerworfenen(sperren, 2, { id: 'ts2' }) === undefined)
+pruefe('ohneVerworfenen: andere Seite bleibt', ohneVerworfenen(sperren, 2, { id: 'ts1' })?.id === 'ts1')
+pruefe('ohneVerworfenen: anderer Titel bleibt', ohneVerworfenen(sperren, 3, { id: 'ts2' })?.id === 'ts2')
+pruefe('ohneVerworfenen: ohne Treffer bleibt ohne', ohneVerworfenen(sperren, 1, undefined) === undefined)
 
 /* Abruf als Prozess: 900002 hat einen Handeintrag (Knoten zum Pfad trägt die Kennung H, JustWatch-TMDB 77 ≠ unsere 5), 900003 einen mit falscher Kennung am Knoten, 900004 keinen. */
 const film = (id: number, tmdbId: number) => ({ id, tmdbId, titleEn: `Titel ${id}`, format: 'TV', streams: [{ platform: 'netflix', url: `https://www.netflix.com/title/${id}`, dub: true }], watchLinks: [] })

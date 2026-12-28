@@ -27825,8 +27825,8 @@
   kanalMessung: ja
   checkedAt: '2026-10-12'
   note: "Tonspuren: Deutsch — Amazon-Seite B0GV9TGFX4: alle 20 Folgen geprüft, Abos: rtlde, zugang=abo, gti=amzn1.dv.gti.fed1266b-da40-4d1b-ae10-71378d44786a — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-- anilistId: -211638
-  title: "Barbie - Traumvilla-Abenteuer: Go Team Roberts"
+- anilistId: -89092
+  title: "Barbie - Traumvilla-Abenteuer"
   platform: netflix
   url: https://www.netflix.com/title/80192734
   dub: true
@@ -27844,8 +27844,8 @@
   dub: true
   checkedAt: '2026-10-12'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite 0M2L66DWTR7ZTQP1JW6J0KGVIN: alle 3 Folgen geprüft, Abos: Prime, zugang=abo_und_kauf, gti=amzn1.dv.gti.f5aac0c6-2886-400d-af9f-4fc4899ba997"
-- anilistId: -211638
-  title: "Barbie - Traumvilla-Abenteuer: Go Team Roberts"
+- anilistId: -89092
+  title: "Barbie - Traumvilla-Abenteuer"
   platform: netflix
   url: https://www.netflix.com/title/80192734
   dub: true
@@ -27870,8 +27870,8 @@
   dub: true
   checkedAt: '2026-10-12'
   note: "Tonspuren: Deutsch, English, English Dialogue Boost: Medium, English Dialogue Boost: High — Amazon-Seite 0T1BSHM6QVKTTXKSRY1MIC1LXG: alle 16 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.26c72708-960f-4d3e-b6dd-e2bede8e56a9"
-- anilistId: -211638
-  title: "Barbie - Traumvilla-Abenteuer: Go Team Roberts"
+- anilistId: -89092
+  title: "Barbie - Traumvilla-Abenteuer"
   platform: netflix
   url: https://www.netflix.com/title/80192734
   dub: true
@@ -31636,8 +31636,8 @@
   kanalMessung: ja
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0FY44LDNK: alle 1 Folge geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.26bc1f23-bfbb-263f-2c4f-20846144ed68 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-- anilistId: -335643
-  title: "Barbie: Dreamhouse Adventures"
+- anilistId: -211638
+  title: "Barbie - Traumvilla-Abenteuer: Go Team Roberts"
   platform: netflix
   url: https://www.netflix.com/title/81184735
   dub: true
@@ -31647,7 +31647,21 @@
       dub: true
       checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
   checkedAt: '2026-10-13'
-  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: Für den guten Zweck (2)"
+  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: Für den guten Zweck (2) — Netflix-Staffel 1 = unsere 1–13 (Staffel 4 bei Wikipedia en, „The Sportathon Part 2“)"
+- anilistId: -335643
+  title: "Barbie: Dreamhouse Adventures"
+  platform: netflix
+  url: https://www.netflix.com/title/81184735
+  available: false
+  checkedAt: '2026-12-27'
+  note: "Die Seite führt „Go Team Roberts“ (-211638): zweimal 13 Folgen, Titel wie dessen Staffeln von 2019 und 2020 (gemessen am 13.10.2026), nicht die Serie von 2026"
+- anilistId: -89092
+  title: "Barbie - Traumvilla-Abenteuer"
+  platform: netflix
+  url: https://www.netflix.com/title/81184735
+  available: false
+  checkedAt: '2026-12-27'
+  note: "Die Seite führt „Go Team Roberts“ (-211638): zweimal 13 Folgen, nicht die 26 Folgen aus den Staffeln zu 8, 9 und 9"
 - anilistId: 164293
   title: "Komada: A Whisky Family"
   platform: primevideo
@@ -31657,18 +31671,18 @@
   checkedAt: '2026-10-13'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GKWVYSJN: alle 1 Folge geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.9b544884-8052-4a8f-a471-f6598ce3aef7 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
   zweiteQuelle: "Anime2You 2026-02-27: Der Original-Film »Komada: A Whisky Family« steht ab dem 5. März 2026 mit deutscher und japanischer Synchronisation bei aniverse zur Verfügung. — https://www.anime2you.de/news/984556/aniverse-maerz-2026-neuzugaenge/"
-- anilistId: -335643
-  title: "Barbie: Dreamhouse Adventures"
+- anilistId: -211638
+  title: "Barbie - Traumvilla-Abenteuer: Go Team Roberts"
   platform: netflix
   url: https://www.netflix.com/title/81184735
   dub: true
   dubRanges:
-    - from: 1
-      to: 13
+    - from: 14
+      to: 26
       dub: true
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+      checked: [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
   checkedAt: '2026-10-13'
-  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: Ein Test für die Freundschaft"
+  note: "Folgen 14–26 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: Ein Test für die Freundschaft — Netflix-Staffel 2 = unsere 14–26 (Staffel 5 bei Wikipedia en, „Close-Knit Friendship“)"
 - anilistId: 21377
   title: "Kuroko’s Basketball The Movie: Last Game"
   platform: primevideo
@@ -48647,3 +48661,47 @@
   dub: true
   checkedAt: '2026-12-27'
   note: "Sichtung bei Netflix am 27.12.2026: deutsche Tonspur vorhanden (gesehen auf Englisch, Deutsch stand zur Wahl)."
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-27 ---
+
+- anilistId: -1848
+  title: "Winx Club"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GK4P5GGS
+  dub: true
+  checkedAt: '2026-12-26'
+  note: "Tonspuren: Deutsch, English, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, English Dialogue Boost: Medium, English Dialogue Boost: High — Amazon-Seite B0GK4P5GGS: alle 26 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.a200eea4-5215-4718-bdc9-fb924baf13eb"
+- anilistId: -1848
+  title: "Winx Club"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GKQ6HMZF
+  dub: true
+  checkedAt: '2026-12-26'
+  note: "Tonspuren: Deutsch, English, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, English Dialogue Boost: Medium, English Dialogue Boost: High — Amazon-Seite B0GKQ6HMZF: alle 26 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.2abbeb2b-4a94-cb61-d311-bc76ff4de90c"
+- anilistId: -1848
+  title: "Winx Club"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HR52R12R
+  dub: true
+  checkedAt: '2026-12-26'
+  note: "Tonspuren: Deutsch, English, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, English Dialogue Boost: Medium, English Dialogue Boost: High — Amazon-Seite B0HR52R12R: alle 26 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.c192fad2-06da-439a-8db4-577e014fe8b5"
+- anilistId: -1848
+  title: "Winx Club"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0G6KRCG2P
+  dub: true
+  checkedAt: '2026-12-26'
+  note: "Tonspuren: Deutsch, English, English Dialogue Boost: Medium, English Dialogue Boost: High — Amazon-Seite B0G6KRCG2P: alle 26 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.be4e15d3-7b50-478f-9c6e-1499ffda2663"
+- anilistId: -1848
+  title: "Winx Club"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GPKVCGNN
+  dub: true
+  checkedAt: '2026-12-26'
+  note: "Tonspuren: Deutsch, English, English Dialogue Boost: Medium, English Dialogue Boost: High — Amazon-Seite B0GPKVCGNN: alle 26 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.38d45925-d167-4fa6-9bb9-9b7ee7d48c8b"
+- anilistId: -1848
+  title: "Winx Club"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HKCX6TVD
+  dub: true
+  checkedAt: '2026-12-26'
+  note: "Tonspuren: Deutsch, English, English Dialogue Boost: Medium, English Dialogue Boost: High — Amazon-Seite B0HKCX6TVD: alle 26 Folgen geprüft, Abos: Prime, zugang=abo, gti=amzn1.dv.gti.0e8f8f52-ee16-498d-ac07-497db90bf597"

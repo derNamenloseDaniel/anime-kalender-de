@@ -53,6 +53,7 @@ import { mitDeutschSeit, trageDeutschSeitNach, type DeutschSeitNachtrag } from '
 import { warteschlange } from './lib/jw-schlange.ts'
 import { darfNachfragen, knotenZuPfad, nachfrageUeberPfad, zaehltAlsLeer } from './lib/jw-nachfrage.ts'
 import { handNachTitel, ladeHandzuordnung, type HandZuordnung } from './lib/jw-handzuordnung.ts'
+import { ladeAndereWerke, ohneVerworfenen } from './lib/ohne-weg-andere-werke.ts'
 import { abrufAlterTage } from './lib/jw-vertrauen.ts'
 import { limitNachBudget, WOCHEN_BUDGET_MINUTEN } from './lib/jw-takt.ts'
 import { ladeFrische } from './lib/jw-frische.ts'
@@ -344,6 +345,7 @@ interface Zaehler { getroffen: number; mitDeutsch: number; fehler: number; leer:
 async function frageOffene(offen: Title[], limit: number, tmdb: Record<string, { tmdbId?: number }>, bestand: Record<string, Befund>, w: Welt, hand: ReadonlyMap<number, HandZuordnung>): Promise<Zaehler> {
   const z: Zaehler = { getroffen: 0, mitDeutsch: 0, fehler: 0, leer: 0, verfehlt: 0, ohneTrefferNeu: 0, abgewiesen: [], jahrAbgewiesen: [] }
   let sperrenInFolge = 0
+  const andere = ladeAndereWerke()
 
   for (const t of offen.slice(0, limit)) {
     if (w.frist !== undefined && (w.jetzt ?? Date.now)() >= w.frist) {
@@ -369,7 +371,7 @@ async function frageOffene(offen: Title[], limit: number, tmdb: Record<string, {
       */
       const { treffer: gefunden, naeherung, jahrAbgewiesen } = erwartet ? await sucheOderNachfrage(t, erwartet, bestand[String(t.id)], w, hand.get(t.id)) : { treffer: undefined, naeherung: undefined, jahrAbgewiesen: undefined }
       /* Eine Kennung, die schon eine andere TMDB-Reihe hält, ist ein Fehlgriff von JustWatch (Spin-off auf Hauptserie). */
-      const { treffer, halter } = nimmTreffer(bestand, String(t.id), gefunden, erwartet)
+      const { treffer, halter } = nimmTreffer(bestand, String(t.id), ohneVerworfenen(andere, t.id, gefunden), erwartet)
       if (halter) z.abgewiesen.push(`${t.titleDe || t.titleRomaji || t.titleEn} (${t.id}, Halter ${halter})`)
       if (jahrAbgewiesen !== undefined) z.jahrAbgewiesen.push(`${t.titleDe || t.titleRomaji || t.titleEn} (${t.id}, JW-Jahr ${jahrAbgewiesen})`)
       sperrenInFolge = 0

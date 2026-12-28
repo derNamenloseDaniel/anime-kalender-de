@@ -5,7 +5,7 @@
 import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { ausnahmenZeile, fahrtenHeute, fremdeCommits, holeBotStand, istBotPfad, leseCommits, nachzug } from './zug-abfahrt.mjs'
+import { TAGES_GRENZE, TAKT_STUNDEN_UTC, ausnahmenZeile, ausstehendeFahrten, erweiterungsZeile, fahrtenHeute, fremdeCommits, handstartSperre, holeBotStand, istBotPfad, leseCommits, nachzug } from './zug-abfahrt.mjs'
 import { bereiteFahrt, gitIn, main, start, urteil } from './zug-fahrt.mjs'
 import { BAU_DATEIEN, LISTEN_DATEIEN, ZUG_BOT_DATEIEN, mainGewinnt, nenne } from './zug-bau-dateien.mjs'
 
@@ -130,17 +130,22 @@ console.log('Tagesgrenze: Zählung auf origin/main seit Berliner Mitternacht')
   const aufrufe = []
   const git = (a) => {
     aufrufe.push(a)
-    return ["Merge branch 'main' into zug", 'Nachzug: main in den Zug', "Merge branch 'main' into zug (alt)", "Merge branch 'main' into zug", ''].join('\n')
+    if (a[0] === 'diff') return a.at(-1) === 'e1' ? 'extension/amazon.js\0extension/box.js\0' : a.at(-1) === 'l1' ? '' : 'extension/amazon.js\0web/src/x.ts\0'
+    const M = "Merge branch 'main' into zug"
+    return [`w1\t${M}`, 'n1\tNachzug: main in den Zug', `x1\t${M} (alt)`, `e1\t${M}`, `l1\t${M}`, ''].join('\n')
   }
   const n = fahrtenHeute(git, new Date('2026-12-01T23:30:00Z'))
-  pruefe('nur der exakte Fahrt-Betreff zählt (2)', n === 2, n)
-  pruefe('Winter: Berliner Tag 02.12. beginnt 01.12. 23:00 UTC, gezählt auf origin/main mit Kennung des Zugs', JSON.stringify(aufrufe[0]) === JSON.stringify(['log', 'origin/main', '--since=2026-12-02T00:00:00+01:00', '--committer=anime-kalender-zug', '--format=%s']), aufrufe[0])
+  pruefe('nur der exakte Fahrt-Betreff zählt; Fracht nur Erweiterung (e1) zählt nicht, leere Fracht (l1) zählt', n.gezaehlt === 2 && n.nurErweiterung === 1, n)
+  pruefe('Fracht = Fahrt gegen ihren zweiten Elternteil (main davor), ohne Umbenennungserkennung', JSON.stringify(aufrufe[1]) === JSON.stringify(['diff', '--name-only', '--no-renames', '-z', 'w1^2', 'w1']), aufrufe[1])
+  pruefe('Winter: Berliner Tag 02.12. beginnt 01.12. 23:00 UTC, gezählt auf origin/main mit Kennung des Zugs', JSON.stringify(aufrufe[0]) === JSON.stringify(['log', 'origin/main', '--since=2026-12-02T00:00:00+01:00', '--committer=anime-kalender-zug', '--format=%H%x09%s']), aufrufe[0])
 }
-const startMitZaehler = (w, anzahl) => {
+/** `args`: über `main` wie im Workflow statt über `start`. */
+const startMitZaehler = (w, anzahl, { takt = true, jetzt = '2026-12-01T10:00:00Z', args } = {}) => {
   const zeilen = []
   const { gh, schreib } = ghAttrappe({ pr: null })
-  const git = (a) => (a[0] === 'log' && a.some((x) => x.startsWith('--committer=')) ? Array(anzahl).fill("Merge branch 'main' into zug").join('\n') : w.git(a))
-  const exit = start({ gh, git, melde: (z) => zeilen.push(z), trocken: false, jetzt: new Date('2026-12-01T10:00:00Z') })
+  const git = (a) => (a[0] === 'log' && a.some((x) => x.startsWith('--committer=')) ? Array(anzahl).fill("HEAD\tMerge branch 'main' into zug").join('\n') : a[0] === 'diff' && a.at(-1) === 'HEAD' ? 'web/src/x.ts\0' : w.git(a))
+  const welche = { gh, git, melde: (z) => zeilen.push(z), jetzt: new Date(jetzt) }
+  const exit = args ? main(args, welche) : start({ ...welche, trocken: false, takt })
   return { exit, zeilen, schreib }
 }
 {
@@ -156,7 +161,75 @@ const startMitZaehler = (w, anzahl) => {
   pruefe('12 Fahrten: zug-fahrt nicht angelegt', zugFahrt === 'fehlt', zugFahrt)
   const r11 = startMitZaehler(welt(), 11)
   pruefe('11 Fahrten heute → Fahrt 12 startet (PR angelegt)', r11.exit === 0 && r11.schreib.some((s) => s.startsWith('pr create')) && r11.zeilen.includes('Fahrten heute (Berliner Tag): 11 von 12'), r11)
-  pruefe('start nennt die Ausnahmen des Tages direkt nach den Fahrten', r11.zeilen[r11.zeilen.indexOf('Fahrten heute (Berliner Tag): 11 von 12') + 1] === 'Ausnahmen heute (Berliner Tag): 0', r11.zeilen)
+  pruefe('start nennt die Ausnahmen des Tages direkt nach den Fahrten', r11.zeilen[r11.zeilen.indexOf('Fahrten heute (Berliner Tag): 11 von 12') + 2] === 'Ausnahmen heute (Berliner Tag): 0', r11.zeilen)
+  pruefe('start nennt getrennt, was nicht zählt', r11.zeilen.includes('Nicht gezählt heute: Fahrten nur mit Erweiterung: 0; Erweiterungs-PRs direkt auf main: 0'), r11.zeilen)
+}
+console.log('Start von Hand: nimmt keiner geplanten Fahrt den Platz (28.12.2026)')
+{
+  const uhr = (z) => new Date(`2026-12-28T${z}Z`)
+  const zeiten = (z) => ausstehendeFahrten(new Date(z)).map((t) => t.toISOString().slice(11, 16)).join(' ')
+  pruefe('Tagesgrenze bleibt 12', TAGES_GRENZE === 12)
+  pruefe('Winter, 13:38 UTC: 14 bis 22 Uhr UTC stehen aus (Mitternacht = 23:00 UTC)', zeiten('2026-12-28T13:38:24Z') === '14:00 16:00 18:00 20:00 22:00', zeiten('2026-12-28T13:38:24Z'))
+  pruefe('Sommer: Der Tag endet 22:00 UTC, die Fahrt um 22:00 gehört zum nächsten', zeiten('2026-07-01T19:00:00Z') === '20:00' && ausstehendeFahrten(new Date('2026-07-01T22:00:00Z')).length === 12, zeiten('2026-07-01T19:00:00Z'))
+  pruefe('Umstelltage: 25 Stunden 13 Fahrten, 23 Stunden 11', ausstehendeFahrten(new Date('2026-10-24T22:00:00Z')).length === 13 && ausstehendeFahrten(new Date('2026-03-28T23:00:00Z')).length === 11, [ausstehendeFahrten(new Date('2026-10-24T22:00:00Z')).length, ausstehendeFahrten(new Date('2026-03-28T23:00:00Z')).length])
+  pruefe('10 min Nachlauf: 14:09:59 zählt die 14-Uhr-Fahrt noch, 14:10:00 nicht mehr', zeiten('2026-12-28T14:09:59Z').startsWith('14:00') && zeiten('2026-12-28T14:10:00Z').startsWith('16:00'))
+  const meldung = handstartSperre(7, uhr('13:38:24'))
+  pruefe('28.12., 13:38, 7 Fahrten: abgewiesen, Meldung nennt Zahlen und nächste Fahrt', meldung === 'Von Hand gestartete Fahrt abgewiesen: 7 von 12 Fahrten heute, 5 geplante stehen noch aus, diese nähme einer den Platz; nächste geplante Fahrt 15:00 Uhr (Berlin)', meldung)
+  pruefe('eine weniger gefahren: Platz da', handstartSperre(6, uhr('13:38:24')) === null)
+  pruefe('nach der letzten geplanten zählt nur die Tagesgrenze', handstartSperre(11, uhr('22:30:00')) === null)
+  pruefe('22:05 UTC, 11 Fahrten: die 22-Uhr-Fahrt startet gerade', /die letzte geplante Fahrt des Tages startet gerade$/.test(handstartSperre(11, uhr('22:05:00')) ?? ''))
+  const hand = startMitZaehler(welt(), 7, { takt: false, jetzt: '2026-12-01T13:38:00Z' })
+  pruefe('start ohne --takt: abgewiesen als Warnung, Exit 0, nichts gepusht', hand.exit === 0 && hand.schreib.length === 0 && /^::warning::Von Hand gestartete Fahrt abgewiesen: 7 von 12/.test(hand.zeilen.at(-1)), hand)
+  const wecker = startMitZaehler(welt(), 7, { jetzt: '2026-12-01T13:38:00Z' })
+  pruefe('gleicher Stand mit --takt: Fahrt startet', wecker.schreib.some((s) => s.startsWith('pr create')), wecker)
+  const aufruf = (args) => startMitZaehler(welt(), 7, { jetzt: '2026-12-01T13:38:00Z', args }).schreib.some((s) => s.startsWith('pr create'))
+  pruefe('über den Aufruf: start --takt fährt, start allein gilt als von Hand', aufruf(['start', '--takt']) && !aufruf(['start']))
+  // Der 28.12.2026 mit der Regel nachgespielt: Handstarts nie an der Grenze vorbei, jede geplante Fahrt kommt durch
+  let heute = 0
+  const abgewiesen = []
+  for (const z of ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '13:38', '14:00', '15:34', '16:00', '16:32', '17:17', '18:00', '18:18', '20:00', '22:00']) {
+    if (z.endsWith(':00') ? heute < TAGES_GRENZE : handstartSperre(heute, uhr(`${z}:00`)) === null) heute += 1
+    else abgewiesen.push(z)
+  }
+  pruefe('28.12. nachgespielt: 12 Fahrten, abgewiesen nur die fünf von Hand', heute === 12 && abgewiesen.join() === '13:38,15:34,16:32,17:17,18:18', { heute, abgewiesen })
+}
+console.log('Fracht nur Erweiterung: zählt nicht und wartet nicht auf die Grenze')
+{
+  const w = welt()
+  w.git(['checkout', '-q', '-B', 'zug', 'origin/main'])
+  w.schreibe('extension/amazon.js', 'e\n', 'fix(erweiterung): x (#102)')
+  w.git(['push', '-q', '--force', 'origin', 'zug'])
+  const r = startMitZaehler(w, 12, { takt: false })
+  pruefe('12 Fahrten, Fracht nur Erweiterung, von Hand: Fahrt startet', r.schreib.some((s) => s.startsWith('pr create')) && r.zeilen.includes('Fracht nur Erweiterung: zählt nicht in die Tagesgrenze'), r)
+  w.git(['checkout', '-q', 'zug'])
+  w.schreibe('pipeline/build.ts', 'p\n', 'fix(bau): y (#103)')
+  w.git(['push', '-q', 'origin', 'zug'])
+  const g = startMitZaehler(w, 12)
+  pruefe('daneben eine Datei aus pipeline/: Tagesgrenze gilt', g.schreib.length === 0 && /Tagesgrenze erreicht/.test(g.zeilen.at(-1)), g)
+}
+{
+  const aufrufe = []
+  const gh = (a) => {
+    aufrufe.push(a)
+    return JSON.stringify([{ number: 900041, mergeCommit: { oid: 'e1' } }, { number: 900042, mergeCommit: { oid: 'w1' } }, { number: 900043, mergeCommit: null }])
+  }
+  const git = (a) => (a.at(-1) === 'e1' && a.at(-2) === 'e1^' ? 'extension/amazon.js\0' : 'web/src/x.ts\0')
+  const z = erweiterungsZeile({ gh, git }, new Date('2026-12-01T23:30:00Z'), 'ausnahme', 3)
+  pruefe('Erweiterungs-Merges auf main: nach Dateien geprüft, getrennt von den Fahrten', z === 'Nicht gezählt heute: Fahrten nur mit Erweiterung: 3; Erweiterungs-PRs direkt auf main: 1 (#900041)', z)
+  pruefe('Abfrage ohne Daten-Bot und ohne Label ausnahme, seit Berliner Mitternacht', aufrufe[0][aufrufe[0].indexOf('--search') + 1] === 'merged:>=2026-12-02T00:00:00+01:00 -author:app/anime-kalender-daten -label:ausnahme', aufrufe[0])
+  const kaputt = erweiterungsZeile({ gh: () => { throw new Error('HTTP 502\nmehr') }, git }, new Date('2026-12-01T10:00:00Z'), 'ausnahme', 0)
+  pruefe('Lesefehler: Zeile nennt ihn, kein Abbruch', kaputt === 'Nicht gezählt heute: Fahrten nur mit Erweiterung: 0; Erweiterungs-PRs direkt auf main: nicht lesbar: HTTP 502', kaputt)
+}
+{
+  // Ein Squash-Merge auf main (Kennung GitHub) erhöht die Zahl nicht, eine echte Fahrt schon
+  const w = welt()
+  w.aufMain('extension/amazon.js', 'e\n', 'fix(erweiterung): x (#104)', 'Mensch')
+  pruefe('Erweiterungs-Merge direkt auf main: 0 Fahrten', JSON.stringify(fahrtenHeute(w.git, new Date())) === JSON.stringify({ gezaehlt: 0, nurErweiterung: 0 })) // uhr-echt: git stempelt Commits mit der echten Uhr
+  const f = bereiteFahrt(w.git)
+  w.git(['push', '-q', 'origin', `${f.kopf}:refs/heads/main`])
+  w.git(['fetch', '-q', 'origin', 'main'])
+  const n = fahrtenHeute(w.git, new Date()) // uhr-echt: siehe oben
+  pruefe('danach die Fahrt mit web/: gezählt, obwohl main dazwischen die Erweiterung änderte', n.gezaehlt === 1 && n.nurErweiterung === 0, n)
 }
 console.log('Ausnahmen am Zug vorbei: Zählung je Berliner Tag')
 {

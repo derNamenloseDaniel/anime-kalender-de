@@ -91,7 +91,7 @@
   {
     "name": "wecker starteFaelligeLaeufe: Schnellzweig-Kennzeichen nicht an starte durchgereicht",
     "aenderungen": [
-      { "datei": "worker/src/wecker.ts", "suche": "p.workflow, jetzt, nurFuenfMinutenCron)", "ersetze": "p.workflow, jetzt, false)" }
+      { "datei": "worker/src/wecker.ts", "suche": "p.workflow, jetzt, nurFuenfMinutenCron, p.eingaben)", "ersetze": "p.workflow, jetzt, false, p.eingaben)" }
     ],
     "tests": ["npx tsx tools/worker-wecker.test.ts"]
   }

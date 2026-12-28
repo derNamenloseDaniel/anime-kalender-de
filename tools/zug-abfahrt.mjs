@@ -1,7 +1,9 @@
 /**
  * Abfahrt des Sammelzugs (Daniel, 01.12.2026): Tagesgrenze, Bot-Stand nach grüner Kette nachholen, Nachzug. Aufgerufen aus tools/zug-fahrt.mjs.
  *  - Jede Fahrt endet in einem Merge-Commit `Merge branch 'main' into zug` der Kennung anime-kalender-zug (zug-fahrt.yml setzt sie); gezählt wird dieser
- *    Commit auf origin/main seit Berliner Mitternacht, höchstens TAGES_GRENZE je Tag.
+ *    Commit auf origin/main seit Berliner Mitternacht, höchstens TAGES_GRENZE je Tag. Die Grenze gilt der Webseite (28.12.2026): eine Fahrt, deren Fracht nur
+ *    aus Erweiterungs-Dateien bestand (tools/pr-nur-erweiterung.mjs), zählt nicht, ebenso wenig ein Erweiterungs-PR, der direkt nach main ging.
+ *  - Ein Start von Hand darf keiner geplanten Fahrt des Tages den Platz nehmen (handstartSperre).
  *  - Ist main während der Kette weitergelaufen und stammt alles Neue von Daten-Bots auf Bot-Pfaden, wird „geprüfter Kopf plus neues main“ gemergt und ohne
  *    --force geschoben (keine neue Kette: die Bots schreiben nur erzeugte Daten). Fremde Commits oder ein Konflikt außerhalb der erzeugten Dateien: keine
  *    Fahrt, Grund ins Log. Konflikte nur in erzeugten Dateien löst der Stand von main (tools/zug-bau-dateien.mjs), auch beim Nachzug; die News-Historie
@@ -10,11 +12,16 @@
  *  - Nach dem Schieben holt der Nachzug main in den Zug, damit die nächste Fahrt nichts doppelt trägt.
  */
 import { berlinTagesanfang } from './berlin-tagesanfang.mjs'
+import { nurErweiterungGit } from './pr-nur-erweiterung.mjs'
 import { loeseMergeKonflikt, nenne } from './zug-bau-dateien.mjs'
 import { RATSCHEN, formFehler, hebtAn, istGrenzdatei, rechneNach } from './zug-ratschen.mjs'
 import { zusammenText } from './zug-zusammenfuehren.mjs'
 
 export const TAGES_GRENZE = 12
+/** Geplante Starte (UTC-Stunden) des Weckers, gleich `stunden` von zug-fahrt.yml in shared/weckplan.ts (Test: tools/worker-wecker.test.ts); hier noch einmal, weil der Lauf ohne tsx startet. */
+export const TAKT_STUNDEN_UTC = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]
+/** So lange nach ihrer Uhrzeit gilt eine geplante Fahrt noch als ausstehend: Ihr Lauf kann in der Warteschlange hinter dem Handstart stehen (Frist des Jobs: 10 min). */
+export const TAKT_NACHLAUF_MS = 10 * 60_000
 export const FAHRT_MERGE = "Merge branch 'main' into zug"
 export const ZUG_KENNUNG = 'anime-kalender-zug'
 export const BOT_MERGE = 'Merge: geprüfter Zug-Kopf plus Bot-Stand von main'
@@ -55,13 +62,63 @@ export function fremdeCommits(commits) {
   return fremd
 }
 
-/** Fahrten, die heute (Berliner Tag) auf main angekommen sind. */
+/**
+ * Fahrten, die heute (Berliner Tag) auf main angekommen sind: { gezaehlt, nurErweiterung }. Fracht einer Fahrt = ihr Commit gegen den Stand von main, den sie
+ * hereinholte (zweiter Elternteil). Ist die Fracht unlesbar oder leer, zählt die Fahrt.
+ */
 export function fahrtenHeute(git, jetzt) {
-  const log = git(['log', 'origin/main', `--since=${berlinTagesanfang(jetzt)}`, `--committer=${ZUG_KENNUNG}`, '--format=%s'])
-  return log.split('\n').filter((s) => s === FAHRT_MERGE).length
+  const log = git(['log', 'origin/main', `--since=${berlinTagesanfang(jetzt)}`, `--committer=${ZUG_KENNUNG}`, '--format=%H%x09%s'])
+  const fahrten = log.split('\n').map((z) => z.split('\t')).filter(([, betreff]) => betreff === FAHRT_MERGE)
+  const nurErweiterung = fahrten.filter(([sha]) => nurErweiterungGit(git, `${sha}^2`, sha).ja).length
+  return { gezaehlt: fahrten.length - nurErweiterung, nurErweiterung }
+}
+
+/** Beginn des nächsten Berliner Tages: 36 h nach Mitternacht liegt auch am 23- und am 25-Stunden-Tag im nächsten Tag. */
+const naechsteMitternacht = (jetzt) => new Date(berlinTagesanfang(new Date(Date.parse(berlinTagesanfang(jetzt)) + 36 * 3600_000)))
+
+/** Geplante Fahrten des Berliner Tages, die noch ausstehen (Startzeiten): spätestens vor TAKT_NACHLAUF_MS fällig und vor Mitternacht. */
+export function ausstehendeFahrten(jetzt) {
+  const ende = naechsteMitternacht(jetzt).getTime()
+  const stunde = 3600_000
+  const starte = []
+  for (let t = Math.floor(jetzt.getTime() / stunde) * stunde; t < ende; t += stunde) {
+    if (TAKT_STUNDEN_UTC.includes(new Date(t).getUTCHours()) && t > jetzt.getTime() - TAKT_NACHLAUF_MS) starte.push(new Date(t))
+  }
+  return starte
+}
+
+const berlinUhr = (zeit) => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }).format(zeit)
+
+/**
+ * Start von Hand (28.12.2026: 7 Fahrten nach Takt, 5 von Hand, danach fiel jede geplante bis Mitternacht aus): null = erlaubt, sonst die Meldung. Abgewiesen,
+ * wenn nach dieser Fahrt nicht mehr jede ausstehende geplante unter die Tagesgrenze passt. Solange das gilt, erreicht keine geplante Fahrt die Grenze.
+ */
+export function handstartSperre(heute, jetzt) {
+  const offen = ausstehendeFahrten(jetzt)
+  if (heute + 1 + offen.length <= TAGES_GRENZE) return null
+  const naechste = offen.find((t) => t > jetzt)
+  const wann = naechste ? `nächste geplante Fahrt ${berlinUhr(naechste)} Uhr (Berlin)` : 'die letzte geplante Fahrt des Tages startet gerade'
+  return `Von Hand gestartete Fahrt abgewiesen: ${heute} von ${TAGES_GRENZE} Fahrten heute, ${offen.length} geplante stehen noch aus, diese nähme einer den Platz; ${wann}`
 }
 
 const fehlerText = (e) => String(e?.stderr || e?.message || e).trim().split('\n')[0]
+
+/**
+ * Was heute nicht in die Tagesgrenze zählt, als Logzeile: Fahrten nur mit Erweiterungs-Dateien und Erweiterungs-PRs, die direkt nach main gingen (nach
+ * Dateien geprüft; ohne Daten-Bot, Fahrt und Label `ausnahme`). Nur Auskunft: ein Lesefehler hält die Fahrt nicht auf.
+ */
+export function erweiterungsZeile({ gh, git }, jetzt, label, fahrten) {
+  let merges
+  try {
+    const suche = `merged:>=${berlinTagesanfang(jetzt)} -author:app/anime-kalender-daten -label:${label}`
+    const liste = JSON.parse(gh(['pr', 'list', '--base', 'main', '--state', 'merged', '--search', suche, '--limit', '100', '--json', 'number,mergeCommit']))
+    const nummern = liste.filter((p) => p.mergeCommit?.oid && nurErweiterungGit(git, `${p.mergeCommit.oid}^`, p.mergeCommit.oid).ja).map((p) => `#${p.number}`)
+    merges = `${nummern.length}${nummern.length > 0 ? ` (${nummern.join(', ')})` : ''}`
+  } catch (e) {
+    merges = `nicht lesbar: ${fehlerText(e)}`
+  }
+  return `Nicht gezählt heute: Fahrten nur mit Erweiterung: ${fahrten}; Erweiterungs-PRs direkt auf main: ${merges}`
+}
 
 /**
  * Ausnahmen am Zug vorbei (Basis main, Label `ausnahme`), heute (Berliner Tag) gemergt, als Logzeile. Nur Auskunft: ein Lesefehler hält die Fahrt nicht auf,

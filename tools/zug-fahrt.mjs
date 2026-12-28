@@ -10,9 +10,11 @@
  *             `zug` und Kommentar am PR, sonst einmal je Fahrt-Kopf den roten Job der Fahrt-Kette neu starten (grün → Ausreißer, die Fahrt fährt), erst danach
  *             Halt (Zweig `zug-halt`, tools/zug-halt.mjs); ohne Schalter steht nur der Revert-Plan im Log.
  *   bau-deploy  Bau und Deploy per workflow_dispatch (nach dem echten Schieben; zug-fahrt.yml: modus bau-deploy; urteil --schieben startet es selbst)
- * Aufruf: node tools/zug-fahrt.mjs start|urteil|bau-deploy [--trocken|--auto] [--zweig zug-fahrt|zug-probe --lauf <Nr>]
+ * Aufruf: node tools/zug-fahrt.mjs start|urteil|bau-deploy [--trocken|--auto] [--takt] [--zweig zug-fahrt|zug-probe --lauf <Nr>]
  * `--auto` liest tools/zug-aktiv.json auf origin/main: `start --auto` (Wecker) ist ohne `aktiv: true` trocken, `urteil --auto` (Kettenlauf) schiebt nur mit ihm.
  * `--trocken` schreibt nichts (kein Push, kein PR, kein Kommentar, kein Dispatch). main wird nur mit `--schieben` bewegt (oder `urteil --auto` bei gelegtem Schalter).
+ * `--takt` (nur start): Der Wecker hat gestartet. Ohne ihn gilt der Start als von Hand und wird abgewiesen, wenn er einer geplanten Fahrt des Tages den Platz
+ *   nähme (handstartSperre). Fracht nur aus Erweiterungs-Dateien zählt nicht in die Grenze und wird von ihr nie aufgehalten.
  * Abfahrt (tools/zug-abfahrt.mjs): höchstens 12 Fahrten je Berliner Tag, Bot-Stand nach grüner Kette nachholen, danach Nachzug von main in den Zug.
  * Steht der Zweig `zug-halt` auf origin (rote Fahrt ohne eindeutigen PR, gescheiterter Revert oder Nachzug), fährt `start` nur eine Probefahrt je neuer
  *   zug-Spitze (probefahrt, urteilBeiHalt): grün löst den Halt und die Fahrt fährt normal, rot schreibt ihn fort; zug unverändert → nichts.
@@ -23,7 +25,8 @@ import { pathToFileURL } from 'node:url'
 import { mitLimit } from './kind-mit-limit.mjs'
 import { logJobs } from './zug-trocken.mjs'
 import { leseZugAktiv } from './zug-aktiv.mjs'
-import { FAHRT_MERGE, TAGES_GRENZE, ausnahmenZeile, fahrtenHeute, holeBotStand, nachzug } from './zug-abfahrt.mjs'
+import { FAHRT_MERGE, TAGES_GRENZE, ausnahmenZeile, erweiterungsZeile, fahrtenHeute, handstartSperre, holeBotStand, nachzug } from './zug-abfahrt.mjs'
+import { nurErweiterungGit } from './pr-nur-erweiterung.mjs'
 import { AUSNAHME_LABEL } from './zug-tor.mjs'
 import { loeseMergeKonflikt, nenne } from './zug-bau-dateien.mjs'
 import { HALT_ZWEIG, aktualisiereHalt, liesHalt, loeseHalt, nimmAusDemZug, probeNoetig, ruecknahmeText, setzeHalt } from './zug-halt.mjs'
@@ -117,6 +120,25 @@ export function schreibeLog(zeilen, { gh, pr, trocken, melde, zusammenfassung = 
   if (!trocken && pr) gh(['pr', 'comment', String(pr), '--body', zeilen.join('\n')])
 }
 
+/**
+ * Tagesgrenze der Webseite für die Fahrt mit Kopf `kopf`: null = sie darf fahren, sonst die Meldung. Schreibt die Zahlen des Tages ins Log. `ctx.takt`: vom
+ * Wecker gestartet; fehlt es, gilt der Start als von Hand.
+ */
+function tagesgrenze(ctx, kopf, jetzt) {
+  const { git, gh, melde } = ctx
+  const heute = fahrtenHeute(git, jetzt)
+  melde(`Fahrten heute (Berliner Tag): ${heute.gezaehlt} von ${TAGES_GRENZE}`)
+  melde(erweiterungsZeile(ctx, jetzt, AUSNAHME_LABEL, heute.nurErweiterung))
+  melde(ausnahmenZeile(gh, jetzt, AUSNAHME_LABEL))
+  if (nurErweiterungGit(git, 'origin/main', kopf).ja) {
+    melde('Fracht nur Erweiterung: zählt nicht in die Tagesgrenze')
+    return null
+  }
+  if (heute.gezaehlt >= TAGES_GRENZE) return 'Tagesgrenze erreicht: keine Fahrt bis Mitternacht (Berlin)'
+  const hand = ctx.takt === true ? null : handstartSperre(heute.gezaehlt, jetzt)
+  return hand === null ? null : `::warning::${hand}`
+}
+
 /** Fahrt starten: Schnappschuss bauen und PR öffnen. Eine laufende Fahrt wird nicht gestört. */
 export function start(ctx) {
   const { gh, git, melde, trocken, jetzt = new Date() } = ctx
@@ -139,10 +161,8 @@ export function start(ctx) {
   if (fahrt.botDateien?.length) melde(`Bot-Datei(en) vom Stand main übernommen: ${nenne(fahrt.botDateien)}`)
   const laut = zusammenText(fahrt.zusammen)
   if (laut) melde(laut)
-  const heute = fahrtenHeute(git, jetzt)
-  melde(`Fahrten heute (Berliner Tag): ${heute} von ${TAGES_GRENZE}`)
-  melde(ausnahmenZeile(gh, jetzt, AUSNAHME_LABEL))
-  if (heute >= TAGES_GRENZE) return ende(melde, `Tagesgrenze erreicht: keine Fahrt bis Mitternacht (Berlin)`)
+  const grenze = tagesgrenze(ctx, fahrt.kopf, jetzt)
+  if (grenze !== null) return ende(melde, grenze)
   if (halt) return probefahrt(ctx, fahrt, halt, pr)
   const weg = waehleWeg(ctx, fahrt)
   for (const z of weg.zeilen) melde(z)
@@ -528,8 +548,8 @@ function schalterVon(args, git, melde) {
 }
 
 /** Einstieg; Rückgabe ist der Exit-Code (0 ok oder nichts zu tun, 1 Fahrt nicht möglich, 2 Aufruf oder Abruffehler). */
-export function main(args, { gh = ghIn(process.cwd()), git = gitIn(process.cwd()), melde = (z) => console.log(z) } = {}) {
-  const ctx = { gh, git, melde, trocken: false, schieben: false }
+export function main(args, { gh = ghIn(process.cwd()), git = gitIn(process.cwd()), melde = (z) => console.log(z), jetzt } = {}) {
+  const ctx = { gh, git, melde, trocken: false, schieben: false, takt: args.includes('--takt'), jetzt }
   try {
     Object.assign(ctx, schalterVon(args, git, melde))
     if (args[0] === 'start') return start(ctx)
@@ -539,7 +559,7 @@ export function main(args, { gh = ghIn(process.cwd()), git = gitIn(process.cwd()
     melde(`zug-fahrt: FEHLER ${e.message}`)
     return 2
   }
-  melde('Aufruf: node tools/zug-fahrt.mjs start|bau-deploy|urteil --zweig zug-fahrt|zug-probe --lauf <Nr> [--trocken] [--schieben] [--auto]')
+  melde('Aufruf: node tools/zug-fahrt.mjs start|bau-deploy|urteil --zweig zug-fahrt|zug-probe --lauf <Nr> [--trocken] [--schieben] [--auto] [--takt]')
   return 2
 }
 

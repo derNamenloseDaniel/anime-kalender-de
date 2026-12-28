@@ -18,7 +18,7 @@ const titelVon = (s: Stand): number => ('titelId' in s ? s.titelId : s.titel.id)
 const gleicherTag = (a: Stand, b: Stand): boolean => tag(a.datum) === tag(b.datum)
 
 /** Dieselbe Aussage zu einem Termin: gleiche Art, gleicher Tag, gleicher Titel (ein Termin kann den Titel wechseln). */
-export const gleicheAussage = (a: Stand, b: Stand): boolean => a.art === b.art && gleicherTag(a, b) && titelVon(a) === titelVon(b)
+const gleicheAussage = (a: Stand, b: Stand): boolean => a.art === b.art && gleicherTag(a, b) && titelVon(a) === titelVon(b)
 
 /**
  * Was an die Stelle einer abgelösten Fassung trat: der nächste Stand derselben Art mit einem anderen Tag. Takt-Meldungen sind je Tag eigene Aussagen,
@@ -28,18 +28,28 @@ export const nachfolgerVon = (alt: TerminVerlauf, spaetere: readonly Stand[]): S
   alt.art === 'takt' ? undefined : spaetere.find((k) => k.art === alt.art && !gleicherTag(k, alt))
 
 /**
- * Die abgelösten Fassungen eines Termins, jede einmal (28.12.2026, Yaiba: Derselbe Stand verschwand, kam wieder und verschwand erneut, die Meldung
- * löste sich selbst ab). Es zählt der letzte Platz in der Folge; Tag und Quelle der Meldung bleiben die ersten.
+ * Derselbe Stand zweimal hintereinander ist einer (28.12.2026, Yaiba: Der Termin verschwand, kam wieder und verschwand erneut, die Meldung löste sich
+ * selbst ab). Die erste Fassung bleibt, mit dem letzten Tag des Verschwindens. Wechselten sich zwei Tage ab, bleibt die Folge erhalten.
  */
-export function ohneDoppelte(kette: readonly TerminVerlauf[]): TerminVerlauf[] {
-  const jeAussage = new Map<string, TerminVerlauf>()
+export function ohneWiederholung(kette: readonly TerminVerlauf[]): TerminVerlauf[] {
+  const folge: TerminVerlauf[] = []
   for (const v of kette) {
-    const aussage = `${v.art}|${tag(v.datum)}|${v.titelId}`
-    const erste = jeAussage.get(aussage)
-    jeAussage.delete(aussage)
-    jeAussage.set(aussage, erste ? { ...erste, ...(v.wegAm ? { wegAm: v.wegAm } : {}) } : v)
+    const letzte = folge.at(-1)
+    if (!letzte || !gleicheAussage(letzte, v)) folge.push(v)
+    else if (v.wegAm) folge[folge.length - 1] = { ...letzte, wegAm: v.wegAm }
   }
-  return [...jeAussage.values()]
+  return folge
+}
+
+/**
+ * Die abgelöste Fassung an Platz `i`, wenn sie noch etwas sagt: Kam derselbe Stand später wieder oder gilt er heute, spricht der spätere. Quelle und
+ * Sicherheit sind die, mit denen er zuerst dastand.
+ */
+export function fassungAn(kette: readonly TerminVerlauf[], i: number, aktuell: readonly DatiertNews[]): TerminVerlauf | undefined {
+  const alt = kette[i]!
+  if ([...kette.slice(i + 1), ...aktuell].some((k) => gleicheAussage(k, alt))) return undefined
+  const erste = kette.find((k) => gleicheAussage(k, alt))!
+  return { ...alt, quelle: erste.quelle, geschaetzt: erste.geschaetzt }
 }
 
 /**

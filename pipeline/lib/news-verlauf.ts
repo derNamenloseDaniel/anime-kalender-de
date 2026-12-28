@@ -27,7 +27,7 @@ import { buendelKennung } from '../../shared/film-kennung.ts'
 import { addDays } from '../../shared/time.ts'
 import { traegtFestgehaltenesWeiterer } from './news-einfrieren.ts'
 import { verschobeneDiscs } from './news-verschoben.ts'
-import { gleicheAussage, istTermin, nachfolgerVon, ohneDoppelte, synchroBleibtAngekuendigt, wurdeGesendet } from './news-rueckzug.ts'
+import { fassungAn, istTermin, nachfolgerVon, ohneWiederholung, synchroBleibtAngekuendigt, wurdeGesendet } from './news-rueckzug.ts'
 import { GRUND_NUR_ORIGINALTON } from '../../shared/news-typen.ts'
 import { istNurUntertitel } from '../../shared/nur-deutsch.ts'
 import { hostVon } from '../../shared/quelle.ts'
@@ -181,7 +181,7 @@ export function pflegeTerminverlauf({
     if (verlauf[release]) continue
     verlauf[release] = neue.map((n) => ausMeldung(n, name, wurzel))
   }
-  for (const [release, kette] of Object.entries(vergangen)) vergangen[release] = ohneDoppelte(kette)
+  for (const [release, kette] of Object.entries(vergangen)) vergangen[release] = ohneWiederholung(kette)
   const nurOmu = new Set((releases ?? []).filter(istNurUntertitel).map((r) => r.slug))
   return verlaufsKette({ zugesagt: synchroBleibtAngekuendigt(datiert, vergangen), vergangen, verlauf, jetztProRelease, nachId, grenze, heute, nurOriginalton, nurOmu, kennungen: new Set((releases ?? []).map((r) => r.slug)), verschoben: verschobeneDiscs(releases ?? []) }).map((m) => traegtFestgehaltenesWeiterer(historie.weiterer, m))
 }
@@ -244,10 +244,8 @@ function verlaufsKette({
   for (const [release, kette] of Object.entries(vergangen)) {
     const aktuell = jetztProRelease.get(release) ?? []
     for (let i = 0; i < kette.length; i++) {
-      const alt = kette[i]!
-      if (alt.am < grenze) continue
-      /* Derselbe Stand kam wieder und gilt heute. */
-      if (aktuell.some((n) => gleicheAussage(n, alt))) continue
+      const alt = fassungAn(kette, i, aktuell)
+      if (!alt || alt.am < grenze) continue
       const titel = nachId.get(alt.titelId) ?? titelAusStand(alt)
       const nachfolger = nachfolgerVon(alt, [...kette.slice(i + 1), ...aktuell])
       /* „Nachgereicht“ unter einer Kennung, die es nicht mehr gibt, zählt wie ihr Termin: Die neue Ankündigung nennt den Tag (Black Clover). */

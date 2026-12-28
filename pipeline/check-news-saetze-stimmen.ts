@@ -8,7 +8,6 @@ import { newsSatz, newsKurz } from '../web/src/lib/news-text.ts'
 import '../web/src/lib/i18n-spaet.ts'
 import '../web/src/lib/i18n-spaet-news.ts'
 import { newsSatz as mailSatz } from '../worker/src/mail-abschnitte.ts'
-import { newsFuerAbonnent } from '../worker/src/news-quelle.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { kennungMitAdressgedaechtnis } from './lib/cr-kennung-gedaechtnis.ts'
 import { kennungImPfad, titelNachSerienId, waehleStaffel } from './lib/news-cr-zuordnung.ts'
@@ -18,6 +17,10 @@ import { newsRss } from './lib/news-rss.ts'
 import { ohneFalschesEndlich, schonImStream } from './lib/news-schon-im-stream.ts'
 import { pflegeTerminverlauf, type DatiertNews, type TerminVerlauf } from './lib/news-verlauf.ts'
 import { baueNews, type NewsHistorie } from './lib/news.ts'
+
+/* Über eine Variable: Der Quelltext des Workers braucht die Workers-Typen, die hier nicht gelten (`tools/tsconfig.worker.json`). */
+const WORKER = '../worker/src/news-quelle.ts'
+const { newsFuerAbonnent } = (await import(WORKER)) as { newsFuerAbonnent: (news: NewsEintrag[], seit: string, iso: string, bis: string, frequency: 'daily') => NewsEintrag[] }
 
 let fehler = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -129,9 +132,11 @@ console.log('\nEine Meldung löst sich nicht selbst ab')
   const n = (datum: string, mehr: object = {}) => stand(900041, 'netflix', datum, mehr)
   const doppelt = verlauf({ a: [n('2027-01-01', { wegAm: '2026-12-22' }), n('2027-01-01', { quelle: `${A2Y}/2/`, wegAm: '2026-12-24' })] })
   gleich('zweimal derselbe Stand: ein Vermerk, keine Ablösung', arten(doppelt.raus), ['900041 zurückgezogen'])
+  gleich('… mit der ersten Quelle, auch über einen anderen Stand hinweg', [doppelt.raus[0]!.quelle, verlauf({ a: [n('2027-01-15', { geschaetzt: true }), n('2027-01-08'), n('2027-01-15', { quelle: `${A2Y}/2/` })] }).raus.map((m) => [m.datum, m.quelle, m.geschaetzt ?? false, art(m)])], [`${A2Y}/1086054/`, [['2027-01-08', `${A2Y}/1086054/`, false, 'ersetzt 2027-01-15'], ['2027-01-15', `${A2Y}/1086054/`, true, 'zurückgezogen']]])
   gleich('im Gedächtnis einmal, mit der ersten Quelle und dem letzten Verschwinden', doppelt.historie.vergangen!.a!.map((v) => [v.quelle, v.wegAm]), [[`${A2Y}/1086054/`, '2026-12-24']])
   gleich('unter neuer Kennung gilt dieselbe Aussage: nur sie steht da', arten(verlauf({ a: [n('2027-01-01'), n('2027-01-01')] }, [heutige(900041, { release: 'b', platform: 'netflix', datum: '2027-01-01' })]).raus), [])
   gleich('unter derselben Kennung wieder da: nur sie steht da', arten(verlauf({ a: [n('2027-01-01')] }, [heutige(900041, { release: 'a', platform: 'netflix', datum: '2027-01-01' })]).raus), [])
+  gleich('wechselten sich zwei Tage ab, bleibt der nächste Stand der, der wirklich folgte (Virgin Road Vol. 2)', arten(verlauf({ a: [n('2026-12-18'), n('2027-01-15'), n('2027-01-08'), n('2027-01-15')] }, [heutige(900041, { release: 'a', platform: 'netflix', datum: '2027-01-08' })]).raus), ['900041 ersetzt 2027-01-15', '900041 ersetzt 2027-01-08'])
   gleich('hin und zurück: jede Fassung zeigt auf die nächste andere', arten(verlauf({ a: [n('2027-01-01'), n('2027-01-08'), n('2027-01-01')] }, [heutige(900041, { release: 'a', platform: 'netflix', datum: '2027-02-05' })]).raus), ['900041 ersetzt 2027-01-01', '900041 ersetzt 2027-02-05'])
   gleich('derselbe Tag an einem anderen Titel ist eine eigene Aussage', arten(verlauf({ a: [n('2027-01-01'), { ...n('2027-01-01'), titelId: 900042 }] }).raus), ['900041 zurückgezogen', '900042 zurückgezogen'])
   gleich('eine Takt-Meldung löst keine andere ab', arten(verlauf({ a: [n('2026-12-18', { art: 'takt' })] }, [heutige(900041, { art: 'takt', release: 'a', datum: '2026-12-25' })]).raus), ['900041 zurückgezogen'])

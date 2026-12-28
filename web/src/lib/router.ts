@@ -466,11 +466,16 @@ export function navigiere(route: AppRoute, next: Partial<AppRoute>, merged: AppR
     hist.pushState({ panel: true }, '', zielPfad(undefined, base, merged.view) + ort.search + hash)
     return setRoute(merged)
   }
+  /* Filter und Suche ersetzen die Adresse: Sonst wäre jeder Chip und jeder getippte Buchstabe ein eigener Schritt zurück. */
+  if (Object.keys(next).every((k) => k === 'filters')) return ersetzeAdresse(merged, umg, setRoute)
   /*
-    Ein Chip im offenen Filterfenster (sein Eintrag trägt `state.filter`, `use-verlauf-eintrag.ts`) ersetzt die Adresse: Sonst
-    wäre jeder Klick ein eigener Eintrag und drei Klicks verlangten dreimal Zurück. Öffnen/Schließen und Seitenwechsel bleiben Einträge.
+    Ein anderer Reiter ist ein Schritt: neuer Eintrag mit Pfad und Raute. Den laufenden umzuschreiben (`syncSharePath`) verlor den alten Reiter,
+    seit jeder seinen eigenen Pfad hat: Von Datenbank zu News ist die Raute vorher wie nachher leer, Zurück verließ die Seite (27.12.2026).
   */
-  if (hist.state?.filter && Object.keys(next).every((k) => k === 'filters')) return ersetzeAdresse(merged, umg, setRoute)
+  if (!merged.title && merged.view !== route.view && pfadSchreibbar(ort.pathname, base)) {
+    hist.pushState(null, '', zielPfad(undefined, base, merged.view) + ort.search + hash)
+    return setRoute(merged)
+  }
   /* Der Pfad `/t/<ak>/` des offenen Titels schreibt das Panel selbst; hier nur das Zurücksetzen beim Schließen. */
   if (!merged.title) syncSharePath(undefined, umg, merged.view)
   schreibeRaute(umg, hash, () => setRoute(merged))

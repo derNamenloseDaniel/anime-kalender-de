@@ -1421,3 +1421,4 @@ pipeline/check-pruef-filme.ts
 pipeline/check-pruefliste-filme-lauf.ts
 tools/dringend-zuerst.test.ts
 pipeline/check-jahreswechsel-anzeige.ts
+tools/handkennungen-takt.test.ts

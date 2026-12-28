@@ -1,5 +1,5 @@
 {
-  "aufgeloestAm": "2026-12-27T20:02:03.998Z",
+  "aufgeloestAm": "2026-12-28T05:22:11.257Z",
   "adressen": {
     "http://www.crunchyroll.com/de/a-place-further-than-the-universe": {
       "seriesId": "GYK541EPR",
@@ -4004,8 +4004,8 @@
       "geprueftAm": "2026-11-02"
     },
     "https://www.crunchyroll.com/de/worlds-end-harem": {
-      "ziel": "https://www.crunchyroll.com/de/worlds-end-harem?__cf_chl_rt_tk=mwrRupPMV.p6imYtmyNLILoqHgChINmkkKNUTG2IFiI-1795911604-1.0.1.1-T_di7QyBOhq_22q.zSpplpfPpBvnpFr16HtGUtgGXPM",
-      "geprueftAm": "2026-11-29",
+      "ziel": "https://www.crunchyroll.com/de/worlds-end-harem?__cf_chl_rt_tk=CqE0SDSDjDsvfBuZkTl8YfE7uIN4UcY4QXryRUMscKcuSN2lvSdhV8Tr7HaIVRNN9P4_yOQBTEzFimznvgKOIusSNGE6_2vMWVz42JkrUnyJdsCZ9Xe3gjfVKe9bO2M1d3DEfulL_-oT8I6dzDbQPm8eudSndmI",
+      "geprueftAm": "2026-12-28",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "https://www.crunchyroll.com/watch/GE00375247JAJP/devilish-anecdotes--disparity-of-the-masks--a-shop-for-you--the-spring-of-the-underling--the-tale-of-the-invisible-gyoza-fairy--the-devils-dance--ohba-memories-in-the-night-breeze": {
@@ -4039,8 +4039,8 @@
       "geprueftAm": "2026-11-29"
     },
     "https://www.crunchyroll.com/de/watch/GE00115375JAJP/puella-magi-madoka-magica-the-movie--rebellion-": {
-      "ziel": "https://www.crunchyroll.com/de/watch/GE00115375JAJP/puella-magi-madoka-magica-the-movie--rebellion-?__cf_chl_rt_tk=B9Bc1PPFUPSFPRq43oEprrAaQCSsMqd2ADE9shFvEGw-1795911546-1.0.1.1-48e_y3QLNTh.C7fMNFy_Vd_cS8bXYkhtg7ahQyQj9_U",
-      "geprueftAm": "2026-11-29",
+      "ziel": "https://www.crunchyroll.com/de/watch/GE00115375JAJP/puella-magi-madoka-magica-the-movie--rebellion-?__cf_chl_rt_tk=Cic5MDl8m9ymCtpY2BfPscJkC7uk9hkAPchMwxJPTgvjjrMTuth9lDxMeC6NNNtce-BqXxjkchn-G-e76cyWHIK8jJPavhpaH7hnqtZ5ZqFr8gC7DiDOWBw2HBL8pmjRbz9QcKMpxgl1Bc3-J9Z1EYOQCFgq8SA",
+      "geprueftAm": "2026-12-28",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     },
     "https://www.crunchyroll.com/watch/G50UZQE0Z": {
@@ -4056,6 +4056,16 @@
     "https://www.crunchyroll.com/de/": {
       "ziel": "https://www.crunchyroll.com/de/?__cf_chl_rt_tk=CqkGWITk8Wh8mwsE-iKTgQsZ_n2nrCBjVfnzaedOijJAhHMw3v_wuBejkynxlyqXVMzn5fplMBPsbo-mTLhCk8N6AabvGI8onyKcr7svcQ9rgfTAri_OWyOWaVKrNfe888LJSfEyZijOiGfXLAj1tnWdvj0USUU",
       "geprueftAm": "2026-12-21",
+      "fehler": "keine Serienkennung hinter dieser Adresse"
+    },
+    "https://www.crunchyroll.com/de/watch/GWDU8ED5Q/attack-on-titan-final-season-the-final-chapters-special-2": {
+      "seriesId": "GR751KNZY",
+      "ziel": "https://www.crunchyroll.com/de/watch/GWDU8ED5Q/attack-on-titan-final-season-the-final-chapters-special-2?__cf_chl_rt_tk=CkYjRVb9M3IVDmUCeQOMnA7zyM1H_npM_l2ZASbYUux08AWYskWlcC3bWIdfGN10frbOhqPOSNDxdAgb6DgbbAh0Ahoysa-QT949h3t_FUPvEwJwp6J6tOtLFiM3_irteWVcBkJ6_lwi57ehHxf6C3AnE7_ksew",
+      "geprueftAm": "2026-12-28"
+    },
+    "https://www.crunchyroll.com/rosario-vampire": {
+      "ziel": "https://www.crunchyroll.com/rosario-vampire?__cf_chl_rt_tk=ClMf9B0T5yf7VxzO9oDiAgsaVAKCJ-UTlvGkpGf1uvgWK1twOmF2A5AbjhVx2ak8rwIL7_CUa94-eAAY-f4wgRQ3yPrOMd6gWuZCVR9C2Vb6qrceby1E6KGh7c3cWySjmjkKnJSaKdPW1qFsc5hqpZENJo1PoLU",
+      "geprueftAm": "2026-12-28",
       "fehler": "keine Serienkennung hinter dieser Adresse"
     }
   }

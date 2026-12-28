@@ -32,6 +32,9 @@ const { antwortKopf } = await import('../web/src/components/detail/antwort-kopf.
 const { verweiseFuer } = await import('../web/src/components/detail/verweise.ts')
 const { usePanelSynopse } = await import('../web/src/components/detail/panel-synopse.ts')
 const { loadCartoons } = await import('../web/src/lib/data.ts')
+const { genannteOhneWeg, jwZeilen } = await import('../web/src/components/detail/jw-genannt.ts')
+const { JwWeitere } = await import('../web/src/components/detail/jw-ohne-adresse.tsx')
+const { AntwortKasten } = await import('../web/src/components/detail/antwort-kasten.tsx')
 
 let verletzt = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -84,6 +87,38 @@ abrufe.length = 0
 pruefe('Film: Satz aus seiner Synopsen-Gruppe, Quelle ist die Filmseite', await handlungen(FILM), [['Ein Satz zum Film.', QUELLE.url]])
 pruefe('abgerufen wird genau die eine Gruppe', abrufe, [`synopses/c${GRUPPE}.json`])
 pruefe('Film ohne Eintrag in der Gruppe: kein Satz, der Hinweis steht', await handlungen(FILM - 64), [null])
+
+console.log('Wer oben genannt wird, steht unten (N205):')
+const coco: Partial<Title> = {
+  dubHinweis: { quelle: 'justwatch', anbieter: ['Apple TV Store', 'Disney+', 'maxdome Store', 'YouTube', 'Netzkino', 'ZDF Select Amazon Channel '], arten: ['kl', 'a', 'k', 'a', 'f', 'a'] },
+  streams: [{ platform: 'disneyplus', url: 'https://www.disneyplus.com/x' }, { platform: 'youtube', url: '' }] as Title['streams'],
+  watchLinks: [{ name: 'ZDF Select', url: 'https://www.zdf.de/x', kind: 'stream' }] as Title['watchLinks'],
+}
+pruefe('die Kopfzeile bleibt vollständig', kasten('film', coco)[1], 'Bei Apple TV Store, Disney+, maxdome Store, YouTube, Netzkino, ZDF Select Amazon Channel ')
+pruefe('unten dazu, was noch keine Zeile hat, mit Art', genannteOhneWeg(titel(coco)), [{ name: 'Apple TV Store', arten: 'kl' }, { name: 'maxdome Store', arten: 'k' }, { name: 'Netzkino', arten: 'f' }])
+const hinweis = (anbieter: string[], arten?: string[], format: Title['format'] = 'MOVIE') => jwZeilen(titel({ format, dubHinweis: { quelle: 'justwatch', anbieter, arten } })).map((z) => [z.text.slice('detail.jw'.length), z.anbieter])
+pruefe('eine Zeile je Art: Abo vor kostenlos vor Kauf, jeder einmal', hinweis(['A', 'B', 'C', 'D', 'E'], ['l', 'ak', 'fk', 'k', 'af']), [['Abo', 'B, E'], ['Frei', 'C'], ['KaufLeihe', 'A, D']])
+pruefe('nur Kauf, nur Leihe, beides in einem Anbieter', [hinweis(['A'], ['k']), hinweis(['A'], ['l']), hinweis(['A'], ['kl'])], [[['Kauf', 'A']], [['Leihe', 'A']], [['KaufLeihe', 'A']]])
+pruefe('ohne Art: Serie ist Abo, Film „Auch bei“', [hinweis(['Kixi'], undefined, 'TV'), hinweis(['Kixi'])], [[['Abo', 'Kixi']], [['Auch', 'Kixi']]])
+pruefe('ohne Hinweis keine Zeile', jwZeilen(titel(WEG)), [])
+/** Gezeichnetes Ergebnis: Text und ob darin etwas Antippbares steckt. */
+const zeichne = async (element: ReturnType<typeof h>): Promise<{ text: string; antippbar: boolean }> => {
+  const wurzel = createRoot(dom.wurzel as unknown as Element)
+  await act(async () => wurzel.render(element))
+  const gesehen: string[] = []
+  const lauf = (k: { nodeName?: string; childNodes: unknown[] }): void => {
+    gesehen.push(String(k.nodeName ?? '').toUpperCase())
+    for (const kind of k.childNodes) lauf(kind as never)
+  }
+  lauf(dom.wurzel as never)
+  const ergebnis = { text: dom.wurzel.textContent ?? '', antippbar: gesehen.includes('A') || gesehen.includes('BUTTON') }
+  await act(async () => wurzel.unmount())
+  return ergebnis
+}
+pruefe('Zeilen als Text, nicht antippbar, ohne „Link folgt“', await zeichne(h(JwWeitere, { title: titel(coco), t: translate as never })), { text: 'Kostenlos bei NetzkinoKauf und Leihe bei Apple TV Store, maxdome Store', antippbar: false })
+pruefe('ohne offene Anbieter kein Element', JwWeitere({ title: titel(WEG), t: translate as never }), null)
+const imKasten = await zeichne(h(AntwortKasten, { antwort: { art: 'film', hatSynchro: false, raus: 1, ohneWeg: false, imKino: false } as never, title: titel(coco), t: translate as never, today: '2026-12-28', stream: [h('a', { key: 'w', href: 'https://www.disneyplus.com/x' }, 'WegMitLink')] }))
+pruefe('im Kasten stehen die Zeilen nach den Wegen', imKasten.text.indexOf('WegMitLink') >= 0 && imKasten.text.indexOf('Kauf und Leihe bei') > imKasten.text.indexOf('WegMitLink'), true)
 
 console.log('Liste:')
 const bekannt = { id: -900501, name: 'schon im Kern' }

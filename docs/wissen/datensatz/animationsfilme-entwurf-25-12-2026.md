@@ -24,3 +24,6 @@ Auftrag: „finde weitere titel die bei uns fehlen und füg alle hinzu“. Kein 
 - Alter Film in einer Meldung: nur der genaue Name zählt (`alterFilm` in `lib/meldungen.ts`).
 - Invariante DD-62 (`tools/daten-detektiv/regeln-filme.ts`).
 - Kauf, Leihe, kleine Abos (28.12.2026): Der Sammler speichert auch die Adressen von Apple TV, Amazon Video, maxdome und anderen (dieselbe JustWatch-Antwort, kein Abruf mehr); sie stehen in `synopses/c<n>.json` (`bau/film-wege.ts`), nicht in `animationsfilme.json`, und kommen mit der Handlung ins offene Panel.
+- Liste (28.12.2026, N205): Anbieter aus dem Kopfsatz ohne Adresse stehen unter den Pillen als Text je Angebotsart (`jw-genannt.ts`, `dubHinweis.arten`), nach allen Wegen mit Link; die Kopfzeile wird nicht gekürzt. Einzeln als Pillen gebaut waren es bis zu zehn antippbar aussehende Zeilen, Kasten 732 statt 406 px (390 px).
+- YouTube-Wege ohne Adresse (847, TMDB, JustWatch ohne Angebot) zeigen „Link folgt“; ob sie bleiben, ist offen.
+- Cartoons: Folgenzahl nie unter den gemessenen deutschen Folgen (`hebeFolgenzahlAufGemessene`, Prüfung in `check-cartoon-staffeln-bestand.ts`).

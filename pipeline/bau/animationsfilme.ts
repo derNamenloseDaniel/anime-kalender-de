@@ -77,14 +77,20 @@ export function filmTitel(f: FilmRoh, heute: string): Title {
   }
 }
 
+/** JustWatch-Angebotsart als Buchstabe (`Title.dubHinweis.arten`); Kino ist kein Bezugsweg. */
+const ART: Record<string, string> = { FLATRATE: 'a', FREE: 'f', ADS: 'f', FAST: 'f', BUY: 'k', RENT: 'l' }
+
 /** „laut JustWatch“ am Titel, nie `dub` am Verweis. Disc-Händler zählen nicht; ein Handbeleg „dort nicht deutsch“ nimmt den Anbieter heraus. */
 function tonHinweis(t: Title, f: FilmRoh, nein: ReadonlySet<string>): void {
   if (originalDeutsch(f) || !hinweisDeutsch(f)) return
-  const roh = (f.jw ?? [])
-    .filter((a) => a.de && !PHYSISCHE_SHOPS.test(a.anbieter) && !nein.has(`${t.id}|${plattformVon(a.anbieter)}`))
-    .map((a) => a.anbieter)
-  const anbieter = tonAnbieterNamen([...new Set(roh)])
-  if (anbieter.length) t.dubHinweis = { quelle: 'justwatch', anbieter }
+  const passend = (f.jw ?? []).filter((a) => a.de && !PHYSISCHE_SHOPS.test(a.anbieter) && !nein.has(`${t.id}|${plattformVon(a.anbieter)}`))
+  const anbieter = tonAnbieterNamen([...new Set(passend.map((a) => a.anbieter))])
+  if (!anbieter.length) return
+  const arten = anbieter.map((name) => {
+    const da = new Set(passend.filter((a) => tonAnbieterNamen([a.anbieter])[0] === name).map((a) => ART[a.art]))
+    return [...'afkl'].filter((x) => da.has(x)).join('')
+  })
+  t.dubHinweis = { quelle: 'justwatch', anbieter, arten }
 }
 
 /**

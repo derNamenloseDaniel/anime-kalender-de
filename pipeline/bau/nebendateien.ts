@@ -42,7 +42,7 @@ import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { setzeToggoSeiten } from './13-1-toggo-seiten.ts'
 import { setzeStaffeln, staffelnAusBelegen } from './cartoon-staffeln.ts'
 import { verteileWege } from './cartoon-wege.ts'
-import { ergaenzeCartoonHandWege, setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
+import { ergaenzeCartoonHandWege, hebeFolgenzahlAufGemessene, setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { kennzeichneCartoonJwSeiten } from './cartoon-jw-seite.ts'
 import type { Staffel } from '../lib/jw-staffeln.ts'
 import { ANISEARCH_ID_BASIS, alle as anisearchEintraege, startDerVertontenZeile } from './anisearch-titel.ts'
@@ -213,6 +213,8 @@ export function schreibeCartoons(): void {
   if (erst.uebersprungen.length) warn(`${erst.uebersprungen.length} Cartoon-Erstausstrahlungen nicht gesetzt (Titel fehlt in cartoons.json, Quelle oder Datum fehlt): ${erst.uebersprungen.join(', ')}`)
   setzeToggoSeiten(titel, 'Cartoons', true)
   setzeTonHinweise(titel, jw, belege)
+  const angehoben = hebeFolgenzahlAufGemessene(titel)
+  if (angehoben) log(`${angehoben} Cartoons: Folgenzahl auf die beim Anbieter gemessenen deutschen Folgen angehoben`)
   const ungeprueft = setzeStaffeln(titel, roh, jw, staffelnAusBelegen(belege))
   kennzeichneCartoonJwSeiten(titel, belege)
   verteileWege(titel, jw, ungeprueft)

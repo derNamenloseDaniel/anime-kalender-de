@@ -241,6 +241,8 @@ console.log('Prüfliste: gedeckt, sobald der Abzug samt Ton vollständig ist')
   const w = welt()
   await w.sende({ plattform: 'netflix', url: URL_, vorhanden: 'ja', ton_de: 'ja', art: 'gemessen', staffel: 1, folge_nr: null, folge: '91' })
   gleich('eine Meldung ohne Folgennummer deckt keine Staffel', [...(await gedeckteZiele(w.env, [{ url: URL_, staffeln: [1] }]))], [])
+  await w.sende({ plattform: 'netflix', url: URL_, vorhanden: 'ja', ton_de: 'ja', art: 'gemessen', staffel: 1, folge_nr: 4, folge: '94' })
+  gleich('mit Nummer schon, wenn sie nach der Wiedervorlage kam', [...(await gedeckteZiele(w.env, [{ url: URL_, staffeln: [1], seit: '2020-01-01' }]))], [URL_])
 }
 
 console.log('Löschen')

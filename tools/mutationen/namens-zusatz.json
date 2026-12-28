@@ -31,5 +31,7 @@
   {"name":"Kachel: langer Name wird samt Staffel gekürzt","aenderungen":[{"datei":"web/src/components/NameMitStaffel.tsx","suche":"name.length > PASST_IMMER && kartenZusatz(name).zusatz","ersetze":"false"}],"tests":["npx tsx pipeline/check-namens-zusatz.ts"]},
   {"name":"Kachel: Grenze 40 → 39","aenderungen":[{"datei":"web/src/components/NameMitStaffel.tsx","suche":"PASST_IMMER = 40","ersetze":"PASST_IMMER = 39"}],"tests":["npx tsx pipeline/check-namens-zusatz.ts"]},
   {"name":"Kachel: Grenze 40 → 41","aenderungen":[{"datei":"web/src/components/NameMitStaffel.tsx","suche":"PASST_IMMER = 40","ersetze":"PASST_IMMER = 41"}],"tests":["npx tsx pipeline/check-namens-zusatz.ts"]},
-  {"name":"Kachel: Jahr zählt nicht als Zusatz","aenderungen":[{"datei":"shared/staffel-zusatz.ts","suche":"return jahr ? { kopf: name.slice(0, jahr.index), zusatz: jahr[1]! } : staffelZusatz(name)","ersetze":"return staffelZusatz(name)"}],"tests":["npx tsx pipeline/check-namens-zusatz.ts"]}
+  {"name":"Kachel: Jahr zählt nicht als Zusatz","aenderungen":[{"datei":"shared/staffel-zusatz.ts","suche":"return jahr ? { kopf: name.slice(0, jahr.index), zusatz: jahr[1]! } : staffelZusatz(name)","ersetze":"return staffelZusatz(name)"}],"tests":["npx tsx pipeline/check-namens-zusatz.ts"]},
+  {"name":"Abo: Kennung statt Anzeigename (alter Fehler)","aenderungen":[{"datei":"pipeline/lib/abo-feeds.ts","suche":"${anbieterName(platform)}`","ersetze":"${platform}`"}],"tests":["npx tsx pipeline/check-abo-feeds.ts"]},
+  {"name":"Abo: Dateiname mit Anzeigename","aenderungen":[{"datei":"pipeline/lib/abo-feeds.ts","suche":"`platform-${platform}.ics`","ersetze":"`platform-${anbieterName(platform)}.ics`"}],"tests":["npx tsx pipeline/check-abo-feeds.ts"]}
 ]

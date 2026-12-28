@@ -173,15 +173,15 @@ try {
   const hunks = leseHunks('@@ -2,0 +3,2 @@\n+a\n+b\n@@ -5 +7 @@\n-c\n+d\n@@ -8,2 +9,0 @@\n-e\n-f\n')
   pruefe('leseHunks liest Anzahl 1 ohne Komma und Anzahl 0', gleich(hunks, [{ alt: 2, altZahl: 0, neu: 3, neuZahl: 2 }, { alt: 5, altZahl: 1, neu: 7, neuZahl: 1 }, { alt: 8, altZahl: 2, neu: 9, neuZahl: 0 }]))
   const k = [1, 2, 3, 4, 5, 6, 8, 9, 10].map((z) => kartiere(hunks, z))
-  pruefe('kartiere: vor, an und nach Einfügung, geänderte Zeile, gelöschter Block, dahinter', gleich(k, [{ zeile: 1 }, { zeile: 2 }, { zeile: 5 }, { zeile: 6 }, { bereich: [7] }, { zeile: 8 }, { bereich: [] }, { bereich: [] }, { zeile: 10 }]), JSON.stringify(k))
+  pruefe('kartiere: vor, an und nach Einfügung, geänderte Zeile, gelöschter Block, dahinter', gleich(k, [{ zeile: 1 }, { zeile: 2 }, { zeile: 5 }, { zeile: 6 }, { bereich: [7], nahe: 7 }, { zeile: 8 }, { bereich: [], nahe: 9 }, { bereich: [], nahe: 9 }, { zeile: 10 }]), JSON.stringify(k))
   const a = { suche: '1', ersetze: 'X', zeile: 2 }
   pruefe('zielZeile: wortgleiche Zeile (anders eingerückt) schlägt den Ersatzblock', gleich(zielZeile('a\n  ja(1)\n', 'neu(1)\nb\n    ja(1)\n', [{ alt: 2, altZahl: 1, neu: 1, neuZahl: 1 }], a), { zeile: 3 }))
-  pruefe('zielZeile: unveränderte Zeile, auf deren Nachfolger der Suchtext fehlt, ist unklar', gleich(zielZeile('a\nja(1)\n', 'a\nnein\n', [], a), { unklar: [] }))
-  pruefe('zielZeile: Suchtext nur noch woanders (eindeutig, andere Zeile) ist unklar', gleich(zielZeile('a\nja(1)\n', 'a\nnein\nja(1)\n', [], a), { unklar: [] }))
+  pruefe('zielZeile: unveränderte Zeile, auf deren Nachfolger der Suchtext fehlt, ist unklar', gleich(zielZeile('a\nja(1)\n', 'a\nnein\n', [], a), { unklar: [], nahe: 2 }))
+  pruefe('zielZeile: Suchtext nur noch woanders (eindeutig, andere Zeile) ist unklar', gleich(zielZeile('a\nja(1)\n', 'a\nnein\nja(1)\n', [], a), { unklar: [], nahe: 2 }))
   const eins = { suche: 'eins', ersetze: 'X', zeile: 1 }
   const imBlockZiel = (neu) => zielZeile('foo(bar, baz, eins)\n', neu, [{ alt: 1, altZahl: 1, neu: 1, neuZahl: 2 }], eins)
-  pruefe('ähnlichste Zeile unter der Hälfte gemeinsam: unklar, auch mit Abstand zur zweiten', gleich(imBlockZiel('eins(bar) + q + r + s + t\neins\n'), { unklar: [1, 2] }))
-  pruefe('zwei gleich ähnliche Zeilen: unklar', gleich(imBlockZiel('foo(bar, baz, eins, x)\nfoo(bar, baz, eins, y)\n'), { unklar: [1, 2] }))
+  pruefe('ähnlichste Zeile unter der Hälfte gemeinsam: unklar, auch mit Abstand zur zweiten', gleich(imBlockZiel('eins(bar) + q + r + s + t\neins\n'), { unklar: [1, 2], nahe: 1 }))
+  pruefe('zwei gleich ähnliche Zeilen: unklar', gleich(imBlockZiel('foo(bar, baz, eins, x)\nfoo(bar, baz, eins, y)\n'), { unklar: [1, 2], nahe: 1 }))
   const verlauf = leseVerlauf(`C ${'3'.repeat(40)}\n:100644 100644 b1 b2 M\ttools/mutationen/l.json\nC ${'2'.repeat(40)}\n:100644 100644 b2 b1 M\ttools/mutationen/l.json\nC ${'1'.repeat(40)}\n:000000 100644 b0 b2 A\ttools/mutationen/l.json\n`).get('tools/mutationen/l.json')
   const traegt = (blob) => blob !== 'b0'
   pruefe('herkunft: Hin-und-zurück im Verlauf endet (kein Kreislauf) beim ältesten Eintrag', herkunft(verlauf, 'b2', 'k', traegt) === '1'.repeat(40))

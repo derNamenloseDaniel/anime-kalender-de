@@ -1,16 +1,17 @@
 /**
- * Bezugsstand eines Ankers (N73): wo stand die `zeile` zuletzt richtig, und wohin ist diese Zeile seither gewandert? Nur `--ankern` nutzt das, und nur für
- * Suchtexte auf mehreren Zeilen: dort kann die alte Zeilennummer nach einer Verschiebung zufällig noch passen („18“ steht auch im Kommentar darüber),
+ * Bezugsstand eines Ankers (N73): wo stand die `zeile` zuletzt richtig, und wohin ist diese Zeile seither gewandert? `--ankern` fragt den Verlauf, die Ratsche
+ * (tools/mutationsanker-zeilen.mjs) nutzt dieselbe Abbildung gegen ihre Basis. Beide nur für Suchtexte auf mehreren Zeilen: dort kann die alte Zeilennummer nach einer Verschiebung zufällig noch passen („18“ steht auch im Kommentar darüber),
  * und `findeStelle` hält den Anker dann für richtig.
  * Bezug ist der Commit, der den Eintrag (datei, suche, ersetze, nr, zeile) in die Liste gebracht hat; dessen Quelle wird per `git diff` auf die heutige
- * abgebildet. Kein Bezug (null): Eintrag noch nicht committet (gerade von Hand gesetzt), kein git, oder die Quelle von damals trug den Suchtext nicht auf `zeile`.
+ * abgebildet. War der Suchtext damals eindeutig, gilt seine Fundzeile, auch wenn die Nummer schon überholt war. Kein Bezug (null): Eintrag noch nicht
+ * committet (gerade von Hand gesetzt), kein git, oder der Anker traf die Quelle von damals nicht.
  * Last: alle Anker werden vorab genannt, dafür genügen je ein git-Aufruf für Verlauf, Listenfassungen und alte Quellen (je Aufruf im großen Repo rund 0,3 s).
  */
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
-import { findeStelle, normalisiereListe, normalisierePfad, parseListeText } from './mutationslaeufer.mjs'
+import { findeStelle, normalisiereListe, normalisierePfad, parseListeText, zeileVon } from './mutationslaeufer.mjs'
 
 const LISTEN = 'tools/mutationen'
 const MAX = 512 * 1024 * 1024
@@ -24,18 +25,24 @@ export function stehtAuf(text, a, zeile) {
   return !s.fehler && !s.verrutscht
 }
 
+/** Zeile, auf der die Suche den Anker in `text` findet; null, wenn er dort nicht eindeutig trifft. */
+export function fundzeile(text, a) {
+  const s = findeStelle(text, a)
+  return s.fehler ? null : zeileVon(text, s.index)
+}
+
 /** Die `@@`-Köpfe einer `git diff -U0`-Ausgabe als { alt, altZahl, neu, neuZahl }. */
 export function leseHunks(diff) {
   return [...diff.matchAll(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm)].map((m) => ({ alt: Number(m[1]), altZahl: Number(m[2] ?? 1), neu: Number(m[3]), neuZahl: Number(m[4] ?? 1) }))
 }
 
-/** Alte Zeile -> { zeile } (unverändert, nur verschoben) oder { bereich } (Zeile geändert oder gelöscht: die Zeilen, die ihren Block ersetzt haben). */
+/** Alte Zeile -> { zeile } (unverändert, nur verschoben) oder { bereich, nahe } (Zeile geändert oder gelöscht: die Zeilen, die ihren Block ersetzt haben, und wo er begann). */
 export function kartiere(hunks, zeile) {
   let versatz = 0
   for (const h of hunks) {
     // altZahl 0: reine Einfügung NACH Zeile `alt`.
     if (h.altZahl === 0 ? h.alt < zeile : h.alt + h.altZahl - 1 < zeile) versatz += h.neuZahl - h.altZahl
-    else if (h.altZahl > 0 && h.alt <= zeile) return { bereich: Array.from({ length: h.neuZahl }, (_, i) => h.neu + i) }
+    else if (h.altZahl > 0 && h.alt <= zeile) return { bereich: Array.from({ length: h.neuZahl }, (_, i) => h.neu + i), nahe: h.neu }
     else break
   }
   return { zeile: zeile + versatz }
@@ -57,19 +64,21 @@ function klarAehnlichste(wortlaut, zeilen, kandidaten) {
 }
 
 /**
- * Neue Zeile eines Ankers, der in `alt` auf `a.zeile` stand: { zeile } oder { unklar: Kandidaten }. Geänderte Zeile: zuerst die einzige wortgleiche
- * (ohne Einrückung) Zeile der neuen Quelle, sonst im Ersatzblock die einzige oder klar ähnlichste Zeile, auf der der Anker steht.
+ * Neue Zeile eines Ankers, der in `alt` auf `a.zeile` stand: { zeile } oder { unklar: Kandidaten, nahe: Zeile, um die herum er läge }. Geänderte Zeile: zuerst die einzige wortgleiche
+ * (ohne Einrückung) Zeile der neuen Quelle, sofern es sie auch vorher nur einmal gab (sonst ist sie vielleicht der übrig gebliebene Zwilling), sonst im Ersatzblock die einzige oder klar ähnlichste Zeile, auf der der Anker steht.
  */
 export function zielZeile(alt, neu, hunks, a) {
   const k = kartiere(hunks, a.zeile)
-  if (k.zeile !== undefined) return stehtAuf(neu, a, k.zeile) ? { zeile: k.zeile } : { unklar: [] }
-  const wortlaut = alt.split('\n')[a.zeile - 1].trim()
+  if (k.zeile !== undefined) return stehtAuf(neu, a, k.zeile) ? { zeile: k.zeile } : { unklar: [], nahe: k.zeile }
+  const alte = alt.split('\n').map((z) => z.trim())
+  const wortlaut = alte[a.zeile - 1]
+  const zwilling = alte.indexOf(wortlaut) !== alte.lastIndexOf(wortlaut)
   const zeilen = neu.split('\n')
   const gleich = zeilen.flatMap((z, i) => (z.trim() === wortlaut && stehtAuf(neu, a, i + 1) ? [i + 1] : []))
-  if (gleich.length === 1) return { zeile: gleich[0] }
+  if (gleich.length === 1 && !zwilling) return { zeile: gleich[0] }
   const imBlock = k.bereich.filter((z) => stehtAuf(neu, a, z))
   const treffer = imBlock.length === 1 ? imBlock[0] : klarAehnlichste(wortlaut, zeilen, imBlock)
-  return treffer ? { zeile: treffer } : { unklar: imBlock.length ? imBlock : gleich }
+  return treffer ? { zeile: treffer } : { unklar: imBlock.length ? imBlock : gleich, nahe: k.nahe }
 }
 
 /** Die Anker einer Listenfassung als Schlüsselmenge; unlesbare oder alte Fassungen enthalten nichts. */
@@ -198,7 +207,7 @@ export function hunksZwischen(alt, neu) {
 
 /**
  * Bezug für die Anker eines Repos. `anfragen` = [{ liste, a }] aller Anker, die gefragt werden; Rückgabe `bezug(liste, anker, quelleJetzt)` ->
- * { zeile } | { unklar } | null. `bezug.ohne` sammelt die gefragten Anker ohne Bezugsstand, damit der Lauf sie nennt.
+ * { zeile } | { unklar, nahe } | null. `bezug.ohne` sammelt die gefragten Anker ohne Bezugsstand, damit der Lauf sie nennt.
  */
 export function bezugAusGit(anfragen, wurzel = process.cwd()) {
   const git = gitIn(wurzel)
@@ -217,13 +226,14 @@ export function bezugAusGit(anfragen, wurzel = process.cwd()) {
     const k = `${liste} ${schluessel(a)}`
     const stelle = von.has(k) ? `${von.get(k)}:${pfad(a.datei)}` : null
     const alt = quellen.has(stelle) ? ohneCr(quellen.get(stelle)) : null
-    if (alt === null || !stehtAuf(alt, a, a.zeile)) {
+    const damals = alt === null ? null : fundzeile(alt, a)
+    if (damals === null) {
       ohne.add(k)
       return null
     }
     const neu = ohneCr(quelle)
     if (!hunks.has(stelle)) hunks.set(stelle, hunksZwischen(alt, neu))
-    return zielZeile(alt, neu, hunks.get(stelle), a)
+    return zielZeile(alt, neu, hunks.get(stelle), { ...a, zeile: damals })
   }
   return Object.assign(bezug, { ohne })
 }

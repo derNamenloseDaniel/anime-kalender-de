@@ -10,17 +10,19 @@
  *                                                       Exit 1 bei totem Anker (Wächter vor dem Push: .claude/hooks/anker-wache.js)
  *         --umhaengen (zusätzlich)                      totem Anker: enthält genau eine Quelldatei (ohne Tests) die `suche`, wird sie eingetragen;
  *                                                       mehrere Fundstellen (auch in einer Datei) oder keine: nur gemeldet, mehrdeutige mit Datei:Zeile (tools/mutationsanker-umhaengen.mjs)
- *         --schieben <datei> <ab> <n>                   nach einer Einfügung/Löschung in <datei>: `zeile` aller Anker dieser Datei mit Zeile >= ab um n
+ *         --schieben <datei> <ab> <n>                   seit 28.12.2026 nicht mehr nötig (--ankern fasst nur an, was sonst falsch träfe); nach einer Einfügung/Löschung in <datei>: `zeile` aller Anker dieser Datei mit Zeile >= ab um n
  *                                                       (auch negativ) in allen Listen verschieben, dann jeden verschobenen Anker auf der neuen Zeile prüfen (Exit 1 bei Abweichung);
  *                                                       Listen, die der Zweig neu anlegt (nicht im Baum von origin/zug bzw. origin/main), bleiben unberührt: sie tragen schon den Endstand; bei 0 verschobenen Ankern nennt es die Anker der Datei mit ihren Zeilen (ab ist die erste Zeile, die rutscht, in alter Zählung, nicht die Zeile nach der Einfügung; Anlass N-304)
- *         --ankern [<datei>]                            je verrutschtem Anker die Ist-Zeile aus derselben Suche (findeStelle) eintragen, nur `zeile` ändert sich (tools/mutationsanker-ankern.mjs);
+ *         --ankern [<datei>]                            Anker, bei denen die Nummer mitentscheidet (Suchtext auf mehreren Zeilen, kein passender `zeilentext`), auf ihre Stelle setzen; sie bekommen dabei
+ *                                                       einen `zeilentext` und überstehen die nächste Verschiebung. Alle anderen bleiben samt Namen unberührt: dort ist `zeile` nur ein Hinweis (tools/mutationsanker-ankern.mjs);
  *                                                       beide Listenformate (Anker oben im Mutanten oder in `aenderungen`), alle Listen auch die neuen des Zweigs, ohne Zusatzoption (N-485);
  *                                                       für verschiedene Abstände je Anker, wo --schieben nicht passt; nicht gefundene, mehrdeutige (auch ohne `zeile`) und Gleichstände zwischen gleich nahen Treffern bleiben, je eine Meldung, Exit 1; bei mehreren Fundstellen gilt nur der einzige Treffer im Nachbarbereich (30 Zeilen) der alten `zeile`, sonst Abbruch mit „mehrdeutig: <liste>#<name> Kandidaten Zeile a, b“ (N-766)
  *                                                       Steht der Suchtext auf mehreren Zeilen, folgt der Anker der Zeile von damals, auch wenn die alte Nummer zufällig noch passt (git, tools/mutationsanker-bezug.mjs, N73)
+ *         --umschreiben (zusätzlich zu --ankern)        auch alle anderen Anker: Nummern samt Namen nachziehen, jedem mehrdeutigen einen `zeilentext` geben. Ändert über tausend Listen, nur als eigener PR ohne offene Nachbarn.
  *         --mit-neuen (zusätzlich zu --schieben; bei --ankern ohne Wirkung, nur angenommen)  bearbeitet auch die Listen, die der Zweig neu anlegt (N-310), statt sie auszulassen: wer nach der eigenen Einfügung
  *                                                       Anker seiner NEUEN Listen nachziehen muss, braucht sie nicht mehr von Hand zu schieben. Ohne Schalter bleibt das Auslassen (oben),
  *                                                       die Ergebniszeile nennt dann den Schalter. Nur nutzen, wenn die neue Liste vor der Einfügung geschrieben wurde; stand sie schon im Endstand, verrückt --schieben sie.
- * Verrutschte Anker (eindeutig gefunden, aber nicht auf `zeile`) zählt die Ratsche tools/mutationsanker-zeilen.mjs (Test mutationsanker-zeilen.test.mjs, Stand tools/mutationsanker-verrutscht-bekannt.json).
+ * Anker, die nach einer Änderung der Quelle eine andere Stelle treffen als auf der Basis, zählt die Ratsche tools/mutationsanker-zeilen.mjs (Test mutationsanker-zeilen.test.mjs, Stand tools/mutationsanker-verrutscht-bekannt.json).
  * tests-alle fährt dasselbe über tools/mutationsanker-alle.test.mjs für jeden PR (Merge-Ref = Stand von main):
  * so fallen Rennen paralleler PRs auf, die der Diff-Filter unten nicht sieht.
  * Mutanten ohne `tests`-Eintrag meldet der Aufruf mit Listen als Warnung (⚠, Exit unverändert); die Ratsche steht in
@@ -147,7 +149,7 @@ export function listenMitZiel(dateien, lies = leseDatei, alle = listenAufPlatte,
 /** Rote Befunde für die Listen des Diffs und die Listen, die eine Datei des Diffs zum Ziel haben (für tools/pr-vorpruefung.mjs). */
 export function ankerRot(dateien, lies = leseDatei, alle = listenAufPlatte) {
   const listen = [...new Set([...listenImDiff(dateien), ...listenMitZiel(dateien, lies, alle)])]
-  return pruefeListen(listen, lies).fehler.map((f) => `Mutationsanker: ${f}`)
+  return pruefeListen(listen, lies).fehler.map((f) => `Mutationsanker: ${f}${/zeilentext passt|auf Zeile \d+\)$/.test(f) ? '; nachziehen: node tools/mutationsanker.mjs --ankern <datei>' : ''}`)
 }
 
 /** Meldet zu toten Ankern die Dateivorschläge; mit `umhaengen` schreibt es die eindeutigen in die Listen. Rückgabe: { geaendert, mehrdeutig } (mehrdeutig = Anker mit mehreren Fundstellen, nie umgehängt). */
@@ -202,12 +204,13 @@ function basisListen() {
   return null
 }
 
-/** --ankern [<datei>]: `zeile` jedes verrutschten Ankers auf die Ist-Zeile der Suche setzen, in allen Listen auch den neuen des Zweigs (N-485; nicht verankerbare Anker bleiben, je eine Meldung, Exit 1). `--mit-neuen` ist hier ohne Wirkung (gilt nur für --schieben). */
+/** --ankern [<datei>]: jeden Anker, der ohne seine Nummer nicht oder falsch träfe, auf seine Stelle setzen (mit --umschreiben alle), auch in den neuen Listen des Zweigs (N-485; nicht verankerbare Anker bleiben, je eine Meldung, Exit 1). `--mit-neuen` ist hier ohne Wirkung (gilt nur für --schieben). */
 function ankernMain(rest) {
-  const [ziel] = rest.filter((a) => a !== MIT_NEUEN)
+  const [ziel] = rest.filter((a) => a !== MIT_NEUEN && a !== UMSCHREIBEN)
+  const alles = process.argv.includes(UMSCHREIBEN)
   const listen = listenAufPlatte()
   const bezug = bezugAusGit(mehrfachAnker(listen, leseDatei, ziel ?? null))
-  const r = ankereAlle(listen, leseDatei, (name, text) => writeFileSync(name, text), new Set(), ziel ?? null, bezug)
+  const r = ankereAlle(listen, leseDatei, (name, text) => writeFileSync(name, text), new Set(), ziel ?? null, bezug, alles)
   if (bezug.ohne.size) console.log(`Mutationsanker (ankern): ${bezug.ohne.size} mehrfach vorkommende Anker ohne Bezugsstand im Verlauf (dafür gilt nur die Zeilennummer)`)
   for (const f of r.fehler) console.error(`  ✖ ${f}`)
   console.log(`Mutationsanker (ankern): ${r.geaendert} Anker neu verankert, ${r.fehler.length} nicht verankerbar\nMutationsanker (ankern): ${r.namenMit} Namen mit datei:zeile mitgezogen, ${r.namenOhne} Mutanten mit verschobenem Anker, deren Name unberührt blieb`)
@@ -234,12 +237,13 @@ function schiebeMain(rest, mitNeuen) {
 }
 
 const MIT_NEUEN = '--mit-neuen'
+const UMSCHREIBEN = '--umschreiben'
 
 /** Flags dieses Werkzeugs (N-175): alles andere lehnt flagWache ab, bevor eine Liste angefasst wird. */
 const FLAGS = {
   name: 'mutationsanker.mjs',
-  nutzung: 'mutationsanker.mjs [<liste.json>…] [--umhaengen] | --alle [--umhaengen] | --diff | --ankern [<datei>] [--mit-neuen] | --schieben <datei> <ab-zeile> <n> [--mit-neuen]',
-  bekannt: { '--diff': 0, '--ankern': 0, '--schieben': 3, '--umhaengen': 0, '--alle': 0, [MIT_NEUEN]: 0 },
+  nutzung: 'mutationsanker.mjs [<liste.json>…] [--umhaengen] | --alle [--umhaengen] | --diff | --ankern [<datei>] [--umschreiben] [--mit-neuen] | --schieben <datei> <ab-zeile> <n> [--mit-neuen]',
+  bekannt: { '--diff': 0, '--ankern': 0, '--schieben': 3, '--umhaengen': 0, '--alle': 0, [MIT_NEUEN]: 0, [UMSCHREIBEN]: 0 },
   zwischen: [MIT_NEUEN],
 }
 

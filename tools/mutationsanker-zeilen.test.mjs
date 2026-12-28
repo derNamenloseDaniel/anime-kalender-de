@@ -1,14 +1,14 @@
 /**
- * Tests für tools/mutationsanker-zeilen.mjs (Ratsche „verrutschte Anker“, 10.12.2026): Ein eindeutiger Anker gilt auch auf anderer `zeile`
- * (tools/mutationslaeufer.mjs `findeStelle`, nur Hinweis). Die Zahl solcher Anker je Liste darf nur sinken
- * (tools/mutationsanker-verrutscht-bekannt.json, Basis origin/main bzw. erster Elternteil des Merge-Commits).
+ * Tests für tools/mutationsanker-zeilen.mjs (Ratsche „verrutschte Anker“, 10.12.2026): Eine nur verschobene Zeile ist kein Befund, ein Mutant auf einer anderen
+ * Stelle als am Stand davor schon. Die Zahl solcher Anker je Liste darf nur sinken (tools/mutationsanker-verrutscht-bekannt.json, Basis origin/main bzw. erster
+ * Elternteil des Merge-Commits).
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { basisRefWaehlen, basisZeile, git } from './ratsche-basis.mjs'
-import { VERRUTSCHT_PFAD, angehaengteZeilenRot, verrutschteAnker, verrutschtBestand, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
+import { VERRUTSCHT_PFAD, angehaengteZeilenRot, stelleText, verrutschteStellen, verrutschtBestand, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -23,14 +23,34 @@ const QUELLE = 'eins\nzwei\ndrei\nzwei\n'
 const lies = (p) => ({ 'a.ts': QUELLE, 'b.ts': 'x\ny\n' })[p] ?? null
 const a = (name, suche, zeile, datei = 'a.ts') => ({ name, datei, suche, ersetze: 'Q', ...(zeile === undefined ? {} : { zeile }) })
 
-pruefe('eindeutig, zeile passt (zwei Anker): nicht gezählt', verrutschteAnker(text([a('e1', 'eins', 1), a('d3', 'drei', 3)]), lies).length === 0)
-pruefe('eindeutig, zeile falsch (zwei Anker): beide gezählt', verrutschteAnker(text([a('e4', 'eins', 4), a('d2', 'drei', 2)]), lies).length === 2)
-pruefe('Zeile nennt Mutant, Datei, Soll und Ist', verrutschteAnker(text([a('d2', 'drei', 2)]), lies)[0] === '„d2“: a.ts: zeile 2, Anker steht auf 3')
-pruefe('eindeutig ohne zeile: nicht gezählt', verrutschteAnker(text([a('o1', 'eins'), a('o2', 'drei')]), lies).length === 0)
-pruefe('mehrdeutig mit passender zeile (zwei Anker): nicht gezählt', verrutschteAnker(text([a('z2', 'zwei', 2), a('z4', 'zwei', 4)]), lies).length === 0)
-pruefe('mehrdeutig mit falscher zeile: toter Anker, den ankerFehler meldet, nicht diese Zählung', verrutschteAnker(text([a('z9', 'zwei', 9)]), lies).length === 0)
-pruefe('Datei fehlt oder Anker nicht gefunden (zwei Fälle): nicht gezählt', verrutschteAnker(text([a('weg', 'eins', 4, 'c.ts'), a('nix', 'gibtsnicht', 1)]), lies).length === 0)
-pruefe('mehrere Änderungen in einem Mutanten: nur die verrutschte zählt', verrutschteAnker(text([{ name: 'm', aenderungen: [{ datei: 'a.ts', suche: 'drei', ersetze: 'Q', zeile: 3 }, { datei: 'a.ts', suche: 'eins', ersetze: 'Q', zeile: 2 }, { datei: 'b.ts', suche: 'y', ersetze: 'Q', zeile: 1 }] }]), lies).length === 2)
+/** Stellen, die `anker` in `neu` anders trifft als in `alt`, als „Name soll>ist“; `davor` = Liste am Stand davor (Standard: dieselbe). */
+const stellen = (alt, neu, anker, davor = anker) =>
+  verrutschteStellen(text(anker), (p) => (p === 'a.ts' ? neu : null), { liste: davor === null ? null : text(davor), lies: (p) => (p === 'a.ts' ? alt : null) }).map((v) => `${v.name} ${v.soll}>${v.ist}`).join(' ')
+const zehn = '\n'.repeat(10)
+
+pruefe('eindeutig, zehn Zeilen darüber eingefügt (zwei Anker): kein Befund, auch wenn die Nummer nicht mehr stimmt', stellen(QUELLE, zehn + QUELLE, [a('e1', 'eins', 1), a('d3', 'drei', 3)]) === '')
+pruefe('eindeutig, die Nummer war schon davor überholt: kein Befund', stellen(QUELLE, zehn + QUELLE, [a('e9', 'eins', 9), a('d7', 'drei', 7)]) === '')
+pruefe('eindeutig, Zeile in der Datei umgezogen: der Anker folgt dem Text, kein Befund', stellen('eins\nzwei\ndrei\n', 'zwei\ndrei\neins\n', [a('e1', 'eins', 1)]) === '')
+pruefe('eindeutig, Zeile umgezogen und dabei bearbeitet: die Suche findet sie, kein Befund', stellen('eins\nzwei\ndrei\n', 'zwei\ndrei\nx eins y\n', [a('e1', 'eins', 1)]) === '')
+// Zwei Zeilen darüber eingefügt: „zwei“ von Zeile 2 steht auf 4, auf der alten Nummer 4 steht jetzt der falsche Nachbar.
+pruefe('mehrdeutig, die alte Nummer trifft nach dem Verschieben zufällig den Nachbarn: gemeldet mit Soll und Ist', stellen(QUELLE, 'neu\nneu\n' + QUELLE, [a('z4', 'zwei', 4), a('z2', 'zwei', 2)]) === 'z4 6>4')
+pruefe('mehrdeutig, unterhalb eingefügt, Nummern stimmen weiter: kein Befund', stellen(QUELLE, QUELLE + 'zwei\n', [a('z2', 'zwei', 2), a('z4', 'zwei', 4)]) === '')
+pruefe('mehrdeutig, die gemeinte Zeile ist gelöscht, der Nachbar jetzt die einzige Fundstelle: gemeldet, nicht still getroffen', stellen(QUELLE, 'eins\nzwei\ndrei\n', [a('z4', 'zwei', 4)]) === 'z4 null>2')
+pruefe('mehrdeutig, eine andere Zeile rückt auf die alte Nummer: gemeldet mit der Zeile, die ihren Wortlaut trägt', stellen('a zwei\nb\nc zwei\n', 'c zwei\na zwei\nb\n', [a('z1', 'zwei', 1)]) === 'z1 2>1')
+pruefe('mehrdeutig, der Nachbar ist gelöscht, die gemeinte Zeile die einzige Fundstelle: kein Befund', stellen(QUELLE, 'eins\ndrei\nzwei\n', [a('z4', 'zwei', 4)]) === '')
+pruefe('eindeutig mit überholter Nummer, neue Kopie genau auf dieser Nummer: gemeldet', stellen('x\ny\nzwei\n', 'x\nzwei\ny\nzwei\n', [a('z2', 'zwei', 2)]) === 'z2 4>2')
+pruefe('mehrdeutig, gemeinte Zeile nur bearbeitet, Suchtext noch darauf: kein Befund', stellen('a zwei\nb\nc zwei\n', 'a zwei\nb\nd zwei neu\n', [a('z3', 'zwei', 3)]) === '')
+pruefe('mehrdeutig und auf der Nummer kein Treffer mehr: toter Anker, den ankerFehler meldet, nicht diese Zählung', stellen(QUELLE, zehn + QUELLE, [a('z2', 'zwei', 2)]) === '')
+pruefe('davor tot, jetzt getroffen: nichts zu vergleichen', stellen('zwei\nx\nzwei\n', QUELLE, [a('z2', 'zwei', 2)]) === '')
+const schieb = 'neu\nneu\n' + QUELLE
+pruefe('neue Liste, neuer Eintrag und von Hand neu gesetzte Nummer: der Autor hat die Stelle gewählt, kein Vergleich', stellen(QUELLE, schieb, [a('z4', 'zwei', 4)], null) === '' && stellen(QUELLE, schieb, [a('z4', 'zwei', 4)], []) === '' && stellen(QUELLE, schieb, [a('z4', 'zwei', 4)], [a('z4', 'zwei', 2)]) === '')
+pruefe('nur ersetze, Name oder ein anderer Mutant der Liste geändert: der alte Eintrag wird weiter verglichen', stellen(QUELLE, schieb, [{ ...a('neu', 'zwei', 4), ersetze: 'R' }, a('d', 'drei', 3)], [a('z4', 'zwei', 4)]) === 'neu 6>4')
+pruefe('Eintrag mit passendem zeilentext sagt selbst, wohin er gehört: kein Vergleich', stellen(QUELLE, schieb, [{ ...a('z4', 'zwei', 4), zeilentext: 'drei\nzwei' }]) === '' && stellen('drei\nzwei\nm1\nm2\nm3\nzwei\n', 'm1\nm2\nm3\nzwei\ndrei\nzwei\n', [{ ...a('z2', 'zwei', 2), zeilentext: 'drei\nzwei' }]) === '')
+pruefe('CRLF nur auf einer Seite ist kein Unterschied in der Zeile', stellen(QUELLE, QUELLE.replaceAll('\n', '\r\n'), [a('z4', 'zwei', 4)]) === '')
+pruefe('Quelle gelöscht: nicht gezählt, ohne Wurf', stellen(QUELLE, null, [a('z2', 'zwei', 2)]) === '')
+pruefe('Quelle unverändert, Datei fehlt oder @ENDE: nicht gezählt', stellen(QUELLE, QUELLE, [a('z2', 'zwei', 2)]) === '' && stellen(QUELLE, schieb, [a('w', 'zwei', 4, 'c.ts')]) === '' && stellen(QUELLE, schieb, [a('ende', '@ENDE', 4)]) === '')
+pruefe('mehrere Änderungen in einem Mutanten: nur die auf der falschen Stelle zählt', stellen(QUELLE, schieb, [{ name: 'm', aenderungen: [{ datei: 'a.ts', suche: 'drei', ersetze: 'Q', zeile: 3 }, { datei: 'a.ts', suche: 'zwei', ersetze: 'Q', zeile: 4 }] }]) === 'm 6>4')
+pruefe('Text einer Stelle nennt Mutant, Datei, gemeinte und getroffene Zeile', stelleText({ name: 'd2', datei: 'a.ts', soll: 6, ist: 4 }) === '„d2“: a.ts: gemeint ist Zeile 6, getroffen wird Zeile 4' && stelleText({ name: 'd2', datei: 'a.ts', soll: null, ist: 4 }) === '„d2“: a.ts: gemeint ist eine geänderte oder gelöschte Zeile, getroffen wird Zeile 4')
 const wirft = (f) => {
   try {
     f()
@@ -39,13 +59,13 @@ const wirft = (f) => {
     return true
   }
 }
-pruefe('Paar-Listen (zwei Fälle): 0, ohne Wurf', verrutschteAnker(text([['a', 'b']]), lies).length === 0 && verrutschteAnker(text([['a', 'b'], ['c', 'd']]), lies).length === 0)
-pruefe('kaputtes JSON und Mutant ohne suche (zwei Fälle): wirft statt still 0', wirft(() => verrutschteAnker('{ kaputt', lies)) && wirft(() => verrutschteAnker(text([{ name: 'x', datei: 'a.ts' }]), lies)))
-pruefe('Kontrollmutant ohne Änderungen: 0', verrutschteAnker(text([{ name: 'Kontrolle', aenderungen: [] }]), lies).length === 0)
+const pur = (roh) => verrutschteStellen(roh, lies, { liste: roh, lies })
+pruefe('Paar-Listen (zwei Fälle) und Kontrollmutant: 0, ohne Wurf', pur(text([['a', 'b']])).length === 0 && pur(text([['a', 'b'], ['c', 'd']])).length === 0 && pur(text([{ name: 'Kontrolle', aenderungen: [] }])).length === 0)
+pruefe('kaputtes JSON und Mutant ohne suche (zwei Fälle): wirft statt still 0', wirft(() => pur('{ kaputt')) && wirft(() => pur(text([{ name: 'x', datei: 'a.ts' }]))))
 
-const listen = { 'tools/mutationen/gut.json': text([a('e1', 'eins', 1), a('d3', 'drei', 3)]), 'tools/mutationen/schief.json': text([a('e4', 'eins', 4), a('d2', 'drei', 2), a('d3', 'drei', 3)]), 'tools/mutationen/auch.json': text([a('b2', 'x', 2, 'b.ts')]) }
-const je = verrutschtJeListe(Object.keys(listen), (p) => listen[p] ?? lies(p))
-pruefe('Zahl je Liste: jede Liste mit Zahl (auch 0), Schlüssel ist der Dateiname', JSON.stringify(je) === '{"gut.json":0,"schief.json":2,"auch.json":1}')
+const listen = { 'tools/mutationen/gut.json': text([a('e1', 'eins', 1)]), 'tools/mutationen/schief.json': text([a('z4', 'zwei', 4), a('z4b', 'zwei', 4), a('d3', 'drei', 3)]), 'tools/mutationen/auch.json': text([a('b2', 'x', 2, 'b.ts')]) }
+const je = verrutschtJeListe(Object.keys(listen), (p) => listen[p] ?? (p === 'a.ts' ? schieb : lies(p)), (p) => listen[p] ?? lies(p))
+pruefe('Zahl je Liste: jede Liste mit Zahl (auch 0), Schlüssel ist der Dateiname', JSON.stringify(je) === '{"gut.json":0,"schief.json":2,"auch.json":0}')
 
 // Angehängte Prüflisten: sie wachsen mit fast jedem PR, ein Anker dort darf kein Feld `zeile` tragen und muss ohne eindeutig sein.
 const LOGIK = 'tools/check-logic-liste.txt'
@@ -69,7 +89,10 @@ pruefe('Ratsche: neue Liste mit verrutschtem Anker = rot, erlaubt 0', rot({ 'neu
 pruefe('Ratsche: neue Liste ohne verrutschten Anker = grün', rot({ 'neu.json': 0 }, {}, { 'a.json': 3 }).length === 0)
 pruefe('ohne Basis: Vergleich mit der eigenen Datei', rot({ 'a.json': 5 }, { 'a.json': 4 }, null).length === 1 && rot({ 'a.json': 4 }, { 'a.json': 4 }, null).length === 0)
 
-// Prozess-nah: Wegwerf-Repo mit echtem git. Auf main passt der Anker (Ist 0), der PR fügt eine Zeile in die Quelle ein: der Anker verrutscht.
+// Prozess-nah: Wegwerf-Repo mit echtem git. Auf main passen die Anker. Der PR verschiebt nur Zeilen (grün) oder so, dass die alte Nummer von „drei“ den Nachbarn trifft (rot).
+const VORHER = 'eins\ndrei\nx\ndrei\n'
+const NUR_VERSCHOBEN = 'eins\ndrei\nx\ndrei\nneu\n'
+const NACHBAR = 'neu\nneu\neins\ndrei\nx\ndrei\n'
 const wurzelOrdner = mkdtempSync(join(tmpdir(), 'zeilen-ratsche-'))
 const gitT = (args, cwd) => git(['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], cwd)
 const schreibe = (w, quelle, grenze, zeilen) => {
@@ -86,21 +109,27 @@ try {
   const klon = join(wurzelOrdner, 'klon')
   mkdirSync(quelle)
   git(['init', '-q', '-b', 'main'], quelle)
-  schreibe(quelle, 'eins\nzwei\ndrei\n', {}, [3, 1])
+  schreibe(quelle, VORHER, {}, [4, 1])
   gitT(['add', '.'], quelle)
   gitT(['commit', '-q', '-m', 'x'], quelle)
   git(['clone', '-q', pathToFileURL(quelle).href, klon], wurzelOrdner)
   const sauber = verrutschtBestand(klon, {})
-  pruefe('Wegwerf-Repo: Anker passen, Ist 0, Basis main = grün', sauber.rot.length === 0 && sauber.ist['l.json'] === 0 && sauber.ist['weg1.json'] === 0 && sauber.ist['weg2.json'] === 0 && sauber.basis !== null)
-  schreibe(klon, 'neu\neins\nzwei\ndrei\n', {}, [3, 1])
+  pruefe('Wegwerf-Repo: nichts geändert, Ist 0, Basis main = grün', sauber.rot.length === 0 && sauber.ist['l.json'] === 0 && sauber.ist['weg1.json'] === 0 && sauber.ist['weg2.json'] === 0 && sauber.basis !== null)
+  schreibe(klon, NUR_VERSCHOBEN, {}, [4, 9])
+  pruefe('Wegwerf-Repo: Zeilen eingefügt, die Nummer des eindeutigen Ankers stimmt nicht mehr = grün', verrutschtBestand(klon, {}).rot.length === 0)
+  schreibe(klon, NACHBAR, {}, [4, 1])
   const schief = verrutschtBestand(klon, {})
-  pruefe('Wegwerf-Repo: Zeile in die Quelle eingefügt, Liste nicht nachgezogen = rot (beide Anker verrutscht)', schief.ist['l.json'] === 2 && schief.rot.length === 1)
+  pruefe('Wegwerf-Repo: die alte Nummer trifft den Nachbarn = rot, mit Fundstelle', schief.ist['l.json'] === 1 && schief.rot.length === 1 && schief.stellen.length === 1 && schief.stellen[0].liste === 'l.json' && schief.stellen[0].soll === 6 && schief.stellen[0].ist === 4)
   const ohne = verrutschtBestand(klon, {}, { argument: 'gibt-es-nicht' })
-  pruefe('Wegwerf-Repo: ohne erreichbare Basis zählt die eigene Datei, rot', ohne.basis === null && ohne.rot.length === 1)
-  schreibe(klon, 'neu\neins\nzwei\ndrei\n', { 'l.json': 2 }, [3, 1])
+  pruefe('Wegwerf-Repo: ohne lesbare Basis ist offen, was getroffen wird = rot', ohne.basis === null && ohne.rot.length === 1 && ohne.rot[0].startsWith('Basis gibt-es-nicht nicht lesbar'))
+  schreibe(klon, NACHBAR, { 'l.json': 1 }, [4, 1])
   pruefe('Wegwerf-Repo: PR hebt die Grenze selbst an = weiter rot (Basis ist main)', verrutschtBestand(klon, {}).rot.length === 2)
-  schreibe(klon, 'neu\neins\nzwei\ndrei\n', {}, [4, 2])
-  pruefe('Wegwerf-Repo: Liste nachgezogen = grün', verrutschtBestand(klon, {}).rot.length === 0)
+  schreibe(klon, NACHBAR, {}, [6, 1])
+  pruefe('Wegwerf-Repo: Anker neu gesetzt = grün', verrutschtBestand(klon, {}).rot.length === 0)
+  schreibe(klon, NACHBAR, {}, [6, 1])
+  writeFileSync(join(klon, 'tools', 'mutationen', 'neu.json'), text([{ name: 'n', datei: 'q.ts', suche: 'drei', ersetze: 'X', zeile: 4 }]))
+  pruefe('Wegwerf-Repo: neue, noch nicht versionierte Liste wird nicht verglichen', verrutschtBestand(klon, {}).rot.length === 0)
+  rmSync(join(klon, 'tools', 'mutationen', 'neu.json'))
   writeFileSync(join(klon, LOGIK), 'x.mjs\n')
   writeFileSync(join(klon, 'tools', 'mutationen', 'p.json'), text([a('l1', 'x.mjs', 1, LOGIK)]))
   const fest = verrutschtBestand(klon, {}).rot
@@ -121,18 +150,18 @@ pruefe('Basiswahl: zug aktiv, Kopf von main = origin/main (zwei Stände von main
 pruefe('Basiswahl: zug inaktiv = origin/main, auch bei Kopf von zug', waehle(undefined, false, vonZug).ref === 'origin/main' && waehle(undefined, false, vonMain).ref === 'origin/main')
 pruefe('Basiswahl: Git-Fehler (null) = origin/main', waehle(undefined, true, () => null).ref === 'origin/main')
 
-// Prozess-nah mit echtem git: main ohne Grenze, zug mit fremdem Commit (Quelle verschoben, Grenze 2). Die Arbeitskopie ist der Kopf des PR (Ist 2, Grenze 2).
+// Prozess-nah mit echtem git: main ohne Grenze, zug mit fremdem Commit (alte Nummer trifft den Nachbarn, Grenze 1). Die Arbeitskopie ist der Kopf des PR (Grenze 1).
 const zugOrdner = mkdtempSync(join(tmpdir(), 'zeilen-zug-'))
 try {
   const quelle = join(zugOrdner, 'quelle')
   const klon = join(zugOrdner, 'klon')
   mkdirSync(quelle)
   git(['init', '-q', '-b', 'main'], quelle)
-  schreibe(quelle, 'eins\nzwei\ndrei\n', {}, [3, 1])
+  schreibe(quelle, VORHER, {}, [4, 1])
   gitT(['add', '.'], quelle)
   gitT(['commit', '-q', '-m', 'main 1'], quelle)
   git(['switch', '-q', '-c', 'zug'], quelle)
-  schreibe(quelle, 'neu\neins\nzwei\ndrei\n', { 'l.json': 2 }, [3, 1])
+  schreibe(quelle, NACHBAR, { 'l.json': 1 }, [4, 1])
   gitT(['add', '.'], quelle)
   gitT(['commit', '-q', '-m', 'zug fremd'], quelle)
   git(['switch', '-q', 'main'], quelle)
@@ -140,15 +169,15 @@ try {
   git(['clone', '-q', pathToFileURL(quelle).href, klon], zugOrdner)
   gitT(['branch', 'von-zug', 'origin/zug'], klon)
   gitT(['branch', 'von-main', 'origin/main'], klon)
-  schreibe(klon, 'neu\neins\nzwei\ndrei\n', { 'l.json': 2 }, [3, 1])
+  schreibe(klon, NACHBAR, { 'l.json': 1 }, [4, 1])
   const mitSchalter = (aktiv) => writeFileSync(join(klon, 'tools', 'zug-aktiv.json'), JSON.stringify({ aktiv }))
   mitSchalter(true)
   const zugKopf = verrutschtBestand(klon, {}, { kopf: 'von-zug' })
-  pruefe('Wegwerf-Repo: zug aktiv, Kopf von zug = Basis zug, grün (der fremde zug-Commit zählt nicht)', zugKopf.ref === 'origin/zug' && zugKopf.basis?.['l.json'] === 2 && zugKopf.rot.length === 0)
+  pruefe('Wegwerf-Repo: zug aktiv, Kopf von zug = Basis zug, grün (der fremde zug-Commit zählt nicht)', zugKopf.ref === 'origin/zug' && zugKopf.basis?.['l.json'] === 1 && zugKopf.ist['l.json'] === 0 && zugKopf.rot.length === 0)
   const zugKopf2 = verrutschtBestand(klon, {}, { kopf: 'origin/zug' })
   pruefe('Wegwerf-Repo: zug aktiv, zweiter Kopf von zug (origin/zug selbst) = Basis zug', zugKopf2.ref === 'origin/zug' && zugKopf2.rot.length === 0)
   const mainKopf = verrutschtBestand(klon, {}, { kopf: 'von-main' })
-  pruefe('Wegwerf-Repo: zug aktiv, Kopf von main = Basis main, rot (Ist 2, Grenze main 0)', mainKopf.ref === 'origin/main' && mainKopf.rot.length === 2)
+  pruefe('Wegwerf-Repo: zug aktiv, Kopf von main = Basis main, rot (Ist 1, Grenze main 0)', mainKopf.ref === 'origin/main' && mainKopf.rot.length === 2)
   const mainKopf2 = verrutschtBestand(klon, {}, { kopf: 'origin/main' })
   pruefe('Wegwerf-Repo: zug aktiv, zweiter Kopf von main (origin/main selbst) = Basis main', mainKopf2.ref === 'origin/main' && mainKopf2.rot.length === 2)
   const abzweig = verrutschtBestand(klon, {}, { kopf: 'origin/main~1' })

@@ -61,6 +61,32 @@ export const basisImOrdner = (cwd, env = process.env, pfad = BEKANNT_PFAD, ref =
         () => holeZweig(cwd, ref),
       )
 
+/** Zeichenketten einer NUL-getrennten git-Ausgabe; eigene Grenze, weil Pfadlisten und Quelltexte über 1 MB groß werden. */
+const gitGross = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', timeout: FRIST_MS, windowsHide: true, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })
+const getrennt = (text) => text.split('\0').filter(Boolean)
+
+/**
+ * Lesefunktion für den Baum der Basis (dieselbe wie `basisImOrdner`; `ref` muss schon geholt sein): Text oder null, wenn es die Datei dort nicht gibt. Unveränderte
+ * Dateien kommen aus `lies` (Arbeitsbaum), nur geänderte aus git. null statt einer Funktion, wenn die Basis nicht lesbar ist; ein Lesefehler danach wirft.
+ */
+export function basisLeser(cwd, env, ref, lies) {
+  const vorher = new Map()
+  let stand
+  try {
+    stand = env.GITHUB_EVENT_NAME !== 'pull_request' ? ref : ladeBasis((...args) => git(args, cwd))
+    const felder = getrennt(gitGross(['diff', '--name-status', '--no-renames', '-z', stand, '--'], cwd))
+    for (let i = 0; i < felder.length; i += 2) vorher.set(felder[i + 1], felder[i] === 'A' ? null : undefined)
+    for (const pfad of getrennt(gitGross(['ls-files', '--others', '--exclude-standard', '-z'], cwd))) vorher.set(pfad, null)
+  } catch {
+    return null
+  }
+  return (pfad) => {
+    if (!vorher.has(pfad)) return lies(pfad)
+    if (vorher.get(pfad) === undefined) vorher.set(pfad, gitGross(['show', `${stand}:${pfad}`], cwd))
+    return vorher.get(pfad)
+  }
+}
+
 /**
  * Basis-Ref der Ratsche außerhalb des PR-Ereignisses (dort gilt der erste Elternteil des Merge-Commits). Ein Argument gewinnt; sonst origin/zug,
  * wenn der Sammelzug aktiv ist und der Kopf von zug abstammt (Merge-Basis mit zug liegt hinter der mit main), sonst origin/main.

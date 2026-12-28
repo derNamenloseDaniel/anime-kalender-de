@@ -8,3 +8,4 @@ Teile von `docs/wissen/maengel.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [`laufzeit`, `genre`, `studio`, `wertung`: was wirklich offen ist (26.12.2026, N102)](laufzeit-genre-studio-wertung-26-12-2026-n102.md)
 - [Offene Widersprüche und Lücken, elf Fälle (26.12.2026, N104)](offene-widersprueche-26-12-2026-n104.md)
 - [`handlung-satz`: Mangelart, Vorrat, Suchliste und tägliche Prüfung, 26.12.2026](handlung-satz-dauerhaft-26-12-2026.md)
+- [Handwege an Titeln nur bei aniSearch (28.12.2026, N206)](handwege-ab-zehn-millionen-28-12-2026.md)

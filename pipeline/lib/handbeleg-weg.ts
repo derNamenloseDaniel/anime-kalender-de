@@ -1,7 +1,7 @@
 import type { PlatformId, StreamLink, Title } from '../../shared/types.ts'
 import { adressKern, loadDubChecks, type DubCheck } from './dub-confirmed.ts'
 
-const schluessel = (titleId: number, platform: string, url: string | undefined) => `${titleId}|${platform}|${adressKern(url)}`
+export const schluessel = (titleId: number, platform: string, url: string | undefined) => `${titleId}|${platform}|${adressKern(url)}`
 
 /**
  * Die Wege, die ein Handbeleg „deutsch" mit Adresse trägt: Titel, Plattform und Adresse (`09-2` legt sie an, wo der Titel dort keinen hat).

@@ -34,6 +34,7 @@ const KULISSEN_BELEG = [
   "  checkedAt: '2026-10-13'",
   '',
 ].join('\n')
+const YT_HANDWEG = 'https://www.youtube.com/watch?v=handwegprob'
 const JW_KANAL_ADRESSE = 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.00000001-0000-0000-0000-000000000000'
 const JW_FREIE_ADRESSE = 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.00000002-0000-0000-0000-000000000000'
 /** JustWatch nennt an beiden Amazon-Seiten deutschen Ton (Film, eine Kennung je Titel: eindeutig); der Befund des Kanal-Titels liegt unter 10 Mio. + OVA, der des freien unter 5. */
@@ -52,6 +53,7 @@ function startInKulisse(): never {
   writeFileSync(join(kulisse, 'data', 'kino-ankuendigungen.yaml'), '')
   writeFileSync(join(kulisse, 'data', 'shop-wege-falsches-ziel.yaml'), '[]\n')
   writeFileSync(join(kulisse, 'data', 'dub-confirmed.yaml'), KULISSEN_BELEG)
+  writeFileSync(join(kulisse, 'data', 'watch-links.yaml'), JSON.stringify([{ anilistId: 10_000_000 + 10006986, streams: [{ platform: 'youtube', url: YT_HANDWEG }], sources: [YT_HANDWEG] }]))
   const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(import.meta.url)], {
     env: { ...process.env, AK_ROOT: kulisse },
     stdio: 'inherit',
@@ -172,6 +174,8 @@ function abschliessen(checks: DubCheck[], streams: StreamLink[] = [weg(URL_BELEG
 }
 pruefe('ein Titel nur bei aniSearch behält den Weg seines Handbelegs', abschliessen([ja({ anilistId: 10_000_000 + OVA })]).length === 1)
 pruefe('Gegenprobe: ohne Handbeleg bleibt er ohne Weg', abschliessen([]).length === 0)
+const handweg = abschliessen([], [weg(YT_HANDWEG, { platform: 'youtube', dub: true }), weg(URL_BELEG)])
+pruefe('ein Titel nur bei aniSearch behält den Stream aus watch-links.yaml, der erratene Weg fällt (28.12.2026)', handweg.length === 1 && handweg[0]!.url === YT_HANDWEG && handweg[0]!.herkunft === 'handbeleg', handweg)
 const joynWeg = (url: string): StreamLink => weg(url, { platform: 'joyn' })
 const mitJoyn = abschliessen([], [joynWeg('https://www.joyn.de/filme/ova-probe'), joynWeg('https://www.joyn.de/filme/erraten')])
 pruefe('ein Titel nur bei aniSearch behält den Joyn-Weg, den JustWatch nennt (Verdrahtung im Abschluss)', mitJoyn.length === 1 && mitJoyn[0]!.url.endsWith('ova-probe') && mitJoyn[0]!.herkunft === 'justwatch', mitJoyn)

@@ -288,6 +288,16 @@ jobs:
           LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
         run: npm run data:rohfolgen
 
+      # Netflix-Abzüge (28.12.2026, Issue 8582): je Netflix-Staffel unsere Staffel oder offen mit Grund; rechnet alle gespeicherten Abzüge neu.
+      - name: Netflix-Abzüge zuordnen
+        continue-on-error: true
+        env:
+          LAUF_TOKEN: ${{ secrets.LAUF_TOKEN }}
+        run: |
+          if ! npm run data:netflix-abzug; then
+            echo "DATEN_WARNUNG=${DATEN_WARNUNG:+$DATEN_WARNUNG · }Netflix-Abzüge nicht geholt" >> "$GITHUB_ENV"
+          fi
+
       # Rohbestand je Anbieter (20.12.2026): jede Meldung, auch die längst übernommene, 1:1 nach data/anbieter-roh.json.
       - name: Anbieter-Rohbestand nachholen
         continue-on-error: true

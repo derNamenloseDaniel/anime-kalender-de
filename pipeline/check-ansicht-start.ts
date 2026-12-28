@@ -237,7 +237,7 @@ console.log('\nSeitenbau: beide Kopien tragen die Kopfdateien mit unseren Kennun
   }
 }
 
-const KENNUNGEN = Object.fromEntries(['meta', 'titles-core', 'releases', 'events', 'woche-kacheln', 'datenbank-kopf', 'saison-kopf', 'saison', 'news-kopf', 'news', 'entdecken-kopf', 'empfehlung', 'ak-umleitung'].map((n) => [`${n}.json`, 'v']))
+const KENNUNGEN = Object.fromEntries(['meta', 'titles-core', 'releases', 'events', 'woche-start', 'datenbank-kopf', 'saison-kopf', 'saison', 'news-kopf', 'news', 'entdecken-kopf', 'empfehlung', 'ak-umleitung'].map((n) => [`${n}.json`, 'v']))
 const HEUTE_BIS_MORGEN = { von: HEUTE, bis: MORGEN }
 const BILDER = { news: [[HEUTE, { src: 'heute.jpg', srcSet: 'heute.jpg 92w', sizes: '150px' }], [MORGEN, { src: 'morgen.jpg' }]], entdecken: [['', { src: 'eins.jpg' }], ['', { src: 'zwei.jpg' }]] } as never
 const PAKETE: [string[], string[]][] = [[['', 'woche', 'agenda', 'favoriten', 'monat'], ['/assets/Kalender.js', '/assets/Werkzeug.js']], [['news'], ['/assets/News.js', '/assets/News.css']], [['abo', 'quellen'], ['/assets/Seiten.js']]]
@@ -279,11 +279,11 @@ console.log('\nVorladen: Pfad und Raute')
     const [a, b, c] = [lauf(`/${ansicht}/`, ''), lauf('/', `#/${ansicht}`), lauf(`/${ansicht}`, '')]
     pruefe(`/${ansicht}/ und #/${ansicht} laden ${dateien}`, a.dateien === dateien && b.dateien === dateien && c.dateien === dateien && gleich(a.marken, b.marken), [a.dateien, b.dateien, c.dateien])
   }
-  pruefe('die Startseite bleibt bei der Woche', lauf('/', '').dateien === 'meta,woche-kacheln' && lauf('/', '').marken.__akWoche === true)
-  pruefe('die Raute geht dem Pfad vor (`parseHash`)', lauf('/saison/', '#/news').dateien === 'meta,news-kopf' && lauf('/news/', '#/woche').dateien === 'meta,woche-kacheln')
+  pruefe('die Startseite bleibt bei der Woche', lauf('/', '').dateien === 'meta,woche-start' && lauf('/', '').marken.__akWoche === true)
+  pruefe('die Raute geht dem Pfad vor (`parseHash`)', lauf('/saison/', '#/news').dateien === 'meta,news-kopf' && lauf('/news/', '#/woche').dateien === 'meta,woche-start')
   pruefe('ein Zusatz ohne Ansicht gilt für den Reiter im Pfad', lauf('/saison/', '#?s=zuletzt').dateien === VOLL && lauf('/saison/', '#?s=jetzt').dateien === 'meta,saison-kopf,saison')
   pruefe('ein Titel in der Adresse braucht alles', ['/saison/', '/news/', '/entdecken/', '/verpasst/', '/abo/'].every((p) => lauf(p, '#?t=21').dateien === `ak-umleitung,${VOLL}`), lauf('/news/', '#?t=21').dateien)
-  pruefe('ein unbekannter Pfad ist kein Reiter', lauf('/xyz/', '').dateien === 'meta,woche-kacheln')
+  pruefe('ein unbekannter Pfad ist kein Reiter', lauf('/xyz/', '').dateien === 'meta,woche-start')
   pruefe('mit Basis-Pfad zählt nur, was dahinter steht', lauf('/kal/saison/', '', { base: '/kal/' }).dateien === 'meta,saison-kopf,saison')
   pruefe('ohne geschriebene Kopfdatei: volle Dateien, kein Link auf sie, die App erfährt es', (() => {
     const { 'news-kopf.json': _, ...ohne } = KENNUNGEN

@@ -19,6 +19,7 @@ export const AUSNAHMEN: Record<string, string> = {
   'web/src/lib/start-daten.ts': 'Bedienung (Tippen, Scrollen, Taste) stößt das Nachladen an, kein Escape',
   'web/src/lib/lesestelle.ts': 'Jede Berührung (auch Taste) beendet die Wiederherstellung der Lesestelle, kein Escape',
   'web/src/lib/reiter-stelle.ts': 'Jede Berührung (auch Taste) beendet das Warten auf die gemerkte Stelle eines Reiters, kein Escape',
+  'web/src/lib/wochen-rest.ts': 'Bedienung (Tippen, Scrollen, Taste) holt den Rest der Woche sofort, kein Escape',
   'web/src/lib/idSet.ts': 'Ereignisname aus Schlüssel zusammengesetzt (`${key}:changed`), kein Tastenereignis',
 }
 

@@ -54,13 +54,13 @@ const logNeu = []
 gleich(
   'Lauf mit Treffer (Bauen übersprungen) wird übersprungen, nächster Lauf mit Warnung',
   startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }, { databaseId: 20 }], 'api repos/o/r/actions/runs/10/jobs?per_page=100': jobs(bau(2, 'success', [{ name: 'Bauen', conclusion: 'skipped' }])), 'api repos/o/r/actions/runs/20/jobs?per_page=100': jobs(bau(21)), 'api repos/o/r/check-runs/21/annotations': [BUDGET] }, logNeu), REPO),
-  ['WARNUNG start-budget: 0.3 KB Luft (Deploy-Lauf 20); Startdateien verkleinern, bevor der nächste Datenlauf die Grenze reißt'],
+  ['WARNUNG start-budget: 0.3 KB Luft (Deploy-Lauf 20); Code im Start verkleinern, bevor der nächste PR die Grenze reißt'],
 )
 gleich('Annotation des Jobs, der gebaut hat', logNeu.at(-1), 'api repos/o/r/check-runs/21/annotations')
 
 const log1 = []
 const zeilen = startBudgetZeilen(gh({ [LISTE]: [{ databaseId: 10 }, { databaseId: 20 }], 'api repos/o/r/actions/runs/10/jobs?per_page=100': jobs({ id: 1, name: 'herkunft', conclusion: 'success' }, bau(2, 'skipped')), 'api repos/o/r/actions/runs/20/jobs?per_page=100': jobs(bau(21)), 'api repos/o/r/check-runs/21/annotations': [NODE20, BUDGET] }, log1), REPO)
-gleich('Warnzeile mit Luft und Lauf', zeilen, ['WARNUNG start-budget: 0.3 KB Luft (Deploy-Lauf 20); Startdateien verkleinern, bevor der nächste Datenlauf die Grenze reißt'])
+gleich('Warnzeile mit Luft und Lauf', zeilen, ['WARNUNG start-budget: 0.3 KB Luft (Deploy-Lauf 20); Code im Start verkleinern, bevor der nächste PR die Grenze reißt'])
 gleich('übersprungener build-Job: nächster Lauf, 4 Abrufe', log1.length, 4)
 gleich('Annotation des gefundenen Jobs, nicht des übersprungenen', log1.at(-1), 'api repos/o/r/check-runs/21/annotations')
 
@@ -81,7 +81,7 @@ const seiteGh = (alle) => (a) => {
   throw new Error(`HTTP 404: ${a.join(' ')}`)
 }
 const einunddreissig = [...Array.from({ length: 30 }, (_, i) => ({ id: 100 + i, name: `job-${i}`, conclusion: 'success', steps: [] })), bau(31)]
-gleich('31 Jobs, Bau-Job zuletzt: Warnung gefunden', startBudgetZeilen(seiteGh(einunddreissig), REPO), ['WARNUNG start-budget: 0.3 KB Luft (Deploy-Lauf 10); Startdateien verkleinern, bevor der nächste Datenlauf die Grenze reißt'])
+gleich('31 Jobs, Bau-Job zuletzt: Warnung gefunden', startBudgetZeilen(seiteGh(einunddreissig), REPO), ['WARNUNG start-budget: 0.3 KB Luft (Deploy-Lauf 10); Code im Start verkleinern, bevor der nächste PR die Grenze reißt'])
 
 // Verdrahtung: die Wachphase ruft die Funktion wirklich auf (Prozess mit gh-Attrappe)
 const ordner = mkdtempSync(join(tmpdir(), 'start-budget-wache-'))

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReleaseEvent, Title } from '@shared/types.ts'
 import { addDays, startOfWeek } from '@shared/time.ts'
+import type { WochenErst } from '@shared/wochen-teil.ts'
 import type { KopfZahlen } from '@shared/datenbank-kopf.ts'
 import { loadDatenbankStart, loadOhneSynchro, type DatenbankStart, type Dataset } from './data.ts'
 import { starteDatenbankLaden } from './datenbank-laden.ts'
@@ -21,7 +22,7 @@ import type { Fundstelle } from './search.ts'
 
 /** Die Titel- und die Terminansicht, bevor etwas gerechnet ist. */
 const LEERE_ANSICHT = { liste: [] as Title[], fundstellen: new Map<string, Fundstelle[]>() }
-const LEERE_TERMINE = { liste: [] as ReleaseEvent[], fundstellen: new Map<string, Fundstelle[]>() }
+const LEERE_TERMINE: Termine = { liste: [] }
 
 /** Cover der aktuellen und nächsten Woche für unterwegs sichern — dieselbe Größe wie die Kachel. */
 export function useCoverSicherung(data: Dataset | undefined, today: string): void {
@@ -172,6 +173,17 @@ export function useTitelAnsicht(e: TitelAnsichtEingabe): DatenbankEingabe {
 }
 
 /** Die Eingaben der Terminrechnung in der Reihenfolge ihrer Abhängigkeiten (`useKalenderTermine`). */
+interface Termine {
+  liste: ReleaseEvent[]
+  /** Aus demselben Datensatz wie die Liste: Solange er nur der Anfang der Woche ist, fehlen darin Tage (`shared/wochen-teil.ts`). */
+  erst?: WochenErst
+}
+
+type Filterung = Parameters<typeof eventsFuerAnsichtGen> extends [Dataset, ...infer R] ? R : never
+function* termineGen(data: Dataset, ...e: Filterung): Generator<void, Termine> {
+  return { liste: (yield* eventsFuerAnsichtGen(data, ...e)).liste, erst: data.wocheErst }
+}
+
 type TerminEingabe = [Dataset | undefined, FilterState | undefined, Dataset | undefined, string | undefined, Set<number> | undefined, boolean | undefined]
 const KEINE_TERMIN_EINGABE: TerminEingabe = [undefined, undefined, undefined, undefined, undefined, undefined]
 
@@ -185,16 +197,16 @@ export function useKalenderTermine(data: Dataset | undefined, voll: Dataset | un
   if (aktiv) letzte.current = [data, kalenderFilters, voll, today, favorites, tvAus]
   const eingabe = letzte.current
   const { wert: events, veraltet: eventsVeraltet } = useZeitscheibe(
-    () => (eingabe[0] ? eventsFuerAnsichtGen(eingabe[0], wertungNurMitVollenDaten(eingabe[1]!, !!eingabe[2]), eingabe[3]!, eingabe[4]!, eingabe[5]!) : leeresErgebnis(LEERE_TERMINE)),
+    () => (eingabe[0] ? termineGen(eingabe[0], wertungNurMitVollenDaten(eingabe[1]!, !!eingabe[2]), eingabe[3]!, eingabe[4]!, eingabe[5]!) : leeresErgebnis(LEERE_TERMINE)),
     eingabe,
     LEERE_TERMINE,
   )
-  const eventListe = events.liste
+  const { liste: eventListe, erst } = events
   const datenFuerTage = eingabe[0]
   /* Für die Datumsauswahl: der Bereich aus allen Terminen, die Zählung aus der gefilterten Ansicht. */
   const termintage = useMemo(
-    () => ({ alle: datenFuerTage ? datenFuerTage.events.map((e) => e.date) : [], sichtbar: eventListe.map((e) => e.date) }),
-    [datenFuerTage, eventListe],
+    () => ({ alle: datenFuerTage ? datenFuerTage.events.map((e) => e.date) : [], sichtbar: eventListe.map((e) => e.date), erst }),
+    [datenFuerTage, eventListe, erst],
   )
   return { eventListe, eventsVeraltet, termintage }
 }

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen } from '../tools/daten-kennungen.ts'
@@ -10,7 +10,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'adressen-'))
 const daten = join(wurzel, 'daten')
 mkdirSync(join(daten, 'voices'), { recursive: true })
 mkdirSync(join(daten, 'cartoon-seiten'))
-for (const name of ['events.json', 'releases.json', 'titles-core.json', 'woche-kacheln.json', 'news-kopf.json', 'entdecken-kopf.json', 'cartoon-seiten/0.json', 'meta.json', 'patchnotes.json']) writeFileSync(join(daten, name), JSON.stringify(name))
+for (const name of ['events.json', 'releases.json', 'titles-core.json', 'woche-start.json', 'news-kopf.json', 'entdecken-kopf.json', 'cartoon-seiten/0.json', 'meta.json', 'patchnotes.json']) writeFileSync(join(daten, name), JSON.stringify(name))
 /* „Entdecken“ mit acht Titeln (die Bilder sind das siebte und achte), „News“ mit zwei Kinostarts für die große Kachel: Der beliebtere startet am Tag der Daten (nicht der Uhr), am Tag danach steht dort der andere. Ein Cover trägt ein `<`. */
 const cover = (id: number | string) => ({ id, genres: [], coverImage: `https://image.tmdb.org/t/p/w500/${id}.jpg` })
 writeFileSync(join(daten, 'entdecken-kopf.json'), JSON.stringify({ titles: [1, 2, 3, 4, 5, 6, 7, 8].map(cover), releases: [] }))
@@ -18,10 +18,12 @@ writeFileSync(join(daten, 'news-kopf.json'), JSON.stringify({ titles: [], releas
 const bild = (id: number | string, breite: number, stufen: number[]) => ({ src: `https://image.tmdb.org/t/p/w${stufen.at(-1)}/${id}.jpg`, srcSet: stufen.map((w) => `https://image.tmdb.org/t/p/w${w}/${id}.jpg ${w}w`).join(', '), sizes: `${breite}px` })
 const BILDER = JSON.stringify({ news: [['2026-11-10', bild(9, 180, [92, 154, 185, 342])], ['2026-11-11', bild('10<', 180, [92, 154, 185, 342])]], entdecken: [['', bild(7, 92, [92])], ['', bild(8, 92, [92])]] }).replace(/</g, '\\u003c')
 writeFileSync(join(daten, 'voices', '1.json'), '{}')
+writeFileSync(join(daten, 'woche-start.json'), JSON.stringify({ erst: { marke: 'aaaa1111' } }))
+writeFileSync(join(daten, 'woche-rest.json'), JSON.stringify({ marke: 'aaaa1111' }))
 
 const echt = dateiKennungen(daten, NACH_DEM_BAU_UMGESCHRIEBEN)
 const vorlade = (v: Record<string, string>) =>
-  `<script>var A = {"meta":"/data/meta.json?v=${v.meta}","titles-core":"/data/titles-core.json?v=${v.core}","releases":"/data/releases.json?v=${v.releases}","events":"/data/events.json?v=${v.events}","cartoon-seiten/0":"/data/cartoon-seiten/0.json?v=${v.cartoons ?? echt['cartoon-seiten/']}","news-kopf":"/data/news-kopf.json?v=${echt['news-kopf.json']}","entdecken-kopf":"/data/entdecken-kopf.json?v=${echt['entdecken-kopf.json']}"}, kopfBilder = ${BILDER}, pakete = [[["","woche","monat"],["/assets/KalenderBereich-k.js","/assets/Werkzeug-w.js"]],[["news"],["/assets/index-x.js","/assets/news.css"]],[["abo"],["/assets/index-x.js"]]], nimm = voll; if (fremd) ["/assets/DetailPanel-a.js","/assets/titel-start-laden-b.js"].forEach(paket)</script>`
+  `<script>var A = {"meta":"/data/meta.json?v=${v.meta}","titles-core":"/data/titles-core.json?v=${v.core}","releases":"/data/releases.json?v=${v.releases}","events":"/data/events.json?v=${v.events}","cartoon-seiten/0":"/data/cartoon-seiten/0.json?v=${v.cartoons ?? echt['cartoon-seiten/']}","woche-start":"/data/woche-start.json?v=${echt['woche-start.json']}","woche-rest":"/data/woche-rest.json?v=${echt['woche-rest.json']}","news-kopf":"/data/news-kopf.json?v=${echt['news-kopf.json']}","entdecken-kopf":"/data/entdecken-kopf.json?v=${echt['entdecken-kopf.json']}"}, kopfBilder = ${BILDER}, pakete = [[["","woche","monat"],["/assets/KalenderBereich-k.js","/assets/Werkzeug-w.js"]],[["news"],["/assets/index-x.js","/assets/news.css"]],[["abo"],["/assets/index-x.js"]]], nimm = voll; if (fremd) ["/assets/DetailPanel-a.js","/assets/titel-start-laden-b.js"].forEach(paket)</script>`
 
 interface Stand {
   dateien: Record<string, string>
@@ -59,7 +61,7 @@ const erwarte = (name: string, stand: Stand, status: number, teil: string) => {
 }
 
 erwarte('stimmiges dist', gut(), 0, `✓ Daten-Adressen: ${Object.keys(echt).length} Kennungen`)
-erwarte('die Ergebniszeile zählt Links und Paketdateien', gut(), 0, '(7 vorgeladene Links, 6 Paketdateien)')
+erwarte('die Ergebniszeile zählt Links und Paketdateien', gut(), 0, '(9 vorgeladene Links, 6 Paketdateien)')
 
 const ohneDateien = gut()
 ohneDateien.dateien = {}
@@ -78,8 +80,8 @@ metaHash.dateien = { ...echt, 'meta.json': 'eeeeeeee' }
 erwarte('meta.json mit Inhalts-Hash', metaHash, 1, 'darf keinen Inhalts-Hash tragen')
 
 const veraltet = gut()
-veraltet.dateien = { ...echt, 'woche-kacheln.json': '00000000' }
-erwarte('Kennung passt nicht zum Inhalt (Mitte der Liste)', veraltet, 1, `dateien["woche-kacheln.json"] = 00000000, aus dem Inhalt von `)
+veraltet.dateien = { ...echt, 'woche-start.json': '00000000' }
+erwarte('Kennung passt nicht zum Inhalt (Mitte der Liste)', veraltet, 1, `dateien["woche-start.json"] = 00000000, aus dem Inhalt von `)
 
 const zusatz = gut()
 zusatz.dateien = { ...echt, 'zusatz.json': 'eeeeeeee' }
@@ -113,8 +115,8 @@ const keinVorladen = gut()
 keinVorladen.html = '<html></html>'
 erwarte('kein Vorladen', keinVorladen, 1, 'lädt keine Startdaten vor')
 
-/* Jede der sieben Startdateien einzeln: eine Auswahl, die eine davon verliert, bliebe sonst unbemerkt. */
-for (const [schluessel, datei] of [['meta', 'meta.json'], ['titles-core', 'titles-core.json'], ['releases', 'releases.json'], ['events', 'events.json'], ['news-kopf', 'news-kopf.json'], ['entdecken-kopf', 'entdecken-kopf.json'], ['cartoon-seiten/0', 'cartoon-seiten/0.json']] as const) {
+/* Jede der neun Startdateien einzeln: eine Auswahl, die eine davon verliert, bliebe sonst unbemerkt. */
+for (const [schluessel, datei] of [['meta', 'meta.json'], ['titles-core', 'titles-core.json'], ['releases', 'releases.json'], ['events', 'events.json'], ['news-kopf', 'news-kopf.json'], ['entdecken-kopf', 'entdecken-kopf.json'], ['cartoon-seiten/0', 'cartoon-seiten/0.json'], ['woche-start', 'woche-start.json'], ['woche-rest', 'woche-rest.json']] as const) {
   const unvollstaendig = gut()
   unvollstaendig.html = unvollstaendig.html.replace(new RegExp(`"${schluessel}":"[^"]*",?`), '').replace(',}', '}')
   erwarte(`Vorladen ohne ${datei}`, unvollstaendig, 1, `Vorladen: ${datei} fehlt`)
@@ -134,6 +136,21 @@ for (const [name, da, vorgeladen, teil] of [['ganz', true, true, ''], ['ohne Dat
     writeFileSync(join(d, '../assets/index-x.js'), JSON.stringify({ ...neu, 'meta.json': 'v1', 'patchnotes.json': 'v1' }))
   }
   erwarte(`geteilte News-Kopfdatei ${name}`, geteilt, teil ? 1 : 0, teil)
+}
+
+/* Die geteilte Woche: Beide Teile tragen dieselbe Marke, und ohne Vermerk gibt es keinen Rest. */
+for (const [name, start, rest, teil] of [
+  ['ohne Rest', { erst: { marke: 'aaaa1111' } }, null, 'woche-rest.json (fehlt) gehört nicht zu woche-start.json (aaaa1111)'],
+  ['mit fremdem Rest', { erst: { marke: 'aaaa1111' } }, { marke: 'bbbb2222' }, 'woche-rest.json (bbbb2222) gehört nicht zu woche-start.json (aaaa1111)'],
+  ['ganz, aber mit altem Rest', {}, { marke: 'aaaa1111' }, 'woche-rest.json (aaaa1111) gehört nicht zu woche-start.json (ganze Woche)'],
+  ['ohne Startdatei', null, { marke: 'aaaa1111' }, 'woche-start.json fehlt'],
+] as const) {
+  const woche = gut()
+  woche.nachBau = (d) => {
+    for (const [n, inhalt] of [['woche-start.json', start], ['woche-rest.json', rest]] as const) if (inhalt) writeFileSync(join(d, n), JSON.stringify(inhalt))
+    else rmSync(join(d, n))
+  }
+  erwarte(`geteilte Woche ${name}`, woche, 1, teil)
 }
 
 const ohnePaket = gut()

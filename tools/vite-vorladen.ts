@@ -4,7 +4,7 @@ import { REISE_SCHLUESSEL } from '../shared/entdecken-mosaik.ts'
 import { SAISON_KOPF_DATEI } from '../shared/saison-kopf.ts'
 import { NEWS_REST } from '../shared/news-teil.ts'
 import { START_KOEPFE, type KopfAnsicht } from '../shared/start-koepfe.ts'
-import { KACHEL_DATEI } from '../shared/wochen-kacheln.ts'
+import { WOCHE_REST, WOCHE_START } from '../shared/wochen-teil.ts'
 import { datenAdresse } from '../web/src/lib/daten-adresse.ts'
 import { NUR_META } from '../web/src/lib/routen-daten.ts'
 import { CARTOON_SEITEN_MUSTER } from '../shared/cartoon-seiten.ts'
@@ -15,7 +15,7 @@ import type { PaketGruppe } from './vite-vorladen-pakete.ts'
  * Das Vorladen der Startdaten im `<head>` (Vite-Plugin `daten-vorladen`, Begründung in `vite.config.ts`).
  *
  * Welche Dateien der Erstaufruf braucht, hängt von der Adresse ab, die erst im Browser feststeht: Die Wochenansicht startet aus
- * `woche-kacheln.json` (`web/src/lib/start-daten.ts`), die Datenbank in ihrer Vorgabe aus `datenbank-kopf.json`, jede andere Adresse aus den drei vollen Dateien. Ein kleines Skript im Kopf entscheidet
+ * `woche-start.json` (`web/src/lib/start-daten.ts`), die Datenbank in ihrer Vorgabe aus `datenbank-kopf.json`, jede andere Adresse aus den drei vollen Dateien. Ein kleines Skript im Kopf entscheidet
  * das vor dem ersten Byte des Bündels — dieselbe Regel wie die App (Wochenansicht, kein Titel, keine Suche, Datum und heute in der
  * Woche des Baus; Datenbank ohne jeden Zusatz in der Adresse, ohne gemerkte Staffel-Zusammenfassung und ohne eingeschaltetes Ecchi, heute am Tag des Baus oder am Tag danach)
  * und die Saison (Reiter „Jetzt“, ohne Titel) aus `saison-kopf.json` samt `saison.json`, solange heute im Fenster der Kopfdatei liegt (`saisonKopfFenster`),
@@ -32,7 +32,7 @@ import type { PaketGruppe } from './vite-vorladen-pakete.ts'
  * Das Paket der Ansicht (`pakete`) lädt neben dem Bündel statt danach (nicht unter einem Panel: dort zählt dessen Bild zuerst), ebenso ihr größtes Bild (`kopfBilder`).
  */
 const VOLL = ['meta', 'titles-core', 'releases', 'events']
-const WOCHE = ['meta', KACHEL_DATEI]
+const WOCHE = ['meta', WOCHE_START]
 const DATENBANK = ['meta', DB_KOPF_DATEI]
 const SAISON = ['meta', SAISON_KOPF_DATEI]
 /** Dazu holt der Reiter „Jetzt“ der Saison `saison.json` (Japan-Starttage, Katalog); ohne sie wartet die erste Karte auf einen eigenen Abruf nach dem Bündel. */
@@ -44,17 +44,17 @@ type Fenster = { von: string; bis: string }
 export type KopfBild = { src: string; srcSet?: string; sizes?: string }
 /** Das größte Bild einer Ansicht aus der Kopfdatei; mit Tag nur an diesem (`''`: immer). */
 export type KopfBilder = Partial<Record<KopfAnsicht, [tag: string, bild: KopfBild][]>>
-type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: KopfBild[]; bilderMorgen?: KopfBild[]; pakete?: PaketGruppe[]; kopfBilder?: KopfBilder; panel?: string[]; newsErst?: Fenster }
+type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz: string; woche?: Fenster; datenbank?: Fenster; saison?: Fenster; bilder?: KopfBild[]; bilderMorgen?: KopfBild[]; pakete?: PaketGruppe[]; kopfBilder?: KopfBilder; panel?: string[]; newsErst?: Fenster; wocheErst?: Fenster }
 
 export function vorladeSkript(opt: VorladeOptionen): string {
-  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [], pakete = [], kopfBilder = {}, panel = [], newsErst } = opt
+  const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [], pakete = [], kopfBilder = {}, panel = [], newsErst, wocheErst } = opt
   /* Nur Kopfdateien, die der Bau geschrieben hat: ohne Kennung kein Link (wie bei der Saison). */
   const koepfe = Object.fromEntries(Object.entries(KOEPFE).filter(([a]) => kennungen[`${START_KOEPFE[a as KopfAnsicht]}.json`]))
-  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), ...(newsErst ? [NEWS_REST] : []), CARTOON_SEITEN_MUSTER, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
+  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), ...(newsErst ? [NEWS_REST] : []), ...(wocheErst ? [WOCHE_REST] : []), CARTOON_SEITEN_MUSTER, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
   if (saison === undefined) delete adressen[SAISON_KOPF_DATEI] // nicht eingecheckt, ohne `schreibeSaisonKopf` keine Kennung: der Ersatz-Stempel fiele in `daten-adressen-pruefen` auf (PR 7442)
   return `<script>
       (function () {
-        var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(VOLL)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, sa = ${JSON.stringify([...SAISON, ...SAISON_DAZU])}, koepfe = ${JSON.stringify(koepfe)}, kopfBilder = ${JSON.stringify(kopfBilder).replace(/</g, '\\u003c')}, pakete = ${JSON.stringify(pakete)}, nimm = voll, kopf = '', fremd = '';
+        var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(VOLL)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, sa = ${JSON.stringify([...SAISON, ...SAISON_DAZU])}, koepfe = ${JSON.stringify(koepfe)}, kopfBilder = ${JSON.stringify(kopfBilder).replace(/</g, '\\u003c')}, pakete = ${JSON.stringify(pakete)}, nimm = voll, dazu = [], kopf = '', fremd = '';
         function paket(p) {
           var l = document.createElement('link');
           if (/\\.css$/.test(p)) { l.rel = 'preload'; l.as = 'style'; } else l.rel = 'modulepreload';
@@ -85,7 +85,7 @@ export function vorladeSkript(opt: VorladeOptionen): string {
             if (${JSON.stringify(NUR_META)}.indexOf(h[0]) >= 0 && (h[0] !== 'verpasst' || !/\\d/.test(localStorage.getItem('favorites') || ''))) nimm = ['meta'];
             else if (koepfe[h[0]] && (h[0] !== 'entdecken' || localStorage.getItem('ecchiZeigen') !== '1' && localStorage.getItem(${JSON.stringify(REISE_SCHLUESSEL)}) === null)) nimm = koepfe[kopf = h[0]];
           }
-${newsRestSkript(newsErst)}          if (!q.get('t')) ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(paket);
+${newsRestSkript(newsErst)}${wochenRestSkript(wocheErst)}          if (!q.get('t')) ((pakete.filter(function (g) { return g[0].indexOf(h[0]) >= 0; })[0] || [])[1] || []).forEach(paket);
         } catch (e) {}
         window.__akWoche = nimm === teil;
         window.__akDbKopf = nimm === db;
@@ -101,7 +101,7 @@ ${newsRestSkript(newsErst)}          if (!q.get('t')) ((pakete.filter(function (
         var uk = /\\/t\\/\\d+\\/?$/.test(location.pathname) || /[?&]t=-?\\d+/.test(location.hash);
         try { uk = uk || ${JSON.stringify(UMLEITUNG_SPEICHER)}.some(function (k) { return localStorage.getItem(k) !== null; }); } catch (e) {}
 ${bilderSkript(bilder, bilderMorgen)}        ${titelHolen(base)}
-        (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).forEach(daten);
+        (uk ? [${JSON.stringify(UMLEITUNG)}].concat(nimm) : nimm).concat(dazu).forEach(daten);
         ${titelPakete(panel)}
       })();
     </script>`
@@ -113,6 +113,15 @@ ${bilderSkript(bilder, bilderMorgen)}        ${titelHolen(base)}
  */
 const newsRestSkript = (erst: Fenster | undefined): string =>
   erst ? `          if (kopf === 'news' && (heute < '${erst.von}' || heute > '${erst.bis}' || /\\d/.test(localStorage.getItem('favorites') || ''))) nimm = nimm.concat('${NEWS_REST}');
+` : ''
+
+/**
+ * Steht heute nicht ganz in der Startdatei oder ist der Kalender gefiltert, wartet die Woche auf beide Teile (`erstReicht` in `web/src/lib/wochen-rest.ts`): Dann holt das
+ * Skript auch `woche-rest.json`. Nicht hinter einem Panel, dort zählt dessen Bild zuerst. Ohne geteilte Woche leer. Im Zweifel nimmt der Test zu viel mit, nie zu wenig.
+ */
+const FILTER_SPEICHER = ['vorlieben', 'vorlieben.kalender', 'vorlieben.kalender.listen']
+const wochenRestSkript = (erst: Fenster | undefined): string =>
+  erst ? `          if (nimm === teil && !dabei && (heute < '${erst.von}' || heute > '${erst.bis}' || localStorage.getItem('tvAus') === '1' || localStorage.getItem('ecchiZeigen') === '1' || Array.from(q.keys()).some(function (k) { return k !== 'd'; }) || ${JSON.stringify(FILTER_SPEICHER)}.some(function (k) { return /true|\\[["\\d]|"minScore":[1-9]/.test(localStorage.getItem(k) || ''); }))) dazu = ['${WOCHE_REST}'];
 ` : ''
 
 /**

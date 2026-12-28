@@ -93,7 +93,7 @@ const rotation = async () => {
   const mitTaeglich = [...liste.slice(0, 5), { breite: 99, taeglich: true }, ...liste.slice(5)]
   assert.deepEqual(reihenfolge(mitTaeglich, '1970-01-02').map((a) => a.breite), [99, 1, 8, 0, 2, 3, 4, 5, 6, 7, 9])
   const echte = reihenfolge(auftraege({ erledigt: {}, offen: [] }, sammler(), [{ id: 1, gruppe: 'laufend' }], ''), '1970-01-03')
-  assert.deepEqual(echte.slice(0, 3).map((a) => [a.ansicht, a.breite, Boolean(a.taeglich)]), [['Scroll-Stelle', 390, true], ['Scroll-Stelle', 1280, true], ['Saison', 320, false]])
+  assert.deepEqual(echte.slice(0, 5).map((a) => [a.ansicht, a.breite, Boolean(a.taeglich)]), [['Scroll-Stelle', 390, true], ['Reiter und Zurück', 390, true], ['Scroll-Stelle', 1280, true], ['Reiter und Zurück', 1280, true], ['Saison', 320, false]])
   const offen = [{ ansicht: 'Woche', breite: 1280 }, { ansicht: 'Titelpanel', breite: 390 }, { ansicht: 'Titelpanel', breite: 390 }].map((a) => ({ ...a, lauf: async () => assert.fail('nach dem Ende begonnen') }))
   const ausgelassen = await abarbeiten(offen, 0, sammler())
   assert.equal(nenne(ausgelassen), 'Woche 1280, Titelpanel 390 ×2')

@@ -9,6 +9,8 @@ import { datumAus, monatAus } from './lib/aussagen.ts'
 import { aussagenAusAnime2You } from './lib/aussagen-anime2you.ts'
 import { leseVerschiebungstabelle } from './lib/disc-verschiebungen.ts'
 import { leseSammelartikel } from './lib/sammelartikel.ts'
+import { pruefeVorschlag } from './lib/anime2you-vorschlag.ts'
+import { baldImTv } from './fetch-tv-programm.ts'
 
 // [Monat, Artikeltag, Jahr] an jeder Grenze von beiden Seiten
 const FAELLE: [number, string, number][] = [
@@ -54,5 +56,26 @@ assert.deepEqual(tabelle('11.12.', '18.12.', '2026-12-19'), ['2026-12-11→2026-
 assert.deepEqual(tabelle('18.12.', '15.01.', '2026-12-19'), ['2026-12-18→2027-01-15'], 'Dezember-Artikel nennt den Januar')
 assert.deepEqual(tabelle('30.06.', '14.08.', '2026-12-19'), ['2026-06-30→2026-08-14'], 'ein halbes Jahr zurück ist vergangen')
 assert.deepEqual(tabelle('15.06.', '14.08.', '2026-12-31'), ['2027-06-15→2027-08-14'], 'mehr als ein halbes Jahr zurück ist das Folgejahr')
+
+// Gegenprobe der Artikel-Lesung: Der Dezember vor einem Januar-Artikel zählt, ältere Tage und genannte alte Jahre nicht
+const gegenprobe = (tag: string, datum: string, veroeffentlicht: string) => {
+  const zitat = `»Titel A« ist ${tag} bei Netflix mit deutscher Synchronisation verfügbar.`
+  const r = pruefeVorschlag({ titel: 'Titel A', art: 'start', plattform: 'netflix', anbieter: 'Netflix', sender: null, datum, uhrzeit: null, wochentage: null, sprache: 'deutsch', folgen: null, zitat, unsicher: null }, { text: zitat, titel: 'Titel A', veroeffentlicht })
+  return 'ok' in r ? r.ok.datum : r.grund
+}
+const ZU_ALT = 'Tag außerhalb von Artikeljahr bis +3 Jahre'
+assert.equal(gegenprobe('seit dem 28. Dezember', '2026-12-28', '2027-01-01'), '2026-12-28', 'Gegenprobe: Start vor Neujahr, Artikel danach')
+assert.equal(gegenprobe('seit dem 28. Dezember 2026', '2026-12-28', '2027-01-04'), '2026-12-28', 'Gegenprobe: das Jahr steht dabei')
+assert.equal(gegenprobe('ab dem 15. Januar', '2027-01-15', '2026-12-31'), '2027-01-15', 'Gegenprobe: Silvester-Artikel nennt den Januar')
+assert.equal(gegenprobe('seit dem 28. Dezember 2025', '2025-12-28', '2027-01-04'), ZU_ALT, 'Gegenprobe: ein Jahr zu alt')
+assert.equal(gegenprobe('seit dem 4. Oktober 2026', '2026-10-04', '2027-01-04'), ZU_ALT, 'Gegenprobe: im Januar zählen nur November und Dezember')
+assert.equal(gegenprobe('seit dem 28. Dezember 2026', '2026-12-28', '2027-04-04'), ZU_ALT, 'Gegenprobe: im April ist der Dezember vorbei')
+
+// „Bald im TV“ bei tv.de: Tag ohne Jahr gegen den Tag des Abrufs
+const bald = (zeit: string, heute: string) => baldImTv(`Bald im TV <img alt="Sender X" src="x"> <a href="/sendung/reihe,123/">Reihe: Folge</a> <span class="time">${zeit}</span>`, heute, 'Reihe').map((s) => `${s.start.slice(0, 16)} bis ${s.ende.slice(0, 16)}`)
+assert.deepEqual(bald('31.12., 23:40 - 00:10 Uhr', '2027-01-01'), ['2026-12-31T23:40 bis 2027-01-01T00:10'], 'tv.de am 01.01.: die Sendung über Mitternacht begann gestern')
+assert.deepEqual(bald('31.12., 23:40 - 00:10 Uhr', '2026-12-28'), ['2026-12-31T23:40 bis 2027-01-01T00:10'], 'tv.de am 28.12.')
+assert.deepEqual(bald('02.01., 20:15 - 20:45 Uhr', '2026-12-31'), ['2027-01-02T20:15 bis 2027-01-02T20:45'], 'tv.de an Silvester nennt den Januar')
+assert.deepEqual(bald('02.01., 20:15 - 20:45 Uhr', '2027-01-01'), ['2027-01-02T20:15 bis 2027-01-02T20:45'], 'tv.de am 01.01. nennt morgen')
 
 console.log('check-jahr-ohne-angabe: alle Fälle grün')

@@ -1,0 +1,9 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-jahreswechsel-anzeige.ts"]},
+  {"name":"Reihe: nur der Jahresvergleich","aenderungen":[{"datei":"web/src/components/detail/reihen-inhalt.tsx","suche":"nochNichtErschienen(m, heute)","ersetze":"(m.jpYear ?? 0) > Number(heute.slice(0, 4))"}],"tests":["npx tsx pipeline/check-jahreswechsel-anzeige.ts"]},
+  {"name":"Saison: offene zählen im ersten Satz mit","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"const n = zeilen.length - offen","ersetze":"const n = zeilen.length"}],"tests":["npx tsx pipeline/check-jahreswechsel-anzeige.ts"]},
+  {"name":"Saison: offene werden verschwiegen","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"return offen ? `${satz} ${t('saison.hinweisOffen', { n: offen })}` : satz","ersetze":"return satz"}],"tests":["npx tsx pipeline/check-jahreswechsel-anzeige.ts"]},
+  {"name":"Saison: letzte Saison bekommt den Satz der aktuellen","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"reiter === 'jetzt' ? 'saison.hinweisJetzt' : 'saison.hinweisZuletzt'","ersetze":"'saison.hinweisJetzt'"}],"tests":["npx tsx pipeline/check-jahreswechsel-anzeige.ts"]},
+  {"name":"Saison: Einzahl fehlt","aenderungen":[{"datei":"web/src/lib/saison.ts","suche":"t(n === 1 ? 'saison.hinweisEins' : reiter","ersetze":"t(reiter"}],"tests":["npx tsx pipeline/check-jahreswechsel-anzeige.ts"]},
+  {"name":"Woche: Kalenderwoche nach dem Montag statt dem Donnerstag","aenderungen":[{"datei":"web/src/components/kalender/KalenderKopf.tsx","suche":"addDays(startOfWeek(iso), 3)","ersetze":"addDays(startOfWeek(iso), 0)"}],"tests":["npx tsx pipeline/check-jahreswechsel-anzeige.ts"]}
+]

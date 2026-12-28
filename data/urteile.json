@@ -79709,6 +79709,21 @@
     "art": "gemessen",
     "tag": "2026-12-04"
   },
+  "178972|netflix|1": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-12-25"
+  },
+  "178972|netflix|2": {
+    "urteil": "deutsch",
+    "art": "angenommen",
+    "tag": "2026-12-25"
+  },
+  "178972|netflix|3": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-12-25"
+  },
   "120120|disneyplus|1": {
     "urteil": "deutsch",
     "art": "gemessen",
@@ -87068,37 +87083,37 @@
   "16498|primevideo|8": {
     "urteil": "deutsch",
     "art": "gemessen",
-    "tag": "2026-09-29"
+    "tag": "2026-12-27"
   },
   "16498|primevideo|17": {
     "urteil": "deutsch",
     "art": "gemessen",
-    "tag": "2026-09-29"
+    "tag": "2026-12-27"
   },
   "16498|primevideo|18": {
     "urteil": "deutsch",
     "art": "gemessen",
-    "tag": "2026-09-29"
+    "tag": "2026-12-27"
   },
   "16498|primevideo|19": {
     "urteil": "deutsch",
     "art": "gemessen",
-    "tag": "2026-09-29"
+    "tag": "2026-12-27"
   },
   "16498|primevideo|20": {
     "urteil": "deutsch",
     "art": "gemessen",
-    "tag": "2026-09-29"
+    "tag": "2026-12-27"
   },
   "16498|primevideo|21": {
     "urteil": "deutsch",
     "art": "gemessen",
-    "tag": "2026-09-29"
+    "tag": "2026-12-27"
   },
   "16498|primevideo|22": {
     "urteil": "deutsch",
     "art": "gemessen",
-    "tag": "2026-09-29"
+    "tag": "2026-12-27"
   },
   "182587|primevideo|12": {
     "urteil": "unbekannt",
@@ -87370,51 +87385,6 @@
     "urteil": "deutsch",
     "art": "gemessen",
     "tag": "2026-10-13"
-  },
-  "21856|primevideo|9": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-10-21"
-  },
-  "21856|primevideo|11": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-10-21"
-  },
-  "21856|primevideo|12": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-10-21"
-  },
-  "21856|primevideo|15": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-10-21"
-  },
-  "21856|primevideo|22": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-10-21"
-  },
-  "139630|primevideo|17": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-12-27"
-  },
-  "117193|primevideo|5": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-10-21"
-  },
-  "117193|primevideo|6": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-10-21"
-  },
-  "117193|primevideo|12": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-10-21"
   },
   "11319|primevideo|2": {
     "urteil": "deutsch",
@@ -88280,6 +88250,51 @@
     "urteil": "deutsch",
     "art": "gemessen",
     "tag": "2026-10-21"
+  },
+  "21856|primevideo|9": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-10-21"
+  },
+  "21856|primevideo|11": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-10-21"
+  },
+  "21856|primevideo|12": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-10-21"
+  },
+  "21856|primevideo|15": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-10-21"
+  },
+  "21856|primevideo|22": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-10-21"
+  },
+  "117193|primevideo|5": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-10-21"
+  },
+  "117193|primevideo|6": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-10-21"
+  },
+  "117193|primevideo|12": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-10-21"
+  },
+  "139630|primevideo|17": {
+    "urteil": "deutsch",
+    "art": "gemessen",
+    "tag": "2026-12-27"
   },
   "10019827|primevideo|1": {
     "urteil": "deutsch",
@@ -107204,21 +107219,6 @@
     "urteil": "deutsch",
     "art": "gemessen",
     "tag": "2026-12-13"
-  },
-  "178972|netflix|1": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-12-25"
-  },
-  "178972|netflix|2": {
-    "urteil": "deutsch",
-    "art": "angenommen",
-    "tag": "2026-12-25"
-  },
-  "178972|netflix|3": {
-    "urteil": "deutsch",
-    "art": "gemessen",
-    "tag": "2026-12-25"
   },
   "202282|disneyplus|1": {
     "urteil": "deutsch",

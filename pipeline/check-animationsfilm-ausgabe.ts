@@ -148,6 +148,11 @@ function pruefeTerminUndSeite(): void {
     },
   ])
   pruefe('ein Kinostart am Stichtag zählt', filmKinoReleases([film({ kinoDe: ['2026-12-25'] })]).length, 1)
+  const imKino: FilmRoh['jw'] = [{ anbieter: 'Netflix', art: 'FLATRATE' }, { anbieter: 'Cinestar', art: 'CINEMA' }]
+  const tag = (o: Partial<FilmRoh>): string | null => filmKinoReleases([film(o)])[0]?.schedule.firstEpisodeDate ?? null
+  pruefe('Neujahr und Silvester zählen, wenn die Kinos den Film führen', [tag({ kinoDe: ['2027-01-01'], jw: imKino }), tag({ kinoDe: ['2027-12-31'], jw: imKino })], ['2027-01-01', '2027-12-31'])
+  pruefe('ohne Kinoprogramm bleiben beide Platzhalter', [tag({ kinoDe: ['2027-01-01'], jw: imKino.slice(0, 1) }), tag({ kinoDe: ['2027-12-31'] })], [null, null])
+  pruefe('im Kinoprogramm ist auch der Starttag echt', filmTitel(film({ start: '2027-01-01', jw: imKino }), HEUTE).jpStart, '2027-01-01')
   pruefe('ohne deutschen Titel der Originaltitel', filmKinoReleases([film({ titleDe: undefined, kinoDe: ['2027-03-04'] })])[0]!.name, 'The Test Film')
   const slug = (o: Partial<Title>): string => {
     const t = { id: -100000007, slug: '', originalDeutsch: true, streams: [], ...o } as unknown as Title

@@ -26,10 +26,10 @@ export const FILME_AUSGABE = 'animationsfilme.json'
 /** Ab diesem Tag angekündigte Kinostarts werden Termine; ältere führt der Kalender nicht rückwirkend ein. */
 export const KINOTERMINE_AB = '2026-12-25'
 
-/** TMDB trägt für „irgendwann in dem Jahr“ den ersten oder letzten Tag ein. */
-const PLATZHALTER = /-(01-01|12-31)$/
+/** TMDB trägt für „irgendwann in dem Jahr“ den ersten oder letzten Tag ein; steht der Film schon im Kinoprogramm, ist der Tag echt (Das Neinhorn, 01.01.2027). */
+const istPlatzhalter = (f: FilmRoh, tag: string): boolean => /-(01-01|12-31)$/.test(tag) && !f.jw?.some((a) => a.art === 'CINEMA')
 
-export const kinostartVon = (f: FilmRoh): string | undefined => [...(f.kinoDe ?? [])].sort().find((d) => d >= KINOTERMINE_AB && !PLATZHALTER.test(d))
+export const kinostartVon = (f: FilmRoh): string | undefined => [...(f.kinoDe ?? [])].sort().find((d) => d >= KINOTERMINE_AB && !istPlatzhalter(f, d))
 
 const originalDeutsch = (f: FilmRoh): boolean => f.sprache === 'de'
 
@@ -49,7 +49,7 @@ function streamsVon(f: FilmRoh): StreamLink[] {
 /** Ein Film als `Title`; `slug` (und damit eine Teilen-Seite) setzt erst `vergibSeiten`. */
 export function filmTitel(f: FilmRoh, heute: string): Title {
   const bild = (groesse: string, pfad: string | undefined) => (pfad ? `https://image.tmdb.org/t/p/${groesse}${pfad}` : undefined)
-  const platzhalter = Boolean(f.start && f.start >= heute && PLATZHALTER.test(f.start))
+  const platzhalter = Boolean(f.start && f.start >= heute && istPlatzhalter(f, f.start))
   const streams = streamsVon(f)
   return {
     id: f.id,

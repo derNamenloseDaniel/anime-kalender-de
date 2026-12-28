@@ -1,6 +1,7 @@
 import type { PlatformId, Release, Title } from '@shared/types.ts'
 import { deutscherTermin, hatDeutsch, istSerie, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
 import { todayIso } from '@shared/time.ts'
+import type { Translate } from './i18n.tsx'
 
 export { anbieterChips, anbieterVon, ersterTermin, hatDeutsch, saisonText, saisonVon, versetzt } from '@shared/saison.ts'
 
@@ -108,4 +109,15 @@ export function zeilenDerSaison(
     for (const k of datei?.katalog ?? []) if (!bekannt.has(k.id) && (k.jpSeason ? k.jpYear === s.jahr && k.jpSeason === s.saison : k.jpStart && k.jpStart >= von && k.jpStart <= bis)) zeilen.push(katalogZeile(k, heute))
   }
   return zeilen.sort((a, b) => Number(b.erschienen) - Number(a.erschienen) || nachStufe(a, b) || (a.de ?? a.jp ?? '9').localeCompare(b.de ?? b.jp ?? '9') || a.id - b.id)
+}
+
+/**
+ * Der Satz über der Liste. „Mit deutscher Fassung oder Ankündigung“ zählt nur solche Serien; die offenen nennt ein zweiter Satz. Anlass: In der Neujahrsnacht
+ * trägt die Datei vom Vortag für die neue Saison auch alle Japan-Starts, und aus 3 deutschen oder angekündigten Serien wurden „63 Serien … mit deutscher Fassung“.
+ */
+export function saisonHinweis(zeilen: SaisonZeile[], reiter: 'jetzt' | 'zuletzt', t: Translate): string {
+  const offen = zeilen.filter((z) => z.stufe === 'offen').length
+  const n = zeilen.length - offen
+  const satz = t(n === 1 ? 'saison.hinweisEins' : reiter === 'jetzt' ? 'saison.hinweisJetzt' : 'saison.hinweisZuletzt', { n, de: zeilen.filter((z) => z.deutsch).length })
+  return offen ? `${satz} ${t('saison.hinweisOffen', { n: offen })}` : satz
 }

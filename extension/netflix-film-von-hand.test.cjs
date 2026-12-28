@@ -139,6 +139,7 @@ const BASIS = [
   'netflix-selbststart.js',
   'netflix-staffel.js',
   'netflix-staffel-sicher.js',
+  'netflix-titelfenster.js',
   'netflix-erinnern.js',
   'netflix-durchgang-steuerung.js',
   'netflix-zurueckgestellt.js',

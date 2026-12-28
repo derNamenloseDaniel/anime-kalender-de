@@ -1011,8 +1011,8 @@ function urteil(spuren) {
  * mit — daran ist die erste Fassung gescheitert.
  */
 function keineFolgeVorhanden() {
-  const text = document.body.innerText || ''
-  return /\bErinnern\b|\bRemind me\b/.test(text)
+  /* Ein Titelfenster mit Inhalt entscheidet allein, die Startseite dahinter zeigt fremde Titel (`netflix-titelfenster.js`). */
+  return globalThis.akNetflixErinnernImTitelfenster?.(document) ?? /\bErinnern\b|\bRemind me\b/.test(document.body.innerText || '')
 }
 
 /**
@@ -2666,7 +2666,7 @@ async function selbstStartenSchritt() {
   const filmHier = DURCHLAUF.folgen.length === 1 && DURCHLAUF.folgen[0]?.film && String(DURCHLAUF.folgen[0].videoId) === seiteHier
   if (!DURCHLAUF.folgen.length || (!filmHier && String(DURCHLAUF.listeFuer ?? '') !== seiteHier) || (filmHier && !selbstWartet?.filmFrei)) {
     /* Kommt die Liste nicht, hängt der Durchgang nicht still auf dieser Seite; bei „Erinnern" geht er früh weiter (`netflix-erinnern.js`). */
-    const ort = { seite: seiteHier, reihe: String(reihe), erinnern: keineFolgeVorhanden(), abrufbar: akNetflixAbrufbar(offeneTitel, reihe, Date.now()), film: filmHier, erledigt: filmHier && fertig(reihe, offeneTitel[String(reihe)]), frist: SELBST_LISTE_WARTEN, jetzt: Date.now(), durchlauf: DURCHLAUF, merkmale: () => akNetflixBericht.seitenmerkmale(document, location, history) }
+    const ort = { seite: seiteHier, reihe: String(reihe), erinnern: keineFolgeVorhanden(), abrufbar: akNetflixAbrufbar(offeneTitel, reihe, Date.now()), film: filmHier, art: akNetflixTitelArt(offeneTitel[String(reihe)], document), erledigt: filmHier && fertig(reihe, offeneTitel[String(reihe)]), frist: SELBST_LISTE_WARTEN, jetzt: Date.now(), durchlauf: DURCHLAUF, merkmale: () => akNetflixBericht.seitenmerkmale(document, location, history) }
     selbstWartet = akNetflixListeWarten(selbstWartet, ort, { spur, uebersprungen: selbstUebersprungen, weiter: selbstWeiter, bremse, vollLaden, nichtDa: nichtDaTun })
     return
   }
@@ -3946,8 +3946,7 @@ function folgenFuerFilmErgaenzen() {
     const reihe = gemeinteReihe()
     if (!reihe) return
     const eintrag = offeneTitel[String(reihe)]
-    const staffeln = eintrag?.staffeln ?? []
-    if (staffeln.length !== 1 || !staffeln[0]?.film) return
+    if (akNetflixTitelArt(eintrag, document) !== 'film' || !eintrag?.staffeln?.[0]?.film) return
     DURCHLAUF.folgen = [{ nummer: 1, videoId: Number(reihe), titel: eintrag.titel ?? '', staffel: null, film: true }]
   } catch {
     /* Ohne Prüflisten-Eintrag bleibt es beim bisherigen Verhalten. */
@@ -3969,7 +3968,7 @@ function folgenFuerFilmErgaenzen() {
 */
 function durchlaufKnopfZeigen() {
   folgenFuerFilmErgaenzen()
-  if (akNetflixLeisteOhneListe(DURCHLAUF, imPlayer() || alleStaffelnAnsicht())) return
+  if (akNetflixLeisteOhneListe(DURCHLAUF, imPlayer() || alleStaffelnAnsicht(), () => akNetflixTitelArt(offeneTitel[String(gemeinteReihe())], document))) return
   /*
     **Während eines Durchlaufs bleibt der Knopf sichtbar — auch im Player.**
 

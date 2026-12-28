@@ -101,7 +101,7 @@ async function filmweg() {
   assert.equal(s.wartet().filmFrei, true, 'Film laut Stand: nach 1 s frei für den Player')
   assert.equal(s.erg.weiter, 0)
 
-  for (const [name, fenster] of [['Minuten', FILM], ['Stunden und Minuten', LANGER_FILM], ['nur der Kopf', 'Abspielen\n2024\n24 Min.']]) {
+  for (const [name, fenster] of [['Minuten', FILM], ['Stunden und Minuten', LANGER_FILM], ['nur der Kopf', 'Abspielen\n2024\n24 Min.'], ['Handlung ohne Text', '2024\n24 Min.\n\nInhalt']]) {
     s = await seite({ ziel: {}, fenster: [fenster] })
     assert.equal(s.im(`offeneTitel['${ID}'].staffeln[0].film`), null, 'älterer Stand: keine Angabe, nichts geraten')
     assert.equal(s.im('folgenFuerFilmErgaenzen(); DURCHLAUF.folgen.length'), 1, 'schon das Zeichnen des Knopfs legt die Filmliste an, nicht erst der Durchgang')

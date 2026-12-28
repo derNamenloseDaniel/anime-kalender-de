@@ -172,7 +172,7 @@ const tr = (t: string, href: string): string => `<tr><td><a href="${href}">${t}<
 const artikel = `<article><h3>AniMoon Publishing:</h3><table>${tr('A – Vol. 1', `${SHOP}a?ref=a2y`)}${tr('B – Vol. 1', `${SHOP}b?ref=a2y`)}${tr('C – Vol. 1', `${SHOP}c1`)}${tr('C – Vol. 1', `${SHOP}c2`)}</table><h3>KSM Anime:</h3><table>${tr('D – Vol. 1', 'https://partner.jpc.de/go.cgi')}</table></article>`
 const roh = ['A', 'B', 'C', 'D', 'E'].map((n) => ({ titel: `${n} – Vol. 1 (Limited Edition)`, alt: '2027-01-15', neu: '2027-01-29' }))
 gleich('Tabelle: jede Zeile mit eigener Seite und Verlag ihrer Überschrift; zwei Seiten zu einem Namen ergeben keine', mitZusatz(roh, artikel).map((z) => [z.titel[0], z.kauf, z.verlag]), [['A', `${SHOP}a`, 'AniMoon Publishing'], ['B', `${SHOP}b`, 'AniMoon Publishing'], ['C', undefined, 'AniMoon Publishing'], ['D', undefined, 'KSM Anime'], ['E', undefined, undefined]])
-gleich('Tabelle: Schreibweise mit anderem Strich und anderer Größe trifft dieselbe Zeile', mitZusatz([{ ...roh[0]!, titel: 'a - vol. 1 (Limited edition)' }], artikel).map((z) => [z.kauf, z.verlag]), [[`${SHOP}a`, 'AniMoon Publishing']])
+gleich('Tabelle: Schreibweise mit anderem Strich und anderer Größe trifft dieselbe Zeile', mitZusatz([{ ...roh[0]!, titel: 'a - vol1 (Limited edition)' }], artikel).map((z) => [z.kauf, z.verlag]), [[`${SHOP}a`, 'AniMoon Publishing']])
 gleich('Tabelle ohne Überschrift: der eine Verlag des Vorspanns', mitZusatz(roh.slice(0, 1), `<article><p>Der Publisher KSM Anime verschiebt zwei Termine.</p><table>${tr('A – Vol. 1', `${SHOP}a`)}</table></article>`).map((z) => z.verlag), ['KSM Anime'])
 
 type Stand = Parameters<typeof mitTabelle>[0]

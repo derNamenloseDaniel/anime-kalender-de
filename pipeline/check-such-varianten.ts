@@ -52,11 +52,12 @@ const bestand: Title[] = [
 ]
 const steelbook = { slug: 'r-1', titleId: 900011, name: 'Overlord Vol. 1', publisher: 'KSM Anime', edition: 'Limited Steelbook', platform: 'disc', releaseType: 'batch', schedule: { firstEpisodeDate: '2026-10-01' } } as unknown as Release
 const imKino = { ...steelbook, slug: 'r-2', titleId: 900007, name: 'Boruto: Naruto the Movie', publisher: undefined, edition: undefined } as unknown as Release
+const imFernsehen = { ...imKino, slug: 'r-3', titleId: 900006, name: 'Naruto' } as unknown as Release
 const daten = {
-  releases: [steelbook, imKino],
+  releases: [steelbook, imFernsehen, imKino],
   releasesByTitle: new Map([[900011, [steelbook]]]),
   titleById: new Map(bestand.map((t) => [t.id, t])),
-  events: ['r-1', 'r-2'].map((releaseSlug) => ({ releaseSlug, platform: 'disc', releaseType: 'batch' }) as unknown as ReleaseEvent),
+  events: ['r-1', 'r-2', 'r-3'].map((releaseSlug) => ({ releaseSlug, platform: 'disc', releaseType: 'batch' }) as unknown as ReleaseEvent),
 } as unknown as Dataset
 const suche = (q: string, stellen?: Map<string, Fundstelle[]>): number[] =>
   filterTitles(bestand, daten, { ...EMPTY_FILTERS, search: q }, '2026-12-28', new Set(), stellen).map((t) => t.id)
@@ -117,6 +118,8 @@ pruefe('zusammengeschrieben ist genau, auch wenn ein anderer Name so beginnt', i
 pruefe('zusammengeschrieben mit Satzzeichen am Anfang', inListe([['Hacker'], ['.hack//SIGN']], 'hacksign'), ['.hack//SIGN'])
 pruefe('Kürzel nur, wenn kein Wort so beginnt', [inListe([['Made in Abyss'], ['Mia and Me']], 'mia'), inListe([['Made in Abyss'], ['Monster Mia']], 'mia'), inListe([['Made in Abyss'], ['Damian']], 'mia')], [['Mia and Me'], ['Monster Mia'], ['Made in Abyss', 'Damian']])
 pruefe('Kürzel: der kürzeste Name zuerst, nicht der alphabetisch erste', inListe([['Zeta Kino Oberwelten'], ['Zeta Kino Omega']], 'zko'), ['Zeta Kino Omega', 'Zeta Kino Oberwelten'])
+pruefe('Kürzel: der kürzere Name geht auch dem sichtbaren vor', inListe([['Zeta Kino Oberwelten'], ['Sieben Sünden X', 'Zeta Kino Omega']], 'zko'), ['Sieben Sünden X', 'Zeta Kino Oberwelten'])
+pruefe('Kürzel: die Fundstelle nennt den kürzesten Namen', sucheMitFundstellen([['Zeta Kino Omega: Zwei', 'Zeta Kino Omega', 'Zeta Kino Omega: Drei']], 'zko', () => [], (n) => n)[0]?.fundstellen.map((f) => f.feld), ['Zeta Kino Omega'])
 pruefe('Name und Kürzel zusammen', inListe([['Bleach'], ['Bleach: Thousand-Year Blood War'], ['The Year Blue Wood']], 'bleach tybw'), ['Bleach: Thousand-Year Blood War'])
 pruefe('ein Treffer steht nur einmal da', inListe([['My Hero Academia', 'Xmha'], ['Baumhaus']], 'mha'), ['My Hero Academia', 'Baumhaus'])
 pruefe('nur eine Staffel in der Eingabe: der Name, der sie trägt, der sichtbare zuerst', inListe([['Anderer', 'Serie Staffel 2'], ['Serie Staffel 2'], ['Nichts']], 'staffel 2'), ['Serie Staffel 2', 'Anderer'])

@@ -19,7 +19,9 @@
  *    mit anderem Ton kennt.
  */
 
+import { adressKern } from '../../shared/adresse-kern.ts'
 import type { JwDateiAngebot, JwDateiTeil } from './jw-eintrag.ts'
+import type { GtiBelegt } from './prime-gleiche-gti.ts'
 
 export type JwAngebot = JwDateiTeil<JwDateiAngebot, 'anbieter', 'art' | 'audio' | 'url'>
 
@@ -35,6 +37,14 @@ const GTI = /[?&]gti=(amzn1\.dv\.gti\.[0-9a-f-]{36})/
 
 export function gtiAus(url: string | undefined): string | undefined {
   return GTI.exec(url ?? '')?.[1]
+}
+
+/** `amazon.de/dp/amzn1.dv.gti.…`: So kommt eine Meldung an, deren Seitenkennung selbst die gti ist. */
+const GTI_IM_PFAD = /\/(amzn1\.dv\.gti\.[0-9a-f-]{36})(?=[/?#]|$)/
+
+/** Die gti einer Prime-Adresse: aus der Adresse selbst, sonst über die belegte Seitenkennung (`data/amazon-gti-belegt.json`). */
+export function gtiDerAdresse(url: string, belegt: GtiBelegt): string | undefined {
+  return gtiAus(url) ?? GTI_IM_PFAD.exec(url)?.[1] ?? belegt[adressKern(url)]
 }
 
 export function amazonGtiWahl(angebote: JwAngebot[], dub: boolean | undefined): GtiWahl | undefined {

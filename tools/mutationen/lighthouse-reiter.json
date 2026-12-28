@@ -7,6 +7,10 @@
  { "name": "News LCP 3300 -> 4300", "datei": "tools/lighthouse-grenzen.mjs", "suche": "News: reiter(3300,", "ersetze": "News: reiter(4300,", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Abo Bytes 1000000 -> 500000", "datei": "tools/lighthouse-grenzen.mjs", "suche": "reiter(5500, 1000000)", "ersetze": "reiter(5500, 500000)", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
  { "name": "Reiter mit Bändern des Titels", "datei": "tools/lighthouse-grenzen.mjs", "suche": "cls: 0.1, ...BAND_DATENBANK, bytes, accessibility", "ersetze": "cls: 0.1, ...BAND_TITEL, bytes, accessibility", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Datenbankseite als Raute (liefert die Startseite aus)", "datei": "tools/lighthouse-grenzen.mjs", "suche": "Datenbankseite: 'datenbank/'", "ersetze": "Datenbankseite: '#/datenbank'", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Datenbankseite LCP 2500 -> 3500", "datei": "tools/lighthouse-grenzen.mjs", "suche": "reiter(2500, 2000000)", "ersetze": "reiter(3500, 2000000)", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Datenbankseite Bytes 2000000 -> 4000000", "datei": "tools/lighthouse-grenzen.mjs", "suche": "reiter(2500, 2000000)", "ersetze": "reiter(2500, 4000000)", "tests": ["node tools/lighthouse-urteil.test.mjs"] },
+ { "name": "Kurzbefehl der App wieder über die Raute", "datei": "public/manifest.webmanifest", "suche": "\"url\": \"/datenbank/\"", "ersetze": "\"url\": \"/#/datenbank\"", "tests": ["npx tsx pipeline/check-ansicht-seiten.ts"] },
  { "name": "messen: immer die PR-Seiten", "datei": "tools/lighthouse-messen.mjs", "suche": "SEITEN_JE_PROFIL[profil]", "ersetze": "SEITEN_JE_PROFIL.pr", "tests": ["node tools/lighthouse-messen.test.mjs"] },
  { "name": "messen: unbekanntes Profil nicht abgewiesen", "datei": "tools/lighthouse-messen.mjs", "suche": "if (!seiten) throw", "ersetze": "if (false) throw", "tests": ["node tools/lighthouse-messen.test.mjs"] },
  { "name": "Kontrolle", "aenderungen": [], "tests": ["node tools/lighthouse-urteil.test.mjs", "node tools/lighthouse-messen.test.mjs"] }

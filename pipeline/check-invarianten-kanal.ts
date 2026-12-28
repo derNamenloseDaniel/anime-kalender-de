@@ -1,5 +1,6 @@
 /** Gegenproben zu D-25 (`lib/invarianten-kanal.ts`): Hell Mode, ein Kanal-Titel, dessen Prime-Seite Amazons Sprachangabe trägt. */
 import type { StreamLink, Title } from '../shared/types.ts'
+import { primeGti, type GtiBelegt } from './lib/prime-gleiche-gti.ts'
 import { adressKern, type DubCheck } from './lib/dub-confirmed.ts'
 import { kanalTitelOhneBeleg, kanalWegEntfernt } from './lib/invarianten-kanal.ts'
 import { kanalAdressenOhneAussage, kanalAdressenOhneBeleg, kanalAdressenOhneUrteil, kanalJaAdressKerne, kanalOhneAussage, offeneKanalNachmessungen, ohneKanalSprache, belegOhneGenaueAdresse, rohDeutsch } from './lib/kanal-titel.ts'
@@ -119,9 +120,11 @@ export const KANAL_FAELLE: [number, string][] = [
 ]
 
 /** Ein Prime-Weg trägt die Amazon-Seite in `url` oder, nach der gti-Umstellung (17.09.2026), in `seite` (`StreamLink.seite`). */
-export function kanalWegeVorhanden(titles: Map<number, Title>, faelle: [number, string][] = KANAL_FAELLE): string[] {
+export function kanalWegeVorhanden(titles: Map<number, Title>, faelle: [number, string][] = KANAL_FAELLE, belegt: GtiBelegt = {}): string[] {
+  /* 28.12.2026, 21851: Eine zweite Seite mit derselben gti (B0CJQ258K4) ersetzt den Fall-Weg beim Zusammenführen; dieselbe Ausgabe gilt als vorhanden. */
+  const gtiDes = (asin: string) => belegt[`amazon:${asin.toLowerCase()}`]
   return faelle
-    .filter(([id, asin]) => !titles.get(id)?.streams?.some((s) => s.platform === 'primevideo' && (s.url.includes(asin) || s.seite?.includes(asin))))
+    .filter(([id, asin]) => !titles.get(id)?.streams?.some((s) => s.platform === 'primevideo' && (s.url.includes(asin) || s.seite?.includes(asin) || (gtiDes(asin) !== undefined && primeGti(s, belegt) === gtiDes(asin)))))
     .map(([id, asin]) => `Titel ${id}: der Prime-Weg ${asin} (Kanal) fehlt im Bestand`)
 }
 
@@ -155,6 +158,11 @@ function kanalWegeVorhandenProben(pruefe: Pruefe): void {
   pruefe('Kanal-Weg: Adresse in url (zwei Titel) gilt als vorhanden', !fehlt.includes(1) && !fehlt.includes(2), fehlt)
   pruefe('Kanal-Weg: Adresse in seite hinter gti-url (zwei Titel) gilt als vorhanden', !fehlt.includes(3) && !fehlt.includes(4), fehlt)
   pruefe('Kanal-Weg: anderer Prime-Weg, fremde Plattform und fehlender Titel werden gemeldet', fehlt.join() === '5,6,7', fehlt)
+  /* 21851: die Schwesterseite mit derselben gti trägt den Fall; eine andere gti nicht. */
+  const belegt = { 'amazon:b0aaaaaaaa': 'amzn1.dv.gti.x', 'amazon:b0zzzzzzzz': 'amzn1.dv.gti.x', 'amazon:b0yyyyyyyy': 'amzn1.dv.gti.y' }
+  const schwester = new Map([titel(1, prime('https://www.amazon.de/dp/B0ZZZZZZZZ'))])
+  pruefe('Kanal-Weg: Schwesterseite mit derselben gti gilt als vorhanden', kanalWegeVorhanden(schwester, [[1, 'B0AAAAAAAA']], belegt).length === 0)
+  pruefe('Kanal-Weg: Seite mit anderer gti gilt nicht als vorhanden', kanalWegeVorhanden(new Map([titel(1, prime('https://www.amazon.de/dp/B0YYYYYYYY'))]), [[1, 'B0AAAAAAAA']], belegt).length === 1)
 }
 
 /** Ragna Crimson (12.11.2026): Das Nein zu einer genannten Seite entfernt eine Amazon-Suchadresse nicht; ein Ja oder ein Nein ohne Adresse gilt weiter. */

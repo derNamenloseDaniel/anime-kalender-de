@@ -803,6 +803,8 @@ pipeline/check-pokemon-staffeln.ts
 pipeline/check-poster-karte-saal.ts
 pipeline/check-premiere.ts
 pipeline/check-prime-gleiche-gti.ts
+pipeline/check-prime-gti-lauf.ts
+pipeline/check-prime-gti-titel.ts
 pipeline/check-prime-seite-andere-staffel.ts
 pipeline/check-prime-kanal.ts
 pipeline/check-prime-kanalseite-ohne-aussage.ts

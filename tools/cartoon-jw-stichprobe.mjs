@@ -85,9 +85,12 @@ export function waehleStichprobe(kandidatenListe, quoten = QUOTEN) {
   const sortiert = [...kandidatenListe].sort((a, b) => (a.sort < b.sort ? -1 : 1))
   const gesehen = new Set()
   const eindeutig = sortiert.filter((k) => {
+    /* Je Titel und Anbieter ein Weg (28.12.2026: zwei Prime-Adressen eines Cartoons kamen beide in die Auswahl, „kein Weg doppelt“ brach den Bestandsbau); beide tragen denselben Schlüssel, der erste nach Adresse bleibt. */
     const adresse = `${k.plattform}|${k.url}`
-    if (gesehen.has(adresse)) return false
+    const weg = `${k.id}|${k.plattform}`
+    if (gesehen.has(adresse) || gesehen.has(weg)) return false
     gesehen.add(adresse)
+    gesehen.add(weg)
     return true
   })
   return Object.keys(quoten).flatMap((richtung) => ziehe(eindeutig, richtung, quoten[richtung])).map(({ sort, ...rest }) => rest)

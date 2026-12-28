@@ -13,11 +13,12 @@ import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
 import { ladeTitelDe, type TitelDe } from '../lib/titel-de.ts'
 import { log, readJson, slugify, warn, writeJson } from '../lib/util.ts'
 import { cartoonMitSynchroBeleg } from '../../shared/teilen.ts'
+import { synchroBelegt } from '../../shared/titles.ts'
 import { istSuchadresse } from '../../shared/pillen-ziel.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { PlatformId, Release, StreamLink, Title } from '../../shared/types.ts'
 import { hinweisMitArten } from './film-arten.ts'
-import { wendeCartoonBelegeAn } from './cartoon-belege.ts'
+import { erstausgabenVonHand, setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { OUT } from './grundlagen.ts'
 import { adresseBeim, kanalStattAnbieter } from './westlich-adressen.ts'
@@ -120,8 +121,11 @@ export function vergibSeiten(titel: Title[], mitTermin: ReadonlySet<number>): vo
   }
 }
 
-/** Ein Kinostart je Film. Er belegt keine Synchronfassung: `sprache: 'offen'`, außer der Film ist im Original deutsch. */
-export function filmKinoReleases(filme: FilmRoh[]): Release[] {
+/**
+ * Ein Kinostart je Film. Er belegt keine Synchronfassung: `sprache: 'offen'`, außer der Film ist im Original deutsch oder seine deutsche Fassung
+ * ist belegt (`belegt`; Asterix 1967 bis 1976, Wiederaufführung am 14.01.2027).
+ */
+export function filmKinoReleases(filme: FilmRoh[], belegt: ReadonlySet<number> = new Set()): Release[] {
   return filme.flatMap((f): Release[] => {
     const tag = kinostartVon(f)
     if (!tag) return []
@@ -134,7 +138,7 @@ export function filmKinoReleases(filme: FilmRoh[]): Release[] {
       schedule: { firstEpisodeDate: tag },
       year: Number(tag.slice(0, 4)),
       sources: [`https://www.themoviedb.org/movie/${f.tmdbId}`],
-      ...(originalDeutsch(f) ? {} : { sprache: 'offen' as const }),
+      ...(originalDeutsch(f) || belegt.has(f.id) ? {} : { sprache: 'offen' as const }),
     }]
   })
 }
@@ -162,7 +166,9 @@ export function schreibeAnimationsfilme(anime: Title[]): Release[] {
   const index = animeFilmIndex([...anime, ...ohneSynchro], mitHandvorrang(readJson('data/tmdb-titles.json', {})))
   const gemerkt = mitGefuehrtemStart(roh, readJson<Release[]>(`${OUT}/releases.json`, []))
   const { titel, filme } = baueFilmTitel(gemerkt, index, loadDubChecks(), todayIso())
-  const releases = filmKinoReleases(filme)
+  const erst = setzeCartoonErstausgabe(titel, erstausgabenVonHand(true))
+  if (erst.uebersprungen.length) warn(`${erst.uebersprungen.length} Film-Erstausgaben nicht gesetzt (Film fehlt in ${FILME_AUSGABE}, Quelle oder Datum fehlt): ${erst.uebersprungen.join(', ')}`)
+  const releases = filmKinoReleases(filme, new Set(titel.filter(synchroBelegt).map((t) => t.id)))
   vergibSeiten(titel, new Set(releases.map((r) => r.titleId)))
   writeJson(`${OUT}/${FILME_AUSGABE}`, [...titel].sort((a, b) => (b.jpYear ?? 0) - (a.jpYear ?? 0) || b.id - a.id))
   log(`${titel.length} westliche Animationsfilme geschrieben, ${releases.length} Kinotermine`)

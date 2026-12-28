@@ -10,7 +10,6 @@ import { legendeFuer, statusArt, type DubStatusArt } from './pille.tsx'
 import { pillenSchluessel } from './wege-sortieren.ts'
 import { seitDatumVon, seitenKern } from './chips-regeln.ts'
 import { anbieterDesShops } from './pille-name.ts'
-import { jwGruppen } from './jw-genannt.ts'
 import type { Gruppe } from './stream-pillen.ts'
 import type { sortiereNachZugang } from './wege-sortieren.ts'
 
@@ -79,9 +78,7 @@ export function zeilenGruppen(sortiert: Wege, title: Title, releases: Release[],
   const imAbo = zeilen.filter((z) => z.gruppe === 'abo' && !z.offen)
   const anbieter = new Set([...imAbo.map((z) => z.id), ...termine.filter((r) => r.platform !== 'tv').map((r) => r.platform as string)])
   const seiten = new Set(imAbo.map((z) => `${z.id}|${seitenKern(z.url)}`))
-  const wege = zeilen.map((z) => [z.key, (z.gruppe === 'abo' && anbieter.has(z.id)) || (z.gruppe === 'kauf' && seiten.has(`${z.id}|${seitenKern(z.url)}`)) ? 'abo' : z.offen ? 'offen' : z.gruppe] as const)
-  /* Dazu die im Kopf genannten Anbieter ohne Adresse (`jw-genannt.ts`). */
-  return [...wege, ...jwGruppen(title)]
+  return zeilen.map((z) => [z.key, (z.gruppe === 'abo' && anbieter.has(z.id)) || (z.gruppe === 'kauf' && seiten.has(`${z.id}|${seitenKern(z.url)}`)) ? 'abo' : z.offen ? 'offen' : z.gruppe] as const)
 }
 
 /** Die Statusart jeder Stream-Zeile (Pillen und Kaufwege), Grundlage der Kopf-Entscheidungen; eine Vorschaufolge belegt dort nichts (`istVorschauFolge`). */

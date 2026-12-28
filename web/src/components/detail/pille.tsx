@@ -33,7 +33,7 @@ const FUSS_RING_MARKE = `bg-ak-pille text-ak-text ${FUSS_OVERLAY} after:shadow-[
  * Ecke (Daniel, 09.12.2026: „das kalender icon ist außerhalb der pill, das muss verbunden sein“); andere Knöpfe (`aktion`) stehen daneben.
  * Mindesthöhe 52 px (Tippziel).
  */
-export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit, vollDeutsch, ohneLink }: {
+export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKopf, icon, durchgestrichen, status, aktion, eckKnopf, fuss, breit, vollDeutsch }: {
   name: ReactNode
   /** Anbieter und Kanal: mehrere Pillen desselben Anbieters in einem Bereich fasst der Kasten zusammen (`sammel-pille.tsx`). */
   anbieter?: PillenAnbieter
@@ -59,8 +59,6 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
   /** Deutsch ohne Abweichung (kein sichtbares Schild); der Kasten sagt es im Kopf einmal für alle (`pilleIstVollDeutsch`). */
   vollDeutsch?: boolean
   /** Deutsch, dem Weg fehlen nur Folgen (keine ohne deutschen Ton); gelesen von `alleDeutsch` (`sammel-pille.tsx`). */
-  /** Anbieter ohne gespeicherte Adresse (`jw-ohne-adresse.tsx`): weder Link noch „Link folgt“. */
-  ohneLink?: boolean
   deutschTeil?: boolean
 }) {
   const { t } = useLang()
@@ -72,7 +70,7 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
   const href = primeUebersicht(ziel?.url ?? url) || undefined
   /* Ohne Titelseite kein Link und keine Suche (Daniel, 17.12.2026): die Pille sagt „Link folgt“ und reagiert nicht wie ein Link.
      Mit Fußzeile tragen deren Knöpfe die Links (TOGGO-Staffeln, TV-Programm), dort steht der Hinweis nicht. */
-  const folgt = href || fuss || ohneLink ? undefined : t('detail.linkFolgt')
+  const folgt = href || fuss ? undefined : t('detail.linkFolgt')
   const flaeche = farbe ? PILLE_MARKE : PILLE_OHNE_MARKE
   const form = fuss ? 'flex w-full rounded-b-none' : fuell ? `flex flex-1 ${RING} ${flaeche}` : `inline-flex max-w-full ${RING} ${flaeche}`
   const marke = farbe ? ({ '--marke': farbe } as CSSProperties) : undefined

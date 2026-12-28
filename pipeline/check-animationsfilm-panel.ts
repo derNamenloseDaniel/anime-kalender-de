@@ -32,11 +32,9 @@ const { antwortKopf } = await import('../web/src/components/detail/antwort-kopf.
 const { verweiseFuer } = await import('../web/src/components/detail/verweise.ts')
 const { usePanelSynopse } = await import('../web/src/components/detail/panel-synopse.ts')
 const { loadCartoons } = await import('../web/src/lib/data.ts')
-const { bereichDerArten, genannteOhneWeg } = await import('../web/src/components/detail/jw-genannt.ts')
-const { jwPillen } = await import('../web/src/components/detail/jw-ohne-adresse.tsx')
-const { zeilenGruppen } = await import('../web/src/components/detail/legende-zeilen.ts')
-const { Pille } = await import('../web/src/components/detail/pille.tsx')
-const { streamZeilen } = await import('../web/src/components/detail/wege-zeilen.tsx')
+const { genannteOhneWeg, jwZeilen } = await import('../web/src/components/detail/jw-genannt.ts')
+const { JwWeitere } = await import('../web/src/components/detail/jw-ohne-adresse.tsx')
+const { AntwortKasten } = await import('../web/src/components/detail/antwort-kasten.tsx')
 
 let verletzt = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -98,26 +96,29 @@ const coco: Partial<Title> = {
 }
 pruefe('die Kopfzeile bleibt vollständig', kasten('film', coco)[1], 'Bei Apple TV Store, Disney+, maxdome Store, YouTube, Netzkino, ZDF Select Amazon Channel ')
 pruefe('unten dazu, was noch keine Zeile hat, mit Art', genannteOhneWeg(titel(coco)), [{ name: 'Apple TV Store', arten: 'kl' }, { name: 'maxdome Store', arten: 'k' }, { name: 'Netzkino', arten: 'f' }])
-pruefe('je Angebotsart ein Bereich', zeilenGruppen([], titel(coco), []), [['jw-Apple TV Store', 'kauf'], ['jw-maxdome Store', 'kauf'], ['jw-Netzkino', 'frei']])
-pruefe('Abo geht vor, ohne Art „Weitere“', ['ak', 'fk', 'l', ''].map(bereichDerArten), ['abo', 'frei', 'kauf', 'unbekannt'])
-const ohneArt = (format: Title['format']) => genannteOhneWeg(titel({ format, dubHinweis: { quelle: 'justwatch', anbieter: ['Kixi Select'] } }))[0]!.arten
-pruefe('ohne Art: Serie ist Abo, Film bleibt ohne', [ohneArt('TV'), ohneArt('MOVIE')], ['a', ''])
-pruefe('ohne Hinweis keine Zeile', genannteOhneWeg(titel(WEG)), [])
-const zeilen = jwPillen(titel(coco), translate as never).map((p) => p.props)
-pruefe('Zeile: Name, Art, ohne Link, ohne Sprach-Schild', zeilen.map((p) => [p.name, p.unten, p.ohneLink, p.ziel, p.status]), [['Apple TV Store', 'Kauf · Leihe', true, undefined, undefined], ['maxdome Store', 'Kauf', true, undefined, undefined], ['Netzkino', 'kostenlos', true, undefined, undefined]])
-const zeichne = async (element: ReturnType<typeof h>): Promise<string> => {
+const hinweis = (anbieter: string[], arten?: string[], format: Title['format'] = 'MOVIE') => jwZeilen(titel({ format, dubHinweis: { quelle: 'justwatch', anbieter, arten } })).map((z) => [z.text.slice('detail.jw'.length), z.anbieter])
+pruefe('eine Zeile je Art: Abo vor kostenlos vor Kauf, jeder einmal', hinweis(['A', 'B', 'C', 'D', 'E'], ['l', 'ak', 'fk', 'k', 'a']), [['Abo', 'B, E'], ['Frei', 'C'], ['KaufLeihe', 'A, D']])
+pruefe('nur Kauf, nur Leihe, beides in einem Anbieter', [hinweis(['A'], ['k']), hinweis(['A'], ['l']), hinweis(['A'], ['kl'])], [[['Kauf', 'A']], [['Leihe', 'A']], [['KaufLeihe', 'A']]])
+pruefe('ohne Art: Serie ist Abo, Film „Auch bei“', [hinweis(['Kixi'], undefined, 'TV'), hinweis(['Kixi'])], [[['Abo', 'Kixi']], [['Auch', 'Kixi']]])
+pruefe('ohne Hinweis keine Zeile', jwZeilen(titel(WEG)), [])
+/** Gezeichnetes Ergebnis: Text und ob darin etwas Antippbares steckt. */
+const zeichne = async (element: ReturnType<typeof h>): Promise<{ text: string; antippbar: boolean }> => {
   const wurzel = createRoot(dom.wurzel as unknown as Element)
   await act(async () => wurzel.render(element))
-  const text = dom.wurzel.textContent ?? ''
+  const gesehen: string[] = []
+  const lauf = (k: { nodeName?: string; childNodes: unknown[] }): void => {
+    gesehen.push(String(k.nodeName ?? '').toUpperCase())
+    for (const kind of k.childNodes) lauf(kind as never)
+  }
+  lauf(dom.wurzel as never)
+  const ergebnis = { text: dom.wurzel.textContent ?? '', antippbar: gesehen.includes('A') || gesehen.includes('BUTTON') }
   await act(async () => wurzel.unmount())
-  return text
+  return ergebnis
 }
-const mitHinweisFolgt = await zeichne(h(Pille, { name: 'YouTube' }))
-const stumm = await zeichne(h(Pille, { name: 'Apple TV', ohneLink: true }))
-pruefe('„Link folgt“ nur ohne den Schalter', [mitHinweisFolgt.includes('Link folgt'), stumm.includes('Link folgt'), stumm.includes('Apple TV')], [true, false, true])
-const art = { art: 'film', hatSynchro: false, raus: 1, ohneWeg: false, imKino: false }
-const eintraege = streamZeilen({ sortiertNachZugang: [], title: titel(coco), t: translate as never, today: '2026-12-28', folgenAngabeFuer: () => '', dubZeilen: () => [], releaseJePlattform: new Map(), streamReleases: [], releases: [], tvVorbei: [], jetzt: '2026-12-28T12:00' })
-pruefe('die Zeilen stehen in der Stream-Liste', [art.art, eintraege.map((p) => (p as { key: string }).key)], ['film', ['jw-Apple TV Store', 'jw-maxdome Store', 'jw-Netzkino']])
+pruefe('Zeilen als Text, nicht antippbar, ohne „Link folgt“', await zeichne(h(JwWeitere, { title: titel(coco), t: translate as never })), { text: 'Kostenlos bei NetzkinoKauf und Leihe bei Apple TV Store, maxdome Store', antippbar: false })
+pruefe('ohne offene Anbieter kein Element', await zeichne(h(JwWeitere, { title: titel(WEG), t: translate as never })), { text: '', antippbar: false })
+const imKasten = await zeichne(h(AntwortKasten, { antwort: { art: 'film', hatSynchro: false, raus: 1, ohneWeg: false, imKino: false } as never, title: titel(coco), t: translate as never, today: '2026-12-28', stream: [h('a', { key: 'w', href: 'https://www.disneyplus.com/x' }, 'WegMitLink')] }))
+pruefe('im Kasten stehen die Zeilen nach den Wegen', imKasten.text.indexOf('WegMitLink') >= 0 && imKasten.text.indexOf('Kauf und Leihe bei') > imKasten.text.indexOf('WegMitLink'), true)
 
 console.log('Liste:')
 const bekannt = { id: -900501, name: 'schon im Kern' }

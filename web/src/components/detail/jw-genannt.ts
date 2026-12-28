@@ -1,10 +1,9 @@
 /**
  * **Wer oben genannt wird, steht unten** (28.12.2026, N205): Der Kopf nennt jeden Anbieter aus `dubHinweis`. Für Apple TV, Amazon Video,
- * maxdome und andere ohne eigene Plattform speichert kein Sammler eine Adresse; bei 1112 von 1268 Filmen fehlten sie darum in der Liste.
- * Hier steht, wer dort noch keine Zeile hat; die Zeilen zeichnet `jw-ohne-adresse.tsx`.
+ * maxdome und andere ohne eigene Plattform speichert kein Sammler eine Adresse; bei 1112 von 1268 Filmen fehlten sie darum unten.
+ * Hier steht, wer noch keine Zeile hat, gebündelt je Angebotsart; einzeln gelistet waren es bis zu zehn Zeilen ohne Link (bei 390 px gesehen).
  */
 import { PLATFORMS, type Title } from '@shared/types.ts'
-import type { Gruppe } from './stream-pillen.ts'
 
 type Titel = Pick<Title, 'format' | 'dubHinweis' | 'streams' | 'watchLinks'>
 
@@ -23,14 +22,16 @@ export function genannteOhneWeg(title: Titel): { name: string; arten: string }[]
   })
 }
 
-/** Der Bereich der Liste: Abo vor kostenlos vor Kauf/Leihe; ohne bekannte Art „Weitere“. */
-export function bereichDerArten(arten: string): Gruppe {
-  if (arten.includes('a')) return 'abo'
-  if (arten.includes('f')) return 'frei'
-  return arten ? 'kauf' : 'unbekannt'
+export type JwText = 'detail.jwAbo' | 'detail.jwFrei' | 'detail.jwKauf' | 'detail.jwLeihe' | 'detail.jwKaufLeihe' | 'detail.jwAuch'
+
+/** Eine Zeile je Art, Abo vor kostenlos vor Kauf/Leihe vor „Auch bei“ (Art unbekannt); jeder Anbieter steht einmal. */
+export function jwZeilen(title: Titel): { text: JwText; anbieter: string }[] {
+  const alle = genannteOhneWeg(title)
+  const abo = alle.filter((a) => a.arten.includes('a'))
+  const frei = alle.filter((a) => !abo.includes(a) && a.arten.includes('f'))
+  const kauf = alle.filter((a) => !abo.includes(a) && !frei.includes(a) && a.arten)
+  const arten = kauf.map((a) => a.arten).join('')
+  const kaufText = !arten.includes('l') ? 'detail.jwKauf' : arten.includes('k') ? 'detail.jwKaufLeihe' : 'detail.jwLeihe'
+  const gruppen: [JwText, typeof alle][] = [['detail.jwAbo', abo], ['detail.jwFrei', frei], [kaufText, kauf], ['detail.jwAuch', alle.filter((a) => !a.arten)]]
+  return gruppen.flatMap(([text, liste]) => (liste.length ? [{ text, anbieter: liste.map((a) => a.name).join(', ') }] : []))
 }
-
-export const jwSchluessel = (name: string): string => `jw-${name}`
-
-/** Kennung der Zeile und ihr Bereich, wie `zeilenGruppen` sie für die Wege liefert. */
-export const jwGruppen = (title: Titel): [string, Gruppe][] => genannteOhneWeg(title).map((a) => [jwSchluessel(a.name), bereichDerArten(a.arten)])

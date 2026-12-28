@@ -1,24 +1,18 @@
 /**
- * Die Zeilen der Anbieter ohne gespeicherte Adresse (`jw-genannt.ts`): Name und Angebotsart, ohne Link, ohne „Link folgt“ und ohne
- * Sprach-Schild (JustWatch belegt keinen Ton).
+ * Die Anbieter ohne gespeicherte Adresse (`jw-genannt.ts`) als Fließtext unter den Pillen: nach allen Wegen mit Link, ohne Rahmen und
+ * Fläche (sieht nicht antippbar aus) und ohne Sprach-Schild (JustWatch belegt keinen Ton).
  */
 import type { Title } from '@shared/types.ts'
-import { AnbieterIcon } from '../../lib/anbieter-icon.tsx'
-import type { Translate } from '../../lib/i18n.tsx'
-import { genannteOhneWeg, jwSchluessel } from './jw-genannt.ts'
-import { farbeZuAnbieter } from './pillen.tsx'
-import { Pille } from './pille.tsx'
+import { jwZeilen } from './jw-genannt.ts'
 
-export function jwPillen(title: Title, t: Translate) {
-  return genannteOhneWeg(title).map(({ name, arten }) => (
-    <Pille
-      key={jwSchluessel(name)}
-      name={name}
-      farbe={farbeZuAnbieter(name)}
-      icon={<AnbieterIcon was={name} />}
-      ziel={undefined}
-      ohneLink
-      unten={[...arten].map((x) => t(`detail.art.${x as 'a' | 'f' | 'k' | 'l'}`)).join(' · ') || undefined}
-    />
-  ))
+export function JwWeitere({ title, t }: { title: Title; t: (k: string, v?: Record<string, string | number>) => string }) {
+  const zeilen = jwZeilen(title)
+  if (!zeilen.length) return null
+  return (
+    <div data-ohne-adresse className="mt-2 shrink-0 text-t4 text-ak-leise">
+      {zeilen.map(({ text, anbieter }) => (
+        <p key={text}>{t(text, { anbieter })}</p>
+      ))}
+    </div>
+  )
 }

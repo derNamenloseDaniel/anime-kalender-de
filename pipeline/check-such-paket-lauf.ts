@@ -30,6 +30,8 @@ registerHooks({
 
 const fenster = { ...attrappeUhr(), navigator: { userAgent: 'mini-dom' }, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }
 const dom = installiereMiniDom(fenster, () => ({}))
+/* Ohne „oninput“ hält React den Browser für uralt und fragt beim Fokus nach „attachEvent“. */
+Object.assign(document, { oninput: null })
 const zurueck = zeitscheibeSofort()
 const { createRoot } = await import('react-dom/client')
 const { useKalenderTermine, useTitelAnsicht } = await import('../web/src/lib/app-ansicht.ts')

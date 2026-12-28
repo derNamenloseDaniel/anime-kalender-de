@@ -41,6 +41,15 @@ export function ladeAnisearchAbruf<T extends object>(lies: typeof readJson = rea
 }
 
 /**
+ * Die Brücke für die Auffrischung: dazu jede Handbindung außerhalb der Brücke, deren Seite schon im Abruf liegt. Ohne sie blieb ihr erster Abruf für immer stehen.
+ * Titel ohne Abruf kommen nicht dazu: Teilen sich mehrere eine Seite, füllt sie keinen Cache-Eintrag (`anisearch-archiv-vorrang.ts`).
+ */
+export function mitHandAbrufen(bruecke: Record<string, number>, abruf: Record<string, { anisearchId?: number }>, gebunden: ReadonlyMap<string, number> = ladeHandSeiten()): Record<string, number> {
+  const geholt = [...gebunden].filter(([anilist, seite]) => abruf[anilist]?.anisearchId === seite)
+  return { ...Object.fromEntries(geholt), ...bruecke }
+}
+
+/**
  * Die ID-Brücke (`data/anime-ids.json`), wie die Sammler sie lesen: ohne verworfene Seiten, und wo die Handdatei bindet, gilt deren Seite. Sonst holte jeder Lauf
  * die falsche Seite erneut und die richtige nie. Eine Handbindung ohne Eintrag in der Brücke kommt nicht dazu (die holen `archivLuecken` und der Katalogabgleich).
  */

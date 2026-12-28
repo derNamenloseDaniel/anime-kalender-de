@@ -1,7 +1,8 @@
 import { startTransition, useEffect, useState } from 'react'
+import { useAbSm } from './use-breit.ts'
 
-/** So viele weitere Kacheln stehen im nächsten Bild: am Handy sechs Reihen, mehr als ein Bildschirm. Der Rest folgt in Schüben. */
-export const NACHSCHUB_SOFORT = 12
+/** So viele weitere Kacheln stehen im nächsten Bild: jeweils sechs Reihen, mehr als ein Bildschirm (am Handy zwei Spalten, am Rechner bis zu sechs). Der Rest folgt in Schüben. */
+export const NACHSCHUB_SOFORT = { handy: 12, breit: 36 }
 export const NACHSCHUB_SCHUB = 24
 
 /** Eine Liste (`name`), wie viele Kacheln sie zeigen soll und wie viele schon stehen. */
@@ -11,11 +12,11 @@ export interface Nachschub {
   steht: number
 }
 
-/** Wächst dieselbe Liste, stehen zuerst nur `NACHSCHUB_SOFORT` mehr; eine andere Liste steht sofort ganz. */
-export function neuesZiel(alt: Nachschub, name: string, ziel: number): Nachschub {
+/** Wächst dieselbe Liste, stehen zuerst nur `sofort` mehr; eine andere Liste steht sofort ganz. */
+export function neuesZiel(alt: Nachschub, name: string, ziel: number, sofort: number): Nachschub {
   if (alt.name === name && alt.ziel === ziel) return alt
   const waechst = alt.name === name && ziel > alt.ziel
-  return { name, ziel, steht: waechst ? Math.min(ziel, alt.steht + NACHSCHUB_SOFORT) : ziel }
+  return { name, ziel, steht: waechst ? Math.min(ziel, alt.steht + sofort) : ziel }
 }
 
 export const naechsterSchub = (s: Nachschub): Nachschub => ({ ...s, steht: Math.min(s.ziel, s.steht + NACHSCHUB_SCHUB) })
@@ -25,8 +26,9 @@ export const naechsterSchub = (s: Nachschub): Nachschub => ({ ...s, steht: Math.
  * Die Schübe wachsen unter dem Sichtfeld, es springt nichts; jeder zeichnet nachrangig und weicht dem nächsten Tipp.
  */
 export function useNachschub(name: string, ziel: number): number {
+  const sofort = useAbSm() ? NACHSCHUB_SOFORT.breit : NACHSCHUB_SOFORT.handy
   const [stand, setStand] = useState<Nachschub>({ name, ziel, steht: ziel })
-  const jetzt = neuesZiel(stand, name, ziel)
+  const jetzt = neuesZiel(stand, name, ziel, sofort)
   if (jetzt !== stand) setStand(jetzt)
   useEffect(() => {
     if (jetzt.steht >= jetzt.ziel) return

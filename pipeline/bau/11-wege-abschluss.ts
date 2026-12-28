@@ -33,6 +33,7 @@ import { log, readJson } from '../lib/util.ts'
 import { entferneBezugswegeTrotzNein } from '../lib/handbeleg-bezugswege.ts'
 import { entferneWegeAndererTitel } from './11-3-4-wege-anderer-titel.ts'
 import { joynAdressenVonJw } from '../lib/handbeleg-weg.ts'
+import { ladeHandwege } from '../lib/handwege.ts'
 import { fuehrePrimeSeitenZusammen } from './aniverse-wird-kanal.ts'
 import { richteTermineNachRelease } from './termine-wie-release.ts'
 import { type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
@@ -132,7 +133,7 @@ function begrenzeWege({ titles, alleChecks }: { titles: Map<number, Title>; alle
     ihrer Hauptfassung — samt „Neu auf Deutsch bei Crunchyroll" in den News). Eine Kennung bei aniSearch belegt, dass es den Titel gibt, nicht, wo er läuft.
   */
   const jwJoyn = joynAdressenVonJw(readJson('data/justwatch-audio.json', {}))
-  begrenzeWegeAufBelege(titles.values(), alleChecks, jwJoyn)
+  begrenzeWegeAufBelege(titles.values(), alleChecks, jwJoyn, ladeHandwege())
 
   /* Die Wege aus JustWatch und aniSearch kommen nach der Katalog-Runde noch einmal dazu: Was keiner Staffel der Serie entspricht, fliegt hier endgültig (07.10.2026). */
   const fremd = entferneFremdeNachStaffeln(titles, kennungAusAdresse())

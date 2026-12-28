@@ -4,6 +4,10 @@
 # für eine notwendige erweiterung der webseite um genau das darzustellen".
 # `platform: tv` braucht einen `sender`; `schedule.wochentage` nennt die
 # Sendetage (1 = Montag … 7 = Sonntag), sonst gilt der Wochentakt.
+#
+# Uhrzeiten (28.12.2026): `time` ist der angekündigte Beginn. Nennt das Programm der Woche für eine Folge eine andere Uhrzeit, gilt dort das Programm;
+# neue Sendetage kommen ebenso dazu (`pipeline/lib/tv-hand-belege.ts`). `zeiten` gilt genau einer Folge und bleibt: Dorthin gehört, was genauer oder
+# jünger belegt ist als das Programm. Bei Doppelfolgen mit nur einer Uhrzeit genügt `time`; die zweite Folge zeigt dann keine eigene.
 
 - slug: dragon-ball-daima-toggo-plus
   anilistId: 170083
@@ -38,7 +42,7 @@
 
 # Dragon Ball DAIMA, Wiederholung im Dezember — Anime2You 1072212 (16.11.2026): „ab dem 7. Dezember 2026 jeweils von Montag bis Freitag um 21:15 Uhr mit deutscher
 # Synchronisation“, „Den Auftakt macht die erste Episode“. TV-Guides: Folge 1–5 in KW 50 (1081768), 6–10 in KW 51 (1084925), 11–15 in KW 52 samt 24. und 25.12. (1088255);
-# das RTL+-Programm (data/tv-programm.json) führt dieselben Tage. Eigener Eintrag, weil ein Handeintrag alle späteren Sichtungen desselben Senders ersetzt.
+# das RTL+-Programm (data/tv-programm.json) führt dieselben Tage. KW 53 (1089860): „Montag bis Freitag“ 21:15, „Folge 16-20 Ende“. Eigener Eintrag, weil ein Handeintrag alle späteren Sichtungen desselben Senders ersetzt.
 - slug: dragon-ball-daima-toggo-plus-2026-12
   anilistId: 170083
   search: "Dragon Ball Daima"
@@ -66,12 +70,39 @@
       13: "2026-12-23"
       14: "2026-12-24"
       15: "2026-12-25"
+      16: "2026-12-28"
+      17: "2026-12-29"
+      18: "2026-12-30"
+      19: "2026-12-31"
+      20: "2027-01-01"
   hinweis: "Wiederholung, montags bis freitags."
   sources:
     - https://www.anime2you.de/news/1072212/
     - https://www.anime2you.de/news/1081768/
     - https://www.anime2you.de/news/1084925/
     - https://www.anime2you.de/news/1088255/
+    - https://www.anime2you.de/news/1089860/
+
+# Dragon Ball DAIMA, noch einmal von vorn — TV-Guide KW 53 (Anime2You 1089860, 27.12.2026): Samstag 21:15 „Folge 1 Start“, Sonntag 21:15 „Folge 2“. Die
+# Sprache nennt der Guide nicht; dieselben Folgen liefen beim selben Sender am 7. und 8.12. „mit deutscher Synchronisation“ (1072212). Wie es weitergeht,
+# ist offen: Nur die beiden genannten Folgen stehen hier, jede weitere kommt mit ihrer Sichtung dazu (`episodeCountNurGesichtet`).
+- slug: dragon-ball-daima-toggo-plus-2027-01
+  anilistId: 170083
+  search: "Dragon Ball Daima"
+  platform: tv
+  sender: TOGGO plus
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2027-01-02"
+    time: "21:15"
+    episodeCount: 2
+    episodeCountNurGesichtet: true
+    observed:
+      1: "2027-01-02"
+      2: "2027-01-03"
+  hinweis: "Wiederholung ab Folge 1."
+  sources:
+    - https://www.anime2you.de/news/1089860/
 
 # YAIBA: Samurai Legend — Anime2You, 09.10.2026: ab 5. November 2026 „jeweils von Montag bis Freitag
 # um 18:25 Uhr" auf ProSieben MAXX, deutsche Synchronfassung, erste Staffel 24 Folgen, danach auf Joyn.
@@ -88,6 +119,9 @@
   schedule:
     firstEpisodeDate: "2026-11-05"
     time: "18:25"
+    # Je Folge festgehalten: 18:25 nennen der Artikel und tv.de; der TV-Guide schreibt an manchen Tagen 18:15 oder 18:30.
+    zeiten: { 1: "18:25", 2: "18:25", 3: "18:25", 4: "18:25", 5: "18:25", 6: "18:25", 7: "18:25", 8: "18:25", 9: "18:25", 10: "18:25", 11: "18:25", 12: "18:25",
+      13: "18:25", 14: "18:25", 15: "18:25", 16: "18:25", 17: "18:25", 18: "18:25", 19: "18:25", 20: "18:25", 21: "18:25", 22: "18:25", 23: "18:25", 24: "18:25" }
     episodeCount: 24
     wochentage: [1, 2, 3, 4, 5]
     # 13.11.2026: ProSieben MAXX zeigte 17:30-20:15 Fußball (U21 Deutschland - Belgien), Folge 7 lief nicht
@@ -293,8 +327,8 @@
     - https://www.anime2you.de/news/1079563/
 
 # Pokémon Horizonte nach der Pause — Anime2You 1088255 (20.12.2026): „Am 2. Januar 2027 geht es mit den Folgen 4 und 5 weiter.“ Folge 4 der 4. Staffel
-# (140) lief schon am 19.12., neu ist Folge 5 (141). Sender wie an den Samstagen davor (RTL+-Programm, `data/tv-programm.json`). Keine Uhrzeit: der
-# Artikel nennt keine. Eine einzelne Folge: Die späteren Sichtungen beider Sender laufen weiter (`tv-termine.ts`, `nurEinTag`).
+# (140) lief schon am 19.12., neu ist Folge 5 (141). Sender wie an den Samstagen davor (RTL+-Programm, `data/tv-programm.json`). Uhrzeiten aus dem
+# TV-Guide KW 53 (1089860): Super RTL 12:50, TOGGO plus 13:50, „Folge 5 Neu“. Eine einzelne Folge: Die späteren Sichtungen beider Sender laufen weiter (`tv-termine.ts`, `nurEinTag`).
 - slug: pokemon-horizonte-super-rtl-2027-01-02
   anilistId: 158871
   search: "Pokémon Horizonte"
@@ -302,10 +336,11 @@
   platform: tv
   sender: Super RTL
   releaseType: weekly
-  schedule: { firstEpisodeDate: "2027-01-02", firstEpisodeNumber: 141, episodeCount: 1, episodeCountNurGesichtet: true }
+  schedule: { firstEpisodeDate: "2027-01-02", time: "12:50", firstEpisodeNumber: 141, episodeCount: 1, episodeCountNurGesichtet: true }
   hinweis: "Nach der Pause: Folge 5 der 4. Staffel, davor noch einmal Folge 4."
   sources:
     - https://www.anime2you.de/news/1088255/
+    - https://www.anime2you.de/news/1089860/
 - slug: pokemon-horizonte-toggo-plus-2027-01-02
   anilistId: 158871
   search: "Pokémon Horizonte"
@@ -313,10 +348,24 @@
   platform: tv
   sender: TOGGO plus
   releaseType: weekly
-  schedule: { firstEpisodeDate: "2027-01-02", firstEpisodeNumber: 141, episodeCount: 1, episodeCountNurGesichtet: true }
+  schedule: { firstEpisodeDate: "2027-01-02", time: "13:50", firstEpisodeNumber: 141, episodeCount: 1, episodeCountNurGesichtet: true }
   hinweis: "Nach der Pause: Folge 5 der 4. Staffel, davor noch einmal Folge 4."
   sources:
     - https://www.anime2you.de/news/1088255/
+    - https://www.anime2you.de/news/1089860/
+
+# Beyblade X, Folge 131 — TV-Guide KW 53 (Anime2You 1089860, 27.12.2026): „TOGGO plus · Folge 131 · Samstag um 20:45 Uhr“, „Neu“. Deutsch: RTL+ führt die Folge
+# seit 25.12.2026 mit deutschem Titel („Wenn die Zukunft auf dem Spiel steht“, data/rtlplus-folgen.json). Eine einzelne Folge, wie bei Pokémon Horizonte.
+- slug: beyblade-x-toggo-plus-2027-01-02
+  anilistId: 165159
+  search: "Beyblade X"
+  titleDe: "Beyblade X"
+  platform: tv
+  sender: TOGGO plus
+  releaseType: weekly
+  schedule: { firstEpisodeDate: "2027-01-02", time: "20:45", firstEpisodeNumber: 131, episodeCount: 1, episodeCountNurGesichtet: true }
+  sources:
+    - https://www.anime2you.de/news/1089860/
 
 # Call of the Night, Staffel 2 — Anime2You 1087061 (19.12.2026): „läuft ab dem 15. Januar 2027 jeden Freitag ab circa 22:15 Uhr“, „mit jeweils drei
 # Episoden am Stück auf Deutsch“, „zwölfteilige Fortsetzung“. Vier Freitage zu je drei Folgen; die Folgezeiten nennt der Artikel nicht (Blockbeginn).
@@ -350,7 +399,7 @@
     - https://www.anime2you.de/news/1087061/
 
 # Laufende und startende Serien auf ProSieben MAXX und ProSieben FUN (N155, 27.12.2026). tv.de ist für beide Sender gesperrt, die Übernahme aus Anime2You macht aus
-# Fernsehserien keinen Termin. Alle Artikel am 27.12.2026 gelesen; Folgennummern der Wochen 48 bis 52 aus dem TV-Guide. Doppelfolgen tragen die Zeit des Blockbeginns.
+# Fernsehserien keinen Termin. Alle Artikel am 27.12.2026 gelesen; Folgennummern der Wochen 48 bis 52 aus dem TV-Guide. Doppelfolgen tragen die Zeit des Blockbeginns, bis der Guide der Woche sie einzeln nennt.
 
 # Black Clover, Folgen 155–170 — Anime2You 1080642 (08.12.2026): „Die vierte Staffel …, die mit Episode 155 beginnt, ist ab dem 28. Dezember 2026 jeweils von Montag bis
 # Freitag um 16:50 Uhr“, „erneut mit deutscher Sprachfassung“, „16-teiligen vierten Staffel“. Pausen: 31.12. laufen um 16:05 und 18:15 Filme (1079536), am 01.01. zeigt der
@@ -492,7 +541,7 @@
     - https://www.anime2you.de/news/1088255/
 
 # Elainas Reise — TV-Premiere freitags in der „Anime Night“, je drei Folgen: 04.12. ab 22:25 (Anime2You 1080480), 11.12. ab 22:10 (TV-Guide 1081768, Folge 4–6), 18.12. ab 22:20
-# (1084925, Folge 7–9), nach der Pause am 01.01. „ab 22:05 Uhr die letzten drei Episoden“ am 08.01.2027 (1087072). Deutsch: 1080994.
+# (1084925, Folge 7–9), Uhrzeiten je Folge aus den Guides; nach der Pause am 01.01. „ab 22:05 Uhr die letzten drei Episoden“ am 08.01.2027 (1087072). Deutsch: 1080994.
 - slug: elainas-reise-prosieben-maxx
   anilistId: 112609
   search: "Wandering Witch: The Journey of Elaina"
@@ -502,7 +551,6 @@
   schedule:
     firstEpisodeDate: "2026-12-04"
     time: "22:05"
-    zeiten: { 1: "22:25", 2: "22:25", 3: "22:25", 4: "22:10", 5: "22:10", 6: "22:10", 7: "22:20", 8: "22:20", 9: "22:20" }
     episodeCount: 12
     wochentage: [5]
     skipDates: ["2026-12-25", "2027-01-01"]

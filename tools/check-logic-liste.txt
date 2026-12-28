@@ -1073,6 +1073,8 @@ pipeline/check-trailer-werk-akzente.ts
 pipeline/check-tv-guide-bau.ts
 pipeline/check-tv-guide.ts
 pipeline/check-tv-hand-belege.ts
+pipeline/check-tv-block.ts
+pipeline/check-tv-zeiten.ts
 pipeline/check-tv-jetzt.ts
 pipeline/check-tv-luecken-spanne.ts
 pipeline/check-einzeltermin.ts

@@ -258,3 +258,5 @@
 {"datei":"pipeline/check-animationsfilm-ausgabe.ts","liest":"data/animationsfilme.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-animationsfilm-ausgabe.ts","liest":"data/tmdb-titles.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-film-reihen-bau.ts","liest":"data/kennungen.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-tv-zeiten.ts","liest":"data/tv-programm.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-tv-zeiten-bestand.ts","liest":"data/tv-programm.json","grund":"Bestandsprüfung: hält das gespeicherte Fernsehprogramm gegen den gebauten Kalender, nur Warnung"}

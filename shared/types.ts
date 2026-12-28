@@ -127,13 +127,12 @@ export interface Schedule {
    * „Vom Landei zum Schwertheiligen II": Beobachtet waren nur die Tage von Folge 1 und 5,
    * Folge 10 (09.09.) stand deshalb als „geschätzt" da, obwohl eine Meldung Prime mit den
    * Folgen 1–10 auf Deutsch belegt. Ein Termin nach der frühesten Beobachtung bis zu dieser Folge, der
-   * nicht nach dem Prüftag liegt, ist erschienen (zurückgerechnete Tage davor bleiben geschätzt, 12.10.2026).
+   * nicht nach dem Prüftag liegt, ist erschienen (zurückgerechnete Tage davor bleiben geschätzt, 12.10.2026). `danachOffen`:
+   * Die Meldung ließ die Sprache offen, Deutsch ist nur bis hierher gemessen; spätere Folgen tragen „Synchro offen“ (Twisted-Wonderland, 28.12.2026).
    */
-  belegtBis?: { folge: number; am: string }
+  belegtBis?: { folge: number; am: string; danachOffen?: true }
   /**
-   * **Termine, die der Anbieter nicht eingehalten hat — je Folgennummer.**
-   *
-   * Ein geschätzter Termin verstrich bis zum 31.08.2026 spurlos: Der Kalender
+   * **Termine, die der Anbieter nicht eingehalten hat — je Folgennummer.** Ein geschätzter Termin verstrich bis zum 31.08.2026 spurlos: Der Kalender
    * behauptete „Mushoku Tensei Staffel 3, Folge 6, 30.08.", nichts erschien,
    * und am nächsten Tag stand es unverändert da. Daniel: „falsche infos auf der
    * webseite sind unbedingt zu vermeiden."

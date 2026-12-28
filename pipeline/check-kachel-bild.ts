@@ -5,17 +5,21 @@
  * 1. `kachelCover` (web/src/lib/kachel-bild.ts): AniList `medium` statt `large`, TMDB höchstens `w342` statt `w500`, `sizes` unverändert, ohne Adresse leer.
  * 2. `kachelBildPlan`: nur die ersten `KACHEL_BILD_HOCH` Kacheln mit hohem Vorrang und sofort, bis `KACHEL_BILD_FRUEH` mit Quelle, dahinter erst nach der Freigabe; ohne Index das alte Verhalten.
  * 3. `bilderFreigeben`: erst wenn alle frühen Bilder fertig sind oder die Frist (3000 ms) um ist; ohne Bilder nur die Frist.
+ *    Aus der Kopfdatei (`fruehe`) sind die frühen nacheinander dran; wer wartet, gilt nicht als fertig (`bildFertig`).
  * 4. `DbRaster` als Markup: der Plan kommt am `<img>` der Kachel an (hoher Vorrang genau bei den ersten zwei, späte ohne Quelle).
  * 5. `DbRaster` im Mini-DOM (Prüfer-Auflage 7364): Effekt und Ref laufen wirklich; Kachel 7 und folgende bekommen ihre Quelle erst, wenn die frühen Bilder fertig sind, und behalten sie bei neuer Liste.
+ * 6. `DbRaster` aus der Kopfdatei: erstes Cover, dann das zweite, dann der Rest; hängt das erste, laden nach der Frist alle.
  * Aufruf: `npx tsx pipeline/check-kachel-bild.ts`; Tor: `tools/check-logic-liste.txt`.
  */
 import { act, createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Release, Title } from '../shared/types.ts'
+import { festeUhr } from '../tools/feste-uhr.ts'
 import { attrappeUhr, ignoriereCss, installiereMiniDom, MiniKnoten } from '../tools/mini-dom.ts'
 
 ignoriereCss()
 const { beobachteFruehBilder, bilderFreigeben, fruehBilder, kachelBildPlan, kachelCover, KACHEL_BILD_FRIST_MS, KACHEL_BILD_PRUEFUNG_MS, KACHEL_BILD_WAHL, KACHEL_SIZES } = await import('../web/src/lib/kachel-bild.ts')
+const { bildFertig, KACHEL_BILD_WARTET } = await import('../web/src/lib/bild-fertig.ts')
 const { DbRaster } = await import('../web/src/components/db-bedienung.tsx')
 
 let verletzt = 0
@@ -54,7 +58,13 @@ pruefe(
   }),
 )
 pruefe('genau zwei Kacheln mit hohem Vorrang unter 50', Array.from({ length: 50 }, (_, i) => kachelBildPlan(i, true)).filter((p) => p.fetchPriority === 'high').length === 2)
-pruefe('ohne Index (andere Aufrufer): lazy, mit Quelle, kein Vorrang', JSON.stringify(kachelBildPlan(undefined, false)) === JSON.stringify({ loading: 'lazy', mitQuelle: true }))
+pruefe('ohne Index (andere Aufrufer): lazy, mit Quelle, kein Vorrang', JSON.stringify(kachelBildPlan(undefined, false)) === JSON.stringify({ loading: 'lazy', mitQuelle: true, wartet: false }))
+{
+  const quellen = (fruehe: number, frei = false) => [0, 1, 2, 5, 6].map((i) => { const p = kachelBildPlan(i, frei, fruehe); return p.wartet ? 'wartet' : p.mitQuelle ? 'lädt' : 'später' }).join()
+  pruefe('aus der Kopfdatei: erst das erste, dann zwei, dann alle frühen', [quellen(1), quellen(2), quellen(6)].join(' | ') === 'lädt,wartet,wartet,wartet,später | lädt,lädt,wartet,wartet,später | lädt,lädt,lädt,lädt,später', [quellen(1), quellen(2), quellen(6)])
+  pruefe('nach der Freigabe wartet keins mehr', quellen(1, true) === 'lädt,lädt,lädt,lädt,lädt', quellen(1, true))
+  pruefe('der Vorrang der zweiten Kachel bleibt', kachelBildPlan(1, false, 1).fetchPriority === 'high' && kachelBildPlan(1, false, 1).loading === 'eager' && kachelBildPlan(2, false, 1).fetchPriority === undefined)
+}
 
 console.log('\nbilderFreigeben: erst nach den ersten Bildern, spätestens nach der Frist:')
 pruefe('Frist ist 3000 ms', KACHEL_BILD_FRIST_MS === 3000, KACHEL_BILD_FRIST_MS)
@@ -63,6 +73,12 @@ pruefe('eines noch offen, Frist nicht um: nicht frei', !bilderFreigeben([{ compl
 pruefe('eines noch offen, Frist genau um: frei', bilderFreigeben([{ complete: true }, { complete: false }], 3000))
 pruefe('noch keine Bilder, Frist nicht um: nicht frei', !bilderFreigeben([], 2999))
 pruefe('noch keine Bilder, Frist um: frei', bilderFreigeben([], 3000))
+{
+  /* Der Browser meldet ein `<img>` ohne Quelle als `complete`. */
+  const bild = (complete: boolean, kachelBild: string) => ({ complete, dataset: { kachelBild } })
+  pruefe('fertig ist geladen und nicht wartend', bildFertig(bild(true, '')) && bildFertig({ complete: true }) && !bildFertig(bild(true, KACHEL_BILD_WARTET)) && !bildFertig(bild(false, '')))
+  pruefe('ein wartendes Cover hält die späten auf', !bilderFreigeben([bild(true, ''), bild(true, KACHEL_BILD_WARTET)], 100) && bilderFreigeben([bild(true, ''), bild(true, '')], 100))
+}
 
 console.log('\nfruehBilder: die ersten sechs Cover im Raster, gefunden über das Merkmal der Kachel:')
 {
@@ -190,6 +206,71 @@ console.log('\nDbRaster im Mini-DOM: Freigabe erreicht die späten Kacheln (Effe
     pruefe('zweiter Aufbau: Takt gestellt, Quelle wieder nur für die ersten sechs', takte.size === 1 && quellen().filter(Boolean).length === 6, [takte.size, quellen()])
     await act(async () => wurzel2.unmount())
     pruefe('Verlassen der Seite hält den Takt an', takte.size === 0, takte.size)
+  } finally {
+    Object.assign(g, echt)
+    dom.entferne()
+  }
+}
+
+console.log('\nDbRaster aus der Kopfdatei: ein Cover nach dem anderen')
+{
+  const proto = MiniKnoten.prototype as unknown as { querySelectorAll?: (wahl: string) => MiniKnoten[] }
+  proto.querySelectorAll = function (this: MiniKnoten, wahl: string) {
+    return this.finde((k) => `${k.localName}[data-kachel-bild]` === wahl && k.hasAttribute('data-kachel-bild'))
+  }
+  const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
+  const g = globalThis as unknown as Record<string, unknown>
+  const echt = Object.fromEntries(['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'].map((n) => [n, g[n]]))
+  let takt: (() => void) | undefined
+  let zeichnungen: (() => void)[] = []
+  Object.assign(g, { setInterval: (f: () => void) => ((takt = f), 1), clearInterval: () => (takt = undefined), requestAnimationFrame: (f: () => void) => zeichnungen.push(f), cancelAnimationFrame() {} })
+  const { createRoot } = await import('react-dom/client')
+  const cover = () => (dom.wurzel as unknown as MiniKnoten).finde((k) => k.localName === 'img' && k.hasAttribute('data-kachel-bild'))
+  const stand = () => cover().map((k) => (k.hasAttribute('src') ? 'x' : k.getAttribute('data-kachel-bild') === KACHEL_BILD_WARTET ? 'w' : '-')).join('')
+  /* `complete` wie im Browser: ohne Quelle wahr, mit Quelle erst nach dem Laden. */
+  const geladen = new Set<MiniKnoten>()
+  Object.defineProperty(proto, 'complete', { configurable: true, get(this: MiniKnoten) { return !this.hasAttribute('src') || geladen.has(this) } })
+  Object.defineProperty(proto, 'dataset', { configurable: true, get(this: MiniKnoten) { return { kachelBild: this.getAttribute('data-kachel-bild') ?? undefined } } })
+  /* Nur die Hörer mit `once`: Die übrigen gehören React. */
+  const hoerer = new Map<MiniKnoten, [art: string, f: () => void][]>()
+  const lade = async (i: number, art = 'load') => { const k = cover()[i]!; geladen.add(k); await act(async () => { for (const [a, f] of hoerer.get(k) ?? []) if (a === art) f() }) }
+  const binde = MiniKnoten.prototype.addEventListener
+  MiniKnoten.prototype.addEventListener = function (this: MiniKnoten, art: string, f: (e: unknown) => void, o?: boolean | { capture?: boolean; once?: boolean }) {
+    if (typeof o === 'object' && o.once) hoerer.set(this, [...(hoerer.get(this) ?? []), [art, () => f(undefined)]])
+    else binde.call(this, art, f, o)
+  }
+  const zeichne = () => act(async () => { for (let i = 0; i < 2; i++) { const jetzt = zeichnungen; zeichnungen = []; for (const f of jetzt) f() } })
+  const raster = (mehr: object) => h(DbRaster, { liste, zahlen: {}, ...rest, ausKopf: true, ...mehr })
+  const baue = async (mehr: object = {}) => { const w = createRoot(dom.wurzel as unknown as Element); await act(async () => w.render(raster(mehr))); return w }
+  try {
+    const w = await baue()
+    pruefe('zuerst lädt nur das erste, die nächsten fünf warten', stand() === 'xwwwww--', stand())
+    await act(async () => takt?.())
+    pruefe('… und die Prüfung hält sie nicht für fertig', stand() === 'xwwwww--', stand())
+    await lade(0)
+    pruefe('geladen ist noch nicht zu sehen', stand() === 'xwwwww--', stand())
+    await zeichne()
+    pruefe('ist das erste zu sehen, lädt das zweite', stand() === 'xxwwww--', stand())
+    await lade(1, 'error')
+    await zeichne()
+    pruefe('danach die übrigen frühen, auch wenn das zweite scheitert', stand() === 'xxxxxx--', stand())
+    for (const i of [2, 3, 4, 5]) geladen.add(cover()[i]!)
+    await act(async () => takt?.())
+    pruefe('sind alle da, laden die späten', stand() === 'xxxxxxxx', stand())
+    await act(async () => w.unmount())
+    const v = await baue()
+    await act(async () => v.render(raster({ ausKopf: false })))
+    pruefe('steht die ganze Liste, warten die frühen nicht mehr aufeinander', stand() === 'xxxxxx--', stand())
+    await act(async () => v.unmount())
+    festeUhr('2026-12-28T12:00:00.000Z')
+    const u = await baue()
+    festeUhr('2026-12-28T12:00:02.999Z')
+    await act(async () => takt?.())
+    pruefe('hängt das erste Cover, warten die übrigen bis zur Frist', stand() === 'xwwwww--', stand())
+    festeUhr('2026-12-28T12:00:03.000Z')
+    await act(async () => takt?.())
+    pruefe('… danach laden alle', stand() === 'xxxxxxxx', stand())
+    await act(async () => u.unmount())
   } finally {
     Object.assign(g, echt)
     dom.entferne()

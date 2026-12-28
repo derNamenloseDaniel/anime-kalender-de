@@ -434,13 +434,13 @@
     ]
   },
   {
-    "name": "web/src/components/kalender/KalenderKopf.tsx:203 Woche/Monat ohne Klasse",
+    "name": "web/src/components/kalender/KalenderKopf.tsx:192 Woche/Monat ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/kalender/KalenderKopf.tsx",
         "suche": "'ak-tz h-10",
         "ersetze": "'h-10",
-        "zeile": 203
+        "zeile": 192
       }
     ],
     "tests": [
@@ -448,13 +448,13 @@
     ]
   },
   {
-    "name": "web/src/components/db-bedienung.tsx:106 Weitere-anzeigen ohne Klasse",
+    "name": "web/src/components/db-bedienung.tsx:104 Weitere-anzeigen ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/db-bedienung.tsx",
         "suche": "ak-tz mx-auto",
         "ersetze": "mx-auto",
-        "zeile": 106
+        "zeile": 104
       }
     ],
     "tests": [
@@ -462,13 +462,13 @@
     ]
   },
   {
-    "name": "web/src/components/db-bedienung.tsx:60 Sortierwahl ohne Klasse",
+    "name": "web/src/components/db-bedienung.tsx:58 Sortierwahl ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/db-bedienung.tsx",
         "suche": "ak-tz-feld ml-auto",
         "ersetze": "ml-auto",
-        "zeile": 60
+        "zeile": 58
       }
     ],
     "tests": [
@@ -476,13 +476,13 @@
     ]
   },
   {
-    "name": "web/src/components/db-karte-teile.tsx:229 Kartenspalte ohne Klasse",
+    "name": "web/src/components/db-karte-teile.tsx:213 Kartenspalte ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/db-karte-teile.tsx",
         "suche": "ak-tz-spalte absolute",
         "ersetze": "absolute",
-        "zeile": 229
+        "zeile": 213
       }
     ],
     "tests": [

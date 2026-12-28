@@ -1,7 +1,7 @@
 /**
  * Start-Budget (19.11.2026): Die Texte der nachgeladenen Ansichten liegen in `web/src/lib/i18n-spaet.ts`. Jede Datei, die die App per
  * `import('…')` nachlädt, muss sie importieren (sonst zeigt die Ansicht rohe Schlüssel), und kein Schlüssel steht in beiden Tafeln.
- * „News“ und „Entdecken“ laden seit 27.12.2026 nur ihre eigene Tafel (`i18n-spaet-<name>.ts`): Dann muss sie jeden späten Schlüssel tragen, den eine Datei ihres
+ * „News“, „Entdecken“ und (seit 28.12.2026) die Datenbank laden nur ihre eigene Tafel (`i18n-spaet-<name>.ts`): Dann muss sie jeden späten Schlüssel tragen, den eine Datei ihres
  * Pakets nennt, und niemand im Paket holt die ganze Tafel.
  * Der Kalender ist ausgenommen: Er nennt nur frühe Texte (`check-kalender-paket.ts`), die Tafel wäre schwerer als er selbst.
  * Seit 25.12.2026 (N58) kommen auch die deutschen Schlagwort-Namen (3 KB gzip) erst mit ihnen.
@@ -79,7 +79,7 @@ pruefe('kein Schlüssel steht in zwei späten Tafeln', spaet.size === [...jeTafe
   /* Sie zeigt den Text nur im Filterfeld, das die ganze Tafel mitbringt. Käme eine Datei dazu, die auch neben „News“ steht, fehlte ihr Text dort. */
   pruefe('im Start-Bündel nennt nur die Zahl der Filterpille späte Texte', imStart.join() === 'ui.tsx', imStart)
   const schlank = wurzeln.filter((p) => tafelVon(p) && tafelVon(p) !== 'i18n-spaet.ts')
-  pruefe('News, Entdecken und was beide nachladen, holen nur ihre eigene Tafel', schlank.map((p) => `${p.split(/[\\/]/).pop()} ${tafelVon(p)}`).join() === 'NewsView.tsx i18n-spaet-news.ts,EmpfehlungView.tsx i18n-spaet-entdecken.ts,Schritte.tsx i18n-spaet-entdecken.ts,news-spaet.tsx i18n-spaet-news.ts', schlank.map((p) => tafelVon(p)))
+  pruefe('Datenbank, News, Entdecken und was beide nachladen, holen nur ihre eigene Tafel', schlank.map((p) => `${p.split(/[\\/]/).pop()} ${tafelVon(p)}`).join() === 'DatenbankBereich.tsx i18n-spaet-datenbank.ts,NewsView.tsx i18n-spaet-news.ts,EmpfehlungView.tsx i18n-spaet-entdecken.ts,Schritte.tsx i18n-spaet-entdecken.ts,news-spaet.tsx i18n-spaet-news.ts', schlank.map((p) => tafelVon(p)))
   for (const w of schlank) {
     const name = w.split(/[\\/]/).pop()
     const paket = [...paketDateien(w, lies, start)]

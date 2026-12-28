@@ -9,7 +9,7 @@
  */
 import { ankerFehler, istMutationsliste, ohneTestsEintrag } from './mutationsanker.mjs'
 import { VERRUTSCHT_PFAD, verrutschtJeListe, zeilenRatscheRot } from './mutationsanker-zeilen.mjs'
-import { normalisiereListe, parseListeText } from './mutationslaeufer.mjs'
+import { parseListeText } from './mutationslaeufer.mjs'
 import { REGEL_GRENZE_PFAD, regelAbweichungenJeListe } from './mutantenname-regelzeile.mjs'
 import { GRENZE_PFAD, abweichungenJeListe, namenRatscheRot } from './mutantenname-zeile.mjs'
 import { prPfadeSeit } from './pr-nachrechnen-zug.mjs'
@@ -35,14 +35,8 @@ const RATSCHEN = [
 /** Überschneidung, für die der Beleg überhaupt in Frage kommt: mindestens eine Datei, nur Mutantenlisten. */
 export const nurListen = (ueber) => Array.isArray(ueber) && ueber.length > 0 && ueber.every(istMutationsliste)
 
-/** Quelldateien der Anker einer Liste; keine bei kaputten und Paar-Listen (die beurteilt `ankerFehler`). */
-function quellenVon(text) {
-  try {
-    return normalisiereListe(parseListeText(text)).flatMap((m) => m.aenderungen.map((a) => a.datei))
-  } catch {
-    return []
-  }
-}
+/** Quelldateien der Anker, aus dem Text gelesen: Eine kaputte Liste soll hier nicht werfen, die beurteilt `ankerFehler`. */
+const quellenVon = (text) => [...text.matchAll(/"datei"\s*:\s*("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1]))
 
 function jeName(text) {
   const zahl = new Map()

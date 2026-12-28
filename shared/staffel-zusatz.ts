@@ -9,3 +9,6 @@ export function staffelZusatz(name: string): { kopf: string; zusatz: string } {
   const m = ZUSATZ.exec(name)
   return m ? { kopf: name.slice(0, m.index).trimEnd(), zusatz: m[1]! } : { kopf: name, zusatz: '' }
 }
+
+/** Was zwischen einem Namen und seinem Zusatz steht: „Kamisama Kiss: Staffel 2“, aber „Frieren: Nach dem Ende der Reise - Staffel 3“. */
+export const zusatzTrenner = (name: string): string => (name.includes(':') ? ' - ' : ': ')

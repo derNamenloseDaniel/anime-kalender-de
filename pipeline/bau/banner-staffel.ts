@@ -1,4 +1,4 @@
-import { anzeigeName, zaehlgruppeVon } from '../../shared/titles.ts'
+import { grundName, zaehlgruppeVon } from '../../shared/titles.ts'
 import { zaehleHauptstaffeln } from '../../shared/staffel-zaehlung.ts'
 import type { Title } from '../../shared/types.ts'
 import { ladeStaffelGrenzen, staffelEnden } from '../lib/pokemon-staffeln.ts'
@@ -35,7 +35,7 @@ export function hauptstaffelNummern(titles: Iterable<Title>, daten: StaffelDaten
     const { teile, staende } = zaehleHauptstaffeln(
       reihe.map((t) => ({
         id: t.id,
-        name: anzeigeName(t),
+        name: grundName(t),
         format: t.format,
         episodes: t.episodes,
         jpYear: t.jpYear,

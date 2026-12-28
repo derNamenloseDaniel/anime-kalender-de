@@ -41,7 +41,7 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
 try {
   const { ladeBelegsignale } = await import('./lib/belegstaerke.ts')
   console.log('\nBelegstärke: Filter der Handbelege gegen die Kulisse')
-  const handbelegt = ladeBelegsignale([]).handbelegt
+  const handbelegt = ladeBelegsignale([], '2026-12-28').handbelegt
   const gefunden = [...handbelegt]
   pruefe('Handbeleg mit dub:true zählt', handbelegt.has(JA), gefunden)
   pruefe('dub:true mit nichtImBestand zählt nicht', !handbelegt.has(JA_NICHT_IM_BESTAND), gefunden)

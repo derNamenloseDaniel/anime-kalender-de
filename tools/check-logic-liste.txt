@@ -186,6 +186,7 @@ pipeline/check-belege-entfernt.ts
 pipeline/check-gesperrte-belege-streichen.ts
 pipeline/check-belege-je-adresse.ts
 pipeline/check-belege-riegel-schreiben.ts
+pipeline/check-belegstaerke-disc.ts
 pipeline/check-belegstaerke-forum.ts
 pipeline/check-belegstaerke-handbelegt.ts
 pipeline/check-belegstaerke-justwatch.ts
@@ -203,6 +204,7 @@ pipeline/check-animationsfilm-anzeige.ts
 pipeline/check-animationsfilm-ausgabe.ts
 pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
+pipeline/check-quellen-westlich.ts
 pipeline/check-cartoon-aufnahme-bau.ts
 pipeline/check-cartoon-aufnahme.ts
 pipeline/check-cartoon-belege-bau.ts
@@ -1421,5 +1423,6 @@ pipeline/check-lesung-bis-zum-termin.ts
 pipeline/check-termin-nur-katalog.ts
 pipeline/check-pruef-filme.ts
 pipeline/check-pruefliste-filme-lauf.ts
+tools/dringend-zuerst.test.ts
 tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts

@@ -9,20 +9,20 @@
  * (JSON:API, Apache-2.0-Dokumentation, „reasonable rate limit"); wir fragen höflich (300 ms Abstand), holen jeden Titel einmal und nennen Kitsu im Impressum.
  *
  * Warteschlange: Titel mit mindestens zwei Folgen, deren `public/data/folgen/<id>.json` fehlt oder eine Folge ohne Titel hat (oder keine Minuten), mit MAL-Kennung,
- * höchstens 200 Folgen, noch nicht in `data/kitsu-folgen.json`. Aufruf: `npx tsx pipeline/fetch-kitsu-folgen.ts [--limit N] [--alle]`
+ * höchstens 200 Folgen, noch nicht in `data/kitsu-folgen.json`; laufende und eben beendete wieder nach 14 Tagen. Aufruf: `npx tsx pipeline/fetch-kitsu-folgen.ts [--limit N] [--alle]`
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fetchJson, log, readJson, ROOT, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
+import { todayIso } from '../shared/time.ts'
+import { kitsuKandidaten, type KitsuEintrag as Eintrag } from './lib/kitsu-folgen-auswahl.ts'
 import type { Title } from '../shared/types.ts'
 
 const BASIS = 'https://kitsu.io/api/edge'
 const KOPF = { accept: 'application/vnd.api+json', 'user-agent': 'anime-kalender-de/1.0 (nichtkommerziell; kontakt@anime-kalender.de)' }
 const LIMIT = Number(process.argv[process.argv.indexOf('--limit') + 1]) || Infinity
 const ALLE = process.argv.includes('--alle')
-
-type Eintrag = { k: number | null; f: [number, string, number][] }
 
 /** Hat die Folgenliste Lücken (Titel oder Minuten)? Ohne Datei gilt sie als Lücke. */
 function hatLuecke(id: number): boolean {
@@ -51,11 +51,10 @@ async function main(): Promise<void> {
   const titel = readJson<Title[] | { titles?: Title[] }>('public/data/titles.json', [])
   const liste = Array.isArray(titel) ? titel : (titel.titles ?? [])
   const bestand = readJson<Record<string, Eintrag>>('data/kitsu-folgen.json', {})
-  const kandidaten = liste.filter(
-    (t) => (t.episodes ?? 0) >= 2 && (t.episodes ?? 0) <= 200 && t.malId && hatLuecke(t.id) && (ALLE || !(String(t.id) in bestand)),
-  )
+  const kandidaten = kitsuKandidaten(liste, bestand, hatLuecke, ALLE, todayIso())
+  const erneut = new Set(kandidaten.filter((t) => String(t.id) in bestand).map((t) => t.id))
   const offen = kandidaten.slice(0, LIMIT)
-  log(`Kitsu-Folgen: ${offen.length} Titel abzufragen (${Object.keys(bestand).length} schon bekannt)`)
+  log(`Kitsu-Folgen: ${offen.length} Titel abzufragen (davon ${offen.filter((t) => erneut.has(t.id)).length} erneut; ${Object.keys(bestand).length} schon bekannt)`)
   let gefunden = 0
   let fehler = 0
   for (const t of offen) {
@@ -66,12 +65,10 @@ async function main(): Promise<void> {
       )
       const kitsuId = Number(mapping.included?.[0]?.id)
       await sleep(300)
-      if (!kitsuId) {
-        bestand[String(t.id)] = { k: null, f: [] }
-        continue
-      }
-      const folgen = await folgenVon(kitsuId)
-      bestand[String(t.id)] = { k: kitsuId, f: folgen }
+      const folgen = kitsuId ? await folgenVon(kitsuId) : []
+      /* Eine leere Antwort nimmt einem Titel nichts, was Kitsu schon geliefert hat. */
+      const vorher = bestand[String(t.id)]
+      bestand[String(t.id)] = !folgen.length && vorher?.f.length ? { ...vorher, am: todayIso() } : { k: kitsuId || null, f: folgen, am: todayIso() }
       if (folgen.length) gefunden++
     } catch (e) {
       fehler++
@@ -83,7 +80,9 @@ async function main(): Promise<void> {
   writeJson('data/kitsu-folgen.json', bestand)
   log(`${gefunden} von ${offen.length} Titeln mit Kitsu-Folgen, ${fehler} Fehler`)
   /* Leer ist nur dann fertig, wenn die Titelliste geladen war und Titel mit MAL-Kennung führt; sonst ist es ein Ausfall. */
-  recordSource('kitsu-folgen', gefunden, undefined, undefined, liste.some((t) => t.malId) && kandidaten.length === 0)
+  /* Eine Wiederholung ohne neuen Fund und ohne Fehler ist kein Ausfall. */
+  const nurErneut = kandidaten.every((t) => erneut.has(t.id)) && fehler === 0
+  recordSource('kitsu-folgen', gefunden, undefined, undefined, liste.some((t) => t.malId) && nurErneut)
 }
 
 await main()

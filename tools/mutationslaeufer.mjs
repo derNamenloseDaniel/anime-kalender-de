@@ -17,7 +17,8 @@
  *     // ohne tests und ohne --test fährt er die tests aller Mutanten der Liste
  * suche darf mehrzeilig sein (\n); kommt sie mehrfach vor, wählt zeile (Vorkommen auf dieser Zeile) aus, und nr
  * (n-tes Vorkommen auf dieser Zeile, ab 1) nur, wenn suche dort mehrfach steht; nr ohne zeile und mehrere Fundstellen
- * gilt als mehrdeutig (Q9d: die globale Zählung rutscht still auf die falsche Stelle). Eindeutige suche gilt auch auf anderer zeile, der Läufer meldet dann „Hinweis <datei>: zeile verrutscht: Liste sagt N, Anker steht auf M“ (Q9s, nur Hinweis). suche "@ENDE" hängt ersetze an.
+ * gilt als mehrdeutig (Q9d: die globale Zählung rutscht still auf die falsche Stelle). zeilentext (28.12.2026) wählt statt zeile und übersteht Verschiebungen:
+ * die getrimmte Zeile der Fundstelle, ist sie nicht einmalig, samt den Zeilen davor (\n); passt er nirgends oder auf mehrere Zeilen, ist das ein Fehler, nie ein Nachbartreffer. Eindeutige suche gilt auch auf anderer zeile, der Läufer meldet dann „Hinweis <datei>: zeile verrutscht: Liste sagt N, Anker steht auf M“ (Q9s, nur Hinweis). suche "@ENDE" hängt ersetze an.
  * Mehrere Änderungen einer Datei beziehen sich alle auf das Original (kein Verschieben der Anker).
  * Sicherung: atomare Kopie `<datei>.mutlauf-orig` plus Marke `.mutlauf-marke` (PID, Mutanten-Hash); Rückspiel bei Signal und Ende, nach SIGKILL beim nächsten Start nur, wenn kein Schreiber lebt und die Datei nachweislich der Mutant ist, sonst Exit 2.
  * Vor dem Testlauf druckt der Läufer je Mutant `@@ Datei:Zeile` mit `-`/`+`-Zeilen; ändert die Änderung den Text nicht
@@ -81,6 +82,43 @@ export function trefferZeilen(text, a) {
   return [...new Set(alleVorkommen(text, passeZeilenende(text, a.suche)).map((i) => zeileVon(text, i)))]
 }
 
+// Höchstens so viele Zeilen trägt ein `zeilentext`: bei längeren bräche jede Änderung im Umfeld den Anker.
+export const ZEILENTEXT_MAX = 9
+const zeilenBis = (alle, zeile, anzahl) => alle.slice(Math.max(0, zeile - anzahl), zeile).map((z) => z.trim()).join("\n")
+
+// Der kürzeste `zeilentext`, der den Anker auf `zeile` von seinen anderen Fundstellen trennt; null, wenn er keinen braucht (eine Fundzeile) oder keiner reicht.
+export function zeilentextFuer(text, a, zeile) {
+  const treffer = trefferZeilen(text, a)
+  if (treffer.length < 2) return null
+  const alle = text.split("\n")
+  for (let n = 1; n <= ZEILENTEXT_MAX; n++) {
+    const kandidat = zeilenBis(alle, zeile, n)
+    if (treffer.filter((z) => zeilenBis(alle, z, n) === kandidat).length === 1) return kandidat
+  }
+  return null
+}
+
+// Fundstellen, die `zeilentext` bzw. (nur bei mehreren Fundzeilen) `zeile` übrig lassen: { treffer } oder { fehler }.
+function waehleZeile(text, a, treffer) {
+  const zeilen = treffer.map((i) => zeileVon(text, i))
+  const auf = (passt) => treffer.filter((_, i) => passt(zeilen[i]))
+  const mehrere = zeilen.some((z) => z !== zeilen[0])
+  if (a.zeilentext !== undefined) {
+    const alle = text.split("\n")
+    const passend = new Set(zeilen.filter((z) => zeilenBis(alle, z, a.zeilentext.split("\n").length) === a.zeilentext))
+    if (passend.size === 0) return { fehler: "nicht gefunden: zeilentext passt auf keine Fundstelle" }
+    if (passend.size > 1) return { fehler: `mehrdeutig (zeilentext passt auf Zeile ${[...passend].join(", ")})` }
+    return { treffer: auf((z) => passend.has(z)) }
+  }
+  // Q9d: nr allein zählt global und rutscht still auf die falsche Stelle, sobald davor ein Vorkommen dazukommt oder wegfällt.
+  // Mehrere Fundstellen verlangen deshalb zeile; nr zählt dann nur innerhalb der Zeile.
+  if (a.zeile === undefined && treffer.length > 1) return { fehler: `mehrdeutig (${treffer.length}-mal${a.nr === undefined ? "" : ", nr gilt nur mit zeile"})` }
+  // zeile ist nur Hinweis, solange der Suchtext auf einer einzigen Zeile steht.
+  if (!mehrere) return { treffer }
+  const gewaehlt = auf((z) => z === a.zeile)
+  return gewaehlt.length > 0 ? { treffer: gewaehlt } : { fehler: `nicht gefunden auf Zeile ${a.zeile}` }
+}
+
 // Ein Anker im Originaltext: { index, laenge, ersetze } oder { fehler }.
 export function findeStelle(text, a) {
   const crlf = text.includes("\r\n")
@@ -91,16 +129,10 @@ export function findeStelle(text, a) {
     return { index: text.length, laenge: 0, ersetze: (text.endsWith("\n") ? "" : nl) + ersetze + nl }
   }
   const suche = passe(a.suche)
-  let treffer = alleVorkommen(text, suche)
-  if (treffer.length === 0) return { fehler: "nicht gefunden" }
-  // zeile ist nur Hinweis: ein eindeutiger Anker gilt, auch wenn die Zeile nach Verschiebungen nicht mehr stimmt.
-  if (a.zeile !== undefined && treffer.length > 1) {
-    treffer = treffer.filter((i) => zeileVon(text, i) === a.zeile)
-    if (treffer.length === 0) return { fehler: `nicht gefunden auf Zeile ${a.zeile}` }
-  }
-  // Q9d: nr allein zählt global und rutscht still auf die falsche Stelle, sobald davor ein Vorkommen dazukommt oder wegfällt.
-  // Mehrere Fundstellen verlangen deshalb zeile; nr zählt dann nur innerhalb der Zeile.
-  if (a.zeile === undefined && treffer.length > 1) return { fehler: `mehrdeutig (${treffer.length}-mal${a.nr === undefined ? "" : ", nr gilt nur mit zeile"})` }
+  const vorkommen = alleVorkommen(text, suche)
+  if (vorkommen.length === 0) return { fehler: "nicht gefunden" }
+  const { treffer, fehler } = waehleZeile(text, a, vorkommen)
+  if (fehler) return { fehler }
   if (a.nr === undefined && treffer.length > 1) return { fehler: `mehrdeutig (${treffer.length}-mal)` }
   const index = treffer[(a.nr ?? 1) - 1]
   if (index === undefined) return { fehler: `Vorkommen ${a.nr} fehlt (nur ${treffer.length})` }
@@ -115,10 +147,11 @@ export const parseListeText = (text) => JSON.parse(text.replace(/^﻿/, ""))
 export function normalisiereListe(liste) {
   if (!Array.isArray(liste)) throw new Error("Mutantenliste muss ein JSON-Array sein")
   return liste.map((m, i) => {
-    const aenderungen = m.aenderungen ?? [{ datei: m.datei, suche: m.suche, ersetze: m.ersetze, nr: m.nr, zeile: m.zeile }]
+    const aenderungen = m.aenderungen ?? [{ datei: m.datei, suche: m.suche, ersetze: m.ersetze, nr: m.nr, zeile: m.zeile, zeilentext: m.zeilentext }]
     for (const a of aenderungen) {
       const ok = typeof a.datei === "string" && typeof a.suche === "string" && a.suche !== "" && typeof a.ersetze === "string"
       if (!ok) throw new Error(`Mutant ${i + 1}: datei/suche/ersetze fehlen oder sind leer: ${JSON.stringify(a)}`)
+      if (a.zeilentext !== undefined && typeof a.zeilentext !== "string") throw new Error(`Mutant ${i + 1}: "zeilentext" muss ein Text sein: ${JSON.stringify(a.zeilentext)}`)
     }
     if (m.tests !== undefined && !Array.isArray(m.tests)) throw new Error(`Mutant ${i + 1}: "tests" muss eine Liste von Befehlen sein, kein ${typeof m.tests}: ${JSON.stringify(m.tests)}`)
     // N-608: gleichwertig = Begründung (≥ 15 Zeichen), warum der Mutant das Verhalten nicht ändert; sein Überleben ist dann kein Fehler.

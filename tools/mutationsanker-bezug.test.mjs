@@ -81,7 +81,7 @@ try {
   pruefe('Nachfolger nicht eindeutig (zwei Zeilen im Ersatzblock): Anker bleibt, Meldung mit Kandidaten, Exit 1', eh.status === 1 && gleich(h.zeilen(), [4]) && /mehrdeutig: tools\/mutationen\/l\.json#m0 Kandidaten Zeile 4, 5 .*passt nur noch zufällig/.test(eh.stderr), zeige(h, eh))
   const weg = verschoben(['a(1)', 'b()', 'eins(x, 1)', 'c()', 'd()'], ['a(1)', 'kopf()', 'b()', 'c()', 'd(1)'], ['1', 3])
   const ew = weg.ankern()
-  pruefe('Zeile von damals gelöscht, alte Nummer passt nicht mehr: es gilt die übliche Regel (mehrdeutig, Exit 1)', ew.status === 1 && gleich(weg.zeilen(), [3]) && ew.stderr.includes('mehrdeutig:'), zeige(weg, ew))
+  pruefe('Zeile von damals gelöscht, alte Nummer passt nicht mehr: Meldung, Exit 1', ew.status === 1 && gleich(weg.zeilen(), [3]) && ew.stderr.includes('mehrdeutig:'), zeige(weg, ew))
   const fort = verschoben(['a()', 'b()', 'eins(x, 1)', 'c(1)', 'd()', 'e(1)'], ['a()', 'b()', 'c(1)', 'd()', 'e(1)'], ['1', 3])
   const ef = fort.ankern()
   pruefe('Zeile von damals gelöscht, Suchtext zufällig noch auf der alten Nummer: Meldung statt stillem Stehenlassen', ef.status === 1 && gleich(fort.zeilen(), [3]) && ef.stderr.includes('passt nur noch zufällig'), zeige(fort, ef))
@@ -155,10 +155,10 @@ try {
   const ea = alt.ankern()
   pruefe('Quelle von damals trug den Suchtext nicht auf `zeile`: ohne Bezugsstand, Anker bleibt', ea.status === 0 && gleich(alt.zeilen(), [1]) && ea.stdout.includes('ohne Bezugsstand'), zeige(alt, ea))
 
-  // Zeile gelöscht, alte Nummer passt nicht mehr, die übliche Regel findet genau einen Treffer in der Nähe.
+  // Zeile gelöscht, alte Nummer passt nicht mehr, in der Nähe steht genau ein anderer Treffer.
   const nah = verschoben(['a()', 'eins(x, 1)', 'b()'], ['a()', 'b()', 'c(1)', ...Array.from({ length: 40 }, () => 'f()'), 'd(1)'], ['1', 2])
   const en = nah.ankern()
-  pruefe('Zeile von damals gelöscht, ein Treffer in der Nähe: die übliche Regel verankert (3), keine Meldung', en.status === 0 && gleich(nah.zeilen(), [3]), zeige(nah, en))
+  pruefe('Zeile von damals gelöscht, ein Treffer in der Nähe: er ist eine andere Stelle, der Anker bleibt und wird gemeldet', en.status === 1 && gleich(nah.zeilen(), [2]) && en.stderr.includes('keine Nachfolgezeile') && !en.stderr.includes('zufällig'), zeige(nah, en))
 
   // Echter Fall 3 (shared/logic.ts nach dem Zug-Merge): die Bedingung wurde umgeschrieben, die Zeile darunter trägt den Suchtext auch.
   const BEDINGUNG = "  else if (release.releaseType === 'movie' && !release.erstausgabe && !KEIN_STREAMING_FILM.has(release.platform)) for (const e of termine) e.imAngebot = true"

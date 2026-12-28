@@ -85,6 +85,7 @@ export function newsSatz(m: NewsMeldung, am?: string): string {
       if (m.omu === 'synchro-offen-reihe') return t('news.omuOffenReihe', { datum, anbieter }) + lautQuelle(m, am)
       if (m.omu) return t('news.omuAngekuendigt', { anbieter }) + lautQuelle(m, am)
       if (m.platform === 'tv' && m.datum) return t(m.premiere ? 'news.angekuendigtTvPremiere' : 'news.angekuendigtTv', { sender: m.anbieter ? ` bei ${m.anbieter}` : '', tag: weekdayName(m.datum), datum }) + lautQuelle(m, am)
+      if (m.von) return t(m.bis && m.bis !== m.von ? 'news.angekFolgen' : 'news.angekFolge', { von: m.von, bis: m.bis ?? '', datum, anbieter }) + lautQuelle(m, am)
       if (m.schonKaufbar) return t('news.angekAbo', { datum, anbieter }) + lautQuelle(m, am)
       if (m.jahre && anbieter) return t(m.discSeitText ? 'news.angekNachJahrenStream' : 'news.angekNachJahren', { jahre: m.jahre, datum, anbieter, disc: m.discSeitText ?? '' }) + lautQuelle(m, am)
       return t('news.angekuendigt', { datum, anbieter }) + lautQuelle(m, am)
@@ -137,6 +138,7 @@ export function newsKurz(m: NewsMeldung): string {
       if (m.omu && !m.datum) return t('news.kurz.synchroOhneTag', { was: synchroOhneTagWas(m) })
       if (m.omu === 'synchro-erwartet') return t('news.kurz.omuErwartet', { datum, anbieter })
       if (m.omu === 'synchro-offen-reihe') return t('news.kurz.omuOffenReihe', { datum, anbieter })
+      if (m.von && m.platform !== 'tv') return t(m.bis && m.bis !== m.von ? 'news.kurz.angekFolgen' : 'news.kurz.angekFolge', { von: m.von, bis: m.bis ?? '', datum, anbieter })
       return t('news.kurz.angekuendigt', { datum, anbieter: (m.platform === 'tv' && m.anbieter) || anbieter })
     case 'rhythmus':
       return t('news.kurz.angekRhythmus', { zahl: folgenProWoche(m.proWoche ?? [0, 0]), datum, anbieter })

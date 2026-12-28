@@ -746,6 +746,8 @@ pipeline/check-preisaktion-fehler.ts
 pipeline/check-preisaktion.ts
 pipeline/check-news-rhythmus.ts
 pipeline/check-news-rueckzug.ts
+pipeline/check-news-saetze-bau.ts
+pipeline/check-news-saetze-stimmen.ts
 pipeline/check-news-staffel-zuordnung.ts
 pipeline/check-norm-schluessel.ts
 pipeline/check-notiz-fassung.ts

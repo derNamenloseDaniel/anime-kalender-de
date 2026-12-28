@@ -104,6 +104,20 @@ const APRIL = { jetzt: '307:angekuendigt', zuletzt: '302:angekuendigt 303:angeku
 pruefe('01.04.: Der nächste Wechsel geht genauso, das Vorjahr ist vorbei', [reiter('2027-04-01'), reiter('2027-04-01', '2027-03-31')], [APRIL, { ...APRIL, ausblick: '2026[413:offen] 2027[306:angekuendigt]' }])
 pruefe('Japan-Tage vor dem Fenster nur, wo AniList keine Saison nennt', dateien('2027-01-01').saison.jp, { 900401: '2026-07-09', 900411: '2027-01-20' })
 
+{
+  const katalog = [
+    { id: 900321, jpStart: '2026-01-05', jpSeason: 'WINTER', jpYear: 2026 },
+    { id: 900322, jpStart: '2026-11-05', deutsch: true, deVon: '2026-12-01' },
+    { id: 900408, jpStart: '2026-10-05', angekuendigt: true },
+  ]
+  const am = (s: ReturnType<typeof saisonVon>) => zeilenDerSaison([KERN[7]!], nachTitel, s, { jp: {}, katalog }, '2027-01-02').map((z) => z.id - 900000)
+  pruefe('ein Winter eines anderen Jahres zählt nicht', am({ jahr: 2027, saison: 'WINTER' }), [])
+  pruefe('„Letzte“: belegtes Deutsch bleibt, ein Titel des Kerns steht nur einmal da', am({ jahr: 2026, saison: 'FALL' }), [408, 322])
+  const westlich = [[900331, '2026-11-03'], [900332, '2026-09-29'], [900333, '2026-10-09']] as const
+  const gruppe = ausblickGruppen(westlich.map(([id]) => titel(id, { jpYear: 2026, westlich: true, streams: dub })), releasesNachTitel(westlich.map(([id, tag]) => release(id, tag))), undefined, undefined, '2027-01-02')
+  pruefe('westliche Serien nach ihrem deutschen Start', gruppe.map((g) => [g.schluessel, g.zeilen.map((z) => z.id - 900000)]), [['2026', [332, 333, 331]]])
+}
+
 console.log('Eintrag und Zeile')
 const eintrag = (id: number) => {
   const { saison, ausblick } = dateien('2026-12-28')

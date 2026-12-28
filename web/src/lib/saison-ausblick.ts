@@ -11,7 +11,7 @@ export interface AusblickGruppe {
   zeilen: SaisonZeile[]
 }
 
-/** Die Rangfolge innerhalb einer Stufe: erst der genaue Tag, dann der Monat, dann Saison und Jahr. */
+/** Die Rangfolge innerhalb einer Stufe: erst der genaue Tag in Japan, dann der Monat, dann Saison und Jahr; ohne Japan-Start ordnet der deutsche Termin. */
 const GENAU_RANG = { tag: 0, monat: 1, saison: 2, jahr: 3 } as const
 
 /** Wie genau ein Japan-Start bekannt ist; die Gruppe sagt Saison und Jahr, die Karte nur, was darüber hinausgeht. */
@@ -19,7 +19,7 @@ function genauigkeit(jpStart: string | undefined): SaisonZeile['genau'] {
   return jpStart?.length === 10 ? 'tag' : jpStart?.length === 7 ? 'monat' : 'jahr'
 }
 
-const sortSchluessel = (z: SaisonZeile): string => `${GENAU_RANG[z.genau ?? 'jahr']}${z.jp ?? ''}`
+const sortSchluessel = (z: SaisonZeile): string => `${GENAU_RANG[z.genau ?? 'jahr']}${z.jp ?? z.de ?? '9'}`
 
 /**
  * **Der Ausblick** (Daniel, 09.10.2026): alle Serien, die nach der laufenden Saison starten, nach Saison geordnet — Japan-Start so genau, wie wir ihn kennen

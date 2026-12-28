@@ -58,7 +58,8 @@ export function baueSaisonDateien(e: SaisonEingabe) {
  * Synchro angekündigt ist. Bis 28.12.2026 zählte nur die nächste Saison: Am ersten Tag der neuen wären alle offenen Serien aus allen Reitern gefallen.
  */
 function imKatalog(t: Title, heute: SaisonTag): boolean {
-  if (!t.jpStart || !/^\d{4}-\d{2}(-\d{2})?$/.test(t.jpStart)) return false
+  if (!t.jpStart) return false
+  /* Ein bloßes Jahr hat keine Saison und passt zu keiner. */
   const saison = saisonVon(t.jpStart)
   const erlaubt = [heute, versetzt(heute, 1), ...(titelSynchroAngekuendigt(t) ? [versetzt(heute, -1)] : [])]
   return erlaubt.some((s) => gleicheSaison(saison, s))

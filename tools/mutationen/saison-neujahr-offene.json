@@ -1,8 +1,7 @@
 [
 {"name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-saison-ankuendigung.ts"]},
 {"name": "Alter Fehler: offene fallen am ersten Tag der Saison heraus", "tests": ["npx tsx pipeline/check-saison-ankuendigung.ts"], "aenderungen": [{"datei": "pipeline/bau/saison-datei.ts", "suche": "[heute, versetzt(heute, 1), ...", "ersetze": "[versetzt(heute, 1), ..."}]},
-{"name": "Nur der Monat bekannt: fällt heraus", "tests": ["npx tsx pipeline/check-saison-ankuendigung.ts"], "aenderungen": [{"datei": "pipeline/bau/saison-datei.ts", "suche": "-\\d{2}(-\\d{2})?$/.test(t.jpStart)", "ersetze": "-\\d{2}-\\d{2}$/.test(t.jpStart)"}]},
-{"name": "Nur das Jahr bekannt: gerät in die Saison-Datei", "tests": ["npx tsx tools/saison-dateien-schreiben.test.ts"], "aenderungen": [{"datei": "pipeline/bau/saison-datei.ts", "suche": "!/^\\d{4}-\\d{2}(-\\d{2})?$/.test(t.jpStart)", "ersetze": "false"}]},
+{"name": "Nur der Monat bekannt: fällt heraus", "tests": ["npx tsx pipeline/check-saison-ankuendigung.ts"], "aenderungen": [{"datei": "pipeline/bau/saison-datei.ts", "suche": "if (!t.jpStart) return false", "ersetze": "if (t.jpStart?.length !== 10) return false"}]},
 {"name": "Filme geraten in die Saison-Datei", "tests": ["npx tsx pipeline/check-saison-ankuendigung.ts"], "aenderungen": [{"datei": "pipeline/bau/saison-datei.ts", "suche": "istSerie(t.format) && imKatalog(t, heute)", "ersetze": "imKatalog(t, heute)"}]},
 {"name": "Fenster der Saison-Datei nicht geprüft", "tests": ["npx tsx tools/saison-dateien-schreiben.test.ts"], "aenderungen": [{"datei": "pipeline/bau/saison-datei.ts", "suche": "istSerie(t.format) && imKatalog(t, heute)", "ersetze": "istSerie(t.format)"}]},
 {"name": "Alter Fehler: Bau vergleicht das laufende Jahr", "tests": ["npx tsx pipeline/check-saison-ankuendigung.ts"], "aenderungen": [{"datei": "pipeline/bau/saison-datei.ts", "suche": ": t.jpYear >= versetzt(heute, -1).jahr", "ersetze": ": t.jpYear >= heute.jahr"}]},
@@ -29,5 +28,8 @@
 {"name": "Ansicht: alles unter „Noch offen“", "tests": ["npx tsx tools/saison-ansicht-neujahr.test.tsx"], "aenderungen": [{"datei": "web/src/components/SaisonView.tsx", "suche": "zeilen.filter((z) => z.stufe === 'offen')", "ersetze": "zeilen"}]},
 {"name": "Ausblick zählt „Serien in Japan“", "tests": ["npx tsx tools/saison-ansicht-neujahr.test.tsx"], "aenderungen": [{"datei": "web/src/lib/i18n-spaet.ts", "suche": "'{n} Serien, {ohne} davon", "ersetze": "'{n} Serien in Japan, {ohne} davon"}]},
 {"name": "Überschrift sagt „Saison offen“", "tests": ["npx tsx tools/saison-ansicht-neujahr.test.tsx"], "aenderungen": [{"datei": "web/src/lib/i18n-spaet.ts", "suche": "'{jahr}, ohne Saison'", "ersetze": "'{jahr}, Saison offen'"}]},
-{"name": "Satz ohne Erklärung", "tests": ["npx tsx pipeline/check-jahreswechsel-anzeige.ts"], "aenderungen": [{"datei": "web/src/lib/i18n-spaet.ts", "suche": "'Noch offen: {n}. Dort kennen wir noch keine deutsche Fassung.'", "ersetze": "'Noch offen: {n}.'"}]}
+{"name": "Satz ohne Erklärung", "tests": ["npx tsx pipeline/check-jahreswechsel-anzeige.ts"], "aenderungen": [{"datei": "web/src/lib/i18n-spaet.ts", "suche": "'Noch offen: {n}. Dort kennen wir noch keine deutsche Fassung.'", "ersetze": "'Noch offen: {n}.'"}]},
+{"name": "Alter Fehler: Ausblick ohne Japan-Start nach Kennung geordnet", "tests": ["npx tsx pipeline/check-saison-ankuendigung.ts"], "aenderungen": [{"datei": "web/src/lib/saison-ausblick.ts", "suche": "z.jp ?? z.de ?? '9'", "ersetze": "z.jp ?? '9'"}]},
+{"name": "Ausblick: deutscher Termin vor Japan-Start", "tests": ["npx tsx pipeline/check-saison-ankuendigung.ts"], "aenderungen": [{"datei": "web/src/lib/saison-ausblick.ts", "suche": "z.jp ?? z.de ?? '9'", "ersetze": "z.de ?? z.jp ?? '9'"}]},
+{"name": "Ausblick: ohne Termin zuerst", "tests": ["npx tsx pipeline/check-saison-ankuendigung.ts"], "aenderungen": [{"datei": "web/src/lib/saison-ausblick.ts", "suche": "z.jp ?? z.de ?? '9'", "ersetze": "z.jp ?? z.de ?? ''"}]}
 ]

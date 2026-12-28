@@ -537,7 +537,7 @@ function pruefeDiscQuellen(): void {
   gleich('discPruefQuellenLaden: Veröffentlichungstage nach Adresse ohne abschließenden Schrägstrich', [...voll.veroeffentlicht], [['https://a2y.example/m1', '2026-10-02'], ['https://a2y.example/m2', '2026-11-05']])
   const zeileV = { titel: 'X – Vol. 1', alt: '2026-12-01', neu: '2026-12-08' }
   schreibe('data/proposals/anime2you.json', { proposals: [{ articleUrl: 'https://a2y.example/v1/', publishedAt: '2026-11-07', verschiebungen: [zeileV] }, { articleUrl: 'https://a2y.example/m1', publishedAt: '2026-10-02' }] })
-  schreibe('data/disc-verschiebungen-hand.json', { artikel: [{ articleUrl: 'https://a2y.example/hand', publishedAt: '2026-11-09', verschiebungen: [zeileV] }] })
+  schreibe(join('data', 'disc-verschiebungen-hand.json'), { artikel: [{ articleUrl: 'https://a2y.example/hand', publishedAt: '2026-11-09', verschiebungen: [zeileV] }] })
   gleich('discPruefQuellenLaden: Verschiebungstage aus Vorschlägen und Handdatei, nur Artikel mit Tabelle', [...discPruefQuellenLaden().verschoben!], [['https://a2y.example/v1', '2026-11-07'], ['https://a2y.example/hand', '2026-11-09']])
   loesche('data', 'disc-verschiebungen-hand.json')
   schreibe('data/proposals/anime2you.json', { andere: [] })

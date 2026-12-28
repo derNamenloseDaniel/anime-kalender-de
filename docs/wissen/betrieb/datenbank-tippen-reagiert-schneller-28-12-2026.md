@@ -11,26 +11,32 @@ Befund: Jeder Tipp in der Datenbank zeichnete alle gezeigten Kacheln neu, bevor 
 
 | Handlung | zug | mit Änderung |
 |---|---|---|
-| Weitere anzeigen | 376 | 96 |
-| Titelansicht öffnen | 256 | 200 |
-| Staffelreiter | 224 | 160 |
-| Stern setzen / nehmen | 160 / 152 | 96 / 96 |
-| Filter wählen | 168 | 136 |
-| Filter öffnen | 176 | 184 |
-| Suche öffnen | 64 | 64 |
+| Weitere anzeigen | 368 | 104 |
+| Titelansicht öffnen | 272 | 208 |
+| Staffelreiter | 216 | 160 |
+| Stern setzen / nehmen | 160 / 144 | 96 / 88 |
+| Filter wählen / weiterschalten | 160 / 96 | 144 / 72 |
 
-Bis alle 120 Kacheln stehen, dauert es länger (376 → 673 ms), in der Zeit reagiert die Seite.
+Bis alle 120 Kacheln stehen, dauert es länger (368 → 626 ms), in der Zeit reagiert die Seite.
 
-**„Filter öffnen“ ist unverändert:** Event Timing misst in Schritten von 8 ms. Mit je 90 Wiederholungen gegen zug und gegen eine Kopie von zug: 128, 120 (Kopie), 120 ms (Zweig).
+**Unverändert** (24 Ladungen je Stand, dazu eine Kopie von zug als Maß für das Rauschen; Event Timing misst in Schritten von 8 ms)
+
+| Handlung | zug | Kopie von zug | mit Änderung |
+|---|---|---|---|
+| Suche öffnen | 64 | 72 | 72 |
+| Filter öffnen | 188 | 184 | 192 |
+| Filter schließen | 96 | 96 | 96 |
+
+Beim Öffnen des Filters lag der Median zweimal rund 6 ms höher, das Mittel 1 ms. Der Trace zeigt auf beiden Ständen dieselbe Arbeit: 54 Aufrufe, 8 Stil- und 2 Layout-Läufe, Klick 155,8 und 156,4 ms.
 
 **Gemessen und verworfen**
 
 | Idee | Ergebnis |
 |---|---|
-| Treffer der Suche nachrangig zeichnen (`useZeitscheibe` mit `startTransition`) | vier schnelle Buchstaben 40 → 112 ms |
+| Treffer der Suche nachrangig zeichnen (`useZeitscheibe` mit `startTransition`) | vier schnelle Buchstaben 40 → 112 ms, Filter schließen 104 → 144 ms |
 | Uhrzeit ohne `Intl`, „kostenlos“ liest die Uhr nur bei Bedarf | kein Unterschied außerhalb der Streuung |
-| Fensterhöhe vor dem Öffnen des Filters lesen | Filter öffnen gleich, Schließen 104 → 152 ms |
+| Fensterhöhe lesen, bevor das Filterfenster steht | ein Layout weniger, das Bild kommt trotzdem nicht früher (208 → 220 ms) |
 
-**Falle: zwei Läufe reichen nicht.** Eine erste Kurzmessung zeigte „Suche öffnen“ von 64 auf 834 ms. Mit 40 Wiederholungen je Stand: 56 und 56 ms.
+**Falle: zwei Läufe reichen nicht.** Eine erste Kurzmessung zeigte „Suche öffnen“ von 64 auf 834 ms. Mit 40 Wiederholungen je Stand: 56 und 56 ms. Auch sieben Läufe entscheiden unter 10 ms nichts; dann hilft eine Kopie der Basis als dritter Stand.
 
 **Wächter:** `pipeline/check-datenbank-tippen.ts` (echte Ansicht auf dem Mini-DOM), Mutanten `datenbank-tippen.json`.

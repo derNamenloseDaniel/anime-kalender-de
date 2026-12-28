@@ -8,10 +8,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { createElement as h } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import type { StartKopf } from '../shared/start-koepfe.ts'
 import type { DataMeta, NewsEintrag, NewsMeldung, Title } from '../shared/types.ts'
 import { festeUhr } from '../tools/feste-uhr.ts'
 import { HAUPT_RAHMEN } from '../web/src/lib/haupt-rahmen.ts'
+import { useAbSm } from '../web/src/lib/use-breit.ts'
 import { rohbauMangel, zeichneRohbau, type Rohbau } from './lib/ansicht-rohbau.ts'
 import { teileNewsKopf } from './lib/news-kopf-teilen.ts'
 import { newsHtml } from './lib/news-rohbau.ts'
@@ -55,6 +57,28 @@ pruefe('der Reiter News ist gewählt, im Rahmen der App', /bg-ak-gewaehlt[^>]*>(
 pruefe('der Punkt „ungelesen“ ist zu finden: Wer alles gelesen hat, sieht ihn nicht', html.split('ak-ungelesen').length === 2)
 pruefe('keine Kennungen und Marken der echten Seite', !/ (?:id|href|role|aria-[a-z]+|data-[a-z-]+)="/.test(html) && !/<main|<link|<script/.test(html))
 pruefe('… und kein Rest des Aufräumens', !html.includes('undefined'))
+
+console.log('\nDie Fassung des Handys')
+/* Vor gestern steht am Handy ein Eintrag je Bündel offen, am Rechner drei (`offenVorn`). Ihr Termin ist vorbei, darum werden sie keine großen Kacheln. */
+const BUENDEL = ['Bündel Eins', 'Bündel Zwei', 'Bündel Drei', 'Bündel Vier']
+const vorgestern = [
+  eintrag(3, 'Große Kachel', '2026-12-26', 70, {}),
+  ...BUENDEL.map((name, i) => eintrag(20 + i, name, '2026-12-26', 40 - i, { art: 'disc', platform: 'disc', datum: '2026-12-20' })),
+]
+const amHandy = await newsHtml(kopfAus(vorgestern), meta, HEUTE)
+const weitere = /(\d+) weitere/.exec(amHandy)?.[1]
+pruefe('eine Ausgabe von vorgestern zeigt einen von vier Einträgen, drei hinter dem Knopf: wie die Seite am Handy (am Rechner alle vier)', amHandy.includes('Bündel Eins') && weitere === '3', weitere)
+const Breite = () => h('i', null, useAbSm() ? 'breit' : 'schmal')
+const breiteMit = (fenster: object | undefined): string => {
+  if (fenster) Object.assign(globalThis, { window: fenster })
+  try {
+    return renderToStaticMarkup(h(Breite))
+  } finally {
+    delete (globalThis as { window?: unknown }).window
+  }
+}
+const breiten = [undefined, {}, { matchMedia: () => ({ matches: false }) }, { matchMedia: () => ({ matches: true }) }].map(breiteMit)
+pruefe('gefragt wird der Browser; ohne ihn oder ohne `matchMedia` gilt die Fassung des Rechners', breiten.join() === '<i>breit</i>,<i>breit</i>,<i>schmal</i>,<i>breit</i>', breiten)
 
 console.log('\nNie eine Meldung, die nicht gilt')
 pruefe('ein ausgeblendeter Titel (Ecchi) steht nicht darin, obwohl die Kopfdatei ihn trägt', JSON.stringify(kopf).includes('Ausgeblendeter Titel') && !html.includes('Ausgeblendeter Titel'))

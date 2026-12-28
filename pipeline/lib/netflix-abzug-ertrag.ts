@@ -7,7 +7,7 @@
  */
 import type { AbzugFolge, NetflixAbzug } from '../../shared/netflix-abzug.ts'
 import { ordneAbzugZu, type StaffelUrteil } from './netflix-abzug-zuordnen.ts'
-import { unsereStaffelnZu, type AbzugBestand } from './netflix-abzug-bestand.ts'
+import { baueStaffelsuche, type AbzugBestand } from './netflix-abzug-bestand.ts'
 import type { Zugeordnet } from './rohfolgen-abschluss.ts'
 
 export type AbzugDatei = Record<string, NetflixAbzug>
@@ -97,7 +97,8 @@ function ertragVon(a: NetflixAbzug, urteile: StaffelUrteil[], ertrag: AbzugErtra
 
 export function werteAbzuegeAus(abzuege: AbzugDatei, bestand: AbzugBestand): AbzugErtrag {
   const ertrag: AbzugErtrag = { eintraege: {}, liste: { zugeordnet: [], offen: [] } }
-  for (const a of Object.values(abzuege)) ertragVon(a, ordneAbzugZu(a, unsereStaffelnZu(a, bestand)), ertrag)
+  const unsereStaffeln = baueStaffelsuche(bestand)
+  for (const a of Object.values(abzuege)) ertragVon(a, ordneAbzugZu(a, unsereStaffeln(a)), ertrag)
   return ertrag
 }
 

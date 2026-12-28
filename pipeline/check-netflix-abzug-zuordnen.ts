@@ -8,7 +8,7 @@
 import { abzugMangel, gleicherAbzug, mischeAbzug, ohneBeiwerk, passendGemacht, type NetflixAbzug } from '../shared/netflix-abzug.ts'
 import { abzug, DEUTSCH, MIRACULOUS, MIRACULOUS_UNSERE, PETTERSSON, PETTERSSON_CARTOON, staffel, unsere } from './fixtures/netflix-abzug.ts'
 import { leseBeschriftung, ordneAbzugZu, ordneFolgen, type StaffelUrteil, type UnsereStaffel } from './lib/netflix-abzug-zuordnen.ts'
-import { unsereStaffelnZu, type AbzugBestand } from './lib/netflix-abzug-bestand.ts'
+import { baueStaffelsuche, type AbzugBestand } from './lib/netflix-abzug-bestand.ts'
 import { abzugText, ersetzeAbzugEintraege, listenMaengel, verschiebeAbgewiesene, werteAbzuegeAus } from './lib/netflix-abzug-ertrag.ts'
 
 let verletzt = 0
@@ -22,6 +22,7 @@ const kurz = (urteile: StaffelUrteil[]) => Object.fromEntries(urteile.map((u) =>
 const nummern = (urteile: StaffelUrteil[], seasonId: string) => urteile.flatMap((u) => (u.art === 'zugeordnet' && u.seasonId === seasonId ? [u.folgen.map((f) => f.unsere.join('+') || '-').join(' ')] : []))[0]
 const zeichen = (urteile: StaffelUrteil[], seasonId: string) => urteile.flatMap((u) => (u.art === 'zugeordnet' && u.seasonId === seasonId ? [u.zeichen.join('+')] : []))[0]
 const grund = (urteile: StaffelUrteil[], seasonId: string) => urteile.flatMap((u) => (u.art === 'offen' && u.seasonId === seasonId ? [u.grund] : []))[0] ?? ''
+const unsereStaffelnZu = (a: NetflixAbzug, b: AbzugBestand) => baueStaffelsuche(b)(a)
 const LEER: AbzugBestand = { titles: [], cartoons: [], reihen: {}, folgenVon: () => [], cartoonFolgen: {} }
 
 console.log('Die Form des Abzugs')
@@ -232,7 +233,7 @@ console.log('Unsere Staffeln aus dem Bestand')
   ])
   const ids = (mehr: Partial<NetflixAbzug>) => fuer(mehr).map((u) => u.titelId)
   gleich('ein Film zählt nur, wo er gemeint ist, und dann nicht als Staffel', fuer({ reihe: '1', titelId: 900003 }).map((u) => [u.titelId, u.nr, u.beginn, !!u.beiwerk]), [[900003, null, null, true], [900001, 1, '2015-01-01', false], [900002, 2, '2017-01-01', false]])
-  gleich('ohne Adresse über den genauen Namen', [ids({ reihe: '1', serientitel: 'REIHE' }), ids({ reihe: '1', serientitel: 'Reih' }), ids({ reihe: '1' })], [[900001, 900002], [], []])
+  gleich('ohne Adresse über den genauen Namen', [ids({ reihe: '1', serientitel: 'REIHE' }), ids({ reihe: '1', serientitel: 'Reih' }), ids({ reihe: '1' }), ids({ reihe: '1', serientitel: '…' })], [[900001, 900002], [], [], []])
   gleich('steht ein Titel an der Adresse, zählt der Name nicht', ids({ serientitel: 'Andere' }), [900001, 900002])
   const zeichentrick = { ...LEER, cartoons: [{ id: -5, streams: netflix('80000900') }], cartoonFolgen: { '-5': { folgen: [{ s: 2, e: 1, en: 'Owl Night' }, { s: 0, e: 1, de: 'Extra' }, { s: 1, e: 1, de: 'Zugfahrt', en: 'Train' }] } } }
   gleich('Cartoon mit Folgenliste: je Staffel, durchgezählt, ohne Extras', unsereStaffelnZu(abzug('80000900', [], []), zeichentrick), [

@@ -106,12 +106,12 @@ export function teileWoche(woche: WochenDatei, heute: string, grenze: number = W
 }
 
 /** Eine Zeile für das Protokoll des Baus; mit Warnung, wenn ein einzelner Tag die Startdatei sprengt. */
-export function teilungZeile({ start, rest, angeschnitten }: WochenTeilung): string {
+export function teilungZeile({ start, rest, angeschnitten }: WochenTeilung, namen: { start: string; rest: string } = { start: WOCHE_START, rest: WOCHE_REST }): string {
   const kb = (daten: unknown): string => `${(gzipGroesse(daten) / 1024).toFixed(1)} KB gzip`
-  if (!rest) return `${WOCHE_START}.json ${kb(start)}, die ganze Woche`
-  const zeile = `${WOCHE_START}.json ${kb(start)}, ${angeschnitten ? angeschnitten.tag : `${start.erst!.von} bis ${start.erst!.bis}`}; ${WOCHE_REST}.json ${kb(rest)}`
+  if (!rest) return `${namen.start}.json ${kb(start)}, die ganze Woche`
+  const zeile = `${namen.start}.json ${kb(start)}, ${angeschnitten ? angeschnitten.tag : `${start.erst!.von} bis ${start.erst!.bis}`}; ${namen.rest}.json ${kb(rest)}`
   if (!angeschnitten) return zeile
-  return `${zeile}\n::warning::${angeschnitten.tag} passt nicht ganz in ${WOCHE_START}.json (${angeschnitten.drin} von ${angeschnitten.alle} Terminen): Die Woche wartet an diesem Tag auf beide Dateien`
+  return `${zeile}\n::warning::${angeschnitten.tag} passt nicht ganz in ${namen.start}.json (${angeschnitten.drin} von ${angeschnitten.alle} Terminen): Die Woche wartet an diesem Tag auf beide Dateien`
 }
 
 /** Schreibt die Teile in einen übersetzten Datenordner; ohne Kachel-Datei keine. Der Tag kommt aus den Daten, nicht von der Uhr: Derselbe Stand ergibt morgen denselben Bau. */

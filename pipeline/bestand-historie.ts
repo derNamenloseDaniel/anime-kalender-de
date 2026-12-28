@@ -46,6 +46,8 @@ import { resolve } from 'node:path'
 import type { Title } from '../shared/types.ts'
 import { belegGruende, entfernterBelegSchluessel, findeAuffaelliges, kanalTitelMenge, messen, neueBelege, type Kennzahlen, type LinkAbgaenge } from './lib/bestand-delta.ts'
 import { kuerzeZeilen, staffelParameter } from './lib/bestand-betroffen.ts'
+import { ausHead, verschwunden, type Stand } from './lib/bestand-fehlt.ts'
+import type { DataMeta } from '../shared/meta-typ.ts'
 import { bestandAusCommit, handBelegFuer, linkAbgaenge, linkLage } from './lib/bestand-link-abgang.ts'
 import { betroffeneZeilen, klassifiziereVerluste, verlorenAus, verlustBefunde, wiederDa, type ProtokollEintrag, type Quellen, type Verluste } from './lib/bestand-verluste.ts'
 import { vergleichsstand } from './lib/bestand-vergleichsstand.ts'
@@ -189,6 +191,15 @@ function betroffen(rot: boolean, verluste: Verluste | undefined): string[] | und
   return zeilen.length ? zeilen : undefined
 }
 
+/** Titel und kommende Termine, die gegenüber dem ausgelieferten Stand (`HEAD`) fehlen, je mit Grund. */
+function verschwundenSeitAuslieferung(): string[] {
+  const vorher: Stand = { titel: ausHead(ROOT, 'titles'), releases: ausHead(ROOT, 'releases') }
+  const jetzt: Stand = { titel: titelJetzt(), releases: lies<Stand['releases']>('public/data/releases.json', []) }
+  const kennungen = lies<{ titel?: number[][] }>('data/kennungen.json', {}).titel ?? []
+  const erklaert = new Set([...lies<Title[]>('public/data/ohne-synchro.json', []).map((t) => t.id), ...umgeleiteteKennungen(kennungen)])
+  return verschwunden({ vorher, jetzt, erklaert, zurueckgestellt: lies<Partial<DataMeta>>('public/data/meta.json', {}).quarantaene ?? [], heute: todayIso() })
+}
+
 const dateiText = () => (existsSync(DATEI) ? readFileSync(DATEI, 'utf8') : '')
 
 /** Markiert die letzte Zeile des laufenden Laufs als verworfen; sonst bleibt die Datei, wie sie ist. */
@@ -214,6 +225,7 @@ if (!args.includes('--verwerfen')) {
   const link = linkAbgangSeitCommit(nurZaehler && jetzt.mitUrteil < vorher.mitUrteil, stand)
   const { auffaellig, erklaert } = findeAuffaelliges(jetzt, vorher, abgang.verschoben, belegGruendeAusDateien(), link, abgang.zusammengelegt, einzeln && verlustBefunde(einzeln))
   erklaert.push(...luecken(seit))
+  auffaellig.push(...verschwundenSeitAuslieferung())
   const titelWeg = einzeln ? einzeln.titel.map((t) => t.id).slice(0, 10) : abgang.weg
   const verloren = einzeln ? verlorenAus(einzeln) : []
   const zurueck = wiederDa(offeneVerluste(bisher), titelJetzt())

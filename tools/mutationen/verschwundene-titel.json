@@ -1,0 +1,13 @@
+[
+  {"name":"Disc: verdrängte Lesung kommt nie zurück","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"if (!releases.includes(alt)) releases.push(alt)","ersetze":""}],"tests":["npx tsx pipeline/check-disc-kaufweg-auto.ts"]},
+  {"name":"Disc: auch unbekannte Lesungen kommen zurück","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"bekannt.has(e.slug) && e.titleId","ersetze":"e.titleId"}],"tests":["npx tsx pipeline/check-disc-kaufweg-auto.ts"]},
+  {"name":"Disc: die Lesung eines anderen Titels kommt zurück","aenderungen":[{"datei":"pipeline/bau/claude-termine.ts","suche":"e.titleId === r.titleId && ","ersetze":""}],"tests":["npx tsx pipeline/check-disc-kaufweg-auto.ts"]},
+  {"name":"Fehlt: erklärte Titel werden gemeldet","aenderungen":[{"datei":"pipeline/lib/bestand-fehlt.ts","suche":"!da.has(t.id) && !erklaert.has(t.id)","ersetze":"!da.has(t.id)"}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
+  {"name":"Fehlt: Quarantäne wird nicht genannt","aenderungen":[{"datei":"pipeline/lib/bestand-fehlt.ts","suche":"quarantaene.get(t.id) ?? ","ersetze":""}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
+  {"name":"Fehlt: auch vergangene Termine","aenderungen":[{"datei":"pipeline/lib/bestand-fehlt.ts","suche":">= heute && !slugs.has","ersetze":">= '' && !slugs.has"}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
+  {"name":"Fehlt: Nachfolger beim selben Anbieter zählt nicht","aenderungen":[{"datei":"pipeline/lib/bestand-fehlt.ts","suche":" && !wege.has(weg(r))","ersetze":""}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
+  {"name":"Fehlt: keine Obergrenze","aenderungen":[{"datei":"pipeline/lib/bestand-fehlt.ts","suche":"const HOECHSTENS = 20","ersetze":"const HOECHSTENS = 21"}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
+  {"name":"Fehlt: Historie ruft die Meldung nicht auf","aenderungen":[{"datei":"pipeline/bestand-historie.ts","suche":"auffaellig.push(...verschwundenSeitAuslieferung())","ersetze":""}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
+  {"name":"Fehlt: Zusammenlegung zählt nicht als Erklärung","aenderungen":[{"datei":"pipeline/bestand-historie.ts","suche":", ...umgeleiteteKennungen(kennungen)])","ersetze":"])"}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]},
+  {"name":"Fehlt: ohne-synchro zählt nicht als Erklärung","aenderungen":[{"datei":"pipeline/bestand-historie.ts","suche":"lies<Title[]>('public/data/ohne-synchro.json', []).map((t) => t.id), ","ersetze":""}],"tests":["node tools/delta-wache-verschwunden.test.mjs"]}
+]

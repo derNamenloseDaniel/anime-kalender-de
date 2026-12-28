@@ -3,8 +3,10 @@ import type { Release, Title } from '../../shared/types.ts'
 import { istSerie, saisonVon, saisonZeitraum, versetzt, type SaisonTag } from '../../shared/saison.ts'
 import { todayIso } from '../../shared/time.ts'
 import { spaetesterTag } from '../lib/start-tag.ts'
-import { OUT, mitAnkuendigung } from './grundlagen.ts'
-import { katalogAusBestand, releasesNachTitel } from './saison-deutsch.ts'
+import { titelSynchroAngekuendigt } from '../../shared/ankuendigung.ts'
+import { OUT } from './grundlagen.ts'
+import { eintragAusBestand, releasesNachTitel, saisonEintrag } from './saison-deutsch.ts'
+import { fortsetzungsName, stammNamen } from './saison-namen.ts'
 
 /** Was beide Saison-Dateien brauchen; `ohneSynchro` und `kern` sind die gebauten Dateien, `heute` der Bautag. */
 export interface SaisonEingabe {
@@ -30,32 +32,46 @@ export function schreibeSaisonDatei(titles: Map<number, Title>, releases: Releas
   log(`saison-ausblick.json: ${ausblick.katalog.length} Serien nach der laufenden Saison (${ausblick.katalog.filter((k) => !k.jpStart).length} ohne Datum)`)
 }
 
+/** Wie ein Titel des Hauptbestands und einer hinter dem Schalter zum Eintrag wird. */
+interface Form {
+  bestand: (t: Title) => ReturnType<typeof eintragAusBestand>
+  ohneSynchro: (t: Title) => ReturnType<typeof saisonEintrag>
+}
+
 /** Beide Dateien aus einem Bestand, ohne Platte und ohne Uhr: Prüfungen stellen `heute` selbst (Jahreswechsel). */
 export function baueSaisonDateien(e: SaisonEingabe) {
   const alle = [...e.titles]
   const heute = saisonVon(e.heute)
-  const saison = saisonDatei({ ...e, titles: alle }, heute)
-  const ausblick = ausblickDatei(e.ohneSynchro, heute, new Set(saison.katalog.map((k) => k.id)), alle.filter((t) => !e.kern.has(t.id)))
+  const namen = stammNamen([...alle, ...e.ohneSynchro])
+  const nachTitel = releasesNachTitel(e.releases)
+  const form: Form = {
+    bestand: (t) => eintragAusBestand(t, nachTitel.get(t.id), fortsetzungsName(t, namen)),
+    ohneSynchro: (t) => saisonEintrag(t, t.jpStart, fortsetzungsName(t, namen)),
+  }
+  const saison = saisonDatei({ ...e, titles: alle }, heute, form)
+  const ausblick = ausblickDatei(e.ohneSynchro, heute, new Set(saison.katalog.map((k) => k.id)), alle.filter((t) => !e.kern.has(t.id)), form)
   return { saison, ausblick }
 }
 
 /**
  * **`saison.json` für den Saison-Überblick** (Daniel, 07.10.2026): der japanische Starttag der Serien im Fenster „letzte bis nächste Saison" (`jp`, nur Hauptbestand —
- * ausgeliefert wird er sonst nicht) und die angekündigten Serien der nächsten Saison, die hinter dem Schalter liegen (`katalog`, ohne Deutsch). Die Ansicht
+ * ausgeliefert wird er sonst nicht) und die Serien der nächsten Saison, die hinter dem Schalter liegen (`katalog`, ohne Deutsch). Ist ihre Synchro angekündigt, bleiben sie
+ * im ganzen Fenster: am 01.01. wird aus „nächste“ die laufende Saison, und 13 angekündigte Winter-Serien 2027 stünden in keinem Reiter mehr. Die Ansicht
  * lädt die Datei erst beim Öffnen; sie ist wenige Kilobyte groß, die große Katalogdatei bleibt zu.
  */
-function saisonDatei({ titles, releases, ohneSynchro, kern }: SaisonEingabe & { titles: Title[] }, heute: SaisonTag) {
+function saisonDatei({ titles, ohneSynchro, kern }: SaisonEingabe & { titles: Title[] }, heute: SaisonTag, form: Form) {
   const [von] = saisonZeitraum(versetzt(heute, -1))
   const [naechsteVon, bis] = saisonZeitraum(versetzt(heute, 1))
   const imFenster = titles.filter((t) => istSerie(t.format) && t.jpStartTag && t.jpStartTag >= von && t.jpStartTag <= bis)
   const jp: Record<string, string> = {}
-  for (const t of imFenster) jp[String(t.id)] = t.jpStartTag!
+  /* Ohne Saison laut AniList entscheidet der Japan-Tag (`saisonDesTitels`), auch noch, wenn er vor dem Fenster liegt. */
+  const nurTag = titles.filter((t) => istSerie(t.format) && !t.jpSeason && t.jpStartTag && t.jpStartTag < von && t.jpStartTag >= `${heute.jahr - 1}-01-01`)
+  for (const t of [...imFenster, ...nurTag]) jp[String(t.id)] = t.jpStartTag!
   const katalog = ohneSynchro
-    .filter((t) => istSerie(t.format) && t.jpStart && /^\d{4}-\d{2}-\d{2}$/.test(t.jpStart) && t.jpStart >= naechsteVon && t.jpStart <= bis)
-    .map((t) => ({ id: t.id, titleRomaji: t.titleRomaji, titleEn: t.titleEn, titleDe: t.titleDe, coverImage: t.coverImage, episodes: t.episodes, jpStart: t.jpStart! }))
+    .filter((t) => istSerie(t.format) && t.jpStart && /^\d{4}-\d{2}-\d{2}$/.test(t.jpStart) && t.jpStart >= (titelSynchroAngekuendigt(t) ? von : naechsteVon) && t.jpStart <= bis)
+    .map(form.ohneSynchro)
   /* Serien des Fensters, die nicht im Kern-Datensatz stehen (Ankündigung ohne Termin): ohne sie fehlt etwa eine laufende Staffel 2 in der Liste ihrer Saison. */
-  const nachTitel = releasesNachTitel(releases)
-  const ausBestand = imFenster.filter((t) => !kern.has(t.id)).map((t) => katalogAusBestand(t, nachTitel.get(t.id)))
+  const ausBestand = imFenster.filter((t) => !kern.has(t.id)).map(form.bestand)
   return { jp, katalog: [...ausBestand, ...katalog] }
 }
 
@@ -65,14 +81,14 @@ function saisonDatei({ titles, releases, ohneSynchro, kern }: SaisonEingabe & { 
  * `saison.json` stehen (Tag in der nächsten Saison), fehlen hier. Dazu die Serien des Hauptbestands, die nicht im Kern stehen (kein Release; „Im Angebot seit“-Titel stehen seit 13.10.2026 darin, `13-7-angebot-termine.ts`), mit Jahr und Saison:
  * die Seite rechnet nur auf dem Kern, ohne sie fiele etwa „Devil May Cry: Staffel 2“ (Jahr 2026, keine Saison) aus dem Ausblick.
  */
-function ausblickDatei(ohneSynchro: Title[], heute: SaisonTag, schonDrin: Set<number>, ausserKern: Title[]) {
+function ausblickDatei(ohneSynchro: Title[], heute: SaisonTag, schonDrin: Set<number>, ausserKern: Title[], form: Form) {
   const [, ende] = saisonZeitraum(heute)
   const katalog = ohneSynchro
     .filter((t) => istSerie(t.format) && !schonDrin.has(t.id))
     .filter((t) => (t.jpStart ? /^\d{4}(-\d{2}(-\d{2})?)?$/.test(t.jpStart) && spaetesterTag(t.jpStart) > ende : t.jpStatus === 'NOT_YET_RELEASED'))
-    .map((t) => ({ id: t.id, titleRomaji: t.titleRomaji, titleEn: t.titleEn, titleDe: t.titleDe, coverImage: t.jpStart ? t.coverImage : undefined, episodes: t.episodes, jpStart: t.jpStart }))
+    .map(form.ohneSynchro)
   const ausBestand = ausserKern
     .filter((t) => istSerie(t.format) && !schonDrin.has(t.id) && t.jpYear && (t.jpSeason ? saisonZeitraum({ jahr: t.jpYear, saison: t.jpSeason as SaisonTag['saison'] })[0] > ende : t.jpYear >= heute.jahr))
-    .map((t) => ({ id: t.id, titleRomaji: t.titleRomaji, titleEn: t.titleEn, titleDe: t.titleDe, coverImage: t.coverImage, episodes: t.episodes, jpStart: t.jpStartTag, jpSeason: t.jpSeason, jpYear: t.jpYear, ...(mitAnkuendigung(t).ankuendigung?.synchro === 'angekuendigt' ? { angekuendigt: true } : {}) }))
+    .map(form.bestand)
   return { katalog: [...ausBestand, ...katalog] }
 }

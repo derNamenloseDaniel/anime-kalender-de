@@ -1,7 +1,6 @@
 import type { Release, Title } from '@shared/types.ts'
-import { istSerie, saisonVon, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
-import { hatDeutsch, nachStufe, stufeVon, type SaisonDatei, type SaisonKatalogTitel, type SaisonZeile } from './saison.ts'
-import { deutscherTermin } from '@shared/saison.ts'
+import { deutscherTermin, istSerie, saisonDesTitels, saisonVon, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
+import { hatDeutsch, katalogZeile, nachStufe, offenerStart, stufeVon, type SaisonDatei, type SaisonKatalogTitel, type SaisonZeile } from './saison.ts'
 
 /** Eine Gruppe des Ausblicks: eine Saison, ein Jahr ohne bekannte Saison oder „ohne Termin". */
 export interface AusblickGruppe {
@@ -24,7 +23,7 @@ const sortSchluessel = (z: SaisonZeile): string => `${GENAU_RANG[z.genau ?? 'jah
 /**
  * **Der Ausblick** (Daniel, 09.10.2026): alle Serien, die nach der laufenden Saison starten, nach Saison geordnet — Japan-Start so genau, wie wir ihn kennen
  * (Tag, Monat, Saison, Jahr), deutscher Termin nur, wo einer belegt oder angekündigt ist. Nichts fällt weg: Titel ohne Saison stehen unter ihrem Jahr,
- * Titel ohne jedes Datum in der letzten Gruppe. Quellen: Titel des Hauptbestands (`titles`), `saison.json` (`datei`) und `saison-ausblick.json` (`ausblick`).
+ * Titel ohne jedes Datum in der letzten Gruppe; ein schon erschienener Titel ohne Saison gehört zur Saison seines Starts (`saisonDesTitels`). Quellen: Titel des Hauptbestands (`titles`), `saison.json` (`datei`) und `saison-ausblick.json` (`ausblick`).
  */
 export function ausblickGruppen(
   titles: Title[],
@@ -52,17 +51,18 @@ export function ausblickGruppen(
   const bekannt = new Set<number>()
   for (const t of titles) {
     if (!istSerie(t.format) || !t.jpYear) continue
-    const saison = t.jpSeason ? ({ jahr: t.jpYear, saison: t.jpSeason } as SaisonTag) : undefined
+    const jp = datei?.jp[String(t.id)]
+    const saison = saisonDesTitels(t, releasesByTitle.get(t.id), jp, heute)
     if (saison ? saisonZeitraum(saison)[0] <= nach : t.jpYear < jetzt.jahr) continue
     const termin = deutscherTermin(t, releasesByTitle.get(t.id))
     bekannt.add(t.id)
-    const jp = datei?.jp[String(t.id)]
-    ablegen({ id: t.id, titel: t, deutsch: hatDeutsch(t), stufe: stufeVon(t, termin, heute), erschienen: false, jp, genau: jp ? 'tag' : saison ? 'saison' : 'jahr', de: termin?.datum, geschaetzt: termin?.geschaetzt }, saison, t.jpYear)
+    const stufe = stufeVon(t, termin, heute)
+    ablegen({ id: t.id, titel: t, deutsch: hatDeutsch(t), stufe, start: offenerStart(t, stufe), erschienen: false, jp, genau: jp ? 'tag' : saison ? 'saison' : 'jahr', de: termin?.datum, geschaetzt: termin?.geschaetzt }, saison, t.jpYear)
   }
   for (const k of [...(datei?.katalog ?? []), ...(ausblick ?? [])]) {
     if (bekannt.has(k.id)) continue
     bekannt.add(k.id)
-    const zeile: SaisonZeile = { id: k.id, katalog: k, deutsch: false, stufe: k.angekuendigt ? 'angekuendigt' : 'offen', erschienen: false, jp: k.jpStart, genau: genauigkeit(k.jpStart) }
+    const zeile: SaisonZeile = { ...katalogZeile(k, heute), erschienen: false, genau: genauigkeit(k.jpStart) }
     if (k.jpSeason && k.jpYear) ablegen(zeile, { jahr: k.jpYear, saison: k.jpSeason as SaisonTag['saison'] }, k.jpYear)
     else if (!k.jpStart) ablegen(zeile, undefined, k.jpYear)
     else if (k.jpStart.length === 4) ablegen(zeile, undefined, Number(k.jpStart))

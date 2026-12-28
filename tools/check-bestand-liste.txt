@@ -156,3 +156,4 @@ pipeline/check-panel-gegen-kalender-bestand.ts
 pipeline/check-film-name-bestand.ts
 pipeline/check-tv-zeile-ohne-tag-bestand.ts
 pipeline/check-anime2you-gesperrt-bestand.ts
+pipeline/check-saison-ankuendigung-bestand.ts

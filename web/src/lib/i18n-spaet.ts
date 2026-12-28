@@ -302,6 +302,7 @@ export const TEXTE_SPAET = {
   'saison.jp': 'Japan {datum}',
   'saison.de': 'Deutsch {datum}',
   'saison.deCa': 'Deutsch ca. {datum}',
+  'saison.start': 'Start {datum}',
   'saison.jpUndDe': 'Japan und Deutsch ab {datum}',
   'saison.deOffen': 'Deutsch: Termin offen',
   'detail.laufzeit': '{n} Min.',

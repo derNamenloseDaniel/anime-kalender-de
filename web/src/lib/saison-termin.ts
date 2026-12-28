@@ -1,3 +1,4 @@
+import { omuDatumText } from '@shared/ankuendigung.ts'
 import type { Translate } from './i18n.tsx'
 import type { SaisonZeile } from './saison.ts'
 
@@ -17,7 +18,7 @@ const gleicherStart = (z: SaisonZeile): boolean => ganzerTag(z.jp) && ganzerTag(
 /**
  * **Die Terminzeile einer Saison-Karte** (Daniel, 11.10.2026): eine Zeile ohne Verb — `Japan 25.09. · Deutsch 02.10.`, bei gleichem Start (höchstens ein Tag Abstand)
  * `Japan und Deutsch ab 25.09.`, ohne deutschen Termin `Japan 26.09. · Deutsch: Termin offen`. Im Ausblick fehlt der Teil „Deutsch“, solange nichts bekannt ist
- * (das Abzeichen „noch offen“ sagt es schon); ein deutscher Termin in einem anderen Jahr trägt das Jahr.
+ * (das Abzeichen „noch offen“ sagt es schon); nennt ein Anbieter einen Start mit offener Sprache und Japan keinen Tag, steht `Start 25.06.2027` da; ein deutscher Termin in einem anderen Jahr trägt das Jahr.
  */
 export function terminText(z: SaisonZeile, ausblick: boolean, jahr: string, t: Translate): string | undefined {
   const mitJahr = (d: string) => (ausblick && d.slice(0, 4) !== jahr ? `${tag(d)}${d.slice(0, 4)}` : tag(d))
@@ -26,5 +27,6 @@ export function terminText(z: SaisonZeile, ausblick: boolean, jahr: string, t: T
   const teile = [jp && t('saison.jp', { datum: jp })]
   if (z.de) teile.push(t(z.geschaetzt ? 'saison.deCa' : 'saison.de', { datum: mitJahr(z.de) }))
   else if (!ausblick && !z.erschienen) teile.push(t('saison.deOffen'))
+  if (ausblick && !jp && !z.de && z.start) teile.push(t('saison.start', { datum: omuDatumText(z.start) }))
   return teile.filter(Boolean).join(' · ') || undefined
 }

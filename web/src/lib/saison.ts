@@ -1,5 +1,6 @@
 import type { PlatformId, Release, Title } from '@shared/types.ts'
-import { deutscherTermin, hatDeutsch, istSerie, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
+import { ankuendigungOffen, titelSynchroAngekuendigt } from '@shared/ankuendigung.ts'
+import { deutscherTermin, gleicheSaison, hatDeutsch, istSerie, saisonDesTitels, saisonZeitraum, type SaisonTag } from '@shared/saison.ts'
 import { todayIso } from '@shared/time.ts'
 import type { Translate } from './i18n.tsx'
 
@@ -49,7 +50,7 @@ export const nachStufe = (a: SaisonZeile, b: SaisonZeile): number => STUFEN_RANG
  */
 export function stufeVon(t: Title, termin: { datum: string; geschaetzt: boolean } | undefined, heute: string): Stufe {
   /* Der Anbieter hat eine Synchro angekündigt, ohne Tag: unser Urteil ist „angekündigt“ — ein abgeleiteter Termin (Simulcast) ändert daran nichts (Daniel, 08.10.2026: Black Clover, Apothekerin). */
-  const synchroAngekuendigt = t.ankuendigung?.synchro === 'angekuendigt'
+  const synchroAngekuendigt = titelSynchroAngekuendigt(t)
   if (!termin) return hatDeutsch(t) ? 'bestaetigt' : synchroAngekuendigt ? 'angekuendigt' : 'offen'
   const erschienen = termin.datum <= heute
   if (hatDeutsch(t) || !termin.geschaetzt) return erschienen ? 'auf-deutsch' : hatDeutsch(t) ? 'bestaetigt' : 'angekuendigt'
@@ -71,7 +72,12 @@ export interface SaisonZeile {
   /** Erster deutscher Termin, wo einer belegt oder angekündigt ist; `geschaetzt`, wenn er abgeleitet ist. */
   de?: string
   geschaetzt?: boolean
+  /** Start beim Anbieter, dessen Sprache noch offen ist (`ankuendigungOffen`): kein deutscher Termin, die Karte nennt ihn nur, wo sonst keiner steht. */
+  start?: string
 }
+
+/** Der Start, den die Titelansicht als „deutsche Fassung noch offen“ nennt (JoJo: Steel Ball Run 4–6, 25.06.2027). */
+export const offenerStart = (t: Title, stufe: Stufe): string | undefined => (stufe === 'offen' ? ankuendigungOffen(t, 'ohne')?.omuAb : undefined)
 
 /**
  * Die Zeile eines Katalogtitels: „Auf Deutsch“ nur mit belegter deutscher Folge (`deVon`, Tag verstrichen); ein Weg mit Tonbeleg, aber ohne belegte Folge
@@ -99,10 +105,12 @@ export function zeilenDerSaison(
   const zeilen: SaisonZeile[] = []
   for (const t of titles) {
     if (!istSerie(t.format)) continue
+    const jp = datei?.jp[String(t.id)]
+    if (!gleicheSaison(saisonDesTitels(t, releasesByTitle.get(t.id), jp, heute), s)) continue
     const termin = deutscherTermin(t, releasesByTitle.get(t.id))
     /* Ein verstrichener, nur abgeleiteter Termin (Simulcast-Tag) ist kein deutscher Erscheinungstag — die Zeile sagt dann „noch kein deutscher Termin“ statt „erschienen am“. */
     const verstrichen = Boolean(termin?.geschaetzt && termin.datum <= heute && !hatDeutsch(t))
-    if (t.jpYear === s.jahr && t.jpSeason === s.saison) zeilen.push({ id: t.id, titel: t, deutsch: hatDeutsch(t), stufe: stufeVon(t, termin, heute), erschienen: termin !== undefined && termin.datum <= heute && !verstrichen, jp: datei?.jp[String(t.id)], de: verstrichen ? undefined : termin?.datum, geschaetzt: termin?.geschaetzt })
+    zeilen.push({ id: t.id, titel: t, deutsch: hatDeutsch(t), stufe: stufeVon(t, termin, heute), erschienen: termin !== undefined && termin.datum <= heute && !verstrichen, jp, de: verstrichen ? undefined : termin?.datum, geschaetzt: termin?.geschaetzt })
   }
   {
     const bekannt = new Set(zeilen.map((z) => z.id))

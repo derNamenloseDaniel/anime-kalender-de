@@ -1,5 +1,5 @@
 import { addDays } from './time.ts'
-import { istSerie, saisonVon, type SaisonTag } from './saison.ts'
+import { gleicheSaison, istSerie, saisonDesTitels, saisonVon, type SaisonTag } from './saison.ts'
 import type { Release, Title } from './types.ts'
 
 /**
@@ -21,15 +21,17 @@ export interface SaisonKopf {
   releases: Release[]
 }
 
-const gleichSaison = (a: SaisonTag, b: SaisonTag): boolean => a.jahr === b.jahr && a.saison === b.saison
+/** Starttage in Japan je Titel (`saison.json`), wie `zeilenDerSaison` sie liest. */
+type JpStarts = Readonly<Record<string, string>>
 
-/** Die Titel, die der Reiter „Jetzt“ als Zeilen führt (`zeilenDerSaison`): Serien mit dieser japanischen Saison. */
-export const titelDerSaison = (titles: Title[], s: SaisonTag): Title[] => titles.filter((t) => istSerie(t.format) && t.jpYear === s.jahr && t.jpSeason === s.saison)
+/** Die Titel, die der Reiter „Jetzt“ als Zeilen führt (`zeilenDerSaison`): Serien dieser Saison (`saisonDesTitels`). Releases braucht nur, wer keine Saison trägt. */
+export const titelDerSaison = (titles: Title[], s: SaisonTag, releases: Release[], jp: JpStarts, stand: string): Title[] =>
+  titles.filter((t) => istSerie(t.format) && gleicheSaison(saisonDesTitels(t, t.jpSeason ? undefined : releases.filter((r) => r.titleId === t.id), jp[String(t.id)], stand), s))
 
 /** Schneidet die Kopfdatei aus dem Kern: die Serien der Saison des Baus samt aller ihrer Releases (in der Reihenfolge von `releases.json`). */
-export function baueSaisonKopf(titles: Title[], releases: Release[], stand: string): SaisonKopf {
+export function baueSaisonKopf(titles: Title[], releases: Release[], stand: string, jp: JpStarts = {}): SaisonKopf {
   const saison = saisonVon(stand)
-  const kopfTitel = titelDerSaison(titles, saison)
+  const kopfTitel = titelDerSaison(titles, saison, releases, jp, stand)
   const ids = new Set(kopfTitel.map((t) => t.id))
   return { stand, saison, titles: kopfTitel, releases: releases.filter((r) => ids.has(r.titleId)) }
 }
@@ -40,12 +42,12 @@ const gleich = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.s
  * Widersprüche zwischen Kopfdatei und Kern (leer = in Ordnung): genau die Serien der Saison, in der Reihenfolge des Kerns und mit gleichem Inhalt, alle Releases
  * dieser Titel und keine fremden, derselbe Tag.
  */
-export function pruefeSaisonKopf(kopf: SaisonKopf, titles: Title[], releases: Release[], stand: string): string[] {
+export function pruefeSaisonKopf(kopf: SaisonKopf, titles: Title[], releases: Release[], stand: string, jp: JpStarts = {}): string[] {
   const fehler: string[] = []
   const saison = saisonVon(stand)
-  const soll = titelDerSaison(titles, saison)
+  const soll = titelDerSaison(titles, saison, releases, jp, stand)
   if (kopf.stand !== stand) fehler.push(`Kopfdatei: Stand ${kopf.stand} statt ${stand}`)
-  if (!gleichSaison(kopf.saison, saison)) fehler.push(`Kopfdatei: Saison ${kopf.saison.saison} ${kopf.saison.jahr} statt ${saison.saison} ${saison.jahr}`)
+  if (!gleicheSaison(kopf.saison, saison)) fehler.push(`Kopfdatei: Saison ${kopf.saison.saison} ${kopf.saison.jahr} statt ${saison.saison} ${saison.jahr}`)
   if (kopf.titles.length !== soll.length) fehler.push(`Kopfdatei: ${kopf.titles.length} Titel statt ${soll.length}`)
   kopf.titles.forEach((t, i) => {
     const s = soll[i]
@@ -64,11 +66,11 @@ export function pruefeSaisonKopf(kopf: SaisonKopf, titles: Title[], releases: Re
  */
 export function saisonKopfFenster(stand: string): { von: string; bis: string } {
   const morgen = addDays(stand, 1)
-  return { von: stand, bis: gleichSaison(saisonVon(stand), saisonVon(morgen)) ? morgen : stand }
+  return { von: stand, bis: gleicheSaison(saisonVon(stand), saisonVon(morgen)) ? morgen : stand }
 }
 
 /** Ob die Kopfdatei für den heutigen Besuch gilt: heute im Fenster und dieselbe Saison wie beim Bau (die Ansicht rechnet die „jetzige“ Saison aus dem Tag). */
 export const saisonKopfGiltHeute = (kopf: Pick<SaisonKopf, 'stand' | 'saison'>, heute: string): boolean => {
   const f = saisonKopfFenster(kopf.stand)
-  return heute >= f.von && heute <= f.bis && gleichSaison(kopf.saison, saisonVon(heute))
+  return heute >= f.von && heute <= f.bis && gleicheSaison(kopf.saison, saisonVon(heute))
 }

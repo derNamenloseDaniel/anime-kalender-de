@@ -11,6 +11,15 @@
       "quelle": "Sammelartikel"
     },
     {
+      "titel": "Crunchyroll ergänzt zwei Anime-Neuzugänge + Synchro",
+      "artikel": "https://www.anime2you.de/news/1089779/crunchyroll-ergaenzt-spirit-circle-und-mehr/",
+      "tag": "2027-01-08",
+      "anbieter": [
+        "crunchyroll"
+      ],
+      "quelle": "Einzelartikel"
+    },
+    {
       "titel": "Blue Eye Samurai",
       "artikel": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
       "tag": "2027-01-19",
@@ -599,6 +608,16 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Attack on Titan: The Last Attack",
+      "artikel": "https://www.anime2you.de/news/1085611/attack-on-titan-the-last-attack-4k-steelbook/",
+      "tag": "2027-03-05",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc ohne Produktseite",
+      "grund": "ohneKaufweg: Der Artikel nennt keine eindeutige Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
     },
     {
       "titel": "Virgin Road: Die Henkerin und ihre Art zu leben – Vol. 2",

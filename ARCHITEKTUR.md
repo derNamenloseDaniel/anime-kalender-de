@@ -51,7 +51,7 @@ Dateizahl: <!-- kennzahlen:public-dateien -->6499 Dateien in `public/` (Schwelle
 | `index-*.js` (App) | 210,7 KB |
 | `index-*.css` | 25,7 KB |
 | `meta.json` | <!-- kennzahlen:meta-gzip -->2,5 KB gzip, Stand 12.11.2026<!-- /kennzahlen --> |
-| `woche-kacheln.json` (Wochenansicht, nur Kachelfelder; der Start lädt daraus `woche-start.json`, höchstens 10 KB) | <!-- kennzahlen:woche-kacheln-gzip -->10,0 KB gzip (schwankt mit dem Wochenfenster), Stand 12.11.2026<!-- /kennzahlen --> |
+| `woche-kacheln.json` (Wochenansicht, nur Kachelfelder; der Start lädt daraus `woche-start.json`, max. 10 KB) | <!-- kennzahlen:woche-kacheln-gzip -->10,0 KB gzip (schwankt mit dem Wochenfenster), Stand 12.11.2026<!-- /kennzahlen --> |
 | **Summe** | misst `tools/start-budget.mjs` (keine Handzahl) |
 
 Gezählt wird, was der Wächter `tools/start-budget.mjs` misst (Stand 18.10.2026). Die Zeilen für `index-*.js`, `index-*.css` und `index.html` stammen aus dem Bau von `dist` und sind in diesem Stand (25.10.2026) nicht neu gemessen. Ohne Bedienung lädt die Seite danach innerhalb von

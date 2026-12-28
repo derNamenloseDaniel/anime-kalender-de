@@ -1,4 +1,5 @@
 import type { PlatformId, Release, Title } from '../../shared/types.ts'
+import { synchroAngekuendigtBei, titelSynchroAngekuendigt } from '../../shared/ankuendigung.ts'
 import { anbieterVon } from '../../shared/saison-titel.ts'
 import { ersterTermin, hatDeutsch } from '../../shared/saison.ts'
 import { mitAnkuendigung } from './grundlagen.ts'
@@ -58,19 +59,29 @@ export const releasesNachTitel = (releases: Release[]): Map<number, Release[]> =
   return karte
 }
 
-/** Ein Titel des Hauptbestands außerhalb des Kerns als Eintrag der Saison-Datei. */
-export function katalogAusBestand(t: Title, releases: Release[] | undefined) {
+/**
+ * Ein Eintrag der Saison-Dateien, für jeden Titel dieselben Felder. Ob die Synchro angekündigt ist, fragt er wie Titelansicht und Entdecken
+ * (`titelSynchroAngekuendigt`): Bis 28.12.2026 kannte er nur den Simulcast, 14 Serien (One Punch Man, Sekiro) standen als „noch offen“ da.
+ */
+export function saisonEintrag(t: Title, jpStart: string | undefined, name: string | undefined) {
+  const bei = synchroAngekuendigtBei(t)
   return {
     id: t.id,
     titleRomaji: t.titleRomaji,
     titleEn: t.titleEn,
-    titleDe: t.titleDe,
-    coverImage: t.coverImage,
+    titleDe: name,
+    coverImage: jpStart || t.jpSeason ? t.coverImage : undefined,
     episodes: t.episodes,
-    jpStart: t.jpStartTag!,
-    jpSeason: t.jpSeason,
-    jpYear: t.jpYear,
-    ...(mitAnkuendigung(t).ankuendigung?.synchro === 'angekuendigt' ? { angekuendigt: true } : {}),
-    ...deutscheAngabe(t, releases),
+    jpStart,
+    ...(titelSynchroAngekuendigt(t) ? { angekuendigt: true } : {}),
+    ...(bei ? { anbieter: [bei] } : {}),
   }
 }
+
+/** Ein Titel des Hauptbestands außerhalb des Kerns als Eintrag der Saison-Dateien. */
+export const eintragAusBestand = (t: Title, releases: Release[] | undefined, name: string | undefined) => ({
+  ...saisonEintrag(mitAnkuendigung(t), t.jpStartTag, name),
+  jpSeason: t.jpSeason,
+  jpYear: t.jpYear,
+  ...deutscheAngabe(t, releases),
+})

@@ -1640,13 +1640,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:69 Zahl 365 → 0",
+    "name": "shared/ankuendigung.ts:77 Zahl 365 → 0",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "365",
         "ersetze": "0",
-        "zeile": 69
+        "zeile": 77
       }
     ],
     "tests": [
@@ -1658,13 +1658,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:76 Parameter am Aufrufort entfernt (zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map (1. von 1)",
+    "name": "shared/ankuendigung.ts:84 Parameter am Aufrufort entfernt (zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "(zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map(Number)",
         "ersetze": "(zeitraum ?? '').match(/\\b20\\d\\d\\b/g)?.map()",
-        "zeile": 76
+        "zeile": 84
       }
     ],
     "tests": [
@@ -1676,13 +1676,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:76 Parameter am Aufrufort entfernt (zeitraum ?? '').match (1. von 1)",
+    "name": "shared/ankuendigung.ts:84 Parameter am Aufrufort entfernt (zeitraum ?? '').match (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "(zeitraum ?? '').match(/\\b20\\d\\d\\b/g)",
         "ersetze": "(zeitraum ?? '').match()",
-        "zeile": 76
+        "zeile": 84
       }
     ],
     "tests": [
@@ -1694,13 +1694,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:77 Argumente getauscht addDays",
+    "name": "shared/ankuendigung.ts:85 Argumente getauscht addDays",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "addDays(stand, OHNE_JAHR_TAGE)",
         "ersetze": "addDays(OHNE_JAHR_TAGE, stand)",
-        "zeile": 77
+        "zeile": 85
       }
     ],
     "tests": [
@@ -1712,13 +1712,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:77 Parameter am Aufrufort entfernt addDays (1. von 2)",
+    "name": "shared/ankuendigung.ts:85 Parameter am Aufrufort entfernt addDays (1. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "addDays(stand, OHNE_JAHR_TAGE)",
         "ersetze": "addDays(OHNE_JAHR_TAGE)",
-        "zeile": 77
+        "zeile": 85
       }
     ],
     "tests": [
@@ -1730,13 +1730,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:77 Parameter am Aufrufort entfernt addDays (2. von 2)",
+    "name": "shared/ankuendigung.ts:85 Parameter am Aufrufort entfernt addDays (2. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "addDays(stand, OHNE_JAHR_TAGE)",
         "ersetze": "addDays(stand)",
-        "zeile": 77
+        "zeile": 85
       }
     ],
     "tests": [
@@ -1748,13 +1748,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:78 Anweisung → if (false)",
+    "name": "shared/ankuendigung.ts:86 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "return addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)",
         "ersetze": "{ if (false) return addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE) }",
-        "zeile": 78
+        "zeile": 86
       }
     ],
     "tests": [
@@ -1766,13 +1766,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:78 Argumente getauscht addDays",
+    "name": "shared/ankuendigung.ts:86 Argumente getauscht addDays",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)",
         "ersetze": "addDays(ANKUENDIGUNG_FRIST_TAGE, `${Math.max(...jahre)}-12-31`)",
-        "zeile": 78
+        "zeile": 86
       }
     ],
     "tests": [
@@ -1784,13 +1784,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:78 Parameter am Aufrufort entfernt addDays (1. von 2)",
+    "name": "shared/ankuendigung.ts:86 Parameter am Aufrufort entfernt addDays (1. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)",
         "ersetze": "addDays(ANKUENDIGUNG_FRIST_TAGE)",
-        "zeile": 78
+        "zeile": 86
       }
     ],
     "tests": [
@@ -1802,13 +1802,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:78 Parameter am Aufrufort entfernt addDays (2. von 2)",
+    "name": "shared/ankuendigung.ts:86 Parameter am Aufrufort entfernt addDays (2. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "addDays(`${Math.max(...jahre)}-12-31`, ANKUENDIGUNG_FRIST_TAGE)",
         "ersetze": "addDays(`${Math.max(...jahre)}-12-31`)",
-        "zeile": 78
+        "zeile": 86
       }
     ],
     "tests": [
@@ -1820,13 +1820,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:78 Parameter am Aufrufort entfernt Math.max (1. von 1)",
+    "name": "shared/ankuendigung.ts:86 Parameter am Aufrufort entfernt Math.max (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "Math.max(...jahre)",
         "ersetze": "Math.max()",
-        "zeile": 78
+        "zeile": 86
       }
     ],
     "tests": [
@@ -1838,13 +1838,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 && → ||",
+    "name": "shared/ankuendigung.ts:94 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "m.omu === 'synchro-angekuendigt' && m.datum === undefined && heute <= synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "m.omu === 'synchro-angekuendigt' && m.datum === undefined || heute <= synchroOhneTagGiltBis(m.zeitraum, am)",
-        "zeile": 86
+        "zeile": 94
       }
     ],
     "tests": [
@@ -1856,13 +1856,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 && → ||",
+    "name": "shared/ankuendigung.ts:94 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "m.omu === 'synchro-angekuendigt' && m.datum === undefined",
         "ersetze": "m.omu === 'synchro-angekuendigt' || m.datum === undefined",
-        "zeile": 86
+        "zeile": 94
       }
     ],
     "tests": [
@@ -1874,13 +1874,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 === → !==",
+    "name": "shared/ankuendigung.ts:94 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "m.omu === 'synchro-angekuendigt'",
         "ersetze": "m.omu !== 'synchro-angekuendigt'",
-        "zeile": 86
+        "zeile": 94
       }
     ],
     "tests": [
@@ -1892,13 +1892,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 === → !==",
+    "name": "shared/ankuendigung.ts:94 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "m.datum === undefined",
         "ersetze": "m.datum !== undefined",
-        "zeile": 86
+        "zeile": 94
       }
     ],
     "tests": [
@@ -1910,13 +1910,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 <= → <",
+    "name": "shared/ankuendigung.ts:94 <= → <",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "heute <= synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "heute < synchroOhneTagGiltBis(m.zeitraum, am)",
-        "zeile": 86
+        "zeile": 94
       }
     ],
     "tests": [
@@ -1928,13 +1928,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 <= → >",
+    "name": "shared/ankuendigung.ts:94 <= → >",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "heute <= synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "heute > synchroOhneTagGiltBis(m.zeitraum, am)",
-        "zeile": 86
+        "zeile": 94
       }
     ],
     "tests": [
@@ -1946,13 +1946,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 Argumente getauscht synchroOhneTagGiltBis",
+    "name": "shared/ankuendigung.ts:94 Argumente getauscht synchroOhneTagGiltBis",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "synchroOhneTagGiltBis(am, m.zeitraum)",
-        "zeile": 86
+        "zeile": 94
       }
     ],
     "tests": [
@@ -1964,13 +1964,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (1. von 2)",
+    "name": "shared/ankuendigung.ts:94 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (1. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "synchroOhneTagGiltBis(am)",
-        "zeile": 86
+        "zeile": 94
       }
     ],
     "tests": [
@@ -1982,13 +1982,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:86 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (2. von 2)",
+    "name": "shared/ankuendigung.ts:94 Parameter am Aufrufort entfernt synchroOhneTagGiltBis (2. von 2)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "synchroOhneTagGiltBis(m.zeitraum, am)",
         "ersetze": "synchroOhneTagGiltBis(m.zeitraum)",
-        "zeile": 86
+        "zeile": 94
       }
     ],
     "tests": [
@@ -2000,13 +2000,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:89 Parameter am Aufrufort entfernt [a.anbieter, a.zeitraum].filter(Boolean).join (1. von 1)",
+    "name": "shared/ankuendigung.ts:97 Parameter am Aufrufort entfernt [a.anbieter, a.zeitraum].filter(Boolean).join (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "[a.anbieter, a.zeitraum].filter(Boolean).join(' · ')",
         "ersetze": "[a.anbieter, a.zeitraum].filter(Boolean).join()",
-        "zeile": 89
+        "zeile": 97
       }
     ],
     "tests": [
@@ -2018,13 +2018,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:89 Parameter am Aufrufort entfernt [a.anbieter, a.zeitraum].filter (1. von 1)",
+    "name": "shared/ankuendigung.ts:97 Parameter am Aufrufort entfernt [a.anbieter, a.zeitraum].filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "[a.anbieter, a.zeitraum].filter(Boolean)",
         "ersetze": "[a.anbieter, a.zeitraum].filter()",
-        "zeile": 89
+        "zeile": 97
       }
     ],
     "tests": [
@@ -2036,13 +2036,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:92 Parameter am Aufrufort entfernt [`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join (1. von 1)",
+    "name": "shared/ankuendigung.ts:100 Parameter am Aufrufort entfernt [`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "[`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join(', ')",
         "ersetze": "[`bei ${a.anbieter}`, a.zeitraum].filter(Boolean).join()",
-        "zeile": 92
+        "zeile": 100
       }
     ],
     "tests": [
@@ -2054,13 +2054,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:92 Parameter am Aufrufort entfernt [`bei ${a.anbieter}`, a.zeitraum].filter (1. von 1)",
+    "name": "shared/ankuendigung.ts:100 Parameter am Aufrufort entfernt [`bei ${a.anbieter}`, a.zeitraum].filter (1. von 1)",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "[`bei ${a.anbieter}`, a.zeitraum].filter(Boolean)",
         "ersetze": "[`bei ${a.anbieter}`, a.zeitraum].filter()",
-        "zeile": 92
+        "zeile": 100
       }
     ],
     "tests": [
@@ -2072,13 +2072,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 ?: Zweige vertauscht",
+    "name": "shared/ankuendigung.ts:114 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt' ? t.ankuendigung : undefined",
         "ersetze": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt' ? undefined : t.ankuendigung",
-        "zeile": 106
+        "zeile": 114
       }
     ],
     "tests": [
@@ -2090,13 +2090,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 && → ||",
+    "name": "shared/ankuendigung.ts:114 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne' && !t.westlich && t.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "antwortArt === 'ohne' && !t.westlich || t.ankuendigung?.synchro === 'angekuendigt'",
-        "zeile": 106
+        "zeile": 114
       }
     ],
     "tests": [
@@ -2108,13 +2108,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 && → ||",
+    "name": "shared/ankuendigung.ts:114 && → ||",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne' && !t.westlich",
         "ersetze": "antwortArt === 'ohne' || !t.westlich",
-        "zeile": 106
+        "zeile": 114
       }
     ],
     "tests": [
@@ -2126,13 +2126,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 === → !==",
+    "name": "shared/ankuendigung.ts:114 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "antwortArt === 'ohne'",
         "ersetze": "antwortArt !== 'ohne'",
-        "zeile": 106
+        "zeile": 114
       }
     ],
     "tests": [
@@ -2144,13 +2144,13 @@
     ]
   },
   {
-    "name": "shared/ankuendigung.ts:106 === → !==",
+    "name": "shared/ankuendigung.ts:114 === → !==",
     "aenderungen": [
       {
         "datei": "shared/ankuendigung.ts",
         "suche": "t.ankuendigung?.synchro === 'angekuendigt'",
         "ersetze": "t.ankuendigung?.synchro !== 'angekuendigt'",
-        "zeile": 106
+        "zeile": 114
       }
     ],
     "tests": [

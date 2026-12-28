@@ -287,6 +287,12 @@ globalThis.akPrimeFrameStumm = (leben, adresse) =>
     ? `Frame antwortet nicht (Skript lebte, kein Ergebnis in 90 s) · Adresse ${leben.href || adresse || '(unbekannt)'} · Seitentitel „${String(leben.titel ?? '').trim() || '(leer)'}“`
     : `Frame antwortet nicht (nichts empfangen: das Skript im Frame meldete sich nie) · ${adresse ? `Frame-Adresse ${adresse}` : 'Frame-Adresse nicht lesbar'}`
 
+/*
+  „Keine Folgen“ ist ein Endzustand des Knopfes (er erscheint erst nach 8 s ohne Fortschritt): Steht er weitere 5 s, wartet der Frame
+  nicht bis zur Frist von 60 s (28.12.2026: sechs solche Seiten, je rund 60 s je Besuch).
+*/
+globalThis.akPrimeLeerSteht = (text, stillMs) => stillMs >= 5000 && /führt bei Amazon keine Folgen$/.test(String(text ?? ''))
+
 /* Frist-Ergebnis als [ok, grund] für `frameFertig`; Gelesenes aus dem Stand (`gesehen`) benennt, was fehlt. */
 globalThis.akPrimeFrist = (text, gesehen) => {
   const a = globalThis.akPrimeFristErgebnis(text)

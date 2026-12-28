@@ -42,7 +42,7 @@ async function fall(name: string): Promise<void> {
   const { EMPTY_FILTERS } = await import('../web/src/lib/filters.ts')
   const { baueDataset } = await import('../web/src/lib/data.ts')
   const meta = { genres: ['Action', 'Drama'], keywords: ['Schule'], platforms: [], providers: [], years: [2026], titleCount: 2 }
-  const liste = [900001, 900002].map((id) => ({ id, slug: String(id), titleDe: `Titel ${id}`, format: 'TV', genres: ['Action'], keywords: [], streams: [], dubConfidence: 'high', coverImage: `https://image.tmdb.org/t/p/w500/${id}.jpg` })) as unknown as Title[]
+  const liste = [900001, 900002].map((id) => ({ id, slug: String(id), titleDe: `Titel ${id}`, format: 'TV', genres: ['Action'], keywords: [], streams: [], dubConfidence: 'high', land: id === 900002 ? 'KR' : undefined, coverImage: `https://image.tmdb.org/t/p/w500/${id}.jpg` })) as unknown as Title[]
   const data = baueDataset(liste, [], [], meta as never)
   const filters = name === 'filter' ? { ...EMPTY_FILTERS, genres: ['Action'] } : EMPTY_FILTERS
   const nichts = () => undefined
@@ -102,7 +102,9 @@ async function zahlen({ dom, bis, zeige }: ZahlenBuehne): Promise<Record<string,
   await bis(offen)
   await zeige(false)
   await act(async () => { await new Promise((f) => setTimeout(f, 50)) })
-  const waehrend = offen() && !mitZahl()
+  /* Die Gruppe „Herkunft“ steht erst mit Zahlen da. */
+  const herkunft = () => seite.textContent.includes('Südkorea')
+  const waehrend = offen() && !mitZahl() && !herkunft()
   await zeige(false, ['Drama'])
   await bis(mitZahl)
   const nachWahl = mitZahl()
@@ -111,7 +113,7 @@ async function zahlen({ dom, bis, zeige }: ZahlenBuehne): Promise<Record<string,
   const zu = !offen()
   await tippe()
   await bis(mitZahl)
-  return { waehrend, nachWahl, zu, wiederOffen: mitZahl() }
+  return { waehrend, nachWahl, zu, wiederOffen: mitZahl() && herkunft() }
 }
 
 /** Der Takt von `planeNachladen` von Hand: einmal mit einer wartenden Kachel im Bild, einmal ohne. */

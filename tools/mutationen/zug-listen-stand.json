@@ -1,6 +1,6 @@
 [
 {"name":"Kontrolle unmutiert","aenderungen":[],"tests":["node tools/zug-listen-stand.test.mjs","node tools/nacht-merger-listen.test.mjs"]},
-{"name":"nurListen: unlesbare Überschneidung","datei":"tools/zug-listen-stand.mjs","suche":"Array.isArray(ueber) && ueber.length > 0","ersetze":"ueber?.length > 0 && ueber !== null","tests":["node tools/zug-listen-stand.test.mjs"]},
+{"name":"nurListen: unlesbare Überschneidung","datei":"tools/zug-listen-stand.mjs","suche":"Array.isArray(ueber) && ","ersetze":"","tests":["node tools/zug-listen-stand.test.mjs"]},
 {"name":"nurListen: leere Überschneidung zählt","datei":"tools/zug-listen-stand.mjs","suche":" && ueber.length > 0","ersetze":"","tests":["node tools/zug-listen-stand.test.mjs"]},
 {"name":"nurListen: eine Liste genügt","datei":"tools/zug-listen-stand.mjs","suche":"ueber.every(istMutationsliste)","ersetze":"ueber.some(istMutationsliste)","tests":["node tools/zug-listen-stand.test.mjs"]},
 {"name":"Beleg fragt nicht, ob nur Listen im Weg sind","datei":"tools/zug-listen-stand.mjs","suche":"    if (!nurListen(lage.gemeinsam)) return { frei: false, text: 'nicht nur Mutantenlisten' }\n","ersetze":"","tests":["node tools/zug-listen-stand.test.mjs"]},

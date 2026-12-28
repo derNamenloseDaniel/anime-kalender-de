@@ -84,10 +84,10 @@ function ghMit(z, koepfe) {
 }
 
 /** Ein Lauf über `nummern` (in dieser Reihenfolge erstellt); `git` darf Aufrufe abfangen. */
-function fahre(nummern, { zugStand = zug, git: fange = null, prs = PRS } = {}) {
-  const koepfe = new Map(nummern.map((n, i) => [901 + i, k.commit(basis, prs[n])]))
-  const dateien = Object.fromEntries(nummern.map((n, i) => [901 + i, Object.keys(prs[n])]))
-  const z = zaehlerWelt({ anzahl: nummern.length, zug: { vorab: ['x'], dateien } })
+function fahre(nummern, { zugStand = zug, git: fange = null, ohneUrteil = [] } = {}) {
+  const koepfe = new Map(nummern.map((n, i) => [901 + i, k.commit(basis, PRS[n])]))
+  const dateien = Object.fromEntries(nummern.map((n, i) => [901 + i, Object.keys(PRS[n])]))
+  const z = zaehlerWelt({ anzahl: nummern.length, zug: { vorab: ['x'], dateien, ohneUrteil: ohneUrteil.map((n) => 901 + nummern.indexOf(n)) } })
   const klon = k.klone(zugStand)
   const git = (args) => fange?.(args) ?? klon(args)
   const alle = []
@@ -137,6 +137,11 @@ for (const [n, geprueft] of [[8480, 1], [8485, 2]]) {
   const kaputt = k.commit(basis, { [ANZEIGE]: quelltext('anzeige', ['neu']), [LISTE]: filmListe({ anzeige: 1 }), 'tools/mutationen/neu.json': filmListe({ anzeige: 1 }) })
   const r = fahre([8480], { zugStand: kaputt })
   pruefe('8480 schiebt eine Quelle, auf die eine neue Liste von zug zeigt -> Nachzug, mit Grund', gleich([r.gemergt, r.nachgezogen], [[], [8480]]) && r.mit('MUTANTENLISTEN')[0]?.endsWith('neu.json: 4 verrutschte Anker, erlaubt 0'), r.alle)
+  pruefe('… und kommt gar nicht erst an die Tore vor dem Merge', r.mit('ZEIT')[0]?.includes('listen ') && !r.mit('ZEIT')[0].includes('nachrechnen'), r.alle)
+}
+{
+  const r = fahre([8480], { ohneUrteil: [8480] })
+  pruefe('8480 ohne Prüfer-Urteil: nicht frei, und gerechnet wird dafür nichts', gleich([r.gemergt, r.nachgezogen, r.mit('MUTANTENLISTEN')], [[], [], []]), r.alle)
 }
 {
   // Alles bis zum Beleg ist lesbar; das Holen des Kopfs scheitert

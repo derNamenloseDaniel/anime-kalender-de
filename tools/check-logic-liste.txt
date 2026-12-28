@@ -977,6 +977,7 @@ pipeline/check-studio-von-hand.ts
 pipeline/check-stuetzpunkt-ueberholt.ts
 pipeline/check-stumme-quellen.ts
 pipeline/check-such-chip.ts
+pipeline/check-such-varianten.ts
 pipeline/check-suchadressen-endzustand.ts
 pipeline/check-suchadressen-entfernen.ts
 pipeline/check-eigene-namen.ts

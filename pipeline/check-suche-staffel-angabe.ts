@@ -4,7 +4,7 @@
  * Aufruf: npx tsx pipeline/check-suche-staffel-angabe.ts
  */
 import { sucheMitFundstellen, sucheZweistufig, woerter } from '../web/src/lib/search.ts'
-import { ohneStaffelAngabe } from '../web/src/lib/such-varianten.ts'
+import { zerlegeEingabe } from '../web/src/lib/such-varianten.ts'
 
 type T = { name: string }
 const titel: T[] = [
@@ -19,6 +19,9 @@ const titel: T[] = [
   { name: 'Dr. Stone' },
 ]
 const suche = (q: string): string[] => sucheZweistufig(titel, q, (t) => [t.name], (t) => [t.name]).map((t) => t.name)
+
+/** Was nach dem Streichen der Staffelangabe zu suchen bleibt; `undefined`, wenn nichts zu streichen war. */
+const rest = (q: string): string | undefined => zerlegeEingabe(woerter(q))?.rest.join(' ')
 
 let fehler = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -47,16 +50,16 @@ for (const q of ['Mighty Nein', 'Mighty Nein Season 2']) {
 }
 pruefe('Re:ZERO Season 2 bleibt die Staffel-Karte vorn', suche('Re:Zero Season 2')[0], 'Re:ZERO -Starting Life in Another World- Season 2')
 pruefe('eine Zahl ohne Staffelwort bleibt Pflicht', suche('Mighty 2'), [])
-pruefe('nur die Angabe: nichts zu streichen', ohneStaffelAngabe(woerter('Season 2'))?.join(' '), undefined)
-pruefe('Angabe wird gestrichen', ohneStaffelAngabe(woerter('The Mighty Nein’ Season 2'))?.join(' '), 'the mighty nein')
-pruefe('ohne Angabe: undefined', ohneStaffelAngabe(woerter('Mighty Nein'))?.join(' '), undefined)
+pruefe('nur die Angabe: kein Name bleibt', rest('Season 2'), '')
+pruefe('Angabe wird gestrichen', rest('The Mighty Nein’ Season 2'), 'the mighty nein')
+pruefe('ohne Angabe: undefined', rest('Mighty Nein'), undefined)
 /* Gewolltes Verhalten: der Rückfall zeigt das Werk auch für eine Staffel, die es (noch) nicht gibt. */
 pruefe('Staffel ohne Termin: Werk statt nichts (Attack on Titan Season 9)', suche('Attack on Titan Season 9'), ['Attack on Titan'])
 pruefe('Staffel ohne Termin: Werk statt nichts (Dr. Stone Season 4)', suche('Dr. Stone Season 4'), ['Dr. Stone'])
 /* Eine Jahreszahl ist keine Staffelnummer (Zahl höchstens zweistellig). */
-pruefe('Season 2024 ist keine Staffelangabe', ohneStaffelAngabe(woerter('Mighty Nein Season 2024'))?.join(' '), undefined)
+pruefe('Season 2024 ist keine Staffelangabe', rest('Mighty Nein Season 2024'), undefined)
 pruefe('Season 2024 findet das Werk nicht', suche('The Mighty Nein Season 2024'), [])
-pruefe('Season ohne Zahl bleibt', ohneStaffelAngabe(woerter('Mighty Nein Season'))?.join(' '), undefined)
+pruefe('Season ohne Zahl bleibt', rest('Mighty Nein Season'), undefined)
 
 console.log(`${fehler ? '✖' : '✓'} Suche mit Staffelangabe: ${fehler} Fehler`)
 process.exit(fehler ? 1 : 0)

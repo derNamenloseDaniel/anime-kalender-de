@@ -35,6 +35,19 @@ export const istAmazonMxPlayer = (anbieter: string): boolean => /^amazon mx play
  */
 const istAnisearchDisc = (w: WatchLink): boolean => w.kind === 'buy' && w.name === 'aniSearch'
 
+interface WegeOhneWeg {
+  titles: Map<number, Title>
+  jw: Record<string, JwEintrag>
+  /** Nein-Handbelege (`neinHandbelege`): Ein Weg zu einem Anbieter, den eine Handprüfung verneint hat, wird nicht angelegt. */
+  handNein: Set<string>
+  tmdbMehrdeutig: Set<string>
+  istTot: IstTot
+  /** `entfernteVerweise()`: Titel und Plattform, deren Verweis ein früherer Lauf entfernt hat; bei Titeln mit Wegen kommt dort nichts zurück. */
+  entfernt?: ReadonlySet<string>
+  /** `crKatalogNein`: Der deutsche Crunchyroll-Katalog verneint Deutsch für den Titel; dann kommt bei Titeln ohne Weg kein Crunchyroll-Weg (N-813). */
+  crNein?: (title: Title, kanalUrl?: string) => boolean
+}
+
 /**
  * **Ein Titel ohne jeden Bezugsweg — was JustWatch dazu kennt.**
  *
@@ -58,18 +71,7 @@ const istAnisearchDisc = (w: WatchLink): boolean => w.kind === 'buy' && w.name =
  * | ohne Stream, aber mit anderem Weg: nur digitale Wege, kein Disc-Händler | ein geprüfter Weg bei einem Anbieter beantwortet die Frage nach den anderen nicht (26.12.2026) |
  * | höchstens vier je Titel | eine Liste von zwölf Amazon-Varianten beantwortet keine Frage |
  */
-export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istTot, entfernt = new Set(), crNein = () => false }: {
-  titles: Map<number, Title>
-  jw: Record<string, JwEintrag>
-  /** Nein-Handbelege (`neinHandbelege`): Ein Weg zu einem Anbieter, den eine Handprüfung verneint hat, wird nicht angelegt. */
-  handNein: Set<string>
-  tmdbMehrdeutig: Set<string>
-  istTot: IstTot
-  /** `entfernteVerweise()`: Titel und Plattform, deren Verweis ein früherer Lauf entfernt hat; bei Titeln mit Wegen kommt dort nichts zurück. */
-  entfernt?: ReadonlySet<string>
-  /** `crKatalogNein`: Der deutsche Crunchyroll-Katalog verneint Deutsch für den Titel; dann kommt bei Titeln ohne Weg kein Crunchyroll-Weg (N-813). */
-  crNein?: (title: Title, kanalUrl?: string) => boolean
-}) {
+export function ergaenzeWegeOhneWeg({ titles, jw, handNein, tmdbMehrdeutig, istTot, entfernt = new Set(), crNein = () => false }: WegeOhneWeg) {
   let jwWege = 0
   for (const title of titles.values()) {
     /* Ohne Stream, aber mit anderem Bezugsweg: nur digitale Wege dazu, nie ein Disc-Händler (PR 3018, PR 3029). */

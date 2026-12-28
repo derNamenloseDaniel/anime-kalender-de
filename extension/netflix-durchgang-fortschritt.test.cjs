@@ -239,7 +239,7 @@ const funktionAus = (kopf) => {
     const sp = { 'ak-netflix-erledigt': String(erledigt) }
     const ergebnis = {}
     new Function(
-      'selbstAn', 'selbstGezaehlt', 'akNetflixBesuchtStand', 'akNetflixEnde', 'bremse', 'taktTun', 'durchgangBesitzer', 'meinTab', 'fertigeTitel', 'selbstUebersprungen', 'offeneTitel', 'vorfallMelden', 'durchgangEndeZeigen', 'DURCHLAUF', 'durchlaufKnopfZeigen', 'sessionStorage', 'LAUF_SCHLUESSEL', 'console', 'ergebnis', 'sp',
+      'selbstAn', 'selbstGezaehlt', 'akNetflixBesuchtStand', 'akNetflixEnde', 'bremse', 'taktTun', 'durchgangBesitzer', 'meinTab', 'gesendeteTitel', 'selbstUebersprungen', 'offeneTitel', 'vorfallMelden', 'durchgangEndeZeigen', 'DURCHLAUF', 'durchlaufKnopfZeigen', 'sessionStorage', 'LAUF_SCHLUESSEL', 'console', 'ergebnis', 'sp',
       `let durchgangEnde = null\n${funktionAus('function laufBeenden(grund)')}\nlaufBeenden('kein offener Auftrag mehr')`,
     )(true, 1, () => Number(sp['ak-netflix-erledigt']) + 1, (g, u, f, besucht) => { ergebnis.besucht = besucht; return {} }, { zuruecksetzen() {} }, { aufraeumen() {}, schreiben() {} }, null, 'a', new Map(), new Map(), {}, () => {}, () => {}, {}, () => {}, { removeItem() {} }, 'k', { log() {} }, ergebnis, sp)
     return ergebnis.besucht

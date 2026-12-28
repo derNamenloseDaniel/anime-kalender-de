@@ -91,27 +91,38 @@ export async function leseZurueck(env: Env, jetzt: number): Promise<Map<string, 
   return ergebnis
 }
 
+/**
+ * Der Grund, mit dem die Erweiterung meldet, dass Netflix die offene Staffel nicht führt (`AK_NETFLIX_STAFFEL_FEHLT`, 27.12.2026): ein Urteil, keine
+ * Zurückstellung. Solche Titel zählen weder als offen noch als zurückgestellt; die Erweiterung nimmt das Urteil zurück, wenn sich die Staffelzahl ändert.
+ */
+export const GRUND_STAFFEL_FEHLT = 'Staffel gibt es bei Netflix nicht'
+
 /** `zwilling`: zählt nicht und ist nie `ziel` (`pruefung-zwillinge.ts`). */
-type Ziel = { url: string; titel: string; zurueck?: true; zwilling?: true }
+type Ziel = { url: string; titel: string; staffeln?: number[]; zurueck?: true; zwilling?: true }
 
 /**
- * Ein gerechneter Anbieter des Prüfstands ohne seine zurückgestellten Titel: `titel` sinkt, `zurueck` zählt sie,
+ * Ein gerechneter Anbieter des Prüfstands ohne seine zurückgestellten Titel: `titel` sinkt, `zurueck` zählt sie (ohne die Urteile `GRUND_STAFFEL_FEHLT`),
  * `ziel` zeigt auf den ersten nicht zurückgestellten, die Zurückgestellten stehen am Ende von `ziele` mit `zurueck: true`.
  * **`ziele` verliert keinen Eintrag:** die Erweiterung hält für erledigt, was dort fehlt, und räumte sonst ihre eigene
  * Zurückstellung ab.
  */
-export function ohneZurueck<A extends { plattform: string; titel: number; ziel: string | null; ziele: Ziel[] }>(a: A, zurueck: Map<string, ZurueckEintraege>) {
+export function ohneZurueck<A extends { plattform: string; offen: number; titel: number; ziel: string | null; ziele: Ziel[] }>(a: A, zurueck: Map<string, ZurueckEintraege>) {
   const eintraege = zurueck.get(a.plattform)
   const still = (z: Ziel) => eintraege !== undefined && Object.hasOwn(eintraege, zurueckKennung(z.url) ?? '')
+  const fehlt = (z: Ziel) => still(z) && eintraege![zurueckKennung(z.url)!]!.grund === GRUND_STAFFEL_FEHLT
   /* Die ersten `titel` Einträge sind Titelseiten, danach folgen Suchadressen (`rechneAnbieter`). */
-  const zurueckAnzahl = a.ziele.slice(0, a.titel).filter(still).length
+  const titelseiten = a.ziele.slice(0, a.titel)
+  const stillAnzahl = titelseiten.filter(still).length
+  const ohneStaffel = titelseiten.filter(fehlt)
+  /* `offen` zählt Staffeln: Die fehlenden sind keine Arbeit mehr (ohne Staffelangabe eine je Titel). */
+  const offen = Math.max(0, a.offen - ohneStaffel.reduce((n, z) => n + (z.staffeln?.length || 1), 0))
   const offene = a.ziele.filter((z) => !still(z))
   const stille = a.ziele.filter(still).map((z) => ({ ...z, zurueck: true as const }))
-  return { ...a, titel: a.titel - zurueckAnzahl, zurueck: zurueckAnzahl, ziel: primeUebersicht(offene.find((z) => !z.zwilling)?.url ?? null), ziele: [...offene, ...stille] }
+  return { ...a, offen, titel: a.titel - stillAnzahl, zurueck: stillAnzahl - ohneStaffel.length, ziel: primeUebersicht(offene.find((z) => !z.zwilling)?.url ?? null), ziele: [...offene, ...stille] }
 }
 
 /** Rechnet jeden Anbieter und nimmt die noch gültigen Zurückstellungen heraus (eine D1-Lesung je Aufruf). */
-export async function rechneOhneZurueck<R, A extends { plattform: string; titel: number; ziel: string | null; ziele: Ziel[] }>(
+export async function rechneOhneZurueck<R, A extends { plattform: string; offen: number; titel: number; ziel: string | null; ziele: Ziel[] }>(
   { env, jetzt, roh, rechne }: { env: Env; jetzt: number; roh: R[]; rechne: (r: R) => A },
 ) {
   const zurueck = await leseZurueck(env, jetzt)

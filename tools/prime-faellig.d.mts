@@ -22,7 +22,7 @@ export interface PrimeMessung {
 
 /** Was die Seitenwahl von einem Termin und einem Beleg liest. */
 type SeitenTermin = Pick<Release, 'titleId' | 'platform' | 'meldungSeite' | 'platformUrl'>
-type SeitenBeleg = { anilistId: number; platform: string; available?: boolean; url?: string }
+type SeitenBeleg = { anilistId: number; platform: string; available?: boolean; staffelseiteGesperrt?: boolean; url?: string }
 
 export const UNGEMESSEN_TAGE: number
 export function seiteZuPruefen(r: SeitenTermin | undefined, belege: readonly SeitenBeleg[]): string | undefined

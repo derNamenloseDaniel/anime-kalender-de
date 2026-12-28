@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { appendFileSync, cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { NACH_DEM_BAU_UMGESCHRIEBEN, dateiKennungen } from '../tools/daten-kennungen.ts'
@@ -11,12 +11,12 @@ const daten = join(wurzel, 'daten')
 mkdirSync(join(daten, 'voices'), { recursive: true })
 mkdirSync(join(daten, 'cartoon-seiten'))
 for (const name of ['events.json', 'releases.json', 'titles-core.json', 'woche-kacheln.json', 'news-kopf.json', 'entdecken-kopf.json', 'cartoon-seiten/0.json', 'meta.json', 'patchnotes.json']) writeFileSync(join(daten, name), JSON.stringify(name))
-/* „Entdecken“ mit acht Titeln (die Bilder sind das siebte und achte), „News“ mit zwei Kinofilmen: Der eine läuft am Tag der Daten (nicht der Uhr) zum letzten Mal. Ein Cover trägt ein `<`. */
+/* „Entdecken“ mit acht Titeln (die Bilder sind das siebte und achte), „News“ mit zwei Kinostarts für die große Kachel: Der beliebtere startet am Tag der Daten (nicht der Uhr), am Tag danach steht dort der andere. Ein Cover trägt ein `<`. */
 const cover = (id: number | string) => ({ id, genres: [], coverImage: `https://image.tmdb.org/t/p/w500/${id}.jpg` })
 writeFileSync(join(daten, 'entdecken-kopf.json'), JSON.stringify({ titles: [1, 2, 3, 4, 5, 6, 7, 8].map(cover), releases: [] }))
-writeFileSync(join(daten, 'news-kopf.json'), JSON.stringify({ titles: [cover(9), { ...cover('10<'), id: 10 }], releases: [{ titleId: 9, platform: 'kino', cinemaUntil: '2026-11-10', schedule: { firstEpisodeDate: '2026-11-01' } }, { titleId: 10, platform: 'kino', schedule: { firstEpisodeDate: '2026-11-20' } }] }))
+writeFileSync(join(daten, 'news-kopf.json'), JSON.stringify({ titles: [], releases: [], news: ([[9, 9, 50, '2026-11-10'], [10, '10<', 1, '2026-11-20']] as const).map(([titelId, bild, beliebt, datum]) => ({ am: '2026-11-09', titelId, titel: `T${titelId}`, beliebt, cover: cover(bild).coverImage, meldungen: [{ art: 'kino', platform: 'kino', datum }] })) }))
 const bild = (id: number | string, breite: number, stufen: number[]) => ({ src: `https://image.tmdb.org/t/p/w${stufen.at(-1)}/${id}.jpg`, srcSet: stufen.map((w) => `https://image.tmdb.org/t/p/w${w}/${id}.jpg ${w}w`).join(', '), sizes: `${breite}px` })
-const BILDER = JSON.stringify({ news: [['2026-11-10', bild(9, 150, [92, 154, 185])], ['2026-11-11', bild('10<', 150, [92, 154, 185])]], entdecken: [['', bild(7, 92, [92, 154])], ['', bild(8, 92, [92, 154])]] }).replace(/</g, '\\u003c')
+const BILDER = JSON.stringify({ news: [['2026-11-10', bild(9, 180, [92, 154, 185, 342])], ['2026-11-11', bild('10<', 180, [92, 154, 185, 342])]], entdecken: [['', bild(7, 92, [92, 154])], ['', bild(8, 92, [92, 154])]] }).replace(/</g, '\\u003c')
 writeFileSync(join(daten, 'voices', '1.json'), '{}')
 
 const echt = dateiKennungen(daten, NACH_DEM_BAU_UMGESCHRIEBEN)
@@ -118,6 +118,22 @@ for (const [schluessel, datei] of [['meta', 'meta.json'], ['titles-core', 'title
   const unvollstaendig = gut()
   unvollstaendig.html = unvollstaendig.html.replace(new RegExp(`"${schluessel}":"[^"]*",?`), '').replace(',}', '}')
   erwarte(`Vorladen ohne ${datei}`, unvollstaendig, 1, `Vorladen: ${datei} fehlt`)
+}
+
+/* Eine geteilte Kopfdatei der News braucht ihren zweiten Teil, im Bau und im Vorlade-Skript. */
+for (const [name, da, vorgeladen, teil] of [['ganz', true, true, ''], ['ohne Datei', false, true, 'news-rest.json fehlt, news-kopf.json trägt nur den Anfang'], ['ohne Vorladen', true, false, 'Vorladen: news-rest.json fehlt']] as const) {
+  const geteilt = gut()
+  geteilt.nachBau = (d) => {
+    const kopf = JSON.parse(readFileSync(join(d, 'news-kopf.json'), 'utf8'))
+    writeFileSync(join(d, 'news-kopf.json'), JSON.stringify({ ...kopf, erst: {} }))
+    if (da) writeFileSync(join(d, 'news-rest.json'), '{}')
+    const neu = dateiKennungen(d, NACH_DEM_BAU_UMGESCHRIEBEN)
+    const seite = readFileSync(join(d, '../index.html'), 'utf8').replace(`news-kopf.json?v=${echt['news-kopf.json']}`, `news-kopf.json?v=${neu['news-kopf.json']}`)
+    writeFileSync(join(d, '../index.html'), vorgeladen ? seite.replace('var A = {', `var A = {"news-rest":"/data/news-rest.json?v=${neu['news-rest.json'] ?? 'v1'}",`) : seite)
+    writeFileSync(join(d, 'meta.json'), JSON.stringify({ generatedAt: '2026-11-10T03:00:00Z', dateien: neu }))
+    writeFileSync(join(d, '../assets/index-x.js'), JSON.stringify({ ...neu, 'meta.json': 'v1', 'patchnotes.json': 'v1' }))
+  }
+  erwarte(`geteilte News-Kopfdatei ${name}`, geteilt, teil ? 1 : 0, teil)
 }
 
 const ohnePaket = gut()

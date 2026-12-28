@@ -1506,8 +1506,8 @@
   "aenderungen": [
    {
     "datei": "pipeline/lib/staffelsumme.ts",
-    "suche": "return [\n    ...offen.filter((k) => !erlaubt.includes(k)).map((k) => `Netflix ${k}: Liste ab Staffel > 1 ohne Umrechnungsvermerk, steht nicht unter den offenen Fällen`),\n    ...erlaubt.filter((k) => listen[k] && !offen.includes(k)).map((k) => `Netflix ${k}: steht unter den offenen Fällen, ist aber umgerechnet – Eintrag in OFFEN_OHNE_ZUORDNUNG streichen`),\n  ]",
-    "ersetze": "{ if (false) return [\n    ...offen.filter((k) => !erlaubt.includes(k)).map((k) => `Netflix ${k}: Liste ab Staffel > 1 ohne Umrechnungsvermerk, steht nicht unter den offenen Fällen`),\n    ...erlaubt.filter((k) => listen[k] && !offen.includes(k)).map((k) => `Netflix ${k}: steht unter den offenen Fällen, ist aber umgerechnet – Eintrag in OFFEN_OHNE_ZUORDNUNG streichen`),\n  ] }",
+    "suche": "return erlaubt.filter((k) => listen[k] && !offen.includes(k))",
+    "ersetze": "if (listen) return []; return erlaubt.filter((k) => listen[k] && !offen.includes(k))",
     "zeile": 110
    }
   ],
@@ -1517,28 +1517,41 @@
   ]
  },
  {
-  "name": "pipeline/lib/staffelsumme.ts:111 Parameter am Aufrufort entfernt offen.filter((k) => !erlaubt.includes(k)).map (1. von 1)",
+  "name": "pipeline/check-handbelege.ts: neue Liste wird nicht genannt",
   "aenderungen": [
    {
-    "datei": "pipeline/lib/staffelsumme.ts",
-    "suche": "offen.filter((k) => !erlaubt.includes(k)).map((k) => `Netflix ${k}: Liste ab Staffel > 1 ohne Umrechnungsvermerk, steht nicht unter den offenen Fällen`)",
-    "ersetze": "offen.filter((k) => !erlaubt.includes(k)).map()",
-    "zeile": 111
+    "datei": "pipeline/check-handbelege.ts",
+    "suche": "const neu = neuOffen(offen, OFFEN_OHNE_ZUORDNUNG)",
+    "ersetze": "const neu: string[] = []",
+    "zeile": 392
    }
   ],
   "tests": [
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme.ts",
-   "node node_modules/tsx/dist/cli.mjs pipeline/check-staffelsumme-gruppe.ts"
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-handbelege-anbieter-zaehlung-lauf.ts"
   ]
  },
  {
-  "name": "pipeline/lib/staffelsumme.ts:111 Parameter am Aufrufort entfernt offen.filter (1. von 1)",
+  "name": "pipeline/check-handbelege.ts: neue Liste hält den Bestand wieder an",
+  "aenderungen": [
+   {
+    "datei": "pipeline/check-handbelege.ts",
+    "suche": "const ratsche = verletzteRatsche(offen, OFFEN_OHNE_ZUORDNUNG, listen)",
+    "ersetze": "const ratsche = [...verletzteRatsche(offen, OFFEN_OHNE_ZUORDNUNG, listen), ...neuOffen(offen, OFFEN_OHNE_ZUORDNUNG)]",
+    "zeile": 385
+   }
+  ],
+  "tests": [
+   "node node_modules/tsx/dist/cli.mjs pipeline/check-handbelege-anbieter-zaehlung-lauf.ts"
+  ]
+ },
+ {
+  "name": "pipeline/lib/staffelsumme.ts:118 Parameter am Aufrufort entfernt offen.filter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/staffelsumme.ts",
     "suche": "offen.filter((k) => !erlaubt.includes(k))",
     "ersetze": "offen.filter()",
-    "zeile": 111
+    "zeile": 118
    }
   ],
   "tests": [
@@ -1547,13 +1560,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/staffelsumme.ts:111 Parameter am Aufrufort entfernt erlaubt.includes (1. von 1)",
+  "name": "pipeline/lib/staffelsumme.ts:118 Parameter am Aufrufort entfernt erlaubt.includes (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/staffelsumme.ts",
     "suche": "erlaubt.includes(k)",
     "ersetze": "erlaubt.includes()",
-    "zeile": 111
+    "zeile": 118
    }
   ],
   "tests": [
@@ -1562,13 +1575,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/staffelsumme.ts:112 Parameter am Aufrufort entfernt erlaubt.filter((k) => listen[k] && !offen.includes(k)).map (1. von 1)",
+  "name": "pipeline/lib/staffelsumme.ts:110 Parameter am Aufrufort entfernt erlaubt.filter((k) => listen[k] && !offen.includes(k)).map (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/staffelsumme.ts",
     "suche": "erlaubt.filter((k) => listen[k] && !offen.includes(k)).map((k) => `Netflix ${k}: steht unter den offenen Fällen, ist aber umgerechnet – Eintrag in OFFEN_OHNE_ZUORDNUNG streichen`)",
     "ersetze": "erlaubt.filter((k) => listen[k] && !offen.includes(k)).map()",
-    "zeile": 112
+    "zeile": 110
    }
   ],
   "tests": [
@@ -1577,13 +1590,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/staffelsumme.ts:112 Parameter am Aufrufort entfernt erlaubt.filter (1. von 1)",
+  "name": "pipeline/lib/staffelsumme.ts:110 Parameter am Aufrufort entfernt erlaubt.filter (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/staffelsumme.ts",
     "suche": "erlaubt.filter((k) => listen[k] && !offen.includes(k))",
     "ersetze": "erlaubt.filter()",
-    "zeile": 112
+    "zeile": 110
    }
   ],
   "tests": [
@@ -1592,13 +1605,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/staffelsumme.ts:112 && → ||",
+  "name": "pipeline/lib/staffelsumme.ts:110 && → ||",
   "aenderungen": [
    {
     "datei": "pipeline/lib/staffelsumme.ts",
     "suche": "listen[k] && !offen.includes(k)",
     "ersetze": "listen[k] || !offen.includes(k)",
-    "zeile": 112
+    "zeile": 110
    }
   ],
   "tests": [
@@ -1607,13 +1620,13 @@
   ]
  },
  {
-  "name": "pipeline/lib/staffelsumme.ts:112 Parameter am Aufrufort entfernt offen.includes (1. von 1)",
+  "name": "pipeline/lib/staffelsumme.ts:110 Parameter am Aufrufort entfernt offen.includes (1. von 1)",
   "aenderungen": [
    {
     "datei": "pipeline/lib/staffelsumme.ts",
     "suche": "offen.includes(k)",
     "ersetze": "offen.includes()",
-    "zeile": 112
+    "zeile": 110
    }
   ],
   "tests": [

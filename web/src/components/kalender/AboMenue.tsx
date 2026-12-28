@@ -4,6 +4,7 @@ import { useLang } from '../../lib/i18n.tsx'
 import { useNewsletterVerbindung } from '../../lib/newsletterSync.ts'
 import { useInstall } from '../../lib/pwa.ts'
 import { InstallZeile } from '../InstallPrompt.tsx'
+import { nachFensterZu } from '../../lib/use-verlauf-eintrag.ts'
 import { pushAktivGemerkt, pushAusschalten, pushEinschalten, pushMoeglich } from '../../lib/push.ts'
 import { Schwebe } from './Schwebe.tsx'
 import { BurgerZeichen, GlockenZeichen, KalenderZeichen, PostZeichen, ZahnradZeichen } from './Zeichen.tsx'
@@ -19,7 +20,7 @@ export function AboMenue({ onView, favorites, einstellungen }: { onView: (v: Vie
   // Hier, nicht im Inhalt: Der entsteht erst beim Öffnen und hätte `beforeinstallprompt` verpasst.
   const installation = useInstall()
   return (
-    <Schwebe art="klick" breite={330} label={t('kopf.abo')} inhalt={<AboInhalt onView={onView} favorites={favorites} verbindung={verbindung} installation={installation} einstellungen={einstellungen} />}>
+    <Schwebe art="klick" verlauf breite={330} label={t('kopf.abo')} inhalt={<AboInhalt onView={onView} favorites={favorites} verbindung={verbindung} installation={installation} einstellungen={einstellungen} />}>
       <button
         type="button"
         aria-label={t('kopf.abo')}
@@ -55,17 +56,17 @@ export function AboInhalt({
       : t('news.connectedNoMail')
   return (
     <div className="flex flex-col">
-      <button type="button" data-schliesst onClick={() => onView('abo')} className={zeile}>
+      <button type="button" data-schliesst onClick={() => nachFensterZu(() => onView('abo'))} className={zeile}>
         <span className="text-ak-leise"><KalenderZeichen groesse={20} /></span>
         <Text titel={t('sub.title')} hinweis={t('kopf.aboKalenderHinweis')} />
       </button>
-      <button type="button" data-schliesst onClick={() => onView('newsletter')} className={zeile}>
+      <button type="button" data-schliesst onClick={() => nachFensterZu(() => onView('newsletter'))} className={zeile}>
         <span className="text-ak-leise"><PostZeichen groesse={20} /></span>
         <Text titel={`${t('view.newsletter')}${verbindung.verbunden ? ' ✓' : ''}`} hinweis={newsletterHinweis} />
       </button>
       <PushZeile favorites={favorites} />
       <InstallZeile {...installation} />
-      <button type="button" data-schliesst onClick={einstellungen} className={zeile}>
+      <button type="button" data-schliesst onClick={() => nachFensterZu(einstellungen)} className={zeile}>
         <span className="text-ak-leise"><ZahnradZeichen groesse={20} /></span>
         <span className="text-sm font-bold">{t('einstellungen.titel')}</span>
       </button>

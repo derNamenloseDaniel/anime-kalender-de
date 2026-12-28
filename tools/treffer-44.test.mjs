@@ -22,7 +22,7 @@ import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { SubscribeView } from './web/src/components/StaticViews.tsx'
 import { SaisonView } from './web/src/components/SaisonView.tsx'
-import { NewsTag } from './web/src/components/news-tag.tsx'
+import { NewsAusgabe } from './web/src/components/news-ausgabe.tsx'
 import { HandyNavigation } from './web/src/components/HandyNavigation.tsx'
 import { MonthView } from './web/src/components/MonthView.tsx'
 import { KopfNavigation } from './web/src/components/KopfNavigation.tsx'
@@ -35,9 +35,9 @@ import { DbSchalter } from './web/src/components/db-kopfzeile.tsx'
 const nichts = () => {}
 const meldungen = (n) => ({ titelId: n, titel: 'Titel ' + n, datum: '2026-01-01', teil: '', meldungen: [{ art: 'folge', titelId: n, datum: '2026-01-01' }] })
 const gleich = (n) => ({ ...meldungen(n), meldungen: [{ art: 'neu', weiterer: true, titelId: n, datum: '2026-01-01' }] })
-/* Juni 2026: Der 2. ist leer, der 3. hat ein Cover, der 4. ist voll (fünf Cover, also „+2“) und hat eine TV-Zeile. */
+/* Juni 2026: Der 2. ist leer, der 3. hat ein Cover und eine Disc, der 4. ist voll (fünf Cover, also „+2“) und hat eine TV-Zeile, darunter Discs. */
 const termin = (n, date, platform = 'crunchyroll') => ({ id: 'e' + n, titleId: n, name: 'Titel ' + n, date, releaseSlug: 's' + n, platform, releaseType: 'weekly', episode: 1 })
-const termine = [termin(1, '2026-06-03'), ...[2, 3, 4, 5, 6].map((n) => termin(n, '2026-06-04')), termin(7, '2026-06-04', 'tv')]
+const termine = [termin(1, '2026-06-03'), ...[2, 3, 4, 5, 6].map((n) => termin(n, '2026-06-04')), termin(7, '2026-06-04', 'tv'), ...['2026-06-03', '2026-06-04'].map((tag, i) => ({ ...termin(8 + i, tag, 'disc'), releaseType: 'disc' }))]
 const titel = { id: 1, coverImage: '/c.jpg', titleDe: 'Titel 1', titleRomaji: 'Titel 1' }
 const bestand = { titleById: new Map([1, 2, 3, 4, 5, 6, 7].map((n) => [n, { ...titel, id: n }])), releaseBySlug: new Map(), releasesByTitle: new Map(), titles: [] }
 const karte = (kind, breite) => h('div', { className: 'group relative overflow-hidden rounded-xl', style: { width: breite, aspectRatio: '2 / 3', margin: 20 } }, kind)
@@ -63,7 +63,7 @@ export const tablet = () => ({
 export const seiten = (teile) => ({
   abo: renderToStaticMarkup(h('div', { className: 'px-4' }, h(SubscribeView, { meta: { platforms: ['disneyplus', 'netflix', 'crunchyroll', 'adn', 'disc', 'kino', 'rtlplus', 'primevideo', 'joyn', 'paramountplus', 'tv', 'aniverse'] } }))),
   saison: renderToStaticMarkup(h(SaisonView, { data: { titles: [], releasesByTitle: new Map() }, favorites: new Set(), oeffne: nichts, reiter: 'jetzt', setReiter: nichts })),
-  news: renderToStaticMarkup(h('div', { className: 'px-3' }, h(NewsTag, { tag: '2026-01-01', alle: teile ?? [meldungen(1), meldungen(2), gleich(3), gleich(4), gleich(5), gleich(6)], offen: new Set(), gleichOffen: false, schalteGleich: nichts, umschalten: nichts, oeffne: nichts, verlaeufe: new Map() }))),
+  news: renderToStaticMarkup(h('div', { className: 'px-3' }, h(NewsAusgabe, { tag: '2026-01-01', alle: teile ?? [meldungen(1), meldungen(2), gleich(3), gleich(4), gleich(5), gleich(6), gleich(7)], offen: new Set(), buendelOffen: new Set(), schalteBuendel: nichts, umschalten: nichts, oeffne: nichts, verlaeufe: new Map() }))),
   nav: renderToStaticMarkup(h(HandyNavigation, { aktiv: 'news', onView: nichts, kalender: 'woche' })),
 })
 `
@@ -100,7 +100,7 @@ async function stylesheet(html) {
 /* Tablet (820 px): Sollhöhe und -breite je Ziel. Unter 44 nur, wo ein Nachbar enger steht (`tippziele.css`). */
 const TABLET = [
   { seite: 'monat', auswahl: '.ak-tz-tag', zahl: 30, h: () => 44, w: () => 44, links: 10 },
-  { seite: 'monat', auswahl: '.ak-tz-tvzeile', zahl: 1, h: () => 44, w: () => 44 },
+  { seite: 'monat', auswahl: '.ak-tz-tvzeile', zahl: 3, h: () => 44, w: () => 44 },
   { seite: 'monat', auswahl: '[data-monatscover]', zahl: 5, h: () => 44, w: () => 36 },
   { seite: 'kopf', auswahl: 'nav a', zahl: 6, h: () => 44, w: () => 44 },
   { seite: 'kopf', auswahl: 'button[aria-pressed]', zahl: 2, h: () => 44, w: () => 44 },
@@ -168,7 +168,7 @@ const SOLL = [
   { seite: 'abo', auswahl: 'a.rounded-lg', zahl: 2, h: (breite, i) => (breite < 364 && i === 0 ? 38 : 44) },
   { seite: 'abo', auswahl: 'summary', zahl: 1, h: () => 44 },
   { seite: 'saison', auswahl: '[role="tab"]', zahl: 3, h: () => 44 },
-  { seite: 'news', auswahl: 'button[aria-expanded].w-full.rounded-lg', zahl: 1, h: () => 44 },
+  { seite: 'news', auswahl: '[data-buendel] > button[aria-expanded]', zahl: 1, h: () => 44 },
 ]
 
 async function pruefe(seite, name, breite, verstoesse) {

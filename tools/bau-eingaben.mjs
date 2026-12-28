@@ -25,6 +25,7 @@ export function frei(pfad) {
 /** Freie Pfade, die der Seitenbau liest (gemessen per Spur); ein Eintrag mit `/` am Ende gilt für den ganzen Ordner. */
 export const BAU_EINGABEN = [
   'data/anilist-cover-masse.json',
+  'data/animationsfilme.json',
   'data/cartoon-alte-adressen.json',
   'data/cartoon-cover-masse.json',
   'data/cartoon-umzug.json',

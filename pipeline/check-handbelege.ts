@@ -48,6 +48,7 @@
  */
 import { istEinzelneBrowserTotmeldung } from './lib/browser-tot-einzeln.ts'
 import { loadDubChecks, adressKern, neinHandbelege, veralteterBeleg, type DubCheck } from './lib/dub-confirmed.ts'
+import { gesperrteStaffelseiten } from './lib/staffelseite-gesperrt.ts'
 import { readJson, log, warn, ROOT } from './lib/util.ts'
 import { resolve } from 'node:path'
 import { readFileSync } from 'node:fs'
@@ -56,7 +57,7 @@ import { nimmJa } from './lib/dub-bereiche.ts'
 import { findeKonflikte, findeVereinte } from './lib/dub-konflikt.ts'
 import { findeSchrumpf } from './lib/dub-schrumpf.ts'
 import { findeAnbieterZaehlung, findeHalbierteZaehlung, netflixKennungen, UMRECHNUNGS_VERMERK, type StaffelListen } from './lib/handbeleg-anbieter-zaehlung.ts'
-import { findeUnbestaetigteSumme, OFFEN_OHNE_ZUORDNUNG, offeneListen, verletzteRatsche } from './lib/staffelsumme.ts'
+import { findeUnbestaetigteSumme, neuOffen, OFFEN_OHNE_ZUORDNUNG, offeneListen, verletzteRatsche } from './lib/staffelsumme.ts'
 import { findeVoraussichtlichImBestand } from './lib/voraussichtlich-pruefung.ts'
 import { pruefeVerwaiste } from './lib/handbeleg-verwaist.ts'
 import { bezugswegeTrotzNein } from './lib/handbeleg-bezugswege.ts'
@@ -67,6 +68,7 @@ import { ueberholteNeins } from './bau/11-7-wege-aus-terminen.ts'
 import { todayIso } from '../shared/time.ts'
 import { mitZurueckgestellten } from './lib/quarantaene.ts'
 import { artikelMarkeFehler } from './lib/nur-artikel.ts'
+import { nurAusAdnSprung, sprungMeldungen } from './lib/handbeleg-adn-sprung.ts'
 
 /*
   Seit dem 11.10.2026 verteilt `bau/cartoon-wege.ts` einen Cartoon-Weg auf Staffeln (ein Weg je Staffel, gleiche Adresse).
@@ -74,10 +76,11 @@ import { artikelMarkeFehler } from './lib/nur-artikel.ts'
   Fehlt das Häkchen auf allen Teilwegen der Adresse, bleibt es ein Fehler.
 */
 const roh = readJson<Title[] | Record<string, Title>>(resolve(ROOT, 'public/data/titles.json'), [])
-/* Cartoons (negative Kennungen) tragen seit dem 16.09.2026 ebenfalls Handbelege. */
+/* Cartoons (negative Kennungen) tragen seit dem 16.09.2026 ebenfalls Handbelege, Animationsfilme seit dem 27.12.2026 (Ray Gunn). */
 const titel = [
   ...(Array.isArray(roh) ? roh : Object.values(roh)),
   ...readJson<Title[]>(resolve(ROOT, 'public/data/cartoons.json'), []),
+  ...readJson<Title[]>(resolve(ROOT, 'public/data/animationsfilme.json'), []),
 ]
 const nachId = new Map(titel.map((t) => [t.id, t]))
 
@@ -88,8 +91,8 @@ const belege = loadDubChecks()
  * Verweis bereits zusammen, und genau diese Zusammenfuehrung soll unten geprueft
  * werden. Wer das Ergebnis gegen sich selbst prueft, prueft nichts.
  */
-const rohBelege = ((yaml.load(readFileSync(resolve(ROOT, 'data/dub-confirmed.yaml'), 'utf8')) ??
-  []) as {
+const nurSprung = nurAusAdnSprung()
+const alleZeilen = (yaml.load(readFileSync(resolve(ROOT, 'data/dub-confirmed.yaml'), 'utf8')) ?? []) as {
   anilistId?: number
   platform?: string
   checkedAt?: string
@@ -99,7 +102,24 @@ const rohBelege = ((yaml.load(readFileSync(resolve(ROOT, 'data/dub-confirmed.yam
   dub?: boolean
   available?: boolean
   note?: string
-}[]).filter((b) => !istEinzelneBrowserTotmeldung(b)) // wie `ladeHandbelege`: zählt nicht, kann also keinen Beleg verschlucken (Bakugan, 18.11.2026)
+}[]
+const rohBelege = alleZeilen.filter((b) => !istEinzelneBrowserTotmeldung(b) && !nurSprung(b)) // wie `ladeHandbelege`: zählt nicht, kann also keinen Beleg verschlucken (Bakugan, 18.11.2026)
+
+/*
+  Ein ADN-Ja, das nur ADNs Schnittstelle nach einem `vde`-Sprung wiederholt (Tougen Anki Staffel 2 und Dorohedoro Staffel 1, 07.12.2026; der Player bot nur
+  Japanisch). Der Bau überliest es. Von Hand geschrieben bricht es ab; eine Meldung der Erweiterung ist nur ein Hinweis, die Automatik schreibt sie.
+*/
+{
+  const { vonHand, gemeldet } = sprungMeldungen(alleZeilen as DubCheck[], nurSprung)
+  if (gemeldet.length) console.log(`  ⚠ WARNUNG Handbelege: ${gemeldet.length} ADN-Meldung(en) zählen nicht, ihr Ton stammt nur aus ADNs nachträglicher Umstellung: ${gemeldet.join('; ')}`)
+  if (vonHand.length) {
+    warn(`Abbruch: ${vonHand.length} ADN-Handbeleg(e) stützen „deutsch“ allein auf ADNs nachträgliche Umstellung (data/adn-ungeklaert.json): ${vonHand.join('; ')}`)
+    warn('   Nötig ist der Ton im Player („im Player gemessen“ in der note) oder eine zweite Quelle (zweiteQuelle), die nicht wieder ADN ist.')
+    console.log(`VERSTÖSSE: ${vonHand.length}`)
+    process.exit(1)
+  }
+  log('✓ Kein ADN-Handbeleg stützt „deutsch“ allein auf eine nachträgliche Umstellung bei ADN.')
+}
 
 /** Alle Belege eines Verweises zusammen — ein Verweis, nicht ein Eintrag. */
 const jeVerweis = new Map<string, typeof belege>()
@@ -239,6 +259,13 @@ if (fehler.length) {
   process.exit(1)
 }
 
+/* Eine gesperrte Staffelseite nimmt genau ihren Weg weg. Nur eine Warnung: Bis zum nächsten Bestandsbau trägt der Datensatz den alten Stand. */
+{
+  const nochDa = gesperrteStaffelseiten(belege).filter((c) => (nachId.get(c.anilistId)?.streams ?? []).some((s) => s.platform === c.platform && adressKern(s.url) === adressKern(c.url)))
+  if (nochDa.length) console.log(`  ⚠ WARNUNG Handbelege: ${nochDa.length} gesperrte Staffelseite(n) stehen noch als Weg im Datensatz: ${nochDa.slice(0, 10).map((c) => `${c.anilistId} ${c.url}`).join('; ')}`)
+  else log(`✓ Keine der ${gesperrteStaffelseiten(belege).length} gesperrten Staffelseiten steht als Weg im Datensatz.`)
+}
+
 /**
  * Jede Kennung muss einen Titel treffen.
  *
@@ -362,7 +389,9 @@ log('✓ Jede eindeutige Handprüfung steht so im Datensatz, wie sie geprüft wu
     console.log(`VERSTÖSSE: ${ratsche.length}`)
     process.exit(1)
   }
-  log(`✓ ${offen.length} Netflix-Liste(n) ab Staffel > 1 ohne Umrechnung, genau die Liste der offenen Fälle (darf nur sinken).`)
+  const neu = neuOffen(offen, OFFEN_OHNE_ZUORDNUNG)
+  for (const k of neu) warn(`WARNUNG Netflix ${k}: Liste ab Staffel > 1, Meldung noch nicht zugeordnet (Umrechnung mit Bestätigung nachtragen); der Bestand läuft weiter`)
+  log(`✓ ${offen.length} Netflix-Liste(n) ab Staffel > 1 ohne Umrechnung, davon ${neu.length} neu${neu.length ? `: ${neu.join(', ')}` : ''}.`)
 }
 
 /* Zwei Meldungen vom selben Tag, die für dieselbe Folge Ja und Nein sagen: `verschmelze` lässt das Nein gelten. Nur ein Hinweis. */

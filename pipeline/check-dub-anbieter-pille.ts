@@ -11,6 +11,7 @@ import { falteTeilwege } from '../web/src/components/detail/wege-falten.ts'
 import { pillenSchluessel, sortiereNachZugang } from '../web/src/components/detail/wege-sortieren.ts'
 import { streamZeilen } from '../web/src/components/detail/wege-zeilen.tsx'
 import { legendeFuer } from '../web/src/components/detail/pille.tsx'
+import { TEXTE_KALENDER } from '../web/src/lib/i18n-kalender.ts'
 import { TEXTE_ZEILEN } from '../web/src/lib/i18n-zeilen.ts'
 import { TEXTE_ANTWORT } from '../web/src/lib/i18n-antwort.ts'
 import { KastenRahmen } from '../web/src/components/detail/kasten-leer.tsx'
@@ -25,7 +26,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 const titel = { id: 900001, slug: 'x', streams: [] } as unknown as Title
 const weg = (extra: Partial<StreamLink>): StreamLink => ({ platform: 'joyn', url: 'https://x/y', ...extra }) as StreamLink
 const art = (extra: Partial<StreamLink>) => streamStatus(titel, weg(extra), [])
-const text = (k: string) => TEXTE_ZEILEN[k as keyof typeof TEXTE_ZEILEN] ?? k
+const text = (k: string) => ({ ...TEXTE_KALENDER, ...TEXTE_ZEILEN } as Record<string, string>)[k] ?? k
 
 console.log('\nPille je Wert von dubAbgeleitet:')
 pruefe('joyn-pauschal: laut Anbieter', art({ dub: true, dubAbgeleitet: 'joyn-pauschal' }) === 'anbieter')
@@ -105,7 +106,7 @@ pruefe('Kopftext „anbieter“ ist die Blase der Pille', text(kopfSchluesselOhn
 pruefe('Kopftext „offen“ unverändert, „nur Untertitel“ gibt es nicht mehr', kopfSchluesselOhneBeleg(true) === 'antwort.sprachOffen')
 
 console.log('\nAntwort-Kasten gerendert (Art „fertig“, Rahmen des Panels):')
-const alleTexte: Record<string, string> = { ...TEXTE_ANTWORT, ...TEXTE_ZEILEN }
+const alleTexte: Record<string, string> = { ...TEXTE_ANTWORT, ...TEXTE_KALENDER, ...TEXTE_ZEILEN }
 const uebersetze = (k: string, v?: Record<string, string | number>): string =>
   (alleTexte[k] ?? k).replace(/\{(\w+)\}/g, (_, n: string) => String(v?.[n] ?? ''))
 const jwWeg = prime('B0JWWEG', { dub: undefined, dubQuelle: 'justwatch', dubStand: '2026-10-01' })

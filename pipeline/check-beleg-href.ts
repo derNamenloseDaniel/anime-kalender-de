@@ -38,12 +38,7 @@ const ERLAUBT: Record<string, Record<string, string>> = {
     url: 'Parameter von LiveLink; einziger Aufrufer übergibt liveAdresse().url (feste Tabelle in lib/live-adresse.ts)',
   },
   'web/src/components/detail/folgen-bereich.tsx': { adresse: 'Adresse der Episodenliste bei de.wikipedia, im Bau aus dem Seitennamen gebildet (wikipediaAdresse)' },
-  'web/src/components/detail/termin-zeile.tsx': {
-    href: 'Parameter von ProgrammLink; einziger Aufrufer übergibt tvLink.href (Eintrag daneben)',
-    'tvLink.href': 'aus programmZiel: tvText.programm oder tvQuelle().url',
-    'tvText.programm': 'tv.de-Programmseite',
-    'quelle.url': 'tvQuelle(): nur http(s) und parsbar (istLink), sonst keine Quelle',
-  },
+  'web/src/components/detail/tv-karte.tsx': { 'beleg.url': 'tvBeleg(): tv.de-Programmseite, sonst tvQuelle() (nur http(s) und parsbar)' },
   'web/src/components/detail/vermerk.tsx': {
     'm.quelle.url': 'Nachrichtenartikel (anime2you u. a.), keine Termin-Quelle',
     anbieterUrl: 'Anbieter-Adresse des Vermerks',
@@ -56,6 +51,7 @@ const ERLAUBT: Record<string, Record<string, string>> = {
   'web/src/components/NewsView.tsx': { "feedUrl('news.xml')": 'eigener Feed' },
   'web/src/components/patchnotes-teile.tsx': { 'n.link': 'Link der Patchnote (eigene Seite)' },
   'web/src/components/StaticViews.tsx': { "url.replace(/^https?:/, 'webcal:')": 'eigener Kalender-Feed', url: 'eigener Feed', teil: 'Adresse aus einem Lizenz-/Quellensatz (MitLinks), keine Beleg-Adresse', WOCHENPROGRAMM_UEBERSICHT: 'feste Übersichtsseite des Crunchyroll-Wochenprogramms, keine Beleg-Adresse' },
+  'web/src/lib/use-verlauf-eintrag.ts': { href: 'Parameter von verweisNachFensterZu; einziger Aufrufer übergibt den Link der Patchnote (eigene Seite)' },
   'web/src/components/ui.tsx': { href: 'Parameter der Button-Komponente; Aufrufer stehen in dieser Liste' },
 }
 

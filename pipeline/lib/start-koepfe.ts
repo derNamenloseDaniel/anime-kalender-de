@@ -5,11 +5,20 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CARTOON_SEITEN_ORDNER, cartoonSeiten } from '../../shared/cartoon-seiten.ts'
+import { NEWS_REST } from '../../shared/news-teil.ts'
 import { baueEntdeckenKopf, baueNewsKopf, START_KOEPFE, type KopfAnsicht, type StartKopf } from '../../shared/start-koepfe.ts'
+import { toIsoDate } from '../../shared/time.ts'
+import { teileNewsKopf } from './news-kopf-teilen.ts'
 
-const QUELLEN: Record<KopfAnsicht, { dateien: string[]; baue: (...d: never[]) => StartKopf }> = {
-  news: { dateien: ['titles-core', 'releases', 'news'], baue: baueNewsKopf },
-  entdecken: { dateien: ['titles-core', 'titles', 'empfehlung'], baue: baueEntdeckenKopf },
+/** Die Dateien der News: die Kopfdatei und, was die Seite erst nach ihrem größten Bild braucht. */
+function newsDateien(...[kern, releases, news, meta]: Parameters<typeof baueNewsKopf>): Record<string, StartKopf | undefined> {
+  const { kopf, rest } = teileNewsKopf(baueNewsKopf(kern, releases, news, meta), toIsoDate(new Date(meta.generatedAt)))
+  return { [START_KOEPFE.news]: kopf, [NEWS_REST]: rest }
+}
+
+const QUELLEN: Record<KopfAnsicht, { dateien: string[]; baue: (...d: never[]) => Record<string, StartKopf | undefined> }> = {
+  news: { dateien: ['titles-core', 'releases', 'news', 'meta'], baue: newsDateien },
+  entdecken: { dateien: ['titles-core', 'titles', 'empfehlung'], baue: (...d: Parameters<typeof baueEntdeckenKopf>) => ({ [START_KOEPFE.entdecken]: baueEntdeckenKopf(...d) }) },
 }
 
 /** Liefert die Ansichten mit geschriebener Kopfdatei; fehlt eine Quelle, entsteht keine, und die Ansicht startet aus den vollen Dateien. */
@@ -18,7 +27,8 @@ export function ergaenzeStartKoepfe(datenOrdner: string): KopfAnsicht[] {
   const ansichten = (Object.keys(QUELLEN) as KopfAnsicht[]).filter((a) => QUELLEN[a].dateien.every((d) => existsSync(pfad(d))))
   for (const a of ansichten) {
     const { dateien, baue } = QUELLEN[a]
-    writeFileSync(pfad(START_KOEPFE[a]), JSON.stringify(baue(...(dateien.map((d) => JSON.parse(readFileSync(pfad(d), 'utf8'))) as never[]))))
+    const teile = baue(...(dateien.map((d) => JSON.parse(readFileSync(pfad(d), 'utf8'))) as never[]))
+    for (const [name, teil] of Object.entries(teile)) if (teil) writeFileSync(pfad(name), JSON.stringify(teil))
   }
   return ansichten
 }

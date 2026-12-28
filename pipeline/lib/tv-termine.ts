@@ -25,7 +25,11 @@ import { folgenKern } from '../../shared/folgen-zuordnung.ts'
 import { warn } from './util.ts'
 import { ersatzNummerGilt } from './tv-folgen-ersatz.ts'
 import { doppelfolgeNummer } from './tv-doppelfolge.ts'
+import { staffelReihe } from './staffel-reihe.ts'
 import { sendungenZuordnen } from './tv-staffelwechsel.ts'
+import { mitGuideTerminen } from './tv-guide-termine.ts'
+
+export { staffelReihe }
 
 /**
  * Folgenlisten je Titel. Ohne `url` ist `seite` eine Wikipedia-Seite; mit `url` stammt die
@@ -81,13 +85,9 @@ const slugTeil = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
-const JAHRESZEIT: Record<string, number> = { WINTER: 0, SPRING: 1, SUMMER: 2, FALL: 3 }
-
-/** Die TV-Staffeln (mit Folgenzahl) der Reihe von `title`, nach Ausstrahlung sortiert. */
-export function staffelReihe(title: Title, titles: Map<number, Title>): Title[] {
-  return [...titles.values()]
-    .filter((t) => t.franchiseId === title.franchiseId && t.format === 'TV' && t.episodes)
-    .sort((a, b) => (a.jpYear ?? 0) - (b.jpYear ?? 0) || (JAHRESZEIT[a.jpSeason ?? ''] ?? 0) - (JAHRESZEIT[b.jpSeason ?? ''] ?? 0))
+/** Herkunft eines Guide-Termins. Guide-Sendungen werden getrennt gruppiert (`mitGuideTerminen`): Trägt die erste eine `quelle`, tragen alle eine. */
+function guideHerkunft(liste: TvSendung[]): { herkunft: string; sources: string[] } {
+  return { herkunft: `Automatisch aus dem TV-Guide von Anime2You (${liste.length} Sendungen).`, sources: [...new Set(liste.map((s) => s.quelle!))] }
 }
 
 /**
@@ -119,6 +119,7 @@ function spaetereStaffel(
  * Ordnet jede Sendung ab gestern dem TV-Termin gleichen Titels und Senders zu. Gibt es mehrere
  * (Sichtungen vor dem Start plus Handtermin, One Piece/MAXX 10.10.2026), bekommt ihn der mit dem
  * spätesten Start bis zum Sendetag, sonst der früheste — nie beide, sonst liefe zweimal „läuft gerade".
+ * Ein Handtermin für einen einzelnen Tag (`nurEinTag`) bekommt nur die Sendungen dieses Tages.
  */
 function sendungenJeTermin(
   releases: Release[],
@@ -128,9 +129,10 @@ function sendungenJeTermin(
   const start = (r: Release) => r.schedule?.firstEpisodeDate ?? ''
   const jeTermin = new Map<Release, (TvSendung & { kennung?: string })[]>()
   for (const s of sendungen) {
-    if (berlinTag(s.ende) < gestern) continue
+    if (!s.ende || berlinTag(s.ende) < gestern) continue // Ohne Ende (letzte Sendung eines Guide-Blocks) bleibt „Ende nicht bekannt“.
     const kandidaten = releases
       .filter((r) => r.platform === 'tv' && r.titleId === s.titleId && (r.sender ?? '').toLowerCase() === s.sender.toLowerCase())
+      .filter((r) => !nurEinTag(r) || start(r) === berlinTag(s.start))
       .sort((a, b) => start(a).localeCompare(start(b)))
     const r = kandidaten.filter((k) => start(k) <= berlinTag(s.start)).at(-1) ?? kandidaten[0]
     if (r) jeTermin.set(r, [...(jeTermin.get(r) ?? []), s])
@@ -225,7 +227,7 @@ export function sendungenAnhaengen(
         const url = s.kennung ? `https://tv.de/sendung/r/s,${s.kennung}/` : undefined
         return {
           start: s.start.slice(0, 16),
-          ende: s.ende.slice(0, 16),
+          ende: s.ende!.slice(0, 16),
           ...(s.folge ? { folge: s.folge } : {}),
           ...(nr ?? doppel ? { nr: nr ?? doppel } : {}),
           ...(url ? { url } : {}),
@@ -383,10 +385,24 @@ function zaehleOhneListe(liste: TvSendung[], observed: Record<number, string>, z
   return n
 }
 
+/**
+ * **Ein Handtermin mit genau einer Folge nennt einen Tag, keinen laufenden Sendeplatz** (N162, Pokémon Horizonte am 02.01.2027): Er ersetzt die
+ * Sichtungen nur an diesem Tag, die folgenden Samstage bleiben sichtbar. Filme und gesichtete Reihen (`tvLetzteSichtung`) zählen nicht dazu.
+ */
+const nurEinTag = (r: Release): boolean => r.releaseType === 'weekly' && r.schedule?.episodeCount === 1 && !r.tvLetzteSichtung
+
+/** Die Sendungen ohne die Tage, die ein Ein-Tages-Handtermin belegt. */
+function ohneHandTage(sendungen: TvSendung[], vorhanden: Release[]): TvSendung[] {
+  const schluessel = (titleId: number, sender: string | undefined, tag: string) => `${titleId}|${(sender ?? '').toLowerCase()}|${tag}`
+  /* Ohne Sender (Stream, Disc) trifft der Schlüssel keine Sendung. */
+  const tage = new Set(vorhanden.filter(nurEinTag).map((r) => schluessel(r.titleId, r.sender, r.schedule.firstEpisodeDate)))
+  return tage.size ? sendungen.filter((s) => !tage.has(schluessel(s.titleId, s.sender, berlinTag(s.start)))) : sendungen
+}
+
 /** Je Titel und Sender der früheste Starttag eines Handtermins; ohne Starttag gilt er für alle Sichtungen (''). */
 function handStart(vorhanden: Release[]): Map<string, string> {
   const je = new Map<string, string>()
-  for (const r of vorhanden.filter((x) => x.platform === 'tv')) {
+  for (const r of vorhanden.filter((x) => x.platform === 'tv' && !nurEinTag(x))) {
     const k = `${r.titleId}|${(r.sender ?? '').toLowerCase()}`
     const ab = r.schedule?.firstEpisodeDate ?? ''
     if (!je.has(k) || ab < je.get(k)!) je.set(k, ab)
@@ -514,6 +530,7 @@ function herkunftUndQuellen(
   ausAnhang = false,
 ): { herkunft: string; sources: string[] } {
   const erste = liste[0]!
+  if (erste.quelle) return guideHerkunft(liste)
   const tvde = TVDE_NACH_NAME.get(erste.sender.toLowerCase())
   const teil = ohneNummer ? ` ${ohneNummer} davon ohne Treffer in der Liste, ohne Folgennummer.` : ''
   const quelleName = ausAdn ? 'den Folgentiteln von ADN' : wikiListe?.url ? wikiListe.seite : 'der Episodenliste der Wikipedia'
@@ -573,9 +590,21 @@ export function releasesAusTvProgramm(
   wiki: WikiListen = {},
   nurVollstaendig = false,
 ): Release[] {
+  const teil = (guide: boolean): Release[] => releasesEinerQuelle(sendungen.filter((s) => Boolean(s.quelle) === guide), titles, vorhanden, wiki, nurVollstaendig)
+  return einzigeJeSlug(mitGuideTerminen(teil(false), teil(true), (id) => istEinzelfilm(titles.get(id)!)))
+}
+
+/** Die Termine aus den Sendungen einer Quellenart (Programmseiten oder TV-Guide). */
+function releasesEinerQuelle(
+  sendungen: TvSendung[],
+  titles: Map<number, Title>,
+  vorhanden: Release[],
+  wiki: WikiListen,
+  nurVollstaendig: boolean,
+): Release[] {
   sendungen = einzelsendungenBeiSerien(sendungenZuordnen(sendungen, titles, vorhanden, wiki), titles, wiki).behalten
   const belegt = handStart(vorhanden)
-  const gruppen = gruppiereSendungen(sendungen, titles, belegt)
+  const gruppen = gruppiereSendungen(ohneHandTage(sendungen, vorhanden), titles, belegt)
   const aus: Release[] = []
   for (const liste of gruppen.values()) {
     liste.sort((a, b) => a.start.localeCompare(b.start))

@@ -52,6 +52,8 @@ import { type ListenTitel, type Pruefung, ausSuchadresse, gruppenSchluessel, sta
 import { berichteLauf } from './lib/pruefungen-bericht.ts'
 import { urteilsZeilenDerGruppe } from './lib/pruefungen-eintrag.ts'
 import { kopfZeilenDerGruppe } from './lib/pruefungen-eintrag-kopf.ts'
+import { staffelEinsFremdeSeite } from './lib/pruefungen-staffel-eins.ts'
+import { nimmStaffelseiten } from './lib/pruefungen-staffelseite.ts'
 import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
 import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
 import { ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
@@ -172,7 +174,7 @@ const entferntJeAdresse = ergaenzeUmEntfernte(nachUrl, resolve(ROOT, 'data/verwe
  * Nur für Meldungen, deren Adresse nichts trifft — und nur als Vorschlag.
  */
 const nachTitel = new Map<string, number[]>()
-for (const t of liste) {
+for (const t of liste.filter((x) => !x.westfilm)) {
   for (const name of [t.titleDe, t.titleEn, t.titleRomaji]) {
     if (!name) continue
     const k = titelSchluessel(name)
@@ -234,6 +236,10 @@ const erledigteIds = new Set<number>(gesperrt)
 const verworfen: Verworfen[] = []
 const abschnitte: { gruppe: Pruefung[]; ab: number }[] = []
 
+/* „Nur diese Staffelseite ist gesperrt“ geht nicht durch die Gruppen: Dort verneinte ein „weg“ den ganzen Weg der Serie. */
+const staffelseiten = nimmStaffelseiten({ pruefungen, liste, handbelege, nachUrl, zugeordnet: besitz.zugeordnet, zeilen, erledigteIds, verworfen, heute, log })
+uebernommen += staffelseiten.geschrieben
+
 /**
  * Meldungen zur selben Adresse gehören zusammen.
  *
@@ -244,7 +250,7 @@ const abschnitte: { gruppe: Pruefung[]; ab: number }[] = []
  * komplett schlecht". Deshalb wird jetzt erst gebündelt, dann gefolgert.
  */
 const jeAdresse = new Map<string, Pruefung[]>()
-for (const p of pruefungen) {
+for (const p of staffelseiten.rest) {
   /*
     **Und die Seitenkennung gehört dazu — sonst frisst die zweite Ausgabe die
     erste.**
@@ -420,34 +426,10 @@ for (const gruppe of jeAdresse.values()) {
       staffelnDerGruppe.size === 1
         ? [...staffelnDerGruppe].find((n) => n >= 2 && n <= 50)
         : undefined
-    /*
-      **Staffel 1 nach einem Wechsel auf einer Sammelseite gehört nicht dem Auftrag.**
-      (19.09.2026, JoJo): Der Auftrag galt „Stardust Crusaders“ auf der Sammelseite
-      B0CG7S59KL; gemeldet wurde auch Prime-Staffel 1 (Teil 1, Seite B0CH1GVRKK). Der
-      Block unten greift erst ab Staffel 2, also landete Teil 1 als Beleg auf Stardust
-      Crusaders. Erkennbar ist der Fall daran, dass die gemeldete Seite eine andere
-      ist als die Auftragsadresse und der Auftragstitel in seiner Reihe nicht Staffel 1
-      ist. Dann bleibt die Meldung liegen — eine Prime-Einzelseite („Staffel 1“ jeder
-      Fortsetzung, etwa Motto To Love-Ru) trägt ihre eigene Adresse und fällt nicht darunter.
-    */
-    {
-      const kennungDerAdresse = /amazon\.de\/(?:dp|gp\/video\/detail)\/([A-Z0-9]{10,26})/.exec(p.url)?.[1]
-      const seite = String(p.seiten_kennung ?? '')
-      const reihe1 = reiheVon.get(ids[0] ?? -1)
-      if (
-        staffelnDerGruppe.size === 1 &&
-        staffelnDerGruppe.has(1) &&
-        kennungDerAdresse &&
-        seite &&
-        seite !== kennungDerAdresse &&
-        reihe1
-      ) {
-        const nr = staffelNummern(reihe1).get(ids[0]!)
-        if (nr != null && nr !== 1) {
-          liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Staffel 1 der Seite ${seite} gehört nicht zum Auftragstitel`, ids, `Seite ${seite} als Verweis an ihren Staffel-Titel eintragen`)
-          continue
-        }
-      }
+    const fremdeSeite = staffelEinsFremdeSeite(p, staffelnDerGruppe, ids[0], reiheVon.get(ids[0] ?? -1))
+    if (fremdeSeite) {
+      liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Staffel 1 der Seite ${fremdeSeite} gehört nicht zum Auftragstitel`, ids, `Seite ${fremdeSeite} als Verweis an ihren Staffel-Titel eintragen`)
+      continue
     }
     const reihe = staffelNr ? reiheVon.get(ids[0] ?? -1) : undefined
     if (staffelNr && reihe) {

@@ -128,7 +128,7 @@ pruefe('Start ohne Stempel: Termin bleibt bei 10:30', setzeKatalogZeit(s10, seri
 const s7 = sched()
 pruefe('kein Block (Katalog us): unberührt', setzeKatalogZeit(s7, serie(VM, VM_STEMPEL, 'us'), {}) === false && s7.time === '10:30', s7)
 
-/* Die Bau-Phase: nur der Kalendertermin (`cr-…`) bekommt die Katalogzeit, ein kuratierter Termin bleibt. */
+/* Die Bau-Phase: Kalendertermin (`cr-…`) und Handtermin bekommen die Katalogzeit, jeder nach seiner Regel. */
 const titel = { id: 900001, titleEn: 'The Vermilion Mask', jpYear: 2026, format: 'TV', streams: [{ platform: 'crunchyroll', url: VM, dub: true }] }
 const termin = (slug: string): Release =>
   ({ slug, titleId: 900001, name: 'The Vermilion Mask', platform: 'crunchyroll', platformUrl: VM, releaseType: 'weekly', year: 2026, sources: [VM], schedule: { firstEpisodeDate: '2026-10-31', time: '10:30', episodeCount: 12, observed: { ...VM_TAGE } } }) as never
@@ -159,13 +159,37 @@ try {
   const kuratiert = termin('the-vermilion-mask-crunchyroll')
   const zeilen = phase([kalender, kuratiert])
   pruefe('Phase: Kalendertermin cr-GT00384015 steht auf 11:30, Folge 1 auf 10:30', kalender.schedule.time === '11:30' && gleich(kalender.schedule.zeiten, { 1: '10:30' }), kalender.schedule)
-  pruefe('Phase: kuratierter Termin bleibt bei 10:30 ohne zeiten', kuratiert.schedule.time === '10:30' && !('zeiten' in kuratiert.schedule), kuratiert.schedule)
+  pruefe('Phase: auch der Handtermin folgt den zwei jüngsten Stempeln (`cr-zeit-hand.ts`)', kuratiert.schedule.time === '11:30' && gleich(kuratiert.schedule.zeiten, { 1: '10:30' }), kuratiert.schedule)
   pruefe('Phase: das Log zählt genau einen korrigierten Termin', zeilen.some((z) => /(^|\D)1 Crunchyroll-Wochentermine mit der Uhrzeit aus dem Katalog/.test(z)), zeilen)
+  /* Mit eigener Zeit je Folge fasst nur die Handregel den Termin an; das Log nennt ihn samt Folgenzahl. */
+  const eigene = termin('the-vermilion-mask-crunchyroll')
+  eigene.schedule.zeiten = { 1: '09:00' }
+  const handZeilen = phase([eigene])
+  pruefe('Phase: Handtermin mit eigener Folgenzeit: 11:30, Folge 1 bleibt 09:00', eigene.schedule.time === '11:30' && gleich(eigene.schedule.zeiten, { 1: '09:00' }), eigene.schedule)
+  pruefe('Phase: das Log nennt den Handtermin und die Zahl seiner Folgen', handZeilen.some((z) => z.includes('Handeinträge mit der Uhrzeit aus dem Katalog (Folgen): the-vermilion-mask-crunchyroll 11')), handZeilen)
+  const zwei = ['a-crunchyroll', 'b-crunchyroll'].map((slug) => termin(slug))
+  const fremd = { ...termin('c-netflix'), platform: 'netflix' } as Release
+  const beide = phase([...zwei, fremd])
+  pruefe('Phase: zwei Handtermine stehen durch Komma getrennt im Log', beide.some((z) => z.includes('(Folgen): a-crunchyroll 11, b-crunchyroll 11')), beide)
+  pruefe('Phase: ein Termin eines anderen Anbieters bleibt', fremd.schedule.time === '10:30' && !('zeiten' in fremd.schedule), fremd.schedule)
   const zweiter = phase([kalender])
   pruefe('Phase, zweiter Lauf: unverändert, keine Zählzeile', kalender.schedule.time === '11:30' && !zweiter.some((z) => z.includes('Uhrzeit aus dem Katalog')), zweiter)
   const mitBeleg = termin('cr-GT00384015')
   phase([mitBeleg], beleg('GT00384015', '2026-10-31', '10:00'))
   pruefe('Phase reicht die Wochenprogramm-Belege durch: Folge 1 am ersten Tag 10:00', mitBeleg.schedule.time === '11:30' && gleich(mitBeleg.schedule.zeiten, { 1: '10:00' }), mitBeleg.schedule)
+
+  /* Nachtrag der Tage (`trageFolgenTageNach`): nur Folgen von der ersten bis zur letzten des Termins. */
+  const nachtrag = (slug: string, schedule: Partial<Schedule>): [string, unknown] => {
+    const r = termin(slug)
+    r.schedule = { firstEpisodeDate: '2026-10-31', time: '10:30', ...schedule } as Schedule
+    return [phase([r]).find((z) => z.includes('mit ihrem deutschen Tag nachgetragen')) ?? '', r.schedule.observed]
+  }
+  const [logAb1, ab1] = nachtrag('a-crunchyroll', { episodeCount: 2, observed: { 1: '2026-10-31' } })
+  pruefe('Nachtrag ohne erste Folgennummer: bis zur zweiten Folge, nicht weiter', gleich(ab1, { 1: '2026-10-31', 2: '2026-11-07' }) && /(^|\D)1 Crunchyroll-Folgen/.test(logAb1), [logAb1, ab1])
+  const [logAb2, ab2] = nachtrag('b-crunchyroll', { firstEpisodeNumber: 2, episodeCount: 2, observed: { 2: '2026-11-07' } })
+  pruefe('Nachtrag ab Folge 2: Folge 1 davor bleibt weg, Folge 3 ist die letzte', gleich(ab2, { 2: '2026-11-07', 3: '2026-11-14' }) && /(^|\D)1 Crunchyroll-Folgen/.test(logAb2), [logAb2, ab2])
+  const [logOhne, ohne] = nachtrag('c-crunchyroll', { observed: { 2: '2026-11-07' } })
+  pruefe('Nachtrag ohne Folgenzahl: nichts, keine Zählzeile', gleich(ohne, { 2: '2026-11-07' }) && logOhne === '', [logOhne, ohne])
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }
@@ -174,4 +198,4 @@ if (verletzt) {
   console.error(`✖ check-cr-zeit-katalog: ${verletzt} von ${faelle} Fällen verletzt`)
   process.exit(1)
 }
-console.log(`✓ check-cr-zeit-katalog: ${faelle} Fälle (Kalendertermine tragen die Katalogzeit der jüngsten Folge, kuratierte und geschätzte bleiben)`)
+console.log(`✓ check-cr-zeit-katalog: ${faelle} Fälle (Kalendertermine tragen die Katalogzeit der jüngsten Folge, geschätzte bleiben)`)

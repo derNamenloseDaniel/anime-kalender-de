@@ -1,6 +1,7 @@
 import { addDays, todayIso } from '../../shared/time.ts'
 import type { Title } from '../../shared/types.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
+import { mitGesperrten } from '../lib/staffelseite-gesperrt.ts'
 import { bestandVorher } from '../lib/bestand-vorher.ts'
 import { log, readJson, writeJson } from '../lib/util.ts'
 import { belegGestrichen, ohneSchonProtokollierte } from './beleg-wege-protokoll.ts'
@@ -14,7 +15,7 @@ import { gedaechtnisAusgabe, type GedaechtnisDatei } from './verweise-gedaechtni
  */
 export function schreibeVerweiseGedaechtnis(allTitles: Title[], verweiseEntfernt: EntfernterVerweis[]): void {
   const vorher = bestandVorher()
-  const belegNeu = vorher.length ? ohneSchonProtokollierte(belegGestrichen(vorher, allTitles, ladeHandbelege(), todayIso()), verweiseEntfernt) : []
+  const belegNeu = vorher.length ? ohneSchonProtokollierte(belegGestrichen(vorher, allTitles, mitGesperrten(ladeHandbelege()), todayIso()), verweiseEntfernt) : []
   if (belegNeu.length) log(`${belegNeu.length} Wege per Handbeleg (available: false) gestrichen, ins Wachprotokoll eingetragen`)
   if (!verweiseEntfernt.length && !belegNeu.length) return
   const alt = readJson<GedaechtnisDatei>('data/verweise-entfernt.json', {})

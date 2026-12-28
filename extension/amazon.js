@@ -6092,10 +6092,10 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     const nichtAbrufbar = knopf.dataset.tot === 'true'
     const sprachen = sprachenAusFolgen()
     const geladen = geladeneFolgen()
-    // Ein toter Verweis der Prüfliste hat naturgemäß keine Folgen; eine unbekannte Seite meldet ohne gelesene Folge nie "weg"
-    // (der Bau könnte sie per Namen einem Titel zuordnen und dessen Wege aufheben).
-    if (!geladen && (!nichtAbrufbar || eintrag.unbekannt)) {
-      abweisenMitGrund('keine Folge gelesen')
+    // Ein toter Verweis der Liste hat keine Folgen; eine unbekannte Seite meldet ohne gelesene
+    // Folge nur ihre Sperre (`prime-region.js`).
+    if (!geladen && globalThis.akPrimeLeerAbweisen({ nichtAbrufbar, geladen, eintrag, gesehen, seitenLage, asin, kennungAus })) {
+      abweisenMitGrund(globalThis.akPrimeLeerGrund(knopf.textContent))
       return null
     }
     const deutsch = deutschInFolgen()
@@ -6722,9 +6722,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
 
   function primeTitelBeginnen(lauf, schluessel) {
     lauf.titel = schluessel
-    /* Name und Link jetzt festhalten: Nach der Meldung fällt der Titel aus `liste`, die Endanzeige zeigte „?“ (06.12.2026). */
+    /* Name jetzt festhalten: Nach der Meldung fällt der Titel aus `liste`, die Endanzeige zeigte „?“ (06.12.2026). */
     lauf.titelName = liste[schluessel]?.titel ?? null
-    lauf.titelUrl = liste[schluessel]?.url ?? null
     lauf.plan = [akPrimeStartKennung(liste[schluessel].url, kennungAus)].filter(Boolean)
     lauf.planBekannt = false
     lauf.staffelNr = {}
@@ -6736,15 +6735,12 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     return lauf.titelName ?? (liste[lauf.titel] ?? auswahlKopf(lauf.suche))?.titel ?? lauf.titel ?? 'ohne Titel'
   }
 
-  /* Link der Seite für die Handliste; Deklaration, nicht const (früher Hörer, TDZ). */
-  function primeLaufUrl(lauf) { return lauf.titelUrl ?? liste[lauf.titel]?.url ?? lauf.suche ?? null }
-
   /** Titel sind durch: die gewählten Karten der Suchaufträge, eine nach der anderen. Suchseiten öffnet der Lauf nie. */
   function primeSucheBeginnen(lauf) {
     const schritt = globalThis.akPrimeSucheWeiter(lauf, () => globalThis.akPrimeAuswahlEinheiten(auswahlZeilen()))
     if (!schritt) return false
     lauf.titel = schritt.schluessel
-    lauf.titelName = lauf.titelUrl = null
+    lauf.titelName = null
     lauf.plan = [schritt.eintrag]
     lauf.planBekannt = false
     lauf.staffelNr = {}
@@ -6795,7 +6791,8 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     }
     if (!daten.ok && !globalThis.AK_TAGESLIMIT?.zurueckstellen(lauf.plan, f.kennung)) {
       const nr = lauf.staffelNr[f.kennung]
-      globalThis.akPrimeUebersprungenDazu(lauf, f.kennung, globalThis.akPrimeUebersprungen(primeLaufName(lauf), nr, daten.grund, primeLaufUrl(lauf)))
+      /* Der Link führt auf die gescheiterte Staffelseite selbst, nicht auf die Titelseite. */
+      globalThis.akPrimeUebersprungenDazu(lauf, f.kennung, globalThis.akPrimeUebersprungen(primeLaufName(lauf), nr, daten.grund, globalThis.akPrimeEintragAdresse(f.kennung, () => {})))
     }
     primeLaufSchreiben(lauf)
     primeKoordinieren()

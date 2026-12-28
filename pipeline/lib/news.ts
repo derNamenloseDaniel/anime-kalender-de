@@ -194,7 +194,7 @@ function terminMeldungen(
     const datum = r.schedule?.firstEpisodeDate
     /* Die Folgen nach einem rückwirkend eingetragenen Start stehen schon in dessen Meldung. */
     const folgetermin = !r.nachtrag && (r.schedule?.firstEpisodeNumber ?? 1) > 1 && releases.some((x) => x.titleId === r.titleId && x.nachtrag)
-    if (datum && !folgetermin) {
+    if (datum && !folgetermin && !laeuftDortSchon(r, releases)) {
       /*
         **„Im Kino" sagt die Plattform, nicht die Art des Werks.**
 
@@ -639,4 +639,10 @@ export function ohneKuenstlicheAnkuendigung(meldungen: DatiertNews[]): DatiertNe
         meldungen.some((x) => x.art === 'neu' && x.titel.id === m.titel.id && x.platform === m.platform && x.am === m.am)
       ),
   )
+}
+
+/** Sendetage aus dem TV-Guide neben einem früheren Termin desselben Titels beim selben Sender (`tv-guide-termine.ts`): Die Reihe läuft dort schon, neu ist nichts. */
+function laeuftDortSchon(r: Release, releases: Release[]): boolean {
+  if (!r.tvLetzteSichtung) return false
+  return releases.some((x) => x.platform === 'tv' && x.titleId === r.titleId && x.sender === r.sender && (x.schedule?.firstEpisodeDate ?? '9999') < r.schedule.firstEpisodeDate)
 }

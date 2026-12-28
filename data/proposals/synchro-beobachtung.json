@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-27",
+  "stand": "2026-12-28",
   "eintraege": [
     {
       "titel": "Warriors Brisk in Snow",
@@ -553,6 +553,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-22",
       "seit": "2026-12-23"
+    },
+    {
+      "titel": "Girls und Panzer: Motto Love Love Sakusen desu! Mini Anime",
+      "id": 219063,
+      "anbieter": "unbekannt",
+      "start": "2027-01-27",
+      "seit": "2026-12-28"
     }
   ],
   "abgeloest": [
@@ -629,11 +636,11 @@
       "tage": 0
     },
     {
-      "id": 5000004,
-      "titel": "Das letzte Einhorn",
-      "seit": "2026-12-26",
-      "beleg": "2026-12-26",
-      "tage": 0
+      "id": 200929,
+      "titel": "Die Tagebücher der Apothekerin: The Late Lady’s Treasure",
+      "seit": "2026-11-11",
+      "beleg": "2026-12-27",
+      "tage": 46
     }
   ]
 }

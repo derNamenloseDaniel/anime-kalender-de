@@ -12,11 +12,10 @@ import { iconKennungen } from './tools/icon-kennung.mjs'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { quellBaum } from './tools/quell-baum.ts'
-import { lesePatchnotesDateien } from './pipeline/lib/patchnotes.ts'
-import { patchKennung } from './shared/patchnotes.ts'
+import { leseAuslieferbarePatchnotes } from './pipeline/lib/patchnotes.ts'
 import { kopfSeite } from './shared/datenbank-kopf.ts'
 import { saisonKopfFenster } from './shared/saison-kopf.ts'
-import { START_KOEPFE } from './shared/start-koepfe.ts'
+import { START_KOEPFE, type StartKopf } from './shared/start-koepfe.ts'
 import { toIsoDate } from './shared/time.ts'
 
 // Basis-Pfad: die Seite liegt an der Wurzel ihrer Domain (anime-kalender.de); CI baut mit PAGES_BASE=/
@@ -48,8 +47,8 @@ const buildId = datenKennung(fileURLToPath(new URL('./public/data', import.meta.
 /** Kennung des Codes: im CI die Commit-Kennung, lokal die Bauzeit. Sie steht im Bündel und in `version.json` (siehe `web/src/lib/aktualisierung.ts`). */
 const appVersion = (process.env.GITHUB_SHA ?? `lokal-${Date.now()}`).slice(0, 12)
 
-/** Kennungen aller Patch-Notes-Dateien dieses Stands: Der Dialog im alten Tab zeigt, was er nicht kennt, im Kasten „Neuladen für folgende Patches“ (Daniel, 16.12.2026). */
-const patchnotesKennungen = lesePatchnotesDateien(fileURLToPath(new URL('./data/patchnotes', import.meta.url))).map((d) => patchKennung(d.name))
+/** Kennungen der Patch Notes, die dieser Stand ausliefert (`MAX_TAGE`; ältere nennt auch ein späterer Stand nicht mehr): Der Dialog im alten Tab zeigt, was er nicht kennt, im Kasten „Neuladen für folgende Patches“ (Daniel, 16.12.2026). */
+const patchnotesKennungen = leseAuslieferbarePatchnotes().map((n) => n.id!)
 
 /**
  * Inhalts-Kennung je Datendatei bzw. Datenordner: nur geänderte Dateien bekommen eine neue Adresse (`web/src/lib/daten-adresse.ts`);
@@ -118,12 +117,13 @@ function datenVorladen() {
         const pfad = resolve(uebersetzt, `${name}.json`)
         return existsSync(pfad) ? JSON.parse(readFileSync(pfad, 'utf8')) : undefined
       }
-      const kopfAnsicht = kopfAnsichtBilder({ news: lies(START_KOEPFE.news), entdecken: lies(START_KOEPFE.entdecken) }, toIsoDate(new Date(lies('meta').generatedAt)))
+      const news = lies(START_KOEPFE.news) as StartKopf | undefined
+      const kopfAnsicht = kopfAnsichtBilder({ news, entdecken: lies(START_KOEPFE.entdecken) }, toIsoDate(new Date(lies('meta').generatedAt)))
       /* Im Entwicklungsserver gibt es kein Bündel. */
       const buendel = ctx.bundle as Record<string, Paket> | undefined
       const pakete = buendel ? ansichtPakete(buendel, base) : []
       const panel = buendel ? panelPakete(buendel, base) : []
-      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht, panel })}\n  </head>`)
+      return html.replace('</head>', `    ${vorladeSkript({ base, kennungen: adressKennungen, ersatz: buildId, woche, datenbank, saison, bilder, bilderMorgen, pakete, kopfBilder: kopfAnsicht, panel, newsErst: news?.erst })}\n  </head>`)
     },
   }
 }

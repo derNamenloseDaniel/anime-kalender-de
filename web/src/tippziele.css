@@ -155,15 +155,23 @@ html[data-tippziele='gross'] .ak-tz-gleich::after {
     left: -10px;
     width: max(44px, calc(100% + 10px));
   }
-  /* TV-Zeile: 8 px Abstand darüber, 10 px Innenrand darunter; dafür 28 statt 16 px hoch. */
+  /* TV-Zeile und „im Handel“: je 8 px darüber und darunter; dafür 28 statt 16 px hoch. */
   html[data-tippziele='gross'] .ak-tz-tvzeile {
     min-height: 28px;
   }
   html[data-tippziele='gross'] .ak-tz-tvzeile::after {
     top: -8px;
-    bottom: -10px;
+    bottom: -8px;
     left: 0;
     width: max(100%, 44px);
+  }
+  /* „im Handel“ steht meist unter der TV-Zeile: Der Abstand gehört deren Fläche, dafür reicht diese 10 px in den Innenrand. */
+  html[data-tippziele='gross'] .ak-tz-disczeile {
+    min-height: 34px;
+  }
+  html[data-tippziele='gross'] .ak-tz-disczeile::after {
+    top: 0;
+    bottom: -10px;
   }
   /* Sortierwahl (29 px). */
   html[data-tippziele='gross'] .ak-tz-feld::after {

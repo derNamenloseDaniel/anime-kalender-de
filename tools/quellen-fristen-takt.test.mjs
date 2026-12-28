@@ -105,6 +105,7 @@ const TAEGLICH = {
   'crunchyroll-neu': 3,
   messbelege: 3,
   toggo: 3,
+  'tv-guide': 3,
   'tv-programm': 3,
   'adn-news': 4,
   anisearch: 4,

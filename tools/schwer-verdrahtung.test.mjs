@@ -13,13 +13,15 @@ const MIT_SPERRE = {
   'data:build': 'node tools/schwer.mjs tsx pipeline/build.ts',
   'check:panel': 'node tools/schwer.mjs npm run check:panel-teile',
   'check:ansichten': 'node tools/schwer.mjs npm run check:ansichten-teile',
-  'check:ansichten-desktop': 'node tools/schwer.mjs node tools/ansicht-bild.mjs && node tools/schwer.mjs node tools/kachel-ecken-messen.mjs && node tools/schwer.mjs node tools/ladefehler-messen.mjs',
+  'check:ansichten-desktop': 'node tools/schwer.mjs node tools/ansicht-bild.mjs --bahnen',
+  'check:ansichten-allein': 'node tools/schwer.mjs node tools/ansicht-bild.mjs --allein',
+  'check:ansichten-kanten': 'node tools/schwer.mjs node tools/kachel-ecken-messen.mjs && node tools/schwer.mjs node tools/news-ecken-messen.mjs && node tools/schwer.mjs node tools/ladefehler-messen.mjs',
   'check:ansichten-handy': 'node tools/schwer.mjs node tools/ansicht-bild.mjs --handy woche monat datenbank',
 }
 for (const [name, soll] of Object.entries(MIT_SPERRE)) assert.equal(skripte[name], soll, `${name} läuft nicht über schwer.mjs`)
 
 // Die Teile dahinter tragen den eigentlichen Inhalt und selbst keinen Wrapper (die Marke verhindert Doppelwarten, aber unnötig).
-assert.equal(skripte['check:ansichten-teile'], 'npm run check:ansichten-desktop && npm run check:ansichten-handy')
+assert.equal(skripte['check:ansichten-teile'], ['desktop', 'allein', 'kanten', 'handy'].map((t) => `npm run check:ansichten-${t}`).join(' && '))
 const teile = skripte['check:panel-teile'].split(' && ')
 for (const werkzeug of ['panel-bild', 'panel-messen', 'panel-zurueck', 'such-chip-messen', 'aehnlich-kacheln-bild', 'trefferprobe-selbsttest']) {
   assert.ok(teile.includes(`node tools/${werkzeug}.mjs`), `check:panel-teile ruft ${werkzeug} nicht auf`)

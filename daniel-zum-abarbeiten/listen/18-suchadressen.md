@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-27 · 12 offen_
+_Stand 2026-12-28 · 11 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -61,14 +61,6 @@ hinter einem /dp/ kann eine DVD liegen.
 
 - Anbieter: **primevideo** · unser Titel 27
 - war verlinkt als: <https://www.amazon.de/s?k=Trinity%20Blood&i=instant-video>
-- **Antwort:** 
-
-## Trinity Seven: Heavens Library & Crimson Lord
-
-- Anbieter: **primevideo** · unser Titel 103631
-- war verlinkt als: <https://www.amazon.de/s?k=Trinity%20Seven%3A%20Heavens%20Library%20%26%20Crimson%20Lord&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/dp/B0HFKQ7R7T?tag=anisearch.de-21> — passt das?
-- aniSearch nennt: <https://www.amazon.de/dp/B0CJQFN9QQ?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
 ## Wickie und die starken Männer

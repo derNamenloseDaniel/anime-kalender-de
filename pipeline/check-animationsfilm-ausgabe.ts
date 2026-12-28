@@ -203,6 +203,12 @@ async function pruefeSchreiber(): Promise<void> {
   await mitAusgabe(() => schreibeAnimationsfilme([]))
   const [bald] = lies<Title[]>('public/data/animationsfilme.json')
   pruefe('ohne die Vergleichsdateien läuft er; der Tag von heute macht 01.01. zum Platzhalter', [bald!.tmdbId, bald!.jpStart ?? null], [19, null])
+  schreibeDatei('data/animationsfilme.json', { a: film({ tmdbId: 21, kinoDe: ['2099-03-04'], titleOrig: 'Animal', titleDe: 'Animal' }), b: film({ tmdbId: 23, titleOrig: 'Anderer', titleDe: 'Anderer', jahr: 2001 }) })
+  schreibeDatei('data/titel-de.yaml', JSON.stringify([{ id: id(21), titleDe: 'Aufstand', quellen: ['a', 'b'] }]))
+  await mitAusgabe(() => (termine = schreibeAnimationsfilme([])))
+  const nach = (n: number) => lies<Title[]>('public/data/animationsfilme.json').find((t) => t.tmdbId === n)
+  pruefe('ein Name aus titel-de.yaml steht am Film, am Kinotermin und in der Adresse, der Originaltitel bleibt', [nach(21)?.titleDe, nach(21)?.titleEn, (termine as { name: string }[])[0]?.name, nach(21)?.slug], ['Aufstand', 'Animal', 'Aufstand', 'aufstand-100000021'])
+  pruefe('… und nur an diesem Film', nach(23)?.titleDe, 'Anderer')
 }
 
 function pruefeRegel(): void {

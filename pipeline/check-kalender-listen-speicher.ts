@@ -7,7 +7,7 @@
  */
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { EMPTY_FILTERS, emptyLists, type FilterState } from '../web/src/lib/filters.ts'
+import { activeFilterCount, EMPTY_FILTERS, emptyLists, type FilterState } from '../web/src/lib/filters.ts'
 import { useKalenderFilter } from '../web/src/lib/kalender-filter.ts'
 import { LISTEN_SCHLUESSEL, listenfilterLesen } from '../web/src/lib/kalender-listen-speicher.ts'
 import type { AppRoute } from '../web/src/lib/router.ts'
@@ -65,7 +65,8 @@ pruefe('Anbieter', JSON.stringify(neu.platforms) === '["netflix","primevideo"]',
 pruefe('Genres', JSON.stringify(neu.genres) === '["Fantasy","Action"]', neu.genres)
 pruefe('Jahre und FSK als Zahlen', JSON.stringify([neu.years, neu.fsk]) === '[[2025,2026],[12,16]]', [neu.years, neu.fsk])
 pruefe('Ausschlüsse', JSON.stringify(neu.excluded.genres) === '["Ecchi","Horror"]', neu.excluded.genres)
-pruefe('Wertung und Vertrauensstufe', neu.minScore === 70 && neu.minConfidence === 'high' && neu.ohneWertungAus, [neu.minScore, neu.minConfidence])
+pruefe('Wertung', neu.minScore === 70 && neu.ohneWertungAus, [neu.minScore, neu.ohneWertungAus])
+pruefe('Belegstärke wirkt auf Termine nicht: weder gemerkt noch gezählt', neu.minConfidence === 'low' && !speicher.get(LISTEN_SCHLUESSEL)!.includes('high'), [neu.minConfidence, speicher.get(LISTEN_SCHLUESSEL)])
 pruefe('UND/ODER-Verknüpfung', neu.modus.genres === 'oder' && neu.modus.platforms === 'und' && Object.keys(neu.modus).length === 2, neu.modus)
 pruefe('Suche wird nicht gemerkt', neu.search === '')
 pruefe('Disc-Auge gehört den Schnellfiltern, nicht diesem Speicher', !neu.excluded.releaseTypes.includes('disc') && JSON.stringify(neu.excluded.releaseTypes) === '["weekly"]', neu.excluded.releaseTypes)
@@ -118,16 +119,20 @@ for (const schlecht of ['50', -5, null, true]) {
   speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, minScore: schlecht }))
   pruefe(`Wertung ${JSON.stringify(schlecht)} (keine Zahl von 0 bis 100): Standard 0`, listenfilterLesen().minScore === 0, listenfilterLesen().minScore)
 }
-pruefe('Ungültige Stufe und Wertung: Standard', teilweise.minConfidence === 'low' && teilweise.minScore === 0 && !teilweise.ohneWertungAus, [teilweise.minConfidence, teilweise.minScore])
+pruefe('Ungültige Wertung: Standard', teilweise.minScore === 0 && !teilweise.ohneWertungAus, teilweise.minScore)
+/* Wer sie bis zum 27.12.2026 im Kalender gewählt hatte, behielte sonst „Filter (1)" ohne einen Schalter dazu. */
+speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, eingeschlossen: { platforms: ['netflix'] }, minConfidence: 'high' }))
+pruefe('Gespeicherte Belegstärke aus alten Besuchen zählt nicht mehr mit, der Anbieter bleibt', activeFilterCount(besuch().filters) === 1 && besuch().filters.platforms.join() === 'netflix', activeFilterCount(besuch().filters))
 pruefe('Verknüpfung: nur bekannte Felder und Werte', JSON.stringify(teilweise.modus) === '{"genres":"oder"}', teilweise.modus)
 
-console.log('\nGespeicherte Anbieterwahl in alter Schreibweise:')
+console.log('\nGespeicherte Bezugsquelle aus alten Besuchen (bis 27.12.2026 im Kalender wählbar, ohne Wirkung):')
 speicher.clear()
-speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, eingeschlossen: { providers: ['Rtl+', 'Amazon Prime (Kixi)', 'Netflix', '', 5], genres: ['Ard'] }, ausgeschlossen: { providers: ['Wow', 'Wow Fiction'] } }))
-const altWahl = listenfilterLesen()
-pruefe('Anbieter trägt die heutige Schreibweise', JSON.stringify(altWahl.providers) === '["RTL+","Amazon Prime (KIXI)","Netflix"]', altWahl.providers)
-pruefe('Auch ausgeschlossene Anbieter; „Wow Fiction“ bleibt', JSON.stringify(altWahl.excluded.providers) === '["WOW","Wow Fiction"]', altWahl.excluded.providers)
-pruefe('Andere Listen bleiben unberührt', JSON.stringify(altWahl.genres) === '["Ard"]', altWahl.genres)
+speicher.set(LISTEN_SCHLUESSEL, JSON.stringify({ v: 1, eingeschlossen: { providers: ['Apple TV', 'RTL+'], genres: ['Drama'] }, ausgeschlossen: { providers: ['WOW'], fsk: [18] } }))
+const altWahl = besuch().filters
+pruefe('sie zählt nicht mehr mit, auch nicht als Ausschluss', altWahl.providers.length === 0 && altWahl.excluded.providers.length === 0 && activeFilterCount(altWahl) === 2, [altWahl.providers, altWahl.excluded.providers, activeFilterCount(altWahl)])
+pruefe('Andere Listen bleiben unberührt', JSON.stringify([altWahl.genres, altWahl.excluded.fsk]) === '[["Drama"],[18]]', altWahl)
+besuch().navigate({ filters: { ...altWahl, genres: ['Action'] } })
+pruefe('die nächste Wahl räumt sie aus dem Gerät', !speicher.get(LISTEN_SCHLUESSEL)!.includes('Apple TV') && besuch().filters.genres.join() === 'Action', speicher.get(LISTEN_SCHLUESSEL))
 
 console.log('\nGesperrter Speicher:')
 Object.defineProperty(globalThis, 'localStorage', {

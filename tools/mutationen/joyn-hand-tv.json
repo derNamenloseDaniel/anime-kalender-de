@@ -1,7 +1,7 @@
 [
   { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
   { "name": "Hand: Aufruf im Bau entfernt (0 &&)", "aenderungen": [{ "datei": "pipeline/bau/08-news-tv.ts", "suche": "const handBelegt = belegeHandTermine(", "ersetze": "const handBelegt = 0 && belegeHandTermine(" }] },
-  { "name": "Hand: Folgenliste leer übergeben", "aenderungen": [{ "datei": "pipeline/bau/08-news-tv.ts", "suche": "belegeHandTermine(releases, tvZugeordnet, titles, tvFolgenListen)", "ersetze": "belegeHandTermine(releases, tvZugeordnet, titles, {})" }] },
+  { "name": "Hand: Folgenliste leer übergeben", "aenderungen": [{ "datei": "pipeline/bau/08-news-tv.ts", "suche": "belegeHandTermine(releases, tvSendungen, titles, tvFolgenListen)", "ersetze": "belegeHandTermine(releases, tvSendungen, titles, {})" }] },
   { "name": "Hand: Handtermine als Sperre für die Sichtungen", "aenderungen": [{ "datei": "pipeline/lib/tv-hand-belege.ts", "suche": "releasesAusTvProgramm(sendungen, titles, [], wiki, true)", "ersetze": "releasesAusTvProgramm(sendungen, titles, releases, wiki, true)" }] },
   { "name": "Hand: Teilzuordnung zugelassen (nurVollstaendig aus)", "aenderungen": [{ "datei": "pipeline/lib/tv-hand-belege.ts", "suche": "releasesAusTvProgramm(sendungen, titles, [], wiki, true)", "ersetze": "releasesAusTvProgramm(sendungen, titles, [], wiki, false)" }], "tests": ["npx tsx pipeline/check-tv-hand-belege.ts", "npx tsx pipeline/check-joyn-hand-tv.ts"] },
   { "name": "Hand: auch nicht belegte Auto-Termine übernehmen", "aenderungen": [{ "datei": "pipeline/lib/tv-hand-belege.ts", "suche": ".filter((r) => r.folgenBelegt)", "ersetze": "" }] },

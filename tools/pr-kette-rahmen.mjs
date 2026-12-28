@@ -3,6 +3,8 @@
  * Trigger, Rechte, Runner, Laufzeitgrenze, Schrittfolge der Teiljobs (`with` je Action) und die Schritte der Composite-Action
  * `.github/actions/kette-einrichten`. Ohne das könnte ein zweiter Checkout (`ref: main`) oder ein Schritt in der Action
  * (`git checkout origin/main -- .`, `npm pkg set`, Schreiben nach `$GITHUB_ENV`) die Kette main statt den PR prüfen lassen.
+ * Erlaubt ist allein der zweite Versuch nach einem gescheiterten Checkout (gleiches `with`, tools/checkout-zweitversuch.mjs): `pruefeKette` fasst
+ * ihn vorher mit dem ersten zusammen; jede andere Folge kommt hier unverändert an und ist rot.
  */
 import { isDeepStrictEqual } from 'node:util'
 import { GIT_FRIST } from './git-frist.mjs'

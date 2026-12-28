@@ -2,7 +2,7 @@
  * Zusicherungen zur Staffelsumme (F100): Versatz aus JustWatch plus Bestätigung durch Folgentitel, Wächter für den Vermerk im Handbeleg.
  * Kopf der Regel: `lib/staffelsumme.ts`. Schnellweg am echten Fall: `tools/staffelsumme-vorschau.ts`.
  */
-import { findeUnbestaetigteSumme, OFFEN_OHNE_ZUORDNUNG, offeneListen, verletzteRatsche, urteileStaffelsumme, versatzAusJustWatch, zaehleTitel, type TitelMeldung } from './lib/staffelsumme.ts'
+import { findeUnbestaetigteSumme, neuOffen, OFFEN_OHNE_ZUORDNUNG, offeneListen, verletzteRatsche, urteileStaffelsumme, versatzAusJustWatch, zaehleTitel, type TitelMeldung } from './lib/staffelsumme.ts'
 import type { UnsereFolge } from './lib/episodentitel-block.ts'
 
 let fehler = 0
@@ -81,7 +81,9 @@ pruefe('Offen: Vermerk über die Adresse des Titels schließt den Fall', offeneL
 pruefe('Offen: Beleg ohne Vermerk schließt nichts', offeneListen([beleg(1, 'https://www.netflix.com/title/3333', 'Folgen 1–3')], listen, keineAdresse).length === 3)
 pruefe('Offen: Vermerk bei einer anderen Plattform schließt nichts', offeneListen([{ anilistId: 1, platform: 'disneyplus', url: 'https://www.netflix.com/title/3333', note: 'Umrechnung: x' }], listen, keineAdresse).length === 3)
 pruefe('Ratsche: gleiche Menge ist grün', verletzteRatsche(['1111', '3333'], ['1111', '3333'], listen).length === 0)
-pruefe('Ratsche: neue offene Adresse ist rot', verletzteRatsche(['1111', '3333', '4444'], ['1111', '3333'], listen).length === 1)
+pruefe('Ratsche: neue offene Adresse hält nichts an', verletzteRatsche(['1111', '3333', '4444'], ['1111', '3333'], listen).length === 0)
+pruefe('Neu offen: genau die Adressen außerhalb der Liste', neuOffen(['1111', '3333', '4444'], ['1111', '9999']).join() === '3333,4444')
+pruefe('Neu offen: nichts, wenn alle in der Liste stehen', neuOffen(['1111'], ['1111', '3333']).length === 0)
 pruefe('Ratsche: umgerechnete Adresse muss aus der Liste', verletzteRatsche(['1111'], ['1111', '3333'], listen).length === 1)
 pruefe('Ratsche: Eintrag ohne Staffelliste in dieser Welt zählt nicht', verletzteRatsche(['1111'], ['1111', '9999'], listen).length === 0)
 pruefe('Ratsche: Liste der offenen Fälle bleibt bei einem (Stand 10.11.2026)', OFFEN_OHNE_ZUORDNUNG.join() === '81397437')

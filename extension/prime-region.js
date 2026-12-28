@@ -92,6 +92,34 @@
     }, 4000)
   }
 
+  /** Warum ohne gelesene Folge nicht gesendet wird; die Regionssperre nennt der Knopf selbst („in dieser Region …“). */
+  globalThis.akPrimeLeerGrund = (knopfText) =>
+    /in dieser Region/.test(String(knopfText ?? '')) ? 'in dieser Region gesperrt' : 'keine Folge gelesen'
+
+  /**
+   * **„Gesperrt“ gilt nur dieser Staffelseite, nicht der Serie** (27.12.2026, Naruto Shippuden: 19 von 24 Staffeln gesperrt).
+   * Wahr, wenn die Seite in der Region gesperrt ist, keine Folge lesbar war und die Seite nicht die der Prüfliste ist: Ein „weg“ über
+   * die Seite der Prüfliste selbst meint weiter den ganzen Weg. Die Meldung trägt dann `nur-staffelseite=1`, und der Bau wertet sie nur
+   * für diese Adresse aus. `asin()` ist die Kennung, auf der gelesen wurde; ohne sie gibt es keine Adresse und keine Meldung.
+   */
+  globalThis.akPrimeNurStaffelseite = ({ nichtAbrufbar, geladen, eintrag, gesehen, seitenLage, asin, kennungAus }) => {
+    if (!nichtAbrufbar || geladen) return false
+    const lage = seitenLage()
+    if (!globalThis.akPrimeStaffelRegionWeg(globalThis.akPrimeGesperrteZahl(gesehen.gesperrt, lage.regionFolgen), 0, lage.regionWeg)) return false
+    const seite = asin()
+    if (!seite) return false
+    if (eintrag.unbekannt) return true
+    const listenSeite = kennungAus(eintrag.url ?? '')
+    return Boolean(listenSeite) && listenSeite !== seite
+  }
+
+  /**
+   * Wird ein Klick ohne gelesene Folge abgewiesen? Senden darf der tote Verweis der Prüfliste („weg“) und eine gesperrte Staffelseite
+   * außerhalb der Liste, die nur für sich gilt. Jedes andere „weg“ einer unbekannten Seite könnte der Bau per Namen einem Titel zuordnen.
+   */
+  globalThis.akPrimeLeerAbweisen = (stand) =>
+    !stand.nichtAbrufbar || Boolean(stand.eintrag.unbekannt && !globalThis.akPrimeNurStaffelseite(stand))
+
   /** Antwort des Durchgangs auf eine Abweisung. */
   globalThis.akPrimeAbweisungAntwort = (m) => ({
     ok: m.ok,

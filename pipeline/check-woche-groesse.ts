@@ -28,7 +28,7 @@ try {
   assert.equal(bewerteWocheGroesse(datei('leer.json', Buffer.alloc(0))).code, 0, 'leere Datei liegt unter der Grenze')
   assert.equal(bewerteWocheGroesse(datei('gross.json', randomBytes(WOCHE_GRENZE + 2000))).code, 1, 'Vorgabegrenze 22 KB greift')
   assert.equal(WOCHE_GRENZE, 22 * 1024)
-  assert.equal(WOCHE_WARNUNG, 20 * 1024)
+  assert.equal(WOCHE_WARNUNG, 13 * 1024)
   assert.doesNotMatch(bewerteWocheGroesse(p, gz + 1000, gz).text, /WARNUNG/, 'genau an der Warnschwelle noch keine Warnung')
   const warnt = bewerteWocheGroesse(p, gz + 1000, gz - 1)
   assert.equal(warnt.code, 0, 'Warnung ist nicht rot')

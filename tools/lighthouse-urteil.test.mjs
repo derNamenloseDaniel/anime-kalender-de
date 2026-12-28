@@ -67,16 +67,16 @@ assert.equal(SEITEN.Titelseite, teilenPfad(titelKennung), 'Titelseite = Pfad des
 assert.equal(SEITEN.Titelseite, 't/21/', 'Titelseite misst t/21/')
 
 // A33: vorläufige Grenzen der Reiter (lokaler Median/Minimum × 2); ein lokaler Messwert liegt darin, eine Verdopplung fällt auf.
-assert.deepEqual(Object.keys(REITER).map((s) => [s, GRENZEN.live[s].lcp, GRENZEN.live[s].bytes]), [['Saison', 11500, 1700000], ['Entdecken', 12500, 2100000], ['News', 12000, 2000000], ['Abo', 5500, 1000000], ['Verpasst', 11000, 1500000]], 'LCP und Bytes je Reiter')
+assert.deepEqual(Object.keys(REITER).map((s) => [s, GRENZEN.live[s].lcp, GRENZEN.live[s].bytes]), [['Saison', 11500, 1700000], ['Entdecken', 12500, 2100000], ['News', 3300, 2000000], ['Abo', 5500, 1000000], ['Verpasst', 11000, 1500000]], 'LCP und Bytes je Reiter')
 for (const s of Object.keys(REITER)) assert.deepEqual([GRENZEN.live[s].seo, GRENZEN.live[s].cls, GRENZEN.live[s].accessibility, GRENZEN.live[s].tbt, GRENZEN.live[s]['performance-langsam']], [69, 0.1, 100, 680, 48], `${s}: noindex-SEO 69, CLS-Budget, Bänder der Datenbank`)
-const news = { lcp: 5830, cls: 0, tbt: 451, bytes: 970406, performance: 67, accessibility: 100, 'best-practices': 96, seo: 69, benchmark: 2269 }
-assert.deepEqual(verstoesse('News', news, GRENZEN.live.News), [], 'lokaler Median: grün')
-assert.deepEqual(verstoesse('News', { ...news, lcp: 12001 }, GRENZEN.live.News), ['News: lcp 12001 > 12000'], 'Rückfall über die Grenze: rot')
+const news = { lcp: 2796, cls: 0, tbt: 451, bytes: 970406, performance: 67, accessibility: 100, 'best-practices': 96, seo: 69, benchmark: 2269 }
+assert.deepEqual(verstoesse('News', news, GRENZEN.live.News), [], 'Live-Median vom 27.12.2026: grün')
+assert.deepEqual(verstoesse('News', { ...news, lcp: 3301 }, GRENZEN.live.News), ['News: lcp 3301 > 3300'], 'Rückfall über die Grenze: rot')
 // Ratsche: neue Seiten sind erlaubt (auf main fehlen sie), danach dürfen sie nicht lockerer werden und nicht verschwinden.
 const ohneReiter = { pr: GRENZEN.pr, live: Object.fromEntries(Object.entries(GRENZEN.live).filter(([s]) => !(s in REITER))) }
 const amA33 = new Date('2026-12-23T12:00:00Z')
 assert.deepEqual(gelockert(GRENZEN, ohneReiter, [], amA33), [], 'neue Seiten: keine Lockerung')
-assert.deepEqual(gelockert({ pr: GRENZEN.pr, live: { ...GRENZEN.live, News: { ...GRENZEN.live.News, lcp: 12001 } } }, GRENZEN, [], amA33), ['live/News/lcp: 12000 → 12001'], 'Reiter gelockert: rot')
+assert.deepEqual(gelockert({ pr: GRENZEN.pr, live: { ...GRENZEN.live, News: { ...GRENZEN.live.News, lcp: 3301 } } }, GRENZEN, [], amA33), ['live/News/lcp: 3300 → 3301'], 'Reiter gelockert: rot')
 assert.ok(gelockert(ohneReiter, GRENZEN, [], amA33).includes('live/Abo/lcp: entfernt (main 5500)'), 'Reiter entfernt: rot')
 
 // Runner-Normierung (21.11.2026): echte Lauf-Mediane der Datenbank-Seite aus den Kettenläufen; Messwerte der übrigen Kennzahlen sind gleichgültig (grün).

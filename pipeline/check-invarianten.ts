@@ -8,7 +8,7 @@ import yaml from 'js-yaml'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import {
   DATUM_VOM_ANBIETER, anbieterEintragProbleme, deutschNichtVorJapan, discTerminIstDisc, filmOhneMehrereFolgen, folgenDatumSteigt, folgennummernEindeutig, pruefeInvarianten, slugsEindeutig, vorJapanStart,
-  terminKennungenEindeutig, verweiseAufgeloest, widerlegteOhneTermine, zaehlworteStimmen,
+  terminKennungenEindeutig, terminPlattformIstRelease, verweiseAufgeloest, widerlegteOhneTermine, zaehlworteStimmen,
 } from './lib/invarianten.ts'
 import { artDerMeldung } from './lib/meldungen.ts'
 import type { Vorschlag } from './lib/meldungen.ts'
@@ -42,6 +42,15 @@ console.log('\nInvarianten am Ergebnis:')
   const film = { format: 'MOVIE' } as unknown as Title
   pruefe('Film-Disc: artDerMeldung liefert disc, nicht movie', artDerMeldung({ category: 'disc' } as unknown as Vorschlag, 'disc', film) === 'disc')
   pruefe('Kino-Film bleibt movie', artDerMeldung({ category: 'kino' } as unknown as Vorschlag, 'kino', film) === 'movie')
+}
+{
+  // Peter Pan 24.12.2026: Der Termin sagte Aniverse, das Release Prime Video
+  const beiPrime = [release('peter', 1, 'primevideo', 'batch'), release('x')]
+  const peter = { ...termin('peter', undefined, '2026-12-24'), platform: 'aniverse' } as ReleaseEvent
+  const gemeldet = terminPlattformIstRelease(beiPrime, [peter, termin('x', 1, '2026-09-01')])
+  pruefe('Termin mit anderer Plattform als sein Release wird gemeldet, mit beiden Namen', gemeldet.length === 1 && /aniverse.*primevideo/.test(gemeldet[0]!), gemeldet)
+  pruefe('… auch über den Sammelaufruf des Baus', pruefeInvarianten(beiPrime, [peter], titel).fehler.some((f) => f.includes('das Release sagt primevideo')))
+  pruefe('gleiche Plattform geht durch, ein Termin ohne Release zählt hier nicht', terminPlattformIstRelease(beiPrime, [termin('x', 1, '2026-09-01'), termin('fremd', 1, '2026-09-01')]).length === 0)
 }
 {
   // B-04: zwei Releases mit demselben Slug (Pokémon Reisen, TOGGO plus)

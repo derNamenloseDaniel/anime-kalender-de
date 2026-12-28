@@ -5,14 +5,16 @@
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { delimiter, join, resolve } from 'node:path'
 import { parse } from 'yaml'
+import { workflowOhneZweitversuch } from './checkout-zweitversuch.mjs'
 import { main } from './zug-fahrt.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const text = readFileSync(resolve(WURZEL, '.github/workflows/zug-fahrt.yml'), 'utf8')
-const doc = parse(text)
+const doc = workflowOhneZweitversuch(parse(text))
 const job = doc.jobs.fahrt
 const schritte = job.steps
 let faelle = 0
@@ -43,8 +45,8 @@ fall('ein Job, kein Lauf bricht einen anderen ab, Frist unter 10 Minuten, Rechte
 fall('Schritte in fester Reihenfolge; das App-Token sieht nur der Checkout (fetch-depth gibt es dort nicht: Verlauf holt der nächste Schritt)', () => {
   assert.deepEqual(schritte.map((s) => s.name ?? s.uses), ['App-Token holen', 'actions/checkout@v4', 'Verlauf holen und Kennung setzen', 'Fahrt'])
   assert.deepEqual(schritte[1].with, { token: '${{ steps.app.outputs.token }}' })
-  assert.equal(text.split('steps.app.outputs.token').length - 1, 1, 'genau eine Nennung des App-Tokens')
-  assert.match(schritte[2].run, /git fetch --quiet --unshallow origin/)
+  assert.equal(text.split('steps.app.outputs.token').length - 1, 2, 'das App-Token nennen nur der Checkout und sein zweiter Versuch')
+  assert.match(schritte[2].run, /if timeout -k 5 240 git fetch --quiet --unshallow origin; then/)
 })
 fall('Der Verlauf-Fetch wird dreimal versucht (Pausen 10 s und 30 s); nach dem dritten Fehlschlag ::error:: und Exit 1', () => {
   const lauf = schritte[2].run
@@ -53,6 +55,22 @@ fall('Der Verlauf-Fetch wird dreimal versucht (Pausen 10 s und 30 s); nach dem d
   assert.match(lauf, /sleep 30/)
   assert.match(lauf, /::error::git fetch --unshallow scheiterte dreimal/)
   assert.match(lauf, /exit 1/)
+})
+fall('Verlauf: ein hängender Abruf bricht nach der Frist ab, die Sperrdatei geht weg, der zweite Versuch gelingt', () => {
+  const ordner = mkdtempSync(join(tmpdir(), 'zug-verlauf-'))
+  try {
+    mkdirSync(join(ordner, '.git'))
+    // Ersatz-git: der erste Abruf legt shallow.lock an und hängt, der nächste gelingt nur ohne sie.
+    const git = ['#!/bin/bash', 'echo "$1" >> aufrufe.log', 'case "$1" in', '  rev-parse) echo true ;;', '  fetch) if [ ! -e hing ]; then touch hing .git/shallow.lock; exec sleep 60; fi; [ ! -e .git/shallow.lock ] ;;', 'esac', '']
+    writeFileSync(join(ordner, 'git'), git.join('\n'))
+    chmodSync(join(ordner, 'git'), 0o755)
+    const lauf = schritte[2].run.replace('timeout -k 5 240 ', 'timeout -k 5 1 ').replace('sleep 10;', 'sleep 0;')
+    const r = spawnSync('bash', ['-e', '-c', lauf], { cwd: ordner, env: { ...process.env, PATH: ordner + delimiter + process.env.PATH }, encoding: 'utf8', timeout: 20000 })
+    assert.equal(r.status, 0, r.stdout + r.stderr)
+    assert.deepEqual(readFileSync(join(ordner, 'aufrufe.log'), 'utf8').trim().split('\n'), ['rev-parse', 'fetch', 'fetch', 'config', 'config'])
+  } finally {
+    rmSync(ordner, { recursive: true, force: true })
+  }
 })
 fall('Schritt Fahrt: env genau diese acht, GH_TOKEN ist das Workflow-Token, kein Ausdruck im Skripttext', () => {
   assert.deepEqual(schritte[3].env, {

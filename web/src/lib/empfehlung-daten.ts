@@ -3,6 +3,7 @@ import type { EmpfehlungsDatei } from '@shared/empfehlung-pool.ts'
 import { einstiegeOhneEcchi } from '@shared/entdecken-mosaik.ts'
 import { baueKontext, type Kontext } from '@shared/empfehlung-vektor.ts'
 import type { Title } from '@shared/types.ts'
+import { schritteVorab } from '../components/empfehlung/schritte-lazy.ts'
 import { loadAllTitles, loadJson, type Dataset } from './data.ts'
 import { ecchiZeigen } from './ecchi.ts'
 import { planeNachladen } from './start-daten.ts'
@@ -29,12 +30,12 @@ export interface EmpfehlungsDaten {
   fehler?: true
 }
 
-/** Lädt Pool und Titelbestand parallel (beim Start aus der Kopfdatei nacheinander); die Reise startet, sobald der Kontext steht, die Bilder folgen. */
+/** Lädt Pool und Titelbestand parallel (beim Start aus der Kopfdatei nacheinander); die Reise startet, sobald der Kontext und das Paket ihrer Schritte da sind, die Bilder folgen. */
 export function useEmpfehlungsDaten(data: Dataset): EmpfehlungsDaten {
   const [stand, setStand] = useState<EmpfehlungsDaten>({})
   useEffect(() => {
     let aktiv = true
-    const pool = () => void ladeKontext().then((kontext) => aktiv && setStand((s) => ({ ...s, kontext }))).catch(() => aktiv && setStand((s) => ({ ...s, fehler: true })))
+    const pool = () => void Promise.all([ladeKontext(), schritteVorab()]).then(([kontext]) => aktiv && setStand((s) => ({ ...s, kontext }))).catch(() => aktiv && setStand((s) => ({ ...s, fehler: true })))
     /* Aus der Kopfdatei (`data.teil`) steht die Einleitung ohne Pool: Er folgt nach ihren Bildern oder bei der ersten Bedienung, der Titelbestand mit dem vollen Datensatz. */
     const plan = data.teil ? planeNachladen(pool, 'main img') : undefined
     if (!data.teil) {

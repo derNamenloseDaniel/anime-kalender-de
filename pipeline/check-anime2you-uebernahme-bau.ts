@@ -95,7 +95,8 @@ const quelle08 = readFileSync(new URL('./bau/08-news-tv.ts', import.meta.url), '
 const stelle = (s: string): number => quelle08.indexOf(s)
 pruefe('der Aufruf steht hinter den Feed-Meldungen und vor den Eigenen Titeln', stelle('releases.push(...ausMeldungen)') >= 0 && stelle('termineAusClaude(titles, releases)') > stelle('releases.push(...ausMeldungen)') && stelle('termineAusClaude(titles, releases)') < stelle('termineAusEigenen(ladeEigeneTitel(), releases)'))
 pruefe('die Termine werden in `releases` aufgenommen', quelle08.includes('releases.push(...ausClaude.releases)'))
-pruefe('die Verluste gehen an schreibeUnzugeordnet', quelle08.includes('schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])'))
+pruefe('die Verluste gehen an schreibeUnzugeordnet', quelle08.includes('schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])'))
+pruefe('die Disc-Termine ohne Produktseite werden erst nach dem Entfernen der Doppelten zurückgehalten', stelle('discsAbschliessen(releases, titles)') > stelle('claudeDiscDoppelteEntfernen(releases)'))
 pruefe('der Nachlauf steht hinter den Disc-Schritten (Verschiebungen, aniSearch-Datum): erst dann tragen die Handeinträge ihren Tag', stelle('claudeDiscDoppelteEntfernen(releases)') > stelle('aniSearchDatumAnwenden(releases') && stelle('aniSearchDatumAnwenden(releases') > stelle('verschiebungenAnwenden(releases') && stelle('verschiebungenAnwenden(releases') > stelle('termineAusClaude(titles, releases)'))
 
 console.log('\nBau: claudeDiscDoppelteEntfernen (Nachlauf nach den Disc-Schritten, N-169)')
@@ -135,6 +136,24 @@ const gedeckelt = uebernahmeAus({ vorschlaege: viele, titel: viele.map((v, i) =>
 pruefe('Riegel: es bleiben die Termine der neuesten Artikel, der älteste Artikel fällt heraus und steht als Verlust „riegel“', gedeckelt.releases.map((r) => r.name).join() === 'Film C,Film B' && gedeckelt.verluste.length === 1 && gedeckelt.verluste[0]!.grund === 'riegel' && gedeckelt.verluste[0]!.v.titel === 'Film A', gedeckelt.releases.map((r) => r.name))
 const mehr = uebernahmeAus({ vorschlaege: [...viele, vorschlag('Film D', { veroeffentlicht: '2026-11-30', artikelId: '1009', quelle: 'https://www.anime2you.de/news/1009/x/' })], titel: ['A', 'B', 'C', 'D'].map((t, i) => film(300 + i, `Film ${t}`)), vorhanden: [], heute: '2026-12-05', hoechstens: 2 })
 pruefe('Folgelauf mit neuerem Artikel: ein früher übernommener Termin kann vom Riegel verdrängt werden und steht dann als Verlust (bekanntes Verhalten, im Log sichtbar)', mehr.releases.map((r) => r.name).join() === 'Film D,Film C' && mehr.verluste.some((x) => x.v.titel === 'Film B' && x.grund === 'riegel'), mehr.releases.map((r) => r.name))
+
+console.log('\nRiegel im Bau (N147, 27.12.2026): 65 Lesungen des Bestands sind kein Ausreißer')
+const riegelBau = (n: number): { termine: number; warnungen: string[] } => {
+  const namen = Array.from({ length: n }, (_, i) => `Film Nummer ${i + 1000}`)
+  const warnungen: string[] = []
+  const bisher = console.warn
+  console.warn = (...teile: unknown[]) => void warnungen.push(teile.join(' '))
+  try {
+    const erg = termineAusClaude(new Map(namen.map((t, i) => [900000 + i, film(900000 + i, t)])), [], lies({ [EXTRAKTION]: bestand(namen.map((t) => vorschlag(t))) }))
+    return { termine: erg.releases.length, warnungen: warnungen.filter((w) => w.includes('am Riegel gestrichen')) }
+  } finally {
+    console.warn = bisher
+  }
+}
+const ueblich = riegelBau(65)
+pruefe('65 Termine kommen alle durch, ohne Warnung (die alte Grenze 60 strich fünf)', ueblich.termine === 65 && ueblich.warnungen.length === 0, ueblich)
+const flut = riegelBau(122)
+pruefe('122 Termine: 120 bleiben, die Warnung nennt die zwei gestrichenen', flut.termine === 120 && flut.warnungen.length === 1 && flut.warnungen[0]!.includes('2 Termine') && flut.warnungen[0]!.includes('höchstens 120'), flut)
 
 if (fehler) {
   console.error(`\n${fehler} Zusicherung(en) verletzt.`)

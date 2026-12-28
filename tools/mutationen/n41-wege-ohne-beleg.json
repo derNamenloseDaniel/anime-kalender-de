@@ -34,7 +34,7 @@
     "datei": "pipeline/lib/adn-sprachen.ts",
     "suche": ".filter(eng.zaehlt ?? (() => true))",
     "ersetze": "",
-    "zeile": 396
+    "zeile": 395
    }
   ],
   "tests": [
@@ -48,7 +48,7 @@
     "datei": "pipeline/lib/adn-sprachen.ts",
     "suche": " ?? eng.staffel",
     "ersetze": "",
-    "zeile": 397
+    "zeile": 396
    }
   ],
   "tests": [
@@ -580,7 +580,7 @@
     "datei": "tools/daten-detektiv/seiten-liste.ts",
     "suche": "wegOhneBeleg(b), ",
     "ersetze": "",
-    "zeile": 38
+    "zeile": 39
    }
   ],
   "tests": [

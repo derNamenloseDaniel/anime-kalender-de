@@ -708,14 +708,14 @@ test('Pane: Bereiche zu zeigen nur den Kopf (außer Jetzt), aufgeklappt Körper 
   await pane.unmount()
 })
 
-test('Pane: leerer Bereich Jetzt zeigt „nichts“ nur, solange er offen ist', async ($, on) => {
+test('Pane: leerer Bereich Jetzt zeigt „✓ Alles erledigt“ nur, solange er offen ist', async ($, on) => {
   starte(on, null, [], true, '## Daniel-Todo\n### Später\n- ⏳ **Warten**\n')
   await $.session.start({ cwd: 'C:/x', surface: 'terminal', isInteractive: true })
   const pane = await $.ui.mount({ ...PANE, surface: 'terminal' })
-  const nichts = async () => zeilen(await pane.drawn()).filter(s => s === '  nichts').length
-  expect(await nichts()).toBe(1)
+  const erledigt = async () => zeilen(await pane.drawn()).filter(s => s === '✓ Alles erledigt').length
+  expect(await erledigt()).toBe(1)
   await pane.press({ key: 'bereich:jetzt' })
-  expect(await nichts()).toBe(0)
+  expect(await erledigt()).toBe(0)
   await pane.unmount()
 })
 

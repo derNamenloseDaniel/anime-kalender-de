@@ -160,10 +160,10 @@ async function verdrahtung() {
   const start = (reihe) => {
     const gestartet = []
     const ok = new Function(
-      'titelDerAdresse', 'gemeinteReihe', 'offeneTitel', 'naechsterAuftrag', 'bremse', 'selbstUebersprungen', 'selbstStaffelnGeprueft', 'selbstGesammelt', 'selbstVersuche', 'fertigeTitel', 'durchgangEndeZeigen', 'sessionStorage', 'LAUF_SCHLUESSEL', 'Date', 'dialogSchliessen', 'vielleichtSelbstStarten', 'selbstWeiter', 'akNetflixZaehlerSetze', 'akNetflixBericht',
+      'titelDerAdresse', 'gemeinteReihe', 'offeneTitel', 'naechsterAuftrag', 'bremse', 'selbstUebersprungen', 'selbstStaffelnGeprueft', 'selbstGesammelt', 'selbstVersuche', 'fertigeTitel', 'gesendeteTitel', 'durchgangEndeZeigen', 'sessionStorage', 'LAUF_SCHLUESSEL', 'Date', 'dialogSchliessen', 'vielleichtSelbstStarten', 'selbstWeiter', 'akNetflixZaehlerSetze', 'akNetflixBericht',
       `let selbstAn = false, selbstGezaehlt = 9, selbstGrenze = null, selbstVersucht = 'x', selbstSammelStand = 1, durchgangEnde = 1\n${funktionText('function laufStarten()')}\nreturn laufStarten()`,
     )(
-      () => '/title/' + reihe, () => reihe, offeneTitel, () => '1', { zuruecksetzen() {} }, Object.assign(lauf.karte, { clear() {} }), { clear() {} }, { clear() {} }, { clear() {} }, { clear() {} }, () => {}, { setItem() {} }, 'k', Date,
+      () => '/title/' + reihe, () => reihe, offeneTitel, () => '1', { zuruecksetzen() {} }, Object.assign(lauf.karte, { clear() {} }), { clear() {} }, { clear() {} }, { clear() {} }, { clear() {} }, { clear() {} }, () => {}, { setItem() {} }, 'k', Date,
       () => {}, () => gestartet.push('hier'), () => gestartet.push('weiter'), (g, n) => gestartet.push(`${g}/${n}`), kontext.akNetflixBericht,
     )
     return { ok, gestartet }

@@ -20,7 +20,6 @@ import { FILME_AUSGABE } from './animationsfilme.ts'
 import { OUT } from './grundlagen.ts'
 import { termineAusEigenen } from './eigene-termine.ts'
 import { todayIso, addDays } from '../../shared/time.ts'
-import { type TvSendung } from '../fetch-tv-programm.ts'
 import { type WikiListen, einzelsendungenMelden, releasesAusTvProgramm, sendungenAnhaengen } from '../lib/tv-termine.ts'
 import { sendungenZuordnen } from '../lib/tv-staffelwechsel.ts'
 import { belegeHandTermine } from '../lib/tv-hand-belege.ts'
@@ -35,8 +34,9 @@ import type { AdnData } from '../lib/adn.ts'
 import { quellenHistorieLaden, quellenPflegen } from './nebendateien.ts'
 import { type Title, type Release } from '../../shared/types.ts'
 import { juengereMeldungImBau } from '../lib/disc-juengere-meldung.ts'
-import { claudeDiscDoppelteEntfernen, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
+import { claudeDiscDoppelteEntfernen, discsAbschliessen, schreibeLeserSchatten, termineAusClaude } from './claude-termine.ts'
 import { stelleGeschaetzteDoppelstartsEin } from './doppelter-start.ts'
+import { mitGuideSendungen, programmSendungen } from './tv-guides.ts'
 
 export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   titles: Map<number, Title>
@@ -74,7 +74,6 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   const melde = nurOmu.length > 10 ? warn : log
   melde(`${nurOmu.length} Anime2You-Meldungen nennen nur Originalton mit Untertiteln — kein deutscher Termin daraus${nurOmu.length ? `: ${nurOmu.map((v) => v.articleTitle).join(' | ')}` : ''}`)
   schreibeNurOriginalton(nurOmu)
-  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   const umgehaengt = discAufGeschwisterUmhaengen(releases, titles, discIndexLaden().ausgaben as Record<string, DiscAusgabe[]>)
   if (umgehaengt.length) log(`${umgehaengt.length} Disc-Termine an die Staffel umgehängt, deren Ausgabe sie führt: ${umgehaengt.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   const verschoben = verschiebungenAnwenden(releases, mitHandartikeln(rohVorschlaege.proposals ?? [], verschiebungsArtikelVonHand()), todayIso(), titles, discIndexLaden())
@@ -84,6 +83,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   juengereMeldungImBau(releases, rohVorschlaege.proposals ?? [])
   const claudeDoppelt = claudeDiscDoppelteEntfernen(releases)
   if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
+  schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles), ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   stelleGeschaetzteDoppelstartsEin(releases)
   if (ausMeldungen.length)
     log(
@@ -93,10 +93,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
 
   // --- Termine aus dem TV-Programm (RTL+) -------------------------------------
   // Nach den Handeinträgen: Ein gepflegter TV-Termin kennt die Folgennummern und gewinnt.
-  /* Der Schlüssel „tvde_<sender>+<kennung>" trägt die tv.de-Kennung der Sendung — für den Link zum Programm. */
-  const tvProgramm = Object.entries(
-    readJson<{ sendungen?: Record<string, TvSendung> }>('data/tv-programm.json', {}).sendungen ?? {},
-  ).map(([k, s]) => ({ ...s, kennung: /^tvde_[^+]+\+(\d+)$/.exec(k)?.[1] }))
+  const tvProgramm = programmSendungen()
   const tvFolgenListen = folgenListen(titles)
   /*
     Erst umhängen, dann beides füttern: Die Termine entstehen aus den zugeordneten Sendungen, und
@@ -109,12 +106,13 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (gehalten) log(`${gehalten} TV-Sendungen bleiben bei ihrer Kennung, weil die Folgen vor der ersten Sendung der Zielstaffel unbelegt sind`)
   const tvZugeordnet = sendungenZuordnen(tvGehalten, titles, releases, tvFolgenListen)
   einzelsendungenMelden(tvZugeordnet, titles, tvFolgenListen)
-  const ausTv = releasesAusTvProgramm(tvZugeordnet, titles, releases, tvFolgenListen)
+  const tvSendungen = mitGuideSendungen(tvZugeordnet, titles, tvFolgenListen)
+  const ausTv = releasesAusTvProgramm(tvSendungen, titles, releases, tvFolgenListen)
   releases.push(...ausTv)
-  const handBelegt = belegeHandTermine(releases, tvZugeordnet, titles, tvFolgenListen)
+  const handBelegt = belegeHandTermine(releases, tvSendungen, titles, tvFolgenListen)
   if (handBelegt) log(`${handBelegt} Hand-TV-Termine mit den Tagen ihrer gesichteten Folgen belegt`)
-  sendungenAnhaengen(releases, tvZugeordnet, addDays(todayIso(), -1), tvFolgenListen)
-  if (ausTv.length) log(`${ausTv.length} TV-Termine aus dem RTL+-Programm: ${ausTv.map((r) => `${r.name} (${r.sender})`).join(', ')}`)
+  sendungenAnhaengen(releases, tvSendungen, addDays(todayIso(), -1), tvFolgenListen)
+  if (ausTv.length) log(`${ausTv.length} TV-Termine aus Programmseiten und TV-Guides: ${ausTv.map((r) => `${r.name} (${r.sender})`).join(', ')}`)
 
   quellenPflegen(releases)
 }

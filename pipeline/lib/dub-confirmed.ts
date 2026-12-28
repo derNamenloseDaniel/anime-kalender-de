@@ -23,7 +23,9 @@ import { loadCurated } from './curated.ts'
 import { dubChecksAusTerminen } from './dub-aus-terminen.ts'
 import { kanalJaUeberholtNein, ohneKanalSprache } from './kanal-titel.ts'
 import { istEinzelneBrowserTotmeldung } from './browser-tot-einzeln.ts'
+import { nurAusAdnSprung } from './handbeleg-adn-sprung.ts'
 import { ergaenzeMerkliste, MERKLISTE } from './kanal-merkliste.ts'
+import { gesperrteStaffelseiten, merkeGesperrte, wirksameSperren } from './staffelseite-gesperrt.ts'
 
 export interface DubCheck {
   anilistId: number
@@ -155,6 +157,14 @@ export interface DubCheck {
    * zählt aber nirgends als Messung (Leser: `grep -rn nurArtikel`). Eine Messung derselben Seite hebt es auf (`verschmelze`).
    */
   nurArtikel?: true
+  /**
+   * Nur diese eine Staffelseite ist in Deutschland gesperrt, der Anbieter führt die Serie weiter (Naruto Shippuden bei Prime, 27.12.2026).
+   * Bewusst weder `dub` noch `available`: Der Lader gibt die Zeile nicht mit den Belegen heraus, gelesen wird sie nur je Adresse
+   * (`lib/staffelseite-gesperrt.ts`).
+   */
+  staffelseiteGesperrt?: true
+  /** Nur neben `staffelseiteGesperrt`: die Staffelnummer, die der Anbieter auf der Seite nennt. */
+  staffel?: number
 }
 
 /** Zuhause ist `shared/adresse-kern.ts` (das Panel vergleicht Adressen ebenso); hier bleibt der Name für die Bau-Importe. */
@@ -165,7 +175,7 @@ const DATEI = resolve(ROOT, 'data', 'dub-confirmed.yaml')
 /** Alle Synchro-Belege: die Handbelege und, wo keiner steht, die am kuratierten Termin (`dub-aus-terminen.ts`). */
 export function loadDubChecks(): DubCheck[] {
   const hand = ladeHandbelege()
-  return [...hand, ...dubChecksAusTerminen(loadCurated(), hand)]
+  return merkeGesperrte([...hand, ...dubChecksAusTerminen(loadCurated(), hand)], gesperrteStaffelseiten(hand))
 }
 
 /** Die Schlüssel `anilistId|platform` aller Handbelege mit deutsch (ohne Kanal-Lücken ohne Beleg). */
@@ -228,13 +238,18 @@ function eintragGenuegt(item: DubCheck): boolean {
   return true
 }
 
-/** Die Zeilen der Datei unverschmolzen: `verschmelze` behält das jüngste Datum, wer den Tag jeder Prüfung braucht (`synchroPruefungen`), verlöre ihn. */
+/** Die Zeilen der Datei unverschmolzen: `verschmelze` behält das jüngste Datum, wer den Tag jeder Prüfung braucht (`synchroPruefungen`), verlöre ihn. Ein Ja allein aus einem ADN-Sprung ist keine Prüfung. */
 export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt' | 'nurArtikel'>[] {
   if (!existsSync(DATEI)) return []
   const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
-  return Array.isArray(raw) ? (raw as DubCheck[]) : []
+  const nurSprung = nurAusAdnSprung()
+  return Array.isArray(raw) ? (raw as DubCheck[]).filter((e) => !nurSprung(e)) : []
 }
 
+/** Titel, Anbieter und Adresse: Zeilen mit demselben Schlüssel meinen dieselbe Seite. */
+const seitenSchluessel = (c: DubCheck): string => `${dubKey(c.anilistId, c.platform)}|${adressKern(c.url)}`
+
+/** Die Handbelege, je Seite verschmolzen. Gesperrte Staffelseiten stehen nicht darin, sondern in `gesperrteStaffelseiten()` zu dieser Liste. */
 export function ladeHandbelege(): DubCheck[] {
   if (!existsSync(DATEI)) return []
   const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
@@ -242,7 +257,11 @@ export function ladeHandbelege(): DubCheck[] {
   const out: DubCheck[] = []
   // Schlüssel (Titel, Plattform, Adresskern) → Platz in `out`; ein Suchlauf je Eintrag war quadratisch.
   const stelle = new Map<string, number>()
-  for (const eintrag of (raw as DubCheck[]).filter((e) => !istEinzelneBrowserTotmeldung(e)).map(ohneKanalSprache)) {
+  const nurSprung = nurAusAdnSprung()
+  const zeilen = (raw as DubCheck[]).filter((e) => !istEinzelneBrowserTotmeldung(e) && !nurSprung(e)).map(ohneKanalSprache)
+  const gesperrt = wirksameSperren(zeilen, seitenSchluessel, (c) => !ladefehlerNein(c))
+  for (const eintrag of zeilen) {
+    if (eintrag?.staffelseiteGesperrt) continue
     const item = ohneKanalLuecken(eintrag)
     if (!eintragGenuegt(item)) continue
     /**
@@ -272,12 +291,14 @@ export function ladeHandbelege(): DubCheck[] {
      * **Ein Eintrag ohne Adresse gilt weiter für die ganze Plattform** — das
      * ist der Normalfall und die Mehrheit der 3.000 Belege.
      */
-    const schluessel = `${dubKey(item.anilistId, item.platform)}|${adressKern(item.url)}`
+    const schluessel = seitenSchluessel(item)
     const vorhanden = stelle.get(schluessel)
     if (vorhanden !== undefined) out[vorhanden] = verschmelze(out[vorhanden]!, item)
     else stelle.set(schluessel, out.push(item) - 1)
   }
-  return out
+  if (!gesperrt.size) return out
+  /* Ein geltendes Nein der gesperrten Seite bleibt, wie es ist; ein Ja oder ein bloßer Adressbeleg gilt nicht mehr. */
+  return merkeGesperrte(out.filter((c) => !gesperrt.has(seitenSchluessel(c)) || urteilVon(c) === 'nein'), [...gesperrt.values()])
 }
 
 /** Schlüssel für den Abgleich: ein Anime auf einer Plattform. */

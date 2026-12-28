@@ -168,13 +168,13 @@
     ]
   },
   {
-    "name": "pille.tsx:185 Teilbereich auch an abgeleitetem Deutsch",
+    "name": "pille.tsx:187 Teilbereich auch an abgeleitetem Deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = teilweise ? 'teilweise' : art",
-        "zeile": 185
+        "zeile": 187
       }
     ],
     "tests": [
@@ -182,13 +182,13 @@
     ]
   },
   {
-    "name": "pille.tsx:185 Teilbereich wird nie gezeigt",
+    "name": "pille.tsx:187 Teilbereich wird nie gezeigt",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "const schild: SchildArt = teilweise && istVollDeutsch(art) ? 'teilweise' : art",
         "ersetze": "const schild: SchildArt = art",
-        "zeile": 185
+        "zeile": 187
       }
     ],
     "tests": [
@@ -196,13 +196,13 @@
     ]
   },
   {
-    "name": "pille.tsx:188 kein Vorlesetext bei voll deutsch",
+    "name": "pille.tsx:190 kein Vorlesetext bei voll deutsch",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/pille.tsx",
         "suche": "return istVollDeutsch(art) ? <span data-beleg={belegAttr} className=\"sr-only\">",
         "ersetze": "return false ? <span data-beleg={belegAttr} className=\"sr-only\">",
-        "zeile": 188
+        "zeile": 190
       }
     ],
     "tests": [
@@ -223,13 +223,13 @@
     ]
   },
   {
-    "name": "antwort-kasten-teile.tsx:36 Kopf-Satz: „alle“ bei einer Pille",
+    "name": "antwort-kasten-teile.tsx:46 Kopf-Satz: „alle“ bei einer Pille",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kasten-teile.tsx",
         "suche": "T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch')",
         "ersetze": "T(teil.length > 1 ? 'detail.einerDeutsch' : 'detail.alleDeutsch')",
-        "zeile": 36
+        "zeile": 46
       }
     ],
     "tests": [

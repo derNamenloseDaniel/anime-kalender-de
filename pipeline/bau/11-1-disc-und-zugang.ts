@@ -230,7 +230,7 @@ function ergaenzeDiscWege(titles: Map<number, Title>, releases: Release[]) {
   let verknuepft = 0
   const jeArtikel = termineJeArtikel(releases)
   for (const r of releases) {
-    if (r.releaseType !== 'disc' || !r.automatisch || r.edition || r.buyUrl || r.platformUrl) continue
+    if (r.releaseType !== 'disc' || !r.automatisch || r.edition || r.platformUrl) continue
     const datum = r.schedule?.firstEpisodeDate
     if (!datum) continue
     const a = ausgabeZumDiscTermin({ datum, hinweise: discHinweiseFuerTermin(r, jeArtikel) }, discAusgaben[String(r.titleId)] ?? [])
@@ -241,7 +241,7 @@ function ergaenzeDiscWege(titles: Map<number, Title>, releases: Release[]) {
   }
   log(`${verknuepft} Disc-Termin(e) aus den News mit ihrer aniSearch-Ausgabe verknüpft`)
 
-  /* Erst jetzt: Die Verknüpfung oben überspringt Termine mit `buyUrl`. */
+  /* Automatische Termine tragen hier höchstens die Produktseite ihres Artikels (`lib/anime2you-disc-kauf.ts`); die eindeutige EAN geht einem Amazon-Link vor. */
   const kauf = kaufwegFuerDiscs(releases, discIndexLaden())
   log(`${kauf.geaendert} Disc-Kauflink(s) auf die Amazon-Produktseite gesetzt oder als Suche entfernt; ${kauf.ohneLink} Disc-Termin(e) ohne Kauflink (Restliste: npm run data:disc:asin-offen)`)
 }

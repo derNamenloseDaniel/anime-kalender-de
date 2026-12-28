@@ -2,17 +2,11 @@
  * Texte der Poster-Gestaltung (26.09.2026): Kopfleiste, Abo-Menü, Kalenderkopf, Filterfeld, Woche
  * und Monat. Eigene Datei, weil `i18n.tsx` über 800 Zeilen liegt; `TEXTE` dort nimmt sie auf.
  */
-/* Die Texte des Sprecher-Filters reisen mit: `i18n.tsx` ist über der Dateigrenze und wächst nicht mehr. */
-import { TEXTE_SPRECHER } from './i18n-sprecher.ts'
-import { TEXTE_HERKUNFT } from './i18n-herkunft.ts'
-import { TEXTE_FILTER } from './i18n-filter.ts'
-import { TEXTE_ZEILEN } from './i18n-zeilen.ts'
 
 export const TEXTE_KALENDER = {
-  ...TEXTE_SPRECHER,
-  ...TEXTE_HERKUNFT,
-  ...TEXTE_FILTER,
-  ...TEXTE_ZEILEN,
+  // Kopf ohne Beleg (`antwort-regeln.ts`): auch der Kalender nennt ihn, die übrigen Texte der Anbieterzeilen lädt erst das Panel (`i18n-zeilen.ts`).
+  'detail.statusAnbieter': 'Deutsch laut Anbieter',
+  'antwort.sprachOffen': 'Anbieter, Sprache offen',
   // Fortsetzung mit eigenem Titel in der Reihenliste, keine Staffel.
   'detail.gruppeEigene': 'Eigene Serien',
   // Neuverfilmung einer Serie der Reihe samt ihren Fortsetzungen; zählt für sich (Yaiba 2025).
@@ -46,6 +40,7 @@ export const TEXTE_KALENDER = {
   'kal.einTermin': '1 Termin',
   'kal.termine': '{n} Termine',
   'kal.keinTermin': 'Kein Termin an diesem Tag.',
+  'kal.keinTerminMonat': 'Kein Termin in diesem Monat.',
   'kal.nichtsGefiltert': 'Nichts für diese Filter.',
   'kal.imTv': 'Im Fernsehen',
   'kal.laeuft': 'Läuft',

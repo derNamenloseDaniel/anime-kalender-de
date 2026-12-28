@@ -1,12 +1,21 @@
 
 
 
-import { isValidElement, type ReactNode } from 'react'
+import { isValidElement, useContext, type ReactNode } from 'react'
+import type { Release } from '@shared/types.ts'
 import { type Antwort } from './antwort-typ.ts'
 import { type Gruppe } from './stream-pillen.ts'
 import { BereichKasten } from './bereich-kopf.tsx'
 import { alleDeutsch, jeAnbieterEine, teilsDeutsch } from './sammel-pille.tsx'
-import { DeutschZeigen, PillenRaster } from './pille.tsx'
+import { DeutschZeigen, KopfSagtOffen, PillenRaster } from './pille.tsx'
+
+/**
+ * Überschrift eines Bereichs. „Weitere Anbieter“ setzt voraus, dass darüber schon einer steht (Daniel, 27.12.2026, Ray Gunn: nur Netflix).
+ * `kopfOffen` (`KopfSagtOffen`): Bei angekündigter Synchro nennt die Karte darüber den Anbieter, dort bleiben es „weitere“.
+ */
+export function bereichText(g: Exclude<Gruppe, 'frei'>, gruppen: (Gruppe | 'sonst')[], kopfOffen: boolean): string {
+  return kopfOffen && gruppen.every((x) => x === 'offen') ? 'bereich.offenAllein' : `bereich.${g}`
+}
 
 export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T }: {
   pillen: ReactNode[]
@@ -15,6 +24,7 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
   kostenlosKopf: string | undefined
   T: (k: string, v?: Record<string, string | number>) => string
 }) {
+  const kopfOffen = useContext(KopfSagtOffen)
   return (
     <PillenRaster.Provider value>
       {pillen.length > 0 && (
@@ -33,7 +43,7 @@ export function KastenPillen({ pillen, mitBereichen, gruppeVon, kostenlosKopf, T
                   if (!teil.length) return null
                   if (g === 'sonst') return <div key={g} data-bereich={g} className={PILLEN_RASTER}>{uebereinander(teil)}</div>
                   return (
-                    <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(`bereich.${g}`)} hinweis={alleDeutsch(teil) ? T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch') : undefined}>
+                    <BereichKasten key={g} gruppe={g} text={g === 'frei' ? (kostenlosKopf ?? 'Kostenlos') : T(bereichText(g, pillen.map(gruppeVon), kopfOffen))} hinweis={alleDeutsch(teil) ? T(teil.length > 1 ? 'detail.alleDeutsch' : 'detail.einerDeutsch') : undefined}>
                       <div className={PILLEN_RASTER}><DeutschZeigen.Provider value={teilsDeutsch(teil)}>{uebereinander(teil)}</DeutschZeigen.Provider></div>
                     </BereichKasten>
                   )
@@ -161,10 +171,16 @@ const PILLEN_RASTER = 'grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] item
 /** Eine Pille oder Terminzeile gehört in eine Rasterzelle; alles andere (der Disc-Bereich) füllt die ganze Zeile. */
 const istRasterzelle = (p: ReactNode): boolean => isValidElement(p) && ('name' in (p.props as object) || 'release' in (p.props as object))
 
+/** Ein TV-Termin ist eine Karte über die ganze Breite: Termin, Quelle und Knöpfe passen in keine halbe Zelle (Daniel, 27.12.2026, Black Fox). */
+const istTvKarte = (p: ReactNode): boolean => isValidElement(p) && (p.props as { release?: Release }).release?.platform === 'tv'
+
+/** Streckt Pille und Link auf die Höhe der Nachbarn. */
+const GLEICH_HOCH = '[&>div>:first-child]:self-stretch [&_span:has(>a)]:flex [&_span:has(>a)]:min-w-0 [&_span:has(>a)]:flex-1 [&_span:has(>a)]:self-stretch [&_a]:self-stretch'
+
 /** Frühere Pille über späterer (z-index absteigend): wo sich doch etwas berührt, deckt die vordere ab, nicht umgekehrt. Die Hülle ändert die Pillenbreite nicht (`min-w-0 max-w-full`); `flex` und `self-stretch` machen zwei Pillen einer Reihe gleich hoch (auch mit Tooltip-Hülle um den Link). */
 const uebereinander = (pillen: ReactNode[]): ReactNode[] =>
   pillen.map((p, i) => (
-    <div key={isValidElement(p) && p.key !== null ? p.key : i} style={{ zIndex: pillen.length - i }} className={`relative flex min-w-0 max-w-full ${istRasterzelle(p) ? '' : 'col-span-full'} [&>div>:first-child]:self-stretch [&_span:has(>a)]:flex [&_span:has(>a)]:min-w-0 [&_span:has(>a)]:flex-1 [&_span:has(>a)]:self-stretch [&_a]:self-stretch`}>
+    <div key={isValidElement(p) && p.key !== null ? p.key : i} style={{ zIndex: pillen.length - i }} className={`relative flex min-w-0 max-w-full ${istTvKarte(p) ? 'col-span-full' : `${istRasterzelle(p) ? '' : 'col-span-full'} ${GLEICH_HOCH}`}`}>
       {p}
     </div>
   ))

@@ -97,9 +97,9 @@ function seite(adressen) {
     $$eval: async (sel) => (sel.includes('uebersicht') ? ['alpha', 'beta'] : sel.includes('"Variante"') ? ['A', 'B', 'C'] : sel.includes('"Fall"') ? ['f1', 'f2'] : []),
   }
 }
-async function einheiten(filter, scheibe) {
+async function einheiten(filter, scheibe, nurErsteVariante = false) {
   const gesehen = []
-  await durchlaufe(seite([]), filter, async (a) => { gesehen.push(`${a.mockup}/${a.fall}/${a.variante}`) }, { scheibe })
+  await durchlaufe(seite([]), filter, async (a) => { gesehen.push(`${a.mockup}/${a.fall}/${a.variante}`) }, { scheibe, nurErsteVariante })
   return gesehen
 }
 const alle = await einheiten('', null)
@@ -118,6 +118,10 @@ for (let k = 1; k <= 5; k++) {
   for (const [gruppe, varianten] of je) assert.deepEqual(varianten, ['A', 'B', 'C'], `Scheibe ${k}/5, ${gruppe}: Varianten zusammen`)
 }
 assert.equal((await einheiten('', leseScheibe('5/5'))).length, 0, '4 Gruppen: die fünfte Scheibe ist leer')
+/* Bühne-Basis misst je Gruppe nur die erste Variante: drei Scheiben zusammen jede Gruppe genau einmal. */
+const basisScheiben = []
+for (let k = 1; k <= 3; k++) basisScheiben.push(...(await einheiten('', leseScheibe(`${k}/3`), true)))
+assert.deepEqual(basisScheiben.sort(), ['alpha/f1/A', 'alpha/f2/A', 'beta/f1/A', 'beta/f2/A'], 'drei Basis-Scheiben: jede Gruppe einmal')
 assert.equal((await einheiten('beta', null)).length, 6, 'Filter schränkt ein')
 assert.deepEqual((await einheiten('beta,alpha', null)).length, 12, 'kommagetrennter Filter nimmt beide')
 const betaScheiben = []
@@ -125,19 +129,22 @@ for (let k = 1; k <= 5; k++) betaScheiben.push(...(await einheiten('beta', leseS
 assert.equal(betaScheiben.length, 6, 'Filter und Scheibe zusammen: jede Einheit der gefilterten Mockups einmal')
 await assert.rejects(einheiten('gibtsnicht', null), /kein Mockup/)
 
-/* Verdrahtung im Workflow: fünf Scheiben 1/5..5/5 (je genau einmal), Umfang-Schritt vor dem Messschritt, beide Umgebungsvariablen am Messschritt. */
+/* Verdrahtung im Workflow: je drei Scheiben für Messen und Basis (je genau einmal), die Basis ohne Umfang, Umfang-Schritt vor dem Messschritt, beide Umgebungsvariablen am Messschritt. */
 {
   const job = parse(readFileSync(path.join(WURZEL, '.github/workflows/pr-pruefung.yml'), 'utf8')).jobs.aussehen
   const messen = job.strategy.matrix.include.filter((e) => e.befehl === 'npm run check:buehne-messen')
-  assert.deepEqual(messen.map((e) => e.scheibe), ['1/5', '2/5', '3/5', '4/5', '5/5'])
-  assert.equal(new Set(messen.map((e) => e.teil)).size, 5, 'je Scheibe ein eigener Jobname')
+  assert.deepEqual(messen.map((e) => e.scheibe), ['1/3', '2/3', '3/3'])
+  const basis = job.strategy.matrix.include.filter((e) => e.befehl === 'npm run check:buehne-basis')
+  assert.deepEqual(basis.map((e) => e.basisScheibe), ['1/3', '2/3', '3/3'])
+  assert.ok(basis.every((e) => e.scheibe === undefined), 'die Basis vergleicht alle Mockups: kein Umfang')
+  assert.equal(new Set([...messen, ...basis].map((e) => e.teil)).size, 6, 'je Scheibe ein eigener Jobname')
   const schritte = job.steps
   const umfang = schritte.findIndex((s) => s.id === 'umfang')
   const messschritt = schritte.findIndex((s) => s.run === '${{ matrix.befehl }}')
   assert.ok(umfang > 0 && umfang < messschritt, 'Umfang vor der Messung')
   assert.match(schritte[umfang].run, /^node tools\/buehne-umfang\.mjs HEAD\^1 HEAD \| tee -a "\$GITHUB_OUTPUT"$/)
-  assert.match(schritte[umfang].if, /matrix\.scheibe/)
-  assert.deepEqual(schritte[messschritt].env, { BUEHNE_MOCKUPS: '${{ steps.umfang.outputs.mockups }}', BUEHNE_SCHEIBE: '${{ matrix.scheibe }}' })
+  assert.equal(schritte[umfang].if, 'matrix.scheibe')
+  assert.deepEqual(schritte[messschritt].env, { BUEHNE_MOCKUPS: '${{ steps.umfang.outputs.mockups }}', BUEHNE_SCHEIBE: '${{ matrix.scheibe || matrix.basisScheibe }}' })
 }
 
 /* Prozess `main` im Wegwerf-Repo: Mockup-Diff → Namen; Oberflächen-Diff → leer (alles); kaputter Ref → leer, Exit 0. */

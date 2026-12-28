@@ -1,5 +1,6 @@
 import { addDays } from '@shared/time.ts'
 import { neuLadenAufWunsch } from '../lib/neu-laden.ts'
+import { nachFensterZu } from '../lib/use-verlauf-eintrag.ts'
 import type { PatchTag } from '../lib/patchnotes-tage.ts'
 import { PT } from '../lib/patchnotes-texte.ts'
 import { NeuLadenZeichen } from './NeuLadenZeichen.tsx'
@@ -15,7 +16,7 @@ export function PatchNeuladenKasten({ tage, heute, schliessen }: { tage: PatchTa
     <section className="pn-neuladen" aria-labelledby="pn-neuladen-titel">
       <div className="pn-neuladen-kopf">
         <h3 id="pn-neuladen-titel">{PT.neuladenKasten}</h3>
-        <button type="button" className="pn-neuladen-knopf ak-tz" onClick={() => void neuLadenAufWunsch('patchnotes')}>
+        <button type="button" className="pn-neuladen-knopf ak-tz" onClick={() => nachFensterZu(() => void neuLadenAufWunsch('patchnotes'))}>
           <NeuLadenZeichen />
           {PT.neuladenKnopf}
         </button>

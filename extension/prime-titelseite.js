@@ -92,8 +92,17 @@ globalThis.akPrimeEndeDaten = (ende) => ({
     ende.seiten != null && { n: ende.seiten, wort: 'Seiten gemeldet' },
     ende.suchen ? { n: ende.suchen, wort: 'Suchaufträge von Hand', achtung: true } : null,
   ].filter(Boolean),
-  gruppen: [{ art: 'pruefen', eintraege: (ende.uebersprungen ?? []).map(globalThis.akPrimeHandEintrag) }],
+  gruppen: globalThis.akPrimeEndeGruppen((ende.uebersprungen ?? []).map(globalThis.akPrimeHandEintrag)),
 })
+
+/* „selbst prüfen“ nennt nur, was ein Mensch nachsehen kann: Eine in der Region gesperrte Seite bleibt offen, zu prüfen ist nichts. */
+globalThis.akPrimeEndeGruppen = (eintraege) => {
+  const gesperrt = (e) => /in dieser Region gesperrt$/.test(e.grund ?? '')
+  return [
+    { art: 'pruefen', eintraege: eintraege.filter((e) => !gesperrt(e)) },
+    { art: 'uebersprungen', eintraege: eintraege.filter(gesperrt) },
+  ]
+}
 
 /*
   Ein Titel gilt als frisch gemeldet, wenn **seine eigene Seite** gemeldet hat — nicht, wenn irgendeine Staffel

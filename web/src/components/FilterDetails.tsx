@@ -14,7 +14,7 @@ import { FilterSuche } from './filter/filter-suchfeld.tsx'
 import { FilterSuchHinweis } from './filter/such-hinweis.tsx'
 import { FilmSerieChips } from './filter/film-serie-gruppe.tsx'
 import { WertungInhalt, wertungTexte } from './filter/wertung-gruppe.tsx'
-import { filterMode, modusVon, type ModusFeld, type FilterState, type ListKey } from '../lib/filters.ts'
+import { filterMode, modusVon, TERMIN_STATUS, type ModusFeld, type FilterState, type ListKey } from '../lib/filters.ts'
 import { nachZahlGeordnet } from '../lib/filter-liste.ts'
 import { zyklusFilter } from '../lib/filter-zyklus.ts'
 import { useGenreSicht } from './filter/genre-sicht.tsx'
@@ -268,6 +268,7 @@ interface FilterDetailsProps {
   set: (patch: Partial<FilterState>) => void
   chipState: <K extends ListKey>(key: K, value: FilterState[K][number]) => { active: boolean; excluded: boolean }
   pick: <K extends ListKey>(key: K, value: FilterState[K][number]) => void
+  /** Die Datenbank: zeigt, was nur am Titel entschieden wird (Streambar, Belegstärke, Bezugsquelle). Im Kalender wirkt davon nichts. */
   showConfidence: boolean
   showAllProviders: boolean
   setShowAllProviders: Dispatch<SetStateAction<boolean>>
@@ -303,7 +304,7 @@ function PlattformGruppe({ label, suche, plattformen, filters, meta, set, modus,
   filters: FilterState
   meta: DataMeta
   set: (patch: Partial<FilterState>) => void
-  modus: { anzahl: number; wert: 'und' | 'oder'; setzen: (w: 'und' | 'oder') => void }
+  modus?: { anzahl: number; wert: 'und' | 'oder'; setzen: (w: 'und' | 'oder') => void }
   chipState: FilterDetailsProps['chipState']
   pick: FilterDetailsProps['pick']
   platformZaehlung?: Map<PlatformId, number>
@@ -375,7 +376,7 @@ export function FilterDetails(p: FilterDetailsProps) {
             filters={p.filters}
             meta={p.meta}
             set={p.set}
-            modus={p.modusVon2('platforms', p.filters.platforms.length)}
+            modus={p.setTvAn ? undefined /* Ein Termin hat genau einen Anbieter und eine Art: „alle" fände nie etwas. */ : p.modusVon2('platforms', p.filters.platforms.length)}
             chipState={p.chipState}
             pick={p.pick}
             platformZaehlung={p.platformZaehlung}
@@ -392,6 +393,7 @@ export function FilterDetails(p: FilterDetailsProps) {
             meta={p.meta}
             filters={p.filters}
             showConfidence={p.showConfidence}
+            kalender={Boolean(p.setTvAn)}
             modusVon2={p.modusVon2}
             chipState={p.chipState}
             pick={p.pick}
@@ -465,6 +467,7 @@ type FilterMehrProps = {
   meta: DataMeta
   filters: FilterState
   showConfidence: boolean
+  kalender: boolean
   modusVon2: (feld: ModusFeld, anzahl: number) => { anzahl: number; wert: 'und' | 'oder'; setzen: (w: 'und' | 'oder') => void }
   chipState: <K extends ListKey>(key: K, value: FilterState[K][number]) => { active: boolean; excluded: boolean }
   pick: <K extends ListKey>(key: K, value: FilterState[K][number]) => void
@@ -535,9 +538,10 @@ function Grundgruppen({
   set,
   tRelease,
   kalender,
-}: Pick<FilterMehrProps, 't' | 'meta' | 'filters' | 'modusVon2' | 'chipState' | 'pick' | 'suche' | 'set' | 'tRelease'> & { kalender: boolean }) {
+}: Pick<FilterMehrProps, 't' | 'meta' | 'filters' | 'modusVon2' | 'chipState' | 'pick' | 'suche' | 'set' | 'tRelease' | 'kalender'>) {
   const zaehlung = useContext(FilterZaehlungContext)
   const statusLabel = t('filter.status')
+  const statusListe = kalender ? TERMIN_STATUS : STATUS_OPTIONS
   const fskLabel = t('filter.fsk')
   const jahrLabel = t('filter.year')
   const filmSerieLabel = t('filter.filmSerie')
@@ -548,8 +552,8 @@ function Grundgruppen({
         <FilmSerieChips t={t} filters={filters} set={set} labelFilm={tRelease('movie')} />
       </Bereich>
 
-      <Bereich label={statusLabel} suche={suche} texte={STATUS_OPTIONS.map((s) => t(STATUS_LABEL_KEY[s]))}>
-        {STATUS_OPTIONS.filter((s) => zeigePille(suche, statusLabel, t(STATUS_LABEL_KEY[s]))).map((s) => (
+      <Bereich label={statusLabel} suche={suche} texte={statusListe.map((s) => t(STATUS_LABEL_KEY[s]))}>
+        {statusListe.filter((s) => zeigePille(suche, statusLabel, t(STATUS_LABEL_KEY[s]))).map((s) => (
           <Chip key={s} zahl={zaehlung?.statuses.get(s) ?? (zaehlung ? 0 : undefined)} {...chipState('statuses', s)} onClick={() => pick('statuses', s)}>
             {t(STATUS_LABEL_KEY[s])}
           </Chip>
@@ -597,7 +601,7 @@ function FilterMehr(props: FilterMehrProps) {
 }
 
 /** Release-Art, Sprecher und Herkunft — kleine Gruppen, die im Raster nebeneinander stehen. */
-function ArtSprecherHerkunft({ t, filters, set, chipState, pick, tRelease, modusVon2, suche }: FilterMehrProps) {
+function ArtSprecherHerkunft({ t, filters, set, chipState, pick, tRelease, modusVon2, suche, kalender }: FilterMehrProps) {
   const zaehlung = useContext(FilterZaehlungContext)
   const artenLabel = t('filter.releaseType')
   /* „Film“ steht oben unter „Film / Serie“ und nicht zweimal auf dem Bildschirm. */
@@ -605,7 +609,7 @@ function ArtSprecherHerkunft({ t, filters, set, chipState, pick, tRelease, modus
   const gewaehlt = filters.releaseTypes.filter((a) => a !== 'movie').length
   return (
     <>
-      <Bereich label={artenLabel} suche={suche} texte={arten.map((a) => tRelease(a))} modus={modusVon2('releaseTypes', gewaehlt)}>
+      <Bereich label={artenLabel} suche={suche} texte={arten.map((a) => tRelease(a))} modus={kalender ? undefined : modusVon2('releaseTypes', gewaehlt)}>
         {arten.filter((a) => zeigePille(suche, artenLabel, tRelease(a))).map((type) => (
           <Chip key={type} zahl={zaehlung?.releaseTypes.get(type) ?? (zaehlung ? 0 : undefined)} color={RELEASE_TYPES[type].color} title={tRelease(type, 'hint')} {...chipState('releaseTypes', type)} onClick={() => pick('releaseTypes', type)}>
             {tRelease(type)}
@@ -659,7 +663,7 @@ function FilterMehrRest(props: FilterMehrProps) {
         </Bereich>
       )}
 
-      {meta.providers.length > 0 && (
+      {showConfidence && meta.providers.length > 0 && (
         <Bereich label={providerLabel} klasse="col-span-full" suche={suche} texte={meta.providers} modus={modusVon2('providers', filters.providers.length)}>
           {sichtbareAnbieter.map((name: string) => (
             <Chip key={name} color="var(--ak-gut)" {...chipState('providers', name)} onClick={() => pick('providers', name)}>

@@ -100,6 +100,17 @@ export interface CrTermin {
   beobachtet: Record<number, string>
 }
 
+/** Einmal angelegt: Ein neuer Formatierer je Aufruf kostete über den Bestand mehr als alles andere in den Zeitregeln. */
+const BERLIN = new Intl.DateTimeFormat('de-DE', {
+  timeZone: 'Europe/Berlin',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+})
+
 /**
  * **Ein UTC-Zeitstempel wird zu Datum und Uhrzeit in Europe/Berlin.**
  *
@@ -114,15 +125,7 @@ export interface CrTermin {
 export function nachBerlin(iso: string): { datum: string; zeit: string } | null {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return null
-  const teile = new Intl.DateTimeFormat('de-DE', {
-    timeZone: 'Europe/Berlin',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).formatToParts(d)
+  const teile = BERLIN.formatToParts(d)
   const w = (art: string) => teile.find((t) => t.type === art)?.value ?? ''
   const datum = `${w('year')}-${w('month')}-${w('day')}`
   /* Mitternacht meldet `Intl` als „24" — für uns ist das 00:00 desselben Tages. */

@@ -11,6 +11,7 @@ import { belegSeitenKern } from './kanal-titel.ts'
 import { loadDubChecks, type DubCheck } from './dub-confirmed.ts'
 import { ladeMerkliste, mitMerkliste } from './kanal-merkliste.ts'
 import { ROOT } from './util.ts'
+import { gesperrteStaffelseiten, merkeGesperrte } from './staffelseite-gesperrt.ts'
 
 const wissen = new WeakMap<DubCheck[], DubCheck[]>()
 
@@ -22,7 +23,7 @@ function merklisteOhneEntfernte(): DubCheck[] {
 
 /** Was der Bau über Kanal-Seiten weiß: die Belegliste samt Merkliste, einmal je Belegliste (`rohDeutsch()` merkt sich seine Mengen je Liste). */
 export function kanalWissen(checks: DubCheck[]): DubCheck[] {
-  if (!wissen.has(checks)) wissen.set(checks, mitMerkliste(checks, merklisteOhneEntfernte()))
+  if (!wissen.has(checks)) wissen.set(checks, merkeGesperrte(mitMerkliste(checks, merklisteOhneEntfernte()), gesperrteStaffelseiten(checks)))
   return wissen.get(checks)!
 }
 

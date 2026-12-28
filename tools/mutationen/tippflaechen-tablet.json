@@ -84,13 +84,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:164 TV-Zeile unten knapp",
+    "name": "web/src/tippziele.css:174 TV-Zeile unten knapp",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "bottom: -10px;",
         "ersetze": "bottom: -1px;",
-        "zeile": 164
+        "zeile": 174
       }
     ],
     "tests": [
@@ -112,13 +112,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:170 Sortierwahl niedrig",
+    "name": "web/src/tippziele.css:178 Sortierwahl niedrig",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "inset: -8px 0;",
         "ersetze": "inset: -2px 0;",
-        "zeile": 170
+        "zeile": 178
       }
     ],
     "tests": [
@@ -126,13 +126,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:175 Stern am Handy niedrig",
+    "name": "web/src/tippziele.css:183 Stern am Handy niedrig",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "bottom: -10px;",
         "ersetze": "bottom: -2px;",
-        "zeile": 175
+        "zeile": 183
       }
     ],
     "tests": [
@@ -140,124 +140,12 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:176 Kartenspalte schmal",
+    "name": "web/src/tippziele.css:184 Kartenspalte schmal",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "left: -10px;",
         "ersetze": "left: 0;",
-        "zeile": 176
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:177 Kartenspalte rechts schmal",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "right: -6px;",
-        "ersetze": "right: 0;",
-        "zeile": 177
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:197 Stern ueberlappt Ausblenden",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "bottom: -3px;",
-        "ersetze": "bottom: -10px;",
-        "zeile": 197
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:200 Ausblenden niedrig",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "top: -5px;\n      bottom: 0;",
-        "ersetze": "top: 0;\n      bottom: 0;",
-        "zeile": 200
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:204 Teilen ueberlappt Ausblenden",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "top: 0;\n      bottom: -16px;",
-        "ersetze": "top: -8px;\n      bottom: -16px;",
-        "zeile": 204
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:205 Teilen niedrig",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "bottom: -16px;",
-        "ersetze": "bottom: 0;",
-        "zeile": 205
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:181 Kachelknoepfe niedrig",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "top: -15px;",
-        "ersetze": "top: -5px;",
-        "zeile": 181
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:182 Kachelknoepfe unten knapp",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "bottom: -10px;",
-        "ersetze": "bottom: -2px;",
-        "zeile": 182
-      }
-    ],
-    "tests": [
-      "node tools/treffer-44.test.mjs"
-    ]
-  },
-  {
-    "name": "web/src/tippziele.css:184 Stern der Kachel schmal",
-    "aenderungen": [
-      {
-        "datei": "web/src/tippziele.css",
-        "suche": "right: -8px;",
-        "ersetze": "right: 0;",
         "zeile": 184
       }
     ],
@@ -266,13 +154,125 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:187 Teilen der Kachel schmal",
+    "name": "web/src/tippziele.css:185 Kartenspalte rechts schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "right: -6px;",
+        "ersetze": "right: 0;",
+        "zeile": 185
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:205 Stern ueberlappt Ausblenden",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -3px;",
+        "ersetze": "bottom: -10px;",
+        "zeile": 205
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:208 Ausblenden niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: -5px;\n      bottom: 0;",
+        "ersetze": "top: 0;\n      bottom: 0;",
+        "zeile": 208
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:212 Teilen ueberlappt Ausblenden",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: 0;\n      bottom: -16px;",
+        "ersetze": "top: -8px;\n      bottom: -16px;",
+        "zeile": 212
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:213 Teilen niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -16px;",
+        "ersetze": "bottom: 0;",
+        "zeile": 213
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:189 Kachelknoepfe niedrig",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "top: -15px;",
+        "ersetze": "top: -5px;",
+        "zeile": 189
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:190 Kachelknoepfe unten knapp",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "bottom: -10px;",
+        "ersetze": "bottom: -2px;",
+        "zeile": 190
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:192 Stern der Kachel schmal",
+    "aenderungen": [
+      {
+        "datei": "web/src/tippziele.css",
+        "suche": "right: -8px;",
+        "ersetze": "right: 0;",
+        "zeile": 192
+      }
+    ],
+    "tests": [
+      "node tools/treffer-44.test.mjs"
+    ]
+  },
+  {
+    "name": "web/src/tippziele.css:195 Teilen der Kachel schmal",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "left: -23px;",
         "ersetze": "left: -10px;",
-        "zeile": 187
+        "zeile": 195
       }
     ],
     "tests": [
@@ -280,13 +280,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:191 Ausblenden ueberlappt Teilen",
+    "name": "web/src/tippziele.css:199 Ausblenden ueberlappt Teilen",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "left: -1px;\n    right: -4px;",
         "ersetze": "left: -12px;\n    right: -4px;",
-        "zeile": 191
+        "zeile": 199
       }
     ],
     "tests": [
@@ -294,13 +294,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:191 Ausblenden der Kachel schmal",
+    "name": "web/src/tippziele.css:199 Ausblenden der Kachel schmal",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "left: -1px;\n    right: -4px;",
         "ersetze": "left: -1px;\n    right: 0;",
-        "zeile": 191
+        "zeile": 199
       }
     ],
     "tests": [
@@ -308,13 +308,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:211 Schalter niedrig",
+    "name": "web/src/tippziele.css:219 Schalter niedrig",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "inset: -12px 0;",
         "ersetze": "inset: -2px 0;",
-        "zeile": 211
+        "zeile": 219
       }
     ],
     "tests": [
@@ -322,13 +322,13 @@
     ]
   },
   {
-    "name": "web/src/tippziele.css:194 Grenze sm der Kartenspalte verschoben",
+    "name": "web/src/tippziele.css:202 Grenze sm der Kartenspalte verschoben",
     "aenderungen": [
       {
         "datei": "web/src/tippziele.css",
         "suche": "@media (min-width: 640px) {\n    /* Ab `sm`",
         "ersetze": "@media (min-width: 900px) {\n    /* Ab `sm`",
-        "zeile": 194
+        "zeile": 202
       }
     ],
     "tests": [
@@ -378,13 +378,13 @@
     ]
   },
   {
-    "name": "web/src/components/MonthView.tsx:131 Tageszahl ohne Klasse",
+    "name": "web/src/components/MonthView.tsx:145 Tageszahl ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/MonthView.tsx",
         "suche": "\"ak-tz-tag flex",
         "ersetze": "\"flex",
-        "zeile": 131
+        "zeile": 145
       }
     ],
     "tests": [
@@ -392,13 +392,13 @@
     ]
   },
   {
-    "name": "web/src/components/MonthView.tsx:146 TV-Zeile ohne Klasse",
+    "name": "web/src/components/MonthView.tsx:160 TV-Zeile ohne Klasse",
     "aenderungen": [
       {
         "datei": "web/src/components/MonthView.tsx",
         "suche": "`ak-tz-tvzeile flex",
         "ersetze": "`flex",
-        "zeile": 146
+        "zeile": 160
       }
     ],
     "tests": [
@@ -406,13 +406,13 @@
     ]
   },
   {
-    "name": "web/src/components/MonthView.tsx:258 Cover ohne Marke",
+    "name": "web/src/components/MonthView.tsx:316 Cover ohne Marke",
     "aenderungen": [
       {
         "datei": "web/src/components/MonthView.tsx",
         "suche": "        data-monatscover\n        onClick",
         "ersetze": "        onClick",
-        "zeile": 258
+        "zeile": 316
       }
     ],
     "tests": [
@@ -420,13 +420,13 @@
     ]
   },
   {
-    "name": "web/src/components/MonthView.tsx:282 Mehr-Knopf ohne Marke",
+    "name": "web/src/components/MonthView.tsx:340 Mehr-Knopf ohne Marke",
     "aenderungen": [
       {
         "datei": "web/src/components/MonthView.tsx",
         "suche": "        data-monatscover\n        aria-label",
         "ersetze": "        aria-label",
-        "zeile": 282
+        "zeile": 340
       }
     ],
     "tests": [
@@ -728,13 +728,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:65 Chip Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:88 Chip Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'chip') return w >= 44 && h >= 32",
         "ersetze": "if (art === 'chip') return w >= 43 && h >= 32",
-        "zeile": 65
+        "zeile": 88
       }
     ],
     "tests": [
@@ -742,13 +742,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:65 Chip Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:88 Chip Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'chip') return w >= 44 && h >= 32",
         "ersetze": "if (art === 'chip') return w >= 44 && h >= 31",
-        "zeile": 65
+        "zeile": 88
       }
     ],
     "tests": [
@@ -756,13 +756,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:66 Spalte Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:89 Spalte Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'spalte') return w >= 44 && h >= 32",
         "ersetze": "if (art === 'spalte') return w >= 43 && h >= 32",
-        "zeile": 66
+        "zeile": 89
       }
     ],
     "tests": [
@@ -770,13 +770,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:66 Spalte Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:89 Spalte Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'spalte') return w >= 44 && h >= 32",
         "ersetze": "if (art === 'spalte') return w >= 44 && h >= 31",
-        "zeile": 66
+        "zeile": 89
       }
     ],
     "tests": [
@@ -784,13 +784,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:67 Reihe Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:90 Reihe Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'reihe') return w >= 22 && h >= 44",
         "ersetze": "if (art === 'reihe') return w >= 21 && h >= 44",
-        "zeile": 67
+        "zeile": 90
       }
     ],
     "tests": [
@@ -798,13 +798,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:67 Reihe Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:90 Reihe Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'reihe') return w >= 22 && h >= 44",
         "ersetze": "if (art === 'reihe') return w >= 22 && h >= 43",
-        "zeile": 67
+        "zeile": 90
       }
     ],
     "tests": [
@@ -812,13 +812,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:68 Aktion Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:91 Aktion Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'aktion-eng') return w >= 44 && h >= 38",
         "ersetze": "if (art === 'aktion-eng') return w >= 43 && h >= 38",
-        "zeile": 68
+        "zeile": 91
       }
     ],
     "tests": [
@@ -826,13 +826,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:68 Aktion Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:91 Aktion Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "if (art === 'aktion-eng') return w >= 44 && h >= 38",
         "ersetze": "if (art === 'aktion-eng') return w >= 44 && h >= 37",
-        "zeile": 68
+        "zeile": 91
       }
     ],
     "tests": [
@@ -840,13 +840,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:69 Monatscover nicht ausgenommen",
+    "name": "tools/seiten-bedienung/layout.mjs:92 Monatscover nicht ausgenommen",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "art === 'monatscover' ||",
         "ersetze": "",
-        "zeile": 69
+        "zeile": 92
       }
     ],
     "tests": [
@@ -854,13 +854,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:69 Cover Breite",
+    "name": "tools/seiten-bedienung/layout.mjs:92 Cover Breite",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "&& w >= 36 && h >= 44",
         "ersetze": "&& w >= 35 && h >= 44",
-        "zeile": 69
+        "zeile": 92
       }
     ],
     "tests": [
@@ -868,13 +868,13 @@
     ]
   },
   {
-    "name": "tools/seiten-bedienung/layout.mjs:69 Cover Hoehe",
+    "name": "tools/seiten-bedienung/layout.mjs:92 Cover Hoehe",
     "aenderungen": [
       {
         "datei": "tools/seiten-bedienung/layout.mjs",
         "suche": "&& w >= 36 && h >= 44",
         "ersetze": "&& w >= 36 && h >= 43",
-        "zeile": 69
+        "zeile": 92
       }
     ],
     "tests": [

@@ -92,9 +92,9 @@ console.log('Netflix: Tot-Vermerk gegen Worker-Stand')
 console.log('\nNetflix: vor der ersten Übernahme ist akNetflixWartet null')
 {
   pruefe('akNetflixWartet startet als null (Rückfall in fertig() bis zur ersten Übernahme)', kontext.akNetflixWartet === null, kontext.akNetflixWartet)
-  const ohne = kontext.akNetflixEnde('x', new Map(), new Set(), 0, OFFEN, undefined, null, new Map())
+  const ohne = kontext.akNetflixEnde('x', new Map(), new Set(), [], OFFEN, undefined, null, new Map())
   pruefe('das Ende eines Durchgangs rechnet mit null ohne Absturz: wartend 0', ohne.zaehlung.wartend === 0, ohne.zaehlung)
-  const mit = kontext.akNetflixEnde('x', new Map(), new Set(), 0, OFFEN, new Set(['81000002']), null, new Map())
+  const mit = kontext.akNetflixEnde('x', new Map(), new Set(), [], OFFEN, new Set(['81000002']), null, new Map())
   pruefe('mit einer Menge zählt der wartende Titel (1)', mit.zaehlung.wartend === 1, mit.zaehlung)
 }
 

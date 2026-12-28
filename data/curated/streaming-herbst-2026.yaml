@@ -11,8 +11,8 @@
 # Der frühere OmU-Termin (Start 03.10.2026, Untertitel) ist am 27.11.2026 entfallen: Er speiste Panel, Zählung und News
 # (Folge 9 statt 4, „Folge 3 nicht erschienen“), obwohl dieser Synchro-Termin steht (Fehlermeldung Daniel).
 # Folgen 172/173 (Folge 2/3 der Staffel) laut Katalog ab 14.11./21.11.2026 16:00 UTC. Keine Folgenzahl und kein `lastEpisodeDate` (nicht belegt).
-# Regeltermin 17:00: Folge 173 fehlte im CR-Lauf um 16:02 (`data/crunchyroll-neu.json` geholtAm 15:02:28Z, Commit ebb45dcb8) und war um 17:01
-# da (16:01:21Z, fdbf8e03a); Fenster unter 60 min gilt als belegt, daher ohne ≈. Deckt sich mit `verfuegbarAb` 16:00 UTC aller drei Folgen.
+# Folgen 1 bis 5 um 17:00: Folge 173 fehlte im CR-Lauf um 16:02 (`data/crunchyroll-neu.json`, Commit ebb45dcb8) und war um 17:01 da (fdbf8e03a);
+# Folge 175 (05.12.) ebenso: 16:01 MEZ fehlt, 17:01 da. Der Wechsel auf 16:00 steht am Eintrag.
 - slug: black-clover-s2-crunchyroll-synchro
   anilistId: 195604
   titleDe: "Black Clover – Staffel 2"
@@ -22,11 +22,14 @@
   releaseType: weekly
   schedule:
     firstEpisodeDate: "2026-11-07"
-    time: "17:00"
+    # Seit Folge 6 (12.12.) um 16:00, davor 17:00. Das Wochenprogramm nennt weiter 17:00; die stündlichen Abrufe widerlegen es:
+    # am 19.12. fehlte Folge 177 um 15:13 und stand um 16:02 da (26.12. ebenso: 15:02 fehlt, 16:02 da).
+    time: "16:00"
+    zeiten: { 1: "17:00", 2: "17:00", 3: "17:00", 4: "17:00", 5: "17:00" }
     timeSighting:
-      notSeen: "16:02"
-      seen: "17:01"
-      date: "2026-11-21"
+      notSeen: "15:13"
+      seen: "16:02"
+      date: "2026-12-19"
       source: Crunchyroll-Katalogabruf (stündlicher Lauf)
     observed:
       1: "2026-11-07"
@@ -538,7 +541,9 @@
   releaseType: weekly
   schedule:
     firstEpisodeDate: "2026-10-24"
-    time: "15:30"
+    # Seit Folge 7 (28.11.) um 14:30, wie im Wochenprogramm; `zeiten` sind die Stempel der früheren Folgen (15:30).
+    time: "14:30"
+    zeiten: { 1: "15:30", 2: "15:30", 4: "15:30", 5: "15:30", 6: "15:30" }
     observed:
       1: "2026-10-24"
       2: "2026-10-24"
@@ -585,7 +590,10 @@
   releaseType: weekly
   schedule:
     firstEpisodeDate: "2026-10-18"
-    time: "17:00"
+    # Seit Folge 6 (22.11.) um 16:00 (Folge 2 schon am 25.10.). Das Wochenprogramm nennt weiter 17:00; die stündlichen Abrufe
+    # widerlegen es: Folge 9 (13.12.) und 10 (20.12.) standen um 16:01 da, um 15:01 bzw. 15:05 fehlten sie.
+    time: "16:00"
+    zeiten: { 1: "17:00", 3: "17:00", 4: "17:00", 5: "17:00" }
   sources:
     - https://www.crunchyroll.com/de/series/GG5H5XQMD/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world
 
@@ -704,3 +712,17 @@
   sources:
     - https://www.anime2you.de/news/1077624/adn-neuzugaenge-im-dezember-2026/
     - https://gw.api.animationdigitalnetwork.com/show/1327
+
+# YAIBA: Samurai Legend bei Netflix (27.12.2026): ersetzt die automatische Übernahme aus Anime2You 1088383, die keine Titelseite nannte („Link folgt“).
+# Adresse: die Titelseite 82030192 trägt den Namen der Serie (24 Folgen, 2025; Websuche 27.12.2026), `data/link-check.json` führt sie mit 200 (09.11.2026).
+- slug: auto-177476-netflix
+  anilistId: 177476
+  titleDe: "Yaiba: Samurai Legend"
+  platform: netflix
+  platformUrl: https://www.netflix.com/title/82030192
+  releaseType: batch
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2027-01-01", episodeCount: 24 }
+  sources:
+    - https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/
+    - https://www.netflix.com/title/82030192

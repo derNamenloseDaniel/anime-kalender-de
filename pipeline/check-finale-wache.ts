@@ -4,7 +4,7 @@
  *
  * Die Anlässe stehen wörtlich aus `public/data/releases.json` und `public/data/folgen/zaehlung.json`: Beyblade X Staffel 3 bei RTL+
  * (Folge 101 bis 122, ohne 102, japanisch 128 Folgen, stand als „Folge 122/122, Staffelfinale“) und The Ramparts of Ice Staffel 2 bei
- * Netflix (ohne Folgenzahl, stand als „Folge 1/1“ mit Start und Finale). Aufruf: npx tsx pipeline/check-finale-wache.ts
+ * Netflix (ohne Folgenzahl, stand am 26.10. als „Folge 1/1“ mit Start und Finale). Aufruf: npx tsx pipeline/check-finale-wache.ts
  */
 import type { Release, Title } from '../shared/types.ts'
 import { expandEvents } from '../shared/logic.ts'
@@ -58,10 +58,12 @@ const ramparts: Release = {
   automatisch: true,
 } as unknown as Release
 const ersteRamparts = expandEvents(ramparts)[0]!
-pruefe('Ramparts of Ice: ohne Folgenzahl zählt expandEvents „Folge 1/1“', ersteRamparts.episode === 1 && ersteRamparts.episodeCount === 1, ersteRamparts)
-pruefe('Ramparts of Ice: Folge 1/1 ohne Folgenzahl am Release ist kein Finale', !istStaffelfinale(ersteRamparts, { releaseBySlug: new Map([[ramparts.slug, ramparts]]) }))
+pruefe('Ramparts of Ice: ohne Folgenzahl zählt expandEvents „Folge 1“ ohne Nenner', ersteRamparts.episode === 1 && ersteRamparts.episodeCount === undefined, ersteRamparts)
+/* Ein Termin, der trotzdem „1/1“ trägt (alter Stand im Speicher): Ohne Zahl am Release bleibt es kein Finale. */
+const einsVonEins = { ...ersteRamparts, episodeCount: 1 }
+pruefe('Ramparts of Ice: Folge 1/1 ohne Folgenzahl am Release ist kein Finale', !istStaffelfinale(einsVonEins, { releaseBySlug: new Map([[ramparts.slug, ramparts]]) }))
 const mitZahl: Release = { ...ramparts, schedule: { ...ramparts.schedule!, episodeCount: 1 } }
-pruefe('ein Release mit belegter Folgenzahl 1 hat sein Finale bei Folge 1', istStaffelfinale(ersteRamparts, { releaseBySlug: new Map([[mitZahl.slug, mitZahl]]) }))
+pruefe('ein Release mit belegter Folgenzahl 1 hat sein Finale bei Folge 1', istStaffelfinale(expandEvents(mitZahl)[0]!, { releaseBySlug: new Map([[mitZahl.slug, mitZahl]]) }))
 
 /* Die übrigen Bedingungen von istStaffelfinale mit Folgenzahl am Release, damit keine von ihnen im Schatten einer anderen steht. */
 const zwoelf: Release = {

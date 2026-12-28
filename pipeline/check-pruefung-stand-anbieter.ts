@@ -49,6 +49,27 @@ pruefe('ohneSeite ohne Suchadressen aus der Zahl', rechneAnbieter(anbieter({ ohn
   pruefe('offen abzüglich erledigter Adressen, Titel, unterwegs', [r.offen, r.titel, r.unterwegs, r.ziel], [2, 2, 3, 'b'])
 }
 
+/* Dieselbe Amazon-Seite als `/dp/` gemeldet und als `/gp/video/detail/` in der Liste (27.12.2026: zehn gemeldete Seiten blieben offen). */
+{
+  const PV = 'primevideo'
+  const detail = (asin: string) => `https://www.amazon.de/gp/video/detail/${asin}`
+  const dp = (asin: string) => `https://www.amazon.de/dp/${asin}`
+  const [A, B, C, D, E, F] = ['B0CM989NDP', 'B0CGYKQHZ6', 'B0DCJ6MTPZ', 'B0CHMJKDF7', 'B0H261QMBD', 'B0DNCJGMDN'] as const
+  const r = rechneAnbieter(
+    anbieter({ plattform: PV, suchAdressen: [], ziele: [ziel(detail(A)), ziel(detail(B)), ziel(dp(C)), ziel(detail(D), { seit: '2026-12-11' }), ziel(detail(E), { staffeln: [1, 2] }), ziel(detail(F))] }),
+    gemeldet({
+      seitPruefstand: new Map([[PV, new Set([dp(A), detail(C), dp(E)])]]),
+      unterwegs: new Map([[PV, new Set([dp(B), dp(D)])]]),
+      wartendeZeiten: new Map([[dp(D), '2026-12-26T15:35:33Z']]) as never,
+      staffeln: new Map([[dp(E), new Set([1])]]),
+    }),
+  )
+  pruefe('Amazon: gemeldet (A, C), wartend (B) und Wiedervorlage beantwortet (D) unter der anderen Schreibweise; Staffel 2 fehlt (E), F nie gemeldet', r.ziele.map((z) => z.url), [detail(E), detail(F)])
+  pruefe('… die Zahl folgt', [r.offen, r.titel], [2, 2])
+  const beide = rechneAnbieter(anbieter({ plattform: PV, suchAdressen: [], ziele: [ziel(detail(E), { staffeln: [1, 2] })] }), gemeldet({ seitPruefstand: new Map([[PV, new Set([dp(E)])]]), staffeln: new Map([[dp(E), new Set([1])]]), wartendeStaffeln: new Map([[detail(E), new Set([2])]]) }))
+  pruefe('… Staffeln beider Schreibweisen zählen zusammen', beide.ziele, [])
+}
+
 pruefe('offen nie unter 0', rechneAnbieter(anbieter({ offen: 1, ziele: [ziel('a'), ziel('b')] }), gemeldet({ seitPruefstand: new Map([[P, new Set(['a', 'b'])]]) })).offen, 0)
 
 {

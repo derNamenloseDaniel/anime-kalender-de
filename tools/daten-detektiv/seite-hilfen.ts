@@ -10,6 +10,7 @@ import type { DiscAusgabe, Geschichten } from '../../shared/types.ts'
 import { ladeBestand, WURZEL, type Bestand } from './laden.ts'
 import type { Meldungen } from '../ton-nie-gemessen.ts'
 import type { AussageKurz } from './regeln-seite-rueckkehr.ts'
+import type { LiveSkripte } from './regeln-seite-skripte.ts'
 import type { BelegZeile } from './regeln-seite-vollmeldung.ts'
 
 /** Die Folgenliste eines Titels (`public/data/folgen/<id>.json`), soweit die Staffel-Reiter sie lesen. */
@@ -39,6 +40,8 @@ export interface SeitenBestand extends Bestand {
   aboFeed?: string
   /** Der Aussagen-Speicher (`data/proposals/aussagen.json`): Zitat je Meldung. */
   aussagen?: AussageKurz[]
+  /** Messung an der gerenderten Live-Seite (`tools/seiten-skripte.mjs`), für DD-65. */
+  liveSkripte?: LiveSkripte
 }
 
 const DATEN = resolve(WURZEL, 'public/data')

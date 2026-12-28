@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 import type { Release, Title } from '@shared/types.ts'
-import { jetztBerlin } from '../../lib/toggo.ts'
 import { tvAngabe } from '../../lib/tv-angabe.ts'
 
 /**
@@ -9,17 +8,22 @@ import { tvAngabe } from '../../lib/tv-angabe.ts'
  *
  * Ein Fernsehtermin, der vorbei ist, ist kein Weg zur Folge: „niemand kann in die vergangenheit
  * reisen und dort die folge gucken". Eine TV-Pille steht deshalb nur, solange eine Sendung läuft
- * oder eine kommt.
+ * oder eine kommt. `uhr` („HH:MM", Uhr des Panels) lässt die Pille zum Programmende verschwinden; die Liste ist nur neu, wenn sich ihr
+ * Inhalt ändert, sonst rechnete jede Minute alles neu, was an ihr hängt.
  */
-export function useTerminReleases(releases: Release[], title: Title | undefined, kinoSlug: string | undefined, today: string): Release[] {
+export function useTerminReleases(releases: Release[], title: Title | undefined, kinoSlug: string | undefined, today: string, uhr: string): Release[] {
+  const tvOffen = useMemo(
+    () => releases.flatMap((r) => (r.platform === 'tv' && (!title || tvAngabe(r, title, releases, today, uhr)) ? [r.slug] : [])).join('|'),
+    [releases, title, today, uhr],
+  )
   return useMemo(
     () =>
       releases.filter(
         (r) =>
           r.releaseType !== 'disc' &&
           r.slug !== kinoSlug &&
-          (r.platform !== 'tv' || !title || Boolean(tvAngabe(r, title, releases, today, jetztBerlin().slice(11, 16)))),
+          (r.platform !== 'tv' || tvOffen.split('|').includes(r.slug)),
       ),
-    [releases, title, kinoSlug, today],
+    [releases, kinoSlug, tvOffen],
   )
 }

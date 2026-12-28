@@ -112,7 +112,7 @@ const tabNeu = (speicher, name, abrufe, antwort = null, tor = null, opt = {}) =>
     abrufen: opt.abrufen ?? (async () => {}),
     jetzt: () => (opt.uhr ? opt.uhr.t : T + 12 * min),
     tab: name,
-    takt: 0,
+    takt: opt.takt ?? 0,
   }
   /* `akGemeldetSammel` nimmt `holen` als Vorgabe: hier der Zähler dieses Tabs. */
   const stand = k.akNetflixStand.neu(o)
@@ -197,6 +197,22 @@ const teil4 = async () => {
   t.stand.takt()
   await warten()
   pruefe('Takt mit frischem Stand: kein weiterer Abruf', abrufe.length === 1, abrufe)
+
+  /* Der erste Takt läuft gleich nach dem Laden (27.12.2026: „Stand von 03:17“ auf einer eben geöffneten Seite); die Frist gilt weiter. */
+  const alt = globalThis.setInterval
+  globalThis.setInterval = () => 0
+  try {
+    const abrufe2 = []
+    tabNeu(speicherNeu(), 'b', abrufe2, null, null, { takt: 60000 })
+    await warten()
+    pruefe('Seite mit altem oder ohne Stand: Abruf gleich nach dem Laden', abrufe2.length === 1, abrufe2)
+    const abrufe3 = []
+    tabNeu(s, 'c', abrufe3, null, null, { takt: 60000 })
+    await warten()
+    pruefe('nächste Seite mit frischem Stand: kein Abruf beim Laden', abrufe3.length === 0, abrufe3)
+  } finally {
+    globalThis.setInterval = alt
+  }
 }
 
 /* --- A1: ein gescheiterter Versuch zählt, der Takt holt nicht jede Minute neu --- */

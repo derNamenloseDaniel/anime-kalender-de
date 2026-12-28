@@ -7,7 +7,7 @@ Die gebaute Seite mit gestellter Browser-Uhr (Berlin): 31.12. 20:00, 31.12. 23:5
 | Reihenliste im Panel verglich nur das Jahr | am 01.01. verlieren 10 kommende Teile ihr „ab <Tag>“ (The One Piece, Shrek 5) | behoben (`reihen-inhalt.tsx`) |
 | Saison: Satz zählte alle Zeilen | „63 Serien … mit deutscher Fassung oder Ankündigung“ statt 3, bis zum ersten Bau des Jahres | behoben (`saisonHinweis`) |
 | Gegenprobe der Artikel-Lesung verwarf jeden Tag vor dem Artikeljahr | „seit dem 28. Dezember“ im Januar-Artikel: Vorschlag weg | behoben (`anime2you-vorschlag.ts`) |
-| tv.de „31.12., 23:40“ beim Abruf am 01.01. | Sendung stand für den 31.12.2027 im Bestand | behoben (`baldImTv`) |
+| tv.de „31.12., 23:40“ beim Abruf am 01.01. | Sendung käme als 31.12.2027 in den Bestand | behoben (`baldImTv`) |
 | Folgentitel von aniSearch: Drei-Tage-Takt nur für `jpYear` ab dem laufenden Jahr | 55 Titel von 2026 ohne Folgentitel (26 aus dem Herbst) fallen auf 90 Tage zurück | offen |
 | Saisonseite nach dem ersten Bau: die 60 offenen Japan-Starts stehen in keinem Reiter mehr | „Aktuelle“ zeigt nur 3 Serien | offen, Entscheidung |
 

@@ -42,9 +42,10 @@ const netflix = [{ platform: 'netflix', url: 'https://www.netflix.com/title/1', 
 const titel = [serie(900101, { jpYear: 2026, jpSeason: 'FALL', streams: netflix }), serie(900102, { jpYear: 2027, jpSeason: 'WINTER', streams: netflix }), serie(900103, { jpYear: 2026, jpSeason: 'FALL', streams: netflix })]
 const vomVortag = { jp: {}, katalog: [katalog(900111, '2027-01-05'), katalog(900112, '2027-01-08', { angekuendigt: true }), katalog(900113, '2027-01-02'), katalog(900114, '2027-02-01')] }
 const satz = (reiter: 'jetzt' | 'zuletzt') => {
-  const jetzt = saisonVon(todayIso())
+  const heute = todayIso() // uhr-echt: die Uhr steht über festeUhr (um)
+  const jetzt = saisonVon(heute)
   const saison = reiter === 'jetzt' ? jetzt : ({ jahr: 2026, saison: 'FALL' } as const)
-  return saisonHinweis(zeilenDerSaison(titel, new Map<number, Release[]>(), saison, vomVortag), reiter, translate)
+  return saisonHinweis(zeilenDerSaison(titel, new Map<number, Release[]>(), saison, vomVortag, heute), reiter, translate)
 }
 pruefe('Silvester, 23:59: Herbst 2026, nichts offen', um(SILVESTER, () => satz('jetzt')), '2 Serien dieser Saison mit deutscher Fassung oder Ankündigung, 2 davon schon auf Deutsch.')
 pruefe('Neujahr, 00:30: Winter 2027 zählt die offenen getrennt', um(NEUJAHR, () => satz('jetzt')), '2 Serien dieser Saison mit deutscher Fassung oder Ankündigung, 1 davon schon auf Deutsch. Noch offen: 3.')

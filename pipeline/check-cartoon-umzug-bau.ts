@@ -116,8 +116,8 @@ try {
   pruefe('Kanal eines Anbieters, der dem Anime fehlt: Prime mit Kanalname', ohneRtl.join() === 'netflix,primevideo RTL+ Max abo', ohneRtl)
   const ganz = lies<{ streams: object[] }[]>('public/data/titles.json')[0]!.streams[1]
   pruefe('… mit Adresse und Herkunft', JSON.stringify(ganz) === JSON.stringify({ platform: 'primevideo', url: kanal.url, herkunft: 'tmdb', zugang: 'abo', kanal: 'RTL+ Max' }), ganz)
-  const doppelt = mitKanal([{ platform: 'netflix', url: '' }], [{ platform: 'netflix', url: '' }, { platform: 'disneyplus', url: '' }])
-  pruefe('ein Anbieter, den der Anime schon hat, kommt nicht noch einmal dazu', doppelt.join() === 'netflix,disneyplus unbekannt', doppelt)
+  const doppelt = mitKanal([{ platform: 'netflix', url: '' }], [{ platform: 'netflix', url: '' }, { platform: 'disneyplus', url: '' }, kanal])
+  pruefe('ein Anbieter, den der Anime schon hat, kommt nicht noch einmal dazu, der Kanal daneben behält seinen Namen', doppelt.join() === 'netflix,disneyplus unbekannt,primevideo RTL+ Max abo', doppelt)
   schreibe('data/justwatch-audio.json', { '-900001': { angebote: [{ anbieter: 'RTL+ Max Amazon Channel', art: 'FLATRATE', url: kanal.url }] } })
   schreibe('public/data/cartoons.json', [{ ...bleibender, streams: [] }])
   schreibe('data/cartoons.json', { '-900001': { id: -900001, tmdbId: 900001, titleEn: 'Zz Insel Probe', genres: [], anbieterDe: ['RTL+ Max Amazon Channel'], land: ['US'] } })

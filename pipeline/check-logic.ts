@@ -5765,13 +5765,10 @@ pruefe(
     rendern jetzt `FilterDetailsFeld` — nicht zwei getrennte Filterbäume.
   */
   const liesWeb = (p: string) => readFileSync(new URL(`../web/src/components/${p}`, import.meta.url), 'utf8')
-  const bar = liesWeb('FilterBar.tsx')
-  const feld = liesWeb('kalender/FilterFeld.tsx')
-  pruefe(
-    'Datenbank und Kalender rendern dieselbe Filteransicht',
-    bar.includes('FilterDetailsFeld') && feld.includes('FilterDetailsFeld'),
-    `FilterBar: ${bar.includes('FilterDetailsFeld')}, FilterFeld: ${feld.includes('FilterDetailsFeld')}`,
-  )
+  /* Die Datenbank lädt es seit 28.12.2026 nach (`filter/DbFilterLazy.tsx`). */
+  const bar = liesWeb('FilterBar.tsx').includes('<DbFilterFeldLazy') && liesWeb('filter/DbFilter.tsx').includes("export { FilterDetailsFeld } from '../FilterDetails.tsx'")
+  const feld = liesWeb('kalender/FilterFeld.tsx').includes('<FilterDetailsFeld')
+  pruefe('Datenbank und Kalender rendern dieselbe Filteransicht', bar && feld, `FilterBar: ${bar}, FilterFeld: ${feld}`)
 }
 {
   /*

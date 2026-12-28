@@ -101,9 +101,10 @@ async function filmweg() {
   assert.equal(s.wartet().filmFrei, true, 'Film laut Stand: nach 1 s frei für den Player')
   assert.equal(s.erg.weiter, 0)
 
-  for (const [name, fenster] of [['Minuten', FILM], ['Stunden und Minuten', LANGER_FILM]]) {
+  for (const [name, fenster] of [['Minuten', FILM], ['Stunden und Minuten', LANGER_FILM], ['nur der Kopf', 'Abspielen\n2024\n24 Min.']]) {
     s = await seite({ ziel: {}, fenster: [fenster] })
     assert.equal(s.im(`offeneTitel['${ID}'].staffeln[0].film`), null, 'älterer Stand: keine Angabe, nichts geraten')
+    assert.equal(s.im('folgenFuerFilmErgaenzen(); DURCHLAUF.folgen.length'), 1, 'schon das Zeichnen des Knopfs legt die Filmliste an, nicht erst der Durchgang')
     await s.takt(0)
     await s.takt(1000)
     assert.equal(s.wartet().filmFrei, true, `älterer Stand, Fenster zeigt Jahr und Laufzeit (${name}): Filmweg`)
@@ -123,10 +124,12 @@ async function filmweg() {
   await s.takt(1000)
   assert.equal(s.wartet().filmFrei, undefined, 'eine Folge auf der Seite: kein Film')
 
-  s = await seite({ ziel: {}, fenster: [`Fortsetzen\nInhalt${VORSCHLAEGE}`] })
-  await s.takt(0)
-  await s.takt(1000)
-  assert.equal(s.wartet().filmFrei, undefined, 'Jahr und Laufzeit eines Vorschlags machen den Titel nicht zum Film')
+  for (const [name, fenster] of [['eines Vorschlags', `Fortsetzen\nInhalt${VORSCHLAEGE}`], ['unter der Beschreibung', 'Abspielen\n2024\n2 Staffeln\n\nEine Reihe\n2019\n24 Min.']]) {
+    s = await seite({ ziel: {}, fenster: [fenster] })
+    await s.takt(0)
+    await s.takt(1000)
+    assert.equal(s.wartet().filmFrei, undefined, `Jahr und Laufzeit ${name} machen den Titel nicht zum Film`)
+  }
 
   s = await seite({ ziel: { film: false }, fenster: [SERIE] })
   await s.takt(0)
@@ -138,7 +141,7 @@ async function filmweg() {
 
 /** Aufgabe 3: „Erinnern“ zählt im Titelfenster, und dort nur als eigene Handlung. */
 async function erinnern() {
-  for (const [name, fenster] of [['Startseite dahinter', FILM], ['Vorschläge darunter', FILM + VORSCHLAEGE], ['Vorschläge, andere Handlung', `Fortsetzen\nInhalt${VORSCHLAEGE}`], ['Beschreibung', 'Abspielen\n\nErinnern sie sich?\nErinnern']]) {
+  for (const [name, fenster] of [['Startseite dahinter', FILM], ['Vorschläge darunter', FILM + VORSCHLAEGE], ['Vorschläge, andere Handlung', `Fortsetzen\nInhalt${VORSCHLAEGE}`], ['nur Vorschläge geladen', VORSCHLAEGE.trim()], ['Beschreibung', 'Abspielen\n\nErinnern sie sich?\nErinnern']]) {
     const s = await seite({ liste: listenFilm(), fenster: [fenster], geladen: true })
     assert.equal(s.im('keineFolgeVorhanden()'), false, `${name}: kein „Erinnern“ dieses Titels`)
     await s.takt(0)

@@ -292,10 +292,13 @@ export function sammelVerwurf(e: SammelEintrag, anbieterDesArtikels?: string): S
  * **Nennt ein Eintrag Prime Video und Crunchyroll nebeneinander, ist Prime der Crunchyroll-Kanal** (Daniel, 11.10.2026,
  * „Reborn as a Space Mercenary": Amazon führt ihn als Kanal-Titel). Crunchyrolls Mitteilung „Stream: Prime Video,
  * Crunchyroll" meint den Kanal; ohne die Kennung hieß und zählte die Pille wie ein Prime-eigener Titel.
+ * **„Stream: aniverse“ ist der Kanal Aniverse** (28.12.2026, Trinity Blood stand als „Neu bei Prime Video“): `ANBIETER` macht daraus Prime Video,
+ * und der Streaming-Guide nennt Aniverse nur am Eintrag, nicht in der Überschrift. Steht Prime Video selbst daneben, bleibt der Kanal offen.
  */
 export function kanalDesEintrags(e: Pick<SammelEintrag, 'stream'>): string | undefined {
   const anbieter = e.stream.map(anbieterKern)
-  return anbieter.includes('prime video') && anbieter.includes('crunchyroll') ? 'Crunchyroll' : undefined
+  if (anbieter.includes('prime video')) return anbieter.includes('crunchyroll') ? 'Crunchyroll' : undefined
+  return anbieter.includes('aniverse') ? 'Aniverse' : undefined
 }
 
 /**

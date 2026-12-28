@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-28T04:17:52.333Z",
+  "scrapedAt": "2026-12-28T05:03:11.349Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 44,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 23,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 63,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 6,
+    "schon in einem Rubrik-Feed gelesen": 5,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -75,7 +75,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "Start des »Millennium Family«-Anime steht fest + Trailer",
@@ -1724,7 +1724,7 @@
       "dates": [],
       "dub": "unklar",
       "pause": "verschoben",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "verschiebungen": [
         {
           "titel": "Bitte zieh dich an, Takamine! – Vol. 1 (Limited Edition mit Sammelschuber)",

@@ -596,6 +596,9 @@ failure-frame-box cb0afd9c40
 failure-frame-i-became-the-strongest-and-annihilated-everything-with-2025-02-04 d7c4d42671
 fairy-tail-100-years-quest-crunchyroll-de-2024-08-11 b1860696f1
 farm-related-skills-komplettbox 525eead21e
+fate-grand-order-filmset-camelot-paladin-agateram cb284b281c
+fate-grand-order-filmset-camelot-wandering-agateram 05f4803c8b
+fate-grand-order-filmset-final-singularity-solomon 65903f4514
 fate-stay-night-heavens-feel-1-presage-flower-gesamtausgabe 52a7652026
 fate-stay-night-heavens-feel-2-lost-butterfly-gesamtausgabe 5eb7e2783c
 fate-stay-night-heavens-feel-3-spring-song-gesamtausgabe 7daae317ff
@@ -708,6 +711,7 @@ kino-film-1555734 18badb1903
 kino-film-1571521 720b884cdc
 kino-film-1600399 d0002e50a5
 kino-film-1615938 1c0bd841d1
+kino-film-1619903 0c5008729b
 kino-film-1625365 c74c6fdfe0
 kino-film-1634572 9d0ac4774d
 kino-film-1647603 73c649d795
@@ -756,6 +760,9 @@ love-of-kill-crunchyroll-de-2022-02-23 65fab453da
 lu-over-the-wall-crunchyroll-de-2021-04-14 8d9c643334
 lycoris-recoil-crunchyroll-de-2022-07-23 da1d7c172d
 maedchen-durch-die-zeit-ultimate-edition f2805b4ca4
+magia-record-komplettset-final-season 1dc2a4f350
+magia-record-komplettset-staffel-1 b74b5ea4a5
+magia-record-komplettset-staffel-2 eb3503bf12
 magic-kaito-kid-the-phantom-thief-crunchyroll-de-2021-02-24 0e55c70fe2
 magic-maker-how-to-make-magic-in-another-world-crunchyroll-de-2025-01-08 593f237438
 magical-girl-raising-project-crunchyroll-de-2023-02-23 621c33552e
@@ -941,7 +948,7 @@ platinum-end-crunchyroll-de-2021-11-18 9a0c95a482
 play-it-cool-guys-crunchyroll-de-2022-12-19 18a9fd810d
 please-put-them-on-takamine-vol1 fe1616ed8d
 please-put-them-on-takamine-vol2 ca3c92ca76
-please-put-them-on-takamine-vol3 94c480d50f
+please-put-them-on-takamine-vol3 b85ccbf0a3
 pokemon-diamant-und-perl-staffel-10-13-dvd 0da6602acb
 pokemon-die-anfaenge-staffel-1-2-dvd 9539228e4b
 pokemon-die-macht-in-uns-rtlplus 6c99bb3a44
@@ -989,6 +996,9 @@ robin-hood-box 7cc049dbac
 ron-kamonohashi-s2-vol1 67226ec02c
 ron-kamonohashi-s2-vol2 5a4ab81dbb
 sacrificial-princess-and-the-king-of-beasts-crunchyroll-de-2023-05-10 cd5acfd46b
+saekano-komplettset-film fc43bdc4c0
+saekano-komplettset-staffel-1 91bcf79657
+saekano-komplettset-staffel-2 4e83553cfd
 saga-of-tanya-the-evil-s2 947efb40a2
 sailor-moon-r-2026-11-06 4e55ca87a7
 sailor-moon-s-2026-11-06 8c7b671d3a

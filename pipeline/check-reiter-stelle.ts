@@ -205,6 +205,8 @@ console.log('\nDatenbank: aufgeklappte Karten und Platzhalter')
   pruefe('zuerst 60 Karten, ohne Platzhalter', karten().length === 60 && platzhalter().length === 0, [karten().length, platzhalter().length])
   pruefe('erster Besuch: späte Bilder warten auf die ersten (die ausgeblendete Karte hat keins)', ohneBild() === 54, ohneBild())
   await mehr()
+  /* Der Rest kommt in Schüben (`nachschub.ts`), je Bild einer. */
+  await s.ruhe(200)
   pruefe('aufgeklappt: 180 Karten', karten().length === 180, karten().length)
   rolle(9_000) // Karten 60 und 61 oben im Bild
   await s.klick({ view: 'abo' })

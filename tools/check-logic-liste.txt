@@ -1320,6 +1320,7 @@ pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-datenbank-paket.ts
 pipeline/check-datenbank-rohbau.ts
+pipeline/check-datenbank-tippen.ts
 pipeline/check-news-rohbau.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts

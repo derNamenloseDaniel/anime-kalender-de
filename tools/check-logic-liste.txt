@@ -727,6 +727,7 @@ pipeline/check-neuigkeiten-panel.ts
 pipeline/check-news-altbestand.ts
 pipeline/check-doppelter-start.ts
 pipeline/check-doppelter-start-ablauf.ts
+pipeline/check-wochenstart-folgenzahl.ts
 pipeline/check-prime-seite-je-staffel.ts
 pipeline/check-erstausgabe-spaetestens.ts
 pipeline/check-erstausgabe-dezember-start.ts
@@ -1310,6 +1311,7 @@ pipeline/check-erstausgabe-tv-sichtung.ts
 pipeline/check-datenbank-kacheln.ts
 pipeline/check-datenbank-kopf.ts
 pipeline/check-datenbank-paket.ts
+pipeline/check-datenbank-rohbau.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts
@@ -1434,4 +1436,6 @@ pipeline/check-pruefliste-filme-lauf.ts
 tools/dringend-zuerst.test.ts
 tools/anisearch-folgen-takt.test.ts
 pipeline/check-jahreswechsel-anzeige.ts
+pipeline/check-saison-ankuendigung.ts
 tools/handkennungen-takt.test.ts
+tools/saison-dateien-schreiben.test.ts

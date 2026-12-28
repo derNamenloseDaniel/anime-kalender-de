@@ -49,6 +49,7 @@ import { ladeAkVon, umleitungen, type AkVon, type KennungsZeile } from './lib/au
 import { body, head } from './lib/termin-seite.ts'
 import { fuerBesucher } from '../shared/nur-deutsch.ts'
 import { schreibeAnsichtSeiten } from './lib/ansicht-seiten.ts'
+import { schreibeDatenbankRohbau } from './lib/datenbank-rohbau.ts'
 import { ladeTitelStartBauer, titelStartElement, titelStartMarke } from './lib/titel-start-seite.ts'
 import { ohneReiterListen } from '../tools/vite-vorladen.ts'
 
@@ -59,7 +60,7 @@ function ladeStandardKennung(): string {
   return standardKennungFuer(belegtCount)
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const template = readFileSync(resolve(DIST, 'index.html'), 'utf8')
   const start = template.indexOf('<!-- social:start')
   const end = template.indexOf('<!-- social:end -->')
@@ -126,6 +127,8 @@ function main(): void {
   schreibeUebersicht(releases, titleById, belegteTermine(releases, volleTitel), today, before, after, ROOT_TAG, adresseVon)
   /* Reiter mit eigener Vorschau (`/verpasst/`, `/news/` …): je Reiter ein eigenes Bild (`og/ansicht-<Reiter>.jpg`), Text ohne Nutzerdaten. */
   log(`Reiter-Seiten: ${schreibeAnsichtSeiten(DIST, before, after, SITE, today).join(', ')}`)
+  /* Die ersten Karten der Datenbank schon im HTML: Am Handy stehen sie, bevor das Start-Bündel da ist. */
+  log(`Rohbau der Datenbank: ${await schreibeDatenbankRohbau(DIST, today)}`)
   /* Zuerst die Titelseiten samt Verzeichnis: Die Startseite verlinkt dessen Buchstaben. */
   const buchstaben = schreibeAlleTitelSeiten(akVon, kennungsZeilen, { before, after, rootTag: ROOT_TAG, today, synopses, jeTitel, standardKennung, masse: ladeVorschauMasse() })
   const startVorlage = startseiteFuerTag(template, SITE, releases, volleTitel, today, DIST)
@@ -441,4 +444,4 @@ function writeSitemap(titel: { slug: string; lastmod?: string }[], verzeichnis: 
 }
 
 // Nur als Skript starten: der Vergleichsrahmen (`tools/vergleich-alt-neu.mjs`) importiert die Datei, ohne zu bauen.
-if (process.argv[1] === fileURLToPath(import.meta.url)) main()
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main()

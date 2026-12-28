@@ -5,6 +5,7 @@ import type { DatenbankEingabe } from '../lib/app-ansicht.ts'
 import type { Dataset } from '../lib/data.ts'
 import { toggleValue, type FilterState } from '../lib/filters.ts'
 import { buildHash, reiterHref, type AppRoute, type ViewId } from '../lib/router.ts'
+import { HAUPT_RAHMEN } from '../lib/haupt-rahmen.ts'
 import { useReiterStelle, vergissWoche } from '../lib/reiter-stelle.ts'
 import { Header } from './Header.tsx'
 import { KalenderBereichLazy } from './kalender/KalenderBereichLazy.tsx'
@@ -81,7 +82,7 @@ export function AppInhalt(p: InhaltProps) {
   useReiterStelle(route, p.datenbank.grouped, p.datenbank.ohneSynchro)
   const kalender = route.view === 'woche' || route.view === 'monat'
   return (
-    <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-10">
+    <main className={HAUPT_RAHMEN}>
       {(p.nurGeruest || (kalender && !p.kalenderBereit)) && <WochenSkelett />}
       {kalender && p.kalenderBereit && (
         <KalenderBereichLazy

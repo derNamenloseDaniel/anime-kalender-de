@@ -78,8 +78,8 @@
   "aenderungen": [
    {
     "datei": "shared/tages-highlight.ts",
-    "suche": "return !e.estimated && !e.sichtung && !istAusgeblieben(e)",
-    "ersetze": "{ if (false) return !e.estimated && !e.sichtung && !istAusgeblieben(e) }",
+    "suche": "return !e.estimated && !e.sichtung && !e.sprache && !istAusgeblieben(e)",
+    "ersetze": "{ if (false) return !e.estimated && !e.sichtung && !e.sprache && !istAusgeblieben(e) }",
     "zeile": 32
    }
   ],
@@ -92,8 +92,8 @@
   "aenderungen": [
    {
     "datei": "shared/tages-highlight.ts",
-    "suche": "!e.estimated && !e.sichtung && !istAusgeblieben(e)",
-    "ersetze": "!e.estimated && !e.sichtung || !istAusgeblieben(e)",
+    "suche": "!e.estimated && !e.sichtung && !e.sprache && !istAusgeblieben(e)",
+    "ersetze": "!e.estimated && !e.sichtung && !e.sprache || !istAusgeblieben(e)",
     "zeile": 32
    }
   ],

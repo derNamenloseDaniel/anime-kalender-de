@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T07:09:47.317Z",
+  "stand": "2026-12-28T12:18:26.327Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -890,7 +890,7 @@
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
       "geprueftAm": "2026-12-22",
       "entferntAm": "2026-12-28",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 100668,
@@ -7827,6 +7827,17 @@
       "titel": "One Piece Log: Fish-Man Island Saga",
       "plattform": "adn",
       "url": "https://animationdigitalnetwork.com/de/video/1260-one-piece-log-fish-man-island-saga",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-28",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 184591,
+      "titel": "There’s No Freaking Way I’ll Be Your Lover! Unless…",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0F5HDQBTM",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,

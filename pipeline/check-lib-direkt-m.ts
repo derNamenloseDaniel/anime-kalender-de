@@ -15,7 +15,7 @@ const kulisse = mkdtempSync(join(tmpdir(), 'lib-direkt-m-'))
 process.env.AK_ROOT = kulisse
 mkdirSync(join(kulisse, 'data'), { recursive: true })
 
-const { bestesBild, plattformVon } = await import('./lib/cartoons.ts')
+const { anbieterSelbst, bestesBild, plattformVon } = await import('./lib/cartoons.ts')
 const { ladeTmdbPlakate, ladeEigeneCover } = await import('./lib/cover-quelle.ts')
 const { merkeGeteilteFilme } = await import('./lib/tmdb-eindeutig.ts')
 const { neinUeberholtMitLog, juengstePruefungJeKennung } = await import('./lib/cr-nein-ueberholt.ts')
@@ -94,6 +94,8 @@ const anbieter: [string, string | undefined][] = [
   ['RTL', undefined],
 ]
 for (const [name, soll] of anbieter) gleich(`plattformVon: ${JSON.stringify(name)}`, plattformVon(name), soll)
+/* Der Kanal bei Amazon ist nie der Anbieter selbst, der Name ohne Kanal wohl. */
+for (const [name, soll] of [['RTL+', 'rtlplus'], ['RTL+ Max Amazon Channel', undefined], ['Crunchyroll Amazon Channel', undefined], ['Amazon Prime Video', 'primevideo'], ['Hulu', undefined]] as const) gleich(`anbieterSelbst: ${name}`, anbieterSelbst(name), soll)
 
 // ---- cover-quelle.ts: ladeTmdbPlakate / ladeEigeneCover lesen ihre Datei im Ordner AK_ROOT; ohne Datei leer
 gleich('ladeTmdbPlakate: ohne Datei leer', ladeTmdbPlakate(), {})

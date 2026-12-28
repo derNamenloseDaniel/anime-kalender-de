@@ -79,9 +79,11 @@ function filmTakte() {
   const k = { globalThis: null, console, Boolean, String, Number, Object, Math }
   k.globalThis = k
   vm.createContext(k)
+  vm.runInContext(lies('netflix-titelfenster.js'), k)
   const lage = { erinnernText: true, ort: [] }
   Object.assign(k, {
     selbstAn: true,
+    document: {},
     selbstVersucht: null,
     selbstWartet: null,
     DURCHLAUF: { laeuft: false, folgen: [], listeFuer: null },

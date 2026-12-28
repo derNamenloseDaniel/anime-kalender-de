@@ -20,6 +20,7 @@ import { hinweisMitArten } from './film-arten.ts'
 import { wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { OUT } from './grundlagen.ts'
+import { adresseBeim, kanalStattAnbieter } from './westlich-adressen.ts'
 
 export const FILME_AUSGABE = 'animationsfilme.json'
 
@@ -36,12 +37,11 @@ const originalDeutsch = (f: FilmRoh): boolean => f.sprache === 'de'
 /** Anbieter laut TMDB; die Adresse nur, wenn JustWatch eine Titelseite nennt, nie eine Suche. */
 function streamsVon(f: FilmRoh): StreamLink[] {
   const je = new Map<PlatformId, StreamLink>()
-  const angebote = [...(f.jw ?? [])].sort((a, b) => Number(b.art === 'FLATRATE') - Number(a.art === 'FLATRATE'))
+  const angebote = (f.jw ?? []).filter((a) => a.url && !istSuchadresse(a.url))
   for (const name of f.anbieterDe) {
     const platform = plattformVon(name)
     if (!platform || je.has(platform)) continue
-    const url = angebote.find((a) => a.url && !istSuchadresse(a.url) && plattformVon(a.anbieter) === platform)?.url ?? ''
-    je.set(platform, { platform, url, ...(originalDeutsch(f) ? { dub: true } : {}) })
+    je.set(platform, { platform, url: adresseBeim(platform, angebote) ?? '', ...(originalDeutsch(f) ? { dub: true } : {}) })
   }
   return [...je.values()]
 }
@@ -100,6 +100,8 @@ export function baueFilmTitel(roh: Record<string, FilmRoh>, anime: AnimeFilme, b
   const titel = filme.map((f) => filmTitel(f, heute))
   const eigene = belege.filter((b) => b.anilistId < 0)
   ergaenzeCartoonJwWege(titel, jwForm(filme))
+  const jeId = new Map(filme.map((f) => [f.id, f]))
+  kanalStattAnbieter(titel, (t) => jeId.get(t.id)!.anbieterDe, (t) => jeId.get(t.id)!.jw ?? [])
   wendeCartoonBelegeAn(titel, eigene, gesperrteStaffelseiten(belege))
   const nein = new Set(eigene.filter((b) => b.available === false || b.dub === false).map((b) => `${b.anilistId}|${b.platform}`))
   for (const [i, t] of titel.entries()) tonHinweis(t, filme[i]!, nein)

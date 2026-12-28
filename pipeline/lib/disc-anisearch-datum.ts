@@ -8,7 +8,8 @@
  * 31.12. und ein Tag, der schon vorbei ist, während unser Tag noch bevorsteht (Black Butler: eine frühere Ausgabe).
  *
  * **Eine spätere Verschiebung schlägt den unveränderten aniSearch-Tag** (28.12.2026, Virgin Road Vol. 2: aniSearch nennt seit dem 25.11.
- * „15.01.“, Anime2You verschob am 19.12. vom 17.12. auf den 08.01.; ein erneutes Lesen am 25.12. machte den alten Tag nicht neuer).
+ * „15.01.“, Anime2You verschob am 19.12. vom 17.12. auf den 08.01.; ein erneutes Lesen am 25.12. machte den alten Tag nicht neuer). Seit wann aniSearch den
+ * Tag nennt, sagen die Belege des Termins oder der Artikel selbst (`tagSeit`, `anisearch-tag-seit.ts`), damit die Regel auch bei neuen Einträgen greift.
  */
 import type { Quelle, Release } from '../../shared/types.ts'
 import { discNummer } from './disc-termin.ts'
@@ -23,6 +24,8 @@ export interface AniSearchTermin {
   /** Tag, an dem der aniSearch-Artikel zuletzt gelesen wurde (`fetchedAt`; der älteste, wenn mehrere Ausgaben denselben Tag nennen). */
   gelesen: string
   url: string
+  /** Seit wann aniSearch diesen Tag nennt (frühester Artikel der Nummer), wenn bekannt. */
+  seit?: string
 }
 
 const ARTIKEL_ID = /article\/(\d+)/
@@ -52,7 +55,9 @@ export function aniSearchTermin(r: Pick<Release, 'name' | 'titleId'>, index: Dis
   if (gelesen.some((g) => !g)) return undefined
   const ziel = treffer.find((a) => a.format === 'Blu-ray' && a.url) ?? treffer.find((a) => a.url)
   if (!ziel?.url) return undefined
-  return { datum: treffer[0]!.datum, gelesen: gelesen.map(String).sort()[0]!, url: ziel.url }
+  const datum = treffer[0]!.datum
+  const seit = treffer.flatMap((a) => index.artikel[ARTIKEL_ID.exec(a.url ?? '')?.[1] ?? ''] ?? []).flatMap((a) => (a.tag === datum && a.tagSeit ? [a.tagSeit] : [])).sort()[0]
+  return { datum, gelesen: gelesen.map(String).sort()[0]!, url: ziel.url, ...(seit ? { seit } : {}) }
 }
 
 /** Adresse → Tag der Veröffentlichung, aus den Anime2You-Vorschlägen. */
@@ -90,6 +95,7 @@ function verschobenNachAniSearch(r: Release, termin: AniSearchTermin, verschoben
   const seit = [...(r.quellen ?? []), ...(historie?.[r.slug] ?? [])]
     .filter((q) => q.sagt === termin.datum && q.gesehenAm && /anisearch\.de/.test(q.url))
     .map((q) => q.gesehenAm)
+    .concat(termin.seit ?? [])
     .sort()[0]
   return Boolean(seit) && r.sources.some((u) => (verschoben.get(ohneSchraegstrich(u)) ?? '') > seit!)
 }

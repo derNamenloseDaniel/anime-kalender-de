@@ -112,13 +112,13 @@ suche('mha', stellen)
 pruefe('die Fundstelle nennt den abgekürzten Namen', stellen.get('900003')?.map((f) => [f.art, f.feld, f.teil, f.suchwort]), [['titel', 'My Hero Academia', 'My Hero Academia', 'mha']])
 suche('frieren staffel 2', stellen)
 pruefe('die Fundstelle nennt auch die Staffel', stellen.get('900010')?.map((f) => [f.feld, f.suchwort]), [['Frieren', 'frieren'], ['Frieren Season 2', '2']])
-pruefe('kuerzelVon: je Namensteil, ohne Artikel und Staffel', ['The Seven Deadly Sins', 'Demon Slayer: Kimetsu no Yaiba', 'Attack on Titan Season 3', 'JoJo’s Bizarre Adventure'].map((n) => kuerzelVon(n).map((k) => k.kurz)), [['tsds', 'sds'], ['ds', 'kny'], ['aot'], ['jba']])
+pruefe('kuerzelVon: je Namensteil, ohne Artikel und Staffel', ['The Seven Deadly Sins', 'Demon Slayer: Kimetsu no Yaiba', 'Attack on Titan Season 3', 'JoJo’s Bizarre Adventure', 'Film Noir Club'].map((n) => kuerzelVon(n).map((k) => k.kurz)), [['tsds', 'sds'], ['ds', 'kny'], ['aot'], ['jba'], ['fnc']])
 
 /* Genaue Namen */
 pruefe('Die Simpsons: der ganze Name vor dem Bruchstück', kurz('die simpsons')[0], 24)
 pruefe('tarzan of: „Tarzan“ ist nicht genau das Getippte', kurz('tarzan of')[0], 26)
 pruefe('tarzan', kurz('tarzan'), [25, 26])
-pruefe('zusammengeschrieben ist genau, auch wenn ein anderer Name so beginnt', inListe([['Sandlandia'], ['Sand Land']], 'sandland'), ['Sand Land', 'Sandlandia'])
+pruefe('zusammengeschrieben ist genau, auch wenn ein anderer Name so beginnt', inListe([['Sandland Abenteuer'], ['Sand Land']], 'sandland'), ['Sand Land', 'Sandland Abenteuer'])
 pruefe('zusammengeschrieben mit Satzzeichen am Anfang', inListe([['Hacker'], ['.hack//SIGN']], 'hacksign'), ['.hack//SIGN'])
 pruefe('Kürzel nur, wenn kein Wort so beginnt', [inListe([['Made in Abyss'], ['Mia and Me']], 'mia'), inListe([['Made in Abyss'], ['Monster Mia']], 'mia'), inListe([['Made in Abyss'], ['Damian']], 'mia')], [['Mia and Me'], ['Monster Mia'], ['Made in Abyss', 'Damian']])
 pruefe('Kürzel: der kürzeste Name zuerst, nicht der alphabetisch erste', inListe([['Zeta Kino Oberwelten'], ['Zeta Kino Omega']], 'zko'), ['Zeta Kino Omega', 'Zeta Kino Oberwelten'])
@@ -155,6 +155,8 @@ pruefe('Staffel 2: genau · beginnt · trägt · nennt · Zugabe', [stufe('X Sta
 pruefe('ohne Belang: andere Staffel, Teil 2, Zahl an einer Zugabe, nur die Zahl', [stufe('X Staffel 3'), stufe('X Finale Staffel Teil 2'), stufe('X 2', 'OVA'), stufe('2')], [null, null, null, null])
 pruefe('Formate einer Staffel', ['TV', 'TV_SHORT', 'ONA', 'SPECIAL'].map((f) => stufe('X 2', f)), [3, 3, 3, null])
 const film = { rest: ['x'], film: true }
+pruefe('ein angefangenes Wort genügt für den Namen, nicht für „Film“', [stufe('Xanadu Der Film Special', 'SPECIAL', { rest: ['xan'], film: true }, 'xan film'), stufe('Xanadu Filmmusik', 'SPECIAL', { rest: ['xan'], film: true }, 'xan film')], [4, null])
+pruefe('„Haus: Der Film“ ist genau „haus film“', inListe([['Haus Film Zwei'], ['Haus: Der Film']], 'haus film', () => 'MOVIE'), ['Haus: Der Film', 'Haus Film Zwei'])
 pruefe('Film: Format stimmt · nur das Wort im Namen · weder noch', [stufe('X Zwei', 'MOVIE', film, 'x film'), stufe('Der X Film Special', 'SPECIAL', film, 'x film'), stufe('X', 'TV', film, 'x film')], [3, 4, null])
 
 console.log(`${fehler ? '✖' : '✓'} Suche mit Zusatzwörtern und Kürzeln: ${faelle} Fälle, ${fehler} Fehler`)

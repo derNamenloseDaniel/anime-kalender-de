@@ -19,6 +19,21 @@ export function ausgabenOhneDeSichtbar(title: Pick<Title, 'ausgabenOhneDe' | 'st
 }
 
 /**
+ * Gleich beschriftete Ausgaben sind eine Zeile (Naruto Shippuden, 28.12.2026: fünfmal „Nur OmU · andere Ausgabe“): je Anbieter
+ * und Kanal die erste Adresse und die Anzahl.
+ */
+export function ausgabenJeKanal(title: Parameters<typeof ausgabenOhneDeSichtbar>[0]): { a: OhneDe; zahl: number }[] {
+  const je = new Map<string, { a: OhneDe; zahl: number }>()
+  for (const a of ausgabenOhneDeSichtbar(title)) {
+    const schluessel = `${a.platform}|${a.kanal ?? ''}`
+    const da = je.get(schluessel)
+    if (da) da.zahl++
+    else je.set(schluessel, { a, zahl: 1 })
+  }
+  return [...je.values()]
+}
+
+/**
  * **Der Anbieter-Weg, dessen deutsches Ja ein Prime-Kanal-Termin erbt** (Daniel, 13.10.2026: „Prime Video (Crunchyroll)“ ist so
  * deutsch wie Crunchyroll — der Bau erbt es für Verweise, `kanalErbtVomAnbieter`). Ein Termin hat keinen Verweis, den der Bau erben
  * lassen könnte; ohne Ja des Anbieters, bei einer ausdrücklichen Ausgabe ohne Deutsch über diesen Kanal und bei einem Termin, dessen

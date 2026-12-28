@@ -97,7 +97,7 @@ async function kopfVon(title: Title, releases: Release[]): Promise<{ kopf: strin
   await act(async () => void (await new Promise((fertig) => setTimeout(fertig, 5))))
   const text = dom.wurzel.textContent
   /* Die Überschrift steht vor dem Umschalter „Stream / Disc“. */
-  const kopf = text.slice(text.indexOf('Schreibweisen') + 'Schreibweisen'.length, text.indexOf('StreamDisc'))
+  const kopf = text.slice(text.indexOf('1 weitere Schreibweise') + '1 weitere Schreibweise'.length, text.indexOf('StreamDisc'))
   return { kopf, text, w: dom.wurzel }
 }
 const BEIDES = 'Im Stream ab ≈ 10.12.2026 · auf Disc schon auf Deutsch'

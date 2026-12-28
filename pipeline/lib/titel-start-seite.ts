@@ -12,7 +12,7 @@ export function ladeTitelStartBauer(): (ak: number) => TitelStartDaten | undefin
   return titelStartBauer({
     kern: lies<Title>('titles-core'),
     titles: lies<Title>('titles'),
-    cartoons: lies<Title>('cartoons'),
+    cartoons: [...lies<Title>('cartoons'), ...lies<Title>('animationsfilme')],
     reihen: readJson<Franchises>('dist/data/franchises.json', {}),
     releases: lies<Release>('releases'),
     events: lies<ReleaseEvent>('events'),

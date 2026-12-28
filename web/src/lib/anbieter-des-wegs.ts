@@ -29,11 +29,12 @@ const merker = new Map<string, Anbieter>()
  * Die eine Ableitung für die Pillen der Titelansicht und den Anbieter-Filter der Datenbank (`wege-filter.ts`); eigene Datei, weil der Filter im Start liegt.
  */
 export function anbieterDesShops(shop: string): Anbieter {
-  const bekannt = merker.get(shop)
-  if (bekannt) return bekannt
-  const neu = ermittle(shop)
-  merker.set(shop, neu)
-  return neu
+  let anbieter = merker.get(shop)
+  if (!anbieter) {
+    anbieter = ermittle(shop)
+    merker.set(shop, anbieter)
+  }
+  return anbieter
 }
 
 function ermittle(shop: string): Anbieter {

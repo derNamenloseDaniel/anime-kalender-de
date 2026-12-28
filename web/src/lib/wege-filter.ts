@@ -56,8 +56,7 @@ export function wegeVon(t: Title, releases: Release[], heute: string, nurOmu?: R
     jahr: r.year,
     quelle: 'release',
   }))
-  const alle = nurOmu ? [...releases, ...nurOmu] : releases
-  for (const s of t.streams) if (!streamNurOmu(t, s, alle)) wege.push({ plattform: s.platform, art, status, jahr, frei: s.zugang === 'kostenlos', quelle: 'stream' })
+  for (const s of t.streams) if (!streamNurOmu(t, s, releases.concat(nurOmu ?? []))) wege.push({ plattform: s.platform, art, status, jahr, frei: s.zugang === 'kostenlos', quelle: 'stream' })
   for (const w of t.watchLinks ?? []) {
     if (w.kind === 'stream') wege.push({ plattform: anbieterDesShops(w.name).id, name: w.name, art, status, jahr, frei: w.zugang === 'kostenlos', quelle: 'link' })
   }
@@ -77,7 +76,7 @@ const hatPlattform = (w: Weg, p: PlatformId) => w.plattform === p
 /** Trifft ein Ausschluss (Plattform, Anbieter, Art) diesen Weg? */
 export function trifftAusschluss(w: Weg, x: FilterState['excluded']): boolean {
   if (x.platforms.some((p) => hatPlattform(w, p))) return true
-  if (w.name !== undefined && x.providers.includes(w.name)) return true
+  if (x.providers.includes(w.name!)) return true
   return x.releaseTypes.some((a) => hatArt(w, a))
 }
 
@@ -136,11 +135,15 @@ function passtEinschluss(t: Title, wege: Weg[], f: FilterState, modus: ModusVon)
   )
 }
 
+const WEG_LISTEN = ['platforms', 'providers', 'releaseTypes', 'years', 'statuses'] as const
+
 /**
  * Alle Weg-Filter eines Titels: Plattform, Anbieter, Art, Jahr, Status. Anbieter im Einschluss
  * bleiben Titel-Eigenschaft (Wer nach „maxdome" filtert, will auch den Kauf sehen).
  */
 export function passtWege(t: Title, releases: Release[], f: FilterState, heute: string, modus: ModusVon, nurOmu?: Release[]): boolean {
+  /* Ohne Weg-Filter keine Wege: Die Wochenansicht rechnet die Datenbankliste mit, ihre Startdatei trägt nicht alle Felder dafür (`ankuendigung`). */
+  if (WEG_LISTEN.every((k) => !f[k].length && !f.excluded[k].length)) return true
   const wege = wegeVon(t, releases, heute, nurOmu)
   if (!passtAusschluss(t, releases, wege, f, heute)) return false
   if (f.providers.length) {

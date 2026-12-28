@@ -50,9 +50,10 @@ const alle = [
   titel(10, { streams: [{ platform: 'netflix', url: 'https://example.org' }] as never, ankuendigung: { platform: 'netflix', synchro: 'offen' } as never }),
   titel(11, {}),
   titel(12, {}),
+  titel(13, { streams: [{ platform: 'netflix', url: 'https://example.org' }] as never }),
 ]
-const releasesByTitle = new Map([[900008, [release(8, 'crunchyroll')]], [900011, [release(11, 'wow', 'erwartet')]], [900012, [release(12, 'wow', 'offen')]]])
-const nurUntertitelByTitle = new Map([[900008, [release(8, 'netflix', 'omu')]]])
+const releasesByTitle = new Map([[900008, [release(8, 'crunchyroll')]], [900011, [release(11, 'wow', 'erwartet')]], [900012, [release(12, 'wow', 'offen')]], [900013, [release(13, 'netflix')]]])
+const nurUntertitelByTitle = new Map([[900008, [release(8, 'netflix', 'omu')]], [900013, [release(13, 'netflix', 'omu')]]])
 const data = { releasesByTitle, nurUntertitelByTitle } as never
 const treffer = (f: Partial<FilterState>) => filterTitles(alle, data, { ...EMPTY_FILTERS, ...f }, HEUTE, new Set()).map((t) => t.id - 900000)
 const nur = (p: PlatformId) => treffer({ platforms: [p] })
@@ -63,7 +64,8 @@ pruefe('RTL+ als Bezugsweg zählt', nur('rtlplus'), [1])
 pruefe('Paramount+ zählt, „Paramount+ über Apple TV“ ist ein anderes Angebot', nur('paramountplus'), [2])
 pruefe('ein Prime-Kanal gehört zu Prime Video, nicht zum Anbieter des Kanals', [nur('primevideo'), nur('adn')], [[4], []])
 pruefe('YouTube zum Kaufen und Leihen zählt, ein Händlerlink nicht', nur('youtube'), [6])
-pruefe('ein Netflix-Weg, den nur ein Untertitel-Termin trägt, fehlt; ein Netflix-Weg mit angekündigtem Untertitel-Start auch', nur('netflix'), [9])
+pruefe('ein Netflix-Weg, den nur ein Untertitel-Termin trägt, fehlt; ein Netflix-Weg mit angekündigtem Untertitel-Start auch', nur('netflix'), [9, 13])
+pruefe('steht neben dem Untertitel-Termin ein anderer Netflix-Termin, bleibt auch der Netflix-Weg selbst', ohne({ releaseTypes: ['weekly'] }).includes(13), true)
 pruefe('der deutsche Weg daneben bleibt', nur('crunchyroll'), [8])
 pruefe('ein nur erwarteter Termin nennt keinen Anbieter, ein Termin mit offener Sprache schon', nur('wow'), [12])
 pruefe('„RTL+ aus“ lässt den Titel mit weiterem Weg stehen, „Paramount+ aus“ nimmt den einzigen', [ohne({ platforms: ['rtlplus'] }).includes(1), ohne({ platforms: ['paramountplus'] }).includes(2)], [true, false])
@@ -88,7 +90,11 @@ const Leser = () => {
   return null
 }
 await rendere(h(FilterZaehlungsrahmen, { kern: { titel: alle, releasesByTitle, nurUntertitelByTitle, gruppiert: false, sort: 'relevanz', suche: '' }, children: h(Leser) } as never))
-pruefe('die Zählung nennt dieselben Zahlen wie der Filter', (['rtlplus', 'youtube', 'netflix', 'primevideo', 'wow'] as const).map((p) => gezaehlt?.platforms.get(p)), [1, 1, 1, 1, 1])
+pruefe('die Zählung nennt dieselben Zahlen wie der Filter', (['rtlplus', 'youtube', 'netflix', 'primevideo', 'wow'] as const).map((p) => gezaehlt?.platforms.get(p)), [1, 1, 2, 1, 1])
+let gelesen = 0
+const waechter = new Proxy(alle[9]!, { get: (t, k, r) => (k === 'ankuendigung' && gelesen++, Reflect.get(t, k, r)) })
+filterTitles([waechter], data, EMPTY_FILTERS, HEUTE, new Set())
+pruefe('ohne Weg-Filter baut der Filter keine Wege (die Startdatei der Woche trägt `ankuendigung` nicht)', gelesen, 0)
 
 console.log('Pillen:')
 const meta = { genres: [], platforms: ['netflix', 'crunchyroll'], keywords: [], years: [], providers: ['maxdome', 'RTL+', 'YouTube', 'Amazon Prime (ADN)', 'Paramount+ über Apple TV'] } as unknown as DataMeta

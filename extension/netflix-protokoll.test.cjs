@@ -178,6 +178,7 @@ async function seite({ bekannt = null, pruefstandAm = '2026-10-10T16:32:13.472Z'
     if (opt?.method === 'POST' && !postOk) return { ok: false, json: async () => ({}) }
     if (opt?.method === 'POST') {
       const b = JSON.parse(opt.body)
+      if (b.abzug) return { ok: true, status: 200, json: async () => ({ ok: true, abzug: b.abzug.reihe }) }
       const arr = b.stapel ?? [b]
       for (const d of arr) briefkasten.push({ nummer: d.folge_nr, folge: String(d.folge), staffel: 1, am: new Date().toISOString() })
       return { ok: true, json: async () => ({ ergebnisse: arr.map(() => ({ ok: true })) }) }
@@ -211,7 +212,7 @@ function ladeSeite(pfad, liste, suchteil, speicher) {
   const { umgebung, body, takte } = baueUmgebung(pfad, suchteil, speicher)
   const kontext = vm.createContext(umgebung)
   umgebung.__kontext = kontext
-  ladeSkripte(kontext, skripteBis('netflix-protokoll.js', { nur: ['kontext.js', 'box.js', 'titel-bindung.js', 'offene-netflix.js', 'pruefstand-zeit.js', 'protokoll.js', 'disney-netz.js', 'netflix-gemeldet.js', 'netflix-durchgang-schutz.js', 'netflix-titelfenster.js', 'netflix-uebernahme.js', 'netflix-randvoll.js', 'netflix-seitentreue.js', 'netflix-erledigt-ziel.js', 'netflix-nachricht.js', 'netflix-selbststart.js', 'netflix-stand-laden.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js', 'netflix-staffel.js', 'netflix-staffel-sicher.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js', 'netflix-staffelwahl.js', 'netflix-staffelzaehlung.js', 'netflix-dialog.js', 'netflix-leiste-zeigen.js', 'melder.js', 'netflix-bericht.js', 'netflix-protokoll.js'] }))
+  ladeSkripte(kontext, skripteBis('netflix-protokoll.js', { nur: ['kontext.js', 'box.js', 'titel-bindung.js', 'offene-netflix.js', 'pruefstand-zeit.js', 'protokoll.js', 'disney-netz.js', 'netflix-gemeldet.js', 'netflix-durchgang-schutz.js', 'netflix-titelfenster.js', 'netflix-uebernahme.js', 'netflix-randvoll.js', 'netflix-seitentreue.js', 'netflix-erledigt-ziel.js', 'netflix-nachricht.js', 'netflix-selbststart.js', 'netflix-stand-laden.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js', 'netflix-staffel.js', 'netflix-staffel-sicher.js', 'netflix-abzug.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js', 'netflix-staffelwahl.js', 'netflix-staffelzaehlung.js', 'netflix-dialog.js', 'netflix-leiste-zeigen.js', 'melder.js', 'netflix-bericht.js', 'netflix-protokoll.js'] }))
   return { umgebung, body, takte }
 }
 
@@ -284,7 +285,10 @@ async function stapelFaelle() {
   s.run('nfpFetchUmhuellen()') /* der Sandkasten tauscht fetch nach dem Laden aus */
   await s.run('durchlaufStarten()')
   await s.warte()
-  const posts = s.run('akProtokoll.liste()').filter((e) => e.art === 'worker-post')
+  const alle = s.run('akProtokoll.liste()').filter((e) => e.art === 'worker-post')
+  const posts = alle.filter((e) => !e.abzug)
+  const abzug = alle.find((e) => e.abzug)
+  pruefe('der Abzug nach dem Lauf steht mit Staffeln, Ton und Bestätigung da', abzug?.staffeln.join() === '15' && abzug.mitTon === 15 && abzug.bestaetigt === 1 && abzug.reihe?.length > 0, abzug)
   pruefe('jede Meldung an den Worker steht da: Stapel 10 mit 0 bestätigt, Stapel 5 mit 5', posts.length === 2 && posts.some((e) => e.anzahl === 10 && e.bestaetigt === 0 && e.status === 200) && posts.some((e) => e.anzahl === 5 && e.bestaetigt === 5), posts)
   pruefe('jede Meldung nennt Titel und Folgen (Bericht 14.11.2026: eine Doppelmeldung war nicht zu sehen): Stapel 1–10 und 11–15, keine Wiederholung', posts.every((e) => typeof e.reihe === 'string' && e.reihe.length > 0 && e.wiederholt === false) && posts.some((e) => e.folgen === '1–10') && posts.some((e) => e.folgen === '11–15'), posts)
   const doppelt = s.run("(() => { const schon = new Set(); const adr = 'https://www.netflix.com/title/70234488'; const b = { stapel: [{ url: adr, folge: 81036036, folge_nr: 1 }, { url: adr, folge: 81036048, folge_nr: 13 }] }; return [nfpPostInhalt(b, schon), nfpPostInhalt(b, schon), nfpPostInhalt({ stapel: [{ url: adr, folge: 81036037, folge_nr: 2 }] }, schon)] })()")

@@ -20,7 +20,7 @@ vm.createContext(ctx)
 const ablage = {}
 ctx.sessionStorage = { getItem: (n) => ablage[n] ?? null, setItem: (n, w) => { ablage[n] = String(w) }, removeItem: (n) => { delete ablage[n] } }
 ctx.akNetflixStaffelUnklar = () => null
-for (const d of ['netflix-durchgang-steuerung.js', 'netflix-selbststart.js']) vm.runInContext(readFileSync(resolve(__dirname, d), 'utf8'), ctx)
+for (const d of ['netflix-durchgang-steuerung.js', 'netflix-abzug.js', 'netflix-selbststart.js']) vm.runInContext(readFileSync(resolve(__dirname, d), 'utf8'), ctx)
 ctx.akNetflixFilmVersuchMerken = (r) => gemerkt.push(String(r)) // nach der Steuerung, die die echte Fassung mitbringt
 
 const hilfe = (opt = {}) => {

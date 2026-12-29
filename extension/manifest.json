@@ -86,6 +86,7 @@
         "netflix-durchlauf-meldung.js",
         "netflix-staffel.js",
         "netflix-staffel-sicher.js",
+        "netflix-abzug.js",
         "netflix-titelfenster.js",
         "netflix-erinnern.js",
         "netflix-film-knopf.js",

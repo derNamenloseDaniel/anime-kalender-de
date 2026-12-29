@@ -174,8 +174,11 @@ function nfpListeAufzeichnen(e) {
 /**
  * Was ein Stapel meldet: Titelkennung (aus der Adresse), Folgennummern als Bereiche und `wiederholt` = dieselbe Folge dieses Titels
  * ging in diesem Seitenaufruf schon einmal raus (`schon`: Set aus Adresse und Folge). So zeigt der Bericht eine Doppelmeldung.
+ * Ein Abzug (`netflix-abzug.js`) steht mit den Folgenzahlen seiner Staffeln da und wie viele davon Ton tragen.
  */
 function nfpPostInhalt(body, schon) {
+  const abzug = body?.abzug
+  if (abzug) return { abzug: true, reihe: abzug.reihe, staffeln: abzug.staffeln.map((s) => s.folgen.length), mitTon: abzug.staffeln.flatMap((s) => s.folgen).filter((f) => f.ton).length }
   const stapel = Array.isArray(body?.stapel) ? body.stapel : []
   const reihe = /\/title\/(\d+)/.exec(String(stapel[0]?.url ?? ''))?.[1] ?? null
   const schluessel = stapel.map((m) => `${m?.url}|${m?.folge}`)
@@ -190,6 +193,7 @@ function nfpPostAufzeichnen(antwort, anzahl, ms, inhalt = {}) {
   const daten = { anzahl, ...inhalt, status: antwort.status ?? null, ok: Boolean(antwort.ok), ms }
   Promise.resolve(kopie.json())
     .then((j) => {
+      if (inhalt.abzug) return nfpAufzeichnen('worker-post', { ...daten, bestaetigt: j?.abzug ? anzahl : 0, fehlstatus: j?.error ? [j.error] : [] })
       const e = Array.isArray(j?.ergebnisse) ? j.ergebnisse : null
       const fehl = e ? [...new Set(e.filter((x) => !x?.ok).map((x) => x?.status ?? null))] : null
       nfpAufzeichnen('worker-post', { ...daten, bestaetigt: e ? e.filter((x) => x?.ok).length : null, fehlstatus: fehl })

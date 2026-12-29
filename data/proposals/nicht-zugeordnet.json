@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28",
+  "stand": "2026-12-29",
   "eintraege": [
     {
       "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
@@ -36,6 +36,16 @@
         "primevideo"
       ],
       "quelle": "Sammelartikel"
+    },
+    {
+      "titel": "Dragon Ball Z",
+      "artikel": "https://www.anime2you.de/news/1085934/dragon-ball-z-dritte-filmbox-termin/",
+      "tag": "2027-03-19",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
     },
     {
       "titel": "Blue Eye Samurai",

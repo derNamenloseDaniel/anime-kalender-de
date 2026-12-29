@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28T23:33:42.269Z",
+  "stand": "2026-12-29T13:39:08.088Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -4868,6 +4868,17 @@
       "titel": "Pretty Cure",
       "plattform": "crunchyroll",
       "url": "http://www.crunchyroll.com/de/pretty-cure",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2026-12-29",
+      "letzterWeg": true
+    },
+    {
+      "titleId": 603,
+      "titel": "Pretty Cure",
+      "plattform": "adn",
+      "url": "https://animationdigitalnetwork.com/de/video/621",
       "seriesId": null,
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,

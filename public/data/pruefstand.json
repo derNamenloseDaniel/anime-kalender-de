@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-29T06:28:08.427Z",
+ "erzeugtAm": "2026-12-29T13:48:44.617Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -625,9 +625,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 963,
-   "gesamt": 1121,
-   "offen": 158,
+   "gemeldet": 975,
+   "gesamt": 1106,
+   "offen": 131,
    "ohneSeite": 15,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -901,141 +901,6 @@
      "titel": "Danger Mouse · …177040",
      "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden",
      "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/70102569",
-     "titel": "Monsters vs Aliens",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70075480",
-     "titel": "Kung Fu Panda",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81382062",
-     "titel": "Ангел",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70047102",
-     "titel": "Shrek der Dritte",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70060010",
-     "titel": "Bee Movie - Das Honigkomplott",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70122946",
-     "titel": "Krishna - Makhan Chor",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70038134",
-     "titel": "Ice Age 2 - Jetzt taut's",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80007966",
-     "titel": "Morgen, Findus, wird's was geben",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81471055",
-     "titel": "Academia de gladiadores: la película",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81471222",
-     "titel": "Nico, la pelicula",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/60034572",
-     "titel": "Shrek 2 - Der tollkühne Held kehrt zurück",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70011200",
-     "titel": "Der Polarexpress",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81506624",
-     "titel": "Teo, cazador intergaláctico",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/60022702",
-     "titel": "Ice Age",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/60020686",
-     "titel": "Shrek - Der tollkühne Held",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/60020996",
-     "titel": "Barbie in Der Nussknacker",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81467094",
-     "titel": "Turilas & Jäärä",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81470691",
-     "titel": "Fantaghiro: Quest for the Quorum",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70258997",
-     "titel": "Die Gnomes feiern Weihnachten",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81467122",
-     "titel": "Los  intocables contra Al Catone",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81471419",
-     "titel": "Viva la banda de Mozart",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70010665",
-     "titel": "Willy Fog: la vuelta al mundo en 80 días",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81466286",
-     "titel": "Willy Fog: viaje al centro de la Tierra",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81466296",
-     "titel": "Willy Fog: 20 000 leguas de viaje submarino",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81467123",
-     "titel": "El diminuto mundo de David el Gnomo",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81470576",
-     "titel": "Sandokan",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/60034386",
-     "titel": "Die Schwanenprinzessin",
-     "film": true
     },
     {
      "url": "https://www.netflix.com/title/70171947",

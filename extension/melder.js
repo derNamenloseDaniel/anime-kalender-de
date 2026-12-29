@@ -2765,7 +2765,7 @@ async function selbstSammeln(reihe) {
     menue: stand.menue.map((e) => e.folgen),
     abgelaufen,
   })
-  void akNetflixAbzugGesammelt(hier)
+  void akNetflixAbzugGesammelt(abzugSeite(hier))
   selbstGesammelt.add(hier)
   selbstSammelStand = null
   return true
@@ -3461,7 +3461,7 @@ async function durchlaufStarten() {
   await ohneStaffelNachreichen()
   if (DURCHLAUF.voll) await akNetflixVollMelden(DURCHLAUF)
   await randprobeAuswerten(reihe, titelseite)
-  await akNetflixAbzugNachLauf(reihe)
+  await akNetflixAbzugNachLauf(abzugSeite(reihe))
   DURCHLAUF.randprobe = null
   DURCHLAUF.randErgebnis = null
   protokollAusgeben()
@@ -3810,7 +3810,7 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
   const kontext = zielKontext(reihe)
   if (!token || !akNetflixSeitentreu(DURCHLAUF, titelDerAdresse(), folgen)) return 0
   akNetflixTonMerken(DURCHLAUF, reihe, folgen, befund.echte, 'angenommen')
-  if (folgen.some((f) => meldeZiel(reihe, f, kontext).unklar)) return akNetflixAbzugStatt(reihe, folgen)
+  if (folgen.some((f) => meldeZiel(reihe, f, kontext).unklar)) return akNetflixAbzugStatt(abzugSeite(reihe), folgen)
   let gemeldet = 0
   /*
     **Zehn Folgen je Anfrage statt einer**. Bis 4.22.3
@@ -3865,10 +3865,13 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
   return gemeldet
 }
 
+/** Was `netflix-abzug.js` vom Zustand dieser Datei braucht. */
+const abzugSeite = (reihe) => ({ reihe, D: DURCHLAUF, worker: WORKER, menue: akNetflixMenue(letztesMenue, reihe), stand, titelId: offeneTitel[String(reihe)]?.asTitel, gesendet: [frischGemeldetNetflix, gesendeteTitel], folgenJeStaffel })
+
 async function durchlaufMelden(folge, echte, deutsch) {
   const { token } = (await globalThis.akKontext.lesen('token', 'sync')) ?? {}
   if (!token || !akNetflixSeitentreu(DURCHLAUF, titelDerAdresse(), [folge])) return false
-  if (meldeZiel(gemeinteReihe(), folge).unklar) return (await akNetflixAbzugStatt(gemeinteReihe(), [folge])) > 0
+  if (meldeZiel(gemeinteReihe(), folge).unklar) return (await akNetflixAbzugStatt(abzugSeite(gemeinteReihe()), [folge])) > 0
   /*
     **Nicht mehr „die Staffel der Folge schlägt die des Players".** Die Staffel
     der Folge war die Ladereihenfolge; Haikyu!! Staffel 3 ging deshalb als S2

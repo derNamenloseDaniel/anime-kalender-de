@@ -155,6 +155,7 @@ async function sammle({ menue = 5, gruppen = 5, nachladen = 0, ruhe = 5000, alte
     selbstSammelStand: { reihe: '1', seit: Date.now() - alter, menue: Array.from({ length: menue }, (_, i) => ({ text: `Staffel ${i + 1}`, folgen: 10 })), alleGewaehlt },
     selbstGesammelt: new Set(),
     abzug: [],
+    abzugSeite: (reihe) => reihe,
     akNetflixAbzugGesammelt: (reihe) => kontext.abzug.push(reihe),
     gescrollt: 0,
     window: { scrollTo: () => kontext.gescrollt++ },

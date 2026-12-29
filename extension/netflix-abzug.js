@@ -1,4 +1,3 @@
-/* global DURCHLAUF:readonly, WORKER:readonly, folgenJeStaffel:readonly, frischGemeldetNetflix:readonly, gemeinteReihe:readonly, gesendeteTitel:readonly, letztesMenue:readonly, offeneTitel:readonly, stand:readonly */
 /*
   **Netflix-Abzug: alles schicken, was die Seite zeigt, ohne unsere Staffel** (Daniel, 28.12.2026, Issue 8582: „sammeln und melden von
   zuordner klar getrennt … sodass sammeln nie schiefgehen kann wegen zuordner").
@@ -6,7 +5,8 @@
   Der Vertrag steht in `shared/netflix-abzug.ts`, das Beispiel in `docs/wissen/datensatz/netflix-abzug-form-und-zuordnung-28-12-2026.md`.
   Gesendet wird zweimal: nach dem Sammeln (Menü und Folgen, noch ohne Ton) und nach jedem Lauf (die gemessenen Staffeln mit Ton). Der
   Worker legt je `seasonId` zusammen. Die Einzelmeldungen gehen weiter hinaus; wo die Staffel unklar ist, steht der Abzug allein.
-  Die Namen aus der Zeile oben gehören `melder.js` und sind erst beim Aufruf da; diese Datei lädt laut Manifest davor.
+  Der Zustand bleibt in `melder.js`; `seite` reicht ihn herein (`abzugSeite`):
+  `{ reihe, D: DURCHLAUF, worker, menue, stand, titelId, gesendet: [Set, …], folgenJeStaffel }`.
 */
 
 /** So viele Folgen trägt eine Sendung höchstens; größere Titel gehen in mehreren (One Piece: über 1.100). */
@@ -79,46 +79,47 @@ globalThis.akNetflixAbzugTeile = (kennungen, gruppen, hoechstens = ABZUG_FOLGEN)
 }
 
 /** Der Stand der Seite für `akNetflixAbzugBauen`. */
-function abzugWelt(reihe) {
+function abzugWelt({ reihe, D, menue, stand, titelId, folgenJeStaffel }) {
   return {
     reihe,
-    gruppen: folgenJeStaffel((DURCHLAUF.alleFolgen?.length ? DURCHLAUF.alleFolgen : DURCHLAUF.folgen).filter((f) => !f.film && f.seasonId)),
-    ton: abzugStand(DURCHLAUF, reihe).ton,
-    menue: akNetflixMenue(letztesMenue, reihe),
+    gruppen: folgenJeStaffel((D.alleFolgen?.length ? D.alleFolgen : D.folgen).filter((f) => !f.film && f.seasonId)),
+    ton: abzugStand(D, reihe).ton,
+    menue,
     menueDa: Boolean(document.querySelector('[data-uia="episode-selector"] button[data-uia="dropdown-toggle"]')),
-    gesehen: DURCHLAUF.staffelGesehen,
+    gesehen: D.staffelGesehen,
     serientitel: String(stand.reihe ?? '') === String(reihe) ? stand.serientitel : null,
-    titelId: offeneTitel[String(reihe)]?.asTitel,
+    titelId,
     version: globalThis.akKontext.version(),
   }
 }
 
 /** Eine Sendung, keine am Tageslimit; `true` nur, wenn der Worker den Abzug bestätigt (ein älterer kennt ihn nicht). */
-async function abzugPost(abzug) {
+async function abzugPost(abzug, { D, worker }) {
   const { token } = (await globalThis.akKontext.lesen('token', 'sync')) ?? {}
   if (!token || globalThis.AK_TAGESLIMIT?.aktiv()) return false
-  const antwort = await fetch(WORKER, {
+  const antwort = await fetch(worker, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
     body: JSON.stringify({ plattform: 'netflix', url: `https://www.netflix.com/title/${abzug.reihe}`, version: globalThis.akKontext.version(), abzug }),
   })
-  if (!antwort.ok) return globalThis.AK_TAGESLIMIT?.fehlgeschlagen(DURCHLAUF) ?? false
+  if (!antwort.ok) return globalThis.AK_TAGESLIMIT?.fehlgeschlagen(D) ?? false
   return Boolean((await antwort.json())?.abzug)
 }
 
 /* Eine nach der anderen: Der Worker mischt in dieselbe Zeile. */
+/** @type {Promise<boolean | void>} */
 let abzugKette = Promise.resolve()
 
-/** Schickt die Staffeln `kennungen` der Reihe; `true`, wenn alle angekommen sind. Wirft nie und wiederholt nicht. */
-function abzugSenden(reihe, kennungen) {
-  const w = abzugWelt(reihe)
-  const { neu } = abzugStand(DURCHLAUF, reihe)
+/** Schickt die Staffeln `kennungen` der Seite; `true`, wenn alle angekommen sind. Wirft nie und wiederholt nicht. */
+function abzugSenden(seite, kennungen) {
+  const w = abzugWelt(seite)
+  const { neu } = abzugStand(seite.D, seite.reihe)
   const da = kennungen.filter((k) => w.gruppen.has(k))
   const sendungen = akNetflixAbzugTeile(da, w.gruppen).map((teil) => akNetflixAbzugBauen(teil, w))
   for (const k of kennungen) neu.delete(k)
   const lauf = abzugKette.then(async () => {
     let alle = da.length > 0 && da.length === kennungen.length
-    for (const abzug of sendungen) alle = (await abzugPost(abzug).catch(() => false)) && alle
+    for (const abzug of sendungen) alle = (await abzugPost(abzug, seite).catch(() => false)) && alle
     return alle
   })
   abzugKette = lauf.catch(() => false)
@@ -126,35 +127,35 @@ function abzugSenden(reihe, kennungen) {
 }
 
 /** Nach dem Sammeln: alle geladenen Staffeln, auch schon gemeldete. Stört nie. */
-globalThis.akNetflixAbzugGesammelt = (reihe) => {
-  const kennungen = [...abzugWelt(reihe).gruppen.keys()]
-  return kennungen.length ? abzugSenden(reihe, kennungen) : false
+globalThis.akNetflixAbzugGesammelt = (seite) => {
+  const kennungen = [...abzugWelt(seite).gruppen.keys()]
+  return kennungen.length ? abzugSenden(seite, kennungen) : false
 }
 
 /** Nach einem Lauf: die Staffeln, zu denen seit der letzten Sendung Ton dazukam. */
-globalThis.akNetflixAbzugNachLauf = async (reihe) => {
-  const kennungen = [...abzugStand(DURCHLAUF, reihe).neu].filter(Boolean)
-  return kennungen.length ? abzugSenden(reihe, kennungen) : false
+globalThis.akNetflixAbzugNachLauf = async (seite) => {
+  const kennungen = [...abzugStand(seite.D, seite.reihe).neu].filter(Boolean)
+  return kennungen.length ? abzugSenden(seite, kennungen) : false
 }
 
 /**
  * Die Staffel von `folgen` ist unklar: Statt der Einzelmeldungen geht der Abzug hinaus, der Bau ordnet zu. Gibt die Zahl der Folgen zurück,
  * die damit beim Worker liegen; 0 heißt: nicht angekommen, die Folgen bleiben offen.
  */
-globalThis.akNetflixAbzugStatt = async (reihe, folgen) => {
+globalThis.akNetflixAbzugStatt = async (seite, folgen) => {
+  const { reihe, D } = seite
   const kennungen = [...new Set(folgen.map((f) => String(f.seasonId ?? '')))]
-  const s = abzugStand(DURCHLAUF, reihe)
-  if (!(await abzugSenden(reihe, kennungen))) {
+  const s = abzugStand(D, reihe)
+  if (!(await abzugSenden(seite, kennungen))) {
     s.abgelehnt = true
     return 0
   }
   for (const k of kennungen) {
     s.statt.add(k)
-    DURCHLAUF.staffelUnklar?.gruppen.delete(k)
+    D.staffelUnklar?.gruppen.delete(k)
   }
-  for (const f of folgen) DURCHLAUF.gemeldet.add(f.videoId)
-  frischGemeldetNetflix.add(String(gemeinteReihe()))
-  gesendeteTitel.add(String(gemeinteReihe()))
+  for (const f of folgen) D.gemeldet.add(f.videoId)
+  for (const menge of seite.gesendet) menge.add(String(reihe))
   return folgen.length
 }
 

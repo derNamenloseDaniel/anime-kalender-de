@@ -26,25 +26,26 @@ const folgen = GELADEN.flatMap((zahl, g) =>
 /** Eine Seite mit `alle` Folgen; `antwort`: was der Worker auf einen Abzug sagt. */
 function welt({ alle = folgen, menue = MENUE, knopf = false, token = 't', antwort = async () => ({ ok: true, json: async () => ({ ok: true, abzug: REIHE }) }), warte = setTimeout } = {}) {
   const gesendet = []
-  const k = {
-    console,
-    setTimeout: warte,
-    DURCHLAUF: { alleFolgen: alle, folgen: alle, gemeldet: new Set(), staffelGesehen: new Map([['500', 1], ['507', 6]]), staffelUnklar: { gruppen: new Set(['501', '502']) } },
-    WORKER: 'https://worker.test/pruefung',
-    letztesMenue: menue,
+  const D = { alleFolgen: alle, folgen: alle, gemeldet: new Set(), staffelGesehen: new Map([['500', 1], ['507', 6]]), staffelUnklar: { gruppen: new Set(['501', '502']) } }
+  const seite = {
+    reihe: REIHE,
+    D,
+    worker: 'https://worker.test/pruefung',
+    menue,
     stand: { reihe: REIHE, serientitel: 'Miraculous' },
-    offeneTitel: { [REIHE]: { asTitel: 10011124 } },
-    frischGemeldetNetflix: new Set(),
-    gesendeteTitel: new Set(),
-    gemeinteReihe: () => REIHE,
-    akNetflixMenue: (m) => m ?? [],
-    document: { querySelector: () => (knopf ? {} : null) },
-    akKontext: { version: () => '9.9.9', lesen: async () => ({ token }) },
+    titelId: 10011124,
+    gesendet: [new Set(), new Set()],
     folgenJeStaffel: (liste) => {
       const je = new Map()
       for (const f of liste) je.set(String(f.seasonId ?? ''), [...(je.get(String(f.seasonId ?? '')) ?? []), f])
       return je
     },
+  }
+  const k = {
+    console,
+    setTimeout: warte,
+    document: { querySelector: () => (knopf ? {} : null) },
+    akKontext: { version: () => '9.9.9', lesen: async () => ({ token }) },
     fetch: async (url, opt) => {
       const rumpf = JSON.parse(opt.body)
       gesendet.push({ url, token: opt.headers['X-Lauf-Token'], ...rumpf })
@@ -54,14 +55,14 @@ function welt({ alle = folgen, menue = MENUE, knopf = false, token = 't', antwor
   k.globalThis = k
   vm.createContext(k)
   vm.runInContext(readFileSync(resolve(__dirname, 'netflix-abzug.js'), 'utf8'), k, { filename: 'netflix-abzug.js' })
-  return Object.assign(k, { gesendet })
+  return Object.assign(k, { gesendet, seite, DURCHLAUF: D })
 }
 const DE = [{ code: 'de', name: 'Deutsch' }]
 const gruppe = (g) => folgen.filter((f) => f.seasonId === 500 + g)
 
 async function form({ abzugMangel, abzugVollstaendig, mischeAbzug }) {
   const w = welt()
-  pruefe('nach dem Sammeln: angekommen', (await w.akNetflixAbzugGesammelt(REIHE)) === true)
+  pruefe('nach dem Sammeln: angekommen', (await w.akNetflixAbzugGesammelt(w.seite)) === true)
   const alle = () => w.gesendet.map((s) => s.abzug)
   const gemischt = () => alle().reduce((alt, neu) => mischeAbzug(alt, neu, '2026-12-29T12:00:00Z'), undefined)
   pruefe('jede Sendung erfüllt den Vertrag', alle().length > 0 && alle().every((a) => abzugMangel(a) === null), alle().map(abzugMangel))
@@ -74,12 +75,12 @@ async function form({ abzugMangel, abzugVollstaendig, mischeAbzug }) {
   pruefe('je Folge Titel, Nummer, Beschreibung und die übrigen Felder', f.titel === 'T0-0' && f.nr === 1 && f.text === 'Text 0' && f.felder.runtime === 1300 && !('contextualSynopsis.text' in f.felder), f)
   pruefe('ohne Ton gilt der Abzug nicht als vollständig', f.ton === null && f.sprachen === null && !abzugVollstaendig(gemischt()))
   for (const g of GELADEN.keys()) w.akNetflixTonMerken(w.DURCHLAUF, REIHE, gruppe(g), DE, 'gemessen')
-  await w.akNetflixAbzugNachLauf(REIHE)
+  await w.akNetflixAbzugNachLauf(w.seite)
   pruefe('mit Ton zu jeder Folge ist er vollständig', abzugVollstaendig(gemischt()) && gemischt().staffeln[0].folgen[0].sprachen.join() === 'de|Deutsch')
-  pruefe('nach dem Lauf geht nichts ein zweites Mal hinaus', (await w.akNetflixAbzugNachLauf(REIHE)) === false)
+  pruefe('nach dem Lauf geht nichts ein zweites Mal hinaus', (await w.akNetflixAbzugNachLauf(w.seite)) === false)
   pruefe('Serientitel, unsere Kennung und Version gehen mit, unsere Staffel nie', gemischt().serientitel === 'Miraculous' && gemischt().titelId === 10011124 && gemischt().version === '9.9.9' && gemischt().staffel === null)
-  w.stand.reihe = '1'
-  pruefe('Serientitel einer anderen Reihe: keiner', (await w.akNetflixAbzugGesammelt(REIHE)) && alle().at(-1).serientitel === null)
+  w.seite.stand.reihe = '1'
+  pruefe('Serientitel einer anderen Reihe: keiner', (await w.akNetflixAbzugGesammelt(w.seite)) && alle().at(-1).serientitel === null)
 }
 
 async function tonUndMenue() {
@@ -92,13 +93,13 @@ async function tonUndMenue() {
   pruefe('eine andere Reihe beginnt von vorn', D.abzug.reihe === '900000' && D.abzug.ton.size === 1)
   const laenge = async (o) => {
     const x = welt(o)
-    await x.akNetflixAbzugGesammelt(REIHE)
+    await x.akNetflixAbzugGesammelt(x.seite)
     return x.gesendet[0]?.abzug.menueLaenge
   }
   pruefe('kein Menü, eine Staffel: Länge 0', (await laenge({ alle: gruppe(1), menue: [] })) === 0)
   pruefe('Menü nicht gelesen, aber Auswahlknopf oder mehrere Staffeln da: nie 0', (await laenge({ alle: gruppe(1), menue: [], knopf: true })) === 1 && (await laenge({ menue: [] })) === 8)
   const film = welt({ alle: [{ nummer: 1, videoId: 5, seasonId: '', film: true, titel: 'Film' }] })
-  pruefe('ein Film ist kein Abzug', (await film.akNetflixAbzugGesammelt(REIHE)) === false && film.gesendet.length === 0)
+  pruefe('ein Film ist kein Abzug', (await film.akNetflixAbzugGesammelt(film.seite)) === false && film.gesendet.length === 0)
 }
 
 async function versand() {
@@ -107,13 +108,13 @@ async function versand() {
   const teile = (zahlen) => w.akNetflixAbzugTeile(zahlen.map((_, i) => `k${i}`), g(zahlen), 150).map((t) => t.length).join()
   pruefe('höchstens 150 Folgen je Sendung, eine längere Staffel allein', teile([100, 50, 1]) === '2,1' && teile([200, 10]) === '1,1' && teile([10, 200]) === '1,1', [teile([100, 50, 1]), teile([200, 10])])
 
-  const statt = await w.akNetflixAbzugStatt(REIHE, gruppe(1))
-  pruefe('unklare Staffel: Folgen gelten als gemeldet, sie steht nicht mehr unter „nicht erkannt“', statt === 12 && w.DURCHLAUF.gemeldet.size === 12 && [...w.DURCHLAUF.staffelUnklar.gruppen].join() === '502' && w.gesendeteTitel.has(REIHE), statt)
+  const statt = await w.akNetflixAbzugStatt(w.seite, gruppe(1))
+  pruefe('unklare Staffel: Folgen gelten als gemeldet, sie steht nicht mehr unter „nicht erkannt“', statt === 12 && w.DURCHLAUF.gemeldet.size === 12 && [...w.DURCHLAUF.staffelUnklar.gruppen].join() === '502' && w.seite.gesendet.every((m) => m.has(REIHE)), statt)
   pruefe('… der Titel wartet auf die Zuordnung, nur in dieser Reihe', /^schon gemessen/.test(w.akNetflixNurGesammelt(w.DURCHLAUF, REIHE)) && w.akNetflixNurGesammelt(w.DURCHLAUF, '900000') === null)
 
   const nein = async (name, o) => {
     const x = welt(o)
-    const zahl = await x.akNetflixAbzugStatt(REIHE, gruppe(1))
+    const zahl = await x.akNetflixAbzugStatt(x.seite, gruppe(1))
     pruefe(`${name}: nichts gilt als gemeldet, der Aufruf wirft nicht`, zahl === 0 && x.DURCHLAUF.gemeldet.size === 0 && x.DURCHLAUF.staffelUnklar.gruppen.has('501') && x.akNetflixNurGesammelt(x.DURCHLAUF, REIHE) === null, zahl)
     return x
   }
@@ -122,7 +123,7 @@ async function versand() {
   await nein('älterer Worker ohne Abzug', { antwort: async () => ({ ok: true, json: async () => ({ ergebnisse: [] }) }) })
   const limit = welt()
   limit.AK_TAGESLIMIT = { aktiv: () => true }
-  pruefe('am Tageslimit geht kein Abzug hinaus', (await limit.akNetflixAbzugGesammelt(REIHE)) === false && limit.gesendet.length === 0)
+  pruefe('am Tageslimit geht kein Abzug hinaus', (await limit.akNetflixAbzugGesammelt(limit.seite)) === false && limit.gesendet.length === 0)
   const ohne = await nein('kein Kennwort', { token: null })
   pruefe('… und nichts geht hinaus', ohne.gesendet.length === 0)
   await nein('keine Antwort: nach der Frist geht es weiter', { antwort: () => new Promise(() => {}), warte: (f) => setTimeout(f, 20) })

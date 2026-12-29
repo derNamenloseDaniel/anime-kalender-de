@@ -175,16 +175,35 @@ const eng = (text) => text.replace(/\s+/g, ' ').trim()
 /** Woran eine Folge auf der Seite zu erkennen ist: ihr Titel und ihre Beschreibung (`leser-hilfen.js`, `felder`). */
 const merkmale = (f) => [f.titel, f.felder?.['contextualSynopsis.text']].filter((t) => typeof t === 'string').map(eng).filter((t) => t.length > 3)
 
+/**
+ * Steckt ein Merkmal schon im Serientitel oder in einem Merkmal einer anderen Gruppe, das auf der Seite steht? Dann sagt sein Vorkommen
+ * nichts: „Ladybug“ steht durch „Geschichten von Ladybug und Cat Noir“ immer da. `aufSeite`: die Merkmale dort, `gehoert`: ihre
+ * Gruppe. Verglichen wird nur mit Trägern des seltensten Wortes (One Piece: bis 2.280 Merkmale).
+ */
+function steckPruefung(aufSeite, gehoert, serientitel) {
+  const woerter = (text) => [...new Set(text.match(/[\p{L}\p{N}]+/gu))]
+  const jeWort = new Map()
+  const traeger = [{ text: eng(serientitel ?? ''), gruppe: undefined }, ...aufSeite.map((text) => ({ text, gruppe: gehoert.get(text) }))]
+  for (const t of traeger) for (const wort of woerter(t.text)) jeWort.has(wort) ? jeWort.get(wort).push(t) : jeWort.set(wort, [t])
+  return (m) => {
+    const [seltenste = []] = woerter(m).map((wort) => jeWort.get(wort)).sort((a, b) => a.length - b.length)
+    return seltenste.some((t) => t.gruppe !== gehoert.get(m) && stehtDa(t.text, m))
+  }
+}
+
 /** Je Gruppe: `moeglich` Folgen mit einem Merkmal, das nur sie trägt, und wie viele davon auf der Seite stehen (`da`). */
-function gruppenAufDerSeite(gruppen, text) {
+function gruppenAufDerSeite(gruppen, text, serientitel) {
   const seite = eng(text)
   /* Je Merkmal die Gruppe, zu der es gehört; `null`, sobald eine zweite es auch trägt. */
   const gehoert = new Map()
   for (const [kennung, gruppe] of gruppen) for (const m of gruppe.flatMap(merkmale)) gehoert.set(m, gehoert.has(m) && gehoert.get(m) !== kennung ? null : kennung)
+  const aufSeite = [...gehoert.keys()].filter((m) => stehtDa(seite, m))
+  const steckt = steckPruefung(aufSeite, gehoert, serientitel)
+  const treffer = new Set(aufSeite.filter((m) => !steckt(m)))
   return [...gruppen].map(([kennung, gruppe]) => {
     /* Je Folge zählt ein Treffer: Klappt Netflix die Beschreibungen ein, genügen weiter die Titel. Gleiche Folgen zählen einmal. */
     const eigene = new Map(gruppe.map((f) => merkmale(f).filter((m) => gehoert.get(m) === kennung)).filter((e) => e.length).map((e) => [e.join('\n'), e]))
-    return { kennung, moeglich: eigene.size, da: [...eigene.values()].filter((e) => e.some((m) => stehtDa(seite, m))).length }
+    return { kennung, moeglich: eigene.size, da: [...eigene.values()].filter((e) => e.some((m) => treffer.has(m))).length }
   })
 }
 
@@ -199,12 +218,15 @@ function einzigeSichtbare(aufDerSeite) {
 /**
  * Die Kennung der einen Gruppe, deren Folgen auf der Seite stehen; `null`, wenn keine oder mehrere zu sehen sind („Alle Folgen
  * anzeigen") oder nichts sie unterscheidet. Heißen die Folgen in jeder Staffel gleich, entscheidet die Beschreibung
- * (Rainbow High: „Teil 1" bis „Teil 5" in beiden Staffeln, 26.12.2026).
+ * (Rainbow High: „Teil 1" bis „Teil 5" in beiden Staffeln, 26.12.2026). `serientitel` steht immer auf der Seite.
  */
-globalThis.akNetflixSichtbareGruppe = (gruppen, text) => einzigeSichtbare(gruppenAufDerSeite(gruppen, text))
+globalThis.akNetflixSichtbareGruppe = (gruppen, text, serientitel) => einzigeSichtbare(gruppenAufDerSeite(gruppen, text, serientitel))
 
 /** Die eine Gruppe, die gerade auf der Seite steht. */
-const zuSehen = (w) => globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text())
+const zuSehen = (w) => {
+  const { gruppen, eintrag } = w.kontext()
+  return globalThis.akNetflixSichtbareGruppe(gruppen, w.text(), eintrag?.titel)
+}
 
 /** Nennt das Auswahlfeld (`anzeige`) diesen Menüeintrag? Mit Nummer zählt die Nummer, sonst der Wortlaut ohne Folgenzahl. */
 const zeigtEintrag = (anzeige, text) => {

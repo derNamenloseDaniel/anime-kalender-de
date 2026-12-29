@@ -142,26 +142,20 @@
 
   /* Diese Zweige verstecken den Knopf, weil hier schon gemeldet wurde. */
   const GEMELDET_WEGE = ['staffel-gemeldet', 'alles-gemeldet', 'seite-gemeldet']
-  /* Kein Zweig hat ihn versteckt, er hängt nur nicht (mehr) im Kasten: 11 schon gemeldete Filme standen so gelb da (28.12.2026). */
-  const NICHT_IM_KASTEN = 'nicht-im-kasten'
 
   /*
     Warum ein Frame nichts sendete: welcher Zweig den Knopf versteckt hat, unter welcher Kennung der lokale Haken steht, wo die Umleitung
-    landete. `schonGemeldet` nur mit Beleg: Der Briefkasten führt genau diese Seite (`seiteGemeldet`) und kein Zweig nennt einen anderen
-    Grund für den fehlenden Knopf.
+    landete. `schonGemeldet` nur mit Beleg: Der Briefkasten führt genau diese Seite (`seiteGemeldet`) und der Knopf ist deshalb weg.
   */
   globalThis.akPrimeOhneKnopf = (knopf, lage) => {
     try {
       const { seiteGemeldet, listenId, haken, ziel } = lage()
       const versteckt = knopf.style.display === 'none'
-      const text = String(knopf.textContent ?? '')
-      const weg = versteckt ? (knopf.dataset.weg ?? null) : knopf.isConnected ? null : NICHT_IM_KASTEN
-      const gemeldet = weg === NICHT_IM_KASTEN || (versteckt ? GEMELDET_WEGE.includes(weg) : /(?<!nicht )gemeldet/.test(text))
+      const weg = versteckt ? (knopf.dataset.weg ?? null) : null
+      const gemeldet = versteckt ? GEMELDET_WEGE.includes(weg) : /(?<!nicht )gemeldet/.test(String(knopf.textContent ?? ''))
       return {
         weg,
         schonGemeldet: Boolean(seiteGemeldet && gemeldet),
-        seiteGemeldet: Boolean(seiteGemeldet),
-        text,
         listenId,
         haken,
         ziel,

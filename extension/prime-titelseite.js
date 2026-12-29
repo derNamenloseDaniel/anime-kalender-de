@@ -156,7 +156,6 @@ const WEG_WORTE = {
   unbekannt: 'Seite nicht erkannt',
   'kein-prime': 'kein Prime-Video-Angebot auf der Seite',
   suchseite: 'auf einer Suchseite gelandet',
-  'nicht-im-kasten': 'der Melde-Knopf fehlt auf der Seite',
 }
 
 const grundNichtGesendet = (daten) =>

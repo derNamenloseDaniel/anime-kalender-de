@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28",
+  "stand": "2026-12-29",
   "eintraege": [
     {
       "titel": "Warriors Brisk in Snow",
@@ -198,7 +198,7 @@
       "seit": "2026-12-22"
     },
     {
-      "titel": "Sekiro: No Defeat",
+      "titel": "Sekiro: No Defeat (2027)",
       "id": 197620,
       "anbieter": "unbekannt",
       "start": "2027-01-06",
@@ -560,6 +560,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-27",
       "seit": "2026-12-28"
+    },
+    {
+      "titel": "Isekai Onsen Paradise",
+      "id": 171019,
+      "anbieter": "disc",
+      "start": "2027-01-28",
+      "seit": "2026-12-29"
     }
   ],
   "abgeloest": [

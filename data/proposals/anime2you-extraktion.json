@@ -3535,6 +3535,11 @@
       "vorschlaege": 0,
       "grund": "Merchandise, US-Webshop ohne Deutschlandbezug"
     },
+    "1083822": {
+      "am": "2026-12-29",
+      "vorschlaege": 0,
+      "grund": "Merchandise ohne Deutschland-Termin"
+    },
     "1083850": {
       "am": "2026-12-13",
       "vorschlaege": 1
@@ -3864,6 +3869,10 @@
     "1085922": {
       "am": "2026-12-28",
       "vorschlaege": 1
+    },
+    "1085934": {
+      "am": "2026-12-29",
+      "vorschlaege": 4
     },
     "1085945": {
       "am": "2026-12-24",
@@ -4753,6 +4762,18 @@
       "am": "2026-12-28",
       "vorschlaege": 0,
       "grund": "Ankündigung ohne Termin und ohne Deutschland-Bezug"
+    },
+    "1090031": {
+      "am": "2026-12-29",
+      "vorschlaege": 1
+    },
+    "1090035": {
+      "am": "2026-12-29",
+      "vorschlaege": 1
+    },
+    "1090049": {
+      "am": "2026-12-29",
+      "vorschlaege": 15
     }
   },
   "vorschlaege": [
@@ -34462,6 +34483,141 @@
       "artikel": "24 neue Fantasy- und Isekai-Anime, die im Winter 2027 im Simulcast starten",
       "quelle": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
       "veroeffentlicht": "2026-12-28",
+      "gelesenAm": "2026-12-29"
+    },
+    {
+      "titel": "Tsugumi Project",
+      "zitat": "»Tsugumi Project« startet am 7. Januar 2027 um 16:00 Uhr im japanischen Originalton mit deutschen Untertiteln bei AKIBA PASS TV im Simulcast. Weitere Episoden erscheinen jeden Donnerstag.",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": null,
+      "datum": "2027-01-07",
+      "uhrzeit": "16:00",
+      "anbieter": "AKIBA PASS TV",
+      "sender": null,
+      "wochentage": "donnerstags",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Donnerstag",
+      "warnungen": [],
+      "artikelId": "1090035",
+      "artikel": "peppermint anime lizenziert »Tsugumi Project« + Simulcast",
+      "quelle": "https://www.anime2you.de/news/1090035/peppermint-anime-tsugumi-project-lizenz/",
+      "veroeffentlicht": "2026-12-29",
+      "gelesenAm": "2026-12-29"
+    },
+    {
+      "titel": "PSYREN",
+      "zitat": "Die Ausstrahlung der Episoden 11 bis 13 von »PSYREN« erfolgt demzufolge erst am 28. März 2027. Die drei Folgen, die gemeinsam den »Kagetora Rescue«-Arc bilden, sind an diesem Tag hintereinander im japanischen Fernsehen zu sehen.",
+      "art": "pause",
+      "sprache": "unklar",
+      "plattform": "crunchyroll",
+      "datum": "2027-03-28",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "11–13",
+      "unsicher": "Die Verschiebung betrifft laut Zitat die japanische TV-Ausstrahlung; ob der Crunchyroll-Simulcast exakt zeitgleich pausiert, sagt der Artikel nicht ausdrücklich.",
+      "wochentag": "Sonntag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090031",
+      "artikel": "Staffelfinale von »PSYREN« auf nächstes Jahr verschoben",
+      "quelle": "https://www.anime2you.de/news/1090031/psyren-finale-auf-2027-verschoben/",
+      "veroeffentlicht": "2026-12-29",
+      "gelesenAm": "2026-12-29"
+    },
+    {
+      "titel": "Dragon Ball Z",
+      "zitat": "Das dritte Volume der neuen Version der »Dragon Ball Z«-Filmkollektion erscheint demzufolge am 19. März 2027 mit den Filmen 9 bis 11 auf Deutsch und Japanisch sowie den Filmen 12 und 13 im Originalton mit Untertiteln als DVD und Blu-ray.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-03-19",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085934",
+      "artikel": "Termin der dritten Blu-ray-Filmbox zu »Dragon Ball Z« steht fest",
+      "quelle": "https://www.anime2you.de/news/1085934/dragon-ball-z-dritte-filmbox-termin/",
+      "veroeffentlicht": "2026-12-29",
+      "gelesenAm": "2026-12-29"
+    },
+    {
+      "titel": "Dragon Ball Z",
+      "zitat": "Crunchyroll brachte das erste Volume der Neuausgabe am 20. November 2026 in den Handel.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2026-11-20",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1085934",
+      "artikel": "Termin der dritten Blu-ray-Filmbox zu »Dragon Ball Z« steht fest",
+      "quelle": "https://www.anime2you.de/news/1085934/dragon-ball-z-dritte-filmbox-termin/",
+      "veroeffentlicht": "2026-12-29",
+      "gelesenAm": "2026-12-29"
+    },
+    {
+      "titel": "Dragon Ball Z",
+      "zitat": "Die Veröffentlichung des zweiten Volumes ist derzeit für den 15. Januar 2027 geplant.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-01-15",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Artikel nennt den Termin selbst als \"derzeit geplant\", also noch nicht endgültig bestätigt.",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085934",
+      "artikel": "Termin der dritten Blu-ray-Filmbox zu »Dragon Ball Z« steht fest",
+      "quelle": "https://www.anime2you.de/news/1085934/dragon-ball-z-dritte-filmbox-termin/",
+      "veroeffentlicht": "2026-12-29",
+      "gelesenAm": "2026-12-29"
+    },
+    {
+      "titel": "Dragon Ball Z",
+      "zitat": "Das Coverdesign der neuen Filmboxen orientiert sich an den aktuellen Disc-Ausgaben der TV-Serie, von denen die fünfte Box am 19. Februar 2027 erscheint.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-02-19",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": "Bezieht sich auf die Disc-Ausgaben der TV-Serie, nicht auf die Filmkollektion; Anbieter in diesem Satz nicht erneut genannt, aus Artikelkontext übernommen.",
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085934",
+      "artikel": "Termin der dritten Blu-ray-Filmbox zu »Dragon Ball Z« steht fest",
+      "quelle": "https://www.anime2you.de/news/1085934/dragon-ball-z-dritte-filmbox-termin/",
+      "veroeffentlicht": "2026-12-29",
       "gelesenAm": "2026-12-29"
     }
   ]

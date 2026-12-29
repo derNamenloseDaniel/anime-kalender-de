@@ -47,6 +47,22 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[], ges
 }
 
 /**
+ * **Nie weniger Folgen nennen, als beim Anbieter deutsch gemessen sind** (28.12.2026, N205: Team Zenko Go „22 Folgen“ über Netflix „Fg. 1–26“).
+ * `episodes` kommt von TMDB; Anbieter zählen Doppelfolgen und Extras anders, oder TMDB hinkt nach. Die Bereiche der Cartoons zählen
+ * durchlaufend über alle Staffeln. Nur anheben, nie senken; ohne Zahl bleibt es ohne. Gibt die Zahl der angehobenen Titel zurück.
+ */
+export function hebeFolgenzahlAufGemessene(titel: Title[]): number {
+  let angehoben = 0
+  for (const t of titel) {
+    const gemessen = Math.max(0, ...t.streams.flatMap((s) => (s.dubRanges ?? []).filter((r) => r.dub).map((r) => r.to)))
+    if (!t.episodes || gemessen <= t.episodes) continue
+    t.episodes = gemessen
+    angehoben++
+  }
+  return angehoben
+}
+
+/**
  * Handwege aus `data/watch-links.yaml` für Cartoons (negative Kennung, 26.12.2026): „Beutolomäus und die Prinzessin“ steht beim ZDF,
  * JustWatch führt die Serie dort nicht. Nur Einträge mit Quelle; eine schon vorhandene oder tote Adresse kommt nicht dazu
  * (Tot-Quelle im Cartoon-Bau sind nur Handbelege „nicht verfügbar“, wie in `cartoon-jw-wege.ts`). Gibt die Zahl der neuen Wege zurück.

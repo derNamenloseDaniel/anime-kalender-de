@@ -18,6 +18,7 @@ import { usePanelReihe } from './detail/panel-reihe-namen.ts'
 import { usePanelAntwort } from './detail/panel-antwort.ts'
 import { usePanelJetzt } from './detail/panel-jetzt.ts'
 import { usePanelSynopse } from './detail/panel-synopse.ts'
+import { useMitFilmWegen } from './detail/film-wege.ts'
 import { useReiheZustand } from './detail/panel-reihe-zustand.ts'
 import { PanelKoerper } from './detail/panel-koerper.tsx'
 import { ReihenReiterKontext } from './detail/reihen-reiter.tsx'
@@ -33,12 +34,13 @@ export function DetailPanel({
   const verbindung = useNewsletterVerbindung()
   const today = todayIso()
   const jetzt = usePanelJetzt()
-  const { title, mitTermin } = usePanelTitel(data, titleId)
+  const s = usePanelSynopse(titleId)
+  const { title: ohneFilmWege, mitTermin } = usePanelTitel(data, titleId)
+  const title = useMitFilmWegen(ohneFilmWege, s.synopsis)
   useTitelwechsel(titleId, title, mitTermin)
   /* `useMemo` auch für den leeren Rückfall: ein neues Array je Durchlauf ließe jeden Hook mit `releases` neu rechnen. */
   const releases = useMemo(() => data.releasesByTitle.get(titleId) ?? [], [data, titleId])
   const discAusgaben = useDiscAusgaben(titleId)
-  const s = usePanelSynopse(titleId)
   useEscape(true, () => onClose())
   /* Das Panel liegt über der Seite: sie bleibt dahinter stehen (Daniel, 11.10.2026). */
   useSeiteGesperrt(true)

@@ -91,6 +91,12 @@ export const TEXTE_SPAET = {
   'detail.sharedUrlNote':
     'Führt zu {count} unserer Einträge. Der Anbieter teilt die Reihe womöglich anders in Staffeln.',
   'detail.dubNurEine': 'nur Fg. 1',
+  'detail.jwAbo': 'Abo bei {anbieter}',
+  'detail.jwFrei': 'Kostenlos bei {anbieter}',
+  'detail.jwKauf': 'Kauf bei {anbieter}',
+  'detail.jwLeihe': 'Leihe bei {anbieter}',
+  'detail.jwKaufLeihe': 'Kauf und Leihe bei {anbieter}',
+  'detail.jwAuch': 'Auch bei {anbieter}',
   'detail.kanalName': '{name}-Kanal',
   'detail.inPrime': 'In Prime enthalten',
   'detail.kanalEigenesAbo': 'Kanal {name}: eigenes Abo über Amazon.',

@@ -224,7 +224,7 @@ const offers = [
 ]
 const angebote = angeboteVon(offers)
 pruefe('Je Anbieter und Art eine Zeile, deutsch wenn eine Auflösung es meldet', angebote.length === 2 && angebote.find((a) => a.anbieter === 'Netflix')?.de === true)
-pruefe('Adresse nur bei Anbietern, die die Seite zeigt', angebote.find((a) => a.anbieter === 'Kleinstladen')?.url === undefined && angebote.find((a) => a.anbieter === 'Netflix')?.url === 'https://beleg.invalid/a')
+pruefe('Beide Anbieter tragen ihre Adresse, die erste je Zeile (Auswahl: `check-film-wege.ts`)', angebote.find((a) => a.anbieter === 'Kleinstladen')?.url === 'https://beleg.invalid/c' && angebote.find((a) => a.anbieter === 'Netflix')?.url === 'https://beleg.invalid/a')
 const karte = jeTmdbKennung([
   { objectType: 'SHOW', content: { externalIds: { tmdbId: '900007' } }, offers },
   { objectType: 'MOVIE', content: { externalIds: { tmdbId: '900008' } }, offers },

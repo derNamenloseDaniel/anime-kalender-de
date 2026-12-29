@@ -1,0 +1,6 @@
+[
+  {"name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-kopf-menue.ts"]},
+  {"name": "Punkt am Burger-Knopf wieder da", "aenderungen": [{"datei": "web/src/components/kalender/AboMenue.tsx", "suche": "        <BurgerZeichen groesse={18} />", "ersetze": "        <BurgerZeichen groesse={18} />{verbindung.verbunden && <span aria-hidden=\"true\" />}"}], "tests": ["npx tsx pipeline/check-kopf-menue.ts"]},
+  {"name": "Häkchen nicht grün", "aenderungen": [{"datei": "web/src/components/kalender/AboMenue.tsx", "suche": "<span className=\"text-ak-gut-text\"> ✓</span>", "ersetze": "<span> ✓</span>"}], "tests": ["npx tsx pipeline/check-kopf-menue.ts"]},
+  {"name": "Häkchen ohne Verbindung", "aenderungen": [{"datei": "web/src/components/kalender/AboMenue.tsx", "suche": "{verbindung.verbunden && <span className", "ersetze": "{<span className"}], "tests": ["npx tsx pipeline/check-kopf-menue.ts"]}
+]

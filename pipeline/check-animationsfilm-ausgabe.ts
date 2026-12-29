@@ -112,15 +112,11 @@ function pruefeWege(): void {
   const leer = animeFilmIndex([], {})
   const bau = (f: FilmRoh, belege: Parameters<typeof baueFilmTitel>[2] = [], heute = HEUTE) => baueFilmTitel({ a: f }, leer, belege, heute)
   const r = bau(film({ jw: ANGEBOTE }))
-  pruefe('Bezugswege aus JustWatch', r.titel[0]!.watchLinks?.map((w) => `${w.name} ${w.zugang} ${w.url}`), [
-    'YouTube kostenlos https://www.youtube.com/watch?v=abc',
-    'Apple TV kauf https://tv.apple.com/de/movie/x/umc.1',
-    'MagentaTV kauf https://web.magentatv.de/film/x',
-  ])
+  pruefe('Bezugswege aus JustWatch: am Titel nur Dienste mit eigener Plattform, Kauf und Leihe lädt das Panel (`film-wege.ts`)', r.titel[0]!.watchLinks?.map((w) => `${w.name} ${w.zugang} ${w.url}`), ['YouTube kostenlos https://www.youtube.com/watch?v=abc'])
   const abo = (anbieter: string, art: string, n: string) => ({ anbieter, art, url: `https://www.netflix.com/title/${n}` })
   const jwDrei = [abo('Netflix', 'BUY', '1'), abo('Netflix', 'FLATRATE', '2'), abo('Netflix Standard with Ads', 'FLATRATE', '3')]
   pruefe('Abo vor Kauf, bei zwei Abo-Angeboten desselben Anbieters gilt das erste', filmTitel(film({ jw: jwDrei }), HEUTE).streams[0]!.url, 'https://www.netflix.com/title/2')
-  pruefe('„laut JustWatch“: nur Angebote mit deutschem Ton', r.titel[0]!.dubHinweis, { quelle: 'justwatch', anbieter: ['Apple TV', 'YouTube'] })
+  pruefe('„laut JustWatch“: nur Angebote mit deutschem Ton', r.titel[0]!.dubHinweis, { quelle: 'justwatch', anbieter: ['Apple TV', 'YouTube'], arten: ['k', 'f'] })
   pruefe('Titel und Rohfilm bleiben gepaart', [r.filme.length, r.filme[0]!.tmdbId], [1, 900001])
   pruefe('deutsches Original: kein Hinweis neben dem Beleg', bau(film({ sprache: 'de', jw: ANGEBOTE })).titel[0]!.dubHinweis, undefined)
   const beleg = { anilistId: id(900001), platform: 'netflix' as const, checkedAt: HEUTE, url: 'https://www.netflix.com/title/9' }

@@ -26,7 +26,7 @@ Die Erweiterung sammelt, der Worker legt ab, der Bau ordnet zu. Eine unklare Sta
 
 **Prüfliste:** Ein vollständiger Abzug samt Ton deckt sein Ziel (`pruefung-gedeckt.ts`), auch bei offener Staffel. „Auf Deutsch“ wird der Titel erst durch die Zuordnung. `?gemeldet=` kennt den Abzug nicht.
 
-**Bau** (`pipeline/fetch-netflix-abzug.ts`): holt `?abzug=1&seit=…`, hält alle Abzüge ohne Beschreibung in `data/netflix-abzug.json`, rechnet jedes Mal alle neu. Ergebnis: Einträge `…/title/<Kennung>#abzug-<Titel>` in `data/prime-zugeordnet.json`, jedes Urteil mit Grund in `data/netflix-abzug-zuordnung.json` (liest `check-netflix-abzug-bestand.ts`).
+**Bau** (`pipeline/fetch-netflix-abzug.ts`): holt `?abzug=1&seit=…`, hält alle Abzüge ohne Beschreibung in `data/netflix-abzug.json` (noch nicht angelegt, der erste Lauf tut es), rechnet jedes Mal alle neu. Ergebnis: Einträge `…/title/<Kennung>#abzug-<Titel>` in `data/prime-zugeordnet.json`, jedes Urteil mit Grund in `data/netflix-abzug-zuordnung.json` (noch nicht angelegt; liest `check-netflix-abzug-bestand.ts`).
 
 **Zeichen** (`netflix-abzug-zuordnen.ts`), bei Widerspruch offen:
 1. Folgentitel: mindestens zwei eindeutige Treffer, 80 % in derselben Staffel.

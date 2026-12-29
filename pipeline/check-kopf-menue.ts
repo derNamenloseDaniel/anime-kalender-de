@@ -10,7 +10,8 @@ import { attrappeUhr, ignoriereCss, installiereMiniDom, klicke, type MiniKnoten 
 ignoriereCss()
 /* Beim Laden lesen newsletterSync und pwa schon Speicher und Navigator. */
 const g = globalThis as Record<string, unknown>
-g.localStorage = { getItem: () => null, setItem() {}, removeItem() {} }
+/* Der Browser gilt als mit dem Newsletter verbunden: Genau dann zeigte der Burger-Knopf früher einen grünen Punkt. */
+g.localStorage = { getItem: (k: string) => (k === 'newsletterSyncToken' ? 't' : null), setItem() {}, removeItem() {} }
 g.window = { navigator: { userAgent: '' }, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} }
 const { mitZustand, Schwebe } = await import('../web/src/components/kalender/Schwebe.tsx')
 const { AboInhalt, AboMenue } = await import('../web/src/components/kalender/AboMenue.tsx')
@@ -48,7 +49,13 @@ pruefe('Burger-Knopf: aria-haspopup=dialog, aria-expanded=false', burger?.getAtt
 pruefe('Burger-Knopf: 44 px (size-11)', (burger?.getAttribute('class') ?? '').split(' ').includes('size-11'), burger?.getAttribute('class'))
 pruefe('Burger-Knopf trägt kein Glocken-Zeichen mehr (drei Striche)', (burger?.finde((k: MiniKnoten) => k.tagName === 'PATH').map((p) => p.getAttribute('d')) ?? []).join() === 'M4 7h16M4 12h16M4 17h16')
 
+pruefe('Burger-Knopf: auch mit verbundenem Newsletter kein Punkt (sah nach verpasster Meldung aus)', burger?.finde((k: MiniKnoten) => k.tagName === 'SPAN').length === 0, burger?.finde((k: MiniKnoten) => k.tagName === 'SPAN').length)
+
+const haken = () => dom.wurzel.finde((k: MiniKnoten) => k.tagName === 'SPAN' && k.textContent.trim() === '✓').map((k) => k.getAttribute('class'))
+await act(async () => wurzel.render(h(AboInhalt, { onView: () => {}, favorites: new Set<number>(), einstellungen, verbindung: { verbunden: true, mail: 'a@b.de' }, installation: { canPrompt: false } as never })))
+pruefe('Menü: verbundener Newsletter trägt ein grünes Häkchen', haken().join() === 'text-ak-gut-text', haken())
 await act(async () => wurzel.render(h(AboInhalt, { onView: (v) => void ziele.push(v), favorites: new Set<number>(), einstellungen, verbindung: { verbunden: false, mail: '' } as never, installation: { canPrompt: false } as never })))
+pruefe('Menü: ohne Verbindung kein Häkchen', haken().length === 0, haken())
 const zeilen = dom.wurzel.finde((k: MiniKnoten) => k.tagName === 'BUTTON' && k.getAttribute('data-schliesst') !== null)
 for (const z of zeilen) await act(async () => klicke(dom.wurzel, z))
 pruefe('Menü: drei schließende Zeilen führen nach abo, newsletter, Einstellungen', zeilen.length === 3 && JSON.stringify(ziele) === '["abo","newsletter","EINSTELLUNGEN"]', { zeilen: zeilen.length, ziele })

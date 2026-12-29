@@ -5,7 +5,7 @@
  *
  * Aufruf: `npx tsx pipeline/check-netflix-abzug-zuordnen.ts` (Teil von `npm run check:logic`)
  */
-import { abzugMangel, gleicherAbzug, mischeAbzug, ohneBeiwerk, passendGemacht, type NetflixAbzug } from '../shared/netflix-abzug.ts'
+import { abzugMangel, abzugVollstaendig, gleicherAbzug, mischeAbzug, ohneBeiwerk, passendGemacht, type NetflixAbzug } from '../shared/netflix-abzug.ts'
 import { abzug, DEUTSCH, MIRACULOUS, MIRACULOUS_UNSERE, PETTERSSON, PETTERSSON_CARTOON, staffel, unsere } from './fixtures/netflix-abzug.ts'
 import { leseBeschriftung, ordneAbzugZu, ordneFolgen, type StaffelUrteil, type UnsereStaffel } from './lib/netflix-abzug-zuordnen.ts'
 import { baueStaffelsuche, type AbzugBestand } from './lib/netflix-abzug-bestand.ts'
@@ -37,6 +37,18 @@ console.log('Die Form des Abzugs')
   gleich('gekürzt wird erst über der Grenze', [passendGemacht(a, bytes) === a, passendGemacht(a, bytes - 1).gekuerzt], [true, true])
   const f = { ...a.staffeln[0]!.folgen[0]!, vorhanden: 'nein' as const }
   gleich('ohne Beiwerk: Kennung, Nummer, Titel, Sperre, Ton', ohneBeiwerk({ ...a, staffeln: [{ ...a.staffeln[0]!, folgen: [f] }] }).staffeln[0]!.folgen, [{ id: f.id, nr: 1, titel: f.titel, vorhanden: 'nein', sprachen: DEUTSCH, ton: 'gemessen' }])
+}
+
+console.log('Vollständig: erst dann verlässt der Titel die Prüfliste')
+{
+  const a = PETTERSSON()
+  const [eine, andere] = a.staffeln as [NetflixAbzug['staffeln'][number], NetflixAbzug['staffeln'][number]]
+  const mitErster = (mehr: Partial<(typeof eine)['folgen'][number]>) => ({ ...a, staffeln: [{ ...eine, folgen: [{ ...eine.folgen[0]!, ...mehr }, ...eine.folgen.slice(1)] }, andere] })
+  gleich('beide Staffeln mit Ton', abzugVollstaendig(a), true)
+  gleich('eine Staffel oder eine Folge fehlt', [abzugVollstaendig({ ...a, staffeln: [eine] }), abzugVollstaendig({ ...a, staffeln: [eine, { ...andere, folgen: andere.folgen.slice(1) }] })], [false, false])
+  gleich('eine Folge ohne Ton; gesperrt zählt sie nicht', [abzugVollstaendig(mitErster({ sprachen: null, ton: null })), abzugVollstaendig(mitErster({ sprachen: null, ton: null, vorhanden: 'nein' }))], [false, true])
+  gleich('das Menü ist nur zum Teil gelesen', abzugVollstaendig({ ...a, menueLaenge: 3 }), false)
+  gleich('ohne Menü genügt der Ton', abzugVollstaendig({ ...a, menue: [], menueLaenge: 0, staffeln: [eine] }), true)
 }
 
 console.log('Beschriftung lesen')

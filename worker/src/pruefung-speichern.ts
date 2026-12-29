@@ -29,6 +29,7 @@ import { exporteVerwerfen } from './export-speicher.ts'
 import { abzugOderNull } from './netflix-abzug.ts'
 import { loescheOffene } from './pruefung-ersetzen.ts'
 import { fuegePruefungEin } from './pruefung-einfuegen.ts'
+import { NICHT_VERDRAENGT } from './titelzeile-lesen.ts'
 import { rohfolgeFuerMeldung, rohfolgeFuerZeile } from './pruefung-rohfolge-spalte.ts'
 import { leiteAb } from './pruefung-ableiten.ts'
 import { primeOhneVersion, PRIME_OHNE_VERSION } from './prime-ohne-version.ts'
@@ -189,7 +190,7 @@ async function fuehreAuftragAus(env: Kontext['env'], antwort: Kontext['antwort']
     if (!plattform || !seit) return antwort({ error: 'plattform und seit noetig' }, 400)
     const { meta } = await env.DB.prepare(
       `UPDATE pruefung SET uebernommen = 0
-           WHERE uebernommen = 1 AND plattform = ? AND gemeldet_am >= ?`,
+           WHERE uebernommen = 1 AND plattform = ? AND gemeldet_am >= ? AND ${NICHT_VERDRAENGT}`,
     )
       .bind(plattform, seit)
       .run()

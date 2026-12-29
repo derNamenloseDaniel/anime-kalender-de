@@ -5,6 +5,7 @@ import { istAusgeblieben } from '@shared/logic.ts'
 import { KastenPillen, KastenWegeHinweis } from './antwort-kasten-teile.tsx'
 import { type AntwortKastenProps } from './antwort-kasten-props.ts'
 import { KastenKopfblock } from './antwort-kasten-kopfblock.tsx'
+import { JwWeitere } from './jw-ohne-adresse.tsx'
 import { kastenKlassen, kastenKopfVon, useKastenZustand } from './antwort-kasten-zustand.tsx'
 
 /**
@@ -76,6 +77,8 @@ export function AntwortKasten({
         kostenlosKopf={z.kostenlosKopf}
         T={z.T}
       />
+      {/* Im Kopf genannt, aber ohne Adresse: nach allen Wegen mit Link (N205). */}
+      <JwWeitere title={title} t={z.T} />
       {folgen}
     </section>
   )

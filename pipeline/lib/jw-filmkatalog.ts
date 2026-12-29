@@ -8,7 +8,7 @@
  * Tonspur. Zugeordnet wird nur über TMDB-Kennung **und** Art „Film“.
  */
 import { fetchJson, sleep } from './util.ts'
-import { plattformVon } from './cartoons.ts'
+import { adresseVon } from './jw-adresse.ts'
 
 const ENDPUNKT = 'https://apis.justwatch.com/graphql'
 const UA = 'Mozilla/5.0 (compatible; anime-kalender.de/1.0; +https://anime-kalender.de)'
@@ -19,7 +19,7 @@ const FRAGE = `query Filme($country: Country!, $language: Language!, $after: Str
     edges { node { objectType content(country: $country, language: $language) { externalIds { tmdbId } }
       offers(country: $country, platform: WEB) { monetizationType audioLanguages standardWebURL package { clearName } } } } } }`
 
-/** Ein Angebot je Anbieter und Art; `de` = JustWatch führt eine deutsche Tonspur. */
+/** Ein Angebot je Anbieter und Art; `de` = JustWatch führt eine deutsche Tonspur, `url` = Seite des Films dort (`jw-adresse.ts`). */
 export interface FilmAngebot {
   anbieter: string
   art: string
@@ -50,9 +50,9 @@ export function angeboteVon(offers: Knoten['offers']): FilmAngebot[] {
     const anbieter = o.package?.clearName
     if (!anbieter) continue
     const schluessel = `${anbieter}|${o.monetizationType}`
-    /* Die Adresse nur bei Anbietern, die die Seite als Weg zeigt; alle anderen zählen nur für die Tonspur. */
-    const url = plattformVon(anbieter) ? o.standardWebURL : undefined
-    const a = karte.get(schluessel) ?? { anbieter, art: o.monetizationType, ...(url ? { url } : {}) }
+    const a = karte.get(schluessel) ?? { anbieter, art: o.monetizationType }
+    const url = a.url ?? adresseVon(o, anbieter)
+    if (url) a.url = url
     if (o.audioLanguages?.includes('de')) a.de = true
     karte.set(schluessel, a)
   }

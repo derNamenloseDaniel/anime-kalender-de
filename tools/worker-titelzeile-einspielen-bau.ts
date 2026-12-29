@@ -281,21 +281,38 @@ function inTeile(f: Eintrag[], grund: number, laenge: (e: Eintrag) => number): E
 }
 
 /**
+ * Hakt die offenen Altzeilen einer Adresse ab, sobald ihre Titelzeile steht (28.12.2026): Kein Leser holt sie mehr
+ * (`NICHT_VERDRAENGT`), offen kosteten 11.240 davon rund 325.000 gelesene Zeilen am Tag. Nur bis zur höchsten exportierten
+ * `id`: Ein Nachzügler bleibt offen, sonst übernähme der nächste Lauf ihn als erledigt. `null`: nichts offen.
+ */
+export function abhakenAnweisung(plattform: string, url: string, altzeilen: Pick<PruefZeile, 'id' | 'url' | 'uebernommen'>[]): string | null {
+  const eigene = altzeilen.filter((z) => z.url === url)
+  if (!eigene.some((z) => !z.uebernommen)) return null
+  const bis = eigene.reduce((m, z) => Math.max(m, z.id), 0)
+  return `UPDATE pruefung SET uebernommen = 1 WHERE url = ${text(url)} AND plattform = ${text(plattform)} AND +uebernommen = 0 AND id <= ${bis} AND EXISTS (SELECT 1 FROM titel_zeile WHERE url = ${text(url)} AND plattform = ${text(plattform)});`
+}
+
+/**
  * Alle Anweisungen eines Laufs: jede Adresse ohne Titelzeile neu, jede mit Titelzeile nur, wo die Altzeilen Jüngeres tragen
  * (Nachzügler); nach Adresse sortiert, damit `nr` in derselben Reihenfolge vergeben wird wie früher im Einspiel-SQL.
  * Leer = nichts mehr zu tun.
  */
 export function einspielAnweisungen(plattform: string, pruefung: PruefZeile[], prime: RohZeile[], titelzeilen: Vorhanden[]): string[] {
   const da = new Map(titelzeilen.map((t) => [t.url, t]))
+  const altzeilen = new Map<string, PruefZeile[]>()
+  for (const z of pruefung) {
+    const liste = altzeilen.get(z.url)
+    if (liste) liste.push(z)
+    else altzeilen.set(z.url, [z])
+  }
   const ergebnis: string[] = []
   for (const [url, gebaut] of baueTitelzeilen(pruefung, prime)) {
     const vorhanden = da.get(url)
-    if (!vorhanden) {
-      ergebnis.push(...anweisungen(plattform, url, gebaut.daten))
-      continue
-    }
-    const neu = fuehreZusammen(vorhanden, gebaut)
-    if (neu) ergebnis.push(...anweisungen(plattform, url, neu, vorhanden))
+    const neu = vorhanden ? fuehreZusammen(vorhanden, gebaut) : gebaut.daten
+    if (!neu) continue
+    ergebnis.push(...anweisungen(plattform, url, neu, vorhanden))
+    const abhaken = abhakenAnweisung(plattform, url, altzeilen.get(url) ?? [])
+    if (abhaken) ergebnis.push(abhaken)
   }
   return ergebnis
 }

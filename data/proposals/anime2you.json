@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-29T12:02:11.586Z",
+  "scrapedAt": "2026-12-29T15:02:11.339Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 5,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
+    "schon in einem Rubrik-Feed gelesen": 6,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -46,6 +46,28 @@
         {
           "month": "2027-03",
           "context": "in den Handel bringt. Wir fassen alle Einzelheiten zusammen. Release im März 2027 Das dritte Volume der neuen Version der »Dragon Ball Z«-F"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "aniverse entfernt sechs Anime-Titel aus seinem Programm",
+      "articleUrl": "https://www.anime2you.de/news/1090057/aniverse-entfernt-reincarnated-as-a-sword-und-mehr/",
+      "publishedAt": "2026-12-29",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-12",
+          "context": "nge Die 24-teilige Actionserie »Ragna Crimson« steht nur noch bis zum 12. Januar 2027 zur Verfügung. Am 28. Januar 2027 verschwinden unter a"
+        },
+        {
+          "iso": "2027-01-28",
+          "context": "gna Crimson« steht nur noch bis zum 12. Januar 2027 zur Verfügung. Am 28. Januar 2027 verschwinden unter anderem die jeweils ersten Staffeln"
         }
       ],
       "dub": "unklar",

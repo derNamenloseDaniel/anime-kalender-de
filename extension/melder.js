@@ -2769,7 +2769,6 @@ async function selbstSammeln(reihe) {
   selbstSammelStand = null
   return true
 }
-/** Der Speicherplatz je Reihe — eine Reihe, eine Liste gemeldeter Kennungen. */
 /**
  * **Folgennummern als Bereiche — „1-10, 12" statt zwölf Kästchen.**
  *
@@ -3866,15 +3865,6 @@ async function randMelden(folgen, befund, bisNummer, gemessenNr = [befund.folge?
 async function durchlaufMelden(folge, echte, deutsch) {
   const { token } = (await globalThis.akKontext.lesen('token', 'sync')) ?? {}
   if (!token || !akNetflixSeitentreu(DURCHLAUF, titelDerAdresse(), [folge]) || meldeZiel(gemeinteReihe(), folge).unklar) return false
-  /*
-    **Die Staffel der Folge schlaegt die des Players — und sie gilt fuer beides.**
-
-    Bis 4.9.0 ging die Meldung mit dieser Staffel raus, der lokale Vermerk aber
-    mit `null`. `merkeErledigt` leitet die Staffel dann aus "genau eine offene"
-    ab und steigt bei jedem Titel mit mehreren offenen Staffeln aus. Bei Death
-    Note (drei Staffeln) blieb Folge 31 deshalb schwarz, obwohl die Meldung
-    angekommen war.
-  */
   /*
     **Nicht mehr „die Staffel der Folge schlägt die des Players".** Die Staffel
     der Folge war die Ladereihenfolge; Haikyu!! Staffel 3 ging deshalb als S2

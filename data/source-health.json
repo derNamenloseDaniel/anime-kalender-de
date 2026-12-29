@@ -5,8 +5,8 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2026-12-29T03:01:43.663Z",
-    "lastRun": "2026-12-29T06:02:36.002Z",
+    "lastOk": "2026-12-29T10:02:09.449Z",
+    "lastRun": "2026-12-29T11:02:16.386Z",
     "lastCount": 0,
     "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
   },
@@ -83,8 +83,8 @@
     "lastCount": 1069
   },
   "rohfolgen": {
-    "lastOk": "2026-12-28T13:39:20.446Z",
-    "lastRun": "2026-12-28T17:06:21.547Z",
+    "lastOk": "2026-12-29T06:43:41.227Z",
+    "lastRun": "2026-12-29T11:42:26.231Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -113,13 +113,14 @@
     "lastCount": 11
   },
   "vorfaelle": {
-    "lastOk": "2026-12-28T17:06:14.401Z",
-    "lastRun": "2026-12-28T17:06:14.401Z",
-    "lastCount": 1
+    "lastOk": "2026-12-29T11:42:20.462Z",
+    "lastRun": "2026-12-29T11:42:20.462Z",
+    "lastCount": 0,
+    "leerSeit": "2026-12-29T11:42:20.462Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-29T06:02:24.991Z",
-    "lastRun": "2026-12-29T06:02:24.991Z",
+    "lastOk": "2026-12-29T11:02:05.506Z",
+    "lastRun": "2026-12-29T11:02:05.506Z",
     "lastCount": 269
   },
   "cartoons": {
@@ -138,8 +139,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2026-12-29T06:02:39.776Z",
-    "lastRun": "2026-12-29T06:02:39.776Z",
+    "lastOk": "2026-12-29T11:02:19.766Z",
+    "lastRun": "2026-12-29T11:02:19.766Z",
     "lastCount": 312
   },
   "tv-de": {
@@ -175,18 +176,18 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2026-12-29T06:02:23.147Z",
+    "lastRun": "2026-12-29T11:02:03.573Z",
     "lastCount": 0,
-    "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
+    "lastError": "Kein Wochenprogramm-Artikel in der Kategorie gefunden"
   },
   "adn-news": {
-    "lastOk": "2026-12-29T04:09:41.190Z",
-    "lastRun": "2026-12-29T04:09:41.190Z",
-    "lastCount": 55
+    "lastOk": "2026-12-29T08:01:02.083Z",
+    "lastRun": "2026-12-29T08:01:02.083Z",
+    "lastCount": 56
   },
   "messbelege": {
-    "lastOk": "2026-12-29T06:02:38.452Z",
-    "lastRun": "2026-12-29T06:02:38.452Z",
+    "lastOk": "2026-12-29T11:02:18.827Z",
+    "lastRun": "2026-12-29T11:02:18.827Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -256,8 +257,8 @@
     "lastCount": 28
   },
   "tv-guide": {
-    "lastOk": "2026-12-29T04:01:47.063Z",
-    "lastRun": "2026-12-29T06:02:39.766Z",
+    "lastOk": "2026-12-29T10:02:14.086Z",
+    "lastRun": "2026-12-29T11:02:19.757Z",
     "lastCount": 0,
     "lastError": "Guide-Liste: HTTP 403"
   }

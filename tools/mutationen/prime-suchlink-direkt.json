@@ -1519,13 +1519,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:149 Parameter am Aufrufort entfernt stoesstBauAn (1. von 1)",
+    "name": "worker/src/pruefung-speichern.ts:159 Parameter am Aufrufort entfernt stoesstBauAn (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stoesstBauAn(daten)",
         "ersetze": "stoesstBauAn()",
-        "zeile": 149
+        "zeile": 159
       }
     ],
     "tests": [
@@ -1533,13 +1533,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:149 Aufruf entfernt",
+    "name": "worker/src/pruefung-speichern.ts:159 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "ctx?.waitUntil(stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e)))",
         "ersetze": "void 0",
-        "zeile": 149
+        "zeile": 159
       }
     ],
     "tests": [
@@ -1547,13 +1547,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:149 Parameter am Aufrufort entfernt ctx?.waitUntil (1. von 1)",
+    "name": "worker/src/pruefung-speichern.ts:159 Parameter am Aufrufort entfernt ctx?.waitUntil (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "ctx?.waitUntil(stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e)))",
         "ersetze": "ctx?.waitUntil()",
-        "zeile": 149
+        "zeile": 159
       }
     ],
     "tests": [
@@ -1561,13 +1561,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:149 Parameter am Aufrufort entfernt stosseBauAn(env).catch (1. von 1)",
+    "name": "worker/src/pruefung-speichern.ts:159 Parameter am Aufrufort entfernt stosseBauAn(env).catch (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e))",
         "ersetze": "stosseBauAn(env).catch()",
-        "zeile": 149
+        "zeile": 159
       }
     ],
     "tests": [
@@ -1575,13 +1575,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:149 Parameter am Aufrufort entfernt stosseBauAn (1. von 1)",
+    "name": "worker/src/pruefung-speichern.ts:159 Parameter am Aufrufort entfernt stosseBauAn (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stosseBauAn(env)",
         "ersetze": "stosseBauAn()",
-        "zeile": 149
+        "zeile": 159
       }
     ],
     "tests": [
@@ -1589,13 +1589,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:149 Argumente getauscht fehlerLog",
+    "name": "worker/src/pruefung-speichern.ts:159 Argumente getauscht fehlerLog",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog(e, '[bau-anstoss]')",
-        "zeile": 149
+        "zeile": 159
       }
     ],
     "tests": [
@@ -1603,13 +1603,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:149 Parameter am Aufrufort entfernt fehlerLog (1. von 2)",
+    "name": "worker/src/pruefung-speichern.ts:159 Parameter am Aufrufort entfernt fehlerLog (1. von 2)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog(e)",
-        "zeile": 149
+        "zeile": 159
       }
     ],
     "tests": [
@@ -1617,13 +1617,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:149 Parameter am Aufrufort entfernt fehlerLog (2. von 2)",
+    "name": "worker/src/pruefung-speichern.ts:159 Parameter am Aufrufort entfernt fehlerLog (2. von 2)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog('[bau-anstoss]')",
-        "zeile": 149
+        "zeile": 159
       }
     ],
     "tests": [
@@ -1631,13 +1631,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 Parameter am Aufrufort entfernt stapel.some (1. von 1)",
+    "name": "worker/src/pruefung-speichern.ts:311 Parameter am Aufrufort entfernt stapel.some (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stapel.some((m, i) => stoesstBauAn(m) && ergebnisse[i]?.ok)",
         "ersetze": "stapel.some()",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [
@@ -1645,13 +1645,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 && → ||",
+    "name": "worker/src/pruefung-speichern.ts:311 && → ||",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stoesstBauAn(m) && ergebnisse[i]?.ok",
         "ersetze": "stoesstBauAn(m) || ergebnisse[i]?.ok",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [
@@ -1659,13 +1659,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 Parameter am Aufrufort entfernt stoesstBauAn (1. von 1)",
+    "name": "worker/src/pruefung-speichern.ts:311 Parameter am Aufrufort entfernt stoesstBauAn (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stoesstBauAn(m)",
         "ersetze": "stoesstBauAn()",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [
@@ -1673,13 +1673,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 Aufruf entfernt",
+    "name": "worker/src/pruefung-speichern.ts:311 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "ctx?.waitUntil(stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e)))",
         "ersetze": "void 0",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [
@@ -1687,13 +1687,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 Parameter am Aufrufort entfernt ctx?.waitUntil (1. von 1)",
+    "name": "worker/src/pruefung-speichern.ts:311 Parameter am Aufrufort entfernt ctx?.waitUntil (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "ctx?.waitUntil(stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e)))",
         "ersetze": "ctx?.waitUntil()",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [
@@ -1701,13 +1701,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 Parameter am Aufrufort entfernt stosseBauAn(env).catch (1. von 1)",
+    "name": "worker/src/pruefung-speichern.ts:311 Parameter am Aufrufort entfernt stosseBauAn(env).catch (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stosseBauAn(env).catch((e) => fehlerLog('[bau-anstoss]', e))",
         "ersetze": "stosseBauAn(env).catch()",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [
@@ -1715,13 +1715,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 Parameter am Aufrufort entfernt stosseBauAn (1. von 1)",
+    "name": "worker/src/pruefung-speichern.ts:311 Parameter am Aufrufort entfernt stosseBauAn (1. von 1)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "stosseBauAn(env)",
         "ersetze": "stosseBauAn()",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [
@@ -1729,13 +1729,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 Argumente getauscht fehlerLog",
+    "name": "worker/src/pruefung-speichern.ts:311 Argumente getauscht fehlerLog",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog(e, '[bau-anstoss]')",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [
@@ -1743,13 +1743,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 Parameter am Aufrufort entfernt fehlerLog (1. von 2)",
+    "name": "worker/src/pruefung-speichern.ts:311 Parameter am Aufrufort entfernt fehlerLog (1. von 2)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog(e)",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [
@@ -1757,13 +1757,13 @@
     ]
   },
   {
-    "name": "worker/src/pruefung-speichern.ts:302 Parameter am Aufrufort entfernt fehlerLog (2. von 2)",
+    "name": "worker/src/pruefung-speichern.ts:311 Parameter am Aufrufort entfernt fehlerLog (2. von 2)",
     "aenderungen": [
       {
         "datei": "worker/src/pruefung-speichern.ts",
         "suche": "fehlerLog('[bau-anstoss]', e)",
         "ersetze": "fehlerLog('[bau-anstoss]')",
-        "zeile": 302
+        "zeile": 311
       }
     ],
     "tests": [

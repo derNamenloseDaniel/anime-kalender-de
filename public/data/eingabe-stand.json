@@ -1,6 +1,6 @@
 {
   "stand": {
-    "cache/anilist-katalog": "2026-12-28T05:11:33.330Z",
+    "cache/anilist-katalog": "2026-12-29T04:05:01.719Z",
     "adn-catalog": "2026-12-28T05:44:24.126Z",
     "adn-news": "2026-12-28T02:01:19.970Z",
     "adn": "2026-12-28T05:30:16.936Z",
@@ -20,16 +20,5 @@
     "tv-programm": "2026-12-28T16:05:42.802Z",
     "wikipedia-folgen": "2026-12-28T04:14:30.845Z"
   },
-  "zurueck": [
-    {
-      "eingabe": "crunchyroll-neu",
-      "alt": "2026-12-28T17:01:46.251Z",
-      "neu": "2026-12-28T16:05:13.588Z"
-    },
-    {
-      "eingabe": "tv-programm",
-      "alt": "2026-12-28T17:02:12.873Z",
-      "neu": "2026-12-28T16:05:42.802Z"
-    }
-  ]
+  "zurueck": []
 }

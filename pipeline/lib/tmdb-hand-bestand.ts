@@ -4,7 +4,7 @@
  */
 import yaml from 'js-yaml'
 import type { DataMeta, Title } from '../../shared/types.ts'
-import { mitZurueckgestellten } from './quarantaene.ts'
+import { mitZurueckgestellten, zurueckgestellt as zurueckgestelltIds } from './quarantaene.ts'
 import { uebernimmVonHand, type HandCacheEintrag } from './tmdb-von-hand.ts'
 import { geteilteFilmeWarnzeile, geteilteFilmGruppen, reihenfremdImBestand } from './tmdb-eindeutig.ts'
 
@@ -37,7 +37,11 @@ export function pruefeTmdbHandBestand(lies: (datei: string) => string, pruefeEin
     ...(JSON.parse(lies('public/data/ohne-synchro.json')) as Title[]),
   ]
   const bestand = new Map(imBestand.map((t) => [t.id, t]))
+  const meta = JSON.parse(lies('public/data/meta.json')) as Partial<DataMeta>
+  const zurueckgestellt = zurueckgestelltIds(meta).ids
+  // Ein zurückgestellter Titel fehlt im Bestand, sein Reihenkopf ist unbekannt: er gälte sonst als eigene Reihe (Miraculous 10016892, 29.12.2026).
   const fremdGeteilt = [...jeTmdb.values()]
+    .map((ids) => ids.filter((id) => !zurueckgestellt.has(id)))
     .filter((ids) => ids.length > 1)
     .filter((ids) => new Set(ids.map((id) => bestand.get(id)?.franchiseId ?? `solo-${id}`)).size > 1)
   pruefe('eine geteilte TMDB-Kennung bleibt in ihrer Reihe', fremdGeteilt.length === 0, fremdGeteilt)
@@ -51,7 +55,7 @@ export function pruefeTmdbHandBestand(lies: (datei: string) => string, pruefeEin
   const filmWarnung = geteilteFilmeWarnzeile(geteilteFilmGruppen(tmdbCache, (id) => bestand.has(Number(id))))
   if (filmWarnung) ausgabe(filmWarnung)
   // Zurückgestellt ist nicht verloren: Sonst macht ein einziger zurückgestellter Titel mit Handzeile den ganzen Bau rot (21258, 24.12.2026).
-  const bekannt = mitZurueckgestellten(new Set(bestand.keys()), JSON.parse(lies('public/data/meta.json')) as Partial<DataMeta>)
+  const bekannt = mitZurueckgestellten(new Set(bestand.keys()), meta)
   const ohneTitel = eintraege.filter((e) => !bekannt.has(e.anilistId)).map((e) => e.anilistId)
   pruefe('jede AniList-Kennung steht im Bestand', ohneTitel.length === 0, ohneTitel)
   // Ein Titel ohne eigenen TMDB-Eintrag trägt kein Plakat (Kitaro 10019697: es war das des Originals); die Handzeile räumt es ab, die Plakatläufe sparen ihn aus.

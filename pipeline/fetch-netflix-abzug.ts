@@ -3,7 +3,7 @@
  *
  * Holt die Abzüge, die seit dem letzten Lauf ankamen (`?abzug=1`), hält sie ohne Beschreibung in `data/netflix-abzug.json` und ordnet
  * **alle** gespeicherten neu zu: Wird der Zuordner oder unser Bestand besser, braucht es keinen neuen Durchgang. Sicheres kommt nach
- * `data/prime-zugeordnet.json`, jedes Urteil samt Grund nach `data/netflix-abzug-zuordnung.json` (gelesen von `check-netflix-abzug-liste.ts`).
+ * `data/prime-zugeordnet.json`, jedes Urteil samt Grund nach `data/netflix-abzug-zuordnung.json` (gelesen von `check-netflix-abzug-bestand.ts`).
  * Die einzelnen Meldungen gehen unverändert über `fetch-rohfolgen.ts` und `fetch-pruefungen.ts`.
  *
  * Aufruf: `npm run data:netflix-abzug`

@@ -34,7 +34,10 @@ globalThis.akDurchgangSchutz = (gezaehlt, grenze, schluessel, hoechstensMs) => {
 globalThis.akRandAusfall = (durchlauf, angekommen) => {
   const verworfen = Boolean(durchlauf.verworfenFremd?.offen)
   if (durchlauf.verworfenFremd) durchlauf.verworfenFremd.offen = false
-  if (angekommen || !durchlauf.selbst) return
+  /* Ein abgelehnter Abzug betrifft nur diesen Titel: Er bleibt mit Grund offen, der Durchgang geht weiter. */
+  const nurAbzug = Boolean(durchlauf.abzug?.abgelehnt)
+  if (nurAbzug) durchlauf.abzug.abgelehnt = false
+  if (angekommen || nurAbzug || !durchlauf.selbst) return
   durchlauf.abbruch = true
   durchlauf.abbruchGrund = verworfen ? 'Seite gewechselt, Meldung verworfen' : 'Worker bestätigt keine Meldung'
 }

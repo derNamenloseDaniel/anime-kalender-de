@@ -103,7 +103,7 @@ function lageOhneLauf(reihe, w) {
 
 /**
  * Bilanz nach der letzten Staffel: Stand holen, Versuch zählen, Spur schreiben. `endgueltig`: ein zweiter Anlauf fände nichts anderes
- * (Staffel nicht erkannt oder von Netflix nicht geführt); `grund`: warum der Titel offen bleibt, soweit bekannt.
+ * (Staffel nicht erkannt, nur als Abzug gemeldet oder von Netflix nicht geführt); `grund`: warum der Titel offen bleibt, soweit bekannt.
  */
 globalThis.akNetflixTitelBilanz = async (reihe, w) => {
   const { DURCHLAUF } = w
@@ -114,7 +114,7 @@ globalThis.akNetflixTitelBilanz = async (reihe, w) => {
   w.selbstVersuche.set(String(reihe), versuche)
   const eintrag = w.offeneTitel[String(reihe)]
   const fehlt = nochOffen && nurAusserhalb(eintrag).length > 0 && akNetflixStaffelFehlt(eintrag, akNetflixGeleseneStaffeln(await w.netflixStaffelnImMenue(), w.folgenJeStaffel(DURCHLAUF.alleFolgen ?? [])))
-  const endgueltig = fehlt ? AK_NETFLIX_STAFFEL_FEHLT : nochOffen ? akNetflixStaffelUnklar(DURCHLAUF, reihe) : null
+  const endgueltig = fehlt ? AK_NETFLIX_STAFFEL_FEHLT : nochOffen ? (akNetflixStaffelUnklar(DURCHLAUF, reihe) ?? akNetflixNurGesammelt(DURCHLAUF, reihe)) : null
   const grund = nochOffen ? (endgueltig ?? grundOhneMeldung(reihe, akNetflixAusgangMerken(reihe, {}), w)) : null
   const ausgang = akNetflixAusgangMerken(reihe, { gesendet: w.gesendet.has(String(reihe)), grund: grund ?? (nochOffen ? 'noch offen' : 'laut Worker erledigt') })
   if (nochOffen && !ausgang.laeufe) akNetflixAusgangMerken(reihe, { ohneLauf: lageOhneLauf(reihe, w) })

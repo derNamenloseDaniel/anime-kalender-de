@@ -293,8 +293,9 @@ async function staffelLernen(folge, w) {
 }
 
 /**
- * **Vor dem ersten Öffnen: Ist die Staffel der Folgen sicher?** Sonst wird sie über das Menü bestimmt; gelingt das nicht, startet
- * der Lauf nicht (`false`), und `akNetflixStaffelUnklar` nennt den Grund. `w`: `{ durchlauf, reihe, kontext() (für
+ * **Vor dem ersten Öffnen: Ist die Staffel der Folgen sicher?** Sonst wird sie über das Menü bestimmt. Gelingt das nicht, startet der
+ * Lauf trotzdem (29.12.2026) und meldet statt einzelner Folgen den Abzug (`akNetflixAbzugStatt`); kommt der nicht an, nennt
+ * `akNetflixStaffelUnklar` den Grund. `false`: abgebrochen, oder Netflix nennt keine Staffelkennung (kein Abzug möglich). `w`: `{ durchlauf, reihe, kontext() (für
  * `akNetflixMeldeZiel`), anzeige(), text(), waehlen(text | Prüffunktion), warte(ms), zeigen(), spur(was, dazu) }`.
  */
 globalThis.akNetflixStaffelKlaeren = async (folgen, w) => {
@@ -319,6 +320,7 @@ globalThis.akNetflixStaffelKlaeren = async (folgen, w) => {
     for (const f of jeGruppe.values()) D.staffelUnklar.gruppen[unklar(f) ? 'add' : 'delete'](kennungDerGruppe(f))
     if (!rest) return true
     w.spur('Staffel nicht erkannt', { reihe: w.reihe, seasonId: kennungDerGruppe(rest), menue: w.kontext().menue.map((e) => e.text) })
+    if ([...jeGruppe].every(([kennung, f]) => kennung || !unklar(f))) return true
   }
   /* Kein Lauf: Die Zähler des vorigen dürfen nicht noch einmal zählen. */
   Object.assign(D, { fertig: 0, gesamt: 0, randprobe: null })

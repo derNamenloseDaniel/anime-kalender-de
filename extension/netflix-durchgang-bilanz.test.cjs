@@ -211,9 +211,10 @@ const folgen = (laengen) => laengen.flatMap((n, s) => Array.from({ length: n }, 
 const ALLE = 'Alle Folgen anzeigen'
 
 /** Ein Durchgang mit genau diesem Titel auf seiner Seite, bis er endet. `gemeldet`: Folgen, die der Briefkasten schon führt; `lehntAb`: der Worker bestätigt nichts; `netzWeg`: er ist nicht erreichbar. */
-async function durchgang({ staffeln, laengen = [26], menue = null, ton = ['de', 'en'], gemeldet = false, lehntAb = false, netzWeg = false }) {
+async function durchgang({ staffeln, laengen = [26], menue = null, ton = ['de', 'en'], gemeldet = false, lehntAb = false, netzWeg = false, abzug = 'neu' }) {
   const alle = folgen(laengen)
   const w = await zweiWelten({ reihe: REIHE, titel: { titel: 'Lukas', laut: 'anbieter', staffeln }, ton: ton ? Object.fromEntries(alle.map((f) => [f.videoId, ton])) : {}, menue })
+  w.worker.art = abzug
   const url = `https://www.netflix.com/title/${REIHE}`
   const WARTET = '81000009' // liegt schon im Briefkasten, wird nicht geöffnet
   const vorfaelle = []
@@ -285,9 +286,11 @@ async function ganzeLaeufe() {
 
   /* Ein möglicher Weg von Miraculous (nicht belegt): mehrere Netflix-Staffeln, wir führen eine, keine Nummer zu erkennen. */
   const eintraege = ['Die Anfänge (26 Folgen)', 'Die Rückkehr (26 Folgen)', ALLE]
-  const e = await durchgang({ staffeln: frisch, laengen: [26, 26], menue: { kopf: ALLE, eintraege } })
-  pruefe('Staffel nicht erkannt: nichts gesendet, nicht gemessen, mit Grund offen', e.w.posts.length === 0 && e.ende?.zaehlung.gemessen === 0 && e.ende.zaehlung.gruende['Staffel nicht erkannt'] === 1 && e.ende.uebersprungen.join() === REIHE, [e.ende, e.w.posts.length])
-  pruefe('… der Bericht nennt Läufe ohne Start', e.bericht.ausgaenge?.[REIHE]?.nichtGestartet >= 1 && e.bericht.ausgaenge[REIHE].grund === 'Staffel nicht erkannt, nicht gemeldet', e.bericht.ausgaenge)
+  const e = await durchgang({ staffeln: frisch, laengen: [26, 26], menue: { kopf: ALLE, eintraege }, abzug: 'alt' })
+  pruefe('Staffel nicht erkannt, Abzug abgelehnt: nichts gesendet, nicht gemessen, mit Grund offen', e.w.posts.length === 0 && e.ende?.zaehlung.gemessen === 0 && e.ende.zaehlung.gruende['Staffel nicht erkannt'] === 1 && e.ende.uebersprungen.join() === REIHE, [e.ende, e.w.posts.length])
+  pruefe('… der Bericht nennt den Grund', e.bericht.ausgaenge?.[REIHE]?.gesendet === false && e.bericht.ausgaenge[REIHE].grund === 'Staffel nicht erkannt, nicht gemeldet', e.bericht.ausgaenge)
+  const angenommen = await durchgang({ staffeln: frisch, laengen: [26, 26], menue: { kopf: ALLE, eintraege } })
+  pruefe('Staffel nicht erkannt, Abzug angenommen: gemessen, keine Einzelmeldung, kein Grund offen', angenommen.w.posts.length === 0 && angenommen.w.abzuege.length > 0 && angenommen.ende?.zaehlung.gemessen === 1 && !angenommen.ende.zaehlung.gruende['Staffel nicht erkannt'] && !angenommen.ende.rot, [angenommen.ende, angenommen.w.posts.length])
 
   const f = await durchgang({ staffeln: frisch, gemeldet: true })
   pruefe('alle Folgen schon gemeldet, die Prüfliste führt den Titel noch: „schon gemessen“, nicht gemessen', f.geoeffnet.length === 0 && f.ende?.zaehlung.gemessen === 0 && f.ende.zaehlung.gruende['schon gemessen'] === 1 && !f.ende.rot, f.ende)

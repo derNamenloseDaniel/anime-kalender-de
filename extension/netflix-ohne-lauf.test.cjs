@@ -21,7 +21,7 @@ async function bilanz({ laeufe, fertig = false, menueWirft = false }) {
     sessionStorage: { getItem: (s) => speicher.get(s) ?? null, setItem: (s, w) => speicher.set(s, String(w)), removeItem: (s) => speicher.delete(s) },
   })
   k.globalThis = k
-  for (const d of ['netflix-durchgang-steuerung.js', 'netflix-selbststart.js']) vm.runInContext(lies(d), k, { filename: d })
+  for (const d of ['netflix-durchgang-steuerung.js', 'netflix-abzug.js', 'netflix-selbststart.js']) vm.runInContext(lies(d), k, { filename: d })
   k.akNetflixStaffelUnklar = () => null
   k.AK_NETFLIX_STAFFEL_FEHLT = 'x'
   if (laeufe) k.akNetflixAusgangMerken(REIHE, { laeufe })

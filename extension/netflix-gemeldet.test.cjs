@@ -182,6 +182,7 @@ async function seite({ bekannt = null, pruefstandAm = '2026-10-10T16:32:13.472Z'
     if (opt?.method === 'POST' && !postOk) return { ok: false, json: async () => ({}) }
     if (opt?.method === 'POST') {
       const b = JSON.parse(opt.body)
+      if (b.abzug) return { ok: true, status: 200, json: async () => ({ ok: true, abzug: b.abzug.reihe }) }
       const arr = b.stapel ?? [b]
       for (const d of arr) briefkasten.push({ nummer: d.folge_nr, folge: String(d.folge), staffel: 1, am: new Date().toISOString() })
       return { ok: true, json: async () => ({ ergebnisse: arr.map(() => ({ ok: true })) }) }
@@ -219,7 +220,7 @@ function ladeSeite(pfad, liste, suchteil, speicher) {
   umgebung.akProfilwahlSeite = () => false
   /* Leere Prüfliste statt der echten `offene-netflix.js`: Die Fälle gelten für einen Titel ohne Eintrag, und die echte Liste wechselt täglich. */
   umgebung.AK_OFFENE_TITEL = {}
-  ladeSkripte(kontext, skripteBis('melder.js', { nur: ['kontext.js', 'box.js', 'titel-bindung.js', 'pruefstand-zeit.js', 'disney-netz.js', 'netflix-gemeldet.js', 'netflix-durchgang-schutz.js', 'netflix-titelfenster.js', 'netflix-uebernahme.js', 'netflix-randvoll.js', 'netflix-grenzsuche.js', 'netflix-seitentreue.js', 'netflix-erledigt-ziel.js', 'netflix-nachricht.js', 'netflix-selbststart.js', 'netflix-stand-laden.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js', 'netflix-staffel.js', 'netflix-staffel-sicher.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js', 'netflix-staffelwahl.js', 'netflix-staffelzaehlung.js', 'netflix-dialog.js', 'netflix-leiste-zeigen.js', 'melder.js'] }))
+  ladeSkripte(kontext, skripteBis('melder.js', { nur: ['kontext.js', 'box.js', 'titel-bindung.js', 'pruefstand-zeit.js', 'disney-netz.js', 'netflix-gemeldet.js', 'netflix-durchgang-schutz.js', 'netflix-titelfenster.js', 'netflix-uebernahme.js', 'netflix-randvoll.js', 'netflix-grenzsuche.js', 'netflix-seitentreue.js', 'netflix-erledigt-ziel.js', 'netflix-nachricht.js', 'netflix-selbststart.js', 'netflix-stand-laden.js', 'netflix-rand-meldung.js', 'netflix-durchlauf-meldung.js', 'netflix-staffel.js', 'netflix-staffel-sicher.js', 'netflix-abzug.js', 'netflix-erinnern.js', 'netflix-durchgang-steuerung.js', 'netflix-zurueckgestellt.js', 'netflix-staffelwahl.js', 'netflix-staffelzaehlung.js', 'netflix-dialog.js', 'netflix-leiste-zeigen.js', 'melder.js'] }))
   return { umgebung, body, takte }
 }
 
@@ -382,7 +383,7 @@ function gemischtStellen(s, ohneNr = []) {
   const echt = s.env.fetch
   s.env.fetch = async (url, opt) => {
     if (opt?.method === 'POST' && url.endsWith('/vorfall')) s.vorfaelle.push(JSON.parse(opt.body))
-    if (opt?.method === 'POST' && !url.endsWith('/vorfall')) s.posts.push(JSON.parse(opt.body))
+    if (istMeldung(url, opt)) s.posts.push(JSON.parse(opt.body))
     return echt(url, opt)
   }
   s.env.history = historyMitSpuren(s.run, (id) => {
@@ -397,6 +398,9 @@ function sammelnStellen(s) {
   s.run(`selbstAn = true; selbstGesammelt.add('${REIHE}'); DURCHLAUF.listeFuer = '${REIHE}'`)
   s.run(`offeneTitel['${REIHE}'] = { titel: 'Test', staffeln: [{ seq: 1, offen: true }] }`)
 }
+
+/** Eine Meldung an den Worker; der Abzug nach dem Lauf (`netflix-abzug.js`) zählt hier nicht. */
+const istMeldung = (url, opt) => opt?.method === 'POST' && !url.endsWith('/vorfall') && !JSON.parse(opt.body).abzug
 
 /** Alle Meldungen des Laufs als Einzel- oder Stapelmeldung: Folgennummer → `true`, wenn Deutsch dabei war. */
 const gemeldeteSprachen = (s) =>
@@ -498,7 +502,7 @@ async function annahmeFaelle() {
   s.posts = []
   const echt = s.env.fetch
   s.env.fetch = async (url, opt) => {
-    if (opt?.method === 'POST' && !url.endsWith('/vorfall')) s.posts.push(JSON.parse(opt.body))
+    if (istMeldung(url, opt)) s.posts.push(JSON.parse(opt.body))
     return echt(url, opt)
   }
   await s.run('durchlaufStarten()')

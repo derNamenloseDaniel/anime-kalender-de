@@ -1144,3 +1144,13 @@
   grund: 'Die Seite führt 25 Folgen: Staffel 1 (16498), nicht Staffel 2 (12) oder Staffel 3 (22); Beleg umgehängt (Fehlzuordnung, 28.12.2026)'
   entferntAm: '2026-12-28'
   wegEntfaellt: true
+- anilistId: 166477
+  url: https://www.amazon.de/gp/video/detail/B0D72JZL6K
+  grund: 'Die Amazon-Seite der zweiten Staffel zeigt keine Folgen, die Suche dort findet keine weitere Seite (Handprüfung 29.12.2026)'
+  entferntAm: '2026-12-29'
+  wegEntfaellt: true
+- anilistId: 131264
+  url: https://www.amazon.de/gp/video/detail/B0CH1L7WQB
+  grund: 'Die Amazon-Seite der zweiten Staffel zeigt keine Folgen, die Suche dort findet keine weitere Seite (Handprüfung 29.12.2026)'
+  entferntAm: '2026-12-29'
+  wegEntfaellt: true

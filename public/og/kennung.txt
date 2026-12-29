@@ -309,9 +309,9 @@ auto-213805-netflix 2f1d3a2a17
 auto-21596-tv-prosieben-maxx 9f24a14f13
 auto-21685-adn ea2fb6070f
 auto-2225-rtlplus e8a6ec61c0
-auto-223-tv-prosieben-maxx 4b7a6aed20
+auto-223-tv-prosieben-maxx 861ef80cad
 auto-235-tv-prosieben-maxx cb66c10b33
-auto-235-tv-prosieben-maxx-guide 9d5e4d3140
+auto-235-tv-prosieben-maxx-guide 81be0bc3d3
 auto-237-disc ff9a26ca79
 auto-269-disneyplus baa1c7cc25
 auto-2836-rtlplus 807258962a
@@ -420,7 +420,7 @@ black-butler-public-school-arc-crunchyroll-de-2024-05-05 4596704e55
 black-clover-s1-disneyplus 3ec6d00ccb
 black-clover-s2-crunchyroll-synchro b6767ce1d8
 black-clover-s3-bundle c64ee42bce
-black-clover-s4-prosieben-maxx 6b0024da87
+black-clover-s4-prosieben-maxx a8c3cbd35c
 black-fox-crunchyroll-de-2021-11-24 5eb2ae5b7c
 black-torch edbc230ec0
 bleach-diamonddust-rebellion-adn ac1b2bd46e
@@ -568,7 +568,7 @@ dr-stone-science-future-part1 44c50f4500
 dr-stone-science-future-part2 c93a8b26a9
 dragon-ball-daima-rtlplus c9c6f81009
 dragon-ball-daima-toggo-plus 92b6230fde
-dragon-ball-daima-toggo-plus-2026-12 b5d0602471
+dragon-ball-daima-toggo-plus-2026-12 bf68843e26
 dragon-ball-daima-toggo-plus-2027-01 f3ae8d19a2
 dragon-ball-super-broly-crunchyroll-de-2023-07-07 1ac91bdfe8
 dragon-ball-super-super-hero-crunchyroll-de-2023-07-13 066bd87710
@@ -926,7 +926,7 @@ nukitashi-vol2 7b19586801
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx ce88559317
+one-piece-whole-cake-island-prosieben-maxx c2deaafc2d
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 orient-cour-2-crunchyroll-de-2022-09-19 aa819bfd4b

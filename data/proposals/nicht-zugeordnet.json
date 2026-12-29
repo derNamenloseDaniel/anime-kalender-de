@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-29",
+  "stand": "2026-12-30",
   "eintraege": [
     {
       "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
@@ -726,26 +726,6 @@
       ],
       "quelle": "Disc-Liste",
       "grund": "ausgabeUnklar: Der Kalender führt eine Disc dieses Titels ohne klare Nummer: ob es dieselbe Ausgabe ist, bleibt offen (Dragon Ball Z, 2027-02-19)"
-    },
-    {
-      "titel": "DAN DA DAN (Staffel 2) – Sammelschuber (Exklusiv)",
-      "artikel": "https://www.anime2you.de/news/1043751/disc-neuheiten-september-2026/",
-      "tag": "2026-09-30",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Disc-Liste",
-      "grund": "keineDisc: Die Zeile ist ein leerer Schuber, keine Disc"
-    },
-    {
-      "titel": "DAN DA DAN (Staffel 2) – Vol. 1 (Exklusiv)",
-      "artikel": "https://www.anime2you.de/news/1043751/disc-neuheiten-september-2026/",
-      "tag": "2026-09-30",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Disc-Liste",
-      "grund": "andererTag: Dieselbe Ausgabe steht mit einem anderen Tag im Kalender (DAN DA DAN (Staffel 2) – Vol. 1, 2026-08-31)"
     },
     {
       "titel": "One Punch Man",

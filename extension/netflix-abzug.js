@@ -100,7 +100,7 @@ async function abzugPost(abzug) {
   const antwort = await fetch(WORKER, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Lauf-Token': token },
-    body: JSON.stringify({ plattform: 'netflix', url: `https://www.netflix.com/title/${abzug.reihe}`, abzug }),
+    body: JSON.stringify({ plattform: 'netflix', url: `https://www.netflix.com/title/${abzug.reihe}`, version: globalThis.akKontext.version(), abzug }),
   })
   if (!antwort.ok) return globalThis.AK_TAGESLIMIT?.fehlgeschlagen(DURCHLAUF) ?? false
   return Boolean((await antwort.json())?.abzug)

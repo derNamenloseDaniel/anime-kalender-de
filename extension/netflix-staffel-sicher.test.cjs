@@ -110,6 +110,23 @@ async function nameVorDerNummer() {
   }
 }
 
+/* Menü wortgleich aus dem Bericht vom 28.12.2026 (80164216). Die Folgentitel sind erfunden, bis auf Staffel 3 Folge 24 „Ladybug“. */
+const TEILE = ['Staffel 1 ', 'Staffel 2: Teil 1 ', 'Staffel 2: Teil 2 ', 'Staffel 3: Teil 1 ', 'Staffel 3: Teil 2 ', 'Staffel 4 ', 'Staffel 5 Part 1 ', 'Staffel 5 Part 2 ']
+const NUMMER_DES_TEILS = [1, 2, 2, 3, 3, 4, 5, 5]
+const LADYBUG = 'Miraculous: Geschichten von Ladybug und Cat Noir'
+const MIRACULOUS = { reihe: '80164216', eintrag: eintrag(LADYBUG, undefined, [[1, 10011124, 26, undefined]]), laengen: [26, 12, 13, 13, 13, 27, 13, 13], beginn: [1, 1, 13, 1, 14, 1, 1, 14] }
+const miraculousSeite = (menue = {}) =>
+  seite(MIRACULOUS, { name: (n) => TEILE[n - 1], titel: (s, n) => (s === 5 && n === 24 ? 'Ladybug' : `Kapitel ${n} aus Teil ${s}`), menue: { rahmen: [LADYBUG], ...menue } })
+
+/** Der Serientitel steht immer auf der Seite, ein Folgentitel von Staffel 3 steckt darin. Geteilte Staffeln bleiben ungemeldet. */
+async function geteilteStaffeln() {
+  const w = await klick(await miraculousSeite())
+  const jeTeil = (s) => w.posts.filter((p) => staffelDer(p.folge) === s)
+  pruefe('80164216: Staffel 1 und 4 vollständig gemeldet', jeTeil(1).length === 26 && jeTeil(6).length === 27, [jeTeil(1).length, jeTeil(6).length])
+  pruefe('80164216: keine Folge trägt eine falsche Staffel', w.posts.length > 0 && w.posts.every((p) => p.staffel === NUMMER_DES_TEILS[staffelDer(p.folge) - 1]), verschieden(w.posts, 'staffel'))
+  pruefe('80164216: die geteilten Staffeln sind nicht gemeldet, die Leiste sagt es', w.posts.length === 53 && /Staffel nicht erkannt/.test(knopfText(w)), [w.posts.length, knopfText(w)])
+}
+
 /** 1b. Einzelmeldung (voller Lauf): dieselbe Staffel, ohne dass der Player sie nennt. */
 async function einzeln(fall, s, name) {
   const w = await seite(fall)
@@ -397,12 +414,37 @@ function kennungRegeln({ w, ziel, MENUE }) {
   pruefe('Liste: die gespeicherte des Players, wenn sie zum Menü passt', liste({ gespeichert: GESPEICHERT }) === GESPEICHERT && liste({ gespeichert: kurz }) !== kurz && liste({ gespeichert: GESPEICHERT, menue: [] }) === GESPEICHERT)
 }
 
+/** 4d. Ein Folgentitel, der im Serientitel oder in einer anderen Staffel steckt, ist kein Treffer; die Schwellen bleiben. */
+function steckendeTitel(sichtbar) {
+  const folge = (titel, text) => ({ titel, felder: { 'contextualSynopsis.text': text } })
+  const EINS = ['eins', [folge('Der Anfang', 'Ein Dieb raubt das Museum aus.'), folge('Das Gewitter', 'Wie Ladybug und der Pharao kämpfen.'), folge('Die Puppe', 'Eine Puppe erwacht.')]]
+  const DREI = ['drei', [folge('Ladybug', 'Marinette verliert ihre Freunde.'), folge('Der Pharao', 'Alya sucht einen Schatz.'), folge('Der Riese', 'Ein Riese stapft herum.'), folge('Der Zwerg', 'Ein Zwerg versteckt sich.')]]
+  const G = [EINS, DREI]
+  const seite = ([, folgen], mitText = true) => folgen.map((f) => (mitText ? `${f.titel}\n${f.felder['contextualSynopsis.text']}` : f.titel)).join('\n')
+  pruefe('steckt im Serientitel: Staffel 1 bleibt erkennbar', sichtbar(`${LADYBUG}\n${seite(EINS, false)}`, G, LADYBUG) === 'eins')
+  pruefe('… ohne Serientitel bleibt es ein Treffer der anderen Staffel', sichtbar(`${LADYBUG}\n${seite(EINS, false)}`, G) === null)
+  pruefe('… nur als eigenes Stück', sichtbar(`Ladybugs Welt\nLadybug\n${seite(EINS, false)}`, G, 'Ladybugs Welt') === null)
+  pruefe('steckt in der Beschreibung einer anderen Staffel: Staffel 1 bleibt erkennbar', sichtbar(`${seite(EINS)}\nLadybug`, G) === 'eins')
+  pruefe('… nur, wenn diese Beschreibung auf der Seite steht', sichtbar(`${seite(EINS, false)}\nLadybug`, G) === null)
+  pruefe('zwei zugleich sichtbare Staffeln: weiter nicht erkannt', sichtbar(`${LADYBUG}\n${seite(EINS)}\n${seite(DREI)}`, G, LADYBUG) === null)
+  pruefe('… auch wenn von der zweiten neben „Ladybug“ nur ein Titel dasteht', sichtbar(`${LADYBUG}\n${seite(EINS)}\nLadybug\nDer Riese`, G, LADYBUG) === null)
+  pruefe('die eigene Staffel: „Ladybug“ zählt nicht mit, zwei weitere Titel genügen nicht', sichtbar(`${LADYBUG}\nLadybug\nDer Pharao\nDer Riese`, G, LADYBUG) === null && sichtbar(`${LADYBUG}\n${seite(DREI, false)}`, G, LADYBUG) === 'drei')
+  pruefe('… ihre Beschreibung zählt', sichtbar(`${LADYBUG}\nLadybug\nMarinette verliert ihre Freunde.\nDer Pharao\nDer Riese`, G, LADYBUG) === 'drei')
+  const selbst = ['k', [folge('Der Riese', 'Der Riese kommt.'), folge('Der Zwerg', 'Der Zwerg geht.'), folge('Die Fee', 'Die Fee bleibt.')]]
+  pruefe('steckt nur in der eigenen Beschreibung: zählt', sichtbar(seite(selbst, false) + '\nDer Riese kommt.', [selbst, EINS]) === 'k')
+  const kurz = ['kurz', [{ titel: 'Ladybug' }, { titel: 'Der Riese' }]]
+  pruefe('kurze Staffel: ein steckender Titel senkt die Schwelle nicht', sichtbar(`${LADYBUG}\nLadybug\nDer Riese`, [kurz, EINS], LADYBUG) === null)
+  const zeichen = ['z', ['?!?!', '....', '-----'].map((titel) => ({ titel }))]
+  pruefe('Titel nur aus Satzzeichen: zählen wie bisher', sichtbar('?!?!\n....\n-----', [zeichen, EINS]) === 'z')
+}
+
 /** 4c. Welche Gruppe auf der Seite zu sehen ist. */
 function sichtRegeln({ w, A, B }) {
-  const sichtbar = (text, gruppen = [A, B]) => {
-    w.umgebung.fall = { text, gruppen: new Map(gruppen) }
-    return w.run('akNetflixSichtbareGruppe(fall.gruppen, fall.text)')
+  const sichtbar = (text, gruppen = [A, B], titel = undefined) => {
+    w.umgebung.fall = { text, titel, gruppen: new Map(gruppen) }
+    return w.run('akNetflixSichtbareGruppe(fall.gruppen, fall.text, fall.titel)')
   }
+  steckendeTitel(sichtbar)
   pruefe('zu sehen: drei Titel einer Gruppe genügen, zwei nicht', sichtbar('b 10, b 11, b 12') === 'b' && sichtbar('b 10, b 11') === null)
   pruefe('zu sehen: nichts, solange kein Titel dasteht', sichtbar('') === null && sichtbar('Staffel 2') === null)
   const lang = (k) => [k, [{ titel: null }, ...[1, 2, 3, 13].map((n) => ({ titel: `Kapitel ${k}${n}` }))]]
@@ -453,6 +495,7 @@ async function alles() {
   console.log('Netflix: Staffel ohne die Liste des Players\n')
   await auftragsFaelle()
   await nameVorDerNummer()
+  await geteilteStaffeln()
   await gezeigteStaffel()
   await eineOffeneFolge()
   await ohneEintrag()

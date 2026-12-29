@@ -5,8 +5,8 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2026-12-29T01:02:02.713Z",
-    "lastRun": "2026-12-29T01:02:02.713Z",
+    "lastOk": "2026-12-29T02:20:56.987Z",
+    "lastRun": "2026-12-29T02:20:56.987Z",
     "lastCount": 42
   },
   "anisearch": {
@@ -117,8 +117,8 @@
     "lastCount": 1
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-29T01:01:33.346Z",
-    "lastRun": "2026-12-29T01:01:33.346Z",
+    "lastOk": "2026-12-29T02:20:32.518Z",
+    "lastRun": "2026-12-29T02:20:32.518Z",
     "lastCount": 269
   },
   "cartoons": {
@@ -137,13 +137,13 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2026-12-29T01:02:08.111Z",
-    "lastRun": "2026-12-29T01:02:08.111Z",
+    "lastOk": "2026-12-29T02:21:01.479Z",
+    "lastRun": "2026-12-29T02:21:01.479Z",
     "lastCount": 292
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
-    "lastRun": "2026-12-29T01:02:08.112Z",
+    "lastRun": "2026-12-29T02:21:01.479Z",
     "lastCount": 0,
     "lastError": "gesperrt (HTTP 403)"
   },
@@ -174,9 +174,9 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2026-12-29T01:01:31.483Z",
+    "lastRun": "2026-12-29T02:20:30.631Z",
     "lastCount": 0,
-    "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
+    "lastError": "Kein Wochenprogramm-Artikel in der Kategorie gefunden"
   },
   "adn-news": {
     "lastOk": "2026-12-29T02:01:34.460Z",
@@ -184,8 +184,8 @@
     "lastCount": 56
   },
   "messbelege": {
-    "lastOk": "2026-12-29T01:02:05.684Z",
-    "lastRun": "2026-12-29T01:02:05.684Z",
+    "lastOk": "2026-12-29T02:20:59.274Z",
+    "lastRun": "2026-12-29T02:20:59.274Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -255,8 +255,8 @@
     "lastCount": 5
   },
   "tv-guide": {
-    "lastOk": "2026-12-29T01:02:08.097Z",
-    "lastRun": "2026-12-29T01:02:08.097Z",
+    "lastOk": "2026-12-29T02:21:01.471Z",
+    "lastRun": "2026-12-29T02:21:01.471Z",
     "lastCount": 488
   }
 }

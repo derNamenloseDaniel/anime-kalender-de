@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28",
+  "stand": "2026-12-29",
   "eintraege": [
     {
       "titel": "Warriors Brisk in Snow",
@@ -560,6 +560,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-27",
       "seit": "2026-12-28"
+    },
+    {
+      "titel": "Isekai Onsen Paradise",
+      "id": 171019,
+      "anbieter": "disc",
+      "start": "2027-01-28",
+      "seit": "2026-12-29"
     }
   ],
   "abgeloest": [

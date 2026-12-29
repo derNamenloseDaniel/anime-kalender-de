@@ -1,0 +1,6 @@
+[
+  {"name":"neue Form: Wert nicht gelesen","aenderungen":[{"datei":"pipeline/lib/anisearch-bewertung.ts","suche":" ?? /<small>(\\d+) \\/ 100<\\/small>/.exec(community)?.[1]","ersetze":""}],"tests":["npx tsx pipeline/check-anilist-produkt.ts"]},
+  {"name":"neue Form: eigene Bewertung zählt mit","aenderungen":[{"datei":"pipeline/lib/anisearch-bewertung.ts","suche":".exec(community)?.[1]","ersetze":".exec(html)?.[1]"}],"tests":["npx tsx pipeline/check-anilist-produkt.ts"]},
+  {"name":"neue Form: Balken nicht gelesen","aenderungen":[{"datei":"pipeline/lib/anisearch-bewertung.ts","suche":"alt < 0 ? html.indexOf('<ul class=\"rs-bars\">') : alt","ersetze":"alt"}],"tests":["npx tsx pipeline/check-anilist-produkt.ts"]},
+  {"name":"neue Form: Ende der Balken nicht beachtet","aenderungen":[{"datei":"pipeline/lib/anisearch-bewertung.ts","suche":"html.slice(von, bis).matchAll(/aria-label","ersetze":"html.slice(von).matchAll(/aria-label"}],"tests":["npx tsx pipeline/check-anilist-produkt.ts"]}
+]

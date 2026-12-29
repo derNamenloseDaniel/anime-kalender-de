@@ -36,6 +36,12 @@ function einheiten(): void {
   const balken = (zahlen: number[]): string => zahlen.map((n) => `<li><a aria-label="${n} Mitglieder haben mit :star Sternen bewertet"></a></li>`).join('')
   const bewertet = (zahlen: number[]): string => `<ul id="rating-stats">${balken(zahlen)}</ul><table id="ratingstats"></table><a aria-label="9 Mitglieder haben mit x">`
   pruefe('Stimmen: Summe der fünf Balken, nichts außerhalb des Blocks', parseStimmen(bewertet([32, 39, 17, 2, 3])) === 93)
+  /* Seite 10 am 29.12.2026: aniSearch hat den Bewertungsteil umgebaut. */
+  const neu = (community: string, meine: string, zahlen: number[]): string =>
+    `<div class="rs-scores"><div><div class="rs-head">Community</div><p><strong>3.70</strong><span> / 5</span></p>${community}</div><div><div class="rs-head">Meine Bewertung</div>${meine}</div></div><ul class="rs-bars">${balken(zahlen)}</ul><ul class="rs-ranks"><li><a aria-label="9 Mitglieder haben mit x"></a></li></ul>`
+  const seite10 = neu('<small>74 / 100</small>', '<small><span class="myrating-percent">&mdash;</span> / 100</small>', [579, 895, 380, 118, 19])
+  pruefe('neue Form: Community-Wert und Stimmen', parseKlarwert(seite10) === 74 && parseStimmen(seite10) === 1991, [parseKlarwert(seite10), parseStimmen(seite10)])
+  pruefe('neue Form: ohne Community-Wert zählt die eigene Bewertung nicht', parseKlarwert(neu('<small>&mdash; / 100</small>', '<small>90 / 100</small>', [])) === undefined)
   pruefe('Stimmen: ohne Block 0', parseStimmen('<td>Klarwert<b>4.00 = 80%</b></td>') === 0)
   const seite = (kennungen: string[]): string =>
     `<section id="genres-tags">${kennungen.map((k) => `<li><a href="anime/genre/tag/${k}" class="gt showpop">x</a></li>`).join('')}</section><section id="x"><a href="anime/genre/tag/school">`

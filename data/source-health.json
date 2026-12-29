@@ -1,13 +1,14 @@
 {
   "adn": {
-    "lastOk": "2026-12-28T05:30:16.935Z",
-    "lastRun": "2026-12-28T05:30:16.935Z",
+    "lastOk": "2026-12-29T04:11:03.488Z",
+    "lastRun": "2026-12-29T04:11:03.488Z",
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2026-12-29T01:02:02.713Z",
-    "lastRun": "2026-12-29T01:02:02.713Z",
-    "lastCount": 42
+    "lastOk": "2026-12-29T03:01:43.663Z",
+    "lastRun": "2026-12-29T05:01:54.520Z",
+    "lastCount": 0,
+    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
   },
   "anisearch": {
     "lastOk": "2026-12-28T12:45:42.367Z",
@@ -57,9 +58,9 @@
     "lastCount": 400
   },
   "motn-changes": {
-    "lastOk": "2026-12-28T04:13:36.773Z",
-    "lastRun": "2026-12-28T04:13:36.773Z",
-    "lastCount": 12
+    "lastOk": "2026-12-29T04:11:04.543Z",
+    "lastRun": "2026-12-29T04:11:04.543Z",
+    "lastCount": 3
   },
   "motn": {
     "lastOk": "2026-12-13T04:01:38.004Z",
@@ -102,9 +103,9 @@
     "lastCount": 1
   },
   "justwatch-audio": {
-    "lastOk": "2026-12-27T04:23:39.722Z",
-    "lastRun": "2026-12-27T04:23:39.722Z",
-    "lastCount": 7
+    "lastOk": "2026-12-29T04:33:12.992Z",
+    "lastRun": "2026-12-29T04:33:12.992Z",
+    "lastCount": 70
   },
   "crunchyroll-offene": {
     "lastOk": "2026-12-22T20:09:08.912Z",
@@ -117,19 +118,19 @@
     "lastCount": 1
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-29T01:01:33.346Z",
-    "lastRun": "2026-12-29T01:01:33.346Z",
+    "lastOk": "2026-12-29T05:01:43.590Z",
+    "lastRun": "2026-12-29T05:01:43.590Z",
     "lastCount": 269
   },
   "cartoons": {
-    "lastOk": "2026-12-28T04:21:54.892Z",
-    "lastRun": "2026-12-28T04:21:54.892Z",
+    "lastOk": "2026-12-29T04:17:18.057Z",
+    "lastRun": "2026-12-29T04:17:18.057Z",
     "lastCount": 2
   },
   "trailer": {
-    "lastOk": "2026-12-28T04:29:47.232Z",
-    "lastRun": "2026-12-28T04:29:47.232Z",
-    "lastCount": 22
+    "lastOk": "2026-12-29T04:23:32.975Z",
+    "lastRun": "2026-12-29T04:23:32.975Z",
+    "lastCount": 9
   },
   "wikidata-titel": {
     "lastOk": "2026-12-28T05:06:12.568Z",
@@ -137,24 +138,24 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2026-12-29T01:02:08.111Z",
-    "lastRun": "2026-12-29T01:02:08.111Z",
-    "lastCount": 292
+    "lastOk": "2026-12-29T05:01:59.433Z",
+    "lastRun": "2026-12-29T05:01:59.433Z",
+    "lastCount": 312
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
-    "lastRun": "2026-12-29T01:02:08.112Z",
+    "lastRun": "2026-12-29T05:01:59.434Z",
     "lastCount": 0,
     "lastError": "gesperrt (HTTP 403)"
   },
   "toggo": {
-    "lastOk": "2026-12-28T04:14:30.105Z",
-    "lastRun": "2026-12-28T04:14:30.105Z",
+    "lastOk": "2026-12-29T04:11:54.800Z",
+    "lastRun": "2026-12-29T04:11:54.800Z",
     "lastCount": 24
   },
   "wikipedia-folgen": {
-    "lastOk": "2026-12-28T04:16:55.620Z",
-    "lastRun": "2026-12-28T04:16:55.620Z",
+    "lastOk": "2026-12-29T04:14:19.902Z",
+    "lastRun": "2026-12-29T04:14:19.902Z",
     "lastCount": 10
   },
   "kinoheld": {
@@ -174,25 +175,25 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2026-12-29T01:01:31.483Z",
+    "lastRun": "2026-12-29T05:01:41.680Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
   "adn-news": {
-    "lastOk": "2026-12-29T02:01:34.460Z",
-    "lastRun": "2026-12-29T02:01:34.460Z",
-    "lastCount": 56
+    "lastOk": "2026-12-29T04:09:41.190Z",
+    "lastRun": "2026-12-29T04:09:41.190Z",
+    "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2026-12-29T01:02:05.684Z",
-    "lastRun": "2026-12-29T01:02:05.684Z",
+    "lastOk": "2026-12-29T05:01:57.168Z",
+    "lastRun": "2026-12-29T05:01:57.168Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
   "beleg-lesungen": {
-    "lastOk": "2026-12-28T04:11:47.469Z",
-    "lastRun": "2026-12-28T04:11:47.469Z",
-    "lastCount": 53
+    "lastOk": "2026-12-29T04:09:32.156Z",
+    "lastRun": "2026-12-29T04:09:32.156Z",
+    "lastCount": 60
   },
   "anisearch-dubs": {
     "lastOk": "2026-12-28T04:01:22.334Z",
@@ -210,9 +211,9 @@
     "lastCount": 18653
   },
   "cartoon-reihen": {
-    "lastOk": "2026-12-28T04:25:18.604Z",
-    "lastRun": "2026-12-28T04:25:18.604Z",
-    "lastCount": 424
+    "lastOk": "2026-12-29T04:19:36.748Z",
+    "lastRun": "2026-12-29T04:19:36.748Z",
+    "lastCount": 1
   },
   "tmdb-poster": {
     "lastOk": "2026-12-22T19:24:44.044Z",
@@ -245,18 +246,19 @@
     "lastCount": 14991
   },
   "wikipedia-sprecher": {
-    "lastOk": "2026-12-28T04:16:56.497Z",
-    "lastRun": "2026-12-28T04:16:56.497Z",
+    "lastOk": "2026-12-29T04:14:20.508Z",
+    "lastRun": "2026-12-29T04:14:20.508Z",
     "lastCount": 74
   },
   "animationsfilme": {
-    "lastOk": "2026-12-28T04:23:14.376Z",
-    "lastRun": "2026-12-28T04:23:14.376Z",
-    "lastCount": 5
+    "lastOk": "2026-12-29T04:19:32.712Z",
+    "lastRun": "2026-12-29T04:19:32.712Z",
+    "lastCount": 28
   },
   "tv-guide": {
-    "lastOk": "2026-12-29T01:02:08.097Z",
-    "lastRun": "2026-12-29T01:02:08.097Z",
-    "lastCount": 488
+    "lastOk": "2026-12-29T04:01:47.063Z",
+    "lastRun": "2026-12-29T05:01:59.424Z",
+    "lastCount": 0,
+    "lastError": "Guide-Liste: HTTP 403"
   }
 }

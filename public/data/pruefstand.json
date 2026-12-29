@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-28T16:30:22.898Z",
+ "erzeugtAm": "2026-12-29T06:28:08.427Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1361,
-   "gesamt": 1545,
-   "offen": 184,
+   "gemeldet": 1535,
+   "gesamt": 1606,
+   "offen": 71,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
@@ -36,178 +36,8 @@
      "erneut": "Zuordnung: Der Beleg nennt Folgen bis 12, unser Titel hat 11 — bitte die Folgen hier melden, damit ihre Titel zeigen, welche Folge wohin gehört"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0DVCHQHBJ",
-     "titel": "Super Cube",
-     "erneut": "Amazon Prime (ADN): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0D72JZL6K",
      "titel": "The Café Terrace and Its Goddesses (The Café Terrace and Its Goddesses Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D7CF6DBB",
-     "titel": "Shy (SHY Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D6F7XKR2",
-     "titel": "Tower of God: Staffel 2 (Tower of God Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CW15SSH9",
-     "titel": "Unnamed Memory",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D6QM1T3S",
-     "titel": "A Journey through Another World: Raising Kids While Adventuring",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CWPKVYJK",
-     "titel": "Re:Monster",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CP9T1GRL",
-     "titel": "Bucchigiri?!",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D8J3HVR3",
-     "titel": "Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D5PSRW8N",
-     "titel": "Quality Assurance in Another World",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CWB5CDLS",
-     "titel": "Gods’ Games We Play (Gods' Games We Play)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0D3WNYCXZ",
-     "titel": "Bye Bye, Earth",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CQ831TFL",
-     "titel": "Tales of Wedding Rings",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CQJW39ND",
-     "titel": "Metallic Rouge",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0B8TVXLY8",
-     "titel": "Rent-a-Girlfriend (Rent-a-Girlfriend Season 3)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGTHDMWV",
-     "titel": "Sweet Reincarnation",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CMPF5W91",
-     "titel": "Shy",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CKGYY3NV",
-     "titel": "KamiKatsu: Meine Arbeit als Missionar in einer gottlosen Welt (KamiKatsu: Working for God in a Godless World)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJK1V3LK",
-     "titel": "The Legendary Hero Is Dead!",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHN32KR2",
-     "titel": "The Iceblade Sorcerer Shall Rule the World",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CBHSQF5C",
-     "titel": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHQ5K74Z",
-     "titel": "In Another World with My Smartphone 2",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CBNKJQJV",
-     "titel": "Reborn as a Vending Machine, Now I Wander the Dungeon (Reborn as a Vending Machine, I Now Wander the Dungeon)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CBFVX3X1",
-     "titel": "Ayakashi Triangle",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0B8QB9YVD",
-     "titel": "My Unique Skill Makes Me OP Even at Level 1",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CKPJTPCQ",
-     "titel": "My One-Hit Kill Sister",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJRJM9K3",
-     "titel": "My Hero Academia Staffel 5 OVAs (My Hero Academia Season 5 OVA)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHMFRBLB",
-     "titel": "Der stärkste Held mit dem Mal der Schwäche (The Strongest Sage with the Weakest Crest)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHJPKXC7",
-     "titel": "The Greatest Demon Lord Is Reborn as a Typical Nobody",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CB214NHF",
-     "titel": "She Professed Herself Pupil of the Wise Man",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHNC82ZK",
-     "titel": "The Rising of the Shield Hero: Staffel 2 (The Rising of the Shield Hero Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGVBCXKN",
-     "titel": "Rent-a-Girlfriend Staffel 2 (Rent-a-Girlfriend Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHF9WWWM",
-     "titel": "The Maid I Hired Recently Is Mysterious",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CG8R9PCH",
-     "titel": "The Dawn of the Witch",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0C9SXGFM3",
-     "titel": "Shinobi no Ittoki",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -216,83 +46,8 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHNDW95J",
-     "titel": "I’ve Been Killing Slimes for 300 Years and Maxed Out My Level (I've Been Killing Slimes for 300 Years and Maxed Out My Level)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGW75JRG",
-     "titel": "The Hidden Dungeon Only I Can Enter",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJS1WJHC",
-     "titel": "My Next Life as a Villainess: All Routes Lead to Doom! Ich habe die mir vorbestimmte Person getroffen (My Next Life as a Villainess: All Routes Lead to Doom! X - I Met My Destined One...)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJHHPC2F",
-     "titel": "Sakugan",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH3V5PDY",
-     "titel": "I’m Standing on a Million Lives (I'm Standing on a Million Lives Season 2)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJ43PMC3",
-     "titel": "How Not to Summon a Demon Lord Ω",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJB3748Z",
-     "titel": "Platinum End",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGMW43B7",
-     "titel": "Deep Insanity: The Lost Child (Deep Insanity THE LOST CHILD)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH3B7PZG",
-     "titel": "Iwakakeru! Sport Climbing Girls (Iwakakeru -Sport Climbing Girls-)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CD35B8N6",
-     "titel": "Uzaki-chan Wants to Hang Out!",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJ3DM2XH",
-     "titel": "Rent-a-Girlfriend",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJHRSJNX",
-     "titel": "Yashahime: Princess Half-Demon",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGQL44GZ",
-     "titel": "I’m Standing on a Million Lives (I'm Standing on a Million Lives)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0CH86XWR9",
      "titel": "Kaguya-sama: Love Is War",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH2BVBYC",
-     "titel": "Persona 5 the Animation: Sterne und was unser ist (PERSONA5 the Animation: Stars and Ours)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH7KZTM3",
-     "titel": "High School Prodigies Have It Easy Even in Another World! (High School Prodigies Have It Easy Even In Another World)",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
@@ -301,90 +56,10 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH28ZWZ2",
-     "titel": "Persona 5 the Animation: Dunkle Sonne (PERSONA5 the Animation: Dark Sun...)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGKJQ6VP",
-     "titel": "Masamune-kun’s Revenge OAD (Masamune-kun's Revenge OAD)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGQMBJ7C",
-     "titel": "Doreiku: The Animation (Dorei-ku The Animation)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJQ258K4",
-     "titel": "Armed Girl’s Machiavellism (Armed Girl's Machiavellism)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHMJK37G",
-     "titel": "Masamune-kun’s Revenge (Masamune-kun's Revenge)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0B8PKTVLD",
-     "titel": "In Another World with My Smartphone",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHG2BMHJ",
-     "titel": "Seven Mortal Sins",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHTSH5QQ",
-     "titel": "Magical Girl Raising Project",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH6H53HP",
-     "titel": "Strike the Blood II (Strike the Blood Second)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJM1DN61",
-     "titel": "Schwarzesmarken (Schwarzes Marken)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",
      "titel": "Kuroko’s Basketball: 3rd Season (Kuroko's Basketball 3)",
      "seit": "2026-10-13",
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH5Y7YDV",
-     "titel": "Maria the Virgin Witch",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CK7HLF2F",
-     "titel": "Dragon Ball Z: Resurrection ‚F‘ (Dragon Ball Z: Resurrection 'F')",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGP3TNG6",
-     "titel": "Tokyo Ghoul √A",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CHN1YN5Q",
-     "titel": "Punch Line",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJPMS39M",
-     "titel": "Typhoon Noruda",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CZM9P2SK",
-     "titel": "Invaders of the Rokujyoma!? (Invaders of the Rokujoma!?)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CVFNLP9D",
@@ -399,76 +74,12 @@
      "erneut": "Wiedervorlage: Kanal-Nachmessung: altes Ja nur aus Amazons Kanal-Angabe, ohne Gegenprobe mit Deutsch (12.10.2026) — bitte erneut melden"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJK1QBV3",
-     "titel": "Aku no Hana: Die Blumen des Bösen (Flowers of Evil)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0C8X9NYNX",
-     "titel": "Dog & Scissors",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH3DKBLV",
-     "titel": "Coppelion",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5",
      "titel": "Black Butler"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0B8PBJNWM",
-     "titel": "To Love-Ru: Trouble (To Love Ru)",
-     "erneut": "Prime Video: „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CGW4KF1K",
-     "titel": "Rosario + Vampire Capu2",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH49B21C",
-     "titel": "Rosario + Vampire",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0DXCMLM5M",
-     "titel": "Vampire Knight",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJHN6RSV",
-     "titel": "Peace Maker Kurogane (Peacemaker)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJN4BN1T",
-     "titel": "Lupin III: Der Diamant der Dämmerung (Lupin the 3rd: The Secret of Twilight Gemini)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CJ3GKPHF",
-     "titel": "Lupin III: Der goldene Drache (Lupin the 3rd: Dragon of Doom)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CK5BJZGT",
-     "titel": "Lupin III: Der Höllentrip (Lupin the 3rd: Voyage to Danger)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0CH5Y4FL5",
-     "titel": "Kickers (Fight! Kickers)",
-     "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2e28754a-16b5-4a65-855e-5ab0d31e5ecb",
-     "titel": "Mateo"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.fe2e0aa1-bd73-4118-8514-e4a2b8cc373b",
@@ -491,11 +102,6 @@
      "hinweis": "Staffeln unklar: TMDB zählt 79 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.38416c78-43c9-49c5-ac5c-c687912929df",
-     "titel": "Die Oktonauten auf dem Festland (Octonauts: Above & Beyond)",
-     "hinweis": "Staffeln unklar: TMDB zählt 148 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b55b8fdb-e1fb-4e89-9af1-a5e6b50cdd17",
      "titel": "Tom und Jerry in New York (Tom and Jerry in New York)",
      "hinweis": "Staffeln unklar: TMDB zählt 13 Folgen insgesamt, der Anbieter kann sie anders schneiden"
@@ -504,16 +110,6 @@
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.0fac6c28-a295-4e95-82e6-e897af46bd71",
      "titel": "Kid Lucky",
      "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.5a2bca6a-6d2b-4cb1-af59-9a02393ebeeb",
-     "titel": "Mr. Magoo",
-     "hinweis": "Staffeln unklar: TMDB zählt 145 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.82d11546-090a-486f-b772-dacf3f27995c",
-     "titel": "Mighty Mops (Mighty Mike)",
-     "hinweis": "Staffeln unklar: TMDB zählt 78 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.750ec778-8de2-4686-89f3-b5622878b2e0",
@@ -526,24 +122,9 @@
      "hinweis": "Staffeln unklar: TMDB zählt 62 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.fb6562e8-c175-40c9-9a39-7dc59a992133",
-     "titel": "Dennis & Fletscher – Blämtastisch! (Dennis & Gnasher Unleashed!)",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.4591957f-5daa-4765-8bee-742b46de3f1f",
      "titel": "Zacki und die Zoobande (Ziggy and the Zoo Tram)",
      "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.31204e4d-6e51-4570-b743-d3e3e0f824ee",
-     "titel": "Floogals",
-     "hinweis": "Staffeln unklar: TMDB zählt 130 Folgen insgesamt, der Anbieter kann sie anders schneiden"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.d60620c0-048b-40d6-8f42-a0748e400c28",
-     "titel": "Noddy, der kleine Detektiv (Noddy, Toyland Detective)",
-     "hinweis": "Staffeln unklar: TMDB zählt 104 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b200ac39-cf03-46e2-a1e2-8d0fa4401ed6",
@@ -576,80 +157,12 @@
      "hinweis": "Staffeln unklar: TMDB zählt 182 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2a93457e-97bd-4ad4-ae3b-65062a88e2ca",
-     "titel": "Just Bruno"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.8cda7789-2db7-46d7-a8cd-0758aa2dbac0",
-     "titel": "L'envol"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2f7d7e33-8843-48e7-9b49-3728d4e36898",
-     "titel": "Отель «Онегин»"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.97322151-4d37-42bf-a94f-024c5655fe92",
-     "titel": "Terra Incognita 1901"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.1f6f9c8f-fe43-4dc1-8c49-ee3476d3ebbf",
-     "titel": "Maxxie LaWow: Drag Super-shero"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3af9f1be-c2b6-4e49-b11a-61ecced0c5ad",
-     "titel": "Animal Adventures: Save The Forest"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.c0412fdc-573b-4e3b-be00-eb0cadf85dc0",
-     "titel": "Camp Blood X: Animated"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.52e90252-104c-4190-8cc9-eb5407a4d903",
      "titel": "Miraculous: Ladybug & Cat Noir - Der Film (Miraculous - le film)"
     },
     {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b3a397d9-a980-4f2d-92da-265ae37cda3c",
-     "titel": "Opal"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.592638de-c4da-4e66-87ce-704116b35937",
-     "titel": "Seaper Powers: Mystery of the Blue Pearls"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.eeea0253-7026-44cf-a086-85141e7e797f",
-     "titel": "Сказка"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ede3dd96-2a09-4a34-bc1d-6049fb5cd2ee",
-     "titel": "Zoofobia"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.230d74c6-e5ed-4dd3-a060-9404845f3fe3",
      "titel": "Tad Stones und die Suche nach der Smaragdtafel (Tadeo Jones 3: La Tabla Esmeralda)"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2d2909ad-f86c-448f-a122-002efd963ef7",
-     "titel": "Nussa"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.5d614ce5-e04a-4d25-9b91-7b35a19c7d2e",
-     "titel": "Panda vs. Aliens"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.25490228-c8fc-427e-85d2-43326bfb37aa",
-     "titel": "אגדת חורבן"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.6b48af2d-4837-4cd6-9fe0-8e5249b2660d",
-     "titel": "Tiny Tim (Tiny Tim: King for a Day)"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.cfaed353-6cab-43cb-ba57-02dfe6ab4b98",
-     "titel": "Trouble - Chaos auf vier Pfoten (Trouble)"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.1445557d-adca-45ef-9a99-e8b13a5d7fd3",
-     "titel": "Pets 2 (The Secret Life of Pets 2)"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.48b47767-e4bd-0366-8f06-636b685510ba",
@@ -660,16 +173,8 @@
      "titel": "Peter Hase (Peter Rabbit)"
     },
     {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.72b64405-2534-fae2-a893-8f919f1ff37a",
-     "titel": "The Dancing Pumpkin and the Ogre's Plot"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.fb9f5fbc-d017-4830-bfb6-bb97e5d1ca77",
      "titel": "Blade Runner 2022 - Blackout (ブレードランナー ブラックアウト 2022)"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.f2b6fd08-4b8c-a731-4fde-a5b000fa9d3e",
-     "titel": "Cartoon Classics - Vol. 3: 25 Favorite Cartoons - 3 Hours"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.5ff38854-2c96-4513-91b8-8c169cf0df72",
@@ -700,24 +205,8 @@
      "titel": "Ich - Einfach unverbesserlich 2 (Despicable Me 2)"
     },
     {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.09e13e74-c0cd-4452-bbf8-fbf9ca49d20f",
-     "titel": "A Liar's Autobiography: The Untrue Story of Monty Python's Graham Chapman"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.7d4d2de7-d9fc-4bed-b5f7-9e789d5ff746",
-     "titel": "The Suicide Shop 3D (Le Magasin des suicides)"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.0cb0abee-fba2-3a85-3fb5-b761e6defef6",
      "titel": "Madagascar 3 - Flucht durch Europa (Madagascar 3: Europe's Most Wanted)"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.00ba3fb7-e101-1b9c-5339-15481c80ebec",
-     "titel": "Sir Billi"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.25bb5812-0880-468e-9cd0-051fe1a7546e",
-     "titel": "Der gestiefelte Kater (Puss in Boots)"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.e4ba6579-5d5f-935a-6972-e02d1792022a",
@@ -758,10 +247,6 @@
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.dab0a83d-a456-2887-7423-48e96de4e8c7",
      "titel": "Shrek - Der tollkühne Held (Shrek)"
-    },
-    {
-     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.b4cca3a3-db67-4e1c-be66-58795a784c36",
-     "titel": "Der wilde Planet (La Planète sauvage)"
     }
    ],
    "naechster": "Tougen Anki",
@@ -797,7 +282,7 @@
     "B013PQIF2U": 52,
     "B0CC7FXYFQ": 45,
     "B0DWSGKJ5Z": 50,
-    "B0CGW8Q8VK": 25,
+    "B0GXQYQQX2": 25,
     "B0D1XZZH1F": 12,
     "B00ERK3MQ8": 26,
     "B0CHDBLWD1": 12,
@@ -842,12 +327,12 @@
     "B0CH8XZTL7": 12,
     "B0GX19XQ9J": 12,
     "B0170N47P8": 4,
+    "B0CGP4T8V5": 25,
     "0Q6QUJIEW346VMM87OG648DPND": 25,
-    "B0CGS3NC7T": 25,
     "B0GTQ6D142": 12,
     "B0D6ZSNNM5": 12,
     "B0CH5VT86J": 23,
-    "B0DGWVM9ZT": 12,
+    "B0CZM9P2SK": 12,
     "B0CHN32WSN": 25,
     "B0HB4LWHTH": 12,
     "B0CJQDS7KZ": 12,
@@ -855,9 +340,10 @@
     "B0DMDWHYBC": 24,
     "B0GZ5Q2Z5F": 12,
     "B0DHCNTKCR": 12,
+    "B0CH5Y7YDV": 12,
     "B0CH4WG3W1": 13,
     "B0883CSMBB": 13,
-    "B0FW93J46S": 24,
+    "B0CGHWFC5C": 24,
     "B0FDRC8B5Q": 12,
     "B0CHKG67BC": 12,
     "B0DNDCFJ4N": 12,
@@ -866,8 +352,10 @@
     "B0DNG8BDW3": 12,
     "B0CH5G91JZ": 12,
     "B0DF46YJR9": 12,
+    "B0CJPMS39M": 1,
     "B0DP6T4SHX": 131,
     "B0DJB5HLCV": 131,
+    "B0CJM1DN61": 12,
     "B0DNC27MBN": 13,
     "B0CGXXZXLS": 12,
     "B0DNDD5YX2": 12,
@@ -887,8 +375,10 @@
     "0O7N0W14A4OMCE7NS7M57PFOI1": 12,
     "B0D19WGZ6Z": 12,
     "B08HSHY3QF": 13,
+    "B0DJBMLXCY": 8,
     "B0CH8Y33YD": 12,
     "B0CH9DBWF7": 12,
+    "B0CHG2BMHJ": 12,
     "B0CJDQNM6S": 12,
     "B0CGX92PCG": 24,
     "B0CHJL15DV": 12,
@@ -923,6 +413,7 @@
     "B0CGH5WTP4": 12,
     "B0CH88N6HB": 12,
     "B0D2D9Z3NR": 13,
+    "B0CJHHPC2F": 12,
     "B0C7NSMB25": 12,
     "B07XYDCVFK": 12,
     "B0G29XKNY3": 1,
@@ -937,6 +428,7 @@
     "B0DKJB226Z": 23,
     "B0B6VQDB6D": 12,
     "B0CKM5PMH9": 8,
+    "B0CH7KZTM3": 12,
     "B0H31SRTYQ": 11,
     "B0CJJG7KJX": 1,
     "B0B5HRCG7M": 12,
@@ -957,34 +449,44 @@
     "B0C9VSH4XP": 12,
     "B0CHMJKDF7": 12,
     "B0CJG4BM63": 12,
+    "B0F11M729N": 12,
     "B0CJG2B142": 11,
     "B0CJ528TGP": 13,
     "B0CH9WLNGV": 24,
     "B0CHQ1N24P": 12,
     "B0CK7J2ZFZ": 13,
+    "B0CGQL44GZ": 12,
     "B0BYXM4XD2": 12,
     "B0CGRKLF7N": 21,
     "B0H348BY3J": 12,
     "B0CGVTMXJL": 13,
     "B0GFC11F2R": 13,
-    "B0FQM5DN5P": 24,
+    "B0CH3B7PZG": 12,
+    "B0CGW75JRG": 12,
+    "B0CJHRSJNX": 24,
+    "B0CB214NHF": 12,
     "B0CH7KYKTZ": 12,
     "B0CK5QPP1M": 2,
     "B0B8SLRX6J": 12,
+    "B0CGVBCXKN": 12,
     "B0CG8Q42RH": 13,
     "B0CGLZSG1P": 12,
     "0FJOQHOAFIXXM8S33J6VVL4AHQ": 12,
     "B0GZ4QWK44": 12,
+    "B0GCH8RV8J": 12,
+    "B0CJB3748Z": 24,
     "B0CH5XV169": 12,
     "B0B6SVRZSS": 12,
     "B0CWF24FSQ": 12,
     "B0CGZWVSN5": 24,
+    "B0CHMFRBLB": 12,
     "B0C9THMX4D": 12,
     "B0B6GH3ZK4": 20,
     "B0CJVQXQCS": 12,
     "B0F2NQFW8N": 11,
     "B0CG8QQV76": 12,
     "B0CJJKGFGW": 24,
+    "B0CGMW43B7": 12,
     "B0CHH94HQ2": 24,
     "B0CBMH26KX": 12,
     "B0BZWFR7H1": 24,
@@ -999,11 +501,18 @@
     "B0DPDSTC9W": 12,
     "B0CJK48P97": 12,
     "B0CHNG6BCQ": 13,
+    "B0CWB5CDLS": 13,
     "B0H45KB3MK": 23,
     "B0H2NR6TYH": 23,
     "B0CKL9J95C": 24,
+    "B0C9SXGFM3": 12,
     "B0CWYT5TPR": 25,
     "B0CQ748BQ3": 13,
+    "B0CKPJTPCQ": 12,
+    "B0CKGYY3NV": 12,
+    "B0CJK1V3LK": 12,
+    "B0B8QB9YVD": 12,
+    "B0CHF9WWWM": 11,
     "0GEKDMWNS2NDILGKJP0T7BHI3E": 12,
     "B0G9LMKRCN": 12,
     "B0CH7M21TC": 12,
@@ -1013,30 +522,41 @@
     "B0CJP8Z668": 12,
     "B0DHKSQW3Z": 25,
     "B0CK2PTL73": 25,
+    "B0CGTHDMWV": 12,
+    "B0CGPJ4GTS": 12,
     "B0H4C7LCXK": 24,
     "B0FTGLMFP3": 12,
+    "B0CKZXYDZX": 13,
     "B0CKRXJ6P6": 12,
     "B08KYJSFPC": 12,
     "B0GKWX1YRT": 12,
-    "B0CLFWXQC4": 28,
+    "B0F9TSTCR1": 28,
     "B0DZ2ZDJNV": 28,
+    "B0B8TVXLY8": 12,
+    "B0CMPC223S": 12,
     "B0CGMKP4B3": 12,
     "B0CKNVB7L8": 12,
     "B0CTXKDYVY": 12,
     "B0CVSFD3C4": 24,
     "B0CNS2LR78": 12,
+    "B0D3WG5WML": 10,
     "B0CG88BR31": 12,
+    "B0CXF97V2H": 12,
     "B0CKC2M8TX": 13,
     "B0CJG3W6R5": 12,
+    "B0CWVNK2GG": 12,
     "B0CM966R9V": 24,
     "B0FT6TQQ55": 22,
     "B0CK74F583": 12,
     "B0CGRZ8QVL": 12,
     "B0D1TGPGCD": 12,
     "B0CWLDY8GW": 21,
+    "B0CQJW39ND": 13,
+    "B0D5PSRW8N": 13,
     "B0DHVD768H": 14,
     "B0DSBSPR1Y": 13,
     "B0CYKF28KJ": 12,
+    "B0CP9T1GRL": 12,
     "B0GYQ526HQ": 11,
     "B0CKRZ97HT": 12,
     "B0D8FH5NC6": 13,
@@ -1047,16 +567,22 @@
     "B0FX17N29N": 13,
     "B0CJVS46KK": 12,
     "B0GPKQ8QW9": 14,
+    "B0CWPKVYJK": 12,
+    "B0DK55224G": 12,
     "B0CW872C45": 12,
     "B0FY4BV379": 12,
     "B0DDJ1CH7R": 12,
+    "B0D6QM1T3S": 12,
+    "B0D7CF6DBB": 12,
     "B0DT45QZPM": 12,
     "B0DLRHNXBR": 13,
     "B0H8NJSHG8": 12,
+    "B0D8J3HVR3": 12,
     "B0FL5GYN1Z": 12,
     "B0DP5SRNXN": 12,
     "B0CZDKGGC1": 12,
     "B0DMGBPB65": 12,
+    "B0FJSNY989": 13,
     "B0DQTBWY5K": 13,
     "B0DCNKVZ43": 25,
     "0LT5I796GDNEXFC0NA9A653MJR": 24,
@@ -1065,14 +591,17 @@
     "B0FTFLF774": 13,
     "B0FGJFH55Y": 12,
     "B0DKVR6N6P": 12,
+    "B0DV8B91L4": 12,
     "B0F1FPCLNM": 12,
     "B0DZCJFGCL": 12,
     "B0FF9V23Y4": 11,
     "B0H61V7KQN": 14,
     "B0DZ75H7NL": 13,
     "B0FMQS7651": 12,
+    "B0FCQ74XXW": 12,
     "B0D8Z7K7Y3": 12,
     "B0GYFVBMRM": 16,
+    "B0F3GPCGV9": 10,
     "0GYCZV1T5AVQF0YBI5BBID1439": 1,
     "B0F2GXP162": 13,
     "B0GDGLLYLS": 24,
@@ -1086,6 +615,8 @@
     "B0DQ6SDQL2": 12,
     "B0H1QXQL33": 12,
     "B0FYR51RQJ": 8,
+    "B0GVTKQP6S": 12,
+    "B0GKC61P6D": 12,
     "B0HC399JMG": 12,
     "B0GKYCLCZQ": 12,
     "B0HKCYH1C6": 1
@@ -1094,9 +625,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 832,
-   "gesamt": 1117,
-   "offen": 285,
+   "gemeldet": 963,
+   "gesamt": 1121,
+   "offen": 158,
    "ohneSeite": 15,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
@@ -1184,23 +715,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/80186475",
-     "titel": "Pokémon: Die TV-Serie - Sonne & Mond",
-     "seit": "2026-10-21",
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80164216",
-     "titel": "Miraculous: Geschichten von Ladybug und Cat Noir",
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80075178",
-     "titel": "AnoHana: Die Blume, die wir an jenem Tag sahen",
-     "seit": "2026-10-21",
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/70205010",
      "titel": "Nana",
      "seit": "2026-08-22",
@@ -1219,12 +733,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/70177034",
-     "titel": "Yu-Gi-Oh!",
-     "seit": "2026-10-21",
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/80243876",
      "titel": "Berserk",
      "seit": "2026-09-06",
@@ -1232,46 +740,6 @@
       1
      ],
      "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81749852",
-     "titel": "Swapped – Getauscht",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81995282",
-     "titel": "Dibu Martínez: Der Junge, der die Zeit anhält",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/82063750",
-     "titel": "Hot Wheels Let's Race: Attack of the T-Rex",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/82171389",
-     "titel": "Barbie in der Nussknacker",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/82710848",
-     "titel": "G.O.A.T. - Bock auf grosse Sprünge",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/82946622",
-     "titel": "In Waves",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/82997017",
-     "titel": "Garuda Di Dadaku",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/83173450",
-     "titel": "Steps – Die Stiefschwestern",
-     "film": true
     },
     {
      "url": "https://www.netflix.com/title/81306317",
@@ -1419,12 +887,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/80227705",
-     "titel": "Pettersson und Findus",
-     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/70155547",
      "titel": "SpongeBob Schwammkopf",
      "staffeln": [
@@ -1441,713 +903,138 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/80992977",
-     "titel": "In Your Dreams - Im Traum ist alles möglich",
+     "url": "https://www.netflix.com/title/70102569",
+     "titel": "Monsters vs Aliens",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81221337",
-     "titel": "Plankton: Der Film",
+     "url": "https://www.netflix.com/title/70075480",
+     "titel": "Kung Fu Panda",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81388349",
-     "titel": "Dr. Seuss's Die Schnipfen",
+     "url": "https://www.netflix.com/title/81382062",
+     "titel": "Ангел",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81498621",
-     "titel": "KPop Demon Hunters",
+     "url": "https://www.netflix.com/title/70047102",
+     "titel": "Shrek der Dritte",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81607693",
-     "titel": "Barbie und Teresa – So schmeckt Freundschaft",
+     "url": "https://www.netflix.com/title/70060010",
+     "titel": "Bee Movie - Das Honigkomplott",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81612165",
-     "titel": "Die Trottels",
+     "url": "https://www.netflix.com/title/70122946",
+     "titel": "Krishna - Makhan Chor",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81637246",
-     "titel": "로보카폴리 사막 구조대 이야기",
+     "url": "https://www.netflix.com/title/70038134",
+     "titel": "Ice Age 2 - Jetzt taut's",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81711834",
-     "titel": "مسامير جونيور",
+     "url": "https://www.netflix.com/title/80007966",
+     "titel": "Morgen, Findus, wird's was geben",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/82038224",
-     "titel": "Fixed",
+     "url": "https://www.netflix.com/title/81471055",
+     "titel": "Academia de gladiadores: la película",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/82057671",
-     "titel": "Warkop DKI Kartun",
+     "url": "https://www.netflix.com/title/81471222",
+     "titel": "Nico, la pelicula",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/82131939",
-     "titel": "Mahavatar Narsimha",
+     "url": "https://www.netflix.com/title/60034572",
+     "titel": "Shrek 2 - Der tollkühne Held kehrt zurück",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/82151618",
-     "titel": "베베핀 극장판: 사라진 베베핀과 핑크퐁 대모험",
+     "url": "https://www.netflix.com/title/70011200",
+     "titel": "Der Polarexpress",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/82154641",
-     "titel": "KPop Demon Hunters: Fireplace",
+     "url": "https://www.netflix.com/title/81506624",
+     "titel": "Teo, cazador intergaláctico",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/82182451",
-     "titel": "Unicorn Academy: Holiday Fireplace",
+     "url": "https://www.netflix.com/title/60022702",
+     "titel": "Ice Age",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/82695127",
-     "titel": "Soy Frankelda",
+     "url": "https://www.netflix.com/title/60020686",
+     "titel": "Shrek - Der tollkühne Held",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/83037465",
-     "titel": "Miraculous World : Tokyo, Stellar Force",
+     "url": "https://www.netflix.com/title/60020996",
+     "titel": "Barbie in Der Nussknacker",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81007144",
-     "titel": "Ultraman: Rising",
+     "url": "https://www.netflix.com/title/81467094",
+     "titel": "Turilas & Jäärä",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81036199",
-     "titel": "헬로카봇 올스타 스페셜",
+     "url": "https://www.netflix.com/title/81470691",
+     "titel": "Fantaghiro: Quest for the Quorum",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81110501",
-     "titel": "Thelma, das Einhorn",
+     "url": "https://www.netflix.com/title/70258997",
+     "titel": "Die Gnomes feiern Weihnachten",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81215996",
-     "titel": "Woody Woodpecker geht ins Camp",
+     "url": "https://www.netflix.com/title/81467122",
+     "titel": "Los  intocables contra Al Catone",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81221340",
-     "titel": "Rettet Bikini Bottom: Der Sandy Cheeks Film",
+     "url": "https://www.netflix.com/title/81471419",
+     "titel": "Viva la banda de Mozart",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81221344",
-     "titel": "Die Casagrandes - Der Film",
+     "url": "https://www.netflix.com/title/70010665",
+     "titel": "Willy Fog: la vuelta al mundo en 80 días",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81309564",
-     "titel": "Ein klitzekleines Weihnachtswunder",
+     "url": "https://www.netflix.com/title/81466286",
+     "titel": "Willy Fog: viaje al centro de la Tierra",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81351936",
-     "titel": "Wallace & Gromit: Vergeltung mit Flügeln",
+     "url": "https://www.netflix.com/title/81466296",
+     "titel": "Willy Fog: 20 000 leguas de viaje submarino",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81476885",
-     "titel": "Orion und das Dunkel",
+     "url": "https://www.netflix.com/title/81467123",
+     "titel": "El diminuto mundo de David el Gnomo",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81607692",
-     "titel": "Barbie und Stacie - Eine Schwester für alle Fälle",
+     "url": "https://www.netflix.com/title/81470576",
+     "titel": "Sandokan",
      "film": true
     },
     {
-     "url": "https://www.netflix.com/title/81611034",
-     "titel": "Strawberry Shortcake's Spring Spectacular",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81611035",
-     "titel": "Strawberry Shortcake's Summer Vacation",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81686326",
-     "titel": "Die Gangster Gang: Geisterhafte Gaunereien",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81745658",
-     "titel": "Spellbound",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81759420",
-     "titel": "Das fantastische Leben des Ibelin",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81945969",
-     "titel": "Sing: Thriller",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/82633017",
-     "titel": "Miraculous World: Paris, Geschichten von Shadybug und Claw Noir",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/82787977",
-     "titel": "Miraculous World London: Am Rande der Zeit",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80234520",
-     "titel": "Der Elefant des Magiers",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80237245",
-     "titel": "The Monkey King",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81218917",
-     "titel": "Leo",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81223025",
-     "titel": "Chicken Run: Operation Nugget",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81321341",
-     "titel": "Gebrandmarkt: Die wahre Geschichte des Rassismus in Amerika",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81444554",
-     "titel": "Nimona",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81607691",
-     "titel": "Barbie - Skipper und das große Babysitting Abenteuer",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81611032",
-     "titel": "Emily Erdbeer und die Bestie aus dem Beerensumpf",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81662920",
-     "titel": "Die Gangster Gang: Schurkische Weihnachten",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81687152",
-     "titel": "Lego Friends: The Next Chapter: New Beginnings",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81745953",
-     "titel": "นักรบมนตรา: ตำนานแปดดวงจันทร์",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80064459",
-     "titel": "Rebirth",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80178603",
-     "titel": "Der Drache meines Vaters",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80218455",
-     "titel": "Guillermo del Toros Pinocchio",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80228012",
-     "titel": "Voll mutiert: Fußballcup in Gefahr",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80231433",
-     "titel": "Wendell & Wild",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81018682",
-     "titel": "Das Seeungeheuer",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81028225",
-     "titel": "Scrooge: Ein Weihnachtsmusical",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81053303",
-     "titel": "Entergalactic",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81068803",
-     "titel": "Der Aufstieg der Teenage Mutant Ninja Turtles - Der Film",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81161042",
-     "titel": "Apollo 10½: Eine Kindheit im Weltraumzeitalter",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81178338",
-     "titel": "The House",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81422855",
-     "titel": "Thomas & seine Freunde - Das Geheimnis von Lookout Mountain",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81437290",
-     "titel": "Marmaduke",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81462229",
-     "titel": "Hühnerhase und der Hamster der Finsternis",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81500345",
-     "titel": "DreamWorks The Boss Baby: Weihnachtsbonus",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81589564",
-     "titel": "Minions & mehr 1",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81589565",
-     "titel": "Minions & mehr 2",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81604831",
-     "titel": "L.O.L. Surprise! Winter Fashion Show",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81607651",
-     "titel": "Barbie: Meerjungfrauen Power",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80189631",
-     "titel": "America - Der Film",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81002813",
-     "titel": "Zurück ins Outback",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81010139",
-     "titel": "Trolljäger – Das Erwachen der Titanen",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81012130",
-     "titel": "Die Oktonauten und der Feuerring",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81018635",
-     "titel": "Arlo, der Alligatorjunge",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81058433",
-     "titel": "Rote Robin",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81064382",
-     "titel": "Go! Go! Cory Carson: Chrissy Takes the Wheel",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81068804",
-     "titel": "Willkommen bei den Louds - Der Film",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81150180",
-     "titel": "Hilda und der Bergkönig",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81159137",
-     "titel": "Die Flummel",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81193166",
-     "titel": "Shaun das Schaf: Wollige Bescherung",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81199052",
-     "titel": "Vivo - Voller Leben",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81201048",
-     "titel": "Rabbids - Invasion Spezial - Mission zum Mars",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81246528",
-     "titel": "Barbie & Chelsea: Das Dschungel-Abenteuer",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81246529",
-     "titel": "Barbie: Bühne frei für große Träume",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81267965",
-     "titel": "Geheimes Magieaufsichtsamt",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81346827",
-     "titel": "Monster Hunter: Legends of the Guild",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81354554",
-     "titel": "Das Seehund-Team",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81399614",
-     "titel": "Die Mitchells gegen die Maschinen",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81416774",
-     "titel": "Paw Patrol: Der Kinofilm",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81424207",
-     "titel": "My little Pony - Eine neue Generation",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81439550",
-     "titel": "Gipfel der Götter",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81475311",
-     "titel": "Sing - Die Show deines Lebens",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81487903",
-     "titel": "Riverdance: Ein animiertes Abenteuer",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80214236",
-     "titel": "Die bunte Seite des Monds",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80239482",
-     "titel": "Familie Willoughby",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81009671",
-     "titel": "Die Oktonauten und die Sac-Actun-Höhle",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81012822",
-     "titel": "Die Oktonauten und das Great Barrier Reef",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81054979",
-     "titel": "Der Zauberschulbus ist wieder unterwegs: Kinder im Weltall",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81054980",
-     "titel": "The Magic School Bus Rides Again: The Frizz Connection",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81136524",
-     "titel": "Barbie Prinzessinnen-Abenteuer",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81151926",
-     "titel": "Angelas Weihnachtswunsch",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81252403",
-     "titel": "Fearless – Babysitten ist Heldensache",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81312563",
-     "titel": "Spongebob Schwammkopf: Eine schwammtastische Rettung",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81332733",
-     "titel": "Die Leinwand",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81349306",
-     "titel": "If Anything Happens I Love You",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81354432",
-     "titel": "Xicos Weg",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81381727",
-     "titel": "Dschungel Beat - Der Film",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81738468",
-     "titel": "Drachenreiter",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80183187",
-     "titel": "Klaus",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80198596",
-     "titel": "Arctic Justice: Thunder Squad",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80244429",
-     "titel": "Pets United",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80999069",
-     "titel": "Die Supermonster - Tierisch gute Freunde",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81021806",
-     "titel": "Drachenzähmen leicht gemacht 3: Die geheime Welt",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81026605",
-     "titel": "Willkommen im Wunderpark",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81035121",
-     "titel": "True: Winterwünsche",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81091957",
-     "titel": "Invader ZIM: Enter the Florpus",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81091977",
-     "titel": "Rockos modernes Leben: Alles bleibt anders",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81146370",
-     "titel": "Spirit – wild und frei: Weihnachts-Spirit",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81171121",
-     "titel": "Sturgill Simpson Presents Sound & Fury",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81270289",
-     "titel": "Bombay Rose",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81362788",
-     "titel": "핑크퐁 시네마 콘서트: 우주대탐험",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80233925",
-     "titel": "Hotel Transsilvanien 3 - Ein Monster Urlaub",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80988892",
-     "titel": "Das Mädchen und ihr Roboter",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80996790",
-     "titel": "Der Grinch",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81029736",
-     "titel": "Pachamama",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81078367",
-     "titel": "Black Is Beltza",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81191856",
-     "titel": "Ein tierischer Zirkus",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80185876",
-     "titel": "Trolls: Feiern mit den Trolls",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80192815",
-     "titel": "Barbie - Die Magie der Delfine",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80204447",
-     "titel": "Bigfoot Junior",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80230507",
-     "titel": "Angelas Weihnachten",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80071348",
-     "titel": "Kung Fu Panda 3",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80096067",
-     "titel": "Ice Age - Kollision voraus!",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80117526",
-     "titel": "Sing",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/80048061",
-     "titel": "Hotel Transsilvanien 2",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70298991",
-     "titel": "Drachenzähmen leicht gemacht 2",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70171580",
-     "titel": "Ice Age 4 - Voll verschoben",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70220028",
-     "titel": "Hotel Transsilvanien",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/81900291",
-     "titel": "Chhota Bheem and the Curse of Damyaan",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70117582",
-     "titel": "Das Rotkäppchen-Ultimatum",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70126574",
-     "titel": "Kung Fu Panda 2",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70202053",
-     "titel": "Der gestiefelte Kater",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70109893",
-     "titel": "Drachenzähmen leicht gemacht",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70117295",
-     "titel": "Für immer Shrek",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70107121",
-     "titel": "Ice Age 3 - Die Dinosaurier sind los",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70109891",
-     "titel": "Planet 51",
-     "film": true
-    },
-    {
-     "url": "https://www.netflix.com/title/70295578",
-     "titel": "Kurt blir grusom",
+     "url": "https://www.netflix.com/title/60034386",
+     "titel": "Die Schwanenprinzessin",
      "film": true
     },
     {
@@ -2351,6 +1238,14 @@
       2,
       3,
       4
+     ],
+     "film": false
+    },
+    {
+     "url": "https://www.netflix.com/title/80227705",
+     "titel": "Pettersson und Findus",
+     "staffeln": [
+      2
      ],
      "film": false
     },

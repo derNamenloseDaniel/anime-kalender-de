@@ -11,6 +11,7 @@
 import { type Env } from './env.ts'
 import { AM, ausId, lies, NUMMER, STAFFEL, TITEL_ID_AB } from './titelzeile-format.ts'
 import { vereint, type Quelle, type Seite } from './seiten-vereint.ts'
+import { ABZUG_PLATTFORM } from './netflix-abzug-schluessel.ts'
 
 /** Bedingung für Abfragen auf `pruefung`: nur Adressen ohne Titelzeile (deren Folgen stehen in der Sicht). */
 export const NICHT_VERDRAENGT = 'url NOT IN (SELECT url FROM titel_zeile)'
@@ -121,7 +122,7 @@ export async function staffelnSeit(env: Env, seit: string | null): Promise<{ pla
 /** Adressen, unter denen je (seit `seit`) etwas gemeldet wurde — `pruefung-zaehlen.ts`, Spalte `url`. */
 export async function gemeldeteAdressen(env: Env, seit: string | null, altzeilen: D1PreparedStatement): Promise<string[]> {
   const { results: alt } = await altzeilen.all<{ url: string }>()
-  const sql = `SELECT url FROM titel_zeile WHERE url != ''${seit ? ' AND gemeldet_am > ?1' : ''}`
+  const sql = `SELECT url FROM titel_zeile WHERE url != '' AND plattform != '${ABZUG_PLATTFORM}'${seit ? ' AND gemeldet_am > ?1' : ''}`
   const { results: titel } = await (seit ? env.DB.prepare(sql).bind(seit) : env.DB.prepare(sql)).all<{ url: string }>()
   return [...(alt ?? []), ...(titel ?? [])].map((r) => r.url)
 }

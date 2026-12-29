@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T03:25:43.715Z",
-  "titleCount": 2947,
+  "generatedAt": "2026-12-29T11:49:16.988Z",
+  "titleCount": 2946,
   "belegtCount": 2665,
-  "releaseCount": 1217,
-  "eventCount": 5207,
+  "releaseCount": 1218,
+  "eventCount": 5208,
   "genres": [
     "Action",
     "Adventure",
@@ -186,8 +186,8 @@
     "Apple TV",
     "maxdome",
     "freenet meinVOD",
-    "Amazon Prime (Crunchyroll)",
     "MagentaTV",
+    "Amazon Prime (Crunchyroll)",
     "Videoload",
     "Amazon Prime (Aniverse)",
     "Ausgabe bei aniSearch",
@@ -196,8 +196,8 @@
     "Rakuten TV",
     "Sky Store",
     "Videobuster",
-    "Amazon Video",
     "Thalia",
+    "Amazon Video",
     "RTL+",
     "bücher.de",
     "TOGGO",
@@ -205,9 +205,9 @@
     "YouTube",
     "ProSieben Fun Amazon Channel",
     "Seven Entertainment Amazon Channel",
-    "Netflix",
     "Aniverse Amazon Channel",
     "Crunchyroll Amazon Channel",
+    "Netflix",
     "Pluto TV",
     "WOW",
     "Anime Digital Network Amazon Channel",
@@ -258,7 +258,6 @@
     "Paramount+ über Apple TV",
     "Verleihshop",
     "Verleihshop (Leih-Blu-ray)",
-    "ADN",
     "Amazon (Kauf/Leihe, aniverse)",
     "Amazon Prime (KIXI)",
     "Amazon Prime (Seven Entertainment)",
@@ -327,6 +326,14 @@
     "Termine: aniSearch, Anime2You — siehe Quellenangabe je Eintrag",
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
+  ],
+  "quarantaene": [
+    {
+      "titleId": 10016892,
+      "pruefung": "bereich-ueber-folgenzahl",
+      "grund": "netflix-Bereich bis Folge 27 bei 26 Folgen",
+      "releases": []
+    }
   ],
   "anbieterStand": {
     "Anime2You": {

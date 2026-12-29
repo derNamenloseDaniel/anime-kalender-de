@@ -1,15 +1,56 @@
 {
-  "scrapedAt": "2026-12-29T04:01:42.086Z",
+  "scrapedAt": "2026-12-29T12:02:11.586Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 9,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
     "schon in einem Rubrik-Feed gelesen": 5,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "peppermint anime lizenziert »Tsugumi Project« + Simulcast",
+      "articleUrl": "https://www.anime2you.de/news/1090035/peppermint-anime-tsugumi-project-lizenz/",
+      "publishedAt": "2026-12-29",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-07",
+          "context": "assen zusammen. Simulcast ab Januar 2027 »Tsugumi Project« startet am 7. Januar 2027 um 16:00 Uhr im japanischen Originalton mit deutschen U"
+        },
+        {
+          "month": "2027-01",
+          "context": "hierzulande im Simulcast zeigen wird. Wir fassen zusammen. Simulcast ab Januar 2027 »Tsugumi Project« startet am 7. Januar 2027 um 16:00 Uh"
+        }
+      ],
+      "dub": "nein",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Termin der dritten Blu-ray-Filmbox zu »Dragon Ball Z« steht fest",
+      "articleUrl": "https://www.anime2you.de/news/1085934/dragon-ball-z-dritte-filmbox-termin/",
+      "publishedAt": "2026-12-29",
+      "category": "disc",
+      "platforms": [
+        "crunchyroll",
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-19",
+          "context": "en Version der »Dragon Ball Z«-Filmkollektion erscheint demzufolge am 19. März 2027 mit den Filmen 9 bis 11 […] Der Beitrag Termin der dri"
+        },
+        {
+          "month": "2027-03",
+          "context": "in den Handel bringt. Wir fassen alle Einzelheiten zusammen. Release im März 2027 Das dritte Volume der neuen Version der »Dragon Ball Z«-F"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Sieben neue Plüschanhänger zu »Naruto« angekündigt",
       "articleUrl": "https://www.anime2you.de/news/1072474/sieben-naruto-plueschanhaenger/",

@@ -79,6 +79,14 @@ function zurueckBis(grund, datum, jetzt) {
 }
 
 /**
+ * Ein Fehlversuch einer anderen Erweiterungsversion zählt nicht mehr (29.12.2026): Miraculous und Findus blieben nach dem Update, das sie
+ * meldbar machte, noch einen Tag gesperrt. Ankündigungen („Erinnern“) und Urteile über Netflix hängen nicht an der Version und bleiben.
+ */
+function zurueckUeberholt(e, version) {
+  return version !== null && !e.urteil && e.merkmal === undefined && !/^Erinnern/.test(e.grund) && e.v !== version
+}
+
+/**
  * Das Datum zu einem Grund: Steht es im Grund („Erinnern-Knopf mit Datum (19.11.)"), gilt dieses; „… ohne Datum" hat keins (nie ein
  * zweites Mal von der Seite lesen: Grund und Frist kommen aus einer Messung). Nur ein alter Grund („Erinnern statt Folgenliste") liest `datum()`.
  */
@@ -183,7 +191,7 @@ function zurueckFragen(aktiv, gelistet, istFertig, kennungen, bereit, eintrag, d
 
 /** Eintrag eines gemeldeten Urteils „nicht bei Netflix“: Grund, Ablauf nach `zurueckBis` (1 Tag), Messzeit. */
 function zurueckUrteilEintrag(grund, jetzt) {
-  return { grund, bis: zurueckBis(grund, null, jetzt), am: jetzt }
+  return { grund, bis: zurueckBis(grund, null, jetzt), am: jetzt, urteil: true }
 }
 
 /** Die gültigen Einträge (`bis` in der Zukunft) nach Kennung sortiert: der Rumpf der Meldung an den Worker. */
@@ -271,9 +279,9 @@ function zurueckHoeren(roh, stand, bereit, umgebung) {
 
 /**
  * Die Klasse der Merkliste: die Lauf-Map, deren Einträge überstehen das volle Neuladen jedes Titels (`akNetflixLaufMap`).
- * `k`: `{ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum, titel }` aus `akNetflixZurueckNeu`.
+ * `k`: `{ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum, titel, version }` aus `akNetflixZurueckNeu`.
  */
-function zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum, titel }) {
+function zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum, titel, version }) {
   return class Zurueckgestellt extends globalThis.akNetflixLaufMap(umgebung.sitzung ?? globalThis.akNetflixSitzungSpeicher?.(), LAUF_UEBERSPRUNGEN) {
     has(kennung) {
       return super.has(kennung) || aktiv(String(kennung))
@@ -286,7 +294,7 @@ function zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetz
         const bis = zurueckBis(grund, zurueckDatumQuelle(grund, datum), jetzt())
         const am = jetzt()
         const urteil = grund === globalThis.AK_NETFLIX_STAFFEL_FEHLT ? { merkmal: zurueckMerkmal(titel[k]) } : {}
-        aendern(k, { grund, bis, am, ...urteil }, 'gesetzt')
+        aendern(k, { grund, bis, am, ...(version && { v: version }), ...urteil }, 'gesetzt')
       }
       return super.set(kennung, grund)
     }
@@ -328,6 +336,7 @@ globalThis.akNetflixZurueckNeu = (titel, fertig, roh = {}) => {
   const jetzt = roh.jetzt ?? Date.now
   const datum = roh.datum ?? (() => globalThis.erscheinungsdatum?.())
   const standDa = roh.standDa ?? (() => true)
+  const version = (roh.version ?? (() => globalThis.akKontext?.version?.() ?? null))()
   const stand = {}
   const umgebung = zurueckMitMelden(roh, () => stand)
   let bereit = Promise.resolve()
@@ -358,6 +367,10 @@ globalThis.akNetflixZurueckNeu = (titel, fertig, roh = {}) => {
         aendern(kennung, { ...e }, 'verlängert')
       }
     }
+    if (zurueckUeberholt(e, version)) {
+      entfernen(kennung, 'neue-version')
+      return false
+    }
     /* „Fertig“ löscht nur auf Antwort des Worker-Stands: davor gilt der lokale Rückfall, der offene Titel zu früh als fertig zählt (18.11.2026). */
     if (e.bis <= jetzt() || (standDa() && istFertig(kennung))) {
       entfernen(kennung, e.bis <= jetzt() ? 'abgelaufen' : 'fertig')
@@ -371,7 +384,7 @@ globalThis.akNetflixZurueckNeu = (titel, fertig, roh = {}) => {
     .then(() => umgebung.geaendert?.())
     .catch(() => {})
   zurueckHoeren(roh, stand, () => bereit, umgebung)
-  const Zurueckgestellt = zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum, titel })
+  const Zurueckgestellt = zurueckMap({ stand, umgebung, aktiv, gelistet, aendern, entfernen, jetzt, datum, titel, version })
   return Object.assign(new Zurueckgestellt(), zurueckFragen(aktiv, gelistet, istFertig, () => Object.keys(stand), () => bereit, (k) => stand[k], (k, grund) => aendern(String(k), zurueckUrteilEintrag(grund, jetzt()), 'gesetzt')))
 }
 

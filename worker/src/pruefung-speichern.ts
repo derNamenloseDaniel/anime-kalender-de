@@ -26,6 +26,7 @@ import { verarbeiteStapel } from './pruefung-stapel.ts'
 import { speichereRohfolgen } from './pruefung-rohfolgen-speichern.ts'
 import { istMeldung, mitTagesdeckel, type Zeilen } from './tagesdeckel.ts'
 import { exporteVerwerfen } from './export-speicher.ts'
+import { abzugOderNull } from './netflix-abzug.ts'
 import { loescheOffene } from './pruefung-ersetzen.ts'
 import { fuegePruefungEin } from './pruefung-einfuegen.ts'
 import { NICHT_VERDRAENGT } from './titelzeile-lesen.ts'
@@ -51,7 +52,7 @@ export async function speicherePruefung(kontext: Kontext) {
   try {
     const beiZeilen = (z: Zeilen) => void (geschrieben.zeilen = z.geschrieben)
     return await mitTagesdeckel({ ...kontext, beiZeilen }, async (k) => {
-      const folgen = typeof daten.url === 'string' ? [folgeVon(daten)] : []
+      const folgen = istFolge(daten) ? [folgeVon(daten)] : []
       return await speichereDaten({ ...k, offene: await ladeOffeneHashes(k.env, folgen) }, daten)
     })
   } finally {
@@ -60,6 +61,12 @@ export async function speicherePruefung(kontext: Kontext) {
     /* Die Auszüge des Baus ändern sich nur, wenn die Meldung Zeilen geschrieben hat (eine unveränderte schreibt keine). */
     if (geschrieben.zeilen > 0) await exporteVerwerfen(kontext.env)
   }
+}
+
+/** Eine Meldung zu einer Adresse, deren offene Zeilen vorab zu lesen sind; ein Netflix-Abzug hat keine (`netflix-abzug.ts`). */
+const istFolge = (m: unknown): m is Record<string, unknown> => {
+  const { url, abzug } = (m ?? {}) as { url?: unknown; abzug?: unknown }
+  return typeof url === 'string' && abzug === undefined
 }
 
 /** Abhaken und Wiederöffnen ändern nur `uebernommen`, das allein der Auszug `offen-*` enthält. */
@@ -82,6 +89,9 @@ async function speichereAuftrag(kontext: Kontext, daten: Record<string, unknown>
 
 /** Eine geparste Meldung — oder ein Auftrag der Pipeline (abhaken, wieder öffnen) — speichern. */
 export async function speichereDaten({ request, antwort, token, env, ctx, offene, ohneTitelzeile }: Kontext, daten: Record<string, unknown>) {
+  /* Der Abzug eines Netflix-Titels: eigener Weg, auch ohne Staffel (netflix-abzug.ts). */
+  const abzug = await abzugOderNull({ env, ctx, antwort }, daten)
+  if (abzug) return abzug
   const titelzeile = ohneTitelzeile ? null : await titelzeileOderNull({ env, ctx, antwort }, daten)
   if (titelzeile) return titelzeile
   /*
@@ -286,8 +296,7 @@ async function speichereStapel({ request, antwort, token, env, ctx }: Kontext, s
   /* Folgen in Titelzeilen gebündelt je Titel (Begründung in titelzeile-stapel.ts), der Rest einzeln wie bisher. */
   const { ergebnisse: inTitelzeile, abfragen } = await titelzeilenImStapel(env, stapel)
   const rest = stapel.filter((_, i) => !inTitelzeile.has(i))
-  const mitUrl = rest.filter((m): m is Record<string, unknown> => typeof (m as { url?: unknown } | null)?.url === 'string')
-  const offene = await ladeOffeneHashes(env, mitUrl.map(folgeVon))
+  const offene = await ladeOffeneHashes(env, rest.filter(istFolge).map(folgeVon))
   const uebrige = await verarbeiteStapel(rest, async (einzeln) => {
     if (!einzeln || typeof einzeln !== 'object' || 'stapel' in einzeln) {
       return { ok: false, status: 400, grund: 'Meldung ist kein Objekt oder ein verschachtelter Stapel' }

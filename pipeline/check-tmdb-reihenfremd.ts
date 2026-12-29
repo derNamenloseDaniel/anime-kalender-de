@@ -118,6 +118,13 @@ pruefe('Lauf: zweiter Titel außerhalb des Bestands bildet keine Gruppe', ausser
 const handFremd = { ...basis, 'tmdb-titles.json': {}, 'tmdb-von-hand.yaml': [{ anilistId: 1, tmdbId: 5 }, { anilistId: 21258, tmdbId: 63087 }] }
 const zurueck = lauf({ ...handFremd, 'meta.json': { quarantaene: [{ titleId: 21258, pruefung: 'bereich-ueber-folgenzahl', grund: 'x', releases: [] }] } })
 pruefe('Lauf: Handzeile eines zurückgestellten Titels bleibt grün', zurueck.rot.length === 0 && zurueck.n === 4, zurueck)
+// Bau vom 29.12.2026: Miraculous 10016892 zurückgestellt, teilt die Handkennung mit zwei Staffeln derselben Reihe (hier 1 und 2), galt als `solo-`.
+const geteilt = { ...basis, 'tmdb-titles.json': {}, 'tmdb-von-hand.yaml': [{ anilistId: 1, tmdbId: 9 }, { anilistId: 2, tmdbId: 9 }, { anilistId: 10016892, tmdbId: 9 }] }
+const quarantaene = { quarantaene: [{ titleId: 10016892, pruefung: 'bereich-ueber-folgenzahl', grund: 'x', releases: [] }] }
+const geteiltZurueck = lauf({ ...geteilt, 'meta.json': quarantaene })
+pruefe('Lauf: zurückgestellter Titel mit geteilter Handkennung in der Reihe bleibt grün', geteiltZurueck.rot.length === 0, geteiltZurueck)
+const geteiltFremd = lauf({ ...geteilt, 'tmdb-von-hand.yaml': [{ anilistId: 1, tmdbId: 9 }, { anilistId: 3, tmdbId: 9 }], 'meta.json': quarantaene })
+pruefe('Lauf: zwei Titel im Bestand aus verschiedenen Reihen bleiben rot', geteiltFremd.rot.includes('eine geteilte TMDB-Kennung bleibt in ihrer Reihe'), geteiltFremd)
 const verloren = lauf(handFremd)
 pruefe('Lauf: Handzeile ohne Titel und ohne Quarantäne bleibt rot', verloren.rot.join() === 'jede AniList-Kennung steht im Bestand', verloren)
 

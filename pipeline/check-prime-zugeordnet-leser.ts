@@ -17,6 +17,7 @@ const NENNT_DATEI = /prime-zugeordnet/
 /** Dateien, die den Namen tragen dürfen — mit Grund. Jeder Eintrag muss ihn noch tragen (sonst veraltet die Liste). */
 export const AUSNAHMEN: Record<string, string> = {
   'pipeline/lib/prime-meldung-riegel.ts': 'der Zugang selbst',
+  'pipeline/fetch-netflix-abzug.ts': 'Schreibziel: tauscht nur die eigenen Einträge (#abzug-) und behält den Rest roh; über leseZugeordnet gingen gesperrte Seiten beim Schreiben verloren',
   'pipeline/lib/rohfolgen-abschluss.ts': 'Schreibziel des Zuordners; gelesen wird über leseZugeordnet',
   'tools/urteile-aus-kopie.mjs': 'kopiert die Datei nur in die Wegwerf-Wurzel; gelesen wird sie vom Baum über leseZugeordnet',
   'tools/pr-nachrechnen-bot-erzeugt.mjs': 'nennt den Namen nur in der Positivliste bot-erzeugter Pfade, liest die Datei nicht',

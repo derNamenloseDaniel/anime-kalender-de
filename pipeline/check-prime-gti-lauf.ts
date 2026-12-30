@@ -54,13 +54,13 @@ const STAFFEL = { id: 900323, weg: 'B0STAFF3WG', zweite: 'B0STAFF3ZW', gti: 9003
 /** Zwei Titel an derselben Ausgabe: Die gti entscheidet nicht. */
 const GETEILT = { ids: [900324, 900325], neu: 'B0GETEILT1', gti: 900324 }
 
-function rohFilm(n: number): [string, object] {
+function rohFilm(n: number, anbieter = 'Amazon Prime Video'): [string, object] {
   const film = { id: filmId(n), tmdbId: n, titleOrig: `Probe ${n}`, titleDe: `Probe ${n}`, sprache: 'en', jahr: 2020, start: '2020-03-01', laufzeit: 90, genres: ['Animation'], land: ['US'], stimmen: 500 }
-  return [String(n), { ...film, anbieterDe: ['Amazon Prime Video'], jw: [{ anbieter: 'Amazon Prime Video', art: 'FLATRATE', url: auftrag(n) }] }]
+  return [String(n), { ...film, anbieterDe: [anbieter], jw: [{ anbieter, art: 'FLATRATE', url: auftrag(n) }] }]
 }
 
 function kulisse(): void {
-  inDaten('animationsfilme.json', Object.fromEntries(Object.values(FILM).map(rohFilm)))
+  inDaten('animationsfilme.json', Object.fromEntries(Object.values(FILM).map((n) => rohFilm(n))))
   const anime = (id: number, titleRomaji: string, url: string): object => ({ id, titleRomaji, titleDe: titleRomaji, format: 'TV', episodes: 12, streams: [{ platform: 'primevideo', url }] })
   const geteilt = GETEILT.ids.map((id) => anime(id, `Geteilt ${id}`, auftrag(GETEILT.gti)))
   schreibe('public/data/titles.json', [anime(ANIME.id, 'Probeanime', detail(ANIME.weg)), anime(STAFFEL.id, 'Der letzte Teil', detail(STAFFEL.weg)), ...geteilt])
@@ -188,6 +188,22 @@ function pruefeNachher(): void {
   assert.deepEqual(zielFilme(), [FILM.streit, FILM.offen, GETEILT.gti].map(auftrag), '… und aus dem Prüfstand; die geteilte Ausgabe bleibt offen')
 }
 
+/**
+ * Amazon leitet den Auftrag auf eine Seite mit **anderer** gti um (30.12.2026, „Sing“ und 31 weitere): Der Weg führt über einen Kanal, gemeldet ist die
+ * Kaufseite dahinter. Der Beleg steht an der Zielseite, der Auftrag behält seinen Weg ohne Urteil. Nur `prime-zugeordnet.json` verbindet beide. `fremd`: dieselbe Lage, aber die Meldung gehört einem anderen Titel.
+ */
+async function pruefeUmleitung(): Promise<void> {
+  const [umgeleitet, fremd] = [900341, 900342]
+  inDaten('animationsfilme.json', Object.fromEntries([umgeleitet, fremd].map((n) => rohFilm(n, 'RTL+ Max Amazon Channel'))))
+  inDaten('dub-confirmed.yaml', [umgeleitet, fremd].map((n) => `- anilistId: ${filmId(n)}\n  platform: primevideo\n  url: ${detail(kennung(n))}\n  dub: true\n  checkedAt: '2026-12-28'\n  note: "Amazon-Seite ${kennung(n)}: alle 1 Folge geprüft, Abos: keine Angabe, zugang=kauf, gti=${gti(n + 50)}"\n`).join(''))
+  inDaten('prime-zugeordnet.json', { [auftrag(umgeleitet)]: { titleId: filmId(umgeleitet), seite: kennung(umgeleitet) }, [auftrag(fremd)]: { titleId: filmId(FILM.ja), seite: kennung(fremd) } })
+  await baue()
+  await liste()
+  const urteile = lies<Title[]>('public/data/animationsfilme.json').map((t) => t.streams.map((s) => s.dub))
+  assert.deepEqual(urteile, [[undefined, true], [undefined, true]], 'zwei Wege je Film, der Auftrag ohne Urteil')
+  assert.deepEqual(offeneFilme(), [fremd], 'ein Beleg an der Zielseite der Umleitung nimmt den Auftrag herunter, nur beim eigenen Titel')
+}
+
 /** Der Lader liest Tabelle und JustWatch aus der Wurzel; ohne Tabelle warnt er, statt still nichts zu finden. */
 async function pruefeLader(): Promise<void> {
   process.env.AK_ROOT = wurzel
@@ -219,6 +235,7 @@ try {
   await liste()
   pruefeNachher()
   await pruefeLader()
+  await pruefeUmleitung()
   console.log('✓ prime-gti-lauf: umgeleitete Meldungen finden Film, Serie und Anime, werden abgehakt und verlassen die Prüfliste')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

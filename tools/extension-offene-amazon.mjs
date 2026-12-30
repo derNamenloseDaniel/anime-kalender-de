@@ -210,6 +210,10 @@ const ERNEUT = {
 }
 
 const JAHRESZEIT = { WINTER: 0, SPRING: 1, SUMMER: 2, FALL: 3 }
+/* Amazon leitet JustWatchs gti-Adresse auf eine Seite mit anderer Kennung um, der Beleg steht dort (30.12.2026: 32 gemeldete Titel blieben offen). */
+const zugeordnet = leseZugeordnet()
+const schwestern = schwesterSeiten(zugeordnet)
+const seiteGeprueft = (e) => [kennung(e.url), ...schwestern(e.t.id, e.url)].some((k) => geprueftePrime.kennungen.has(k))
 let schonGeprueft = 0
 let offen = {}
 for (const [asin, eintraege] of nachRang(jeAsin, 'primevideo')) {
@@ -231,7 +235,7 @@ for (const [asin, eintraege] of nachRang(jeAsin, 'primevideo')) {
     Horimiya, Jormungand und Mob Psycho 100, deren frühere Meldungen einer
     Suchadresse galten.
   */
-  if (!verdacht && eintraege.every((e) => geprueftePrime.kennungen.has(kennung(e.url)))) {
+  if (!verdacht && eintraege.every(seiteGeprueft)) {
     schonGeprueft++
     continue
   }
@@ -707,13 +711,12 @@ const liesData = (pfad) => {
 const verdachtFelder = new Map([...verdaechtig].map(([id, fall]) => [id, verdachtsFelder(fall)]))
 const { liste: offenMitFaelligen, ohneSeite } = mitFaelligen(offen, liesData('events.json'), liesData('releases.json'), todayIso(), yaml.load(belege) ?? [], verdachtFelder)
 if (ohneSeite) console.log(`  ${ohneSeite} fällige(r) Prime-Termin(e) ohne Titelseite, nicht auf der Liste`)
-/* Meldungen kommen auch unter einer anderen Kennung derselben Seite an; die Wache fragt sie mit (`auch`). */
-const zugeordnet = leseZugeordnet()
 /* Danach, was nur angenommen deutsch ist und nie gelesen wurde (`pruefliste-angenommen.mjs`), ohne die ausgeblendeten Wege. */
 const sichtbar = mitCartoons.map((t) => ({ ...t, streams: (t.streams ?? []).filter((s) => !ausgeblendet(t, 'primevideo', s, regeln(wurzel))) }))
 const angenommen = mitAngenommenen(offenMitFaelligen, sichtbar, ladeHandbelege(), zugeordnet, { gesehen: geprueftePrime.kennungen, name: listenName })
 if (angenommen.dazu) console.log(`  ${angenommen.dazu} Seite(n) mit nur angenommenem Deutsch hinten angestellt`)
-offen = mitSchwesterAdressen(angenommen.liste, schwesterSeiten(zugeordnet))
+/* Meldungen kommen auch unter einer anderen Kennung derselben Seite an; die Wache fragt sie mit (`auch`). */
+offen = mitSchwesterAdressen(angenommen.liste, schwestern)
 
 writeFileSync(
   resolve(wurzel, 'extension/offene-amazon.js'),

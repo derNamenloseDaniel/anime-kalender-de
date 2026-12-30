@@ -7,7 +7,7 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 <!-- anime:start -->
 ## Anime
 
-Flagge „Deutsch“: 58 Wege, nur Hinweis: 2.
+Flagge „Deutsch“: 57 Wege, nur Hinweis: 2.
 
 JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 9, Mehrteiler 23.
 
@@ -16,7 +16,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 163 | 0 | 0.0 % | Flagge |
+| primevideo | 164 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 

@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-30T16:02:19.357Z",
+  "scrapedAt": "2026-12-30T18:02:09.664Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
+    "schon in einem Rubrik-Feed gelesen": 7,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
-    "schon in einem Rubrik-Feed gelesen": 6,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -92,6 +92,76 @@
         {
           "iso": "2026-12-31",
           "context": "er das Anime-Programm an Heiligabend verpasst hat, erhält am morgigen 31. Dezember 2026 ab 07:30 Uhr erneut die Gelegenheit, sich fünf Filme"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix kündigt vier neue Anime-Simulcasts für Winter 2027 an",
+      "articleUrl": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+      "publishedAt": "2026-12-30",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-06",
+          "context": "ür euch zusammen. Vier Simulcasts im Januar 2027 Den Auftakt macht am 6. Januar 2027 die Fantasy-Romanze »Bride of the Barrier Master«, die"
+        },
+        {
+          "month": "2027-01",
+          "context": "ir fassen alle Details noch einmal für euch zusammen. Vier Simulcasts im Januar 2027 Den Auftakt macht am 6. Januar 2027 die Fantasy-Romanze"
+        }
+      ],
+      "dub": "ja",
+      "zeiten": [
+        {
+          "tag": "Samstag",
+          "zeit": "17:15",
+          "satz": "ändern sich schlagartig, als der Magierclan-Anführer Saku Ichinomiya auf sie aufmerksam wird und ihr einen Heiratsantrag macht. »Hirayasumi« Start: 9. Januar 2027 Simulcast: Jeden Samstag um 17:15 Uhr Sprache: Japanisch (UT) Stream: Netflix"
+        }
+      ],
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX wiederholt »Welcome to Demon School! Iruma-kun«",
+      "articleUrl": "https://www.anime2you.de/news/1090383/prosieben-maxx-wiederholt-iruma-kun/",
+      "publishedAt": "2026-12-30",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-22",
+          "context": "027 Die erste »Welcome to Demon School! Iruma-kun«-Staffel ist ab dem 22. Januar 2027 jeweils von Montag bis Freitag um 16:45 Uhr erneut […]"
+        },
+        {
+          "month": "2027-01",
+          "context": "gen Wochen erneut ausstrahlen wird. Wir fassen zusammen. Wiederholung ab Januar 2027 Die erste »Welcome to Demon School! Iruma-kun«-Staffel"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ProSieben MAXX holt »Dragon Ball Z Kai« erneut zurück",
+      "articleUrl": "https://www.anime2you.de/news/1090372/prosieben-maxx-holt-dragon-ball-z-kai-zurueck/",
+      "publishedAt": "2026-12-30",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-19",
+          "context": "ng ab Januar 2027 Die Wiederholung von »Dragon Ball Z Kai« startet am 19. Januar 2027 um 17:45 Uhr mit der ersten Episode auf ProSieben MAXX"
+        },
+        {
+          "iso": "2027-01-20",
+          "context": "r 2027 um 17:45 Uhr mit der ersten Episode auf ProSieben MAXX. Ab dem 20. Januar […] Der Beitrag ProSieben MAXX holt »Dragon Ball Z Kai« e"
+        },
+        {
+          "month": "2027-01",
+          "context": "gen Wochen erneut ausstrahlen wird. Wir fassen zusammen. Wiederholung ab Januar 2027 Die Wiederholung von »Dragon Ball Z Kai« startet am 19."
         }
       ],
       "dub": "unklar",

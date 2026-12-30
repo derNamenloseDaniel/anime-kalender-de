@@ -1,6 +1,6 @@
 # Was JustWatch zu offenen Verweisen sagt
 
-Stand: 2026-12-29. Erzeugt von `npm run data:justwatch`.
+Stand: 2026-12-30. Erzeugt von `npm run data:justwatch`.
 
 **Das sind Kandidaten, keine Belege.** Die Angabe gilt der **Serie**, nicht der
 einzelnen Folge — bei „Kill Blue" meldet JustWatch `de` für alle zwölf, belegt
@@ -47,7 +47,7 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
 ## Titel ganz ohne Bezugsweg
 
-45 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
+49 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
 Ein Titel im Hauptbestand hat per Definition eine belegte deutsche Synchro; das 🇩🇪 sagt,
 dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 
@@ -79,11 +79,15 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 | [undefined](https://anime-kalender.de/#/datenbank?t=-120126) | [Disney Plus](https://www.disneyplus.com/browse/entity-4d6b96db-ac16-458c-b2c2-060aa470a218) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-117074) | [Disney Plus](https://www.disneyplus.com/browse/entity-e8e91af6-5356-40f5-bb12-f7432dcec4fb) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-94661) | [Netflix](https://www.netflix.com/title/81020066), [Netflix Kids](https://www.netflix.com/title/81020066) |
+| [Mighty Mops](https://anime-kalender.de/#/datenbank?t=-92803) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.82d11546-090a-486f-b772-dacf3f27995c) 🇩🇪 |
 | [Der kleine Bheem – einfach stark](https://anime-kalender.de/#/datenbank?t=-88393) | [Netflix](https://www.netflix.com/title/80211492), [Netflix Kids](https://www.netflix.com/title/80211492), [Netflix Standard with Ads](https://www.netflix.com/title/80211492) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-218998) | [Disney Plus](https://www.disneyplus.com/browse/entity-4fd733c9-0097-4eda-850b-7ddd3e6f5ebb) |
 | [Mirette ermittelt](https://anime-kalender.de/#/datenbank?t=-82075) | [KiKA](https://www.kika.de/mirette-ermittelt/mirette-ermittelt-100) |
+| [Dennis & Fletscher – Blämtastisch!](https://anime-kalender.de/#/datenbank?t=-74879) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.fb6562e8-c175-40c9-9a39-7dc59a992133) 🇩🇪 |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-71819) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d8ae79b2-3f2f-7f4b-43e2-7d08428286b5), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d8ae79b2-3f2f-7f4b-43e2-7d08428286b5) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-70933) | [Disney Plus](https://www.disneyplus.com/browse/entity-ccf1f1a3-7509-435e-aae1-88eb6b3342b0) |
+| [undefined](https://anime-kalender.de/#/datenbank?t=-82279) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.31204e4d-6e51-4570-b743-d3e3e0f824ee) 🇩🇪 |
+| [Noddy, der kleine Detektiv](https://anime-kalender.de/#/datenbank?t=-73811) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d60620c0-048b-40d6-8f42-a0748e400c28) 🇩🇪 |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-67111) | [Crunchyroll](https://www.crunchyroll.com/watch/GN7UDV5QV) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-224231) | [Netflix](https://www.netflix.com/title/80048100), [Netflix Standard with Ads](https://www.netflix.com/title/80048100) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-61174) | [Netflix](https://www.netflix.com/title/81245457) |

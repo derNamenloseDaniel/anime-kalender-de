@@ -1,7 +1,7 @@
-# Belege ohne Fundstelle (86)
+# Belege ohne Fundstelle (85)
 
 Je Adresse die Titel, für die die letzte Lesung keine Zeile mit Titel und Termin gefunden hat (Fundstelle nur außerhalb des Bildausschnitts zählt nicht; Adressen ohne zugeordneten Titel und aniSearch-Kurzadressen neben ihrer Slug-Form fehlen). Von Hand prüfen: steht der Name im Seitentext, hat das Lesen die Marke verloren (der Lauf meldet es als Warnung „stehen im Seitentext, haben aber keine Marke“); sonst nennt der Artikel den Titel oder den Termin nicht, oder in verschiedenen Zeilen. Fehlt eines davon, ist der Beleg hinfällig und der Termin braucht eine andere Quelle.
-Stand je Titel (188): 69 durch eine andere Adresse mit demselben Tag markiert, 11 von Hand belegt, 57 unsicher, 51 ungeprüft.
+Stand je Titel (187): 69 durch eine andere Adresse mit demselben Tag markiert, 11 von Hand belegt, 57 unsicher, 50 ungeprüft.
 Handeinträge ohne Wirkung, Adresse belegt den Titel nicht (5): https://www.anime2you.de/news/1086054/crunchyroll-winter-2027-simulcasts/ (177704), https://www.joyn.de/serien/clannad-dpp0mkvw37d3 (2167), https://www.joyn.de/serien/clannad-dpp0mkvw37d3 (4181), https://www.joyn.de/serien/to-love-ru-darkness (13663), https://www.joyn.de/filme/akira (47).
 
 - https://www.anime2you.de/news/1044447/miss-kobayashis-dragon-maid-steelbook-edition/ (gelesen 2026-12-15) — Kobayashi-san Chi no Maidragon S (107717) [unsicher 2026-12-24: Staffel 2 Steelbook mit deutscher Sprache; der Termin 6.11. dort ist überholt (heute 4.12.)]
@@ -13,7 +13,7 @@ Handeinträge ohne Wirkung, Adresse belegt den Titel nicht (5): https://www.anim
 - https://news.animationdigitalnetwork.com/de/2026/05/22/adn-animagic-live-synchro-mit-mayumi-tanaka/ (gelesen 2026-12-06) — Dragon Ball Super (21175) [anderswo markiert], Dan Da Dan (171018) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen], Dan Da Dan: Staffel 2 (185660) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen]
 - https://news.animationdigitalnetwork.com/de/2026/09/30/tougen-anki-start-von-staffel-2-im-simulcast-bei-adn/ (gelesen 2026-12-10) — Tougen Anki (177474) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen]
 - https://news.animationdigitalnetwork.com/de/2026/06/01/sailor-moon-sailor-stars-staffel-5-im-stream-bei-adn/ (gelesen 2026-11-30) — Sailor Moon: Das Mädchen mit den Zauberkräften (530) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen], Bishoujo Senshi Sailor Moon R (740) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen], Bishoujo Senshi Sailor Moon S (532) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen], Bishoujo Senshi Sailor Moon SuperS (1239) [unsicher 2026-12-24: ADN wird nicht abgerufen; Zeile mit Titel und Termin nicht nachgelesen]
-- https://www.anime2you.de/news/1044367/kaiju-no-8-staffel-2-disc-release/ (gelesen 2026-12-29) — Kaiju No. 8 – Staffel 2 – Komplettbox (178754) [unsicher 2026-12-24: Komplettbox mit deutscher Synchro; der Termin 4.12. dort ist überholt (heute 5.3.)]
+- https://www.anime2you.de/news/1044367/kaiju-no-8-staffel-2-disc-release/ (gelesen 2026-12-15) — Kaiju No. 8 – Staffel 2 – Komplettbox (178754) [unsicher 2026-12-24: Komplettbox mit deutscher Synchro; der Termin 4.12. dort ist überholt (heute 5.3.)]
 - https://de.wikipedia.org/wiki/Pok%C3%A9mon_(Anime)/Horizonte (gelesen 2026-12-16) — Pokémon Horizonte – Staffel 4 (158871) [unsicher 2026-12-24: nennt 20.11.2026 für Staffel 4, den TV-Start 16.09. nicht]
 - https://de.wikipedia.org/wiki/Detektiv_Conan/Episodenliste (gelesen 2026-12-13) — Detective Conan (235) [unsicher 2026-12-24: nennt keine ProSieben-MAXX-Ausstrahlung 2026; der Termin stammt aus tv.de]
 - https://de.wikipedia.org/wiki/Dragon_Ball/Episodenliste (gelesen 2026-12-13) — Dragon Ball (223) [unsicher 2026-12-24: nennt weder ProSieben MAXX noch 2026; der Termin stammt aus tv.de]
@@ -77,16 +77,15 @@ Handeinträge ohne Wirkung, Adresse belegt den Titel nicht (5): https://www.anim
 - https://www.anime2you.de/news/1088255/tv-guide-52-2026/ (gelesen 2026-12-28) — Beyblade X (165159), Dragon Ball (223), Pokémon Journeys: The Series (112153), Dororo (101347)
 - https://www.anime2you.de/news/1089860/tv-guide-53-2026/ (gelesen 2026-12-28) — ONE PIECE (21) [anderswo markiert], Black Clover (97940) [anderswo markiert], Higurashi: When They Cry - GOU (114446) [anderswo markiert], The Promised Neverland (101759) [anderswo markiert], Akame ga Kill: Schwerter der Assassinen (20613) [anderswo markiert], Dragon Ball (223), Detective Conan (235) [anderswo markiert]
 - https://www.anime2you.de/news/1072136/anime-tv-programm-47-2026/ (gelesen 2026-12-28) — Eyeshield 21 (15), Mahou Shoujo Tokushusen Asuka (103222) [anderswo markiert]
-- https://www.kinoheld.de/film/asterix-erobert-rom (gelesen 2026-12-29) — Asterix erobert Rom (-100009385)
-- https://www.kinoheld.de/film/asterix-der-gallier (gelesen 2026-12-29) — Asterix der Gallier (-100011047)
-- https://www.kinoheld.de/film/asterix-und-kleopatra-6b28820ee99c6 (gelesen 2026-12-29) — Asterix und Kleopatra (-100009929)
-- https://www.kinoheld.de/film/shrek (gelesen 2026-12-29) — Shrek 5 (-100421892)
-- https://www.kinoheld.de/film/il-lungo-il-corto-il-gatto (gelesen 2026-12-29) — Gatto (-101497464)
-- https://www.kinoheld.de/film/die-eiskoenigin-voellig-unverfroren (gelesen 2026-12-29) — Die Eiskönigin 3 (-101024604)
-- https://www.kinoheld.de/film/die-unglaublichen-2 (gelesen 2026-12-29) — Die Unglaublichen 3 (-101327821)
-- https://www.kinoheld.de/film/teenage-mutant-ninja-turtles-mutant-mayhem (gelesen 2026-12-29) — Teenage Mutant Ninja Turtles: Mutant Mayhem 2 (-101156621)
-- https://www.kinoheld.de/film/coco-lebendiger-als-das-leben (gelesen 2026-12-29) — Coco 2 (-101451567)
-- https://www.kinoheld.de/film/donkey-days (gelesen 2026-12-29) — Donkey (-101110132)
-- https://www.kinoheld.de/film/above-the-clouds-high-altitude-adventures (gelesen 2026-12-29) — High in the Clouds (-100656618)
-- https://www.kinoheld.de/film/prinzessin-lillifee-entdecke-die-zauberkraft-6b24c2cbde1dd (gelesen 2026-12-29) — Prinzessin Lillifee: Entdecke die Zauberkraft (-101851942)
-- https://www.kinoheld.de/film/team-krabbel-6b21e3b442624 (gelesen 2026-12-29) — Team Krabbel (-101555734)
+- https://www.kinoheld.de/film/asterix-erobert-rom (gelesen 2026-12-30) — Asterix erobert Rom (-100009385)
+- https://www.kinoheld.de/film/asterix-der-gallier (gelesen 2026-12-30) — Asterix der Gallier (-100011047)
+- https://www.kinoheld.de/film/asterix-und-kleopatra-6b28820ee99c6 (gelesen 2026-12-30) — Asterix und Kleopatra (-100009929)
+- https://www.kinoheld.de/film/shrek (gelesen 2026-12-30) — Shrek 5 (-100421892)
+- https://www.kinoheld.de/film/il-lungo-il-corto-il-gatto (gelesen 2026-12-30) — Gatto (-101497464)
+- https://www.kinoheld.de/film/die-eiskoenigin-voellig-unverfroren (gelesen 2026-12-30) — Die Eiskönigin 3 (-101024604)
+- https://www.kinoheld.de/film/die-unglaublichen-2 (gelesen 2026-12-30) — Die Unglaublichen 3 (-101327821)
+- https://www.kinoheld.de/film/teenage-mutant-ninja-turtles-mutant-mayhem (gelesen 2026-12-30) — Teenage Mutant Ninja Turtles: Mutant Mayhem 2 (-101156621)
+- https://www.kinoheld.de/film/coco-lebendiger-als-das-leben (gelesen 2026-12-30) — Coco 2 (-101451567)
+- https://www.kinoheld.de/film/donkey-days (gelesen 2026-12-30) — Donkey (-101110132)
+- https://www.kinoheld.de/film/above-the-clouds-high-altitude-adventures (gelesen 2026-12-30) — High in the Clouds (-100656618)
+- https://www.kinoheld.de/film/prinzessin-lillifee-entdecke-die-zauberkraft-6b24c2cbde1dd (gelesen 2026-12-30) — Prinzessin Lillifee: Entdecke die Zauberkraft (-101851942)

@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 46
+    "2026-12": 48
   },
   "gesehen": {
     "26341901:netflix": {
@@ -1482,7 +1482,7 @@
       "imdbId": "tt31589662",
       "tmdbId": "tv/243875",
       "dienst": "prime",
-      "am": "2026-12-13",
+      "am": "2026-12-29",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -8020,7 +8020,7 @@
       "imdbId": "tt5622316",
       "tmdbId": "tv/85077",
       "dienst": "prime",
-      "am": "2026-11-27",
+      "am": "2026-12-29",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -12860,8 +12860,8 @@
       "imdbId": "tt9304186",
       "tmdbId": "tv/100435",
       "dienst": "prime",
-      "am": "2026-11-18",
-      "deutsch": false,
+      "am": "2026-12-30",
+      "deutsch": true,
       "deutschBeiDienst": false
     },
     "removed:3961:prime": {
@@ -20739,7 +20739,106 @@
       "am": "2026-12-25",
       "deutsch": false,
       "deutschBeiDienst": false
+    },
+    "new:27773549:disney": {
+      "art": "new",
+      "titel": "Die Beni Challenge",
+      "originalTitel": "Die Beni Challenge",
+      "imdbId": "tt42828999",
+      "tmdbId": "tv/120995",
+      "dienst": "disney",
+      "am": "2026-12-29",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:19988882:prime": {
+      "art": "new",
+      "titel": "Happy Ending",
+      "originalTitel": "DIA Happy Ending",
+      "imdbId": "tt33405580",
+      "tmdbId": "tv/271877",
+      "dienst": "prime",
+      "am": "2026-12-29",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:28673799:netflix": {
+      "art": "new",
+      "titel": "High Korea: Under the Influence",
+      "originalTitel": "High Korea: 약한 사람들",
+      "imdbId": "tt52775411",
+      "tmdbId": "tv/344317",
+      "dienst": "netflix",
+      "am": "2026-12-29",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:28707454:netflix": {
+      "art": "new",
+      "titel": "Million Dollar Secret: Mexico",
+      "originalTitel": "Secreto Millonario",
+      "imdbId": "tt51593681",
+      "tmdbId": "tv/344510",
+      "dienst": "netflix",
+      "am": "2026-12-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:27883795:disney": {
+      "art": "new",
+      "titel": "Animal Oddballs",
+      "originalTitel": "Animal Oddballs",
+      "imdbId": "tt50930548",
+      "tmdbId": "tv/343816",
+      "dienst": "disney",
+      "am": "2026-12-28",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:28726496:disney": {
+      "art": "new",
+      "titel": "Overkill: What Happened to Todd Stermer?",
+      "originalTitel": "Overkill: What Happened to Todd Stermer?",
+      "imdbId": "tt52829160",
+      "tmdbId": "tv/345210",
+      "dienst": "disney",
+      "am": "2026-12-28",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:27769253:prime": {
+      "art": "removed",
+      "titel": "One Shot: The Football Factory",
+      "originalTitel": "One Shot: The Football Factory",
+      "imdbId": "tt27618595",
+      "tmdbId": "tv/213545",
+      "dienst": "prime",
+      "am": "2026-12-30",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:58549:prime": {
+      "art": "removed",
+      "titel": "Каменская - 2",
+      "originalTitel": "Каменская - 2",
+      "imdbId": "tt0370827",
+      "tmdbId": "tv/80512",
+      "dienst": "prime",
+      "am": "2026-12-30",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:27791640:prime": {
+      "art": "removed",
+      "titel": "Albert Einstein",
+      "originalTitel": "Albert Einstein",
+      "imdbId": "tt0302244",
+      "tmdbId": "tv/316425",
+      "dienst": "prime",
+      "am": "2026-12-29",
+      "deutsch": true,
+      "deutschBeiDienst": true
     }
   },
-  "fetchedAt": "2026-12-28T04:13:36.767Z"
+  "fetchedAt": "2026-12-30T04:11:07.567Z"
 }

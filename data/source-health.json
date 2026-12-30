@@ -83,7 +83,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-30T06:18:11.997Z",
-    "lastRun": "2026-12-30T11:46:47.731Z",
+    "lastRun": "2026-12-30T12:10:54.180Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -112,10 +112,9 @@
     "lastCount": 11
   },
   "vorfaelle": {
-    "lastOk": "2026-12-30T11:46:41.945Z",
-    "lastRun": "2026-12-30T11:46:41.945Z",
-    "lastCount": 0,
-    "leerSeit": "2026-12-30T11:46:41.945Z"
+    "lastOk": "2026-12-30T12:10:48.275Z",
+    "lastRun": "2026-12-30T12:10:48.275Z",
+    "lastCount": 1
   },
   "crunchyroll-neu": {
     "lastOk": "2026-12-30T12:01:37.996Z",

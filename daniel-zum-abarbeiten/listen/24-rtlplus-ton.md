@@ -8,7 +8,7 @@ Nicht aufgeführt: 45 weitere RTL+-Wege mit „deutsch“ (Festlegung „RTL+ is
 
 | Titel | Kennung | Start | Seite | Quelle | Deutsch / kein Deutsch / nicht da |
 |---|---|---|---|---|---|
-| Das letzte Einhorn | 5000004 | 24.12.2026 | Titelseite fehlt | [Artikel](https://www.anime2you.de/news/1088208/streaming-guide-52-2026/) | |
+| Das letzte Einhorn | 5000004 | 24.12.2026 | [öffnen](https://plus.rtl.de/video-tv/filme/das-letzte-einhorn-1000024503) | [Artikel](https://www.anime2you.de/news/1088208/streaming-guide-52-2026/) | |
 | Die Biene Maja | 2571 | 15.12.2026 | [öffnen](https://plus.rtl.de/biene-maja-p_269132) | [Artikel](https://www.anime2you.de/news/1084799/streaming-guide-51-2026/) | |
 | Die Biene Maja | 8373 | 15.12.2026 | Titelseite fehlt | [Artikel](https://www.anime2you.de/news/1084799/streaming-guide-51-2026/) | |
 | Dragon Ball Daima | 170083 | 25.09.2026 | [öffnen](https://plus.rtl.de/doragon-boru-daima-p_70220) | [Artikel](https://www.anime2you.de/news/1039738/dragon-ball-daima-toggo-rtl-starttermin/) | |

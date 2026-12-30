@@ -4,23 +4,25 @@ Stand 2026-12-30 · **keine Verweise ohne Angabe**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**.
 
-## Nur angenommen, Seite nie gelesen (60)
+## Nur angenommen, Seite nie gelesen (67)
 
 Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 
 | Titel | Kennung | Seite |
 |---|---|---|
 | Solo Leveling: Arise from the Shadow | 176496 | [öffnen](https://www.joyn.de/serien/solo-leveling) |
+| Oshi no Ko: Mein Star | 150672 | [öffnen](https://www.joyn.de/serien/oshi-no-ko-mein-star) |
 | Clannad: After Story | 4181 | [öffnen](https://www.joyn.de/serien/clannad-dpp0mkvw37d3) |
+| Prinzessin Mononoke | 164 | [öffnen](https://www.joyn.de/filme/prinzessin-mononoke-bprjktt7yexi) |
 | Solo Leveling | 151807 | [öffnen](https://www.joyn.de/serien/solo-leveling) |
 | Kaiju No. 8 | 153288 | [öffnen](https://www.joyn.de/serien/kaiju-no-8) |
 | The Promised Neverland | 101759 | [öffnen](https://www.joyn.de/serien/the-promised-neverland) |
 | The Eminence in Shadow: 2nd Season | 161964 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
+| One Piece | 21 | [öffnen](https://www.joyn.de/serien/one-piece) |
 | The Eminence in Shadow | 130298 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
 | No Game No Life Zero | 21875 | [öffnen](https://www.joyn.de/filme/no-game-no-life-zero-bputq4r45t4s) |
 | Chainsaw Man | 127230 | [öffnen](https://www.joyn.de/serien/chainsaw-man) |
 | Kanon | 1530 | [öffnen](https://www.joyn.de/serien/kanon) |
-| Fairy Tail | 6702 | [öffnen](https://www.joyn.de/serien/fairy-fails) |
 | Das wandelnde Schloss | 431 | [öffnen](https://www.joyn.de/filme/das-wandelnde-schloss) |
 | Hell’s Paradise: Staffel 2 | 166613 | [öffnen](https://www.joyn.de/serien/hells-paradise) |
 | Kaiju No. 8: Staffel 2 | 178754 | [öffnen](https://www.joyn.de/serien/kaiju-no-8) |
@@ -30,6 +32,7 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Reincarnated as a Sword | 139587 | [öffnen](https://www.joyn.de/serien/reincarnated-as-a-sword) |
 | My Hero Academia: Two Heroes | 100723 | [öffnen](https://www.joyn.de/filme/my-hero-academia-two-heroes) |
 | Clannad: OVA - Das Tomoyo Kapitel | 4059 | [öffnen](https://www.joyn.de/serien/clannad-dpp0mkvw37d3/1-24-ova-das-tomoyo-kapitel) |
+| Die Legende der Prinzessin Kaguya | 16664 | [öffnen](https://www.joyn.de/filme/die-legende-der-prinzessin-kaguya) |
 | Der Mohnblumenberg | 10029 | [öffnen](https://www.joyn.de/filme/der-mohnblumenberg) |
 | Arrietty: Die wundersame Welt der Borger | 7711 | [öffnen](https://www.joyn.de/filme/arrietty-die-wundersame-welt-der-borger-bp0op42zcgpe) |
 | Clannad: After Story - Das Kyou-Kapitel | 6351 | [öffnen](https://www.joyn.de/serien/clannad-dpp0mkvw37d3/2-25-das-kyou-kapitel) |
@@ -44,9 +47,13 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Detektiv Conan | 235 | [öffnen](https://www.joyn.de/serien/detektiv-conan) |
 | Higurashi: When They Cry Gou | 114446 | [öffnen](https://www.joyn.de/serien/higurashi-when-they-cry-gou) |
 | K: Seven Stories Movie 1 - R:B - Blaze | 21798 | [öffnen](https://www.joyn.de/filme/k-seven-stories-movie-5) |
+| Digimon Adventure tri. - Chapter 6: Our Future | 100181 | [öffnen](https://www.joyn.de/filme/digimon-adventure-tri-chapter-6-our-future) |
 | K: Seven Stories Movie 2 - Side:Blue - Like Sirius | 102346 | [öffnen](https://www.joyn.de/filme/k-seven-stories-movie-2) |
+| Digimon Adventure tri. Chapter 4: Lost | 97734 | [öffnen](https://www.joyn.de/filme/digimon-adventure-tri-chapter-4-lost) |
+| Digimon Adventure tri. Chapter 5: Coexistence | 98402 | [öffnen](https://www.joyn.de/filme/digimon-adventure-tri-chapter-5-coexistence) |
 | To Love Ru: Darkness | 13663 | [öffnen](https://www.joyn.de/serien/to-love-ru-darkness) |
 | Higurashi: When They Cry Sotsu | 131149 | [öffnen](https://www.joyn.de/serien/higurashi-when-they-cry-gou) |
+| Ponyo: Das große Abenteuer am Meer | 2890 | [öffnen](https://www.joyn.de/filme/ponyo-das-grosse-abenteuer-am-meer) |
 | Eyeshield 21 | 15 | [öffnen](https://www.joyn.de/serien/eyeshield-21) |
 | Dragon Ball | 223 | [öffnen](https://www.joyn.de/serien/dragonball) |
 | Love and Lies | 98320 | [öffnen](https://www.joyn.de/serien/love-and-lies) |

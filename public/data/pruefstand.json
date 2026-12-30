@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-12-29T16:39:12.820Z",
+ "erzeugtAm": "2026-12-30T04:53:16.281Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
    "gemeldet": 1538,
-   "gesamt": 1607,
-   "offen": 69,
+   "gesamt": 1610,
+   "offen": 72,
    "ohneSeite": 2,
    "suchAdressen": [
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
@@ -34,6 +34,10 @@
      "url": "https://www.amazon.de/gp/video/detail/B0FF9V23Y4",
      "titel": "Kaiju No. 8: Staffel 2 (Kaiju No. 8 Season 2)",
      "erneut": "Zuordnung: Der Beleg nennt Folgen bis 12, unser Titel hat 11 — bitte die Folgen hier melden, damit ihre Titel zeigen, welche Folge wohin gehört"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.4c59c632-1a81-4a20-8dde-ae3b4790a25f",
+     "titel": "Twittering Birds Never Fly: Don’t Stay Gold (Twittering Birds Never Fly: Don't Stay Gold)"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CH86XWR9",
@@ -145,6 +149,10 @@
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.ad452330-89ab-45cb-a17c-1f9acdcd876e",
      "titel": "Mr. Bean - Die Cartoon-Serie (Mr. Bean: The Animated Series)",
      "hinweis": "Staffeln unklar: TMDB zählt 182 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.3d0a53bc-05e6-40d9-a825-1236050a246d",
+     "titel": "Leon"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.52e90252-104c-4190-8cc9-eb5407a4d903",
@@ -619,7 +627,7 @@
    "gemeldet": 975,
    "gesamt": 1106,
    "offen": 131,
-   "ohneSeite": 15,
+   "ohneSeite": 16,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
     {
@@ -1329,25 +1337,6 @@
     "5ecc8b00-79fd-4c1a-81ed-f44260ef38d4": 13,
     "8220ebf4-997c-4874-816d-4fdaa82c4ebb": 26
    }
-  },
-  {
-   "name": "Suchadressen",
-   "plattform": "suchadressen",
-   "gemeldet": 0,
-   "gesamt": 1,
-   "offen": 1,
-   "titel": 0,
-   "ohneSeite": 1,
-   "ziel": "https://crunchyroll.com",
-   "ziele": [
-    {
-     "url": "https://crunchyroll.com",
-     "titel": "Magical Buffs: The Support Caster Is Stronger Than He Realized!"
-    }
-   ],
-   "naechster": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
-   "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 9
   }
  ]
 }

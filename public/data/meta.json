@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T17:21:28.800Z",
+  "generatedAt": "2026-12-30T13:20:32.919Z",
   "titleCount": 2946,
-  "belegtCount": 2665,
-  "releaseCount": 1218,
-  "eventCount": 5208,
+  "belegtCount": 2670,
+  "releaseCount": 1224,
+  "eventCount": 5214,
   "genres": [
     "Action",
     "Adventure",
@@ -218,8 +218,8 @@
     "Crunchyroll",
     "KIXI Select Amazon Channel",
     "Wow Fiction Amazon Channel",
-    "KIXI",
     "Jpc",
+    "KIXI",
     "Shahid VIP",
     "Amazon Prime (Pokémon TV)",
     "Hugendubel",
@@ -277,6 +277,7 @@
     "Mubi",
     "Mubi Amazon Channel",
     "Pokémon TV",
+    "Redlight Cinema Amazon Channel",
     "Sony Pictures Core Amazon Channel",
     "Sooner",
     "Sun Nxt",
@@ -337,7 +338,7 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 44,
+      "gemeldet": 50,
       "bestaetigt": 156,
       "widerlegt": 3
     },

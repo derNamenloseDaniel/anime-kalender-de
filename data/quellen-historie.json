@@ -2666,7 +2666,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/07/30/urusei-yatsura-erscheint-mit-synchro-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2022-10-13"
     }
   ],
@@ -2683,7 +2683,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/07/30/urusei-yatsura-erscheint-mit-synchro-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2024-01-11"
     }
   ],
@@ -13944,6 +13944,60 @@
       "url": "https://www.anime2you.de/news/1089860/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-10689-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-07",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-11763-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-14",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-237-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-21",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-67-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-28",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-21192-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-28",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-7674-adn": [
+    {
+      "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-11",
       "stand": "aktuell"
     }
   ]

@@ -9,7 +9,7 @@ Der Vorschlag stammt aus einem Namensvergleich und ist **kein Beleg**:
 gehört die gemeldete Adresse als zusätzlicher Verweis an den Titel; stimmt er
 nicht, gehört die Zeile gestrichen.
 
-Stand: 2026-12-29
+Stand: 2026-12-30
 
 ## Was hier zu tun ist
 
@@ -411,7 +411,6 @@ nicht. Vier Fälle, vier Handgriffe:
 | primevideo | https://www.amazon.de/dp/B0CHN2GVS3 | Mob Psycho 100 | dub | [Mob Psycho 100](https://anilist.co/anime/21507) | Nicht zugeordnet: gleiche gti wie Titel 101338, aber der Name „Mob Psycho 100“ meint einen anderen Titel |
 | primevideo | https://www.amazon.de/dp/B0CW8YWYS2 | Mob Psycho 100 | dub | [Mob Psycho 100](https://anilist.co/anime/21507) | Name stimmt, aber Seite nennt 1 Folgen, der Titel hat 12: den richtigen Titel wählen, die Seite als Verweis eintragen |
 | primevideo | https://www.amazon.de/dp/B0FVF1Z7TQ | Naruto Shippuden | kein_dub | [Naruto Shippuden](https://anilist.co/anime/1735) | Name stimmt, aber Seite nennt 7 Folgen, der Titel hat 500: den richtigen Titel wählen, die Seite als Verweis eintragen |
-| primevideo | https://www.amazon.de/dp/0JOC1T1CK4VR96225HXIV13W4F | Twittering Birds never fly - Don't stay gold - OVA | dub | — | Kein Treffer im Bestand: Seite öffnen, Titel anlegen oder verwerfen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0CJCL64CK | Attack on Titan: Staffel 2 (Attack on Titan Season 2) — Staffel 1 der Seite B0HN4HHTKT gehört nicht zum Auftragstitel | dub | [Attack on Titan: Staffel 2](https://anilist.co/anime/20958) | Seite B0HN4HHTKT als Verweis an ihren Staffel-Titel eintragen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0CHKN2HGQ | Chainsaw Man — Staffel 2 in der Reihe nicht zu bestimmen | kein_dub | [Chainsaw Man](https://anilist.co/anime/127230) | Seite B0FJVRHF97 als Verweis an den Titel von Staffel 2 eintragen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0CHKN2HGQ | Chainsaw Man — Staffel 4 in der Reihe nicht zu bestimmen | weg | [Chainsaw Man](https://anilist.co/anime/127230) | Seite B0H15ZPHJK als Verweis an den Titel von Staffel 4 eintragen |

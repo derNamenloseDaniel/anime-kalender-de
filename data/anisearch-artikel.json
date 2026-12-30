@@ -28354,6 +28354,28 @@
     "fetchedAt": "2026-10-06T06:40:00.220Z",
     "stand": 1
   },
+  "9191": {
+    "ean": "4260017062163",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "Rapid Eye Movies HE GmbH",
+    "umfang": "Film",
+    "medium": "DVD",
+    "enthalten": [
+      {
+        "anisearchId": 2627,
+        "typ": "Film",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2026-12-30T05:14:11.322Z",
+    "stand": 1
+  },
   "9193": {
     "ean": "4260017062217",
     "audio": [
@@ -210159,6 +210181,30 @@
     "fetchedAt": "2026-12-28T05:07:21.770Z",
     "stand": 1
   },
+  "223707": {
+    "tag": "2027-02-19",
+    "tagSeit": "2026-12-30",
+    "ean": "4013575720279",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "LEONINE Anime",
+    "umfang": "Film",
+    "medium": "Blu-ray + 4K UHD",
+    "enthalten": [
+      {
+        "anisearchId": 3320,
+        "typ": "Film",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2026-12-30T05:13:58.163Z",
+    "stand": 1
+  },
   "224497": {
     "tag": "2027-03-08",
     "ean": "5061085520338",
@@ -210206,6 +210252,35 @@
       }
     ],
     "fetchedAt": "2026-12-28T05:07:08.785Z",
+    "stand": 1
+  },
+  "225282": {
+    "tag": "2027-03-25",
+    "tagSeit": "2026-12-30",
+    "ean": "4020628529512",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "KSM Anime",
+    "umfang": "Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 2176,
+        "typ": "OVA",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 1191,
+        "typ": "TV-Serie",
+        "folgen": 24
+      }
+    ],
+    "fetchedAt": "2026-12-30T05:13:51.677Z",
     "stand": 1
   },
   "225284": {
@@ -210374,6 +210449,50 @@
     "fetchedAt": "2026-12-28T05:07:15.280Z",
     "stand": 1
   },
+  "225466": {
+    "tag": "2027-03-19",
+    "tagSeit": "2026-12-30",
+    "ean": "7630017545046",
+    "audio": [
+      "Japanisch",
+      "Deutsch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "Crunchyroll",
+    "umfang": "Film",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 1441,
+        "typ": "Film",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 2849,
+        "typ": "Film",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 1054,
+        "typ": "Film",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 1269,
+        "typ": "Film",
+        "folgen": 1
+      },
+      {
+        "anisearchId": 3449,
+        "typ": "Film",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2026-12-30T05:14:18.017Z",
+    "stand": 1
+  },
   "225470": {
     "tag": "2027-03-05",
     "ean": "7630017545732",
@@ -210395,6 +210514,23 @@
       }
     ],
     "fetchedAt": "2026-12-28T05:07:47.747Z",
+    "stand": 1
+  },
+  "225519": {
+    "tag": "2027-03-23",
+    "tagSeit": "2026-12-30",
+    "ean": "0816726020280",
+    "publisher": "Sentai",
+    "umfang": "Film",
+    "medium": "Blu-ray + 4K UHD",
+    "enthalten": [
+      {
+        "anisearchId": 2096,
+        "typ": "Film",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2026-12-30T05:14:04.832Z",
     "stand": 1
   },
   "225526": {

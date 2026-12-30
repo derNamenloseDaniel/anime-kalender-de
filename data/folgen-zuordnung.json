@@ -119936,7 +119936,8 @@
     "gesehen": "2026-12-27T14:36:34Z"
   },
   "primevideo:B0CJVQ682T": {
-    "grund": "ohne-kandidat",
+    "titel": 115567,
+    "grund": "einziger-kandidat",
     "gesehen": "2026-12-27T14:36:39Z"
   },
   "primevideo:B0C55VX2QJ": {
@@ -142028,6 +142029,76 @@
     "folge": 13,
     "grund": "titel",
     "gesehen": "2026-12-28T17:42:53Z"
+  },
+  "primevideo:B0CBK45DRX": {
+    "titel": 110810,
+    "folge": 1,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CK4DQXYW": {
+    "titel": 110810,
+    "folge": 2,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CH8W1ZNB": {
+    "titel": 110810,
+    "folge": 3,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CHQ3B8YQ": {
+    "titel": 110810,
+    "folge": 4,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CK68TX1X": {
+    "titel": 110810,
+    "folge": 5,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CGYFNGJM": {
+    "titel": 110810,
+    "folge": 6,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CGXX2KQG": {
+    "titel": 110810,
+    "grund": "einziger-kandidat",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CJYM6VHG": {
+    "titel": 110810,
+    "grund": "einziger-kandidat",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CGMJWBRG": {
+    "titel": 110810,
+    "folge": 9,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CHSJB3WF": {
+    "titel": 110810,
+    "folge": 10,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CJNQGRFM": {
+    "titel": 110810,
+    "folge": 11,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
+  },
+  "primevideo:B0CJKYJTYY": {
+    "titel": 110810,
+    "folge": 12,
+    "grund": "titel",
+    "gesehen": "2026-12-29T13:46:44Z"
   },
   "adn:31270": {
     "grund": "offen",
@@ -187963,7 +188034,7 @@
   },
   "primevideo:B00MAMC0AO": {
     "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:22:52Z"
+    "gesehen": "2026-12-30T01:29:21Z"
   },
   "primevideo:B00MAMORMI": {
     "grund": "ohne-kandidat",
@@ -188131,7 +188202,7 @@
   },
   "primevideo:B07TFBSBDT": {
     "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:22:52Z"
+    "gesehen": "2026-12-30T01:29:20Z"
   },
   "primevideo:B07TGFWP5F": {
     "grund": "ohne-kandidat",
@@ -188143,7 +188214,7 @@
   },
   "primevideo:B07TFBT991": {
     "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:22:52Z"
+    "gesehen": "2026-12-30T01:29:20Z"
   },
   "primevideo:B07TD74H9K": {
     "grund": "ohne-kandidat",
@@ -217131,7 +217202,7 @@
   },
   "primevideo:B014TFHP7M": {
     "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:25:45Z"
+    "gesehen": "2026-12-30T01:30:37Z"
   },
   "primevideo:B01521MPY0": {
     "grund": "ohne-kandidat",
@@ -217431,7 +217502,7 @@
   },
   "primevideo:B0B69QJRDL": {
     "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:29:19Z"
+    "gesehen": "2026-12-30T01:31:15Z"
   },
   "primevideo:B0BX1XRS7V": {
     "grund": "ohne-kandidat",
@@ -218631,7 +218702,7 @@
   },
   "primevideo:B0D6975LW1": {
     "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:32:36Z"
+    "gesehen": "2026-12-30T01:32:05Z"
   },
   "primevideo:B0GMLM46NF": {
     "grund": "ohne-kandidat",
@@ -218671,11 +218742,11 @@
   },
   "primevideo:B0G563G7L2": {
     "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:41:42Z"
+    "gesehen": "2026-12-30T01:32:48Z"
   },
   "primevideo:B0FWVX7R4B": {
     "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:41:42Z"
+    "gesehen": "2026-12-30T01:32:48Z"
   },
   "primevideo:B0FWLL8K36": {
     "grund": "ohne-kandidat",
@@ -218690,10 +218761,6 @@
     "gesehen": "2026-12-28T17:41:42Z"
   },
   "primevideo:B0FXM2HR8J": {
-    "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:41:42Z"
-  },
-  "primevideo:B0G58DBY5X": {
     "grund": "ohne-kandidat",
     "gesehen": "2026-12-28T17:41:42Z"
   },
@@ -218819,7 +218886,7 @@
   },
   "primevideo:B0HJGRF6ZH": {
     "grund": "ohne-kandidat",
-    "gesehen": "2026-12-28T17:42:58Z"
+    "gesehen": "2026-12-30T01:33:09Z"
   },
   "primevideo:B0HNW1BFHT": {
     "grund": "ohne-kandidat",
@@ -219068,6 +219135,10 @@
   "primevideo:B0G5DB9G8F": {
     "grund": "ohne-kandidat",
     "gesehen": "2026-12-29T12:31:47Z"
+  },
+  "primevideo:B0G58DBY5X": {
+    "grund": "ohne-kandidat",
+    "gesehen": "2026-12-30T01:32:48Z"
   },
   "disneyplus:eyJtZWRpYUlkIjoiZmVjNThkNGItOWI2Ny00MjBjLWFjNmEtZmViZjc1YTQ3": {
     "grund": "ohne-kandidat",

@@ -1,26 +1,27 @@
 # Joyn: was noch zu prüfen ist
 
-Stand 2026-12-29 · **keine Verweise ohne Angabe**.
+Stand 2026-12-30 · **keine Verweise ohne Angabe**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**.
 
-## Nur angenommen, Seite nie gelesen (60)
+## Nur angenommen, Seite nie gelesen (61)
 
 Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 
 | Titel | Kennung | Seite |
 |---|---|---|
 | Solo Leveling: Arise from the Shadow | 176496 | [öffnen](https://www.joyn.de/serien/solo-leveling) |
+| Oshi no Ko: Mein Star | 150672 | [öffnen](https://www.joyn.de/serien/oshi-no-ko-mein-star) |
 | Clannad: After Story | 4181 | [öffnen](https://www.joyn.de/serien/clannad-dpp0mkvw37d3) |
 | Solo Leveling | 151807 | [öffnen](https://www.joyn.de/serien/solo-leveling) |
 | Kaiju No. 8 | 153288 | [öffnen](https://www.joyn.de/serien/kaiju-no-8) |
 | The Promised Neverland | 101759 | [öffnen](https://www.joyn.de/serien/the-promised-neverland) |
 | The Eminence in Shadow: 2nd Season | 161964 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
+| One Piece | 21 | [öffnen](https://www.joyn.de/serien/one-piece) |
 | The Eminence in Shadow | 130298 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
 | No Game No Life Zero | 21875 | [öffnen](https://www.joyn.de/filme/no-game-no-life-zero-bputq4r45t4s) |
 | Chainsaw Man | 127230 | [öffnen](https://www.joyn.de/serien/chainsaw-man) |
 | Kanon | 1530 | [öffnen](https://www.joyn.de/serien/kanon) |
-| Fairy Tail | 6702 | [öffnen](https://www.joyn.de/serien/fairy-fails) |
 | Das wandelnde Schloss | 431 | [öffnen](https://www.joyn.de/filme/das-wandelnde-schloss) |
 | Hell’s Paradise: Staffel 2 | 166613 | [öffnen](https://www.joyn.de/serien/hells-paradise) |
 | Kaiju No. 8: Staffel 2 | 178754 | [öffnen](https://www.joyn.de/serien/kaiju-no-8) |

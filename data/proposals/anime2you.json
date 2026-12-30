@@ -1,15 +1,86 @@
 {
-  "scrapedAt": "2026-12-29T15:02:11.339Z",
+  "scrapedAt": "2026-12-30T12:02:04.981Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "schon in einem Rubrik-Feed gelesen": 7,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 17,
-    "schon in einem Rubrik-Feed gelesen": 6,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Sieben neue Plüschanhänger zu »Jujutsu Kaisen« vorgestellt",
+      "articleUrl": "https://www.anime2you.de/news/1072511/sieben-jujutsu-kaisen-plueschanhaenger/",
+      "publishedAt": "2026-12-30",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-05",
+          "context": "Bilder der Produkte könnt ihr euch unten im Artikel ansehen. Release im Mai 2027 Die neue »Blind Box«-Kollektion zu »Jujutsu Kaisen« umfass"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "ADN kündigt zwölf Simulcasts und Katalogtitel für Januar 2027 an",
+      "articleUrl": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "publishedAt": "2026-12-30",
+      "category": "streaming",
+      "platforms": [
+        "adn"
+      ],
+      "dates": [
+        {
+          "month": "2027-01",
+          "context": "Simulcasts und Katalogtitel umfasst. Wir fassen zusammen. Neuzugänge im Januar 2027 Zum bevorstehenden Simulcast-Line-up gehören die zweite"
+        }
+      ],
+      "dub": "unklar",
+      "zeiten": [
+        {
+          "tag": "Dienstag",
+          "zeit": "18:35",
+          "satz": "end sich die beiden immer besser kennenlernen, häufen sich in der Stadt unerklärliche Ereignisse. 5. Januar: »NABETAMA: Getting Shots on a Frying Pan« (Simulcast) Simulcast: Jeden Dienstag um 18:35 Uhr Sprache: Japanisch (UT) Stream: ADN Han"
+        },
+        {
+          "tag": "Mittwoch",
+          "zeit": "14:00",
+          "satz": "n Orten der Welt finden lassen. Auf seinen Reisen erkundet er deshalb Regionen, die andere Touristen lieber meiden. 6. Januar: »Wanpaku! Touken Ranbu« (Simulcast) Simulcast: Jeden Mittwoch um 14:00 Uhr Sprache: Japanisch (UT) Stream: ADN Han"
+        },
+        {
+          "tag": "Freitag",
+          "zeit": "17:53",
+          "satz": "es Tages einen Tennisclub. Dort entdeckt er seine Begeisterung für den Sport und beginnt, einen eigenen Spielstil zu entwickeln. 8. Januar: »Historie« (Simulcast) Simulcast: Jeden Freitag um 17:53 Uhr Sprache: Japanisch (UT) Stream: ADN Han"
+        },
+        {
+          "tag": "Samstag",
+          "zeit": "11:00",
+          "satz": "h in das Umfeld von Alexander dem Großen, an dessen Seite er den Lauf der Geschichte mitgestalten soll. 9. Januar: »YAIBA: Samurai Legend« – Staffel 2 (Simulcast) Simulcast: Jeden Samstag um 11:00 Uhr Sprache: Japanisch (UT) Stream: ADN Han"
+        }
+      ],
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Neue Anime-Katalogtitel im Januar 2027 bei aniverse",
+      "articleUrl": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "publishedAt": "2026-12-30",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse"
+      ],
+      "dates": [
+        {
+          "month": "2027-01",
+          "context": "Neue Anime-Katalogtitel im Januar 2027 bei aniverse Der Prime Video Channel aniverse stockt se"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "peppermint anime lizenziert »Tsugumi Project« + Simulcast",
       "articleUrl": "https://www.anime2you.de/news/1090035/peppermint-anime-tsugumi-project-lizenz/",
@@ -1091,6 +1162,7 @@
             "ADN",
             "Prime Video"
           ],
+          "nurUntertitel": true,
           "datum": "2026-12-22",
           "datumGeschaetzt": true,
           "seite": "https://www.amazon.de/dp/B0HW8TJQ97"
@@ -1109,7 +1181,7 @@
           "seite": "https://www.amazon.de/dp/B0HSCTJDRK"
         }
       ],
-      "sammelGelesen": "2026-12-25"
+      "sammelGelesen": "2026-12-30"
     },
     {
       "articleTitle": "Crunchyroll bringt verschwundene »Demon Slayer«-Synchro zurück",
@@ -1303,7 +1375,8 @@
           "datum": "2027-01-09",
           "deutsch": false,
           "woechentlich": true,
-          "stream": []
+          "stream": [],
+          "nurUntertitel": true
         },
         {
           "titel": "Akane-banashi",
@@ -1313,7 +1386,8 @@
           "woechentlich": true,
           "stream": [
             "Netflix"
-          ]
+          ],
+          "nurUntertitel": true
         },
         {
           "titel": "Sakamoto Days",
@@ -1323,7 +1397,8 @@
           "woechentlich": true,
           "stream": [
             "Netflix"
-          ]
+          ],
+          "nurUntertitel": true
         },
         {
           "titel": "Blue Eye Samurai",
@@ -1342,10 +1417,11 @@
           "woechentlich": true,
           "stream": [
             "Netflix"
-          ]
+          ],
+          "nurUntertitel": true
         }
       ],
-      "sammelGelesen": "2026-12-25"
+      "sammelGelesen": "2026-12-30"
     },
     {
       "articleTitle": "Vier Anime-Neuzugänge ab sofort bei aniverse verfügbar",
@@ -1412,7 +1488,7 @@
           "seite": "https://www.amazon.de/dp/B0DPZW2L8B"
         }
       ],
-      "sammelGelesen": "2026-12-25"
+      "sammelGelesen": "2026-12-30"
     },
     {
       "articleTitle": "Isekai-Anime »From Far Away« erhält eine Fortsetzung + Trailer",
@@ -1558,7 +1634,8 @@
           "woechentlich": false,
           "stream": [
             "ADN"
-          ]
+          ],
+          "nurUntertitel": true
         },
         {
           "titel": "Disney Twisted-Wonderland",
@@ -1568,7 +1645,8 @@
           "woechentlich": false,
           "stream": [
             "Disney+"
-          ]
+          ],
+          "nurUntertitel": true
         },
         {
           "titel": "Berserk",
@@ -1589,7 +1667,8 @@
           "stream": [
             "Netflix"
           ],
-          "folgen": 3
+          "folgen": 3,
+          "spracheOffen": true
         },
         {
           "titel": "Peter Pan",
@@ -1753,10 +1832,11 @@
           "datum": "2026-12-27",
           "deutsch": false,
           "woechentlich": false,
-          "stream": []
+          "stream": [],
+          "nurUntertitel": true
         }
       ],
-      "sammelGelesen": "2026-12-25"
+      "sammelGelesen": "2026-12-30"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 52/2026",
@@ -2269,6 +2349,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-09"
         },
         {
@@ -2276,6 +2357,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-07"
         },
         {
@@ -2283,6 +2365,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-10"
         },
         {
@@ -2290,6 +2373,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-08"
         },
         {
@@ -2305,6 +2389,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-07"
         },
         {
@@ -2315,6 +2400,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "nurUntertitel": true,
           "seite": "https://www.amazon.de/dp/B0HK7ZPP34"
         },
         {
@@ -2335,6 +2421,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-07"
         },
         {
@@ -2342,6 +2429,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-10"
         },
         {
@@ -2349,6 +2437,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-07"
         },
         {
@@ -2405,6 +2494,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "nurUntertitel": true,
           "datum": "2027-01-05",
           "seite": "https://www.amazon.de/dp/B0D75VVB81"
         },
@@ -2413,6 +2503,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-10"
         },
         {
@@ -2420,6 +2511,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-06"
         },
         {
@@ -2427,6 +2519,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-03"
         },
         {
@@ -2434,6 +2527,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-08"
         },
         {
@@ -2454,6 +2548,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-07"
         },
         {
@@ -2461,6 +2556,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-11"
         },
         {
@@ -2468,6 +2564,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-09"
         },
         {
@@ -2495,6 +2592,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-04"
         },
         {
@@ -2515,6 +2613,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2026-12-27"
         },
         {
@@ -2530,6 +2629,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2026-12-30"
         },
         {
@@ -2537,6 +2637,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-05"
         },
         {
@@ -2548,6 +2649,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "nurUntertitel": true,
           "datum": "2027-01-02",
           "seite": "https://www.amazon.de/dp/B0H5NCNR4Q"
         },
@@ -2556,6 +2658,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-04"
         },
         {
@@ -2563,6 +2666,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-03"
         },
         {
@@ -2570,6 +2674,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-01"
         },
         {
@@ -2577,6 +2682,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-04"
         },
         {
@@ -2592,6 +2698,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-03"
         },
         {
@@ -2599,6 +2706,7 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2026-12-30"
         },
         {
@@ -2623,6 +2731,7 @@
             "Crunchyroll",
             "Prime Video"
           ],
+          "nurUntertitel": true,
           "datum": "2027-01-10",
           "seite": "https://www.amazon.de/dp/B0H83722NW"
         },
@@ -2639,10 +2748,11 @@
           "deutsch": false,
           "woechentlich": false,
           "stream": [],
+          "nurUntertitel": true,
           "datum": "2027-01-09"
         }
       ],
-      "sammelGelesen": "2026-12-25"
+      "sammelGelesen": "2026-12-30"
     },
     {
       "articleTitle": "Crunchyroll zeigt 14 Anime-Neustarts im Winter 2027 auf Deutsch",
@@ -2825,7 +2935,8 @@
           "woechentlich": false,
           "stream": [
             "Netflix"
-          ]
+          ],
+          "spracheOffen": true
         },
         {
           "titel": "Evangelion: 2.22 – You Can (Not) Advance.",
@@ -2834,7 +2945,8 @@
           "woechentlich": false,
           "stream": [
             "Netflix"
-          ]
+          ],
+          "spracheOffen": true
         },
         {
           "titel": "Evangelion: 3.33 – You Can (Not) Redo.",
@@ -2843,7 +2955,8 @@
           "woechentlich": false,
           "stream": [
             "Netflix"
-          ]
+          ],
+          "spracheOffen": true
         },
         {
           "titel": "Evangelion: 3.0+1.01 – Thrice Upon a Time",
@@ -2852,7 +2965,8 @@
           "woechentlich": false,
           "stream": [
             "Netflix"
-          ]
+          ],
+          "spracheOffen": true
         },
         {
           "titel": "My Hero Academia: Heroes Rising",
@@ -2864,7 +2978,7 @@
           ]
         }
       ],
-      "sammelGelesen": "2026-12-25"
+      "sammelGelesen": "2026-12-30"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 51/2026",

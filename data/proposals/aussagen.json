@@ -1,16 +1,15 @@
 {
   "format": 2,
-  "stand": "2026-12-28",
+  "stand": "2026-12-30",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
+    "block-ohne-felder-und-tag": 37,
+    "artikel-abgang-uebersprungen": 2,
+    "block-feld-nicht-gelesen": 2,
+    "stream-noch-nicht-verfuegbar": 7,
+    "stream-anbieter-ohne-plattform": 7,
     "tv-zeile-unlesbar": 1,
-    "stream-anbieter-ohne-plattform": 10,
-    "block-ohne-felder-und-tag": 66,
-    "block-feld-nicht-gelesen": 6,
-    "artikel-abgang-uebersprungen": 1,
-    "artikel-mit-einer-aussage-verworfen": 2,
-    "block-datum-nicht-lesbar": 4,
-    "stream-noch-nicht-verfuegbar": 3
+    "block-datum-nicht-lesbar": 3
   },
   "aussagen": [
     {
@@ -495,83 +494,6 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 277
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1065256/prime-video-goblin-slayer-staffel-2-und-mehr/|Chaika – Die Sargprinzessin|Staffel 1|start|primevideo",
-      "erstGesehen": "2026-10-30",
-      "fingerabdruck": "ecf1404ac3e4",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1065256/prime-video-goblin-slayer-staffel-2-und-mehr/",
-          "veroeffentlicht": "2026-10-29",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Chaika – Die Sargprinzessin",
-        "zusatz": "Staffel 1",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "datum": "2026-10-29",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 12,
-        "konfidenz": 0.8,
-        "gruende": [
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "Ab sofort: »Chaika – Die Sargprinzessin« – Staffel 1\nAb sofort: »Chaika – Die Sargprinzessin« – Staffel 1\nEpisoden: 12 (komplett)\nSprache: Deutsch\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 20462,
-          "name": "Chaika, die Sargprinzessin",
-          "wie": "name-genau",
-          "abstandTage": 4585
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 363
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1065256/prime-video-goblin-slayer-staffel-2-und-mehr/|Waiting in the Summer||start|primevideo",
-      "erstGesehen": "2026-10-30",
-      "fingerabdruck": "9c84f60b3ae4",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1065256/prime-video-goblin-slayer-staffel-2-und-mehr/",
-          "veroeffentlicht": "2026-10-29",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Waiting in the Summer",
-        "art": "start",
-        "plattformen": [
-          "primevideo"
-        ],
-        "datum": "2026-10-29",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "folgen": 12,
-        "konfidenz": 0.8,
-        "gruende": [
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "Ab sofort: »Waiting in the Summer«\nAb sofort: »Waiting in the Summer«\nEpisoden: 12 (komplett)\nSprache: Deutsch\nStream: Prime Video",
-        "zuordnung": {
-          "anilistId": 11433,
-          "name": "Waiting in the Summer",
-          "wie": "name-genau",
-          "abstandTage": 5406
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 297
       }
     },
     {
@@ -8493,7 +8415,7 @@
     {
       "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|GROTESQQQUE||start|netflix",
       "erstGesehen": "2026-12-11",
-      "fingerabdruck": "689ec528a18c",
+      "fingerabdruck": "b4f00ef4be0f",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -8515,21 +8437,25 @@
         "zitat": "24. Dezember: »GROTESQQQUE«\n24. Dezember: »GROTESQQQUE«\nEpisoden: 3 (komplett)\nSprache: unbekannt\nHinweis: Miniserie mit drei eigenständigen Geschichten\nStream: Netflix",
         "zuordnung": {
           "anilistId": 178972,
-          "name": "GROTESQQQUE",
-          "wie": "name-genau",
-          "abstandTage": 48
+          "name": "Grotesqqque",
+          "wie": "name-genau"
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-178972-netflix",
+            "firstEpisodeDate": "2026-12-24"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 365
-      }
+      },
+      "geaendert": "2026-12-30"
     },
     {
       "id": "https://www.anime2you.de/news/1073600/netflix-anime-neu-im-dezember-2026/|Sonic the Hedgehog 2||start|netflix",
       "erstGesehen": "2026-12-11",
-      "fingerabdruck": "5475084aff58",
+      "fingerabdruck": "d28feec9d2e9",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -8552,12 +8478,13 @@
           "grund": "außerhalb des Umfangs: Realfilm mit CG-Figur (Kinofilm 2022, Paramount)",
           "kandidaten": []
         },
-        "inhaltZeichen": 424,
         "ausserhalb": "Realfilm mit CG-Figur (Kinofilm 2022, Paramount)",
         "bestand": {
           "status": "ohne-zuordnung"
-        }
-      }
+        },
+        "inhaltZeichen": 424
+      },
+      "geaendert": "2026-12-30"
     },
     {
       "id": "https://www.anime2you.de/news/1082936/vier-ksm-maerz-2027-neuheiten-bei-anime-planet/|Burst Angel|Komplettbox|disc|disc",
@@ -9202,7 +9129,7 @@
       "id": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/|Beyblade X||tv|tv",
       "erstGesehen": "2026-12-14",
       "fingerabdruck": "db0099a1e577",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1084925/tv-guide-51-2026/",
@@ -9234,7 +9161,11 @@
           "abstandTage": 1170
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-165159-tv-toggo-plus",
+            "firstEpisodeDate": "2026-09-19"
+          }
         }
       }
     },
@@ -15479,7 +15410,7 @@
       "id": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/|Beyblade X||tv|tv",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "acb5dd390bbd",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1088255/tv-guide-52-2026/",
@@ -15511,7 +15442,11 @@
           "abstandTage": 1177
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-165159-tv-toggo-plus",
+            "firstEpisodeDate": "2026-09-19"
+          }
         }
       }
     },
@@ -15680,7 +15615,7 @@
       "id": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/|Attack on Titan: The Last Attack|4K-Steelbook|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "6b3269bae1e9",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/",
@@ -15712,7 +15647,11 @@
           "vorbehalt": "Zusatz „4K-Steelbook\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "attack-on-titan-the-last-attack-bluray",
+            "firstEpisodeDate": "2027-03-05"
+          }
         }
       }
     },
@@ -15720,7 +15659,7 @@
       "id": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/|Attack on Titan: The Last Attack|Standard|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "4db7f64bdfe2",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/",
@@ -15752,7 +15691,11 @@
           "vorbehalt": "Zusatz „Standard\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "attack-on-titan-the-last-attack-bluray",
+            "firstEpisodeDate": "2027-03-05"
+          }
         }
       }
     },
@@ -15921,7 +15864,7 @@
         "bestand": {
           "status": "bekannt",
           "release": {
-            "slug": "auto-a2y-186794-disc-2027-03-05",
+            "slug": "auto-186794-disc",
             "firstEpisodeDate": "2027-03-05"
           }
         }
@@ -16139,7 +16082,7 @@
       "id": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/|Bitte zieh dich an, Takamine!|Vol. 2 (Limited Edition)|disc-verschoben|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "ca15898c97d6",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
@@ -16170,7 +16113,11 @@
           "vorbehalt": "Zusatz „Vol. 2 (Limited Edition)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "please-put-them-on-takamine-vol2",
+            "firstEpisodeDate": "2027-02-19"
+          }
         }
       }
     },
@@ -16211,7 +16158,7 @@
         "bestand": {
           "status": "bekannt",
           "release": {
-            "slug": "please-put-them-on-takamine-vol2",
+            "slug": "please-put-them-on-takamine-vol3",
             "firstEpisodeDate": "2027-03-19"
           }
         }
@@ -16650,7 +16597,7 @@
       "id": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/|Virgin Road|Vol. 2 (Limited Edition)|disc-verschoben|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "e90901f4e855",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
@@ -16681,7 +16628,11 @@
           "vorbehalt": "Zusatz „Vol. 2 (Limited Edition)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "virgin-road-vol2",
+            "firstEpisodeDate": "2027-01-08"
+          }
         }
       }
     },
@@ -17533,7 +17484,7 @@
       "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Attack on Titan: The Last Attack|4K-Steelbook|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "14f43b6c6862",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
@@ -17565,7 +17516,11 @@
           "vorbehalt": "Zusatz „4K-Steelbook\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "attack-on-titan-the-last-attack-bluray",
+            "firstEpisodeDate": "2027-03-05"
+          }
         }
       }
     },
@@ -17573,7 +17528,7 @@
       "id": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/|Attack on Titan: The Last Attack|Standard|disc|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "c312eb50a331",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
@@ -17605,7 +17560,11 @@
           "vorbehalt": "Zusatz „Standard\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "attack-on-titan-the-last-attack-bluray",
+            "firstEpisodeDate": "2027-03-05"
+          }
         }
       }
     },
@@ -17774,7 +17733,7 @@
         "bestand": {
           "status": "bekannt",
           "release": {
-            "slug": "auto-a2y-186794-disc-2027-03-05",
+            "slug": "auto-186794-disc",
             "firstEpisodeDate": "2027-03-05"
           }
         }
@@ -18768,7 +18727,7 @@
       "id": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/|Beyblade X||tv|tv",
       "erstGesehen": "2026-12-28",
       "fingerabdruck": "a2db75bc92c0",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
@@ -18800,7 +18759,11 @@
           "abstandTage": 1184
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "beyblade-x-toggo-plus-2027-01-02",
+            "firstEpisodeDate": "2027-01-02"
+          }
         }
       }
     },
@@ -18897,7 +18860,7 @@
       "id": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/|Dragon Ball DAIMA||tv|tv",
       "erstGesehen": "2026-12-28",
       "fingerabdruck": "109f06b70910",
-      "offenOderUnklar": true,
+      "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1089860/tv-guide-53-2026/",
@@ -18929,7 +18892,11 @@
           "abstandTage": 812
         },
         "bestand": {
-          "status": "nicht-abgeglichen"
+          "status": "bekannt",
+          "release": {
+            "slug": "dragon-ball-daima-toggo-plus-2026-12",
+            "firstEpisodeDate": "2026-12-07"
+          }
         }
       }
     },
@@ -19049,7 +19016,7 @@
     {
       "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend||start|crunchyroll+netflix",
       "erstGesehen": "2026-12-28",
-      "fingerabdruck": "7ff9b9ff144b",
+      "fingerabdruck": "a79677cd2c24",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -19073,7 +19040,7 @@
         "zitat": "30. Dezember: »The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend«\nEpisoden: 1 von unbekannt\nSprache: Japanisch (UT)\nHinweis: Neue Episoden erscheinen mittwochs im Simulcast\nStream: Crunchyroll",
         "zuordnung": {
           "anilistId": 202503,
-          "name": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+          "name": "The Reincarnated Elf Left on a Journey to Master His Magic and with His Extra Lifespan Became a Living Legend",
           "wie": "name-genau",
           "abstandTage": 1
         },
@@ -19082,7 +19049,8 @@
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 403
-      }
+      },
+      "geaendert": "2026-12-30"
     },
     {
       "id": "https://www.anime2you.de/news/1089809/streaming-guide-53-2026/|The Fledgling Demon Lord’s Starter Shop||start|crunchyroll+netflix",
@@ -20829,6 +20797,904 @@
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 501
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|ARCANADEA||start|",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "637a1cc87086",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "ARCANADEA",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»ARCANADEA«\nStart: 9. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll (Noch nicht verfügbar)",
+        "zuordnung": {
+          "anilistId": 185697,
+          "name": "Arcanadea",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 408
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Because I, the True Saint, Was Banished, That Country Is Done For!||start|",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "c46bf137ad66",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Because I, the True Saint, Was Banished, That Country Is Done For!",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Because I, the True Saint, Was Banished, That Country Is Done For!«\nStart: 10. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll (Noch nicht verfügbar)",
+        "zuordnung": {
+          "anilistId": 214461,
+          "name": "Because I, the True Saint, was Banished, that Country is Done For!",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 371
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Bride of the Barrier Master||start|netflix",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "cfc64f78e1e5",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Bride of the Barrier Master",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "»Bride of the Barrier Master«\nStart: 6. Januar 2027\nSprache: Deutsch, Japanisch (UT)\nHinweis: Zum Auftakt erscheint eine einstündige Episode\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 197619,
+          "name": "Bride of the Barrier Master",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-197619-netflix",
+            "firstEpisodeDate": "2027-01-06"
+          },
+          "ankuendigung": {
+            "omuAb": "2027-01-06",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 368
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Gacha Girls Corps||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "1f597d0da281",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Gacha Girls Corps",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Gacha Girls Corps«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 384
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "b316f7f4ebd6",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 205430,
+          "name": "I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now",
+          "wie": "name-genau",
+          "abstandTage": 2
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 394
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Magical Buffs: The Support Caster Is Stronger Than He Realized!||omu-start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "77b80c6ba605",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Magical Buffs: The Support Caster Is Stronger Than He Realized!",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-04",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Magical Buffs: The Support Caster Is Stronger Than He Realized!«\nStart: 4. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 209661,
+          "name": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "bekannt",
+          "ankuendigung": {
+            "omuAb": "2027-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 384
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Mercedes and the Waning Moon||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "d4f906709a03",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Mercedes and the Waning Moon",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-10",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Mercedes and the Waning Moon«\nStart: 10. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 197095,
+          "name": "Mercedes and the Waning Moon",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 370
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Mera×Death: The Unusual Love Between Me and the Grim Reaper||start|",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "c0ef65f20e77",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Mera×Death: The Unusual Love Between Me and the Grim Reaper",
+        "art": "start",
+        "plattformen": [],
+        "anbieterText": "Noch nicht angekündigt",
+        "datum": "2027-01-05",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Mera×Death: The Unusual Love Between Me and the Grim Reaper«\nStart: 5. Januar 2027\nStream: Noch nicht angekündigt",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 362
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Mob-Faced Lady: Why Did I Reincarnate as the Villainess in an Otome Game World?||start|",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "f831fe9eba12",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Mob-Faced Lady: Why Did I Reincarnate as the Villainess in an Otome Game World?",
+        "art": "start",
+        "plattformen": [],
+        "anbieterText": "Noch nicht angekündigt",
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Mob-Faced Lady: Why Did I Reincarnate as the Villainess in an Otome Game World?«\nStart: 7. Januar 2027\nStream: Noch nicht angekündigt",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 364
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Multi-Mind Mayhem||start|",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "a89b94a326ae",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Multi-Mind Mayhem",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2027-01-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Multi-Mind Mayhem«\nStart: 6. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll (Noch nicht verfügbar)",
+        "zuordnung": {
+          "anilistId": 209221,
+          "name": "Multi-mind Mayhem",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 374
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|My Sword Saint Master Is Too Cute to Live With!||start|",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "71fc751ffc69",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "My Sword Saint Master Is Too Cute to Live With!",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»My Sword Saint Master Is Too Cute to Live With!«\nStart: 3. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll (Noch nicht verfügbar)",
+        "zuordnung": {
+          "anilistId": 206798,
+          "name": "My Sword Saint Master Is Too Cute to Live With!",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 394
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "6dc171e2ed74",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!«\nStart: 7. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 183960,
+          "name": "Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 395
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Red Riding Hood: A Detective Story||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "b62a9a16d1a3",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Red Riding Hood: A Detective Story",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Red Riding Hood: A Detective Story«\nStart: 3. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 214969,
+          "name": "Red Riding Hood: A Detective Story",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "ankuendigung": {
+            "omuAb": "2027-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 366
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Reincarnation in the Game World Dan-Katsu||start|",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "f876637cd107",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Reincarnation in the Game World Dan-Katsu",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»Reincarnation in the Game World Dan-Katsu«\nStart: 9. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll (Noch nicht verfügbar)",
+        "zuordnung": {
+          "anilistId": 209224,
+          "name": "Reincarnated in a World of Roleplaying Game Dan-Katsu: A Gamer Starts a New Game of “Advices to Progress Through the Dungeons”",
+          "wie": "name-teil",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 378
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Sekiro: No Defeat||omu-start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "71415e9e0b4b",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sekiro: No Defeat",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»Sekiro: No Defeat«\nStart: 6. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 197620,
+          "name": "Sekiro: No Defeat",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 371
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Spirit Circle||start|crunchyroll+primevideo",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "c48a63e227c4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Spirit Circle",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll",
+          "primevideo"
+        ],
+        "datum": "2026-12-27",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Spirit Circle«\nStart: 27. Dezember 2026\nSprache: Japanisch (UT)\nHinweis: Die ersten sieben Episoden sind bereits verfügbar. Ab dem 8. Januar 2027 wird der Simulcast mit der achten Episode fortgesetzt.\nStream: Crunchyroll, Prime Video",
+        "zuordnung": {
+          "anilistId": 219548,
+          "name": "Spirit Circle",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 400
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|SSS-Class Revival Hunter||omu-start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "a85e6dcee8f5",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "SSS-Class Revival Hunter",
+        "art": "omu-start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "omu-start",
+        "deutsch": "angekuendigt",
+        "konfidenz": 0.9,
+        "gruende": [
+          "Hinweis: Termin der deutschen Synchronfassung noch offen",
+          "Tag ist der OmU-Start"
+        ],
+        "zitat": "»SSS-Class Revival Hunter«\nStart: 6. Januar 2027 (OmU)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Termin der deutschen Synchronfassung noch offen\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 216624,
+          "name": "SSS-Class Revival Hunter",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "bekannt",
+          "ankuendigung": {
+            "omuAb": "2027-01",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 392
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|Tales of Matsurika: The Girl Who Never Forgets||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "201bd3b87698",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tales of Matsurika: The Girl Who Never Forgets",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-05",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Tales of Matsurika: The Girl Who Never Forgets«\nStart: 5. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 199590,
+          "name": "Tales of Matsurika: The Girl Who Never Forgets",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 411
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|The Diary of a Middle-Aged Sage’s Carefree Life in Another World||start|",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "db1536c9dde7",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Diary of a Middle-Aged Sage’s Carefree Life in Another World",
+        "art": "start",
+        "plattformen": [],
+        "datum": "2027-01-04",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Japanisch (UT)",
+          "kein Anbieter genannt"
+        ],
+        "zitat": "»The Diary of a Middle-Aged Sage’s Carefree Life in Another World«\nStart: 4. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll (Noch nicht verfügbar)",
+        "zuordnung": {
+          "anilistId": 211258,
+          "name": "The Diary of a Middle-Aged Sage's Carefree Life in Another World",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 401
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "5355ebff8825",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure«\nStart: 3. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 207328,
+          "name": "The Eternal Fool's Words of Wisdom: A Pawsitively Fantastic Adventure",
+          "wie": "name-genau",
+          "abstandTage": 6
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 365
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|The Final-Boss Prince Is Somehow Obsessed with the Chubby Villainess: Reincarnated Me||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "bdba15297923",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Final-Boss Prince Is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-01",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Final-Boss Prince Is Somehow Obsessed with the Chubby Villainess: Reincarnated Me«\nStart: 1. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 207782,
+          "name": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 387
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|The Fledgling Demon Lord’s Starter Shop||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "1c579fae2c1e",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Fledgling Demon Lord’s Starter Shop",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-12-31",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Fledgling Demon Lord’s Starter Shop«\nStart: 31. Dezember 2026\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 213497,
+          "name": "The Fledgling Demon Lord's Starter Shop",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 376
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|The Kept Man of the Princess Knight||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "cebc74b1a8c7",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Kept Man of the Princess Knight",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2027-01-03",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Kept Man of the Princess Knight«\nStart: 3. Januar 2027\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 186741,
+          "name": "The Kept Man of the Princess Knight",
+          "wie": "name-genau",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 375
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/|The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend||start|crunchyroll",
+      "erstGesehen": "2026-12-30",
+      "fingerabdruck": "ddc33bce1125",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
+          "veroeffentlicht": "2026-12-28",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+        "art": "start",
+        "plattformen": [
+          "crunchyroll"
+        ],
+        "datum": "2026-12-30",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend«\nStart: 30. Dezember 2026\nSprache: Japanisch (UT)\nStream: Crunchyroll",
+        "zuordnung": {
+          "anilistId": 202503,
+          "name": "The Reincarnated Elf Left on a Journey to Master His Magic and with His Extra Lifespan Became a Living Legend",
+          "wie": "name-genau",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 385
       }
     }
   ]

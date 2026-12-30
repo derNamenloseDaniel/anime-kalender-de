@@ -1154,3 +1154,8 @@
   grund: 'Die Amazon-Seite der zweiten Staffel zeigt keine Folgen, die Suche dort findet keine weitere Seite (Handprüfung 29.12.2026)'
   entferntAm: '2026-12-29'
   wegEntfaellt: true
+- anilistId: 110810
+  url: https://www.amazon.de/gp/video/detail/B0B8RZ77M4
+  grund: 'Die Seite zeigt keine Folgen; sie liegen auf der zweiten Seite B0CGLZG87X, gemeldet und zugeordnet (Handprüfung 29.12.2026)'
+  entferntAm: '2026-12-30'
+  wegEntfaellt: true

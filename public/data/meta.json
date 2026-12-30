@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-30T18:21:14.491Z",
-  "titleCount": 2946,
+  "generatedAt": "2026-12-30T19:17:01.392Z",
+  "titleCount": 2947,
   "belegtCount": 2670,
-  "releaseCount": 1224,
-  "eventCount": 5214,
+  "releaseCount": 1225,
+  "eventCount": 5226,
   "genres": [
     "Action",
     "Adventure",
@@ -338,7 +338,7 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 50,
+      "gemeldet": 51,
       "bestaetigt": 156,
       "widerlegt": 3
     },

@@ -4448,6 +4448,11 @@
       "am": "2026-12-22",
       "vorschlaege": 6
     },
+    "1088723": {
+      "am": "2026-12-30",
+      "vorschlaege": 0,
+      "grund": "Voting-Artikel ohne Termine"
+    },
     "1088724": {
       "am": "2026-12-22",
       "vorschlaege": 0,
@@ -4830,6 +4835,11 @@
     "1090340": {
       "am": "2026-12-30",
       "vorschlaege": 1
+    },
+    "1090343": {
+      "am": "2026-12-30",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [

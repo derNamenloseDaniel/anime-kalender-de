@@ -54439,3 +54439,53 @@
   kanalMessung: ja
   checkedAt: '2026-12-29'
   note: "Tonspuren: Deutsch — Amazon-Seite B0CGLZG87X: alle 12 Folgen geprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.28276b61-0799-4175-824f-2aca145e878a — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+# --- Anime2You-Automatik, 2026-12-30: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 16664
+  title: "Die Legende der Prinzessin Kaguya"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Die Legende der Prinzessin Kaguya« Laufzeit: 137 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 97734
+  title: "Digimon Adventure tri. Chapter 4: Lost"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 4 – Lost« Laufzeit: 82 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 98402
+  title: "Digimon Adventure tri. Chapter 5: Coexistence"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 5 – Coexistence« Laufzeit: 89 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 100181
+  title: "Digimon Adventure tri. - Chapter 6: Our Future"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 6 – Our Future« Laufzeit: 98 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 2890
+  title: "Ponyo: Das große Abenteuer am Meer"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Ponyo – Das große Abenteuer am Meer« Laufzeit: 101 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 164
+  title: "Prinzessin Mononoke"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Prinzessin Mononoke« Laufzeit: 134 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

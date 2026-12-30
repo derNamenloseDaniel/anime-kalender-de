@@ -4854,6 +4854,10 @@
       "am": "2026-12-30",
       "vorschlaege": 3
     },
+    "1090393": {
+      "am": "2026-12-30",
+      "vorschlaege": 4
+    },
     "1090418": {
       "am": "2026-12-30",
       "vorschlaege": 7
@@ -35542,6 +35546,103 @@
       "artikelId": "1090418",
       "artikel": "Über 14 Stunden Anime: ProSieben MAXX zeigt sieben Filme am Stück",
       "quelle": "https://www.anime2you.de/news/1090418/prosieben-maxx-ueber-14-stunden-anime/",
+      "veroeffentlicht": "2026-12-30",
+      "gelesenAm": "2026-12-30"
+    },
+    {
+      "titel": "Akane-banashi – Staffel 2",
+      "zitat": "»Akane-banashi« – Staffel 2 Start: 9. Januar 2027 Simulcast: Jeden Sonntag Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": "2027-01-09",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": "Jeden Sonntag",
+      "folgen": null,
+      "unsicher": "Artikel merkt an: Deutsche Synchronisation noch nicht bestätigt.",
+      "wochentag": "Samstag",
+      "warnungen": [
+        "2027-01-09 ist ein Samstag, das Zitat nennt andere Wochentage – gegenlesen",
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090393",
+      "artikel": "Netflix kündigt vier neue Anime-Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+      "veroeffentlicht": "2026-12-30",
+      "gelesenAm": "2026-12-30"
+    },
+    {
+      "titel": "Bride of the Barrier Master",
+      "zitat": "»Bride of the Barrier Master« Start: 6. Januar 2027 Simulcast: Jeden Mittwoch Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2027-01-06",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": "Jeden Mittwoch",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Mittwoch",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090393",
+      "artikel": "Netflix kündigt vier neue Anime-Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+      "veroeffentlicht": "2026-12-30",
+      "gelesenAm": "2026-12-30"
+    },
+    {
+      "titel": "Hirayasumi",
+      "zitat": "»Hirayasumi« Start: 9. Januar 2027 Simulcast: Jeden Samstag um 17:15 Uhr Sprache: Japanisch (UT)",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "netflix",
+      "datum": "2027-01-09",
+      "uhrzeit": "17:15",
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": "Jeden Samstag",
+      "folgen": null,
+      "unsicher": "Artikel nennt den Stream zugleich als „noch nicht verfügbar“.",
+      "wochentag": "Samstag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090393",
+      "artikel": "Netflix kündigt vier neue Anime-Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+      "veroeffentlicht": "2026-12-30",
+      "gelesenAm": "2026-12-30"
+    },
+    {
+      "titel": "Sakamoto Days – Staffel 2",
+      "zitat": "»Sakamoto Days« – Staffel 2 Start: 18. Januar 2027 Simulcast: Jeden Montag Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2027-01-18",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": "Jeden Montag",
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090393",
+      "artikel": "Netflix kündigt vier neue Anime-Simulcasts für Winter 2027 an",
+      "quelle": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
       "veroeffentlicht": "2026-12-30",
       "gelesenAm": "2026-12-30"
     }

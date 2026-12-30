@@ -1511,6 +1511,11 @@
       "am": "2026-11-13",
       "vorschlaege": 0
     },
+    "1069307": {
+      "am": "2026-12-30",
+      "vorschlaege": 0,
+      "grund": "Figur-Neuauflage ohne Sonderpreis, kein Anime-Termin"
+    },
     "1069314": {
       "am": "2026-11-10",
       "vorschlaege": 0
@@ -1902,6 +1907,11 @@
     "1072493": {
       "am": "2026-11-18",
       "vorschlaege": 5
+    },
+    "1072511": {
+      "am": "2026-12-30",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Vorbestellung ohne zeitlich begrenzte Preisaktion"
     },
     "1072519": {
       "am": "2026-11-17",
@@ -2711,6 +2721,11 @@
     "1078891": {
       "am": "2026-12-18",
       "vorschlaege": 1
+    },
+    "1078991": {
+      "am": "2026-12-30",
+      "vorschlaege": 0,
+      "grund": "Japan-Shop ohne Versand nach Deutschland, kein Rabatt"
     },
     "1079055": {
       "am": "2026-12-02",
@@ -4793,6 +4808,16 @@
     "1090057": {
       "am": "2026-12-29",
       "vorschlaege": 6
+    },
+    "1090093": {
+      "am": "2026-12-30",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1090189": {
+      "am": "2026-12-30",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
     }
   },
   "vorschlaege": [

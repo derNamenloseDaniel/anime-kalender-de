@@ -14,7 +14,7 @@ import { buildIcs } from '../shared/ics.ts'
 const wurzel = mkdtempSync(join(tmpdir(), 'abo-feeds-'))
 process.env.AK_ROOT = join(wurzel, 'wurzel')
 mkdirSync(process.env.AK_ROOT, { recursive: true })
-symlinkSync(join(process.cwd(), 'data'), join(process.env.AK_ROOT, 'data'))
+symlinkSync(join(process.cwd(), 'data'), join(process.env.AK_ROOT, 'data'), 'junction')
 mkdirSync(join(wurzel, 'data'), { recursive: true })
 writeFileSync(join(wurzel, 'data', 'kennungen.json'), JSON.stringify({ titel: [[1, 101]] }))
 const { schreibeAboFeeds } = await import('./bau/14-ics.ts')
@@ -81,6 +81,7 @@ pruefe('die neue Datei heißt wie im Datenbau', lies(imDist, 'platform-aniverse.
 pruefe('vorhandene Datei bleibt unberührt', lies(imDist, 'platform-netflix.ics') === 'vorhanden')
 pruefe('meldet genau die 15 neuen', neu === 15, neu)
 
+process.chdir(tmpdir()) // Windows löscht den eigenen Arbeitsordner nicht
 rmSync(wurzel, { recursive: true, force: true })
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : 'Abo-Feeds: jede Plattform hat eine gültige Datei.')
 process.exit(verletzt ? 1 : 0)

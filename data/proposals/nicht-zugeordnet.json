@@ -58,6 +58,16 @@
       "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
     },
     {
+      "titel": "Welcome to Demon School! Iruma-kun",
+      "artikel": "https://www.anime2you.de/news/1090383/prosieben-maxx-wiederholt-iruma-kun/",
+      "tag": "2027-01-22",
+      "anbieter": [
+        "tv"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "tvSerie: Fernsehserie: Sendetakt nicht belegt, den Weg übernimmt das tv.de-Programm"
+    },
+    {
       "titel": "Dragon Ball Z",
       "artikel": "https://www.anime2you.de/news/1085934/dragon-ball-z-dritte-filmbox-termin/",
       "tag": "2027-03-19",

@@ -12097,11 +12097,18 @@
   ],
   "auto-a2y-2890-tv-prosieben-maxx": [
     {
+      "url": "https://www.anime2you.de/news/1090418/prosieben-maxx-ueber-14-stunden-anime/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2026-12-31",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-23",
       "sagt": "2026-12-31",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-202282-disneyplus": [

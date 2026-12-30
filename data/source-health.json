@@ -5,8 +5,8 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2026-12-30T05:02:04.354Z",
-    "lastRun": "2026-12-30T05:02:04.354Z",
+    "lastOk": "2026-12-30T06:02:09.292Z",
+    "lastRun": "2026-12-30T06:02:09.292Z",
     "lastCount": 41
   },
   "anisearch": {
@@ -118,8 +118,8 @@
     "leerSeit": "2026-12-30T04:46:05.153Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2026-12-30T05:01:36.717Z",
-    "lastRun": "2026-12-30T05:01:36.717Z",
+    "lastOk": "2026-12-30T06:01:41.689Z",
+    "lastRun": "2026-12-30T06:01:41.689Z",
     "lastCount": 269
   },
   "cartoons": {
@@ -138,9 +138,9 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2026-12-30T05:02:08.673Z",
-    "lastRun": "2026-12-30T05:02:08.673Z",
-    "lastCount": 312
+    "lastOk": "2026-12-30T06:02:15.355Z",
+    "lastRun": "2026-12-30T06:02:15.355Z",
+    "lastCount": 299
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
@@ -175,7 +175,7 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2026-12-30T05:01:34.315Z",
+    "lastRun": "2026-12-30T06:01:39.111Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
@@ -185,8 +185,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2026-12-30T05:02:06.984Z",
-    "lastRun": "2026-12-30T05:02:06.984Z",
+    "lastOk": "2026-12-30T06:02:13.136Z",
+    "lastRun": "2026-12-30T06:02:13.136Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -257,8 +257,8 @@
     "lastCount": 31
   },
   "tv-guide": {
-    "lastOk": "2026-12-30T05:02:08.662Z",
-    "lastRun": "2026-12-30T05:02:08.662Z",
+    "lastOk": "2026-12-30T06:02:15.342Z",
+    "lastRun": "2026-12-30T06:02:15.342Z",
     "lastCount": 488
   }
 }

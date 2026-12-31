@@ -30,6 +30,34 @@
     },
     {
       "reihe": "70302573",
+      "seasonId": "81110939",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 12,
+      "titelId": 108759,
+      "staffel": null,
+      "zeichen": [
+        "aufteilung"
+      ],
+      "ohneNummer": 0,
+      "ohneBeleg": "kein Ton gemeldet"
+    },
+    {
+      "reihe": "70302573",
+      "seasonId": "81110939",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 11,
+      "titelId": 114308,
+      "staffel": null,
+      "zeichen": [
+        "aufteilung"
+      ],
+      "ohneNummer": 0,
+      "ohneBeleg": "kein Ton gemeldet"
+    },
+    {
+      "reihe": "70302573",
       "seasonId": "80041088",
       "ueberschrift": null,
       "serientitel": null,
@@ -51,21 +79,12 @@
       "titelId": 10011124,
       "staffel": 1,
       "zeichen": [
-        "folgentitel",
-        "beschriftung"
+        "folgentitel"
       ],
       "ohneNummer": 2
     }
   ],
   "offen": [
-    {
-      "reihe": "70302573",
-      "seasonId": "81110939",
-      "ueberschrift": null,
-      "serientitel": null,
-      "folgen": 23,
-      "grund": "Folgentitel zeigen auf mehrere unserer Staffeln (114308: 5, 108759: 2)"
-    },
     {
       "reihe": "80164216",
       "seasonId": "81756221",
@@ -88,7 +107,7 @@
       "ueberschrift": null,
       "serientitel": null,
       "folgen": 27,
-      "grund": "zu wenige eindeutige Folgentitel, „Staffel 4  (27 Folgen)“ führen wir nicht"
+      "grund": "zu wenige eindeutige Folgentitel, „Staffel 4  (27 Folgen)“ passt nicht sicher zu unserer Zählung"
     },
     {
       "reihe": "80164216",

@@ -27,3 +27,5 @@ Auftrag: „finde weitere titel die bei uns fehlen und füg alle hinzu“. Kein 
 - Liste (28.12.2026, N205): Anbieter aus dem Kopfsatz ohne Adresse stehen unter den Pillen als Text je Angebotsart (`jw-genannt.ts`, `dubHinweis.arten`), nach allen Wegen mit Link; die Kopfzeile wird nicht gekürzt. Einzeln als Pillen gebaut waren es bis zu zehn antippbar aussehende Zeilen, Kasten 732 statt 406 px (390 px).
 - YouTube-Wege ohne Adresse (847, TMDB, JustWatch ohne Angebot) zeigen „Link folgt“; ob sie bleiben, ist offen.
 - Cartoons: Folgenzahl nie unter den gemessenen deutschen Folgen (`hebeFolgenzahlAufGemessene`, Prüfung in `check-cartoon-staffeln-bestand.ts`).
+
+**Episodenfilme (31.12.2026):** Animatrix und Batman: Gotham Knight standen doppelt auf der Seite, einmal als Anime (AniList: OVA, 9 × 11 und 6 × 13 Minuten), einmal als Film (102 und 76 Minuten). `lib/animationsfilm-zwilling.ts` verglich nur die Laufzeit je Folge; jetzt zählt auch die Summe aller Folgen. Gemessen am Live-Bestand (2420 Filme): Name und Jahr ±1 treffen sonst kein weiteres Paar.

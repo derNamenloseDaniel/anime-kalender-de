@@ -11218,7 +11218,6 @@
   dub: true
   checkedAt: '2026-08-31'
   note: "Tonspuren: 日本語, Deutsch — Amazon-Seite B0F5HDQBTM: alle 17 Folgen geprüft, Abos: aniversede, FVOD, zugang=abo — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-  zweiteQuelle: "Anime2You 2026-08-02: »There’s No Freaking Way I’ll Be Your Lover Unless…« (Synchro) – Sprache: Deutsch, Japanisch (UT) — https://www.anime2you.de/news/1037014/aniverse-20-simulcasts-synchros-und-katalogtitel/"
 - anilistId: 21741
   title: "Touken Ranbu: Hanamaru"
   platform: primevideo
@@ -12407,7 +12406,6 @@
   dub: true
   checkedAt: '2026-08-30'
   note: "Tonspuren: 日本語, Deutsch — Amazon-Seite B0FTW7GP47: alle 12 Folgen geprüft, Abos: animedigitalde, aniversede, FVOD, zugang=abo_und_kauf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-  zweiteQuelle: "Anime2You 2026-08-02: »Hell Mode« – Staffel 1 (Synchro) – Sprache: Deutsch, Japanisch (UT) — https://www.anime2you.de/news/1037014/aniverse-20-simulcasts-synchros-und-katalogtitel/"
 - anilistId: 21400
   title: "Kizumonogatari III: Kaltes Blut"
   platform: primevideo
@@ -49196,6 +49194,15 @@
   checkedAt: '2026-12-28'
   zweiteQuelle: "Anime2You 2026-11-05: Der Streaming-Channel aniverse bietet alle Episoden bereits in der japanischen Originalvertonung mit deutschen Untertiteln auf Abruf an. — https://www.anime2you.de/news/1068225/"
   note: "Messungen 13.10. und 21.12. nur Japanisch, Anime2You 05.11. ebenso."
+# 30.12.2026: Derselbe Artikel (02.08.2026) galt auch hier als Beleg, nennt aber „Synchro-Termin: noch offen“. Deutsch voraussichtlich ab 25.02.2027 auf Blu-ray.
+- anilistId: 185262
+  title: "Hell Mode: The Hardcore Gamer Dominates in Another World with Garbage Balancing"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FTW7GP47
+  dub: false
+  checkedAt: '2026-12-30'
+  zweiteQuelle: "Anime2You 2026-08-02: Synchro-Termin: noch offen, Hinweis: Der Originalton ist bereits verfügbar — https://www.anime2you.de/news/1037014/aniverse-20-simulcasts-synchros-und-katalogtitel/"
+  note: "Messung 28.09. (Folgen 4–6, 8–12) nur Japanisch, Seite am 30.12. mit 12 Folgen ohne Deutsch, JustWatch 22.12. nur Japanisch."
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-28 ---
 
 - anilistId: 2759

@@ -17,6 +17,7 @@ description: "Vor Recherche oder Auftrag, eine deutsche Synchro zu belegen."
 - Eine Titelangabe belegt keine Folge; Tonspurliste für den ganzen Titel gilt nur bei Filmen.
 - Ein Lauf mit blockierten oder fehlgeschlagenen Aufrufen ist nicht verwertbar: Nichtauskunft ist kein Befund.
 - Ein Beleg gilt nur für die genannte Staffel.
+- Ankündigung mit Datum: ab diesem Tag ein Beleg, bis eine spätere Messung sie widerlegt. Ohne Datum („Synchro-Termin: noch offen“, Hell Mode, 30.12.2026) belegt sie nur, dass eine Synchro kommt. Termin und Hinweis im Artikel immer mitlesen; war eine Quelle falsch gelesen, alle Titel prüfen, die sie nennen.
 - Erster Schritt jedes Laufs ist die Netzprobe (Stand 16.12.2026): WebFetch auf je eine Seite von `de.wikipedia.org`, `api.themoviedb.org` und `www.justwatch.com` oder ein Repo-Werkzeug, das wirklich abruft; Einzelheiten in Teil 2, vor dem Lauf lesen.
 - curl ist für Bauer verboten (`.claude/agents/bauer.md:13`); die Synchronkartei ist laut Teil 2 untersagt (`docs/wissen/quellen.md`), dort nachlesen, bevor sie angesprochen wird.
 

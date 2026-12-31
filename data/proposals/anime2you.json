@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-12-31T00:02:08.021Z",
+  "scrapedAt": "2026-12-31T04:15:49.428Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 42,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 7,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
+    "schon in einem Rubrik-Feed gelesen": 22,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 60,
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -62,7 +62,134 @@
           "satz": "h in das Umfeld von Alexander dem Großen, an dessen Seite er den Lauf der Geschichte mitgestalten soll. 9. Januar: »YAIBA: Samurai Legend« – Staffel 2 (Simulcast) Simulcast: Jeden Samstag um 11:00 Uhr Sprache: Japanisch (UT) Stream: ADN Han"
         }
       ],
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Mera × Death: The Strange Love Between Me and the Reaper",
+          "datum": "2027-01-05",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "ADN"
+          ],
+          "nurUntertitel": true
+        },
+        {
+          "titel": "NABETAMA: Getting Shots on a Frying Pan",
+          "datum": "2027-01-05",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "ADN"
+          ],
+          "nurUntertitel": true
+        },
+        {
+          "titel": "Wanpaku! Touken Ranbu",
+          "datum": "2027-01-06",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "ADN"
+          ],
+          "nurUntertitel": true
+        },
+        {
+          "titel": "Historie",
+          "datum": "2027-01-08",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "ADN"
+          ],
+          "nurUntertitel": true
+        },
+        {
+          "titel": "YAIBA: Samurai Legend",
+          "zusatz": "Staffel 2",
+          "datum": "2027-01-09",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "ADN"
+          ],
+          "nurUntertitel": true
+        },
+        {
+          "titel": "Baby Steps",
+          "zusatz": "Staffel 1",
+          "datum": "2027-01-07",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "ADN"
+          ],
+          "folgen": 25,
+          "nurUntertitel": true
+        },
+        {
+          "titel": "Bakuman",
+          "zusatz": "Staffel 1",
+          "datum": "2027-01-11",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "ADN"
+          ],
+          "folgen": 25
+        },
+        {
+          "titel": "Little Busters!",
+          "zusatz": "Staffel 1 + Refrain + EX",
+          "datum": "2027-01-14",
+          "deutsch": false,
+          "woechentlich": false,
+          "stream": [
+            "ADN"
+          ],
+          "folgen": 47,
+          "nurUntertitel": true
+        },
+        {
+          "titel": "Black Butler",
+          "zusatz": "Staffel 1 und 2",
+          "datum": "2027-01-21",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "ADN"
+          ],
+          "folgen": 36
+        },
+        {
+          "titel": "Tougen Anki",
+          "zusatz": "Staffel 2, Episode 1 bis 6",
+          "datum": "2027-01-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": []
+        },
+        {
+          "titel": "Black Butler: Book of the Atlantic",
+          "datum": "2027-01-28",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "ADN"
+          ]
+        },
+        {
+          "titel": "Tougen Anki",
+          "zusatz": "Staffel 2",
+          "datum": "2027-01-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "ADN"
+          ]
+        }
+      ],
+      "sammelGelesen": "2026-12-31"
     },
     {
       "articleTitle": "Neue Anime-Katalogtitel im Januar 2027 bei aniverse",
@@ -80,7 +207,60 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Appleseed XIII: Tartaros",
+          "datum": "2027-01-07",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": []
+        },
+        {
+          "titel": "From Bureaucrat to Villainess: Dad’s Been Reincarnated!",
+          "datum": "2027-01-07",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "aniverse"
+          ],
+          "folgen": 12,
+          "seite": "https://www.amazon.de/dp/B0DMKSK1Y6"
+        },
+        {
+          "titel": "Wanna Be the Strongest in the World!",
+          "datum": "2027-01-14",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "folgen": 12
+        },
+        {
+          "titel": "Eureka Seven",
+          "datum": "2027-01-21",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "folgen": 50
+        },
+        {
+          "titel": "Basilisk: Chronik der Koga-Ninja",
+          "datum": "2027-01-28",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "folgen": 24
+        },
+        {
+          "titel": "Bikini Warriors",
+          "datum": "2027-01-28",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [],
+          "folgen": 12
+        }
+      ],
+      "sammelGelesen": "2026-12-31"
     },
     {
       "articleTitle": "Über 14 Stunden Anime: ProSieben MAXX zeigt sieben Filme am Stück",
@@ -123,7 +303,48 @@
           "satz": "ändern sich schlagartig, als der Magierclan-Anführer Saku Ichinomiya auf sie aufmerksam wird und ihr einen Heiratsantrag macht. »Hirayasumi« Start: 9. Januar 2027 Simulcast: Jeden Samstag um 17:15 Uhr Sprache: Japanisch (UT) Stream: Netflix"
         }
       ],
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Akane-banashi",
+          "zusatz": "Staffel 2",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [
+            "Netflix"
+          ],
+          "nurUntertitel": true,
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Bride of the Barrier Master",
+          "deutsch": true,
+          "woechentlich": true,
+          "stream": [
+            "Netflix"
+          ],
+          "datum": "2027-01-06"
+        },
+        {
+          "titel": "Hirayasumi",
+          "deutsch": false,
+          "woechentlich": true,
+          "stream": [],
+          "nurUntertitel": true,
+          "datum": "2027-01-09"
+        },
+        {
+          "titel": "Sakamoto Days",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": true,
+          "stream": [
+            "Netflix"
+          ],
+          "datum": "2027-01-18"
+        }
+      ],
+      "sammelGelesen": "2026-12-31"
     },
     {
       "articleTitle": "ProSieben MAXX wiederholt »Welcome to Demon School! Iruma-kun«",
@@ -329,7 +550,7 @@
           "seite": "https://www.amazon.de/dp/B0HWQCNSQT"
         }
       ],
-      "sammelGelesen": "2026-12-28"
+      "sammelGelesen": "2026-12-31"
     },
     {
       "articleTitle": "»Attack on Titan: The Last Attack« erscheint als limitierte 4K-Steelbook-Edition",
@@ -551,7 +772,7 @@
           "nurUntertitel": true
         }
       ],
-      "sammelGelesen": "2026-12-28"
+      "sammelGelesen": "2026-12-31"
     },
     {
       "articleTitle": "TV-Guide: Anime im deutschen Fernsehen in KW 53/2026",
@@ -621,7 +842,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-28"
+      "sammelGelesen": "2026-12-31"
     },
     {
       "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
@@ -797,7 +1018,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition"
+          "edition": "limited-edition",
+          "kauf": "https://animoon-publishing.de/products/virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2"
         },
         {
           "datum": "2027-01-15",
@@ -805,7 +1027,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/26cr150-as-a-reincarnated-aristocrat-bluray"
         },
         {
           "datum": "2027-01-15",
@@ -813,7 +1036,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition sammelschuber"
+          "edition": "limited-edition sammelschuber",
+          "kauf": "https://animoon-publishing.de/products/please-put-them-one-takamine-san-vol-1"
         },
         {
           "datum": "2027-01-15",
@@ -821,7 +1045,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition"
+          "edition": "limited-edition",
+          "kauf": "https://animoon-publishing.de/products/bocchi-the-rock-vol-2"
         },
         {
           "datum": "2027-01-15",
@@ -829,7 +1054,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/26cr151-apothecary-diaries-tagebuecher-der-apothekerin-bluray"
         },
         {
           "datum": "2027-01-15",
@@ -837,7 +1063,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/26cr163-dr-stone-science-future-season-4-part-2-bluray"
         },
         {
           "datum": "2027-01-15",
@@ -845,7 +1072,8 @@
           "label": "crunchyroll",
           "format": "film",
           "medium": "dvd blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/26cr164-dragonball-z-movies-box-vol-2-bluray"
         },
         {
           "datum": "2027-01-15",
@@ -853,7 +1081,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://animoon-publishing.de/products/inazuma-eleven-staffel-1-complete-edition"
         },
         {
           "datum": "2027-01-15",
@@ -861,7 +1090,8 @@
           "label": "crunchyroll",
           "format": "film",
           "medium": "blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/26cr166-jujutsu-kaisen-hidden-inventory-premature-death-movie-bluray"
         },
         {
           "datum": "2027-01-15",
@@ -869,7 +1099,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/26cr143-re-zero-starting-life-in-another-world-season-3-vol-3-bluray"
         },
         {
           "datum": "2027-01-15",
@@ -877,7 +1108,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": "gesamtausgabe limited-edition steelbook"
+          "edition": "gesamtausgabe limited-edition steelbook",
+          "kauf": "https://akibapassshop.de/products/26cr157-sailor-moon-supers-season-4-gesamtausgabe-limited-bluray"
         },
         {
           "datum": "2027-01-15",
@@ -885,7 +1117,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": "limited-edition steelbook"
+          "edition": "limited-edition steelbook",
+          "kauf": "https://animoon-publishing.de/products/sakamoto-days-vol-2"
         },
         {
           "datum": "2027-01-15",
@@ -893,7 +1126,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition"
+          "edition": "limited-edition",
+          "kauf": "https://animoon-publishing.de/products/spice-wolf-merchant-meets-the-wise-wolf-vol-2"
         },
         {
           "datum": "2027-01-15",
@@ -901,7 +1135,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": "limited-edition"
+          "edition": "limited-edition",
+          "kauf": "https://animoon-publishing.de/products/strike-witches-staffel-2-vol-2"
         },
         {
           "datum": "2027-01-15",
@@ -909,7 +1144,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/26cr162-rising-of-the-shield-hero-season-4-vol-2-bluray"
         },
         {
           "datum": "2027-01-28",
@@ -917,7 +1153,8 @@
           "label": "ksm-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26ksm038-koenigin-der-tausend-jahre-remastered-komplette-serie-bluray"
         },
         {
           "datum": "2027-01-28",
@@ -925,7 +1162,8 @@
           "label": "ksm-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26ksm040-digimon-adventure-season-2-die-komplette-staffel-bluray"
         },
         {
           "datum": "2027-01-28",
@@ -933,7 +1171,8 @@
           "label": "ksm-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26ksm045-isekai-onsen-paradise-die-komplette-serie-bluray"
         },
         {
           "datum": "2027-01-28",
@@ -941,7 +1180,8 @@
           "label": "ksm-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26ksm046-lady-oscar-die-komplette-serie-bluray"
         },
         {
           "datum": "2027-01-29",
@@ -949,7 +1189,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://shop.polyband.de/Arte-Die-komplette-Serie-Blu-ray/7736876POY"
         },
         {
           "datum": "2027-01-29",
@@ -957,7 +1198,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://shop.polyband.de/Infinite-Stratos-Die-komplette-Staffel-Blu-ray/7736885POY"
         },
         {
           "datum": "2027-01-29",
@@ -965,7 +1207,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://shop.polyband.de/Infinite-Stratos-2-Die-komplette-Staffel-Blu-ray/7736886POY"
         },
         {
           "datum": "2027-01-29",
@@ -973,7 +1216,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition"
+          "edition": "limited-edition",
+          "kauf": "https://shop.polyband.de/Loner-Life-in-Another-World-Volume-2.-Limited-Edition-mit-Booklet-Poster-und-Sticker-Blu-ray/7736874POY"
         },
         {
           "datum": "2027-01-29",
@@ -981,7 +1225,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": "limited-edition"
+          "edition": "limited-edition",
+          "kauf": "https://animoon-publishing.de/products/nukitashi-welcome-to-love-island-vol-2"
         },
         {
           "datum": "2027-01-29",
@@ -989,7 +1234,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "dvd",
-          "edition": "gesamtausgabe limited-edition"
+          "edition": "gesamtausgabe limited-edition",
+          "kauf": "https://shop.polyband.de/Pokemon-Die-TV-Serie-Schwarz-und-Weiss-Staffel-14-16-Generation-5-LTD.-DVD/7777457POY"
         },
         {
           "datum": "2027-01-29",
@@ -997,7 +1243,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "dvd",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://shop.polyband.de/SHIN-CHAN-Die-Serie-Vol.-17-DIGITAL-REMASTERED-DVD/7777437POY"
         },
         {
           "datum": "2027-01-29",
@@ -1005,10 +1252,11 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "dvd",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/when-will-ayumu-make-his-move-die-komplette-serie-dvd"
         }
       ],
-      "discGelesen": "2026-12-28"
+      "discGelesen": "2026-12-31"
     },
     {
       "articleTitle": "Manga-Neuheiten im Januar 2027 im Überblick",
@@ -4955,7 +5203,8 @@
           "label": "pidax",
           "format": "serie",
           "medium": "dvd",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://www.amazon.de/dp/B0HBR33R82"
         },
         {
           "datum": "2026-12-04",
@@ -4963,7 +5212,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26cr120-a-gatherers-adventure-in-isekai-gesamtausgabe-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -4971,7 +5221,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/26cr125-black-butler-emerald-witch-arc-season-4-vol-2-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -4979,7 +5230,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/26cr146-apothecary-diaries-tagebuecher-der-apothekerin-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -4987,7 +5239,8 @@
           "label": "peppermint-anime",
           "format": "film",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe limited-edition"
+          "edition": "gesamtausgabe limited-edition",
+          "kauf": "https://akibapassshop.de/products/26p79-fate-grand-order-limited-movie-gesamtausgabe-bundle-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -4995,7 +5248,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe limited-edition steelbook"
+          "edition": "gesamtausgabe limited-edition steelbook",
+          "kauf": "https://akibapassshop.de/products/26cr135-jujutsu-kaisen-season-1-gesamtausgabe-steelbook-limited-edition-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5003,7 +5257,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe limited-edition steelbook"
+          "edition": "gesamtausgabe limited-edition steelbook",
+          "kauf": "https://akibapassshop.de/products/26cr161-kaiju-no-8-season-1-gesamtausgabe-steelbook-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5011,7 +5266,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition sammelschuber"
+          "edition": "limited-edition sammelschuber",
+          "kauf": "https://shop.polyband.de/Loner-Life-in-Another-World-Volume-1.-Limited-Edition-mit-Sammelschuber-Blu-ray/7736873POY"
         },
         {
           "datum": "2026-12-04",
@@ -5019,7 +5275,8 @@
           "label": "peppermint-anime",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26p78-magia-record-gesamtausgabe-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5027,7 +5284,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe limited-edition steelbook"
+          "edition": "gesamtausgabe limited-edition steelbook",
+          "kauf": "https://akibapassshop.de/products/26cr138-miss-kobayashis-dragon-maids-steelbook-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5035,7 +5293,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe limited-edition steelbook"
+          "edition": "gesamtausgabe limited-edition steelbook",
+          "kauf": "https://akibapassshop.de/products/26cr139-miss-kobayashis-dragon-maids-steelbook-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5043,7 +5302,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe limited-edition steelbook"
+          "edition": "gesamtausgabe limited-edition steelbook",
+          "kauf": "https://akibapassshop.de/products/26cr140-my-dress-up-darling-season-1-gesamtausgabe-steelbook-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5051,7 +5311,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26cr141-pass-the-monster-meat-milady-gesamtausgabe-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5059,7 +5320,8 @@
           "label": "peppermint-anime",
           "format": "",
           "medium": "dvd blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26p76-saekano-how-to-raise-a-boring-girlfriend-bundle-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5067,7 +5329,8 @@
           "label": "crunchyroll",
           "format": "film",
           "medium": "4k-blu-ray",
-          "edition": "limited-edition steelbook"
+          "edition": "limited-edition steelbook",
+          "kauf": "https://akibapassshop.de/products/26cr145-suzume-the-movie-steelbook-limited-4k-uhd-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5075,7 +5338,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition sammelschuber"
+          "edition": "limited-edition sammelschuber",
+          "kauf": "https://akibapassshop.de/products/26cr119-100-girlfriends-who-really-love-you-limited-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5083,7 +5347,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://www.amazon.de/dp/B0FXCLF628"
         },
         {
           "datum": "2026-12-04",
@@ -5091,7 +5356,8 @@
           "label": "peppermint-anime",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26p74-the-promised-neverland-season-1-2-gesamtausgabe-bundle-bluray"
         },
         {
           "datum": "2026-12-04",
@@ -5099,7 +5365,8 @@
           "label": "peppermint-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://akibapassshop.de/products/yaiba-samurai-legend-vol-1-blu-ray-early-bird-phase"
         },
         {
           "datum": "2026-12-04",
@@ -5107,7 +5374,8 @@
           "label": "peppermint-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition sammelschuber"
+          "edition": "limited-edition sammelschuber",
+          "kauf": "https://akibapassshop.de/products/yaiba-samurai-legend-vol-1-limited-edition-mit-sammelschuber-blu-ray-early-bird-phase"
         },
         {
           "datum": "2026-12-10",
@@ -5115,7 +5383,8 @@
           "label": "ksm-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26ksm041-bikini-warriors-bluray"
         },
         {
           "datum": "2026-12-10",
@@ -5123,7 +5392,8 @@
           "label": "ksm-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26ksm042-kubo-wont-let-me-be-invisible-bluray"
         },
         {
           "datum": "2026-12-10",
@@ -5131,7 +5401,8 @@
           "label": "ksm-anime",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26ksm039-peter-pan-die-komplette-serie-bluray"
         },
         {
           "datum": "2026-12-11",
@@ -5139,7 +5410,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": "limited-edition sammelschuber"
+          "edition": "limited-edition sammelschuber",
+          "kauf": "https://animoon-publishing.de/products/sakamoto-days-vol-1"
         },
         {
           "datum": "2026-12-11",
@@ -5147,7 +5419,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "dvd",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://shop.polyband.de/SHIN-CHAN-Die-Serie-Vol.-16-DVD/7777436POY"
         },
         {
           "datum": "2026-12-11",
@@ -5155,7 +5428,8 @@
           "label": "tonkatsu-pictures",
           "format": "film",
           "medium": "blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://www.amazon.de/dp/B0HNYXJZGB"
         },
         {
           "datum": "2026-12-18",
@@ -5163,7 +5437,8 @@
           "label": "polyband-anime",
           "format": "film",
           "medium": "blu-ray",
-          "edition": ""
+          "edition": "",
+          "kauf": "https://shop.polyband.de/A-New-Dawn-Blu-ray/7736865POY"
         },
         {
           "datum": "2026-12-18",
@@ -5171,7 +5446,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition sammelschuber"
+          "edition": "limited-edition sammelschuber",
+          "kauf": "https://animoon-publishing.de/products/please-put-them-one-takamine-san-vol-1"
         },
         {
           "datum": "2026-12-18",
@@ -5179,7 +5455,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition sammelschuber"
+          "edition": "limited-edition sammelschuber",
+          "kauf": "https://animoon-publishing.de/products/bocchi-the-rock-vol-1"
         },
         {
           "datum": "2026-12-18",
@@ -5187,7 +5464,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": "limited-edition"
+          "edition": "limited-edition",
+          "kauf": "https://akibapassshop.de/products/26cr130-detektiv-conan-tv-serie-30th-anniversary-bluray"
         },
         {
           "datum": "2026-12-18",
@@ -5195,7 +5473,8 @@
           "label": "peppermint-anime",
           "format": "film",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://akibapassshop.de/products/26p95-fate-stay-night-heavens-feel-gesamtausgabe-bluray"
         },
         {
           "datum": "2026-12-18",
@@ -5203,7 +5482,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "gesamtausgabe"
+          "edition": "gesamtausgabe",
+          "kauf": "https://animoon-publishing.de/products/inazuma-eleven-staffel-1-complete-edition"
         },
         {
           "datum": "2026-12-18",
@@ -5211,7 +5491,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "dvd",
-          "edition": "gesamtausgabe limited-edition"
+          "edition": "gesamtausgabe limited-edition",
+          "kauf": "https://shop.polyband.de/Pokemon-Die-TV-Serie-Die-Anfaenge-Staffel-1-2-Generation-1-LTD.-DVD/7777453POY"
         },
         {
           "datum": "2026-12-18",
@@ -5219,7 +5500,8 @@
           "label": "polyband-anime",
           "format": "serie",
           "medium": "dvd",
-          "edition": "gesamtausgabe limited-edition"
+          "edition": "gesamtausgabe limited-edition",
+          "kauf": "https://shop.polyband.de/Pokemon-Die-TV-Serie-Gold-und-Silber-Staffel-3-5-Generation-2-LTD.-DVD/7777454POY"
         },
         {
           "datum": "2026-12-18",
@@ -5227,7 +5509,8 @@
           "label": "crunchyroll",
           "format": "serie",
           "medium": "dvd blu-ray",
-          "edition": "gesamtausgabe limited-edition steelbook"
+          "edition": "gesamtausgabe limited-edition steelbook",
+          "kauf": "https://akibapassshop.de/products/26cr155-sailor-moon-s-season-3-gesamtausgabe-limited-bluray"
         },
         {
           "datum": "2026-12-18",
@@ -5235,7 +5518,8 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition"
+          "edition": "limited-edition",
+          "kauf": "https://animoon-publishing.de/products/spice-wolf-merchant-meets-the-wise-wolf-vol-2"
         },
         {
           "datum": "2026-12-18",
@@ -5243,10 +5527,11 @@
           "label": "animoon-publishing",
           "format": "serie",
           "medium": "blu-ray",
-          "edition": "limited-edition"
+          "edition": "limited-edition",
+          "kauf": "https://animoon-publishing.de/products/virgin-road-die-henkerin-und-ihre-art-zu-leben-vol-2"
         }
       ],
-      "discGelesen": "2026-12-28"
+      "discGelesen": "2026-12-31"
     },
     {
       "articleTitle": "Fast 500 Produkte: Große 3-für-2-Aktion bei Anime Planet endet bald",

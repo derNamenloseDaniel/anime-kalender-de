@@ -1,15 +1,14 @@
 {
   "format": 2,
-  "stand": "2026-12-30",
+  "stand": "2026-12-31",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 37,
-    "artikel-abgang-uebersprungen": 2,
-    "block-feld-nicht-gelesen": 2,
-    "stream-noch-nicht-verfuegbar": 7,
-    "stream-anbieter-ohne-plattform": 7,
-    "tv-zeile-unlesbar": 1,
-    "block-datum-nicht-lesbar": 3
+    "block-ohne-felder-und-tag": 34,
+    "stream-noch-nicht-verfuegbar": 13,
+    "artikel-abgang-uebersprungen": 1,
+    "block-feld-nicht-gelesen": 1,
+    "stream-anbieter-ohne-plattform": 4,
+    "tv-zeile-unlesbar": 1
   },
   "aussagen": [
     {
@@ -644,214 +643,6 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 396
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1066100/crunchyroll-firefly-wedding-synchro-und-mehr/|Firefly Wedding||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-11-01",
-      "fingerabdruck": "0a4c644a3684",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1066100/crunchyroll-firefly-wedding-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-31",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Firefly Wedding",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll",
-          "primevideo"
-        ],
-        "datum": "2026-10-31",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "woechentlich": true,
-        "zeit": "18:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»Firefly Wedding«\nEpisoden: 1 auf Deutsch verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Freitag um 18:00 Uhr\nStream: Crunchyroll, Prime Video",
-        "offen": {
-          "grund": "Japan-Start passt nicht zum genannten Tag 2026-10-31 (Firefly Wedding: 2026-10-09)",
-          "kandidaten": [
-            {
-              "id": 205909,
-              "name": "Firefly Wedding",
-              "jpStart": "2026-10-09"
-            }
-          ]
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 286
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1066100/crunchyroll-firefly-wedding-synchro-und-mehr/|The Iceblade Sorcerer Shall Rule the World|Staffel 2|start|crunchyroll+primevideo",
-      "erstGesehen": "2026-11-01",
-      "fingerabdruck": "58e44a898d4c",
-      "offenOderUnklar": true,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1066100/crunchyroll-firefly-wedding-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-31",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Iceblade Sorcerer Shall Rule the World",
-        "zusatz": "Staffel 2",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll",
-          "primevideo"
-        ],
-        "datum": "2026-10-31",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "woechentlich": true,
-        "zeit": "19:00",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The Iceblade Sorcerer Shall Rule the World« – Staffel 2\nEpisoden: 1 auf Deutsch verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Donnerstag um 19:00 Uhr\nStream: Crunchyroll, Prime Video",
-        "offen": {
-          "grund": "Japan-Start passt nicht zum genannten Tag 2026-10-31 (The Iceblade Sorcerer Shall Rule the World Staffel 2: 2026-10-09)",
-          "kandidaten": [
-            {
-              "id": 212503,
-              "name": "The Iceblade Sorcerer Shall Rule the World Staffel 2",
-              "jpStart": "2026-10-09"
-            }
-          ]
-        },
-        "bestand": {
-          "status": "ohne-zuordnung"
-        },
-        "inhaltZeichen": 235
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1066100/crunchyroll-firefly-wedding-synchro-und-mehr/|The Vermilion Mask||start|crunchyroll+primevideo",
-      "erstGesehen": "2026-11-01",
-      "fingerabdruck": "cface443031c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1066100/crunchyroll-firefly-wedding-synchro-und-mehr/",
-          "veroeffentlicht": "2026-10-31",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "The Vermilion Mask",
-        "art": "start",
-        "plattformen": [
-          "crunchyroll",
-          "primevideo"
-        ],
-        "datum": "2026-10-31",
-        "datumBedeutung": "tag-der-meldung",
-        "deutsch": "ja",
-        "woechentlich": true,
-        "zeit": "11:30",
-        "konfidenz": 0.8,
-        "gruende": [
-          "Sprache: Deutsch, Japanisch (UT)",
-          "„ab sofort\" = Tag der Meldung"
-        ],
-        "zitat": "»The Vermilion Mask«\nEpisoden: 1 auf Deutsch verfügbar\nSprache: Deutsch, Japanisch (UT)\nSimulcast: Jeden Samstag um 11:30 Uhr\nStream: Crunchyroll, Prime Video",
-        "zuordnung": {
-          "anilistId": 195571,
-          "name": "The Vermilion Mask",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "the-vermilion-mask-crunchyroll-de-2026-10-31",
-            "firstEpisodeDate": "2026-10-31"
-          },
-          "ankuendigung": {
-            "omuAb": "2026-10-10",
-            "synchro": "angekuendigt"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 370
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1066055/pluto-tv-black-clover-und-mehr/|Black Clover|Staffel 1|start|",
-      "erstGesehen": "2026-11-01",
-      "fingerabdruck": "69dbe2d2108c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1066055/pluto-tv-black-clover-und-mehr/",
-          "veroeffentlicht": "2026-10-31",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "Black Clover",
-        "zusatz": "Staffel 1",
-        "art": "start",
-        "plattformen": [],
-        "deutsch": "ja",
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch",
-          "kein Tag genannt",
-          "kein Anbieter genannt"
-        ],
-        "zitat": "»Black Clover« – Staffel 1\nEpisoden: 35 von 51\nSprache: Deutsch\nStream: Pluto TV",
-        "zuordnung": {
-          "anilistId": 97940,
-          "name": "Black Clover",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 339
-      }
-    },
-    {
-      "id": "https://www.anime2you.de/news/1066055/pluto-tv-black-clover-und-mehr/|My Hero Academia|Staffel 1|start|",
-      "erstGesehen": "2026-11-01",
-      "fingerabdruck": "428438ac0f6c",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1066055/pluto-tv-black-clover-und-mehr/",
-          "veroeffentlicht": "2026-10-31",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "My Hero Academia",
-        "zusatz": "Staffel 1",
-        "art": "start",
-        "plattformen": [],
-        "deutsch": "ja",
-        "folgen": 13,
-        "konfidenz": 0.6,
-        "gruende": [
-          "Sprache: Deutsch",
-          "kein Tag genannt",
-          "kein Anbieter genannt"
-        ],
-        "zitat": "»My Hero Academia« – Staffel 1\nEpisoden: 13 (komplett)\nSprache: Deutsch\nStream: Pluto TV",
-        "zuordnung": {
-          "anilistId": 21459,
-          "name": "My Hero Academia",
-          "wie": "name-genau"
-        },
-        "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 316
       }
     },
     {
@@ -13965,7 +13756,7 @@
     {
       "id": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/|Akane-banashi|Staffel 2|start|netflix",
       "erstGesehen": "2026-12-24",
-      "fingerabdruck": "c5cd9d4625d6",
+      "fingerabdruck": "d4edca79890b",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -13979,30 +13770,31 @@
         "plattformen": [
           "netflix"
         ],
-        "datum": "2027-01-10",
+        "datum": "2027-01-09",
         "datumBedeutung": "genannt",
         "deutsch": "nein",
         "woechentlich": true,
         "konfidenz": 0.95,
         "gruende": [],
-        "zitat": "10. Januar: »Akane-banashi« – Staffel 2 (Simulcast)\n10. Januar: »Akane-banashi« – Staffel 2 (Simulcast)\nSimulcast: Jeden Sonntag\nSprache: Japanisch (UT)\nHinweis: Deutsche Synchronisation noch nicht bestätigt\nStream: Netflix",
+        "zitat": "9. Januar: »Akane-banashi« – Staffel 2 (Simulcast)\n9. Januar: »Akane-banashi« – Staffel 2 (Simulcast)\nSimulcast: Jeden Samstag\nSprache: Japanisch (UT)\nHinweis: Deutsche Synchronisation noch nicht bestätigt\nStream: Netflix",
         "zuordnung": {
           "anilistId": 213360,
           "name": "Akane-banashi Season 2",
           "wie": "name+start",
-          "abstandTage": 1
+          "abstandTage": 0
         },
         "bestand": {
           "status": "neu",
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 367
-      }
+      },
+      "geaendert": "2026-12-31"
     },
     {
       "id": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/|Sakamoto Days|Staffel 2|start|netflix",
       "erstGesehen": "2026-12-24",
-      "fingerabdruck": "7b7ace13db52",
+      "fingerabdruck": "14cd44e77c4b",
       "offenOderUnklar": false,
       "ergebnis": {
         "quelle": {
@@ -14025,16 +13817,21 @@
         "zitat": "18. Januar: »Sakamoto Days« – Staffel 2 (Simulcast)\n18. Januar: »Sakamoto Days« – Staffel 2 (Simulcast)\nSimulcast: Jeden Montag\nSprache: Japanisch (UT)\nHinweis: Deutsche Synchronisation noch nicht bestätigt\nStream: Netflix",
         "zuordnung": {
           "anilistId": 204363,
-          "name": "Sakamoto Days: Staffel 2",
+          "name": "SAKAMOTO DAYS Season 2",
           "wie": "name+start",
           "abstandTage": 1
         },
         "bestand": {
-          "status": "neu",
-          "hatSynchroBelege": false
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-204363-netflix",
+            "firstEpisodeDate": "2027-01-18"
+          },
+          "hatSynchroBelege": true
         },
         "inhaltZeichen": 392
-      }
+      },
+      "geaendert": "2026-12-31"
     },
     {
       "id": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/|Blue Eye Samurai|Staffel 2|start|netflix",
@@ -21695,6 +21492,846 @@
           "hatSynchroBelege": false
         },
         "inhaltZeichen": 385
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/|Akane-banashi|Staffel 2|start|netflix",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "00a2938d64a5",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Akane-banashi",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Akane-banashi« – Staffel 2\nStart: 9. Januar 2027\nSimulcast: Jeden Samstag\nSprache: Japanisch (UT)\nHinweis: Deutsche Synchronisation noch nicht bestätigt\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 213360,
+          "name": "Akane-banashi Season 2",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 366
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/|Bride of the Barrier Master||start|netflix",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "b1e6702cf4cd",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Bride of the Barrier Master",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "»Bride of the Barrier Master«\nStart: 6. Januar 2027\nSimulcast: Jeden Mittwoch\nSprache: Deutsch, Japanisch (UT)\nHinweis: Einstündige Auftaktepisode\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 197619,
+          "name": "Bride of the Barrier Master",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-197619-netflix",
+            "firstEpisodeDate": "2027-01-06"
+          },
+          "ankuendigung": {
+            "omuAb": "2027-01-06",
+            "synchro": "angekuendigt"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 356
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/|Hirayasumi||start|netflix",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "9de7e42ee9e3",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Hirayasumi",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "17:15",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Japanisch (UT)"
+        ],
+        "zitat": "»Hirayasumi«\nStart: 9. Januar 2027\nSimulcast: Jeden Samstag um 17:15 Uhr\nSprache: Japanisch (UT)\nStream: Netflix (Noch nicht verfügbar)",
+        "zuordnung": {
+          "anilistId": 196333,
+          "name": "Hirayasumi",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 335
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/|Sakamoto Days|Staffel 2|start|netflix",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "af370c2a4661",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sakamoto Days",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-18",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "woechentlich": true,
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "»Sakamoto Days« – Staffel 2\nStart: 18. Januar 2027\nSimulcast: Jeden Montag\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 204363,
+          "name": "SAKAMOTO DAYS Season 2",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-204363-netflix",
+            "firstEpisodeDate": "2027-01-18"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 398
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Mera × Death: The Strange Love Between Me and the Reaper||start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "aa6844045743",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Mera × Death: The Strange Love Between Me and the Reaper",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-05",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 05.01.: »Mera × Death: The Strange Love Between Me and the Reaper«\n5. Januar: »Mera × Death: The Strange Love Between Me and the Reaper« (Simulcast)\nSimulcast: Ab 5. Januar (Uhrzeit noch offen)\nSprache: Japanisch (UT)\nStream: ADN",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 305
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|NABETAMA: Getting Shots on a Frying Pan||start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "3fc793f22966",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "NABETAMA: Getting Shots on a Frying Pan",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-05",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "18:35",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 05.01.: »NABETAMA: Getting Shots on a Frying Pan«\n5. Januar: »NABETAMA: Getting Shots on a Frying Pan« (Simulcast)\nSimulcast: Jeden Dienstag um 18:35 Uhr\nSprache: Japanisch (UT)\nStream: ADN",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 239
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Wanpaku! Touken Ranbu||start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "6680e340308c",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Wanpaku! Touken Ranbu",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-06",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "14:00",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 06.01.: »Wanpaku! Touken Ranbu«\n6. Januar: »Wanpaku! Touken Ranbu« (Simulcast)\nSimulcast: Jeden Mittwoch um 14:00 Uhr\nSprache: Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 173334,
+          "name": "Wanpaku! Touken Ranbu",
+          "wie": "name+start",
+          "abstandTage": 0
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 249
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Historie||start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "4641a04bea3b",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Historie",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-08",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "17:53",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 08.01.: »Historie«\n8. Januar: »Historie« (Simulcast)\nSimulcast: Jeden Freitag um 17:53 Uhr\nSprache: Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 205130,
+          "name": "Historié",
+          "wie": "name+start",
+          "abstandTage": 1
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 321
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|YAIBA: Samurai Legend|Staffel 2|start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "09d4996513ea",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "YAIBA: Samurai Legend",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-09",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "woechentlich": true,
+        "zeit": "11:00",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 09.01.: »YAIBA: Samurai Legend« – Staffel 2\n9. Januar: »YAIBA: Samurai Legend« – Staffel 2 (Simulcast)\nSimulcast: Jeden Samstag um 11:00 Uhr\nSprache: Japanisch (UT)\nStream: ADN",
+        "offen": {
+          "grund": "kein Titel mit diesem Namen",
+          "kandidaten": []
+        },
+        "bestand": {
+          "status": "ohne-zuordnung"
+        },
+        "inhaltZeichen": 312
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Baby Steps|Staffel 1|start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "8cc0e815570d",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Baby Steps",
+        "zusatz": "Staffel 1",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "folgen": 25,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 07.01.: »Baby Steps« – Staffel 1 (Sub)\n7. Januar: »Baby Steps« – Staffel 1\nEpisoden: 25 (komplett)\nSprache: Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 20510,
+          "name": "Baby Steps",
+          "wie": "name-genau",
+          "abstandTage": 4659
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 255
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Bakuman|Staffel 1|start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "56153f58d9ee",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Bakuman",
+        "zusatz": "Staffel 1",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-11",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 25,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 11.01.: »Bakuman« – Staffel 1 (Dub + Sub)\n11. Januar: »Bakuman« – Staffel 1\nEpisoden: 25 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 7674,
+          "name": "Bakuman.",
+          "wie": "name-genau",
+          "abstandTage": 5945
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-7674-adn",
+            "firstEpisodeDate": "2027-01-11"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 253
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Little Busters!|Staffel 1 + Refrain + EX|start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "8fcc3d1e48c8",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Little Busters!",
+        "zusatz": "Staffel 1 + Refrain + EX",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-14",
+        "datumBedeutung": "genannt",
+        "deutsch": "nein",
+        "folgen": 47,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 14.01.: »Little Busters!« – Staffel 1 + Refrain + EX (Sub)\n14. Januar: »Little Busters!« – Staffel 1 + Refrain + EX\nEpisoden: 47 (komplett)\nSprache: Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 13655,
+          "name": "Little Busters!",
+          "wie": "name-genau",
+          "abstandTage": 5213,
+          "vorbehalt": "Zusatz „Staffel 1 + Refrain + EX\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": false
+        },
+        "inhaltZeichen": 350
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Black Butler|Staffel 1 und 2|start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "24a40d5aece9",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Black Butler",
+        "zusatz": "Staffel 1 und 2",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-21",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 36,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 21.01.: »Black Butler« – Staffel 1 und 2 (Dub + Sub)\n21. Januar: »Black Butler« – Staffel 1 und 2\nEpisoden: 36 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 4898,
+          "name": "Black Butler",
+          "wie": "name-genau",
+          "abstandTage": 6684,
+          "vorbehalt": "Zusatz „Staffel 1 und 2\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 376
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Tougen Anki|Staffel 2, Episode 1 bis 6|start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "f29801c43d74",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tougen Anki",
+        "zusatz": "Staffel 2, Episode 1 bis 6",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-25",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "(Dub)"
+        ],
+        "zitat": "Ab 25.01.: »Tougen Anki« – Staffel 2, Episode 1 bis 6 (Dub)",
+        "zuordnung": {
+          "anilistId": 177474,
+          "name": "Tougen Anki",
+          "wie": "name-genau",
+          "abstandTage": 563,
+          "vorbehalt": "Zusatz „Staffel 2, Episode 1 bis 6\" nicht aufgelöst"
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "adn-1311-s1-20250711",
+            "firstEpisodeDate": "2025-07-11"
+          },
+          "hatSynchroBelege": true
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Black Butler: Book of the Atlantic||start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "d90099f4e0a4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Black Butler: Book of the Atlantic",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-28",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "Ab 28.01.: »Black Butler: Book of the Atlantic« (Dub + Sub)\n28. Januar: »Black Butler: Book of the Atlantic«\nLaufzeit: 100 Minuten\nSprache: Deutsch, Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 21425,
+          "name": "Black Butler: Book of the Atlantic",
+          "wie": "name-genau",
+          "abstandTage": 3659
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 257
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/|Tougen Anki|Staffel 2|start|adn",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "b22c30ce6575",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Tougen Anki",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "adn"
+        ],
+        "datum": "2027-01-25",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch"
+        ],
+        "zitat": "25. Januar: »Tougen Anki« – Staffel 2 (Dub)\nEpisoden: 6 (Episode 1 bis 6)\nSprache: Deutsch\nStream: ADN\nEpisoden: 10 + 2 OVAs (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: ADN",
+        "zuordnung": {
+          "anilistId": 204650,
+          "name": "Tougen Anki: Nikko Kegon Falls Arc",
+          "wie": "name-genau",
+          "abstandTage": 115
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "adn-1311-s2-20261002",
+            "firstEpisodeDate": "2026-10-02"
+          },
+          "ankuendigung": {
+            "omuAb": "2026-10-02",
+            "synchro": "offen"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 518
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/|Appleseed XIII: Tartaros||start|primevideo",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "e4666db9c8dc",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Appleseed XIII: Tartaros",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "7. Januar: »Appleseed XIII: Tartaros«\n7. Januar: »Appleseed XIII: Tartaros«\nLaufzeit: 85 Minuten\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 10689,
+          "name": "Appleseed XIII: Tartaros",
+          "wie": "name-genau",
+          "abstandTage": 5687
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 299
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/|From Bureaucrat to Villainess: Dad’s Been Reincarnated!||start|primevideo",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "f229fe0278de",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "From Bureaucrat to Villainess: Dad’s Been Reincarnated!",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-07",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 12,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "7. Januar: »From Bureaucrat to Villainess: Dad’s Been Reincarnated!« (Synchro)\n7. Januar: »From Bureaucrat to Villainess: Dad’s Been Reincarnated!« (Synchro)\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Der Originalton ist bereits vorhanden\nStream: aniverse",
+        "zuordnung": {
+          "anilistId": 172453,
+          "name": "From Bureaucrat to Villainess: Dad’s Been Reincarnated!",
+          "wie": "name-genau",
+          "abstandTage": 727
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 361
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/|Wanna Be the Strongest in the World!||start|primevideo",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "06be2b1b1078",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Wanna Be the Strongest in the World!",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-14",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 12,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "14. Januar: »Wanna Be the Strongest in the World!«\n14. Januar: »Wanna Be the Strongest in the World!«\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 11763,
+          "name": "Wanna Be the Strongest in the World!",
+          "wie": "name-genau",
+          "abstandTage": 4848
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 314
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/|Eureka Seven||start|primevideo",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "aa844b2bdada",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Eureka Seven",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-21",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 50,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "21. Januar: »Eureka Seven«\n21. Januar: »Eureka Seven«\nEpisoden: 50 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 237,
+          "name": "Eureka Seven",
+          "wie": "name-genau",
+          "abstandTage": 7949
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 339
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/|Basilisk: Chronik der Koga-Ninja||start|primevideo",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "9db206439b60",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Basilisk: Chronik der Koga-Ninja",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-28",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "28. Januar: »Basilisk: Chronik der Koga-Ninja«\n28. Januar: »Basilisk: Chronik der Koga-Ninja«\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 67,
+          "name": "Basilisk: Chronik der Koga-Ninja",
+          "wie": "name-genau",
+          "abstandTage": 7960
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 310
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/|Bikini Warriors||start|primevideo",
+      "erstGesehen": "2026-12-31",
+      "fingerabdruck": "e2e70122f746",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+          "veroeffentlicht": "2026-12-30",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Bikini Warriors",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "kanal": "aniverse",
+        "datum": "2027-01-28",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 12,
+        "konfidenz": 0.95,
+        "gruende": [],
+        "zitat": "28. Januar: »Bikini Warriors«\n28. Januar: »Bikini Warriors«\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Noch nicht verfügbar",
+        "zuordnung": {
+          "anilistId": 21192,
+          "name": "Bikini Warriors",
+          "wie": "name-genau",
+          "abstandTage": 4222
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 257
       }
     }
   ]

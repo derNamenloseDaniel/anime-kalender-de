@@ -4,7 +4,7 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 48
+    "2026-12": 50
   },
   "gesehen": {
     "26341901:netflix": {
@@ -3296,9 +3296,9 @@
       "imdbId": "tt14115938",
       "tmdbId": "tv/119495",
       "dienst": "prime",
-      "am": "2026-12-28",
+      "am": "2026-12-31",
       "deutsch": true,
-      "deutschBeiDienst": false
+      "deutschBeiDienst": true
     },
     "removed:3:prime": {
       "art": "removed",
@@ -4990,7 +4990,7 @@
       "imdbId": "tt2261391",
       "tmdbId": "tv/44006",
       "dienst": "prime",
-      "am": "2026-12-11",
+      "am": "2026-12-31",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -13729,7 +13729,7 @@
       "imdbId": "tt9111220",
       "tmdbId": "tv/87940",
       "dienst": "prime",
-      "am": "2026-12-08",
+      "am": "2026-12-31",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -20838,7 +20838,73 @@
       "am": "2026-12-29",
       "deutsch": true,
       "deutschBeiDienst": true
+    },
+    "new:28697166:netflix": {
+      "art": "new",
+      "titel": "Last Note",
+      "originalTitel": "ラストノート",
+      "imdbId": "tt43618934",
+      "tmdbId": "tv/324581",
+      "dienst": "netflix",
+      "am": "2026-12-31",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:28722611:netflix": {
+      "art": "new",
+      "titel": "Purple Dahlia",
+      "originalTitel": "紫色大丽花",
+      "imdbId": "tt37140489",
+      "tmdbId": "tv/297430",
+      "dienst": "netflix",
+      "am": "2026-12-30",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:31424:netflix": {
+      "art": "new",
+      "titel": "BOSS",
+      "originalTitel": "BOSS",
+      "imdbId": "tt1422234",
+      "tmdbId": "tv/45884",
+      "dienst": "netflix",
+      "am": "2026-12-30",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:10563:prime": {
+      "art": "removed",
+      "titel": "Bella and the Bulldogs",
+      "originalTitel": "Bella and the Bulldogs",
+      "imdbId": "tt3596178",
+      "tmdbId": "tv/62725",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:788:disney": {
+      "art": "removed",
+      "titel": "Young Sheldon",
+      "originalTitel": "Young Sheldon",
+      "imdbId": "tt6226232",
+      "tmdbId": "tv/71728",
+      "dienst": "disney",
+      "am": "2026-12-31",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:17134:netflix": {
+      "art": "removed",
+      "titel": "See No Evil",
+      "originalTitel": "See No Evil",
+      "imdbId": "tt4189570",
+      "tmdbId": "tv/65824",
+      "dienst": "netflix",
+      "am": "2026-12-30",
+      "deutsch": true,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-30T04:11:07.567Z"
+  "fetchedAt": "2026-12-31T04:09:04.469Z"
 }

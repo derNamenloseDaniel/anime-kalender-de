@@ -1,6 +1,6 @@
 # Was JustWatch zu offenen Verweisen sagt
 
-Stand: 2026-12-30. Erzeugt von `npm run data:justwatch`.
+Stand: 2026-12-31. Erzeugt von `npm run data:justwatch`.
 
 **Das sind Kandidaten, keine Belege.** Die Angabe gilt der **Serie**, nicht der
 einzelnen Folge — bei „Kill Blue" meldet JustWatch `de` für alle zwölf, belegt
@@ -47,7 +47,7 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
 ## Titel ganz ohne Bezugsweg
 
-49 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
+41 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
 Ein Titel im Hauptbestand hat per Definition eine belegte deutsche Synchro; das 🇩🇪 sagt,
 dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 
@@ -60,8 +60,6 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 | [undefined](https://anime-kalender.de/#/datenbank?t=-302696) | [Netflix](https://www.netflix.com/title/82174859), [Netflix Standard with Ads](https://www.netflix.com/title/82174859) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-300894) | [Netflix](https://www.netflix.com/title/82063102), [Netflix Standard with Ads](https://www.netflix.com/title/82063102) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-277655) | [Netflix](https://www.netflix.com/title/81946732), [Netflix Kids](https://www.netflix.com/title/81946732), [Netflix Standard with Ads](https://www.netflix.com/title/81946732) |
-| [undefined](https://anime-kalender.de/#/datenbank?t=-201216) | [ZDF](https://www.zdf.de/video/animation/team-nuggets-100/folge1-wichtelhunger-100?at_medium=StreamingGuide&at_campaign=justwatch) 🇩🇪, [KiKA](https://www.kika.de/team-nuggets/team-nuggets-100) |
-| [Lenas Hof](https://anime-kalender.de/#/datenbank?t=-116552) | [ZDF](https://www.zdf.de/video/animation/lenas-hof-102/folge01-lenas-lied-100?at_medium=StreamingGuide&at_campaign=justwatch) 🇩🇪 |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-253635) | [Netflix](https://www.netflix.com/title/81760506), [Netflix Standard with Ads](https://www.netflix.com/title/81760506) |
 | [Miese Dinos](https://anime-kalender.de/#/datenbank?t=-249018) | [Netflix](https://www.netflix.com/title/81301887), [Netflix Standard with Ads](https://www.netflix.com/title/81301887) |
 | [Der kleine Bheem: einfach stark im Kindergarten](https://anime-kalender.de/#/datenbank?t=-242739) | [Netflix](https://www.netflix.com/title/81322703), [Netflix Kids](https://www.netflix.com/title/81322703), [Netflix Standard with Ads](https://www.netflix.com/title/81322703) |
@@ -82,7 +80,6 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 | [Mighty Mops](https://anime-kalender.de/#/datenbank?t=-92803) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.82d11546-090a-486f-b772-dacf3f27995c) 🇩🇪 |
 | [Der kleine Bheem – einfach stark](https://anime-kalender.de/#/datenbank?t=-88393) | [Netflix](https://www.netflix.com/title/80211492), [Netflix Kids](https://www.netflix.com/title/80211492), [Netflix Standard with Ads](https://www.netflix.com/title/80211492) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-218998) | [Disney Plus](https://www.disneyplus.com/browse/entity-4fd733c9-0097-4eda-850b-7ddd3e6f5ebb) |
-| [Mirette ermittelt](https://anime-kalender.de/#/datenbank?t=-82075) | [KiKA](https://www.kika.de/mirette-ermittelt/mirette-ermittelt-100) |
 | [Dennis & Fletscher – Blämtastisch!](https://anime-kalender.de/#/datenbank?t=-74879) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.fb6562e8-c175-40c9-9a39-7dc59a992133) 🇩🇪 |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-71819) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d8ae79b2-3f2f-7f4b-43e2-7d08428286b5), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d8ae79b2-3f2f-7f4b-43e2-7d08428286b5) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-70933) | [Disney Plus](https://www.disneyplus.com/browse/entity-ccf1f1a3-7509-435e-aae1-88eb6b3342b0) |
@@ -92,13 +89,8 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 | [undefined](https://anime-kalender.de/#/datenbank?t=-224231) | [Netflix](https://www.netflix.com/title/80048100), [Netflix Standard with Ads](https://www.netflix.com/title/80048100) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-61174) | [Netflix](https://www.netflix.com/title/81245457) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-46848) | [Disney Plus](https://www.disneyplus.com/browse/entity-c752c178-c507-4c43-a73f-b6b64abf06d9), [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.faa9f6b6-b747-4fb8-8b36-0e93bab76961), [Videobuster](https://www.videobuster.de/dvd-bluray-verleih/189149/angry-birds-toons-staffel-1?campaign=vb50feed#rental&rental-dvd), [MagentaTV](https://www.magenta.tv/serie/angry-birds-toons/staffel-2/GN_SEASON_9835465_DE_2) |
-| [undefined](https://anime-kalender.de/#/datenbank?t=-89675) | [Kinderwelt Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.2223c2c1-7531-4ec5-9a76-8b5d58c77b8a) 🇩🇪, [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.78b616f2-8a51-5730-9711-a25897e2907f) |
 | [Shaun das Schaf - Meisterschaf](https://anime-kalender.de/#/datenbank?t=-82679) | [Disney Plus](https://www.disneyplus.com/browse/entity-cb9eb827-5e12-4dba-b823-4261e8c92108) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-44169) | [Disney Plus](https://www.disneyplus.com/browse/entity-9098dd1f-505d-4c50-845a-fc323d110072) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-81614) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.b0ba4692-9abe-9f51-5050-73fd2997613c), [Amazon Prime Video Free with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.b0ba4692-9abe-9f51-5050-73fd2997613c), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.b0ba4692-9abe-9f51-5050-73fd2997613c), [Amazon MX Player](https://watch.amazon.de/detail?gti=amzn1.dv.gti.b0ba4692-9abe-9f51-5050-73fd2997613c) |
-| [Courage der feige Hund](https://anime-kalender.de/#/datenbank?t=-2085) | [HBO Max](https://www.hbomax.com/de/en/show/7768bbde-9895-494b-8469-bd7ff909ac64/s1/e1-shadow-of-couragedr-le-quack-amnesia-specialist/3e011553-761a-4624-96b9-8a3c05984494), [HBO Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.4fe81a6c-533c-4de4-9d42-6ef861ea2e32) 🇩🇪, [Amazon DVD / Blu-ray](https://www.amazon.de/dp/B003G9IT32?tag=movie0c6-21&linkCode=osi&th=1&psc=1) |
-| [undefined](https://anime-kalender.de/#/datenbank?t=-932) | [maxdome Store](https://store.maxdome.de/se40682945) |
 | [X-Men - The Animated Series](https://anime-kalender.de/#/datenbank?t=-4574) | [Disney Plus](https://www.disneyplus.com/browse/entity-8eaac297-16fe-4d83-bb0f-ca0a280b8b82) |
 | [Star Wars - Freunde im All](https://anime-kalender.de/#/datenbank?t=-25) | [Disney Plus](https://www.disneyplus.com/browse/entity-0c0d1bd1-e88c-4be0-a61d-83871eb8baf2) |
-| [Kiwi & Strit](https://anime-kalender.de/#/datenbank?t=-88128) | [ARD Mediathek](https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS8wN2I4OGE0YS1iZTFjLTQ2YTEtOGNkZC1lZGQ3MWI4YjM4MDI?at_campaign=c0040&at_medium=justwatch&at_target=Fang+die+Kuh), [ARD Plus](https://www.ardplus.de/details/a0T010000002iEp-kiwi-und-strit?utm_source=justwatch&utm_medium=feed&utm_campaign=justwatch), [ARD Plus Apple TV channel](https://tv.apple.com/de) 🇩🇪, [KiKA](https://www.kika.de/kiwi-strit/kiwi-und-strit-100) |
-| [undefined](https://anime-kalender.de/#/datenbank?t=-5677) | [Apple TV Store](https://tv.apple.com/de/show/plonsters/umc.cmc.176nc42vbkgygldq1jyubotpl?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv), [ARD Plus](https://www.ardplus.de/details/a0T010000001nMg-plonsters?utm_source=justwatch&utm_medium=feed&utm_campaign=justwatch), [ARD Plus Apple TV channel](https://tv.apple.com/de) 🇩🇪, [Kinderwelt Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.f8c4eece-fe68-4f66-9d03-fce16e2f5133) 🇩🇪 |

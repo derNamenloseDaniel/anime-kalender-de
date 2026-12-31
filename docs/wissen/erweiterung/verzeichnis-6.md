@@ -1,0 +1,5 @@
+# Browser-Erweiterung (Amazon, Netflix, Disney+, ADN) — Verzeichnis 6 von 6
+
+Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [erweiterung.md](../erweiterung.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
+
+- [Prime-Durchgang: drei Seiten offen, auch von verschiedenen Titeln (31.12.2026)](prime-durchgang-mehrere-titel-31-12-2026.md)

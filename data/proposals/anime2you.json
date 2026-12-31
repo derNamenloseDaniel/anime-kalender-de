@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-31T15:01:46.322Z",
+  "scrapedAt": "2026-12-31T16:01:52.782Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 6,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
     "schon in einem Rubrik-Feed gelesen": 6,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -52,6 +52,21 @@
         "crunchyroll"
       ],
       "dates": [],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Start der zweiten »Jack-of-All-Trades, Party of None«-Staffel + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1090545/jack-of-all-trades-party-of-none-staffel-2-start/",
+      "publishedAt": "2026-12-31",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-07",
+          "context": "Trades, Party of None« wurde heute verkündet, dass die zweite Staffel im Juli 2027 im japanischen Fernsehen startet. Ein neues Visual findet"
+        }
+      ],
       "dub": "unklar",
       "alreadyCurated": false
     },

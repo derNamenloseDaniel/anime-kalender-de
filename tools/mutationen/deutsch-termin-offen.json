@@ -53,7 +53,7 @@
   {"name":"Nur angekündigt: Zeilenende egal","aenderungen":[{"datei":"pipeline/lib/deutsch-termin-offen.ts","suche":"angekündigt\\.?\\s*$`","ersetze":"angekündigt`"}],"tests":["npx tsx pipeline/check-deutsch-termin-offen.ts"]},
   {"name":"Sammelleser: Feld Synchro-Termin nicht gelesen","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"Laufzeit|Synchro-Termin):","ersetze":"Laufzeit):"}],"tests":["npx tsx pipeline/check-deutsch-termin-offen.ts"]},
   {"name":"Sammelleser: Synchro-Termin zählt nicht als Hinweis","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"if (f[1] === 'Synchro-Termin') feld.hinweise.push(f[0])","ersetze":""}],"tests":["npx tsx pipeline/check-deutsch-termin-offen.ts"]},
-  {"name":"Aussagen: Feld Synchro-Termin nicht gelesen","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","suche":"Verfügbar bis|Synchro-Termin):","ersetze":"Verfügbar bis):"}],"tests":["npx tsx pipeline/check-deutsch-termin-offen.ts"]},
+  {"name":"Aussagen: Feld Synchro-Termin nicht gelesen","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","suche":"|Synchro-Termin|","ersetze":"|"}],"tests":["npx tsx pipeline/check-deutsch-termin-offen.ts"]},
   {"name":"Aussagen: Synchro-Termin mit Tag gilt als offen","aenderungen":[{"datei":"pipeline/lib/aussagen-anime2you.ts","suche":"if (termin && deutschTerminOffen(termin))","ersetze":"if (termin)"}],"tests":["npx tsx pipeline/check-deutsch-termin-offen.ts"]},
   {"name":"Noch kein Termin: Synchronsprecher zählen als Synchro","aenderungen":[{"datei":"pipeline/lib/deutsch-termin-offen.ts","suche":"(?!Synchronsprech)","ersetze":""}],"tests":["npx tsx pipeline/check-deutsch-termin-offen.ts"]}
 ]

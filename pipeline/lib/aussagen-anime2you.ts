@@ -16,7 +16,7 @@ import { aussagenAusTabellen, senderAusUeberschrift } from './aussagen-tabellen.
 
 const KOPF =
   /^(?:(?:Ab\s+)?(?:(\d{1,2}\.\s*(?:[A-Za-zÄÖÜäöü]+|\d{1,2}\.)(?:\s*\d{4})?)|Ab sofort|(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)):\s*)?»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
-const FELD = /^(Start|Simulcast|Episoden|Sprache|Stream|Hinweis|Laufzeit|Sendezeit|Verfügbar ab|Verfügbar bis|Synchro-Termin):\s*(.+)$/
+const FELD = /^(Start|Simulcast|Episoden|Sprache|Stream|Hinweis|Synchro-Termin|Laufzeit|Sendezeit|Verfügbar ab|Verfügbar bis):\s*(.+)$/
 /** Eine Zeile, die wie ein Feld aussieht („Folgen: 12"), aber keins der gelesenen ist — gezählt statt still übergangen. */
 const FREMDES_FELD = /^[A-ZÄÖÜ][\wäöüß ]{1,24}:\s+\S/
 /** Abschnittsüberschrift, unter der Köpfe ohne Tag den Tag der Meldung meinen. */

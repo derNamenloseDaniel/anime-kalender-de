@@ -54146,7 +54146,7 @@
   platform: netflix
   url: https://www.netflix.com/title/80164216
   dub: true
-  checkedAt: '2026-12-29'
+  checkedAt: '2026-12-31'
   note: "Folgen 1–26 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], nl|Niederländisch, it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), da|Dänisch, ko|Koreanisch, nb|Norwegisch, pl|Polnisch, pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika) — Gemessen in der Randprobe — gemessen: Folge 1 und 26, dazwischen nicht geprüft — Folge 26: Volpina — Netflix: Staffel 1"
 - anilistId: 10016892
   title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 4"
@@ -54492,7 +54492,6 @@
   dub: true
   checkedAt: '2026-12-27'
   note: "Tonspuren: Deutsch — Amazon-Seite 0JOC1T1CK4VR96225HXIV13W4F: alle 1 Folge geprüft, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=kauf_oder_leihe, gti=amzn1.dv.gti.4c59c632-1a81-4a20-8dde-ae3b4790a25f"
-
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-30 ---
 
 - anilistId: -39601
@@ -54503,7 +54502,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-30'
   note: "Tonspuren: Deutsch — Amazon-Seite 0IRPCDN5LKDW3V3RGAB5376OH9: alle 8 Folgen geprüft, Abos: rtlde, rtlpassionde, zugang=abo_und_kauf, gti=amzn1.dv.gti.1fcbf317-0c0f-496b-9acd-161609ab9b93 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: -39601
   title: "Leon"
   platform: primevideo
@@ -54512,7 +54510,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-30'
   note: "Tonspuren: Deutsch — Amazon-Seite B0FS5CKSKJ: alle 1 Folge geprüft, Abos: rtlde, rtlpassionde, zugang=abo, gti=amzn1.dv.gti.3dadf564-dbc5-4482-b018-826dfb466558 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: -39601
   title: "Leon"
   platform: primevideo
@@ -54521,7 +54518,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-30'
   note: "Tonspuren: Deutsch — Amazon-Seite B0G1YFCDCK: alle 8 Folgen geprüft, Abos: rtlde, rtlpassionde, zugang=abo_und_kauf, gti=amzn1.dv.gti.1fcbf317-0c0f-496b-9acd-161609ab9b93 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 # --- Anime2You-Automatik, 2026-12-31: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
 
 - anilistId: 133898

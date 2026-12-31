@@ -1,20 +1,6 @@
 {
-  "stand": "2026-12-31",
+  "stand": "2027-01-01",
   "eintraege": [
-    {
-      "titel": "Warriors Brisk in Snow",
-      "id": 122510,
-      "anbieter": "unbekannt",
-      "start": "2026-12-17",
-      "seit": "2026-12-18"
-    },
-    {
-      "titel": "The First Order 2",
-      "id": 206283,
-      "anbieter": "unbekannt",
-      "start": "2026-12-17",
-      "seit": "2026-11-17"
-    },
     {
       "titel": "Bocchi the Rock!",
       "id": 130003,
@@ -591,6 +577,20 @@
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Warriors Brisk in Snow",
+      "id": 122510,
+      "anbieter": "unbekannt",
+      "start": "2026-12-17",
+      "seit": "2026-12-18"
+    },
+    {
+      "titel": "The First Order 2",
+      "id": 206283,
+      "anbieter": "unbekannt",
+      "start": "2026-12-17",
+      "seit": "2026-11-17"
+    },
     {
       "titel": "Kubo Won’t Let Me Be Invisible",
       "id": 148969,

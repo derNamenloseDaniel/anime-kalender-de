@@ -9,7 +9,7 @@ Der Vorschlag stammt aus einem Namensvergleich und ist **kein Beleg**:
 gehört die gemeldete Adresse als zusätzlicher Verweis an den Titel; stimmt er
 nicht, gehört die Zeile gestrichen.
 
-Stand: 2026-12-29
+Stand: 2026-12-31
 
 ## Was hier zu tun ist
 
@@ -411,7 +411,6 @@ nicht. Vier Fälle, vier Handgriffe:
 | primevideo | https://www.amazon.de/dp/B0CHN2GVS3 | Mob Psycho 100 | dub | [Mob Psycho 100](https://anilist.co/anime/21507) | Nicht zugeordnet: gleiche gti wie Titel 101338, aber der Name „Mob Psycho 100“ meint einen anderen Titel |
 | primevideo | https://www.amazon.de/dp/B0CW8YWYS2 | Mob Psycho 100 | dub | [Mob Psycho 100](https://anilist.co/anime/21507) | Name stimmt, aber Seite nennt 1 Folgen, der Titel hat 12: den richtigen Titel wählen, die Seite als Verweis eintragen |
 | primevideo | https://www.amazon.de/dp/B0FVF1Z7TQ | Naruto Shippuden | kein_dub | [Naruto Shippuden](https://anilist.co/anime/1735) | Name stimmt, aber Seite nennt 7 Folgen, der Titel hat 500: den richtigen Titel wählen, die Seite als Verweis eintragen |
-| primevideo | https://www.amazon.de/dp/0JOC1T1CK4VR96225HXIV13W4F | Twittering Birds never fly - Don't stay gold - OVA | dub | — | Kein Treffer im Bestand: Seite öffnen, Titel anlegen oder verwerfen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0CJCL64CK | Attack on Titan: Staffel 2 (Attack on Titan Season 2) — Staffel 1 der Seite B0HN4HHTKT gehört nicht zum Auftragstitel | dub | [Attack on Titan: Staffel 2](https://anilist.co/anime/20958) | Seite B0HN4HHTKT als Verweis an ihren Staffel-Titel eintragen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0CHKN2HGQ | Chainsaw Man — Staffel 2 in der Reihe nicht zu bestimmen | kein_dub | [Chainsaw Man](https://anilist.co/anime/127230) | Seite B0FJVRHF97 als Verweis an den Titel von Staffel 2 eintragen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0CHKN2HGQ | Chainsaw Man — Staffel 4 in der Reihe nicht zu bestimmen | weg | [Chainsaw Man](https://anilist.co/anime/127230) | Seite B0H15ZPHJK als Verweis an den Titel von Staffel 4 eintragen |
@@ -492,3 +491,4 @@ nicht. Vier Fälle, vier Handgriffe:
 | primevideo | https://watch.amazon.de/detail?gti=amzn1.dv.gti.750ec778-8de2-4686-89f3-b5622878b2e0 | Trolls - Die Party geht weiter! (Trolls: The Beat Goes On!) — Staffel 2 in der Reihe nicht zu bestimmen | weg | [Trolls - Die Party geht weiter!](https://anilist.co/anime/-76205) | Seite B0FWGQZRCV als Verweis an den Titel von Staffel 2 eintragen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0CD35B8N6 | Uzaki-chan Wants to Hang Out! — Beleg für Titel 115113 (Meldung 30206) nicht geschrieben: Adresse gehört schon Titel 124395 | dub | [Uzaki-chan Wants to Hang Out!](https://anilist.co/anime/115113) | Seite https://www.amazon.de/gp/video/detail/B0CD34F9D1 gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben) |
 | primevideo | https://www.amazon.de/gp/video/detail/B0DXCMLM5M | Vampire Knight — Staffel 2 in der Reihe nicht zu bestimmen | dub | [Vampire Knight](https://anilist.co/anime/3457) | Seite B0FJYPGRW4 als Verweis an den Titel von Staffel 2 eintragen |
+| netflix | https://www.netflix.com/title/80164216 | Staffel 4 in der Reihe nicht zu bestimmen | dub | [Miraculous: Geschichten von Ladybug und Cat Noir](https://anilist.co/anime/10011124) | Seite https://www.netflix.com/title/80164216 als Verweis an den Titel von Staffel 4 eintragen |

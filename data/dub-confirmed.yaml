@@ -11218,7 +11218,6 @@
   dub: true
   checkedAt: '2026-08-31'
   note: "Tonspuren: 日本語, Deutsch — Amazon-Seite B0F5HDQBTM: alle 17 Folgen geprüft, Abos: aniversede, FVOD, zugang=abo — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-  zweiteQuelle: "Anime2You 2026-08-02: »There’s No Freaking Way I’ll Be Your Lover Unless…« (Synchro) – Sprache: Deutsch, Japanisch (UT) — https://www.anime2you.de/news/1037014/aniverse-20-simulcasts-synchros-und-katalogtitel/"
 - anilistId: 21741
   title: "Touken Ranbu: Hanamaru"
   platform: primevideo
@@ -12407,7 +12406,6 @@
   dub: true
   checkedAt: '2026-08-30'
   note: "Tonspuren: 日本語, Deutsch — Amazon-Seite B0FTW7GP47: alle 12 Folgen geprüft, Abos: animedigitalde, aniversede, FVOD, zugang=abo_und_kauf — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-  zweiteQuelle: "Anime2You 2026-08-02: »Hell Mode« – Staffel 1 (Synchro) – Sprache: Deutsch, Japanisch (UT) — https://www.anime2you.de/news/1037014/aniverse-20-simulcasts-synchros-und-katalogtitel/"
 - anilistId: 21400
   title: "Kizumonogatari III: Kaltes Blut"
   platform: primevideo
@@ -13232,7 +13230,7 @@
 # Aufgehoben am 19.12.2026: Die Netflix-Reihe 70302573 zeigt seit dem 18.12.2026 „4 Staffeln“ (Abruf 19.12.2026, https://www.netflix.com/de/title/70302573: Sword Art Online,
 # Sword Art Online II, Sword Art Online: Alicization, Alicization – War of Underworld). Anime2You 1087056 (18.12.2026): Alicization (24 Episoden) und War of Underworld
 # (23 Episoden) sind „zurückgekehrt“. Die 23 Episoden sind War of Underworld (12) plus Part 2 (11) in einer Netflix-Staffel (Regel „Der Anbieter zählt kumulativ“).
-# Der Verweis steht hier ohne Tonangabe; den deutschen Ton nennt die Meldung („Deutsch, Japanisch (UT)“), gemessen ist er je Folge nicht.
+# Den deutschen Ton nennt die Meldung („Deutsch, Japanisch (UT)“). Eine Ankündigung mit Datum zählt als Beleg, bis eine Messung sie widerlegt (31.12.2026).
 - anilistId: 100182
   title: "Sword Art Online: Alicization"
   platform: netflix
@@ -13243,14 +13241,16 @@
   title: "Sword Art Online: Alicization - War of Underworld"
   platform: netflix
   url: https://www.netflix.com/title/70302573
-  checkedAt: '2026-12-19'
-  note: "Netflix-Staffel „Alicization – War of Underworld“ (23 Episoden laut Anime2You 1087056, 12 dieses Teils plus 11 Part 2) unter 70302573, Abruf 19.12.2026; frühere Angabe vom 06.09.2026 überholt"
+  dub: true
+  checkedAt: '2026-12-31'
+  note: "Meldung von Anime2You vom 18.12.2026, keine Messung je Folge (https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/, gelesen 31.12.2026): »Sword Art Online: Alicization – War of Underworld«, „Episoden: 23 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: Netflix“, ab sofort verfügbar. Netflix führt beide Teile in einer Staffel mit 23 Folgen (12 plus 11) unter 70302573; die ersten 12 Folgen gehören zu diesem Teil, die übrigen 11 zu Part 2"
 - anilistId: 114308
   title: "Sword Art Online: Alicization - War of Underworld Part 2"
   platform: netflix
   url: https://www.netflix.com/title/70302573
-  checkedAt: '2026-12-19'
-  note: "Teil der Netflix-Staffel „Alicization – War of Underworld“ (23 Episoden = 12 plus 11) unter 70302573, Abruf 19.12.2026; frühere Angabe vom 06.09.2026 überholt"
+  dub: true
+  checkedAt: '2026-12-31'
+  note: "Meldung von Anime2You vom 18.12.2026, keine Messung je Folge (https://www.anime2you.de/news/1087056/netflix-sword-art-online-alicization-und-mehr/, gelesen 31.12.2026): »Sword Art Online: Alicization – War of Underworld«, „Episoden: 23 (komplett) Sprache: Deutsch, Japanisch (UT) Stream: Netflix“, ab sofort verfügbar. Netflix führt beide Teile in einer Staffel mit 23 Folgen (12 plus 11) unter 70302573; die letzten 11 Folgen gehören zu diesem Teil, die ersten 12 zum ersten"
 # --- Kill Blue bei ADN, nachgemessen am 07.09.2026 --------------------------
 #
 # Daniel: "ich hab adn manuell gerade geprueft, 1-8 de, 9-12 nicht de" - mit
@@ -49196,6 +49196,15 @@
   checkedAt: '2026-12-28'
   zweiteQuelle: "Anime2You 2026-11-05: Der Streaming-Channel aniverse bietet alle Episoden bereits in der japanischen Originalvertonung mit deutschen Untertiteln auf Abruf an. — https://www.anime2you.de/news/1068225/"
   note: "Messungen 13.10. und 21.12. nur Japanisch, Anime2You 05.11. ebenso."
+# 30.12.2026: Derselbe Artikel (02.08.2026) galt auch hier als Beleg, nennt aber „Synchro-Termin: noch offen“. Deutsch voraussichtlich ab 25.02.2027 auf Blu-ray.
+- anilistId: 185262
+  title: "Hell Mode: The Hardcore Gamer Dominates in Another World with Garbage Balancing"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FTW7GP47
+  dub: false
+  checkedAt: '2026-12-30'
+  zweiteQuelle: "Anime2You 2026-08-02: Synchro-Termin: noch offen, Hinweis: Der Originalton ist bereits verfügbar — https://www.anime2you.de/news/1037014/aniverse-20-simulcasts-synchros-und-katalogtitel/"
+  note: "Messung 28.09. (Folgen 4–6, 8–12) nur Japanisch, Seite am 30.12. mit 12 Folgen ohne Deutsch, JustWatch 22.12. nur Japanisch."
 # --- Aus dem Browser gemeldet, abgeholt am 2026-12-28 ---
 
 - anilistId: 2759
@@ -50620,6 +50629,16 @@
   kanalMessung: ja
   checkedAt: '2026-12-28'
   note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0CJCZYJWZ: alle 23 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.f46de814-afc2-415b-b3b4-7f656ad30ce0 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# Amazon führt „War of Underworld“ und Part 2 auf einer Seite (23 Folgen, 12 plus 11), wie Netflix und Crunchyroll.
+- anilistId: 114308
+  title: "Sword Art Online: Alicization - War of Underworld Part 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJCZYJWZ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 14.12.2026, Serie GR49G9VP6): Staffel „Sword Art Online Alicization War of Underworld“ (GY1X12GKY), Folgen 1–23 mit deutscher Version, 12 für Teil 1 und 11 für Part 2"
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0CJCZYJWZ: alle 23 Folgen geprüft, Folgen 13–23 gehören zu diesem Eintrag, 1–12 zu War of Underworld (108759). Abos: crunchyrollde."
 - anilistId: 100183
   title: "Sword Art Online Alternative: Gun Gale Online"
   platform: primevideo
@@ -50732,6 +50751,27 @@
   kanalMessung: ja
   checkedAt: '2026-12-28'
   note: "Folgen 1–12 mit deutschem Ton — Tonspuren: Deutsch, Español (Latinoamérica), 日本語 — Amazon-Seite B0GKWX1YRT: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.d5c295b3-6a8f-4e84-b4bf-6f3fb45175a0 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# Amazon führt beide Staffeln von „The Café Terrace and Its Goddesses“ auf einer Seite (24 Folgen, 12 plus 12), Crunchyroll genauso. Die eigene Seite der
+# zweiten Staffel ist leer und seit dem 30.12.2026 entfernt (Daniel, 30.12.2026). Folge 19 der Seite (hier 7) hat bei Amazon keine deutsche Tonspur.
+- anilistId: 166477
+  title: "The Café Terrace and Its Goddesses Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GKWX1YRT
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 6
+      dub: true
+    - from: 7
+      to: 7
+      dub: false
+    - from: 8
+      to: 12
+      dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 28.12.2026, Serie GQWH0MPQ7): Staffel „The Cafe Terrace and Its Goddesses“ (GRGGCV3N8) mit 24 Folgen, alle 24 mit deutscher Fassung"
+  note: "Tonspuren: Deutsch, Español (Latinoamérica), 日本語 — Amazon-Seite B0GKWX1YRT: alle 24 Folgen geprüft, Folgen 13–24 gehören zu diesem Eintrag, 1–12 zu Staffel 1 (154412); Folge 19 ohne deutschen Ton. Abos: crunchyrollde."
 - anilistId: 120608
   title: "The Dungeon of Black Company"
   platform: primevideo
@@ -53745,6 +53785,16 @@
   kanalMessung: ja
   checkedAt: '2026-12-28'
   note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0CJHRSJNX: alle 48 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.752c42b0-557c-4e8c-892d-9370b63049af — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# Amazon führt beide Staffeln von „Yashahime“ auf einer Seite (48 Folgen, 24 plus 24), Crunchyroll genauso. Die eigene Seite der zweiten Staffel ist leer.
+- anilistId: 131264
+  title: "Yashahime: Princess Half-Demon Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJHRSJNX
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 28.12.2026, Serie G63W41KD6): Staffel „Yashahime: Princess Half Demon“ (G6PP7W5V6) mit 48 Folgen, alle 48 mit deutscher Fassung"
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0CJHRSJNX: alle 48 Folgen geprüft, Folgen 25–48 gehören zu diesem Eintrag, 1–24 zu Staffel 1 (118399). Abos: crunchyrollde."
 - anilistId: -101045644
   title: "Minions & mehr 2"
   platform: netflix
@@ -54146,7 +54196,7 @@
   platform: netflix
   url: https://www.netflix.com/title/80164216
   dub: true
-  checkedAt: '2026-12-29'
+  checkedAt: '2026-12-31'
   note: "Folgen 1–26 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], nl|Niederländisch, it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), da|Dänisch, ko|Koreanisch, nb|Norwegisch, pl|Polnisch, pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika) — Gemessen in der Randprobe — gemessen: Folge 1 und 26, dazwischen nicht geprüft — Folge 26: Volpina — Netflix: Staffel 1"
 - anilistId: 10016892
   title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 4"
@@ -54439,3 +54489,91 @@
   kanalMessung: ja
   checkedAt: '2026-12-29'
   note: "Tonspuren: Deutsch — Amazon-Seite B0CGLZG87X: alle 12 Folgen geprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.28276b61-0799-4175-824f-2aca145e878a — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# --- Anime2You-Automatik, 2026-12-30: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 16664
+  title: "Die Legende der Prinzessin Kaguya"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Die Legende der Prinzessin Kaguya« Laufzeit: 137 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+- anilistId: 97734
+  title: "Digimon Adventure tri. Chapter 4: Lost"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 4 – Lost« Laufzeit: 82 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+- anilistId: 98402
+  title: "Digimon Adventure tri. Chapter 5: Coexistence"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 5 – Coexistence« Laufzeit: 89 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+- anilistId: 100181
+  title: "Digimon Adventure tri. - Chapter 6: Our Future"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 6 – Our Future« Laufzeit: 98 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+- anilistId: 2890
+  title: "Ponyo: Das große Abenteuer am Meer"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Ponyo – Das große Abenteuer am Meer« Laufzeit: 101 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+- anilistId: 164
+  title: "Prinzessin Mononoke"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-30'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Prinzessin Mononoke« Laufzeit: 134 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-30 ---
+
+- anilistId: 115567
+  title: "Twittering Birds Never Fly: Don’t Stay Gold"
+  platform: primevideo
+  url: https://www.amazon.de/dp/0JOC1T1CK4VR96225HXIV13W4F
+  dub: true
+  checkedAt: '2026-12-27'
+  note: "Tonspuren: Deutsch — Amazon-Seite 0JOC1T1CK4VR96225HXIV13W4F: alle 1 Folge geprüft, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=kauf_oder_leihe, gti=amzn1.dv.gti.4c59c632-1a81-4a20-8dde-ae3b4790a25f"
+# --- Aus dem Browser gemeldet, abgeholt am 2026-12-30 ---
+
+- anilistId: -39601
+  title: "Leon"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/0IRPCDN5LKDW3V3RGAB5376OH9
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-30'
+  note: "Tonspuren: Deutsch — Amazon-Seite 0IRPCDN5LKDW3V3RGAB5376OH9: alle 8 Folgen geprüft, Abos: rtlde, rtlpassionde, zugang=abo_und_kauf, gti=amzn1.dv.gti.1fcbf317-0c0f-496b-9acd-161609ab9b93 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: -39601
+  title: "Leon"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FS5CKSKJ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-30'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0FS5CKSKJ: alle 1 Folge geprüft, Abos: rtlde, rtlpassionde, zugang=abo, gti=amzn1.dv.gti.3dadf564-dbc5-4482-b018-826dfb466558 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: -39601
+  title: "Leon"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0G1YFCDCK
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-30'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0G1YFCDCK: alle 8 Folgen geprüft, Abos: rtlde, rtlpassionde, zugang=abo_und_kauf, gti=amzn1.dv.gti.1fcbf317-0c0f-496b-9acd-161609ab9b93 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# --- Anime2You-Automatik, 2026-12-31: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 133898
+  title: "Dragon Ball Super: Super Hero"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2026-12-31'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1089809/streaming-guide-53-2026/ (2026-12-27): „31. Dezember: »Dragon Ball Super: Super Hero« Laufzeit: 99 Minuten Sprache: Deutsch Stream: Joyn (nach der TV-Ausstrahlung auf ProSieben MAXX)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

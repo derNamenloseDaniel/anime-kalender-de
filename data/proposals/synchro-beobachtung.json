@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-29",
+  "stand": "2026-12-31",
   "eintraege": [
     {
       "titel": "Warriors Brisk in Snow",
@@ -394,7 +394,7 @@
       "seit": "2026-12-11"
     },
     {
-      "titel": "Ore to Yuu-nii!",
+      "titel": "Yu-ni and Me!",
       "id": 188546,
       "anbieter": "unbekannt",
       "start": "2027-01-10",
@@ -543,9 +543,9 @@
     {
       "titel": "Sakamoto Days: Staffel 2",
       "id": 204363,
-      "anbieter": "unbekannt",
-      "start": "2027-01-19",
-      "seit": "2026-12-20"
+      "anbieter": "netflix",
+      "start": "2027-01-18",
+      "seit": "2026-12-30"
     },
     {
       "titel": "Aikatsu Stars!: Hoshiboshi no Progress",
@@ -567,16 +567,23 @@
       "anbieter": "disc",
       "start": "2027-01-28",
       "seit": "2026-12-29"
-    }
-  ],
-  "abgeloest": [
+    },
     {
       "titel": "Nukitashi: Welcome to Love Island!",
       "id": 174188,
       "anbieter": "disc",
-      "start": "2026-12-10",
-      "seit": "2026-12-11"
+      "start": "2027-01-29",
+      "seit": "2026-12-30"
     },
+    {
+      "titel": "Pole Princess!!: Croix du Nord",
+      "id": 219237,
+      "anbieter": "unbekannt",
+      "start": "2027-01-29",
+      "seit": "2026-12-30"
+    }
+  ],
+  "abgeloest": [
     {
       "titel": "Kubo Won’t Let Me Be Invisible",
       "id": 148969,
@@ -604,13 +611,6 @@
       "anbieter": "unbekannt",
       "start": "2026-11-20",
       "seit": "2026-11-22"
-    },
-    {
-      "titel": "Orochi: Seventh Echoes Pilot Film",
-      "id": 219880,
-      "anbieter": "unbekannt",
-      "start": "2026-11-13",
-      "seit": "2026-11-14"
     },
     {
       "titel": "2.5 Dimensional Seduction",

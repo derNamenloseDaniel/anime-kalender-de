@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 29.12.2026 um 16:48 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 31.12.2026 um 16:18 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -20,60 +20,37 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 ## Was aufgefallen ist
 
 - Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- primevideo: 1 Synchro-Belege verloren
-- 1 Titel weniger; primevideo: 10 Synchro-Belege verloren (4 weitere erklärt); Titel von der Seite verschwunden: Miraculous: Geschichten von Ladybug und Cat Noir Staffel 4 (10016892) – zurückgestellt (Quarantäne: bereich-ueber-folgenzahl)
-- primevideo: 1 Synchro-Belege verloren
 - 4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
+- Terminableitung: 1 Serien mehr wegen „Blöcke und Titel verschieden viele" (jetzt 205)
 
 ## Bestand — die letzten 24 Stunden
 
 ```
 ⚠  Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-15 Läufe in den letzten 1 Tagen (3644 insgesamt)
+28 Läufe in den letzten 1 Tagen (3697 insgesamt)
 
-28.12., 16:43  Bestand — zusammenführ   verweise -1, ohneUrteil -1, releases -2, termine +9
-            ⚠  primevideo: 1 Synchro-Belege verloren
-               • Trinity Blood (27) · primevideo · Synchro-Beleg weg: 
-29.12., 06:36  --ersetzen               titel -1, verweise +64, mitUrteil +61, ohneUrteil +3, releases +1, termine +1
-            ℹ  erklärt, nicht rot: 2 Synchro-Wege: Adresse getauscht – primevideo Haganai: I Don’t Have Many Friends - Next (14967): https://www.amazon.de/gp/video/detail/B0CZ4GBM2D (neu https://www.amazon.de/gp/video/detail/0LHS77NIQLMLH17043DMC3YQTC); primevideo Skeleton Knight in Another World (132474): https://www.amazon.de/gp/video/detail/B0CHQH5HYX (neu https://www.amazon.de/gp/video/detail/B0CP6MNPSV); 1 Synchro-Wege: an einen anderen Titel verschoben – primevideo Food Wars! The Fourth Plate (109963): https://www.amazon.de/gp/video/detail/B0CGHWFC5C (jetzt bei Food Wars! Shokugeki no Soma (20923)); 1 Synchro-Wege: Kanal-Titel herabgestuft – primevideo To Love-Ru: Trouble (3455): https://www.amazon.de/gp/video/detail/B0B8PBJNWM (Ja war nur Amazons Sprachangabe)
-            ⚠  1 Titel weniger; primevideo: 10 Synchro-Belege verloren (4 weitere erklärt); Titel von der Seite verschwunden: Miraculous: Geschichten von Ladybug und Cat Noir Staffel 4 (10016892) – zurückgestellt (Quarantäne: bereich-ueber-folgenzahl)
-               • Miraculous: Geschichten von Ladybug und Cat Noir Staffel 4 (10016892) · Titel entfernt
-               • Code Geass: Lelouch of the Rebellion R2 (2904) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0CGW8Q8VK (link-check: 200 am 2026-09-28)
-               • Haikyu!! (20464) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0CGS3NC7T (link-check: 503 am 2026-12-14)
-               • Invaders of the Rokujyoma!? (20638) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0DGWVM9ZT (link-check: 503 am 2026-12-14)
-               • Food Wars! Shokugeki no Soma (20923) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0FW93J46S (link-check: 503 am 2026-12-14)
-               • Armed Girl’s Machiavellism (21851) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0CJPZFQ9H (link-check: 200 am 2026-09-21)
-               • The Rising of the Shield Hero: Staffel 2 (111321) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0CHNC2SSH
-               • Yashahime: Princess Half-Demon (118399) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0FQM5DN5P
-               • Don’t Toy with Me, Miss Nagatoro (120697) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0CJ8HNNWS (link-check: 200 am 2026-10-05)
-               • Tower of God: Staffel 2 (153406) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0D6DTTQJ7
-               • Frieren: Nach dem Ende der Reise (154587) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0CLFWXQC4 (link-check: 200 am 2026-10-05)
-               • To Love-Ru: Trouble (3455) · primevideo · erklärt (kanal): https://www.amazon.de/gp/video/detail/B0B8PBJNWM (Ja war nur Amazons Sprachangabe)
-               • Haganai: I Don’t Have Many Friends - Next (14967) · primevideo · erklärt (tausch): https://www.amazon.de/gp/video/detail/B0CZ4GBM2D (neu https://www.amazon.de/gp/video/detail/0LHS77NIQLMLH17043DMC3YQTC)
-               • Food Wars! The Fourth Plate (109963) · primevideo · erklärt (verschoben): https://www.amazon.de/gp/video/detail/B0CGHWFC5C (jetzt bei Food Wars! Shokugeki no Soma (20923))
-               • Skeleton Knight in Another World (132474) · primevideo · erklärt (tausch): https://www.amazon.de/gp/video/detail/B0CHQH5HYX (neu https://www.amazon.de/gp/video/detail/B0CP6MNPSV)
-29.12., 06:57  --ersetzen               nichts
-            ⚠  primevideo: 1 Synchro-Belege verloren
-               • My Next Life as a Villainess: All Routes Lead to Doom! Ich habe die mir vorbestimmte Person getroffen (136829) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0CJS1WJHC (link-check: 200 am 2026-11-23)
-29.12., 14:38  --ersetzen               verweise +1, mitUrteil +1
+30.12., 19:26  --ersetzen               titel +1, verweise +1, ohneUrteil +1, releases +1, termine +12
+30.12., 23:33  --ersetzen               mitUrteil +1, ohneUrteil -1
+31.12., 05:33  --ersetzen               verweise +1, ohneUrteil +1
+            ℹ  erklärt, nicht rot: 1 Synchro-Wege: Adresse getauscht – adn Bleach: The Movie - The Diamond Dust Rebellion (2889): https://animationdigitalnetwork.com/de/video/198-bleach-the-diamond-dust-rebellion-movie-2 (neu https://animationdigitalnetwork.com/de/video/198)
+31.12., 07:27  --ersetzen               verweise +1, ohneUrteil +1
+            ℹ  erklärt, nicht rot: 2 Synchro-Wege: Adresse getauscht – adn Bleach: The Movie - Fade to Black (4835): https://animationdigitalnetwork.com/de/video/352-bleach-fade-to-black-movie-3 (neu https://animationdigitalnetwork.com/de/video/352); adn Bleach: The Movie - Hell Verse (8247): https://animationdigitalnetwork.com/de/video/361-bleach-hell-verse-movie-4 (neu https://animationdigitalnetwork.com/de/video/361)
 
-Stand jetzt: 2946 Titel, 2687 Urteile, 124 offen
-Über den Zeitraum: Titel -1, Urteile +62, offen +2
-
-⚠  3 Lauf/Läufe mit Auffälligkeiten — siehe oben.
+Stand jetzt: 2947 Titel, 2698 Urteile, 131 offen
+Über den Zeitraum: Titel +1, Urteile +1, offen +2
 ```
 
 ## Briefkasten
 
 ```
-Briefkasten: 2101 Meldungen auf 269 Adressen (primevideo 717, adn 133, disneyplus 32, netflix 1219)
+Briefkasten: 2127 Meldungen auf 269 Adressen (primevideo 716, adn 133, disneyplus 32, netflix 1246)
 Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 488 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
-Übernahme: zuletzt 2026-12-29T14:40:20.496Z (data/meldungen-uebernahme.json)
+Übernahme: zuletzt 2026-12-31T01:08:37.442Z (data/meldungen-uebernahme.json)
 Ohne Übernahme und ohne Grund seit mehr als 7 Tagen: 0 Adressen
-Prüflisten: 22 erneut vorgelegte Titel, 5 ohne Antworttag
+Prüflisten: 20 erneut vorgelegte Titel, 2 ohne Antworttag
 ⚠  4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
    My Hero Academia (gemeldet 2026-12-25, zählt ab 2026-11-18): https://www.netflix.com/title/80135674 — Wiedervorlage: Das „nein“ vom 2026-08-22 stammt aus der Zeit vor Version 4.32.151, bitte einmal nachmessen
    Cyberpunk: Edgerunners (gemeldet 2026-12-25, zählt ab 2026-11-07): https://www.netflix.com/title/81054853 — Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-08-31 deutschen Ton und tut es seit 2026-11-07 nicht mehr — bitte gegenprüfen
@@ -81,20 +58,20 @@ Prüflisten: 22 erneut vorgelegte Titel, 5 ohne Antworttag
    A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) (gemeldet 2026-12-26, zählt ab 2026-12-11): https://www.amazon.de/gp/video/detail/B0HJK2XKR3 — Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden
 Das heißt: Die Meldung kam an, schließt den Eintrag aber nicht. Nicht noch einmal melden lassen, die Regel dahinter ist falsch.
 Vorfälle der Erweiterung: 0 Häufungen seit gestern
-✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 12 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 35 h (Frist 336 h)
-✓ daten-auf-abruf.yml: letzter Erfolg vor 7 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 10 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 396 h (Frist 1008 h)
+✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
+✓ refresh-data.yml: letzter Erfolg vor 11 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 82 h (Frist 336 h)
+✓ daten-auf-abruf.yml: letzter Erfolg vor 6 h (Frist 36 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 9 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 443 h (Frist 1008 h)
 ✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 18 h (Frist 48 h)
-✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 3 h (Frist 8 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 7 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 5 h (Frist 36 h)
-✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 66 h (Frist 252 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
+✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
+✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 8 h)
+✓ claude-wache-urteil.yml: letzter Erfolg vor 6 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 4 h (Frist 36 h)
+✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 113 h (Frist 252 h)
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
@@ -106,14 +83,14 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 204  Blöcke und Titel verschieden viele (±0)
+ 205  Blöcke und Titel verschieden viele (+1)
   18  Folgenzahl geht nicht auf (±0)
   11  Katalogdatum ist das japanische Sendedatum (±0)
    3  Folgentage laufen rückwärts (±0)
    2  Datum für „kein Termin“, gemerkter Tag ist der des Originals (±0)
    1  Datum für „kein Termin“, kein früherer Tag gemerkt (±0)
    1  deutscher Termin vor der japanischen Ausstrahlung (±0)
-(Vergleich mit dem Stand vom 2026-12-28)
+(Vergleich mit dem Stand vom 2026-12-30)
 ```
 
 ## Tagebuch
@@ -122,6 +99,8 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 31.12.2026 16:18 | 2947 / 2698 / 131 | Titel +1, Urteile +1, offen +2 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste: |
+| 30.12.2026 16:13 | 2946 / 2697 / 129 | Titel 0, Urteile +10, offen +5 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; joyn: 1 Synchro-Belege verloren |
 | 29.12.2026 16:48 | 2946 / 2687 / 124 | Titel -1, Urteile +62, offen +2 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; primevideo: 1 Synchro-Belege verloren |
 | 28.12.2026 18:53 | 2947 / 2625 / 121 | Titel +2, Urteile +165, offen +12 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; joyn: 2 Synchro-Belege verloren |
 | 27.12.2026 15:39 | 2947 / 2442 / 105 | Titel +1, Urteile -7, offen +6 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 1 Titel weniger; 9 Urteile verloren (1 weitere sind begründet entfernt) (10 weitere durch Kanal-Titel herabgestuft); 1 Titel ohne Synchro-Beleg (1 weitere durch Kanal-Titel herabgestuft); primevideo: 10 Synchro-Belege weniger (10 weitere durch Kanal-Titel herabgestuft); primevideo: fehlt Das wandelnde Schloss (431): https://www.amazon.de/gp/video/detail/B0CXXJ73ND (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true}); primevideo: fehlt Kikis kleiner Lieferservice (512): https://www.amazon.de/gp/video/detail/B0CVMQ3JG3 (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true}); primevideo: fehlt Das Schloss im Himmel (513): https://www.amazon.de/gp/video/detail/B0FDLFVPX2 (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true}); primevideo: fehlt Nausicaä aus dem Tal der Winde (572): https://www.amazon.de/gp/video/detail/B0CXHNS5FN (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true}); primevideo: fehlt Stimme des Herzens: Whisper of the Heart (585): https://watch.amazon.de/detail?gti=amzn1.dv.gti.d80cfa8e-16ef-4540-a4da-8b91bf29e1c1 (link-check: {"status":200,"geprueftAm":"2026-11-02"}); primevideo: fehlt Stimme des Herzens: Whisper of the Heart (585): https://www.amazon.de/gp/video/detail/0RY2PY40LFJORLE5NIXEH1SFCX (kein link-check-Eintrag); primevideo: fehlt Tränen der Erinnerung: Only Yesterday (1029): https://www.amazon.de/gp/video/detail/B0CVV6CTHG (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true}); primevideo: fehlt Pom Poko (1030): https://www.amazon.de/gp/video/detail/B0CVHGJB74 (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true}); primevideo: fehlt Arrietty: Die wundersame Welt der Borger (7711): https://www.amazon.de/gp/video/detail/B0CWXS5FZD (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true}); primevideo: fehlt Der Mohnblumenberg (10029): https://www.amazon.de/gp/video/detail/B0CV84GYXY (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true}); primevideo: fehlt Wie der Wind sich hebt (16662): https://www.amazon.de/gp/video/detail/B0CVR42YDL (link-check: {"status":200,"geprueftAm":"2026-09-21","prime":true}); primevideo: fehlt Miraculous: Geschichten von Ladybug und Cat Noir (10011124): https://www.amazon.de/gp/video/detail/B0B6HHFR44 (link-check: {"status":200,"geprueftAm":"2026-11-03","prime":true}) |
@@ -180,5 +159,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 23.09.2026 14:45 | 2775 / 2130 / 3 | Titel 0, Urteile +38, offen 0 | unauffällig |
 | 22.09.2026 14:37 | 2775 / 2092 / 3 | Titel 0, Urteile +8, offen -4 | unauffällig |
 | 21.09.2026 16:10 | 2775 / 2086 / 7 | Titel 0, Urteile -4, offen +3 | unauffällig |
-| 20.09.2026 14:23 | 2775 / 2090 / 4 | Titel +3, Urteile +25, offen 0 | unauffällig |
-| 19.09.2026 13:55 | 2772 / 2065 / 4 | Titel 0, Urteile +1, offen -38 | unauffällig |

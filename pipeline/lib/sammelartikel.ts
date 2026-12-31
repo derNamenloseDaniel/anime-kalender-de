@@ -126,7 +126,7 @@ interface Kopf {
 /** „Rückkehr ins Programm“ (aniverse) oder „… aus dem Crunchyroll-Katalog entfernt und sind nun wieder verfügbar“: 66 Sammelartikel gelesen am 23.12.2026, keine dritte Form. */
 const RUECKKEHR = /^Rückkehr ins Programm|\bentfernt\b.*\bwieder verfügbar\b/i
 /** Eintragsfelder unter der Kopfzeile. */
-const FELD = /^(Simulcast|Episoden|Sprache|Stream|Hinweis|Start|Laufzeit):\s*(.+)$/
+const FELD = /^(Simulcast|Episoden|Sprache|Stream|Hinweis|Start|Laufzeit|Synchro-Termin):\s*(.+)$/
 /** Kopfzeile ohne Tag: nur „»Titel« – Zusatz“ — sie zählt erst, wenn gleich darunter ein Feld folgt (die Titelliste oben im Artikel hat keins). */
 const KOPF_OHNE_TAG = /^»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
 
@@ -223,6 +223,7 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
         e.deutsch = /\bDeutsch\b/.test(f[2]!)
       }
       if (f[1] === 'Hinweis') feld.hinweise.push(f[2]!)
+      if (f[1] === 'Synchro-Termin') feld.hinweise.push(f[0])
       if (f[1] === 'Hinweis' && /entfernt werden/i.test(f[2]!)) feld.bleibt = true
       if (f[1] === 'Hinweis' && RUECKKEHR.test(f[2]!)) e.rueckkehr = true
       if (f[1] === 'Hinweis' && /Synchronisation noch nicht bestätigt/i.test(f[2]!)) e.deutsch = false

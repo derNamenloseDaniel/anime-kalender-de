@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T17:21:28.800Z",
-  "titleCount": 2946,
-  "belegtCount": 2665,
-  "releaseCount": 1218,
-  "eventCount": 5208,
+  "generatedAt": "2026-12-31T15:24:53.162Z",
+  "titleCount": 2947,
+  "belegtCount": 2670,
+  "releaseCount": 1225,
+  "eventCount": 5226,
   "genres": [
     "Action",
     "Adventure",
@@ -218,8 +218,8 @@
     "Crunchyroll",
     "KIXI Select Amazon Channel",
     "Wow Fiction Amazon Channel",
-    "KIXI",
     "Jpc",
+    "KIXI",
     "Shahid VIP",
     "Amazon Prime (Pokémon TV)",
     "Hugendubel",
@@ -277,6 +277,7 @@
     "Mubi",
     "Mubi Amazon Channel",
     "Pokémon TV",
+    "Redlight Cinema Amazon Channel",
     "Sony Pictures Core Amazon Channel",
     "Sooner",
     "Sun Nxt",
@@ -316,7 +317,7 @@
     2001,
     2000
   ],
-  "patchnotesStand": "2026-12-29",
+  "patchnotesStand": "2026-12-30",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -337,7 +338,7 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 44,
+      "gemeldet": 51,
       "bestaetigt": 156,
       "widerlegt": 3
     },

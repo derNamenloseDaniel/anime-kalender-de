@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-28 · 10 offen_
+_Stand 2026-12-31 · 9 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -9,12 +9,6 @@ der Titel beim Anbieter wirklich liegt.
 **So antwortest du:** Adresse der Titelseite hinter den Eintrag schreiben — oder x, wenn es den Titel dort nicht gibt.
 Bei Prime zählt nur eine Video-Adresse (/gp/video/detail/… oder primevideo.com/detail/…);
 hinter einem /dp/ kann eine DVD liegen.
-
-## Magical Buffs: The Support Caster Is Stronger Than He Realized!
-
-- Anbieter: **crunchyroll** · unser Titel 209661
-- war verlinkt als: <https://crunchyroll.com>
-- **Antwort:** 
 
 ## Angel’s Egg
 
@@ -61,8 +55,8 @@ hinter einem /dp/ kann eine DVD liegen.
 
 - Anbieter: **primevideo** · unser Titel 2836
 - war verlinkt als: <https://www.amazon.de/s?k=Wickie%20und%20die%20starken%20M%C3%A4nner&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/exec/obidos/ASIN/B00WDK41O6/anisearch.de-21/> — passt das?
-- aniSearch nennt: <http://www.amazon.de/exec/obidos/ASIN/B00OL2YMHA/anisearch.de-21/> — passt das?
+- aniSearch nennt: <https://www.amazon.de/dp/B00WDJOMQE?tag=anisearch.de-21> — passt das?
+- aniSearch nennt: <https://www.amazon.de/dp/B0H1TZ96M7?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
 ## Your Forma

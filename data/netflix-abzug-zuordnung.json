@@ -41,6 +41,20 @@
       ],
       "ohneNummer": 0,
       "ohneBeleg": "kein Ton gemeldet"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "80164099",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 26,
+      "titelId": 10011124,
+      "staffel": 1,
+      "zeichen": [
+        "folgentitel",
+        "beschriftung"
+      ],
+      "ohneNummer": 2
     }
   ],
   "offen": [
@@ -51,6 +65,62 @@
       "serientitel": null,
       "folgen": 23,
       "grund": "Folgentitel zeigen auf mehrere unserer Staffeln (114308: 5, 108759: 2)"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "81756221",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "zu wenige eindeutige Folgentitel, keine Überschrift"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "81756235",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "zu wenige eindeutige Folgentitel, keine Überschrift"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "81754917",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 27,
+      "grund": "zu wenige eindeutige Folgentitel, „Staffel 4  (27 Folgen)“ führen wir nicht"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "80164242",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "Adresse gehört Handbeleg:10011124, Handbeleg:10016892: Zuordnung zu 10013153 abgewiesen"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "81035714",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "Adresse gehört Handbeleg:10011124, Handbeleg:10016892: Zuordnung zu 10013153 abgewiesen"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "80990747",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "Adresse gehört Handbeleg:10011124, Handbeleg:10016892: Zuordnung zu 10013153 abgewiesen"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "80164326",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 12,
+      "grund": "Adresse gehört Handbeleg:10011124, Handbeleg:10016892: Zuordnung zu 10013153 abgewiesen"
     }
   ]
 }

@@ -29,7 +29,7 @@ import { dauerVon, leseDauern } from './tests-teil.mjs'
 /** Längere Prüfungen bleiben der Kette (Sekunden laut tools/pruef-dauern.json). */
 export const HOECHSTENS_S = 20
 /** Brauchen Linux (Symlinks ohne EPERM, Linux-Pfade, sudo); unter Windows waren sie immer rot. */
-export const NUR_LINUX = ['tools/zug-tests-kapsel.test.mjs', 'tools/zug-tests.test.mjs']
+export const NUR_LINUX = ['pipeline/check-lib-ungetestet-5.ts', 'tools/zug-tests-kapsel.test.mjs', 'tools/zug-tests.test.mjs']
 /** Sekunden für Klon und Auschecken der Basis (rund 8 s, gemessen 22.12.2026, plus Luft). */
 export const KLON_S = 10
 /** Schaltet den Lauf ab; gesetzt für die Tests selbst, damit eine getestete Vorprüfung nicht wieder Tests startet. */

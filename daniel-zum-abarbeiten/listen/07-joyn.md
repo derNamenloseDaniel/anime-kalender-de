@@ -1,26 +1,34 @@
 # Joyn: was noch zu prüfen ist
 
-Stand 2026-12-29 · **keine Verweise ohne Angabe**.
+Stand 2026-12-31 · **1 offene Verweise** in **1 Zeilen**.
 
-Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**.
+Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Die Kurzschrift zum
+Antworten steht in [07-alle-anbieter.md](07-alle-anbieter.md).
 
-## Nur angenommen, Seite nie gelesen (60)
+**Warum dieser Anbieter unsicher ist:** Joyn nennt die Sprachfassung nirgends öffentlich.
+
+| # | Datum | Reihe | Noch zu bestätigen |
+|---|---|---|---|
+| 1 | 2026-12-31 | Mary und die Blume der Hexen | [Hauptserie]() |
+
+## Nur angenommen, Seite nie gelesen (61)
 
 Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 
 | Titel | Kennung | Seite |
 |---|---|---|
 | Solo Leveling: Arise from the Shadow | 176496 | [öffnen](https://www.joyn.de/serien/solo-leveling) |
+| Oshi no Ko: Mein Star | 150672 | [öffnen](https://www.joyn.de/serien/oshi-no-ko-mein-star) |
 | Clannad: After Story | 4181 | [öffnen](https://www.joyn.de/serien/clannad-dpp0mkvw37d3) |
 | Solo Leveling | 151807 | [öffnen](https://www.joyn.de/serien/solo-leveling) |
 | Kaiju No. 8 | 153288 | [öffnen](https://www.joyn.de/serien/kaiju-no-8) |
 | The Promised Neverland | 101759 | [öffnen](https://www.joyn.de/serien/the-promised-neverland) |
 | The Eminence in Shadow: 2nd Season | 161964 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
+| One Piece | 21 | [öffnen](https://www.joyn.de/serien/one-piece) |
 | The Eminence in Shadow | 130298 | [öffnen](https://www.joyn.de/serien/the-eminence-in-shadow) |
 | No Game No Life Zero | 21875 | [öffnen](https://www.joyn.de/filme/no-game-no-life-zero-bputq4r45t4s) |
 | Chainsaw Man | 127230 | [öffnen](https://www.joyn.de/serien/chainsaw-man) |
 | Kanon | 1530 | [öffnen](https://www.joyn.de/serien/kanon) |
-| Fairy Tail | 6702 | [öffnen](https://www.joyn.de/serien/fairy-fails) |
 | Das wandelnde Schloss | 431 | [öffnen](https://www.joyn.de/filme/das-wandelnde-schloss) |
 | Hell’s Paradise: Staffel 2 | 166613 | [öffnen](https://www.joyn.de/serien/hells-paradise) |
 | Kaiju No. 8: Staffel 2 | 178754 | [öffnen](https://www.joyn.de/serien/kaiju-no-8) |
@@ -60,8 +68,8 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Tico: Ein toller Freund | 3199 | [öffnen](https://www.joyn.de/serien/tico-ein-toller-freund-die-komplette-serie) |
 | Starship Troopers: Traitor of Mars | 101913 | [öffnen](https://www.joyn.de/filme/starship-troopers-traitor-of-mars-bpr81g37jdl2) |
 | Seoul Station | 101874 | [öffnen](https://www.joyn.de/filme/seoul-station-bp4b214b2otr) |
-| Z wie Zorro | 3010 | [öffnen](https://www.joyn.de/serien/z-wie-zorro) |
 | Perrine | 2549 | [öffnen](https://www.joyn.de/serien/perrine) |
+| Z wie Zorro | 3010 | [öffnen](https://www.joyn.de/serien/z-wie-zorro) |
 | Um die Welt mit Willy Fog | 2579 | [öffnen](https://www.joyn.de/serien/um-die-welt-mit-willy-fog) |
 | Mit Willy Fog 20.000 Meilen unter dem Meer – Teil 2 | 10004821 | [öffnen](https://www.joyn.de/serien/mit-willy-fog-zum-mittelpunkt-der-erde) |
 | Mit Willy Fog zum Mittelpunkt der Erde – Teil 1 | 10004442 | [öffnen](https://www.joyn.de/serien/mit-willy-fog-zum-mittelpunkt-der-erde) |

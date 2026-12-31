@@ -2722,6 +2722,10 @@
       "am": "2026-12-18",
       "vorschlaege": 1
     },
+    "1078926": {
+      "am": "2026-12-31",
+      "vorschlaege": 2
+    },
     "1078991": {
       "am": "2026-12-30",
       "vorschlaege": 0,
@@ -2738,6 +2742,10 @@
     },
     "1079151": {
       "am": "2026-12-11",
+      "vorschlaege": 1
+    },
+    "1079193": {
+      "am": "2026-12-31",
       "vorschlaege": 1
     },
     "1079303": {
@@ -3327,6 +3335,10 @@
       "vorschlaege": 0,
       "grund": "nur japanische Tasche, kein Deutschlandbezug"
     },
+    "1082545": {
+      "am": "2026-12-31",
+      "vorschlaege": 1
+    },
     "1082604": {
       "am": "2026-12-17",
       "vorschlaege": 0,
@@ -3558,6 +3570,11 @@
     "1083850": {
       "am": "2026-12-13",
       "vorschlaege": 1
+    },
+    "1083879": {
+      "am": "2026-12-31",
+      "vorschlaege": 0,
+      "grund": "nur Merchandise, Streaming-Hinweis ohne Datum"
     },
     "1083929": {
       "am": "2026-12-14",
@@ -35645,6 +35662,90 @@
       "quelle": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
       "veroeffentlicht": "2026-12-30",
       "gelesenAm": "2026-12-30"
+    },
+    {
+      "titel": "Godzilla Minus Zero",
+      "zitat": "Der neueste Franchise-Film »Godzilla Minus Zero« läuft seit dem 3. November 2026 in den deutschen Kinos.",
+      "art": "kino",
+      "sprache": "unklar",
+      "plattform": "kino",
+      "datum": "2026-11-03",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Dienstag",
+      "warnungen": [],
+      "artikelId": "1082545",
+      "artikel": "Fender stellt offizielle E-Gitarre im »Godzilla«-Design vor",
+      "quelle": "https://www.anime2you.de/news/1082545/fender-godzilla-e-gitarre/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "Attack on Titan",
+      "zitat": "Die Lizenz an der ersten Staffel liegt inzwischen allerdings beim Publisher KSM Anime, der diese im Mai 2026 in einer neuen Blu-ray-Komplettbox veröffentlichte.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "KSM Anime",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1079193",
+      "artikel": "Zwei neue »Attack on Titan«-Figuren von Eren und Levi vorgestellt",
+      "quelle": "https://www.anime2you.de/news/1079193/zwei-attack-on-titan-figuren-eren-und-levi/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel startete am 2. Oktober 2026 im Simulcast, während die zweite Staffel seit Dezember 2026 auf DVD und Blu-ray erscheint.",
+      "art": "start",
+      "sprache": "unklar",
+      "plattform": null,
+      "datum": "2026-10-02",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1078926",
+      "artikel": "Zwei neue Plüschfiguren zu »The Apothecary Diaries« angekündigt",
+      "quelle": "https://www.anime2you.de/news/1078926/zwei-good-smile-apothecary-diaries-plueschfiguren/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "The Apothecary Diaries",
+      "zitat": "Die dritte Staffel startete am 2. Oktober 2026 im Simulcast, während die zweite Staffel seit Dezember 2026 auf DVD und Blu-ray erscheint.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1078926",
+      "artikel": "Zwei neue Plüschfiguren zu »The Apothecary Diaries« angekündigt",
+      "quelle": "https://www.anime2you.de/news/1078926/zwei-good-smile-apothecary-diaries-plueschfiguren/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30",
+  "stand": "2026-12-31",
   "eintraege": [
     {
       "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
@@ -675,6 +675,16 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Virgin Road: Die Henkerin und ihre Art zu leben – Vol. 2",
+      "artikel": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "tag": "2027-01-15",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc ohne Produktseite",
+      "grund": "ohneKaufweg: Der Artikel nennt keine eindeutige Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
     },
     {
       "titel": "Sakamoto Days – Vol. 2",

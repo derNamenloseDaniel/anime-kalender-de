@@ -1,0 +1,165 @@
+[
+  {
+    "name": "Kontrolle (unmutiert)",
+    "aenderungen": [],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "wieder nur ein Titel zugleich",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "while (platz.offen().length < platz.hoechstens && !lauf.suche) {",
+        "ersetze": "while (!lauf.titel && !lauf.suche) {"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "Ergebnis zählt beim vordersten statt beim eigenen Titel",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon.js",
+        "suche": "    globalThis.akPrimeTitelVor(lauf, f.kennung)\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "Titel ohne Staffelliste nimmt alle Plätze",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "const grenze = lauf.planBekannt && !lauf.suche ? hoechstens : 1",
+        "ersetze": "const grenze = hoechstens"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "mehr als drei Seiten insgesamt",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "while (offen().length < hoechstens && lauf.laufend.length < grenze) {",
+        "ersetze": "while (lauf.laufend.length < grenze) {"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "dieselbe Seite geht doppelt auf",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "const seiteFrei = (kennung, offen) => !offen.includes(kennung) && ",
+        "ersetze": "const seiteFrei = (kennung, offen) => "
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "zwei gti-Seiten zugleich",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": " && !(istGti(kennung) && offen.some(istGti))",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "zwei Einträge gleichen Namens zugleich",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": " && (!name || s.titelName !== name)",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "ein laufender Titel beginnt noch einmal",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "s.titel !== schluessel && ",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "weitere Titel gehen beim Speichern verloren",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "Object.assign(lauf, vorn, { neben })",
+        "ersetze": "Object.assign(lauf, vorn, { neben: [] })"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "nach dem Neuladen fehlen die offenen Seiten",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "    lauf.plan.unshift(...lauf.laufend.filter((k) => !offen.includes(k)))\n",
+        "ersetze": ""
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "alter Lauf ohne weitere Titel stürzt ab",
+    "aenderungen": [
+      {
+        "datei": "extension/prime-titelseite.js",
+        "suche": "const staende = [titelStand(lauf), ...(lauf.neben ?? [])].filter((s) => s.titel).map((s) => {",
+        "ersetze": "const staende = [titelStand(lauf), ...lauf.neben].filter((s) => s.titel).map((s) => {"
+      }
+    ],
+    "tests": [
+      "node --require ./extension/test-kontext.cjs extension/amazon-durchgang.test.cjs"
+    ]
+  },
+  {
+    "name": "Hilfe erst nach dem Warten verfügbar",
+    "aenderungen": [
+      {
+        "datei": "extension/amazon.js",
+        "suche": "  function primeOffeneSeiten() {\n    return [...primeFrames.values()].map((f) => f.kennung)\n  }\n",
+        "ersetze": "  const primeOffeneSeiten = () => [...primeFrames.values()].map((f) => f.kennung)\n"
+      }
+    ],
+    "tests": [
+      "node tools/amazon-startseite-pruefen.cjs"
+    ]
+  }
+]

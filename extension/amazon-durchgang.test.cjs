@@ -194,6 +194,9 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
 {
   const w = welt()
   const k = w.kontext
+  /* Hier geht es um die Staffeln eines Titels; Yu-Gi-Oh! kommt erst auf die Liste, wenn Naruto fast durch ist (nebeneinander: eigener Block unten). */
+  const yugioh = k.liste.B07FB4D9KM
+  delete k.liste.B07FB4D9KM
   pruefe('Start auf Naruto S9: der Lauf beginnt mit diesem Titel', vm.runInContext('primeLaufStarten()', k) === true && w.lauf().titel === 'B07VP6VPVR')
   pruefe('bis die Staffelliste da ist: genau ein Frame, die Staffel der Liste', w.offen().length === 1 && kennung(w.offen()[0]) === 'B07VP6VPVR', w.offen().map(kennung))
   pruefe('der Frame trägt unseren Namen und spielt nichts ab', w.offen()[0].name === 'ak-durchgang' && /autoplay 'none'/.test(w.offen()[0].allow))
@@ -219,10 +222,12 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
   w.takt(91_000)
   pruefe('stumme Frames fliegen nach 90 s raus (hier alle drei, sie starteten zugleich)', stumm.entfernt && w.lauf().uebersprungen.length === 4, w.lauf().uebersprungen)
 
-  while (w.offen().length && w.lauf()?.titel === 'B07VP6VPVR') w.ergebnis(w.offen()[0], {})
+  while (w.offen().length + w.lauf().plan.length > 1) w.ergebnis(w.offen()[0], {})
+  k.liste.B07FB4D9KM = yugioh
+  w.ergebnis(w.offen()[0], {})
   pruefe('nach der letzten Naruto-Staffel: nächster Titel mit Titelseite, ein Frame', w.lauf().titel === 'B07FB4D9KM' && w.offen().length === 1 && kennung(w.offen()[0]) === 'B07FB4D9KM')
   pruefe('Naruto gilt im Lauf als fertig', w.lauf().fertig.includes('B07VP6VPVR'))
-  pruefe('der Knopf kennt den Fortschritt: 2 Titel mit Titelseite, 5 Seiten gemeldet (26.09.2026)', w.lauf().titelGesamt === 2 && w.lauf().seiten === 5, w.lauf())
+  pruefe('der Knopf kennt den Fortschritt: 1 Titel mit Titelseite beim Start, 5 Seiten gemeldet (26.09.2026)', w.lauf().titelGesamt === 1 && w.lauf().seiten === 5, w.lauf())
   pruefe('… und wird nach jeder Seite neu gezeichnet', w.gezeichnet >= 9, w.gezeichnet)
   pruefe('eine Frame-Meldung gilt auf der sichtbaren Seite sofort als gemeldet — der Worker-Stand hinkt eine Minute nach (26.09.2026)', k.frischGemeldet.has('https://www.amazon.de/gp/video/detail/B07VP6VPVR'), [...k.frischGemeldet])
 
@@ -253,7 +258,9 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
   a.ergebnis(a.offen()[0], { hier: 'B07VP6VPVR', staffeln: STAFFELN })
   const b = welt({ speicher })
   b.takt()
-  pruefe('nach dem Neuladen: die laufenden Staffeln kommen zurück und öffnen neu', b.offen().map(kennung).join() === NARUTO.slice(0, 3).join(), b.offen().map(kennung))
+  pruefe('nach dem Neuladen: drei Seiten öffnen neu', b.offen().length === 3 && b.offen().every((f) => NARUTO.includes(kennung(f))), b.offen().map(kennung))
+  const alle = [...b.offen().map(kennung), ...b.lauf().plan, ...b.lauf().neben.flatMap((t) => t.plan)]
+  pruefe('… und keine Seite geht verloren: acht Naruto-Staffeln und Yu-Gi-Oh!', alle.length === 9 && new Set(alle).size === 9 && alle.includes('B07FB4D9KM'), b.lauf())
 }
 
 {
@@ -268,6 +275,88 @@ const kennung = (el) => /detail\/([A-Z0-9]+)/.exec(el.src)?.[1]
   w.kontext.listenId = 'irgendwas'
   vm.runInContext('primeLaufStarten()', w.kontext)
   pruefe('Start außerhalb eines Listentitels: erster Titel mit Titelseite, nicht die Suche', kennung(w.offen()[0]) === 'B07VP6VPVR', w.offen().map(kennung))
+}
+
+/* ---- Mehrere Titel nebeneinander (30.12.2026) ---- */
+{
+  const film = (n) => ({ titel: `Film ${n}`, url: `https://www.amazon.de/gp/video/detail/B0FILM000${n}` })
+  const adressen = (w) => w.offen().map(kennung).sort().join()
+  const start = (liste, extra = {}) => {
+    const w = welt(extra)
+    w.kontext.liste = liste
+    w.kontext.listenId = 'irgendwas'
+    vm.runInContext('primeLaufStarten()', w.kontext)
+    return w
+  }
+  const filme = Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`B0FILM000${n}`, film(n)]))
+  const w = start(filme)
+  pruefe('fünf Filme: sofort drei Seiten offen, je Titel eine', w.offen().length === 3 && new Set(w.offen().map(kennung)).size === 3, w.offen().map(kennung))
+  const zweiter = w.offen()[1]
+  w.ergebnis(zweiter, { hier: kennung(zweiter) })
+  pruefe('der mittlere wird fertig: der vierte rückt nach, die anderen laufen weiter', w.offen().length === 3 && w.lauf().fertig.join() === kennung(zweiter), [w.lauf().fertig, w.offen().map(kennung)])
+  pruefe('… und gemeldet ist genau dieser Titel', [...w.kontext.frischGemeldet].join() === filme[kennung(zweiter)].url, [...w.kontext.frischGemeldet])
+  const gescheitert = w.offen()[2]
+  w.ergebnis(gescheitert, { ok: false, grund: 'Knopf blieb bei: x' })
+  pruefe('ein Fehlschlag steht unter dem Namen seines Titels', w.lauf().uebersprungen[0]?.startsWith(`${filme[kennung(gescheitert)].titel} – `), w.lauf().uebersprungen)
+  let hoechstens = 0
+  while (w.lauf()) {
+    hoechstens = Math.max(hoechstens, w.offen().length)
+    w.ergebnis(w.offen()[0], { hier: kennung(w.offen()[0]) })
+  }
+  pruefe('nie mehr als drei Seiten, am Ende war jeder Film genau einmal offen', hoechstens === 3 && w.frames.length === 5 && new Set(w.frames.map(kennung)).size === 5 && w.ende().erledigt === 5, [hoechstens, w.frames.map(kennung)])
+
+  /* Serie neben Filmen: Bis die Staffelliste da ist, hat sie eine Seite; danach bekommt sie frei werdende Plätze. */
+  const serie = start({ B07VP6VPVR: { titel: 'Naruto', url: 'https://www.amazon.de/gp/video/detail/B07VP6VPVR' }, B0FILM0001: film(1), B0FILM0002: film(2), B0FILM0003: film(3) })
+  const seite = (x, k) => x.offen().find((f) => kennung(f) === k)
+  const naruto = seite(serie, 'B07VP6VPVR')
+  if (naruto) serie.ergebnis(naruto, { hier: 'B07VP6VPVR', staffeln: STAFFELN })
+  else while (!seite(serie, 'B07VP6VPVR')) serie.ergebnis(serie.offen()[0], { hier: kennung(serie.offen()[0]) })
+  while (serie.lauf()) {
+    const f = serie.offen()[0]
+    serie.ergebnis(f, { hier: kennung(f), staffeln: kennung(f) === 'B07VP6VPVR' ? STAFFELN : [] })
+  }
+  pruefe('Serie und Filme gemischt: 9 Staffeln und 3 Filme, jede Seite einmal', serie.frames.length === 12 && new Set(serie.frames.map(kennung)).size === 12, serie.frames.map(kennung))
+  pruefe('… alle vier Titel fertig', serie.ende().erledigt === 4 && serie.ende().seiten === 12, serie.ende())
+
+  /* Zwei Einträge derselben Serie laufen nicht gleichzeitig: beide führten dieselben Staffeln und meldeten doppelt. */
+  const gleich = start({ B0GLEICH01: { titel: 'Naruto', url: 'https://www.amazon.de/gp/video/detail/B0GLEICH01' }, B0GLEICH02: { titel: 'Naruto', url: 'https://www.amazon.de/gp/video/detail/B0GLEICH02' } })
+  pruefe('zwei Einträge gleichen Namens: erst einer', gleich.offen().length === 1, gleich.offen().map(kennung))
+  gleich.ergebnis(gleich.offen()[0], { hier: kennung(gleich.offen()[0]) })
+  pruefe('… dann der andere', gleich.offen().length === 1 && gleich.lauf().fertig.length === 1, gleich.offen().map(kennung))
+
+  /* Ein Eintrag ohne Namen: Ist seine erste Seite fertig und noch eine Staffel offen, beginnt er nicht von vorn. */
+  const namenlos = start({ B0OHNE0001: { url: 'https://www.amazon.de/gp/video/detail/B0OHNE0001' } })
+  namenlos.ergebnis(namenlos.offen()[0], { hier: 'B0OHNE0001', staffeln: [{ kennung: 'B0OHNE0002', nummer: 2 }] })
+  pruefe('ein laufender Titel ohne Namen beginnt nicht noch einmal', adressen(namenlos) === 'B0OHNE0002', namenlos.offen().map(kennung))
+
+  /* Führen zwei Titel dieselbe Seite, geht sie nie doppelt auf. */
+  const plan = start({ B0PLAN0001: { titel: 'Teil A', url: 'https://www.amazon.de/gp/video/detail/B0PLAN0001' } })
+  plan.kontext.liste.B0PLAN0005 = { titel: 'Teil B', url: 'https://www.amazon.de/gp/video/detail/B0PLAN0005' }
+  plan.ergebnis(plan.offen()[0], { hier: 'B0PLAN0001', staffeln: [2, 3, 4, 5].map((n) => ({ kennung: `B0PLAN000${n}`, nummer: n })) })
+  pruefe('die Startseite des zweiten Titels ist eine Staffel des ersten: solange alle Plätze belegt sind, wartet er', adressen(plan) === 'B0PLAN0002,B0PLAN0003,B0PLAN0004' && plan.lauf().neben.length === 0, plan.lauf())
+  plan.ergebnis(plan.offen()[0], {})
+  pruefe('… auch solange sie offen ist', adressen(plan) === 'B0PLAN0003,B0PLAN0004,B0PLAN0005' && plan.lauf().neben.length === 0, plan.lauf())
+  plan.ergebnis(plan.offen()[0], {})
+  pruefe('… und bei freiem Platz bleibt sie einmalig offen', adressen(plan) === 'B0PLAN0004,B0PLAN0005', plan.offen().map(kennung))
+
+  /* Der Auftrag einer gti-Adresse hat im Tab-Speicher einen Platz: nie zwei zugleich, andere Titel laufen daneben. */
+  const gti = (n) => `amzn1.dv.gti.a42a7992-811d-4616-8b19-e160276b57a${n}`
+  const mitGti = start({ [gti(1)]: { titel: 'Antiks', url: `https://watch.amazon.de/detail?gti=${gti(1)}` }, [gti(2)]: { titel: 'Bluey', url: `https://watch.amazon.de/detail?gti=${gti(2)}` }, B0FILM0001: film(1) })
+  const gtiOffen = () => mitGti.offen().filter((f) => f.src.includes('gti='))
+  pruefe('zwei gti-Titel und ein Film: eine gti-Seite und der Film', mitGti.offen().length === 2 && gtiOffen().length === 1, mitGti.offen().map((f) => f.src))
+  mitGti.ergebnis(gtiOffen()[0], { hier: 'B0ZIEL0001' })
+  pruefe('… die zweite gti-Seite folgt, sobald die erste fertig ist', gtiOffen().length === 1 && mitGti.lauf().fertig.length === 1 && mitGti.offen().length === 2, mitGti.offen().map((f) => f.src))
+
+  /* Ein Lauf aus der Zeit vor dem Umbau (kein `neben`) läuft nach dem Neuladen der Erweiterung weiter. */
+  const speicher = neuerSpeicher()
+  const alt = start({ B0FILM0001: film(1) }, { speicher })
+  const roh = alt.lauf()
+  delete roh.neben
+  speicher.setItem('ak-prime-lauf', JSON.stringify(roh))
+  const danach = welt({ speicher })
+  danach.kontext.liste = { B0FILM0001: film(1), B0FILM0002: film(2) }
+  danach.takt()
+  pruefe('ein Lauf ohne das Feld für weitere Titel läuft weiter', adressen(danach) === 'B0FILM0001,B0FILM0002', danach.offen().map(kennung))
 }
 
 /* ---- Titel unter JustWatchs gti (11.10.2026) ---- */
@@ -498,7 +587,10 @@ for (const [text, teil, ort] of [
 {
   const w = welt()
   const k = w.kontext
+  const spaeter = k.liste.B07FB4D9KM // erst nach dem Start auf der Liste, sonst hinge er mit und der Lauf wäre zu Ende
+  delete k.liste.B07FB4D9KM
   vm.runInContext('primeLaufStarten()', k)
+  k.liste.B07FB4D9KM = spaeter
   const el = w.offen()[0]
   el.contentWindow.location = { href: 'https://www.amazon.de/gp/video/detail/B07VP6VPVR?ref_=atv_dl_rdr' }
   delete k.liste.B07VP6VPVR
@@ -514,7 +606,10 @@ for (const [text, teil, ort] of [
 {
   const w = welt()
   const k = w.kontext
+  const spaeter = k.liste.B07FB4D9KM // erst nach dem Start auf der Liste, sonst hinge er mit und der Lauf wäre zu Ende
+  delete k.liste.B07FB4D9KM
   vm.runInContext('primeLaufStarten()', k)
+  k.liste.B07FB4D9KM = spaeter
   const el = w.offen()[0]
   vm.runInContext('primeHoerer', k)({ data: { marke: 'ak-prime-frame-leben', href: 'https://www.amazon.de/ap/weiter', titel: 'Amazon-Weiterleitung' }, origin: 'https://www.amazon.de', source: el.contentWindow })
   pruefe('Lebenszeichen: der Frame lebt weiter im Lauf (nicht abgeschlossen)', w.offen().length === 1 && w.lauf().seiten === 0)
@@ -944,8 +1039,10 @@ for (const [text, teil, ort] of [
   /* Der Wortlaut kommt aus den echten Helfern: Ein umformulierter Grund darf die Gruppierung nicht still verfehlen. */
   const k = w.kontext
   const abgewiesen = k.akPrimeAbweisungAntwort({ ok: false, abgewiesen: k.akPrimeLeerGrund('✕ in dieser Region nicht mehr verfügbar — melden') })
-  while (w.offen().length && w.lauf()?.titel === 'B07VP6VPVR') {
-    const el = w.offen()[0]
+  /* Yu-Gi-Oh! läuft nebenher und antwortet nicht: So bleibt der Lauf nach der letzten Staffel lesbar. */
+  const naruto = () => w.offen().find((f) => !f.src.includes('B07FB4D9KM'))
+  while (naruto()) {
+    const el = naruto()
     const n = nr(el)
     besucht.push(n)
     const antwort = offen.includes(n) ? {} : { ...abgewiesen, gesendet: false }

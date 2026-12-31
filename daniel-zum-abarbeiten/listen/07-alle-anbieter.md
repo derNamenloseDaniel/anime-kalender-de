@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2026-12-31 · **11 offene Verweise** in **11 Zeilen**.
+Stand 2026-12-31 · **12 offene Verweise** in **12 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -33,7 +33,7 @@ Synchro und zweiter ohne, Zeile 4 tot.
 
 | Offen je Anbieter | Verweise |
 |---|---|
-| [Prime Video](07-primevideo.md) | 4 |
+| [Prime Video](07-primevideo.md) | 5 |
 | [Netflix](07-netflix.md) | 3 |
 | [ADN](07-adn.md) | 2 |
 | [Joyn](07-joyn.md) | 1 |
@@ -54,6 +54,7 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 9 | 2019-07-28 | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
 | 10 | 2009-03-27 | Black Butler | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.6aad68c8-1e46-46e9-be1e-3d4de43488a5) |
 | 11 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
+| 12 | 1971-07-08 | Alibaba und die 40 Räuber | [Hauptserie](https://www.amazon.de/gp/video/detail/B0BZMRKTLL) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

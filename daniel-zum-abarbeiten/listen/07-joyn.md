@@ -68,8 +68,8 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Tico: Ein toller Freund | 3199 | [öffnen](https://www.joyn.de/serien/tico-ein-toller-freund-die-komplette-serie) |
 | Starship Troopers: Traitor of Mars | 101913 | [öffnen](https://www.joyn.de/filme/starship-troopers-traitor-of-mars-bpr81g37jdl2) |
 | Seoul Station | 101874 | [öffnen](https://www.joyn.de/filme/seoul-station-bp4b214b2otr) |
-| Z wie Zorro | 3010 | [öffnen](https://www.joyn.de/serien/z-wie-zorro) |
 | Perrine | 2549 | [öffnen](https://www.joyn.de/serien/perrine) |
+| Z wie Zorro | 3010 | [öffnen](https://www.joyn.de/serien/z-wie-zorro) |
 | Um die Welt mit Willy Fog | 2579 | [öffnen](https://www.joyn.de/serien/um-die-welt-mit-willy-fog) |
 | Mit Willy Fog 20.000 Meilen unter dem Meer – Teil 2 | 10004821 | [öffnen](https://www.joyn.de/serien/mit-willy-fog-zum-mittelpunkt-der-erde) |
 | Mit Willy Fog zum Mittelpunkt der Erde – Teil 1 | 10004442 | [öffnen](https://www.joyn.de/serien/mit-willy-fog-zum-mittelpunkt-der-erde) |

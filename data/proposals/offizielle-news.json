@@ -1,6 +1,19 @@
 {
   "vorschlaege": [
     {
+      "id": "f33174cdfc7c",
+      "host": "gaga.ne.jp",
+      "titelIds": [
+        195384
+      ],
+      "titel": "2027年1月1日（金・祝）0:00〜 順次配信開始",
+      "datum": "2027-01-01",
+      "url": "https://tv.dmm.com/vod/detail/?season=9jsd4uvej1thrsjn6xarcz5ce",
+      "sprache": "ja",
+      "kategorie": "termin",
+      "gefundenAm": "2026-12-31"
+    },
+    {
       "id": "0356987857f3",
       "host": "one-piece.com",
       "titelIds": [

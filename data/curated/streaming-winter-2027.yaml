@@ -14,6 +14,10 @@
   releaseType: batch
   dateMeaning: available-from
   schedule: { firstEpisodeDate: "2027-01-21" }
+  dub: true
+  dubQuelle: https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
+  dubZitat: "Ein Highlight im Januar ist der Start der ersten drei Staffeln von Black Butler sowie der OVA Book of Murder und des Films Book of the Atlantic – auch mit deutscher Synchronfassung."
+  dubGeprueftAm: '2026-12-31'
   sources:
     - https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
     - https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/
@@ -25,6 +29,10 @@
   releaseType: batch
   dateMeaning: available-from
   schedule: { firstEpisodeDate: "2027-01-21" }
+  dub: true
+  dubQuelle: https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
+  dubZitat: "Ein Highlight im Januar ist der Start der ersten drei Staffeln von Black Butler sowie der OVA Book of Murder und des Films Book of the Atlantic – auch mit deutscher Synchronfassung."
+  dubGeprueftAm: '2026-12-31'
   sources:
     - https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
     - https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/
@@ -36,6 +44,10 @@
   releaseType: batch
   dateMeaning: available-from
   schedule: { firstEpisodeDate: "2027-01-28" }
+  dub: true
+  dubQuelle: https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
+  dubZitat: "Ein Highlight im Januar ist der Start der ersten drei Staffeln von Black Butler sowie der OVA Book of Murder und des Films Book of the Atlantic – auch mit deutscher Synchronfassung."
+  dubGeprueftAm: '2026-12-31'
   sources:
     - https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
     - https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/
@@ -47,6 +59,10 @@
   releaseType: batch
   dateMeaning: available-from
   schedule: { firstEpisodeDate: "2027-01-28" }
+  dub: true
+  dubQuelle: https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
+  dubZitat: "Ein Highlight im Januar ist der Start der ersten drei Staffeln von Black Butler sowie der OVA Book of Murder und des Films Book of the Atlantic – auch mit deutscher Synchronfassung."
+  dubGeprueftAm: '2026-12-31'
   sources:
     - https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
 
@@ -57,17 +73,23 @@
   releaseType: movie
   dateMeaning: available-from
   schedule: { firstEpisodeDate: "2027-01-28" }
+  dub: true
+  dubQuelle: https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
+  dubZitat: "Ein Highlight im Januar ist der Start der ersten drei Staffeln von Black Butler sowie der OVA Book of Murder und des Films Book of the Atlantic – auch mit deutscher Synchronfassung."
+  dubGeprueftAm: '2026-12-31'
   sources:
     - https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
     - https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/
 
 # Tougen Anki Staffel 2 lief ab 02.10.2026 mit Untertiteln; die deutsche Fassung beginnt mit den Folgen 1–6. Termine für 7–12 nennt ADN noch nicht.
+# Anime2You 1090317: „Hinzu kommt die deutsche Sprachfassung der zweiten »Tougen Anki«-Staffel.“ Kein `dub: true` am Termin: Der Weg läuft schon mit Untertiteln,
+# er stünde sonst vor dem 25.01.2027 als deutsch da.
 - slug: adn-1311-s2-synchro-20270125
   anilistId: 204650
   platform: adn
   platformUrl: https://animationdigitalnetwork.com/de/video/1311-tougen-anki
   releaseType: batch
-  schedule: { firstEpisodeDate: "2027-01-25", episodeCount: 6 }
+  schedule: { firstEpisodeDate: "2027-01-25", firstEpisodeNumber: 1, episodeCount: 6 }
   sources:
     - https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
     - https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/

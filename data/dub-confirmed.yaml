@@ -50629,6 +50629,16 @@
   kanalMessung: ja
   checkedAt: '2026-12-28'
   note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0CJCZYJWZ: alle 23 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.f46de814-afc2-415b-b3b4-7f656ad30ce0 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# Amazon führt „War of Underworld“ und Part 2 auf einer Seite (23 Folgen, 12 plus 11), wie Netflix und Crunchyroll.
+- anilistId: 114308
+  title: "Sword Art Online: Alicization - War of Underworld Part 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJCZYJWZ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 14.12.2026, Serie GR49G9VP6): Staffel „Sword Art Online Alicization War of Underworld“ (GY1X12GKY), Folgen 1–23 mit deutscher Version, 12 für Teil 1 und 11 für Part 2"
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0CJCZYJWZ: alle 23 Folgen geprüft, Folgen 13–23 gehören zu diesem Eintrag, 1–12 zu War of Underworld (108759). Abos: crunchyrollde."
 - anilistId: 100183
   title: "Sword Art Online Alternative: Gun Gale Online"
   platform: primevideo
@@ -50741,6 +50751,27 @@
   kanalMessung: ja
   checkedAt: '2026-12-28'
   note: "Folgen 1–12 mit deutschem Ton — Tonspuren: Deutsch, Español (Latinoamérica), 日本語 — Amazon-Seite B0GKWX1YRT: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.d5c295b3-6a8f-4e84-b4bf-6f3fb45175a0 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# Amazon führt beide Staffeln von „The Café Terrace and Its Goddesses“ auf einer Seite (24 Folgen, 12 plus 12), Crunchyroll genauso. Die eigene Seite der
+# zweiten Staffel ist leer und seit dem 30.12.2026 entfernt (Daniel, 30.12.2026). Folge 19 der Seite (hier 7) hat bei Amazon keine deutsche Tonspur.
+- anilistId: 166477
+  title: "The Café Terrace and Its Goddesses Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GKWX1YRT
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 6
+      dub: true
+    - from: 7
+      to: 7
+      dub: false
+    - from: 8
+      to: 12
+      dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 28.12.2026, Serie GQWH0MPQ7): Staffel „The Cafe Terrace and Its Goddesses“ (GRGGCV3N8) mit 24 Folgen, alle 24 mit deutscher Fassung"
+  note: "Tonspuren: Deutsch, Español (Latinoamérica), 日本語 — Amazon-Seite B0GKWX1YRT: alle 24 Folgen geprüft, Folgen 13–24 gehören zu diesem Eintrag, 1–12 zu Staffel 1 (154412); Folge 19 ohne deutschen Ton. Abos: crunchyrollde."
 - anilistId: 120608
   title: "The Dungeon of Black Company"
   platform: primevideo
@@ -53754,6 +53785,16 @@
   kanalMessung: ja
   checkedAt: '2026-12-28'
   note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0CJHRSJNX: alle 48 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.752c42b0-557c-4e8c-892d-9370b63049af — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# Amazon führt beide Staffeln von „Yashahime“ auf einer Seite (48 Folgen, 24 plus 24), Crunchyroll genauso. Die eigene Seite der zweiten Staffel ist leer.
+- anilistId: 131264
+  title: "Yashahime: Princess Half-Demon Staffel 2"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CJHRSJNX
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  zweiteQuelle: "Crunchyroll-Schnittstelle, deutscher Katalog (Abruf 28.12.2026, Serie G63W41KD6): Staffel „Yashahime: Princess Half Demon“ (G6PP7W5V6) mit 48 Folgen, alle 48 mit deutscher Fassung"
+  note: "Tonspuren: Deutsch, English, Español (Latinoamérica), Português (Brasil), 日本語 — Amazon-Seite B0CJHRSJNX: alle 48 Folgen geprüft, Folgen 25–48 gehören zu diesem Eintrag, 1–24 zu Staffel 1 (118399). Abos: crunchyrollde."
 - anilistId: -101045644
   title: "Minions & mehr 2"
   platform: netflix

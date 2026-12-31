@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30",
+  "stand": "2026-12-31",
   "eintraege": [
     {
       "titel": "Warriors Brisk in Snow",
@@ -394,7 +394,7 @@
       "seit": "2026-12-11"
     },
     {
-      "titel": "Ore to Yuu-nii!",
+      "titel": "Yu-ni and Me!",
       "id": 188546,
       "anbieter": "unbekannt",
       "start": "2027-01-10",
@@ -543,9 +543,9 @@
     {
       "titel": "Sakamoto Days: Staffel 2",
       "id": 204363,
-      "anbieter": "unbekannt",
-      "start": "2027-01-19",
-      "seit": "2026-12-20"
+      "anbieter": "netflix",
+      "start": "2027-01-18",
+      "seit": "2026-12-30"
     },
     {
       "titel": "Aikatsu Stars!: Hoshiboshi no Progress",

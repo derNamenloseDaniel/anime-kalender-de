@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30",
+  "stand": "2026-12-31",
   "eintraege": [
     {
       "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
@@ -38,6 +38,15 @@
       "quelle": "Sammelartikel"
     },
     {
+      "titel": "Netflix kündigt vier neue Anime-Simulcasts für Winter 2027 an",
+      "artikel": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+      "tag": "2027-01-06",
+      "anbieter": [
+        "netflix"
+      ],
+      "quelle": "Einzelartikel"
+    },
+    {
       "titel": "Black Butler – Staffel 1 und 2",
       "artikel": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
       "tag": "2027-01-21",
@@ -56,6 +65,16 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTeil: Das Zitat nennt eine Staffel oder einen Teil, den der Titel nicht trägt: keiner wird geraten"
+    },
+    {
+      "titel": "Welcome to Demon School! Iruma-kun",
+      "artikel": "https://www.anime2you.de/news/1090383/prosieben-maxx-wiederholt-iruma-kun/",
+      "tag": "2027-01-22",
+      "anbieter": [
+        "tv"
+      ],
+      "quelle": "Claude-Lesung",
+      "grund": "tvSerie: Fernsehserie: Sendetakt nicht belegt, den Weg übernimmt das tv.de-Programm"
     },
     {
       "titel": "Dragon Ball Z",
@@ -656,6 +675,16 @@
       ],
       "quelle": "Claude-Lesung",
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen (neuer Titel bekommt keinen Termin)"
+    },
+    {
+      "titel": "Virgin Road: Die Henkerin und ihre Art zu leben – Vol. 2",
+      "artikel": "https://www.anime2you.de/news/1086157/disc-neuheiten-januar-2027/",
+      "tag": "2027-01-15",
+      "anbieter": [
+        "disc"
+      ],
+      "quelle": "Disc ohne Produktseite",
+      "grund": "ohneKaufweg: Der Artikel nennt keine eindeutige Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
     },
     {
       "titel": "Sakamoto Days – Vol. 2",

@@ -9,7 +9,7 @@ Der Vorschlag stammt aus einem Namensvergleich und ist **kein Beleg**:
 gehört die gemeldete Adresse als zusätzlicher Verweis an den Titel; stimmt er
 nicht, gehört die Zeile gestrichen.
 
-Stand: 2026-12-30
+Stand: 2026-12-31
 
 ## Was hier zu tun ist
 
@@ -491,3 +491,4 @@ nicht. Vier Fälle, vier Handgriffe:
 | primevideo | https://watch.amazon.de/detail?gti=amzn1.dv.gti.750ec778-8de2-4686-89f3-b5622878b2e0 | Trolls - Die Party geht weiter! (Trolls: The Beat Goes On!) — Staffel 2 in der Reihe nicht zu bestimmen | weg | [Trolls - Die Party geht weiter!](https://anilist.co/anime/-76205) | Seite B0FWGQZRCV als Verweis an den Titel von Staffel 2 eintragen |
 | primevideo | https://www.amazon.de/gp/video/detail/B0CD35B8N6 | Uzaki-chan Wants to Hang Out! — Beleg für Titel 115113 (Meldung 30206) nicht geschrieben: Adresse gehört schon Titel 124395 | dub | [Uzaki-chan Wants to Hang Out!](https://anilist.co/anime/115113) | Seite https://www.amazon.de/gp/video/detail/B0CD34F9D1 gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben) |
 | primevideo | https://www.amazon.de/gp/video/detail/B0DXCMLM5M | Vampire Knight — Staffel 2 in der Reihe nicht zu bestimmen | dub | [Vampire Knight](https://anilist.co/anime/3457) | Seite B0FJYPGRW4 als Verweis an den Titel von Staffel 2 eintragen |
+| netflix | https://www.netflix.com/title/80164216 | Staffel 4 in der Reihe nicht zu bestimmen | dub | [Miraculous: Geschichten von Ladybug und Cat Noir](https://anilist.co/anime/10011124) | Seite https://www.netflix.com/title/80164216 als Verweis an den Titel von Staffel 4 eintragen |

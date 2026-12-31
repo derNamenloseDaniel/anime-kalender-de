@@ -230,9 +230,9 @@ auto-131264-tv-prosieben-maxx eac051959a
 auto-1313-disc a0a9dee10f
 auto-13161-primevideo 92df14905d
 auto-132405-disc 16aaa0c148
-auto-133898-joyn ade6f84c0a
+auto-133898-joyn e9930c6447
 auto-134-primevideo d80ce4f5f1
-auto-139630-tv-prosieben-maxx 8ce60d329a
+auto-139630-tv-prosieben-maxx 935b7cb9d3
 auto-141391-netflix 3a5d45bab2
 auto-14175-primevideo 152810d752
 auto-142770-disc c3508c7bd6
@@ -297,7 +297,7 @@ auto-196144-disc 9f2aa64255
 auto-196144-disneyplus 42d6d9597b
 auto-196144-primevideo cc6ff8b2ee
 auto-198113-disc f1aa0654c0
-auto-202282-disneyplus afa374f876
+auto-202282-disneyplus 57f1b395e2
 auto-20462-primevideo ed6591cb27
 auto-20677-primevideo a22aec56ee
 auto-20806-primevideo f2b6459d58
@@ -309,9 +309,9 @@ auto-213805-netflix 2f1d3a2a17
 auto-21596-tv-prosieben-maxx 9f24a14f13
 auto-21685-adn ea2fb6070f
 auto-2225-rtlplus e8a6ec61c0
-auto-223-tv-prosieben-maxx 861ef80cad
+auto-223-tv-prosieben-maxx a6ab56c1b3
 auto-235-tv-prosieben-maxx cb66c10b33
-auto-235-tv-prosieben-maxx-guide 81be0bc3d3
+auto-235-tv-prosieben-maxx-guide 44b1aae5f5
 auto-237-disc ff9a26ca79
 auto-269-disneyplus baa1c7cc25
 auto-2836-rtlplus 807258962a
@@ -351,7 +351,7 @@ auto-8964-tv-disney-channel 1a66122cf4
 auto-9041-disc 5ee064731e
 auto-9181-primevideo 658c520eaf
 auto-97682-primevideo 8b29e34269
-auto-97981-joyn 1ad0e8b39b
+auto-97981-joyn 1db6411e70
 auto-98659-disneyplus 7e701f48e6
 auto-99263-disneyplus 527972b216
 auto-a2y-100181-tv-prosieben-maxx 5047d5cc5a
@@ -383,6 +383,7 @@ auto-a2y-179054-disc-2026-12-04 9860a62f50
 auto-a2y-180746-disc-2027-01-29 d3ba8e7abc
 auto-a2y-197619-netflix a99f724a29
 auto-a2y-198113-disc-2027-01-29 f5326a762f
+auto-a2y-204363-netflix 17298cd6c2
 auto-a2y-20701-aniverse b024a8df6e
 auto-a2y-20802-tv-prosieben-maxx 7693d84f1c
 auto-a2y-21192-aniverse 4ae395de8f
@@ -390,9 +391,9 @@ auto-a2y-21500-tv-prosieben-maxx 502a4acd02
 auto-a2y-2225-primevideo 689e8a8976
 auto-a2y-237-aniverse 658e23ad16
 auto-a2y-2571-primevideo 017b7a0ff1
-auto-a2y-27-aniverse 919b517aa9
+auto-a2y-27-aniverse 0bfa52961f
 auto-a2y-2836-primevideo 4a0a19b4c5
-auto-a2y-2890-tv-prosieben-maxx 14f34239d7
+auto-a2y-2890-tv-prosieben-maxx da1e902e2d
 auto-a2y-3231-aniverse 8fc476531a
 auto-a2y-5000004-tv-rtl-zwei a12056da1f
 auto-a2y-60-aniverse 875a1b2096
@@ -426,7 +427,7 @@ black-butler-public-school-arc-crunchyroll-de-2024-05-05 4596704e55
 black-clover-s1-disneyplus 3ec6d00ccb
 black-clover-s2-crunchyroll-synchro b6767ce1d8
 black-clover-s3-bundle c64ee42bce
-black-clover-s4-prosieben-maxx a8c3cbd35c
+black-clover-s4-prosieben-maxx 2bebaa7a61
 black-fox-crunchyroll-de-2021-11-24 5eb2ae5b7c
 black-torch edbc230ec0
 bleach-diamonddust-rebellion-adn ac1b2bd46e
@@ -479,7 +480,7 @@ code-geass-lelouch-of-the-rebellion-r2-crunchyroll-de-2023-09-19 c76ffa7804
 concrete-revolutio-primevideo 051ac2a9b5
 concrete-revolutio-the-last-song-primevideo 284ff01c41
 coppelion-crunchyroll-de-2022-09-22 97e160ffb4
-cr-G24H1N334 9418c1e7ea
+cr-G24H1N334 6bbea314c6
 cr-G24H1NWKE d63b2ec745
 cr-G4PH0WX5J 23a12aa6a7
 cr-G6793XKZY 38b9987c75
@@ -501,7 +502,7 @@ cr-GT00371866 ccae4d0a38
 cr-GT00371869 8e0a69345b
 cr-GT00371893 33743e4200
 cr-GT00378078 910b291c17
-cr-GT00383994 e995a5b193
+cr-GT00383994 5bae19e156
 cr-GT00383999 21da523001
 cr-GT00384004 80ea4b2bcd
 cr-GT00384006 8c0548037a
@@ -560,7 +561,7 @@ detektiv-conan-movie-29-kino e2f78fb287
 devil-may-cry-s2-netflix 12b59ea07b
 devils-crest-primevideo f0fe4400e8
 die-biene-maja-staffel-1-rtlplus 6285508d09
-die-legende-der-prinzessin-kaguya-prosieben-maxx-2026-12-31 29388ef0d2
+die-legende-der-prinzessin-kaguya-prosieben-maxx-2026-12-31 4efbcae0b8
 die-parallelwelt-chroniken-des-aristokraten-crunchyroll-de-2023-04-30 a7eba59b20
 die-schleim-tagebuecher-crunchyroll-de-2021-09-17 5724861145
 die-tagebuecher-der-apothekerin-crunchyroll-de-2023-11-18 c29f0620c7
@@ -574,11 +575,11 @@ dr-stone-science-future-part1 44c50f4500
 dr-stone-science-future-part2 c93a8b26a9
 dragon-ball-daima-rtlplus c9c6f81009
 dragon-ball-daima-toggo-plus 92b6230fde
-dragon-ball-daima-toggo-plus-2026-12 bf68843e26
+dragon-ball-daima-toggo-plus-2026-12 488c96ceb7
 dragon-ball-daima-toggo-plus-2027-01 f3ae8d19a2
 dragon-ball-super-broly-crunchyroll-de-2023-07-07 1ac91bdfe8
 dragon-ball-super-super-hero-crunchyroll-de-2023-07-13 066bd87710
-dragon-ball-super-super-hero-prosieben-maxx-2026-12-31 5d812771af
+dragon-ball-super-super-hero-prosieben-maxx-2026-12-31 b5b242fea9
 dragon-ball-z-filmbox-1-der-staerkste-auf-erden 0349e2d711
 dragon-ball-z-filmbox-1-die-entscheidungsschlacht 1d3700b147
 dragon-ball-z-filmbox-1-die-todeszone-des-garlic-jr 1d81699e06
@@ -684,7 +685,7 @@ kandagawa-jet-girls-crunchyroll-de-2022-06-15 51605d6d28
 kase-san-and-morning-glories-crunchyroll-de-2021-06-16 c4d53d79a1
 keijo-crunchyroll-de-2022-08-04 5d738a3435
 kikis-kleiner-lieferservice-prosieben-fun-2026-12 3f7944a33b
-kikis-kleiner-lieferservice-prosieben-maxx-2026-12-31 062612b3e6
+kikis-kleiner-lieferservice-prosieben-maxx-2026-12-31 fd809a64ad
 kill-blue-crunchyroll-de-2026-09-06 1b9f8baab8
 king-s-game-crunchyroll-de-2022-06-01 c43af24858
 kino-film-1016069 2c945faec5
@@ -775,7 +776,7 @@ magical-girl-raising-project-crunchyroll-de-2023-02-23 621c33552e
 magical-girl-spec-ops-asuka-crunchyroll-de-2022-06-01 afc9624014
 manga-love-story-step-up-gesamtausgabe-ova 9e271b9c05
 maria-the-virgin-witch-crunchyroll-de-2021-11-17 dbfac99766
-mary-und-die-blume-der-hexen-prosieben-maxx-2026-12-31 4850556811
+mary-und-die-blume-der-hexen-prosieben-maxx-2026-12-31 d22b9497f5
 may-i-ask-for-one-final-thing-crunchyroll-de-2025-10-03 855229213d
 meine-wiedergeburt-als-schleim-in-einer-anderen-welt-der-film-die-tra-2026-07-31 7f3b0804d6
 meisterdetektiv-ron-kamonohashi-crunchyroll-de-2024-02-14 cfdbefc963
@@ -932,7 +933,7 @@ nukitashi-vol2 7b19586801
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 90b705f97f
-one-piece-whole-cake-island-prosieben-maxx c2deaafc2d
+one-piece-whole-cake-island-prosieben-maxx a192d1e029
 one-punch-man-s1-disneyplus f5a50519a8
 one-punch-man-s2-disneyplus f2ea3a8fa4
 orient-cour-2-crunchyroll-de-2022-09-19 aa819bfd4b
@@ -1075,7 +1076,7 @@ steel-ball-run-2nd-3rd-stage 8a2511496e
 steel-ball-run-4th-6th-stage 08eac10f69
 steins-gate-0-2026-10-16 a490c9c3cf
 stimme-des-herzens-prosieben-fun-2026-12 e0e35e4fb6
-stimme-des-herzens-prosieben-maxx-2026-12-31 1f5c915891
+stimme-des-herzens-prosieben-maxx-2026-12-31 66dce81c46
 strike-witches-s2-vol1 49dace07c3
 strike-witches-s2-vol2 6b3944dcff
 strike-witches-s2-vol3 1268fa613a
@@ -1149,7 +1150,7 @@ tougen-anki-crunchyroll-de-2025-11-14 a867a2a0f4
 tougen-anki-part1 76c0cea334
 tougen-anki-part2 768e05903b
 traenen-der-erinnerung-prosieben-fun-2026-12 a298142dd9
-traenen-der-erinnerung-prosieben-maxx-2026-12-31 0c167a2f39
+traenen-der-erinnerung-prosieben-maxx-2026-12-31 d3406315c6
 trapped-in-a-dating-sim-s2 22f90afe82
 tribe-nine-crunchyroll-de-2023-03-07 277fec3716
 trigun-stampede-crunchyroll-de-2023-02-04 0ead64ecb6

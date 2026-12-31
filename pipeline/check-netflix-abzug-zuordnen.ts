@@ -176,6 +176,42 @@ console.log('Netflix zählt anders als wir')
   gleich('Erstausstrahlung unbekannt oder doppelt: offen', [null, '2018'].map((beginn) => kurz(ordneAbzugZu(namen, [jojo[0]!, { ...jojo[1]!, beginn }]))[9]), ['offen', 'offen'])
 }
 
+console.log('Eine Netflix-Staffel, bei uns zwei Titel (Sword Art Online 81110939: 23 = 12 + 11)')
+{
+  const eins = unsere(900001, null, ['Morgenrot', 'Mittagssonne', 'Abendstern'], { beginn: '2019-10-13' })
+  const zwei = unsere(900002, null, ['Raureif', 'Hagelkorn'], { beginn: '2020-07-12' })
+  const TITEL = ['Morgenrot', null, 'Abendstern', 'Raureif', 'Hagelkorn']
+  const lauf = (wir: UnsereStaffel[], titel: (string | null)[] = TITEL, ab = 1, mehr: NetflixAbzug['staffeln'] = []) => ordneAbzugZu(abzug('907', [], [staffel('1', null, titel, ab), ...mehr]), wir)
+  const je = (u: StaffelUrteil[]) => u.map((x) => (x.art === 'offen' ? 'offen' : `${x.titelId}: ${x.folgen.map((f) => f.unsere.join('+')).join(' ')}`))
+  gleich('geteilt, jede Folge mit unserer Nummer', je(lauf([eins, zwei])), ['900001: 1 2 3', '900002: 1 2'])
+  gleich('die Reihenfolge kommt aus der Erstausstrahlung, nicht aus unserer Liste', je(lauf([zwei, eins])), ['900001: 1 2 3', '900002: 1 2'])
+  gleich('das Zeichen heißt Aufteilung', zeichen(lauf([eins, zwei]), '1'), 'aufteilung')
+  gleich('Netflix lädt die Folgen in anderer Reihenfolge: gleiches Ergebnis', je(ordneAbzugZu({ ...abzug('907', [], [staffel('1', null, TITEL)]), staffeln: [{ ...staffel('1', null, TITEL), folgen: staffel('1', null, TITEL).folgen.reverse() }] }, [eins, zwei])), ['900001: 1 2 3', '900002: 1 2'])
+  gleich('die Summe stimmt nicht: offen', [je(lauf([eins, { ...zwei, anzahl: 3 }])), je(lauf([{ ...eins, anzahl: null }, zwei]))], [['offen'], ['offen']])
+  gleich('ein Treffer sitzt an anderer Stelle: offen', je(lauf([eins, zwei], ['Morgenrot', null, 'Abendstern', 'Hagelkorn', 'Raureif'])), ['offen'])
+  gleich('nur ein Treffer im zweiten Titel: offen', je(lauf([eins, zwei], ['Morgenrot', null, 'Abendstern', 'Raureif', null])), ['offen'])
+  gleich('Netflix zählt nicht ab 1: offen', je(lauf([eins, zwei], TITEL, 2)), ['offen'])
+  gleich('Erstausstrahlung unbekannt: offen', je(lauf([eins, { ...zwei, beginn: null }])), ['offen'])
+  const film = unsere(900004, null, ['Der große Film'], { beginn: '2020-01-01', beiwerk: true })
+  gleich('auch ein Film ist getroffen: offen', je(lauf([eins, zwei, film], ['Morgenrot', 'Der große Film', 'Abendstern', 'Raureif', 'Hagelkorn'])), ['offen'])
+  const ohneNr = staffel('1', null, TITEL)
+  gleich('eine Folge ohne Nummer: offen', je(ordneAbzugZu(abzug('907', [], [{ ...ohneNr, folgen: ohneNr.folgen.map((f, i) => (i === 1 ? { ...f, nr: null } : f)) }]), [eins, zwei])), ['offen'])
+  gleich('eine weitere Netflix-Staffel mit eigenem Titel stört nicht', je(lauf([eins, zwei, unsere(900003, null, ['Wetterleuchten', 'Nachtwind'], { beginn: '2021' })], ['Morgenrot', null, 'Abendstern', 'Raureif', 'Hagelkorn'], 1, [staffel('2', null, ['Wetterleuchten', 'Nachtwind'])])), ['900001: 1 2 3', '900002: 1 2', '900003: 1 2'])
+  const doppelt = [unsere(900001, 1, ['Morgenrot', 'Mittagssonne', 'Abendstern', 'Nachtwind', 'Windstille']), unsere(900002, 2, ['Raureif', 'Hagelkorn'])]
+  const beide = ordneAbzugZu(abzug('907', [['Staffel 1', 5], ['Staffel 2', 2]], [staffel('1', null, ['Morgenrot', 'Mittagssonne', 'Abendstern', 'Nachtwind', 'Windstille', 'Raureif', 'Hagelkorn']), staffel('2', 'Staffel 2', [null, null])]), doppelt)
+  gleich('gehört einer der Titel schon zu einer anderen Netflix-Staffel: offen', kurz(beide), { 1: 'offen', 2: '900002/2' })
+  const b: AbzugBestand = {
+    ...LEER,
+    titles: [eins, zwei].map((x) => ({ id: x.titelId, format: 'TV', episodes: x.anzahl, jpStart: x.beginn!, streams: [{ url: 'https://www.netflix.com/title/80000907' }] })),
+    folgenVon: (id) => (id === 900001 ? eins : zwei).folgen.map((f): [number, string] => [f.nr, f.titel ?? '']),
+  }
+  const abz = { 80000907: abzug('80000907', [], [staffel('1', null, TITEL)]) }
+  const { liste, eintraege } = werteAbzuegeAus(abz, b)
+  gleich('die Liste nennt je Titel seine Folgen und gilt als vollständig', [liste.zugeordnet.map((z) => [z.titelId, z.folgen]), listenMaengel(abz, liste)], [[[900001, 3], [900002, 2]], []])
+  gleich('fehlt ein Teil, fällt es auf', listenMaengel(abz, { ...liste, zugeordnet: liste.zugeordnet.slice(1) }), ['Netflix 80000907, Staffel 1: 1-mal in der Liste'])
+  gleich('je Titel ein Beleg mit seinen Folgen', Object.values(eintraege).map((e) => [e.titleId, e.folgen.map((f) => f.unsere)]), [[900001, [1, 2, 3]], [900002, [1, 2]]])
+}
+
 console.log('Folgentitel: wie viele es braucht')
 {
   const wir = [unsere(900001, 1, ['Morgenrot', 'Mittagssonne', 'Abendstern', 'Nachtwind', 'Wetterleuchten']), unsere(900002, 2, ['Frühnebel', 'Hagelkorn', 'Raureif'])]

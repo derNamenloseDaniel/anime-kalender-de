@@ -35,6 +35,8 @@ Die Erweiterung sammelt, der Worker legt ab, der Bau ordnet zu. Eine unklare Sta
 
 2 und 3 wählen nur Titel an dieser Adresse: „Four Knights of the Apocalypse“ (81562396) hätte sonst Staffel 1 der „Seven Deadly Sins“ bekommen (beide 24 Folgen).
 
-**Offen bleibt:** eine Netflix-Staffel über zwei unserer Titel (80987039: 12 + 11 Folgen); Titel, deren Adresse ein Handbeleg nur einem anderen Titel der Reihe gibt (`zuordnung-riegel.ts`, am 28.12.2026 elf Titel auf sieben Seiten).
+**Aufteilung** (31.12.2026, `teileAuf`): Eine Netflix-Staffel über mehrere unserer Titel („War of Underworld“ 81110939: 23 = 12 + 11) bekommt je Titel ein Urteil, wenn die Folgenzahlen genau die Summe ergeben, jeder Titel mindestens zwei Folgentitel-Treffer hat und jeder Treffer an seiner Stelle sitzt. Sonst bleibt sie offen.
+
+**Offen bleibt:** Titel, deren Adresse ein Handbeleg nur einem anderen Titel der Reihe gibt (`zuordnung-riegel.ts`, am 28.12.2026 elf Titel auf sieben Seiten).
 
 Tests: `check-netflix-abzug-zuordnen.ts`, `check-netflix-abzug-lauf.ts`, `tools/worker-netflix-abzug.test.ts`. Mutanten: `tools/mutationen/netflix-abzug.json`.

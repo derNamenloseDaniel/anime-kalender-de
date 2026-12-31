@@ -8,6 +8,9 @@
  *    Jede nummerierte Staffel des Menüs hat bei uns dieselbe Folgenzahl (geteilte Staffeln zusammengerechnet).
  * 3. **Position zusammen mit der Folgenzahl:** nur, wenn das ganze Menü Eintrag für Eintrag die Folgenzahlen unserer Serien in der Reihenfolge
  *    ihrer Erstausstrahlung trägt.
+ * Zeigen die Folgentitel auf mehrere unserer Titel, kann die Netflix-Staffel deren Summe sein (`teileAuf`): „War of Underworld“ hat bei
+ * Netflix 23 Folgen, bei uns sind es zwei Titel mit 12 und 11.
+ *
  * Dazu der Fall ohne Wahl: Wir führen genau eine Staffel, alle Folgen des Abzugs passen hinein, und die Folgenzahl oder ein Folgentitel stimmt.
  *
  * Folgenzahl, Position und Ladereihenfolge entscheiden nie allein. Widersprechen sich zwei Zeichen, bleibt die Staffel offen. Zählt Netflix
@@ -44,7 +47,7 @@ export interface UnsereStaffel {
   folgen: UnsereAbzugFolge[]
 }
 
-export type Zeichen = 'folgentitel' | 'beschriftung' | 'position' | 'einzige'
+export type Zeichen = 'folgentitel' | 'beschriftung' | 'position' | 'einzige' | 'aufteilung'
 
 export interface FolgenPaar {
   id: string
@@ -52,6 +55,7 @@ export interface FolgenPaar {
   unsere: number[]
 }
 
+/** Je Netflix-Staffel ein Urteil; eine aufgeteilte Staffel trägt je Titel eines, zusammen mit allen ihren Folgen. */
 export type StaffelUrteil =
   | { seasonId: string; art: 'zugeordnet'; titelId: number; staffel: number | null; zeichen: Zeichen[]; folgen: FolgenPaar[] }
   | { seasonId: string; art: 'offen'; grund: string }
@@ -271,7 +275,38 @@ export function ordneFolgen(folgen: readonly AbzugFolge[], ziel: UnsereStaffel):
   return folgen.map((f, i) => ({ id: f.id, unsere: [paare[i]!.unsere].filter((n) => n !== null) }))
 }
 
-/** Trägt je `seasonId` ein Urteil; die Reihenfolge ist die des Abzugs. */
+type Abschnitt = { ziel: UnsereStaffel; folgen: FolgenPaar[] }
+
+/**
+ * Eine Netflix-Staffel, die mehrere unserer Titel hintereinander zeigt (Sword Art Online 81110939: 23 = 12 + 11). Nur wenn Netflix lückenlos ab 1
+ * zählt, die Folgenzahlen der getroffenen Titel (mindestens zwei) in der Reihenfolge ihrer Erstausstrahlung genau die Summe ergeben, jeder Titel mindestens
+ * `MIN_TITEL` Treffer hat und jeder Treffer genau an seiner Stelle sitzt. Sonst `null`, die Staffel bleibt offen.
+ */
+function teileAuf(s: AbzugStaffel, index: TitelIndex): Abschnitt[] | null {
+  const folgen = [...s.folgen].sort((a, b) => (a.nr ?? 0) - (b.nr ?? 0))
+  if (folgen.some((f, i) => f.nr !== i + 1)) return null
+  const treffer = folgen.flatMap((f) =>
+    kerneVonNetflix(f.titel).flatMap((k) => {
+      const ziel = index.abzug.get(k) === s.seasonId ? index.unsere.get(k) : null
+      return ziel ? [{ stelle: f.nr!, ziel, nr: ziel.folgen.find((u) => kerneDer(u).includes(k))!.nr }] : []
+    }),
+  )
+  const getroffen = [...new Set(treffer.map((t) => t.ziel))]
+  const ziele = nachBeginn(getroffen)
+  if (ziele.length < 2 || ziele.length !== getroffen.length || ziele.reduce((n, z) => n + (z.anzahl ?? 0), 0) !== folgen.length) return null
+  let davor = 0
+  const abschnitte: Abschnitt[] = []
+  for (const ziel of ziele) {
+    const seine = treffer.filter((t) => t.ziel === ziel)
+    const versatz = davor
+    if (seine.length < MIN_TITEL || seine.some((t) => t.stelle !== versatz + t.nr)) return null
+    davor += ziel.anzahl!
+    abschnitte.push({ ziel, folgen: folgen.slice(versatz, davor).map((f) => ({ id: f.id, unsere: [f.nr! - versatz] })) })
+  }
+  return abschnitte
+}
+
+/** Trägt je `seasonId` ein Urteil, je Titel eines bei einer aufgeteilten Staffel; die Reihenfolge ist die des Abzugs. */
 export function ordneAbzugZu(a: NetflixAbzug, unsere: readonly UnsereStaffel[]): StaffelUrteil[] {
   const welt = baueWelt(a, unsere)
   const wahl = new Map(a.staffeln.map((s) => [s.seasonId, waehle(s, welt)]))
@@ -283,11 +318,15 @@ export function ordneAbzugZu(a: NetflixAbzug, unsere: readonly UnsereStaffel[]):
   const nummern = new Map<string, number[]>()
   for (const [ziel, teile] of jeZiel) for (const p of ordneFolgen(hintereinander(teile), ziel)) nummern.set(p.id, p.unsere)
   const zuViel = new Set([...jeZiel].filter(([z, teile]) => z.anzahl !== null && teile.reduce((n, t) => n + t.s.folgen.length, 0) > z.anzahl + SPIELRAUM).map(([z]) => z))
-  return a.staffeln.map((s) => {
+  return a.staffeln.flatMap((s): StaffelUrteil[] => {
     const w = wahl.get(s.seasonId)!
-    if ('grund' in w) return { seasonId: s.seasonId, art: 'offen', grund: w.grund }
-    if (zuViel.has(w.ziel)) return { seasonId: s.seasonId, art: 'offen', grund: `mehr Folgen als ${name(w.ziel)} hat (${w.ziel.anzahl})` }
+    if ('grund' in w) {
+      const teile = teileAuf(s, welt.index)
+      if (!teile || teile.some((t) => jeZiel.has(t.ziel))) return [{ seasonId: s.seasonId, art: 'offen', grund: w.grund }]
+      return teile.map(({ ziel, folgen }) => ({ seasonId: s.seasonId, art: 'zugeordnet', titelId: ziel.titelId, staffel: ziel.nr, zeichen: ['aufteilung'], folgen }))
+    }
+    if (zuViel.has(w.ziel)) return [{ seasonId: s.seasonId, art: 'offen', grund: `mehr Folgen als ${name(w.ziel)} hat (${w.ziel.anzahl})` }]
     const folgen = s.folgen.map((f) => ({ id: f.id, unsere: nummern.get(f.id) ?? [] }))
-    return { seasonId: s.seasonId, art: 'zugeordnet', titelId: w.ziel.titelId, staffel: w.ziel.nr, zeichen: w.zeichen, folgen }
+    return [{ seasonId: s.seasonId, art: 'zugeordnet', titelId: w.ziel.titelId, staffel: w.ziel.nr, zeichen: w.zeichen, folgen }]
   })
 }

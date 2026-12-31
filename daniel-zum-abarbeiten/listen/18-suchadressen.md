@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-30 · 9 offen_
+_Stand 2026-12-31 · 9 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -55,8 +55,8 @@ hinter einem /dp/ kann eine DVD liegen.
 
 - Anbieter: **primevideo** · unser Titel 2836
 - war verlinkt als: <https://www.amazon.de/s?k=Wickie%20und%20die%20starken%20M%C3%A4nner&i=instant-video>
-- aniSearch nennt: <https://www.amazon.de/exec/obidos/ASIN/B00WDK41O6/anisearch.de-21/> — passt das?
-- aniSearch nennt: <http://www.amazon.de/exec/obidos/ASIN/B00OL2YMHA/anisearch.de-21/> — passt das?
+- aniSearch nennt: <https://www.amazon.de/dp/B00WDJOMQE?tag=anisearch.de-21> — passt das?
+- aniSearch nennt: <https://www.amazon.de/dp/B0H1TZ96M7?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
 ## Your Forma

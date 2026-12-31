@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-30T18:02:09.664Z",
+  "scrapedAt": "2026-12-31T00:02:08.021Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
@@ -385,7 +385,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false,
+      "alreadyCurated": true,
       "sammel": [
         {
           "titel": "Reborn!",

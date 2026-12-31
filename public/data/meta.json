@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T19:17:43.886Z",
-  "titleCount": 2947,
-  "belegtCount": 2669,
-  "releaseCount": 1224,
-  "eventCount": 5225,
+  "generatedAt": "2026-12-31T20:28:20.760Z",
+  "titleCount": 2948,
+  "belegtCount": 2670,
+  "releaseCount": 1230,
+  "eventCount": 5231,
   "genres": [
     "Action",
     "Adventure",
@@ -328,18 +328,10 @@
     "Markenzeichen der Anbieter: simple-icons (https://simpleicons.org) — CC0, Wikimedia Commons (https://commons.wikimedia.org) — gemeinfrei, ADN-Wortmarke aus der französischen Wikipedia, maxdome-Zeichen nach „Maxdome Logo (2021)“ von videociety GmbH (CC BY-SA 4.0, zugeschnitten); die Marken gehören ihren Inhabern",
     "Welche Folgen auf Netflix eine deutsche Tonspur haben: Streaming Availability API (https://www.movieofthenight.com/about/api)"
   ],
-  "quarantaene": [
-    {
-      "titleId": 10016892,
-      "pruefung": "bereich-ueber-folgenzahl",
-      "grund": "netflix-Bereich bis Folge 27 bei 26 Folgen",
-      "releases": []
-    }
-  ],
   "anbieterStand": {
     "Anime2You": {
       "gemeldet": 51,
-      "bestaetigt": 156,
+      "bestaetigt": 161,
       "widerlegt": 3
     },
     "Manime": {

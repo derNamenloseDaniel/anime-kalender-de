@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31T16:18:56.346Z",
+  "stand": "2026-12-31T20:28:25.532Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -5356,7 +5356,7 @@
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-31",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 7054,
@@ -5697,7 +5697,7 @@
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2026-12-31",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 20614,

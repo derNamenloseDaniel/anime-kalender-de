@@ -12,7 +12,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:auto-a2y-7674-adn@2027-01-11@anime-kalender-de
-DTSTAMP:20261231T191743Z
+DTSTAMP:20261231T211307Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Bakuman. (neu bei ADN) (laut Anime2You)
@@ -20,6 +20,71 @@ DESCRIPTION:Plattform: ADN\nRelease-Art: Katalogtitel\nIm Angebot seit dies
  em Tag – nicht der Erscheinungstag der deutschen Fassung.\nLaut Anime2Yo
  u\, vom Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätigt.\nD
  etails: https://anime-kalender.de/t/4303/
+CATEGORIES:ADN
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-4898-adn@2027-01-21@anime-kalender-de
+DTSTAMP:20261231T211307Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Black Butler (neu bei ADN)
+DESCRIPTION:Plattform: ADN\nRelease-Art: Katalogtitel\nIm Angebot seit dies
+ em Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit noch 
+ nicht bestätigt.\nDetails: https://anime-kalender.de/t/3295/
+CATEGORIES:ADN
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-6707-adn@2027-01-21@anime-kalender-de
+DTSTAMP:20261231T211307Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Black Butler II (neu bei ADN)
+DESCRIPTION:Plattform: ADN\nRelease-Art: Katalogtitel\nIm Angebot seit dies
+ em Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit noch 
+ nicht bestätigt.\nDetails: https://anime-kalender.de/t/3956/
+CATEGORIES:ADN
+END:VEVENT
+BEGIN:VEVENT
+UID:adn-1311-s2-synchro-20270125@2027-01-25@anime-kalender-de
+DTSTAMP:20261231T211307Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:TOUGEN ANKI: Nikko Kegon Falls Arc
+DESCRIPTION:Plattform: ADN\nRelease-Art: Katalogtitel\nUhrzeit noch nicht b
+ estätigt.\nDetails: https://anime-kalender.de/t/17302/
+CATEGORIES:ADN
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-20606-adn@2027-01-28@anime-kalender-de
+DTSTAMP:20261231T211307Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Black Butler: Book of Circus (neu bei ADN)
+DESCRIPTION:Plattform: ADN\nRelease-Art: Katalogtitel\nIm Angebot seit dies
+ em Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit noch 
+ nicht bestätigt.\nDetails: https://anime-kalender.de/t/7162/
+CATEGORIES:ADN
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-20670-adn@2027-01-28@anime-kalender-de
+DTSTAMP:20261231T211307Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Black Butler: Book of Murder (neu bei ADN)
+DESCRIPTION:Plattform: ADN\nRelease-Art: Katalogtitel\nIm Angebot seit dies
+ em Tag – nicht der Erscheinungstag der deutschen Fassung.\nUhrzeit noch 
+ nicht bestätigt.\nDetails: https://anime-kalender.de/t/7222/
+CATEGORIES:ADN
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-21425-adn@2027-01-28@anime-kalender-de
+DTSTAMP:20261231T211307Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Black Butler: Book of the Atlantic (neu bei ADN)
+DESCRIPTION:Plattform: ADN\nRelease-Art: Film\nDer Film ist ab diesem Tag i
+ m Angebot.\nUhrzeit noch nicht bestätigt.\nDetails: https://anime-kalende
+ r.de/t/7855/
 CATEGORIES:ADN
 END:VEVENT
 END:VCALENDAR

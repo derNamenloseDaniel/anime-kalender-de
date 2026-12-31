@@ -113,6 +113,27 @@ console.log('Reihe und geteilte Seite:')
   gleich('ohne Adresse keine Mitnutzer', mitnutzer(film, { platform: 'netflix', url: '' }, [film, staffel]), [])
 }
 
+console.log('Geteilte Seite, der Beleg nennt die Staffel (Miraculous Staffel 4, Netflix 27 statt 26):')
+{
+  const url = seite(900230)
+  const eins = titel(900230, 26, [], { url, jpYear: 2015 })
+  const vier = (n = 27, rest: Partial<Title> = {}): TitelInReihe => titel(900231, 26, [ja(1, n)], { url, jpYear: 2021, franchiseId: 900230, titleDe: 'Miraculous Staffel 4', ...rest })
+  const beleg = (note?: string, n = 27): BelegBereich => ({ anilistId: 900231, platform: 'disneyplus', url, dubRanges: [ja(1, n, zahlen(n))], note })
+  const eigene = beleg('Folge 27: Folge 27 — Netflix: Staffel 4')
+  const geteilt = ['900231 Seite mit einer anderen Staffel geteilt']
+  const t = vier()
+  gleich('eigene Staffel gemessen: begrenzt', [urteil([eins, t], [eigene]), bereich(t)], [['900231 begrenzt 27/26'], [ja(1, 26)]])
+  gleich('eine andere Staffel gemessen: gemeldet', urteil([eins, vier()], [beleg('— Netflix: Staffel 3')]), geteilt)
+  gleich('keine Staffel genannt: gemeldet', urteil([eins, vier()], [beleg()]), geteilt)
+  gleich('kein Handbeleg: gemeldet', urteil([eins, vier()], []), geteilt)
+  gleich('umgerechnete Notiz: gemeldet', urteil([eins, vier()], [beleg('— Netflix: Staffel 4 — Umrechnung: Folge 1 = 27')]), geteilt)
+  gleich('Titel ohne Staffel im Namen: gemeldet', urteil([eins, vier(27, { titleDe: 'Miraculous' })], [eigene]), geteilt)
+  gleich('ein zweiter langer Beleg ohne Staffel: gemeldet', urteil([eins, vier()], [eigene, beleg()]), geteilt)
+  gleich('drei Folgen zu viel: gemeldet', urteil([eins, vier(29)], [beleg(eigene.note, 29)]), ['900231 3 Folgen zu viel'])
+  const karte = new Map([eins, vier()].map((x) => [x.id, x]))
+  gleich('kein Zuordnungsfall, ohne genannte Staffel schon', [belegBegrenzbar(eigene, karte), belegBegrenzbar(beleg(), karte)], [true, false])
+}
+
 console.log('Handbeleg als Zuordnungsfall:')
 {
   const url = seite(900220)

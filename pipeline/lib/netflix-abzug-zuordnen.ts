@@ -293,7 +293,8 @@ function teileAuf(s: AbzugStaffel, index: TitelIndex): Abschnitt[] | null {
   )
   const getroffen = [...new Set(treffer.map((t) => t.ziel))]
   const ziele = nachBeginn(getroffen)
-  if (ziele.length < 2 || ziele.length !== getroffen.length || ziele.reduce((n, z) => n + (z.anzahl ?? 0), 0) !== folgen.length) return null
+  // `NaN`: Mit einem Titel unbekannter Folgenzahl geht keine Summe auf, auch wenn die übrigen sie schon ergeben.
+  if (ziele.length < 2 || ziele.length !== getroffen.length || ziele.reduce((n, z) => n + (z.anzahl ?? NaN), 0) !== folgen.length) return null
   let davor = 0
   const abschnitte: Abschnitt[] = []
   for (const ziel of ziele) {

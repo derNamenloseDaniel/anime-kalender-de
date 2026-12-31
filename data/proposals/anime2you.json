@@ -1,15 +1,34 @@
 {
-  "scrapedAt": "2026-12-31T00:02:08.021Z",
+  "scrapedAt": "2026-12-31T13:01:46.084Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 8,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 7,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "schon in einem Rubrik-Feed gelesen": 4,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Nur noch wenige Tage: 50 % Rabatt auf Crunchyroll und ADN bei Prime Video",
+      "articleUrl": "https://www.anime2you.de/news/1090467/crunchyroll-adn-prime-video-angebot/",
+      "publishedAt": "2026-12-31",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll",
+        "primevideo",
+        "adn"
+      ],
+      "dates": [
+        {
+          "iso": "2027-01-04",
+          "context": "och einmal zusammen. Bis zu vier Monate zum halben Preis Noch bis zum 4. Januar 2027 könnt ihr den Prime Video Channel von Crunchyroll […]"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Sieben neue Plüschanhänger zu »Jujutsu Kaisen« vorgestellt",
       "articleUrl": "https://www.anime2you.de/news/1072511/sieben-jujutsu-kaisen-plueschanhaenger/",

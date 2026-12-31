@@ -1,6 +1,15 @@
 {
-  "geholtAm": "2026-12-30T02:01:07.489Z",
+  "geholtAm": "2026-12-31T02:01:18.770Z",
   "artikel": [
+    {
+      "titel": "Mera × Death: Neuer Trailer vor dem Start bei ADN!",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/30/mera-x-death-neuer-trailer-adn/",
+      "datum": "2026-12-30",
+      "showIds": [
+        1448,
+        1377
+      ]
+    },
     {
       "titel": "ADN Winter-Line-up 2027: Die neuen Anime im Überblick",
       "url": "https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/",
@@ -550,14 +559,6 @@
       "datum": "2026-08-10",
       "showIds": [
         617
-      ]
-    },
-    {
-      "titel": "Streame Sweetness & Lightning bei ADN: Ein Slice-of-Life-Anime über Kochen & Trauer",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/08/03/streame-sweetness-lightning-bei-adn-ein-slice-of-life-anime-ueber-kochen-trauer/",
-      "datum": "2026-08-03",
-      "showIds": [
-        1392
       ]
     }
   ]

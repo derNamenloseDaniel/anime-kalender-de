@@ -20,9 +20,17 @@ const TERMIN_DER_SYNCHRO = new RegExp(String.raw`Termin\s+(?:der|für\s+die)\s+d
 /** „Synchro später“, „Eine deutsche Synchronisation folgt zu einem späteren Zeitpunkt“, „… startet zu einem späterem Zeitpunkt“. */
 const SYNCHRO_OFFEN = new RegExp(String.raw`(?<!\p{L})${SYNCHRO}\s*\(?\s*(?:(?:erscheint|startet|kommt)\s+)?${OFFEN}`, 'iu')
 
+/** „Synchro-Termin: noch offen“ (Anime2You 1037014, Hell Mode): das eigene Feld der Synchro-Listen. */
+const FELD_SYNCHRO_TERMIN = /(?<!\p{L})Synchro-Termin:?\s*(?:noch\s+)?(?:offen|unbekannt)(?!\p{L})/iu
+/** „Eine deutsche Synchronfassung wurde ebenfalls angekündigt, hat allerdings noch keinen Termin“ (1089273, 1089055, 1064175): im selben Satz, so weit er reicht. */
+const NOCH_KEIN_TERMIN = new RegExp(String.raw`(?<!\p{L})(?!Synchronsprech)${SYNCHRO}(?!\p{L})[^.]*(?<!\p{L})noch\s+kein(?:en)?\s+(?:\p{L}+)?termin(?!\p{L})`, 'iu')
+/** „Hinweis: Deutsche Synchronisation angekündigt“ (1059679) als ganze Zeile; „… für Frühjahr 2027 mit deutscher Synchronisation angekündigt“ nennt eine Zeit und zählt nicht. */
+const NUR_ANGEKUENDIGT = new RegExp(String.raw`^\s*(?:Hinweis:\s*)?(?:Eine\s+)?deutsche\s+${SYNCHRO}\s+(?:(?:ist|wurde|ebenfalls|bereits)\s+)*angekündigt\.?\s*$`, 'iu')
+const MUSTER = [SPRACHE_OFFEN, TERMIN_DER_SYNCHRO, SYNCHRO_OFFEN, FELD_SYNCHRO_TERMIN, NOCH_KEIN_TERMIN, NUR_ANGEKUENDIGT]
+
 /** Sagt ein Feld, ein Hinweis oder ein ganzes Zitat, dass der Tag der deutschen Fassung offen ist? Je Zeile, damit kein Satzteil über den Umbruch greift. */
 export const deutschTerminOffen = (text: string): boolean =>
-  text.split('\n').some((z) => SPRACHE_OFFEN.test(z) || TERMIN_DER_SYNCHRO.test(z) || SYNCHRO_OFFEN.test(z))
+  text.split('\n').some((z) => MUSTER.some((m) => m.test(z)))
 
 /** Ein Satz aus `data/proposals/aussagen.json`, soweit er hier gebraucht wird. */
 export interface OffeneLesung {

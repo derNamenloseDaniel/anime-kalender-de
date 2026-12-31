@@ -6,7 +6,7 @@
  * mit Grund in der Zusammenfassung:
  *
  * 1. Das Zitat nennt die Synchro ausdrücklich und bejahend (`nenntSynchro`), Sprache deutsch oder deutsch+omu, Art start/folgen/sprachfassung,
- *    Stream-Plattform, kein Tag in der Zukunft, kein „unsicher“, keine Warnung. Ausnahme: „Anbieter/Plattform steht nur im Artikeltext“ –
+ *    Stream-Plattform, kein Tag in der Zukunft, kein offener Termin der Synchro (`deutschTerminOffen`), kein „unsicher“, keine Warnung. Ausnahme: „Anbieter/Plattform steht nur im Artikeltext“ –
  *    die Plattform belegt dann der vorhandene Weg des Titels (Stufe 3) unabhängig vom Artikel. Die Plattform muss an die Synchro-Aussage
  *    gebunden sein (`plattformGebunden`): genau diese eine im Zitat, sonst genau diese eine im Artikeltitel; mehrdeutig = kein Beleg.
  * 2. Der Titel passt mit genau einem Katalogtitel im Namen überein (gleiche Wortfolge in titleDe, titleEn oder titleRomaji, kein Teilwort).
@@ -16,6 +16,7 @@
  */
 import { ANBIETER_NUR_IM_ARTIKEL, nenntName, PLATTFORM_NAMEN } from './anime2you-abgleich.ts'
 import type { GespeicherterVorschlag } from './anime2you-bestand.ts'
+import { deutschTerminOffen } from './deutsch-termin-offen.ts'
 import { SYNCHRO_WORTLAUT, VERNEINT } from './dub-aus-terminen.ts'
 import { folgenUrteil } from './synchro-beleg-folgen.ts'
 
@@ -137,6 +138,7 @@ export function plattformGebunden(v: Pick<GespeicherterVorschlag, 'plattform' | 
 
 function ersterGrund(v: GespeicherterVorschlag, heute: string): Grund | undefined {
   if (!ARTEN.has(v.art)) return { text: `Art ${v.art}` }
+  if (deutschTerminOffen(v.zitat)) return { text: 'Synchro nur angekündigt, Termin offen' }
   if (v.warnungen.some((w) => !ANBIETER_NUR_IM_ARTIKEL.test(w))) return { text: 'Warnung am Vorschlag' }
   if (v.unsicher) return { text: 'Vorschlag ist als unsicher gekennzeichnet' }
   if (!v.plattform && v.anbieter) return { text: `keine Stream-Plattform im Datenmodell (Anbieter ${v.anbieter} hat keine Kennung)` }

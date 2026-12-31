@@ -117,7 +117,7 @@ pruefe('verweiseIn löst &amp; auf', verweiseIn(a('a?b=1&amp;c=2')).join() === '
 /* Der echte Aufruf: Exit-Code und Schlusszeile. */
 const PR = { CI: 'true', GITHUB_EVENT_NAME: 'pull_request' }
 const DEPLOY = { CI: 'true', GITHUB_EVENT_NAME: 'push' }
-const lauf = (env = PR) => spawnSync('node_modules/.bin/tsx', ['pipeline/check-tote-links.ts', dist], { encoding: 'utf8', timeout: 60_000, windowsHide: true, env: { ...process.env, ...env } })
+const lauf = (env = PR) => spawnSync(process.execPath, ['--import', 'tsx', 'pipeline/check-tote-links.ts', dist], { encoding: 'utf8', timeout: 60_000, windowsHide: true, env: { ...process.env, ...env } })
 heil()
 const ok = lauf()
 pruefe('Lauf über heiles dist: Exit 0', ok.status === 0 && ok.stdout.includes(': 0 tot'), ok.stdout + ok.stderr)

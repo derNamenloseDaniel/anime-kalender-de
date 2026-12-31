@@ -17,6 +17,7 @@ export interface ListenEintrag {
   seasonId: string
   ueberschrift: string | null
   serientitel: string | null
+  /** Folgen dieses Eintrags; eine aufgeteilte Staffel steht je Titel einmal da, zusammen mit allen ihren Folgen. */
   folgen: number
 }
 export type ZugeordneteStaffel = ListenEintrag & {
@@ -77,7 +78,7 @@ function ertragVon(a: NetflixAbzug, urteile: StaffelUrteil[], ertrag: AbzugErtra
       continue
     }
     const { titelId, staffel, zeichen } = u
-    ertrag.liste.zugeordnet.push({ ...kopf(a, u.seasonId), titelId, staffel, zeichen, ohneNummer: u.folgen.filter((f) => !f.unsere.length).length })
+    ertrag.liste.zugeordnet.push({ ...kopf(a, u.seasonId), folgen: u.folgen.length, titelId, staffel, zeichen, ohneNummer: u.folgen.filter((f) => !f.unsere.length).length })
     const stuecke = u.folgen.flatMap((p) => {
       const f = folgen.get(p.id)!
       return mitTon(f) ? (p.unsere.length ? p.unsere : [null]).map((unsere) => ({ unsere, sprachen: f.sprachen })) : []
@@ -117,15 +118,16 @@ export function ersetzeAbzugEintraege<T>(bisher: Record<string, T>, neu: Record<
   return { ...Object.fromEntries(Object.entries(bisher).filter(([k]) => !k.includes(MARKE))), ...neu }
 }
 
-/** Was an Liste und Abzügen nicht zusammenpasst: Jede Staffel steht genau einmal da, jede offene mit Grund. */
+/** Was an Liste und Abzügen nicht zusammenpasst: Jede Staffel steht mit allen Folgen genau einmal da, jede offene mit Grund. */
 export function listenMaengel(abzuege: AbzugDatei, liste: AbzugListe): string[] {
   const maengel: string[] = []
-  const zahl = new Map<string, number>()
-  for (const e of [...liste.zugeordnet, ...liste.offen]) zahl.set(`${e.reihe}/${e.seasonId}`, (zahl.get(`${e.reihe}/${e.seasonId}`) ?? 0) + 1)
+  const zeilen = new Map<string, number[]>()
+  for (const e of [...liste.zugeordnet, ...liste.offen]) zeilen.set(`${e.reihe}/${e.seasonId}`, [...(zeilen.get(`${e.reihe}/${e.seasonId}`) ?? []), e.folgen])
   for (const a of Object.values(abzuege)) {
     for (const s of a.staffeln) {
-      const n = zahl.get(`${a.reihe}/${s.seasonId}`) ?? 0
-      if (n !== 1) maengel.push(`Netflix ${a.reihe}, Staffel ${s.seasonId}: ${n ? `${n}-mal` : 'weder zugeordnet noch offen'} in der Liste`)
+      const hier = zeilen.get(`${a.reihe}/${s.seasonId}`) ?? []
+      const n = hier.length
+      if (!n || hier.reduce((x, y) => x + y, 0) !== s.folgen.length) maengel.push(`Netflix ${a.reihe}, Staffel ${s.seasonId}: ${n ? `${n}-mal` : 'weder zugeordnet noch offen'} in der Liste`)
     }
   }
   for (const e of liste.offen) if (!e.grund) maengel.push(`Netflix ${e.reihe}, Staffel ${e.seasonId}: offen ohne Grund`)

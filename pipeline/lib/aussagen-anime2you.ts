@@ -16,7 +16,7 @@ import { aussagenAusTabellen, senderAusUeberschrift } from './aussagen-tabellen.
 
 const KOPF =
   /^(?:(?:Ab\s+)?(?:(\d{1,2}\.\s*(?:[A-Za-zÄÖÜäöü]+|\d{1,2}\.)(?:\s*\d{4})?)|Ab sofort|(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)):\s*)?»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
-const FELD = /^(Start|Simulcast|Episoden|Sprache|Stream|Hinweis|Laufzeit|Sendezeit|Verfügbar ab|Verfügbar bis):\s*(.+)$/
+const FELD = /^(Start|Simulcast|Episoden|Sprache|Stream|Hinweis|Synchro-Termin|Laufzeit|Sendezeit|Verfügbar ab|Verfügbar bis):\s*(.+)$/
 /** Eine Zeile, die wie ein Feld aussieht („Folgen: 12"), aber keins der gelesenen ist — gezählt statt still übergangen. */
 const FREMDES_FELD = /^[A-ZÄÖÜ][\wäöüß ]{1,24}:\s+\S/
 /** Abschnittsüberschrift, unter der Köpfe ohne Tag den Tag der Meldung meinen. */
@@ -69,6 +69,9 @@ function deutschAus(b: Block): { deutsch: Deutsch; grund: string } {
   if (/Synchronisation angekündigt/i.test(hinweis)) return { deutsch: 'angekuendigt', grund: 'Hinweis: Synchronisation angekündigt' }
   /* Anime2Yous Spiegel des Crunchyroll-Synchro-Artikels: „Sprache: Deutsch" plus „Termin der deutschen Synchronfassung noch offen" — eine Zusage, kein Start. */
   if (deutschTerminOffen(hinweis)) return { deutsch: 'angekuendigt', grund: `Hinweis: ${hinweis}` }
+  /* „Synchro-Termin: noch offen“ neben „Sprache: Deutsch, Japanisch (UT)“ (1037014, Hell Mode): dieselbe Zusage ohne Tag. */
+  const termin = b.felder.find(([f]) => f === 'Synchro-Termin')?.join(': ')
+  if (termin && deutschTerminOffen(termin)) return { deutsch: 'angekuendigt', grund: termin }
   /* „Sprache: Japanisch (UT), Deutsch (Termin offen)“ (1086054): dieselbe Zusage ohne Tag. */
   if (sprache && deutschTerminOffen(sprache)) return { deutsch: 'angekuendigt', grund: `Sprache: ${sprache}` }
   /* Kopfzeile nur „(OmU)“: neu ist die Untertitelfassung, „Sprache: Deutsch, …“ meint den schon vorhandenen Ton (Conan, 1070797 und 1082980). */

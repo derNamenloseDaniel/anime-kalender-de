@@ -101,6 +101,8 @@ pruefe('nenntSynchro: Gegenproben Originalvertonung mit Untertiteln, OmU, untert
   !nenntSynchro('steht in der japanischen Originalvertonung mit deutschen Untertiteln bei Crunchyroll auf Abruf zur Verfügung.') &&
   !nenntSynchro('»Pet« läuft ab sofort in der OmU-Fassung bei Prime Video.') && !nenntSynchro('läuft auf Deutsch untertitelt bei Crunchyroll') &&
   !nenntSynchro('Der deutsche Trailer ist online.') && !nenntSynchro('mit deutschen Untertiteln'))
+const NUR_ANGESAGT = 'Eine deutsche Synchronfassung von »Pet« wurde ebenfalls angekündigt, hat allerdings bei Prime Video noch keinen Termin.'
+pruefe('Synchro angekündigt, Termin offen (Lord of Mysteries, 1089273): kein Beleg, Grund benannt', nenntSynchro(NUR_ANGESAGT) && ids(lauf([mit(PET, { zitat: NUR_ANGESAGT })])) === '' && grund(lauf([mit(PET, { zitat: NUR_ANGESAGT })])) === 'Synchro nur angekündigt, Termin offen', lauf([mit(PET, { zitat: NUR_ANGESAGT })]))
 pruefe('Art disc / ankuendigung / pause: kein Beleg', ['disc', 'ankuendigung', 'pause'].every((art) => ids(lauf([mit(PET, { art: art as never })])) === ''))
 pruefe('Art start / folgen / sprachfassung: Beleg', ['start', 'folgen', 'sprachfassung'].every((art) => ids(lauf([mit(PET, { art: art as never })])) === '101350'))
 for (const p of [null, 'tv', 'kino', 'disc'] as const) pruefe(`Plattform ${p}: kein Stream-Weg, zurückgestellt`, ids(lauf([mit(PET, { plattform: p as never })])) === '' && grund(lauf([mit(PET, { plattform: p as never })])).includes('Stream'))

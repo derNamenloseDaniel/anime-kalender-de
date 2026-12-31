@@ -12,7 +12,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'ics-dtstamp-'))
 process.env.AK_ROOT = join(wurzel, 'wurzel')
 // grundlagen.ts liest beim Laden Dateien aus data/ (nur lesend): Verweis auf den Bestand; die Ausgabe (public/data) landet in der Wegwerf-Wurzel.
 mkdirSync(process.env.AK_ROOT, { recursive: true })
-symlinkSync(join(process.cwd(), 'data'), join(process.env.AK_ROOT, 'data'))
+symlinkSync(join(process.cwd(), 'data'), join(process.env.AK_ROOT, 'data'), 'junction')
 // Kennungen liest schreibeAboFeeds relativ zum Arbeitsordner: eigene Kulisse.
 mkdirSync(join(wurzel, 'data'), { recursive: true })
 writeFileSync(join(wurzel, 'data', 'kennungen.json'), JSON.stringify({ titel: [[1, 101], [2, 102], [3, 103]] }))
@@ -52,6 +52,7 @@ const links = [...rss.matchAll(/<item>.*?<link>https:\/\/anime-kalender\.de\/([^
 pruefe('news.xml: die Links nennen die eigene Kennung; auf die Titelseite nur, wer im Hauptbestand steht (101 → 1 nicht, 103 → 3 ja)', links.join() === '#/news?t=1,t/3/', links)
 pruefe('news.xml: die guid bleibt (sonst zeigen Feedreader alles neu)', rss.includes('>2099-01-01-101</guid>') && rss.includes('>2099-01-01-103</guid>'), rss.match(/<guid[^<]*<\/guid>/g))
 
+process.chdir(tmpdir()) // Windows löscht den eigenen Arbeitsordner nicht
 rmSync(wurzel, { recursive: true, force: true })
 console.log(verletzt ? `\n${verletzt} Zusicherung(en) verletzt.` : 'ICS-DTSTAMP: folgt dem Bauzeitpunkt.')
 process.exit(verletzt ? 1 : 0)

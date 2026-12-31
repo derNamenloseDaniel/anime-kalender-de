@@ -2726,6 +2726,11 @@
       "am": "2026-12-31",
       "vorschlaege": 2
     },
+    "1078960": {
+      "am": "2026-12-31",
+      "vorschlaege": 0,
+      "grund": "Merchandise nur in Japan erhältlich"
+    },
     "1078991": {
       "am": "2026-12-30",
       "vorschlaege": 0,
@@ -4878,6 +4883,34 @@
     "1090418": {
       "am": "2026-12-30",
       "vorschlaege": 7
+    },
+    "1090460": {
+      "am": "2026-12-31",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1090462": {
+      "am": "2026-12-31",
+      "vorschlaege": 0,
+      "grund": "Hintergrundbericht, kein Deutschland-Bezug"
+    },
+    "1090464": {
+      "am": "2026-12-31",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1090467": {
+      "am": "2026-12-31",
+      "vorschlaege": 0,
+      "grund": "Kanal-Abo-Rabatt ohne Einzeltitel"
+    },
+    "1090499": {
+      "am": "2026-12-31",
+      "vorschlaege": 4
+    },
+    "1090511": {
+      "am": "2026-12-31",
+      "vorschlaege": 2
     }
   },
   "vorschlaege": [
@@ -35744,6 +35777,150 @@
       "artikelId": "1078926",
       "artikel": "Zwei neue Plüschfiguren zu »The Apothecary Diaries« angekündigt",
       "quelle": "https://www.anime2you.de/news/1078926/zwei-good-smile-apothecary-diaries-plueschfiguren/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "Trinity Blood",
+      "zitat": "»Trinity Blood« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090511",
+      "artikel": "Zwei Anime-Klassiker ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1090511/aniverse-welcome-to-the-nhk-und-mehr/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "Welcome to the N.H.K.",
+      "zitat": "»Welcome to the N.H.K.« Episoden: 24 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "aniverse",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "aniverse",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „aniverse“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090511",
+      "artikel": "Zwei Anime-Klassiker ab sofort bei aniverse verfügbar",
+      "quelle": "https://www.anime2you.de/news/1090511/aniverse-welcome-to-the-nhk-und-mehr/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "Star Gate",
+      "zitat": "»Star Gate« (Simulcast) Episoden: 2 verfügbar Sprache: Chinesisch (UT) Simulcast: Jeden Mittwoch",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": "Jeden Mittwoch",
+      "folgen": "2 verfügbar",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090499",
+      "artikel": "Crunchyroll ergänzt vier weitere Anime-Neuzugänge",
+      "quelle": "https://www.anime2you.de/news/1090499/crunchyroll-reincarnated-elf-und-mehr/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "The Fledgling Demon Lord’s Starter Shop",
+      "zitat": "»The Fledgling Demon Lord’s Starter Shop« (Simulcast) Episoden: 1 verfügbar Sprache: Japanisch (UT) Simulcast: Jeden Donnerstag",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": "Jeden Donnerstag",
+      "folgen": "1 verfügbar",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090499",
+      "artikel": "Crunchyroll ergänzt vier weitere Anime-Neuzugänge",
+      "quelle": "https://www.anime2you.de/news/1090499/crunchyroll-reincarnated-elf-und-mehr/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+      "zitat": "»The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend« (Simulcast) Episoden: 1 verfügbar Sprache: Japanisch (UT) Simulcast: Jeden Mittwoch",
+      "art": "start",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": "Jeden Mittwoch",
+      "folgen": "1 verfügbar",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090499",
+      "artikel": "Crunchyroll ergänzt vier weitere Anime-Neuzugänge",
+      "quelle": "https://www.anime2you.de/news/1090499/crunchyroll-reincarnated-elf-und-mehr/",
+      "veroeffentlicht": "2026-12-31",
+      "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "Wazamonogatari: Karen Ogre",
+      "zitat": "»Wazamonogatari: Karen Ogre« (Special) Episoden: 2 (komplett) Sprache: Japanisch (UT)",
+      "art": "folgen",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "2 (komplett)",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090499",
+      "artikel": "Crunchyroll ergänzt vier weitere Anime-Neuzugänge",
+      "quelle": "https://www.anime2you.de/news/1090499/crunchyroll-reincarnated-elf-und-mehr/",
       "veroeffentlicht": "2026-12-31",
       "gelesenAm": "2026-12-31"
     }

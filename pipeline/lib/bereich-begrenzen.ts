@@ -10,6 +10,7 @@
  * ab 12 mehr zählte der Beleg die ganze Serie (Spy × Family 25/12, Haikyu!! To the Top 25/13).
  */
 import type { StreamLink, Title } from '../../shared/types.ts'
+import { staffelAusName } from '../../shared/weg-anderer-titel.ts'
 import { bereicheUeberFolgenzahl, type BelegSonder } from './bereich-folgenzahl.ts'
 import { belegeUeberFolgenzahl, hoechsteEchteFolge } from './dub-confirmed.ts'
 import { KAPPUNG_AB_UEBERSCHREITUNG } from './folgenbereiche.ts'
@@ -18,8 +19,8 @@ import { geteilteAdresse } from './teilseiten.ts'
 
 type Bereich = { from: number; to: number; dub: boolean; checked?: number[] }
 type Weg = Pick<StreamLink, 'platform' | 'url'> & { dubRanges?: Bereich[] }
-export type TitelInReihe = Pick<Title, 'id' | 'episodes' | 'franchiseId' | 'jpStart' | 'jpYear'> & { streams?: Weg[] }
-export type BelegBereich = BelegSonder & { dubRanges?: Bereich[] }
+export type TitelInReihe = Pick<Title, 'id' | 'episodes' | 'franchiseId' | 'jpStart' | 'jpYear'> & Partial<Pick<Title, 'titleDe' | 'titleEn' | 'titleRomaji'>> & { streams?: Weg[] }
+export type BelegBereich = BelegSonder & { dubRanges?: Bereich[]; note?: string }
 
 /** Alle Folgen 1 bis `bis` deutsch, ohne Lücke und ohne Nein? Nennt ein Bereich die gemessenen Folgen (`checked`), zählt nur, was gemessen ist. */
 export function lueckenlosDeutsch(bereiche: readonly Bereich[], bis: number): boolean {
@@ -47,6 +48,16 @@ export function mitnutzer(t: TitelInReihe, weg: Weg, alle: Iterable<TitelInReihe
   return [...alle].filter((u) => u.id !== t.id && u.streams?.some((s) => s.platform === weg.platform && geteilteAdresse(s) === seite))
 }
 
+/**
+ * Nennen alle zu langen Handbelege als gemessene Staffel genau die im Namen des Titels („… Netflix: Staffel 4“ am Ende der Notiz)? Dann stammen
+ * die Folgen nicht aus einer anderen Staffel derselben Seite (Miraculous Staffel 4: Netflix zählt 27, wir 26; der Titel fehlte ab 29.12.2026).
+ */
+export function misstEigeneStaffel(t: TitelInReihe, eigene: readonly BelegBereich[]): boolean {
+  const staffel = staffelAusName(t)
+  const lang = eigene.filter((b) => b.dubRanges?.some((r) => r.to > (t.episodes ?? Infinity)))
+  return staffel !== undefined && lang.length > 0 && lang.every((b) => Number(/ Netflix: Staffel (\d+)$/.exec(b.note ?? '')?.[1]) === staffel)
+}
+
 /** Der Grund, warum ein Bereich bis Folge `bis` nicht an der Folgenzahl endet und gemeldet bleibt; `undefined`: begrenzen. */
 function grundGegenBegrenzung(t: TitelInReihe, weg: Weg, bis: number, belege: readonly BelegBereich[], alle: Iterable<TitelInReihe>): string | undefined {
   const folgen = t.episodes ?? bis
@@ -57,6 +68,7 @@ function grundGegenBegrenzung(t: TitelInReihe, weg: Weg, bis: number, belege: re
   /* Eine Teilmeldung („Folge 12 deutsch“) neben der vollen sagt nichts dagegen, ein Nein schon. */
   const gemessen = eigene.map((b) => b.dubRanges ?? []).filter((r) => r.some((x) => !x.dub || x.to > folgen))
   if (![weg.dubRanges ?? [], ...gemessen].every((r) => lueckenlosDeutsch(r, bis))) return 'nicht jede Folge ab 1 deutsch gemessen'
+  if (misstEigeneStaffel(t, eigene)) return undefined
   /* Ein Film oder Special auf derselben Seite ist gerade die Zusatzfolge (Shiboyugi, Netflix-Folge 12); eine Staffel hat eigene Folgen in der Zählung. */
   if (mitnutzer(t, weg, alle).some((u) => u.episodes !== 1)) return 'Seite mit einer anderen Staffel geteilt'
   return istFolgestaffel(t, alle) ? 'Folgestaffel' : undefined
@@ -74,7 +86,7 @@ export function belegBegrenzbar(b: BelegBereich, titel: ReadonlyMap<number, Tite
   if (bis <= t.episodes) return false
   const url = b.url ?? t.streams?.find((s) => s.platform === b.platform)?.url ?? ''
   const weg: Weg = { platform: b.platform as Weg['platform'], url, dubRanges: b.dubRanges }
-  return !mitnutzer(t, weg, titel.values()).length && !grundGegenBegrenzung(t, weg, bis, [b], titel.values())
+  return (misstEigeneStaffel(t, [b]) || !mitnutzer(t, weg, titel.values()).length) && !grundGegenBegrenzung(t, weg, bis, [b], titel.values())
 }
 
 /** Handbelege über der Folgenzahl ihres Titels, die jemand zuordnen muss, je als Zeile (`belegeUeberFolgenzahl` ohne die begrenzbaren). */

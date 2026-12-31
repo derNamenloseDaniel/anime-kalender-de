@@ -81,8 +81,7 @@ function datei(dist: string, pfad: string): boolean {
   if (pfad.startsWith('..')) return false
   const ziel = join(dist, pfad)
   if (!existsSync(ziel)) return false
-  if (!statSync(ziel).isDirectory()) return !/[\\/]$/.test(ziel) // Windows findet `a.css/`, Linux nicht
-  return existsSync(join(ziel, 'index.html'))
+  return statSync(ziel).isDirectory() ? existsSync(join(ziel, 'index.html')) : !/[\\/]$/.test(ziel) // Windows findet `a.css/`, Linux nicht
 }
 
 /** Die Kennungen, zu denen das Panel etwas zeigt (`#/…?t=<ak>`). */

@@ -52,7 +52,7 @@ export function mitnutzer(t: TitelInReihe, weg: Weg, alle: Iterable<TitelInReihe
  * Nennen alle zu langen Handbelege als gemessene Staffel genau die im Namen des Titels („… Netflix: Staffel 4“ am Ende der Notiz)? Dann stammen
  * die Folgen nicht aus einer anderen Staffel derselben Seite (Miraculous Staffel 4: Netflix zählt 27, wir 26; der Titel fehlte ab 29.12.2026).
  */
-export function misstEigeneStaffel(t: TitelInReihe, eigene: readonly BelegBereich[]): boolean {
+function misstEigeneStaffel(t: TitelInReihe, eigene: readonly BelegBereich[]): boolean {
   const staffel = staffelAusName(t)
   const lang = eigene.filter((b) => b.dubRanges?.some((r) => r.to > (t.episodes ?? Infinity)))
   return staffel !== undefined && lang.length > 0 && lang.every((b) => Number(/ Netflix: Staffel (\d+)$/.exec(b.note ?? '')?.[1]) === staffel)

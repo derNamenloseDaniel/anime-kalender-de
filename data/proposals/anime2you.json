@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2026-12-31T13:01:46.084Z",
+  "scrapedAt": "2026-12-31T15:01:46.322Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 6,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
-    "schon in einem Rubrik-Feed gelesen": 4,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 16,
+    "schon in einem Rubrik-Feed gelesen": 6,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
     "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
     "Sprachhinweis älter als 45 Tage": 5
   },
@@ -26,6 +26,32 @@
           "context": "och einmal zusammen. Bis zu vier Monate zum halben Preis Noch bis zum 4. Januar 2027 könnt ihr den Prime Video Channel von Crunchyroll […]"
         }
       ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zwei Anime-Klassiker ab sofort bei aniverse verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1090511/aniverse-welcome-to-the-nhk-und-mehr/",
+      "publishedAt": "2026-12-31",
+      "category": "streaming",
+      "platforms": [
+        "primevideo",
+        "aniverse"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "hinweis": "sprache",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Crunchyroll ergänzt vier weitere Anime-Neuzugänge",
+      "articleUrl": "https://www.anime2you.de/news/1090499/crunchyroll-reincarnated-elf-und-mehr/",
+      "publishedAt": "2026-12-31",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [],
       "dub": "unklar",
       "alreadyCurated": false
     },

@@ -420,13 +420,14 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:29 Zahl 1 → 0",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:32 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 29
+        "zeile": 32,
+        "zeilentext": "if (film.jahr === undefined || t.jpYear === undefined || Math.abs(film.jahr - t.jpYear) > 1) return false"
       }
     ],
     "tests": [
@@ -434,13 +435,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:30 && → ||",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:35 && → ||",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
-        "suche": "film.laufzeit && t.runtimeMin",
-        "ersetze": "film.laufzeit || t.runtimeMin",
-        "zeile": 30
+        "suche": "laufzeit && runtimeMin",
+        "ersetze": "laufzeit || runtimeMin",
+        "zeile": 35
       }
     ],
     "tests": [
@@ -448,13 +449,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:30 <= → <",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:35 <= → <",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
-        "suche": "Math.abs(film.laufzeit - t.runtimeMin) <= LAUFZEIT_SPIEL",
-        "ersetze": "Math.abs(film.laufzeit - t.runtimeMin) < LAUFZEIT_SPIEL",
-        "zeile": 30
+        "suche": "Math.abs(laufzeit - runtimeMin * folgen) <= LAUFZEIT_SPIEL",
+        "ersetze": "Math.abs(laufzeit - runtimeMin * folgen) < LAUFZEIT_SPIEL",
+        "zeile": 35
       }
     ],
     "tests": [
@@ -462,13 +463,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:30 <= → >",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:35 <= → >",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
-        "suche": "Math.abs(film.laufzeit - t.runtimeMin) <= LAUFZEIT_SPIEL",
-        "ersetze": "Math.abs(film.laufzeit - t.runtimeMin) > LAUFZEIT_SPIEL",
-        "zeile": 30
+        "suche": "Math.abs(laufzeit - runtimeMin * folgen) <= LAUFZEIT_SPIEL",
+        "ersetze": "Math.abs(laufzeit - runtimeMin * folgen) > LAUFZEIT_SPIEL",
+        "zeile": 35
       }
     ],
     "tests": [
@@ -476,13 +477,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:30 Parameter am Aufrufort entfernt Math.abs (1. von 1)",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:35 Parameter am Aufrufort entfernt Math.abs (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
-        "suche": "Math.abs(film.laufzeit - t.runtimeMin)",
+        "suche": "Math.abs(laufzeit - runtimeMin * folgen)",
         "ersetze": "Math.abs()",
-        "zeile": 30
+        "zeile": 35
       }
     ],
     "tests": [
@@ -525,6 +526,45 @@
         "suche": "anime.tmdbIds.has(film.tmdbId)",
         "ersetze": "anime.tmdbIds.has()",
         "zeile": 35
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "Zwilling: die Summe der Folgen zählt nicht",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "[1, t.episodes ?? 1].some",
+        "ersetze": "[1].some"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "Zwilling: nur die Summe der Folgen zählt",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "[1, t.episodes ?? 1].some",
+        "ersetze": "[t.episodes ?? 1].some"
+      }
+    ],
+    "tests": [
+      "npx tsx pipeline/check-animationsfilm.ts"
+    ]
+  },
+  {
+    "name": "Zwilling: beide Laufzeiten müssen passen",
+    "aenderungen": [
+      {
+        "datei": "pipeline/lib/animationsfilm-zwilling.ts",
+        "suche": "[1, t.episodes ?? 1].some",
+        "ersetze": "[1, t.episodes ?? 1].every"
       }
     ],
     "tests": [

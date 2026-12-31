@@ -125,6 +125,97 @@ globalThis.akPrimeTitelErgebnis = (lauf, frameKennung, ok, url, frischGemeldet) 
   if (ok && url && frameKennung === lauf.titel) frischGemeldet.add(url)
 }
 
+/*
+  **Mehrere Titel nebeneinander** (Daniel, 30.12.2026: „warum wird das überhaupt nacheinander geprüft statt parallel?“). Bis 4.32.303 lief
+  immer nur ein Titel; war er ein Film oder stand seine Staffelliste noch aus, blieben zwei der drei Frames leer.
+  Die Felder unten gehören einem Titel. Der Lauf trägt sie für den vordersten, `lauf.neben` hält die übrigen; wer an einem Titel arbeitet,
+  holt ihn nach vorn. So lesen alle Helfer weiter `lauf.titel`, `lauf.plan` und `lauf.suche`.
+*/
+const leererTitel = () => ({ titel: null, titelName: null, plan: [], planBekannt: false, staffelNr: {}, laufend: [], suche: null })
+/** @returns {any} */
+const titelStand = (lauf) => Object.fromEntries(Object.entries(leererTitel()).map(([feld, leer]) => [feld, lauf[feld] ?? leer]))
+/** @param {any} lauf @param {any[]} staende der vorderste zuerst */
+const setzeTitel = (lauf, [vorn = leererTitel(), ...neben]) => Object.assign(lauf, vorn, { neben })
+
+/* Führt `tun` für jeden laufenden Titel aus; wer danach keinen `titel` mehr trägt, ist fertig und fällt heraus. */
+globalThis.akPrimeJeTitel = (lauf, tun) => {
+  const staende = [titelStand(lauf), ...(lauf.neben ?? [])].filter((s) => s.titel).map((s) => {
+    Object.assign(lauf, s)
+    tun()
+    return titelStand(lauf)
+  })
+  setzeTitel(lauf, staende.filter((s) => s.titel))
+}
+
+/* Ein weiterer Titel stellt sich hinten an; `beginnen` füllt ihn. */
+globalThis.akPrimeTitelDazu = (lauf, beginnen) => {
+  const bisher = [titelStand(lauf), ...(lauf.neben ?? [])].filter((s) => s.titel)
+  Object.assign(lauf, leererTitel())
+  beginnen()
+  setzeTitel(lauf, [...bisher, titelStand(lauf)])
+}
+
+/* Holt den Titel nach vorn, zu dem die laufende Seite `kennung` gehört. */
+globalThis.akPrimeTitelVor = (lauf, kennung) => {
+  const staende = [titelStand(lauf), ...(lauf.neben ?? [])]
+  const i = staende.findIndex((s) => s.laufend.includes(kennung))
+  if (i > 0) setzeTitel(lauf, [staende[i], ...staende.filter((s, k) => k !== i && s.titel)])
+}
+
+/*
+  Darf diese Seite neben den offenen aufgehen? Dieselbe Seite nie doppelt (zwei Einträge einer Serie, beide meldeten), und nur eine
+  gti-Adresse zugleich: Der Auftrag dazu hat im Tab-Speicher einen einzigen Platz (`gtiSprungMerken`).
+*/
+const istGti = (kennung) => /^amzn1\.dv\.gti\./.test(String(kennung))
+const seiteFrei = (kennung, offen) => !offen.includes(kennung) && !(istGti(kennung) && offen.some(istGti))
+
+/* Nimmt die nächste Seite aus dem Plan, die jetzt aufgehen darf; sonst `null`. */
+globalThis.akPrimeNaechsteSeite = (plan, offen) => {
+  const i = plan.findIndex((k) => seiteFrei(k, offen))
+  return i < 0 ? null : plan.splice(i, 1)[0]
+}
+
+/* Darf dieser Titel jetzt dazukommen? Nicht, solange er selbst, eine gleichnamige Serie oder seine Seite läuft. */
+globalThis.akPrimeTitelFrei = (lauf, schluessel, name, start, offen) =>
+  [titelStand(lauf), ...(lauf.neben ?? [])].filter((s) => s.titel).every((s) => s.titel !== schluessel && (!name || s.titelName !== name)) &&
+  seiteFrei(start, offen)
+
+/*
+  Öffnet Seiten des vordersten Titels, soweit Platz ist: bis die Staffelliste da ist genau eine, Treffer einer Suche einzeln (ein
+  Auftrag im Tab-Speicher). Ohne offene Seite und ohne Plan ist er fertig.
+*/
+globalThis.akPrimeTitelFuellen = (lauf, { hoechstens, offen, oeffnen }) => {
+  const grenze = lauf.planBekannt && !lauf.suche ? hoechstens : 1
+  while (offen().length < hoechstens && lauf.laufend.length < grenze) {
+    const kennung = globalThis.akPrimeNaechsteSeite(lauf.plan, offen())
+    if (!kennung) break
+    oeffnen(kennung)
+  }
+  if (lauf.laufend.length || lauf.plan.length) return
+  if (!lauf.fertig.includes(lauf.titel)) lauf.fertig.push(lauf.titel)
+  lauf.titel = null
+  lauf.suche = null
+}
+
+/*
+  Verteilt die freien Plätze: erst an die laufenden Titel, dann an die nächsten der Liste. Nach einem Neuladen der sichtbaren Seite sind
+  ihre Frames weg; deren Seiten kommen zurück in den Plan. Neben einem Suchtreffer beginnt nichts.
+*/
+globalThis.akPrimePlaetzeFuellen = (lauf, platz, naechster, beginnen) => {
+  const offen = platz.offen()
+  globalThis.akPrimeJeTitel(lauf, () => {
+    lauf.plan.unshift(...lauf.laufend.filter((k) => !offen.includes(k)))
+    lauf.laufend = lauf.laufend.filter((k) => offen.includes(k))
+    globalThis.akPrimeTitelFuellen(lauf, platz)
+  })
+  while (platz.offen().length < platz.hoechstens && !lauf.suche) {
+    const titel = naechster()
+    if (!titel) break
+    globalThis.akPrimeTitelDazu(lauf, () => beginnen(titel))
+    globalThis.akPrimeJeTitel(lauf, () => globalThis.akPrimeTitelFuellen(lauf, platz))
+  }
+}
+
 /* Der unsichtbare Durchgangs-Frame (ohne ihn anzuhängen): Name, Adresse, kein Ton, nicht fokussierbar. */
 globalThis.akPrimeFrameBauen = (name, adresse) => {
   const el = document.createElement('iframe')

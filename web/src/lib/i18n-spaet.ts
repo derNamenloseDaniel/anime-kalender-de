@@ -345,6 +345,7 @@ export const TEXTE_SPAET = {
   'news.loadingPrefs': 'Einstellungen werden geladen …',
   'news.allPlatforms': 'alle',
   'fav.gesehenBis': 'gesehen bis',
+  'fav.alleGesehen': 'alle gesehen',
   'fav.gesehenHinweis': 'Bis zu welcher Folge du geschaut hast — erschienen ist bis Folge {n}. Mit Newsletter-Abo auf allen deinen Geräten gleich.',
   'news.franchiseHint': 'Auch Neues aus gemerkten Reihen',
   'news.franchiseHintNote':

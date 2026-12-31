@@ -32,7 +32,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'namens-zusatz-'))
 process.env.AK_ROOT = wurzel
 const aus = join(wurzel, 'public/data')
 mkdirSync(aus, { recursive: true })
-symlinkSync(join(process.cwd(), 'data'), join(wurzel, 'data'))
+symlinkSync(join(process.cwd(), 'data'), join(wurzel, 'data'), 'junction')
 const { ergaenzeNamensZusatz } = await import('./bau/13-5-namens-zusatz.ts')
 const { offeneTerminSuchen } = await import('./bau/13-3-termin-suchen.ts')
 const { baueNews } = await import('./lib/news.ts')

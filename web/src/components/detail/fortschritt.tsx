@@ -7,6 +7,10 @@ import { Tooltip } from '../ui.tsx'
 import type { Antwort } from './antwort-typ.ts'
 import { verfuegbareFolgen } from './verfuegbare-folgen.ts'
 
+/** „alle gesehen“: gesperrt, sobald die neueste Folge eingetragen ist. */
+const ALLE_KNOPF =
+  'min-h-11 cursor-pointer rounded-full border border-ak-rand px-4 font-semibold transition enabled:hover:bg-ak-flaeche-2 disabled:cursor-default disabled:opacity-45'
+
 /**
  * „Gesehen bis Folge n" im Panel eines Favoriten — seit dem 26.09.2026 hier statt im entfallenen
  * Favoriten-Reiter. Gezählt wird bis zur neuesten erschienenen Folge des Kalenders; ohne Termin dort bis zu dem, was der Antwortkasten
@@ -22,7 +26,7 @@ export function Fortschritt({ data, title, antwort }: { data: Dataset; title: Ti
   if (neueste === 1 && (title.format === 'MOVIE' || title.episodes === 1)) return <GesehenHaken gesehen={(bis ?? 0) >= 1} setzen={(an) => setzen(an ? 1 : undefined)} />
   const neu = neuSeitGesehen(bis, imKalender)
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-ak-rand bg-ak-flaeche px-4 py-3 text-t3 text-ak-text">
+    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-ak-rand bg-ak-flaeche px-4 py-2 text-t3 text-ak-text">
       <Tooltip text={t('fav.gesehenHinweis', { n: neueste })} seite="unten" ohneTabHalt>
         <label className="flex items-center gap-2">
           <span className="font-semibold">{t('fav.gesehenBis')}</span>
@@ -38,6 +42,9 @@ export function Fortschritt({ data, title, antwort }: { data: Dataset; title: Ti
           <span className="text-ak-leise">/ {neueste}</span>
         </label>
       </Tooltip>
+      <button type="button" disabled={(bis ?? 0) >= neueste} onClick={() => setzen(neueste)} className={ALLE_KNOPF}>
+        {t('fav.alleGesehen')}
+      </button>
       {neu > 0 && (
         <span className="rounded-full bg-ak-akzent/15 px-2 py-0.5 text-t4 font-bold text-ak-akzent-text">{t('fav.neuSeit', { n: neu })}</span>
       )}

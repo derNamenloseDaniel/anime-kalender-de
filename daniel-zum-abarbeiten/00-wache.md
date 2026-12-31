@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 30.12.2026 um 16:13 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 31.12.2026 um 16:18 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -20,42 +20,37 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 ## Was aufgefallen ist
 
 - Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- joyn: 1 Synchro-Belege verloren
 - 4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
+- Terminableitung: 1 Serien mehr wegen „Blöcke und Titel verschieden viele" (jetzt 205)
 
 ## Bestand — die letzten 24 Stunden
 
 ```
 ⚠  Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-26 Läufe in den letzten 1 Tagen (3669 insgesamt)
+28 Läufe in den letzten 1 Tagen (3697 insgesamt)
 
-30.12., 05:00  --ersetzen               verweise +9, mitUrteil +9, titelMitSynchro +3
-            ℹ  erklärt, nicht rot: 1 Synchro-Wege: Adresse getauscht – rtlplus Das letzte Einhorn (5000004):  (neu https://plus.rtl.de/video-tv/filme/das-letzte-einhorn-1000024503)
-            ⚠  joyn: 1 Synchro-Belege verloren
-               • Fairy Tail (2009) (6702) · joyn · Synchro-Beleg weg: https://www.joyn.de/serien/fairy-fails (link-check: 200 am 2026-12-14)
-               • Das letzte Einhorn (5000004) · rtlplus · erklärt (tausch):  (neu https://plus.rtl.de/video-tv/filme/das-letzte-einhorn-1000024503)
-30.12., 06:32  --ersetzen               mitUrteil +1, ohneUrteil -1, titelMitSynchro +1
-30.12., 07:23  --ersetzen               nichts
-            ℹ  erklärt, nicht rot: 1 Synchro-Wege: Adresse getauscht – adn Bleach: The Movie - Memories of Nobody (1686): https://animationdigitalnetwork.com/de/video/197-bleach-memories-of-nobody-movie-1 (neu https://animationdigitalnetwork.com/de/video/197)
-30.12., 13:32  --ersetzen               verweise +6, ohneUrteil +6, releases +6, termine +6
+30.12., 19:26  --ersetzen               titel +1, verweise +1, ohneUrteil +1, releases +1, termine +12
+30.12., 23:33  --ersetzen               mitUrteil +1, ohneUrteil -1
+31.12., 05:33  --ersetzen               verweise +1, ohneUrteil +1
+            ℹ  erklärt, nicht rot: 1 Synchro-Wege: Adresse getauscht – adn Bleach: The Movie - The Diamond Dust Rebellion (2889): https://animationdigitalnetwork.com/de/video/198-bleach-the-diamond-dust-rebellion-movie-2 (neu https://animationdigitalnetwork.com/de/video/198)
+31.12., 07:27  --ersetzen               verweise +1, ohneUrteil +1
+            ℹ  erklärt, nicht rot: 2 Synchro-Wege: Adresse getauscht – adn Bleach: The Movie - Fade to Black (4835): https://animationdigitalnetwork.com/de/video/352-bleach-fade-to-black-movie-3 (neu https://animationdigitalnetwork.com/de/video/352); adn Bleach: The Movie - Hell Verse (8247): https://animationdigitalnetwork.com/de/video/361-bleach-hell-verse-movie-4 (neu https://animationdigitalnetwork.com/de/video/361)
 
-Stand jetzt: 2946 Titel, 2697 Urteile, 129 offen
-Über den Zeitraum: Titel 0, Urteile +10, offen +5
-
-⚠  1 Lauf/Läufe mit Auffälligkeiten — siehe oben.
+Stand jetzt: 2947 Titel, 2698 Urteile, 131 offen
+Über den Zeitraum: Titel +1, Urteile +1, offen +2
 ```
 
 ## Briefkasten
 
 ```
-Briefkasten: 2104 Meldungen auf 270 Adressen (primevideo 720, adn 133, disneyplus 32, netflix 1219)
-Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 487 Adressen
+Briefkasten: 2127 Meldungen auf 269 Adressen (primevideo 716, adn 133, disneyplus 32, netflix 1246)
+Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 488 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
-2 Adresse(n) noch nicht gelistet — Nachzügler, jünger als 24 Stunden.
-Übernahme: zuletzt 2026-12-30T06:12:32.372Z (data/meldungen-uebernahme.json)
+Alle Adressen sind gelistet.
+Übernahme: zuletzt 2026-12-31T01:08:37.442Z (data/meldungen-uebernahme.json)
 Ohne Übernahme und ohne Grund seit mehr als 7 Tagen: 0 Adressen
-Prüflisten: 20 erneut vorgelegte Titel, 3 ohne Antworttag
+Prüflisten: 20 erneut vorgelegte Titel, 2 ohne Antworttag
 ⚠  4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
    My Hero Academia (gemeldet 2026-12-25, zählt ab 2026-11-18): https://www.netflix.com/title/80135674 — Wiedervorlage: Das „nein“ vom 2026-08-22 stammt aus der Zeit vor Version 4.32.151, bitte einmal nachmessen
    Cyberpunk: Edgerunners (gemeldet 2026-12-25, zählt ab 2026-11-07): https://www.netflix.com/title/81054853 — Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-08-31 deutschen Ton und tut es seit 2026-11-07 nicht mehr — bitte gegenprüfen
@@ -65,17 +60,17 @@ Das heißt: Die Meldung kam an, schließt den Eintrag aber nicht. Nicht noch ein
 Vorfälle der Erweiterung: 0 Häufungen seit gestern
 ✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
 ✓ refresh-data.yml: letzter Erfolg vor 11 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 58 h (Frist 336 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 82 h (Frist 336 h)
 ✓ daten-auf-abruf.yml: letzter Erfolg vor 6 h (Frist 36 h)
 ✓ anisearch-katalog.yml: letzter Erfolg vor 9 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 419 h (Frist 1008 h)
-✓ bestand-bauen.yml: letzter Erfolg vor 2 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 23 h (Frist 48 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 443 h (Frist 1008 h)
+✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
 ✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 0 h (Frist 8 h)
 ✓ claude-wache-urteil.yml: letzter Erfolg vor 6 h (Frist 36 h)
 ✓ claude-verpasst-recherche.yml: letzter Erfolg vor 4 h (Frist 36 h)
 ✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 89 h (Frist 252 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 113 h (Frist 252 h)
 ✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
@@ -88,14 +83,14 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
 (`data/termine-ausgelassen.json`, Skill `stille-ausfaelle-verhindern`).
 
 ```
- 204  Blöcke und Titel verschieden viele (±0)
+ 205  Blöcke und Titel verschieden viele (+1)
   18  Folgenzahl geht nicht auf (±0)
   11  Katalogdatum ist das japanische Sendedatum (±0)
    3  Folgentage laufen rückwärts (±0)
    2  Datum für „kein Termin“, gemerkter Tag ist der des Originals (±0)
    1  Datum für „kein Termin“, kein früherer Tag gemerkt (±0)
    1  deutscher Termin vor der japanischen Ausstrahlung (±0)
-(Vergleich mit dem Stand vom 2026-12-29)
+(Vergleich mit dem Stand vom 2026-12-30)
 ```
 
 ## Tagebuch
@@ -104,6 +99,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 31.12.2026 16:18 | 2947 / 2698 / 131 | Titel +1, Urteile +1, offen +2 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste: |
 | 30.12.2026 16:13 | 2946 / 2697 / 129 | Titel 0, Urteile +10, offen +5 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; joyn: 1 Synchro-Belege verloren |
 | 29.12.2026 16:48 | 2946 / 2687 / 124 | Titel -1, Urteile +62, offen +2 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; primevideo: 1 Synchro-Belege verloren |
 | 28.12.2026 18:53 | 2947 / 2625 / 121 | Titel +2, Urteile +165, offen +12 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; joyn: 2 Synchro-Belege verloren |
@@ -163,4 +159,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 23.09.2026 14:45 | 2775 / 2130 / 3 | Titel 0, Urteile +38, offen 0 | unauffällig |
 | 22.09.2026 14:37 | 2775 / 2092 / 3 | Titel 0, Urteile +8, offen -4 | unauffällig |
 | 21.09.2026 16:10 | 2775 / 2086 / 7 | Titel 0, Urteile -4, offen +3 | unauffällig |
-| 20.09.2026 14:23 | 2775 / 2090 / 4 | Titel +3, Urteile +25, offen 0 | unauffällig |

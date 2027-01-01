@@ -40,7 +40,10 @@ export function mitProbetitel(titel) {
 /** Beantwortet `data/titles.json` mit dem Probetitel dazu, alles andere wie `antworte`. */
 function mitProbe(antworte, dist) {
   return async (route) => {
-    if (new URL(route.request().url()).pathname !== '/data/titles.json') return antworte(route)
+    const pfad = new URL(route.request().url()).pathname
+    /* Ohne die dünne Datei holt die Seite `titles.json`, und nur dort steht der Probetitel. */
+    if (pfad === '/data/titles-rest.json') return route.fulfill({ status: 404, body: '' })
+    if (pfad !== '/data/titles.json') return antworte(route)
     const titel = JSON.parse(await readFile(path.join(dist, 'data/titles.json'), 'utf8'))
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mitProbetitel(titel)) })
   }

@@ -7,6 +7,7 @@
  * Anlass: PR 7361, der Ladehinweis der Datenbank-Schalter brach am Handy um, die Reihe sprang von 121 auf 46 px (CLS 0,067, im CI-Lighthouse einmal 0,111).
  * Exit 1, wenn das Maximum die Grenze erreicht; je Lauf stehen die verschobenen Elemente dabei.
  */
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
@@ -30,13 +31,15 @@ export const CPU_DROSSEL = 4
 export const VERZOEGERUNG = { kern: 150, voll: 1800, sonst: 400 }
 /** Dateien, nach denen der letzte Umbau des Panels kommt; fehlt eine, war die Messung blind. */
 export const LETZTE_DATEIEN = ['titles.json', 'franchises.json']
+/** Welche große Titeldatei die Seite aus diesem Bau holt: `titles-rest.json`, sobald der Bestandsbau sie geschrieben hat (`web/src/lib/titel-rest-laden.ts`), bis dahin `titles.json`. */
+export const titelDatei = (dist) => (existsSync(path.join(dist, 'data/titles-rest.json')) ? 'titles-rest.json' : 'titles.json')
 /** Ruhezeit nach dem Eintreffen der letzten Datei, bis der Nachlade-Umbau durch ist. */
 export const RUHE_MS = 2000
 
-/** Verzögerung für eine Datei-Adresse: `titles.json` (voll) langsam, `titles-core.json` schnell, sonst mittel. */
+/** Verzögerung für eine Datei-Adresse: die volle Titeldatei (`titles.json`, `titles-rest.json`) langsam, `titles-core.json` schnell, sonst mittel. */
 export function verzoegerungFuer(url) {
   const name = new URL(url).pathname.split('/').pop() ?? ''
-  if (name === 'titles.json') return VERZOEGERUNG.voll
+  if (name === 'titles.json' || name === 'titles-rest.json') return VERZOEGERUNG.voll
   if (name === 'titles-core.json') return VERZOEGERUNG.kern
   return VERZOEGERUNG.sonst
 }
@@ -70,7 +73,7 @@ async function einLauf(browser, dist, route) {
   try {
     await ctx.route(/^https?:\/\//, (r) => (`${new URL(r.request().url()).origin}/` === BASIS ? r.fallback() : r.abort()))
     await ausDistLiefern(ctx, dist)
-    const zaehler = dateiZaehler()
+    const zaehler = dateiZaehler(LETZTE_DATEIEN.map((n) => (n === 'titles.json' ? titelDatei(dist) : n)))
     await ctx.route(/\.json(\?|$)/, async (r) => {
       await new Promise((fertig) => setTimeout(fertig, verzoegerungFuer(r.request().url())))
       zaehler.da(r.request().url())

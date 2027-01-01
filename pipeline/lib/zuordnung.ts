@@ -1,3 +1,4 @@
+import { ohneNetflixSprache } from '../../shared/adresse-kern.ts'
 /**
  * Vom gemeldeten Browser-Zustand zurück zu unserem Datensatz.
  *
@@ -60,7 +61,7 @@ export function schluesselAdresse(url: string): string {
   if (gti) return `${ohne}?gti=${gti.toLowerCase()}`
   /* Amazon schreibt das Leerzeichen mal als %20, mal als + — beides derselbe Begriff. */
   const begriff = /[?&]k=([^&#]+)/.exec(url)?.[1]?.replace(/\+/g, ' ')
-  return begriff && /\/s$/.test(ohne) ? `${ohne}?k=${decodeURIComponent(begriff).toLowerCase()}` : ohne
+  return begriff && /\/s$/.test(ohne) ? `${ohne}?k=${decodeURIComponent(begriff).toLowerCase()}` : ohneNetflixSprache(ohne)
 }
 
 /**

@@ -83,15 +83,11 @@ console.log('\nKachel-Datei der Datenbank: Verdrahtung im Bau')
   const kachel = aufrufe.indexOf('schreibeDatenbankKacheln')
   pruefe('liefereAus() ruft schreibeDatenbankKacheln unbedingt auf', kachel >= 0, aufrufe)
   pruefe('und zwar nach den Schreibern von titles.json (Empfehlung, Mängel, ohne Weg)', kachel > aufrufe.indexOf('schreibeOhneWeg') && aufrufe.indexOf('schreibeOhneWeg') > aufrufe.indexOf('schreibeEmpfehlung'), aufrufe)
+  /* Was der Schritt schreibt (dünn, geprüft, Abbruch bei Widerspruch), fährt `check-titel-rest.ts` an einer Kulisse; hier nur der Wächter gegen titles.json. */
   const schritt = readFileSync(new URL('./bau/13-14-datenbank-kacheln.ts', import.meta.url), 'utf8')
-  const aufrufeSchritt = unbedingteAufrufe(schritt, 'schreibeDatenbankKacheln')
-  const inner = aufrufeSchritt.map((a) => a.name)
-  const pruefAufruf = aufrufeSchritt.find((a) => a.name === 'brichAbBeiWiderspruch')
-  const schreibAufruf = aufrufeSchritt.find((a) => a.name === 'writeJson')
-  pruefe('der Schritt prüft vor dem Schreiben und bricht bei Widerspruch ab', inner.indexOf('brichAbBeiWiderspruch') >= 0 && inner.indexOf('brichAbBeiWiderspruch') < inner.indexOf('writeJson'), inner)
+  const pruefAufruf = unbedingteAufrufe(schritt, 'schreibeDatenbankKacheln').find((a) => a.name === 'brichAbBeiWiderspruch')
   pruefe('der Abbruch hängt an der Prüfung der Kacheln gegen titles.json', pruefAufruf?.args[0] === 'pruefeDatenbankKacheln(kacheln, titles)', pruefAufruf)
-  pruefe('geschrieben werden die Kacheln, nicht titles.json', schreibAufruf?.args[1] === 'kacheln', schreibAufruf)
-  pruefe('der Schritt liest titles.json und schreibt die Kachel-Datei', schritt.includes('${OUT}/titles.json') && schritt.includes('${OUT}/${DB_KACHEL_DATEI}.json'))
+  pruefe('der Schritt liest titles.json', schritt.includes('${OUT}/titles.json'))
 }
 
 if (verletzt) {

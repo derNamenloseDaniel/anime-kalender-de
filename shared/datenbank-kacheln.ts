@@ -7,6 +7,7 @@ import { STREAM_OHNE, WATCHLINK_OHNE, teilVon } from './wochen-kacheln.ts'
  * Die Datenbank wartete mit dem ersten Bild auf `titles.json` (rund 890 KB gzip). Die Kachel-Datei trägt dieselben Titel in derselben Reihenfolge
  * (auch die ohne Synchro), aber ohne Trailer, Banner, Fremdkennungen, Laufzeit, Quellenvermerke und die Adressen der Wege. Liste, Gruppen, Rang,
  * Filter und Suche rechnen damit dasselbe wie mit der vollen Datei; die volle Datei lädt danach im Hintergrund (Detail-Panel, Empfehlung).
+ * In der Datei stehen die Titel des Kerns dünn (`titel-rest.ts`); alles hier rechnet mit den ganzen Zeilen davor.
  * Die Liste unten ist eine **Abzugsliste**: Ein neues Feld im Datensatz kommt von selbst mit, ein Zuviel zeigt die Größe im Bau-Protokoll.
  * Kostenlose Wege bleiben unverändert (der Filter „kostenlos“ liest ihre Adresse und das Toggo-Fenster).
  */

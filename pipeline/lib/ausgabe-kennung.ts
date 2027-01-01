@@ -51,6 +51,17 @@ function titel(t: Record<string, unknown>, ak: AkVon): Record<string, unknown> {
   return neu
 }
 
+/** Dünne Titellisten (`shared/titel-rest.ts`): Eine Zeile ohne `slug` bekommt `al` aus ihrem Kern, hier angehängt wäre es doppelt. Eine Liste ohne Hülle (Kachel-Datei aus einem älteren Bau) ist voll. */
+function duenneListe(daten: unknown, ak: AkVon): unknown {
+  if (Array.isArray(daten)) return daten.map((t: Record<string, unknown>) => titel(t, ak))
+  const zeile = (t: Record<string, unknown>) => {
+    const neu = titel(t, ak)
+    if (!('slug' in t)) delete neu.al
+    return neu
+  }
+  return { ...(daten as object), titel: liste((daten as { titel: unknown }).titel, zeile) }
+}
+
 /** Ein Reihenglied: eigene Kennung, `al` für den Quellenverweis, und `remakeVon` (Kennung des Originals) auf `ak`. */
 function reihenGlied(m: Record<string, unknown>, ak: AkVon): Record<string, unknown> {
   const neu: Record<string, unknown> = { ...m, id: num(m.id, ak), al: m.id }
@@ -68,13 +79,13 @@ function schluessel(o: unknown, ak: AkVon, wert: (v: unknown) => unknown = (v) =
 
 /** Übersetzt eine Datei von `public/data/` (Name relativ, z. B. `titles.json`); unbekannte Dateien bleiben unverändert. */
 export function uebersetzeDatei(name: string, daten: unknown, ak: AkVon): unknown {
+  if (name === 'titles-rest.json' || name === 'datenbank-kacheln.json') return duenneListe(daten, ak)
   switch (name) {
     case 'titles.json':
     case 'titles-core.json':
     case 'ohne-synchro.json':
     case 'ohne-synchro-namen.json':
     case 'animationsfilme.json':
-    case 'datenbank-kacheln.json':
       return liste(daten, (t) => titel(t, ak))
     case 'releases.json':
     case 'events.json':

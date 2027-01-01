@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { DiscAusgabe, FranchiseMember } from '@shared/types.ts'
 import { holeVerzeichnis } from './folgen-bereich.tsx'
-import { ladeTitelBestand, loadDiscAusgaben, loadFranchises, type Dataset } from '../../lib/data.ts'
+import { ladeTitelBestand, loadFranchises, type Dataset } from '../../lib/data.ts'
+import { loadDiscAusgaben } from '../../lib/data-panel.ts'
 
 /** Die Disc-Ausgaben des Titels; beim Titelwechsel zuerst leer, eine verspätete Antwort des alten Titels zählt nicht. */
 export function useDiscAusgaben(titleId: number): DiscAusgabe[] {

@@ -129,8 +129,6 @@ const META = { generatedAt: '2026-12-25T03:00:00Z', genres: ['Action'], keywords
 const DB_KOPF = { stand: HEUTE, titles: KERN, releases: RELEASES, events: EVENTS, gesamt: { ergebnisse: 2, mitSynchro: 2, zahlen: {} } }
 const INHALT: Record<string, unknown> = { 'meta.json': META, 'titles-core.json': KERN, 'releases.json': RELEASES, 'events.json': EVENTS, 'titles.json': TITEL, 'woche-start.json': { von: '2026-12-21', bis: '2026-12-27', titles: [KERN[0]], releases: RELEASES, events: EVENTS }, 'datenbank-kopf.json': DB_KOPF, 'franchises.json': {}, 'cartoons.json': [] }
 const VOLLE = ['titles-core.json', 'releases.json', 'events.json']
-/** Die vollen Dateien, die je Datensatz neu geholt werden: den Kern holt ein Seitenaufruf nur einmal (`data.ts`, `ladeKern`), hier teilen sich alle Fälle einen Aufruf. */
-const NACHGEHOLT = VOLLE.slice(1)
 const daten = titelStartBauer({ kern: KERN, titles: TITEL, cartoons: [], reihen: {}, releases: RELEASES, events: EVENTS })(900003)!
 /** Die geholte Seite, soweit die App sie liest. */
 const dokument = {
@@ -279,7 +277,7 @@ console.log('\nStartdaten: Panel über der Datenbank, dann die Datenbank')
   pruefe('Handy: das Panel steht ohne eine der vollen Dateien, dahinter nur das Gerüst', zu.start.panel?.titleById.has(900003) === true && zu.start.ohneTermine && zu.start.voll === undefined && !VOLLE.some((d) => zu.vorab.includes(d)), [zu.vorab, zu.start.ohneTermine])
   pruefe('die erste Seite der Datenbank liegt schon bereit, gezeichnet ist sie nicht', hat(zu.vorab, 'datenbank-kopf.json') && paketDa && zu.start.dbStart === undefined, [zu.vorab, paketDa])
   pruefe('hinter dem Panel lädt sonst nichts der Datenbank', !zu.vorab.some((d) => ['titles.json', 'cartoons.json', 'datenbank-kacheln.json', 'ohne-synchro.json'].includes(d)), zu.vorab)
-  pruefe('nach dem Schließen steht die Liste aus der Kopfdatei, die vollen Dateien folgen', zu.ende.dbStart !== undefined && zu.ende.liste.startTitel?.length === 2 && zu.ende.liste.teil?.ergebnisse === 2 && !zu.ende.ohneTermine && hat(zu.danach, ...NACHGEHOLT), [zu.danach, zu.ende.liste.teil])
+  pruefe('nach dem Schließen steht die Liste aus der Kopfdatei, die vollen Dateien folgen', zu.ende.dbStart !== undefined && zu.ende.liste.startTitel?.length === 2 && zu.ende.liste.teil?.ergebnisse === 2 && !zu.ende.ohneTermine && hat(zu.danach, ...VOLLE), [zu.danach, zu.ende.liste.teil])
   const tippen = await lauf(offen, undefined, true)
   pruefe('die erste Bedienung zeichnet die Datenbank hinter dem offenen Panel; das Panel behält seine Daten', tippen.ende.dbStart !== undefined && !tippen.ende.ohneTermine && tippen.ende.panel === tippen.start.panel, tippen.danach)
   breite = 80
@@ -289,11 +287,11 @@ console.log('\nStartdaten: Panel über der Datenbank, dann die Datenbank')
   const woche = await lauf(adresse('woche', 900003), adresse('woche'))
   pruefe('Woche: dahinter keine Datenbank', !woche.vorab.includes('datenbank-kopf.json') && woche.ende.voll !== undefined, woche.vorab)
   const wechsel = await lauf(offen, adresse('woche', 900003))
-  pruefe('Wechsel in die Woche mit offenem Panel verlangt die vollen Dateien', wechsel.ende.voll !== undefined && hat(wechsel.danach, ...NACHGEHOLT), wechsel.danach)
+  pruefe('Wechsel in die Woche mit offenem Panel verlangt die vollen Dateien', wechsel.ende.voll !== undefined && hat(wechsel.danach, ...VOLLE), wechsel.danach)
   const anderer = await lauf(offen, adresse('datenbank', 900010))
   pruefe('ein anderer Titel auch', anderer.ende.voll !== undefined && anderer.ende.panel === anderer.ende.voll)
   const ohne = await lauf(offen, undefined, false, Promise.reject(new Error('404')))
-  pruefe('gibt es keine Seite, startet alles aus den vollen Dateien', ohne.start.voll !== undefined && ohne.start.panel === ohne.start.voll && hat(ohne.vorab, ...NACHGEHOLT), ohne.vorab)
+  pruefe('gibt es keine Seite, startet alles aus den vollen Dateien', ohne.start.voll !== undefined && ohne.start.panel === ohne.start.voll && hat(ohne.vorab, ...VOLLE), ohne.vorab)
   const fremd = await lauf(adresse('datenbank', 900001), undefined)
   pruefe('trägt sie einen anderen Titel (Umleitung nicht angekommen), ebenso', fremd.start.voll !== undefined && fremd.start.panel === fremd.start.voll)
 }

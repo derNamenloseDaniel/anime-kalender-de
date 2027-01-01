@@ -6,7 +6,8 @@
 */
 import assert from 'node:assert/strict'
 import { SYNOPSEN_DATEIEN, gruppeVon, synopsenDatei } from '../shared/synopsis-gruppe.ts'
-import { loadDiscAusgaben, loadSynopsis } from '../web/src/lib/data.ts'
+import { loadSynopsis } from '../web/src/lib/data.ts'
+import { loadDiscAusgaben } from '../web/src/lib/data-panel.ts'
 
 const abgerufen: string[] = []
 let gesperrt = false

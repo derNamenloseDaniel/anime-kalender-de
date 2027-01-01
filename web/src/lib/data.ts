@@ -5,9 +5,8 @@ import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { NewsErst } from '@shared/news-teil.ts'
-import type { DiscAusgabe } from '@shared/types.ts'
 import { istFilmKennung } from '@shared/film-kennung.ts'
-import { gruppeVon, synopsenDatei } from '@shared/synopsis-gruppe.ts'
+import { synopsenDatei } from '@shared/synopsis-gruppe.ts'
 import { NAECHSTE_WOCHE, WOCHE_REST, WOCHE_START, type WochenErst, type WochenTeil } from '@shared/wochen-teil.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, kopfSeite, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
@@ -548,18 +547,4 @@ export function loadSynonyme(): Promise<void> {
 
 export function synonymeFuer(id: number): string[] {
   return SYNONYME.get(id) ?? []
-}
-
-const discGruppen = new Map<number, Promise<Record<number, DiscAusgabe[]>>>()
-
-/** Die deutschen Disc-Ausgaben eines Titels — dieselben Gruppen wie die Handlung. */
-export async function loadDiscAusgaben(titleId: number): Promise<DiscAusgabe[]> {
-  const gruppe = gruppeVon(titleId)
-  if (gruppe === undefined) return []
-  let geladen = discGruppen.get(gruppe)
-  if (!geladen) {
-    geladen = loadJson<Record<number, DiscAusgabe[]>>(`disc/${gruppe}.json`).catch(() => ({}))
-    discGruppen.set(gruppe, geladen)
-  }
-  return (await geladen)[titleId] ?? []
 }

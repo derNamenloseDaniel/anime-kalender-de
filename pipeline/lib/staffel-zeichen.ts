@@ -70,7 +70,8 @@ function gegenBelege(ids: number[], { gruppe, belege, plattform, liste }: Zeiche
 function titelDerSeite({ gruppe, kennung, plattform, liste, belege, ausWegen, handwege }: ZeichenLage): number[] | 'offen' | null {
   if (!/^[A-Z0-9]{10,26}$/.test(kennung)) return null
   const kern = adressKern(amazonTitelAdresse(kennung))
-  const anSeite = (c: { platform?: string; url?: string }): boolean => c.platform === plattform && Boolean(c.url) && adressKern(c.url) === kern
+  /* Erst der billige Vergleich: Rund 4800 Belege je Meldung sind zu viele für `adressKern`. */
+  const anSeite = (c: { platform?: string; url?: string }): boolean => c.platform === plattform && Boolean(c.url?.includes(kennung)) && adressKern(c.url) === kern
   const vonHand = [...new Set(handwege.filter(anSeite).flatMap((h) => h.anilistId ?? []))]
   if (vonHand.length) return vonHand
   const ids = [...new Set([...ausWegen, ...belege.filter(anSeite).map((c) => c.anilistId)])]

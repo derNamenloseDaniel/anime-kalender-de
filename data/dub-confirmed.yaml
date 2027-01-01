@@ -54577,6 +54577,24 @@
   nurArtikel: true
   checkedAt: '2026-12-31'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1089809/streaming-guide-53-2026/ (2026-12-27): „31. Dezember: »Dragon Ball Super: Super Hero« Laufzeit: 99 Minuten Sprache: Deutsch Stream: Joyn (nach der TV-Ausstrahlung auf ProSieben MAXX)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+# --- Anime2You-Automatik, 2027-01-01: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 20802
+  title: "Digimon Adventure tri. - Chapter 1: Reunion"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2027-01-01'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 1 – Reunion« Laufzeit: 96 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+
+- anilistId: 21596
+  title: "Digimon Adventure tri. - Chapter 3: Confession"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2027-01-01'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 3 – Confession« Laufzeit: 106 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
 # --- Aus dem Browser gemeldet, abgeholt am 2027-01-01 ---
 
 - anilistId: -18123

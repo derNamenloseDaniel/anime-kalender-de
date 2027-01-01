@@ -1597,7 +1597,7 @@
    2702000200019,
    2702000200020
   ],
-  "Seite https://www.netflix.com/title/80026226 als Verweis an den Titel von Staffel 7 eintragen": [
+  "Meldung des Blocks prüfen; Staffelaufteilung der Seite prüfen": [
    3152000700001,
    3152000700002,
    3152000700003,
@@ -1623,9 +1623,7 @@
    3152000700023,
    3152000700024,
    3152000700025,
-   3152000700026
-  ],
-  "Seite https://www.netflix.com/title/80026226 als Verweis an den Titel von Staffel 8 eintragen": [
+   3152000700026,
    3152000800001,
    3152000800002,
    3152000800003,
@@ -1651,17 +1649,7 @@
    3152000800023,
    3152000800024,
    3152000800025,
-   3152000800026
-  ],
-  "Meldung des Blocks prüfen; Folgenzählung klären": [
-   3352000300001,
-   3352000300002,
-   3352000300003,
-   3352000300004,
-   3352000300005,
-   3352000300006
-  ],
-  "Meldung des Blocks prüfen; Staffelaufteilung der Seite prüfen": [
+   3152000800026,
    4022000000066,
    4022000000072,
    4022000000075,
@@ -1756,6 +1744,14 @@
    8212000100006,
    8212000100007,
    8212000100008
+  ],
+  "Meldung des Blocks prüfen; Folgenzählung klären": [
+   3352000300001,
+   3352000300002,
+   3352000300003,
+   3352000300004,
+   3352000300005,
+   3352000300006
   ],
   "Seite https://www.netflix.com/title/81186971 als Verweis an den Titel von Staffel 3 eintragen": [
    6212000300001,

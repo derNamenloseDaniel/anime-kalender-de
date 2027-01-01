@@ -95,7 +95,10 @@ export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste,
   if (urteil) {
     const url = wegAusMeldung(urteil.eigeneSeite ? p : { ...p, seiten_kennung: null })
     const stand = vorhandenerBeleg(belege, { id: urteil.id, plattform: p.plattform, url, bereiche: urteil.bereiche, folgetitel: Boolean(urteil.eigeneSeite) })
-    if (stand === 'schon') return { art: 'schon' }
+    if (stand === 'schon') {
+      log(`Staffel ${staffelNr} von ${p.url}: steht schon am Titel ${urteil.id}`)
+      return { art: 'schon' }
+    }
     if (stand === 'offen') return { art: 'offen', grund: `Staffel ${staffelNr}: Die Staffelliste des Anbieters widerspräche dem Beleg am Titel ${urteil.id}`, zuTun: `Beleg am Titel ${urteil.id} prüfen` }
     log(`Staffel ${staffelNr} von ${p.url}: laut Staffelliste des Anbieters in Titel ${urteil.id}`)
     return { art: 'reihe', ids: [urteil.id], urteil }

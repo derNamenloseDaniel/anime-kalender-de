@@ -2,7 +2,9 @@
 
 Daniel, 30.12.2026: Melden ist unabhängig vom Zuordnen, der Zuordner arbeitet automatisch. Was er nicht kann, kommt in einen Prüfbereich; dort verbessert eine KI zuerst die Automatik und trägt nur von Hand ein, was keine Regel sicher kann.
 
-**Der Bereich:** `node tools/zuordner-ursachen.mjs` fasst `data/meldungen-liegen.json` nach Ursache zusammen, die größte zuerst. Stand 01.01.2027: 2100 Meldungen, 254 Sätze, 17 Ursachen. Ein Auftrag ist eine Ursache, nie ein einzelner Titel.
+**Der Bereich:** `node tools/zuordner-ursachen.mjs` fasst `data/meldungen-liegen.json` nach Ursache zusammen, die nützlichste zuerst. Stand 01.01.2027: 2100 Meldungen, 254 Sätze, 17 Ursachen. Ein Auftrag ist eine Ursache, nie ein einzelner Titel.
+
+**Spalte Nutzen:** Meldungen, deren Titel beim selben Anbieter keinen Weg oder „Sprache offen“ hat; danach wird sortiert. „Titel nicht bestimmbar“ steht getrennt (kein Vorschlag, oder die möglichen Titel widersprechen sich). Anbieter und Titel nennt der Lauf je Meldung in `bezug`; ein Stand ohne `bezug` geht über die Arbeitsliste 11, Grund für Grund. Grenze: Bei „Titel von Staffel N“ ist der genannte Titel der des Auftrags, nicht zwingend der der Staffel.
 
 **Ablauf je Ursache:**
 1. Die oberste Ursache nehmen, an der kein offener PR arbeitet. „Ohne Grund“ heißt: zuerst den Zuordner den Grund nennen lassen, sonst lässt sich nichts verbessern.

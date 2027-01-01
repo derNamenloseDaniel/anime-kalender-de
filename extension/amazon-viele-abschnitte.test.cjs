@@ -79,7 +79,7 @@ async function laufe(leser, ende) {
   }
 }
 
-function starte(abschnitt4) {
+function starte(abschnitt4, sonst = () => null) {
   const uhr = neueUhr()
   const nachrichten = []
   let versuche4 = 0
@@ -91,7 +91,7 @@ function starte(abschnitt4) {
       const widgets = JSON.parse(new URL(String(adresse), 'https://www.amazon.de').searchParams.get('widgets'))
       const token = decodeURIComponent(widgets[0].widgetToken.replaceAll('+', ' '))
       const index = TOKENS.indexOf(token)
-      let antwort = index < 0 ? { status: 200, text: '{"widgets":{}}' } : { status: 200, text: antwortMit(bereich(...BEREICHE[index])) }
+      let antwort = index < 0 ? { status: 200, text: '{"widgets":{}}' } : (sonst(index) ?? { status: 200, text: antwortMit(bereich(...BEREICHE[index])) })
       if (index === 3) antwort = abschnitt4(++versuche4)
       return { ok: antwort.status === 200, status: antwort.status, text: async () => antwort.text }
     },
@@ -130,11 +130,24 @@ const teilKollision = starte(() => ({
   status: 200,
   text: antwortMit([...bereich(1, 12, (n) => `B0ANDERE${String(n).padStart(3, '0')}`), ...bereich(73, 84)]),
 }))
+/* Eine Staffel in zwei Ausgaben (My Little Pony, „Is This a Zombie?"): der vierte Abschnitt trägt 1–24 ein zweites Mal. */
+const DATUM = (n, versatz) => `${(n % 24) + 1 + versatz}. ${n % 2 ? 'Jan.' : 'März'} 2011`
+const ausgabe = (kennung, versatz, ton) => (n) => ({ titleID: kennung + String(n).padStart(3, '0'), detail: { episodeNumber: n, title: `${kennung} ${n}`, releaseDate: DATUM(n, versatz), audioTracks: ton } })
+const reihe = (von, bis, macheFolge) => Array.from({ length: bis - von + 1 }, (_, i) => macheFolge(von + i))
+const zweiAusgaben = (erste, zweite) =>
+  starte(
+    () => ({ status: 200, text: antwortMit(reihe(1, 24, zweite)) }),
+    (index) => (index === 0 ? { status: 200, text: antwortMit(reihe(1, 24, erste)) } : null),
+  )
+const [DEUTSCH, FREMD] = [['Deutsch', '日本語'], ['English', 'Français']]
+const deutschZuletzt = zweiAusgaben(ausgabe('B0FREMD', 0, FREMD), ausgabe('B0DEUTSCH', 2, DEUTSCH))
+const deutschZuerst = zweiAusgaben(ausgabe('B0DEUTSCH', 0, DEUTSCH), ausgabe('B0FREMD', 2, FREMD))
+const neuGezaehlt = zweiAusgaben(ausgabe('B0TEIL1', 0, DEUTSCH), ausgabe('B0TEIL2', 4, DEUTSCH))
 const ohneNummer = starte(() => ({ status: 200, text: antwortMit(bereich(73, 96).map((f) => ({ titleID: f.titleID, detail: { title: f.detail.title } }))) }))
 
 async function haupt() {
   /* 60 s virtuell: reicht für alle Pausen und Neuversuche, kostet keine echte Zeit. */
-  for (const l of [gut, einmalFehler, leer, immerFehler, kollision, teilKollision, ohneNummer]) await laufe(l, 60_000)
+  for (const l of [gut, einmalFehler, leer, immerFehler, kollision, teilKollision, ohneNummer, deutschZuletzt, deutschZuerst, neuGezaehlt]) await laufe(l, 60_000)
   const g = gut.letzter()
   pruefe('alle fünf Abschnitte: 99 Folgen gelesen', g.funde?.length === 99, g.funde?.length)
   pruefe('alle Abschnitte geholt: offen 0', g.abschnitte?.offen === 0, g.abschnitte)
@@ -170,6 +183,16 @@ async function haupt() {
   pruefe('Teilkollision (12 von 24): die zwölf neuen Folgen 73–84 kommen an, 87 gelesen', t.funde?.length === 87 && t.funde.some((f) => f.nummer === 84), t.funde?.length)
   pruefe('Teilkollision: der Abschnitt bleibt offen, der Log nennt 12 gelesen und 12 Kollisionen', t.abschnitte?.offen === 1 && t.abschnitte.log[3].gelesen === 12 && t.abschnitte.log[3].kollisionen === 12, t.abschnitte)
   pruefe('Teilkollision: einmal abgerufen (eine feste Kollision ändert sich beim Neuversuch nicht)', teilKollision.versuche4() === 1, teilKollision.versuche4())
+
+  for (const [name, leser] of [['deutsche zuletzt', deutschZuletzt], ['deutsche zuerst', deutschZuerst]]) {
+    const z = leser.letzter()
+    const erste24 = (z.funde ?? []).filter((f) => f.nummer <= 24)
+    pruefe(`zwei Ausgaben, ${name}: je Folge zählt die deutsche`, erste24.length === 24 && erste24.every((f) => f.kennung.startsWith('B0DEUTSCH')), erste24.map((f) => f.kennung).slice(0, 3))
+    pruefe(`zwei Ausgaben, ${name}: vollständig, 75 Folgen statt 99 Zeilen`, z.abschnitte?.offen === 0 && z.gesamt === 75 && z.funde?.length === 75, [z.abschnitte?.offen, z.gesamt, z.funde?.length])
+    pruefe(`zwei Ausgaben, ${name}: die Rohliste behält alle 99 Zeilen`, z.rohFolgen?.length === 99, z.rohFolgen?.length)
+  }
+  const n = neuGezaehlt.letzter()
+  pruefe('gleiche Nummern, vier Tage Abstand: bleibt eine Kollision, Abschnitt offen', n.abschnitte?.offen === 1 && n.gesamt === 99 && n.funde?.find((f) => f.nummer === 1)?.kennung === 'B0TEIL1001', [n.abschnitte?.offen, n.gesamt])
 
   console.log()
   if (fehler.length) {

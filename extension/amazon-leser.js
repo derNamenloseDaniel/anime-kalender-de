@@ -331,6 +331,8 @@
       folgen: new Map(),
       /* Alle Folgen, wie Amazon sie führt — auch ohne Nummer oder mit einer Nummer, die schon eine andere Folge trägt. Schlüssel: Kennung, sonst gti. */
       rohAlle: new Map(),
+      /* Kennungen zweiter Ausgaben: Zeilen, die keine eigene Folge sind. */
+      zweitAusgaben: new Set(),
       gesamt: null,
       titleID: null,
       tokens: new Set(),
@@ -358,6 +360,31 @@
     return s === null || s === z.staffel
   }
 
+  /** „16. Jan. 2011" als Tageszahl, `null` bei jeder anderen Form. */
+  function tagZahl(text) {
+    const MONATE = ['jan', 'feb', 'mär', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dez']
+    const t = /^(\d{1,2})\. (\p{L}{3})\p{L}*\.? (\d{4})$/u.exec(text ?? '')
+    const monat = t ? MONATE.indexOf(t[2].toLowerCase()) : -1
+    return monat < 0 ? null : Date.UTC(Number(t[3]), monat, Number(t[1])) / 86_400_000
+  }
+
+  /**
+   * **Zwei Zeilen, eine Folge.** Amazon führt manche Staffel in zwei Ausgaben auf einer Seite, eine mit deutschem
+   * und eine mit fremdem Ton (My Little Pony: 52 Zeilen für 26 Folgen, 01.01.2027). Erkennbar an gleicher Nummer und
+   * fast gleichem Erscheinungstag („Is This a Zombie?": ein bis zwei Tage Abstand). Zählt eine Staffel dagegen neu
+   * (Haikyu!!, zwei Teile je ab 1), liegen die Tage weit auseinander: Das bleibt eine Nummernkollision.
+   */
+  function istZweiteAusgabe(alt, neu) {
+    if (!alt?.kennung || !neu?.kennung || alt.kennung === neu.kennung || alt.nummer !== neu.nummer) return false
+    const [a, b] = [tagZahl(alt.erschienen), tagZahl(neu.erschienen)]
+    return a !== null && b !== null && Math.abs(a - b) <= 3
+  }
+
+  /** Von zwei Ausgaben gilt die abrufbare, unter abrufbaren die deutsche. */
+  function ausgabeRang(f) {
+    return (f.verfuegbar === false ? 0 : 2) + (f.sprachen?.some((s) => /deutsch|german/i.test(s)) ? 1 : 0)
+  }
+
   /**
    * Folgen in den Zustand übernehmen — je Nummer eine.
    *
@@ -368,6 +395,13 @@
     for (const f of folgen) {
       if (!f || !Number.isFinite(f.nummer)) continue
       const alt = z.folgen.get(f.nummer)
+      if (istZweiteAusgabe(alt, f)) {
+        const besser = ausgabeRang(f) > ausgabeRang(alt)
+        z.zweitAusgaben.delete(f.kennung)
+        z.zweitAusgaben.add(besser ? alt.kennung : f.kennung)
+        if (besser) z.folgen.set(f.nummer, f)
+        continue
+      }
       if (alt?.sprachen?.length && !f.sprachen?.length) continue
       z.folgen.set(f.nummer, f)
     }
@@ -424,7 +458,8 @@
         funde,
         /* Die Rohliste: jede Folge, die Amazon führt (`funde` kennt nur die mit eindeutiger Nummer). */
         rohFolgen: [...z.rohAlle.values()],
-        gesamt: z.gesamt ?? (funde.length || null),
+        /* Amazons Zahl zählt jede Ausgabe mit; die zweite ist keine weitere Folge. */
+        gesamt: z.gesamt ? Math.max(folgen.length, z.gesamt - z.zweitAusgaben.size) : (z.gesamt ?? (funde.length || null)),
         ...(seite ? { seite } : {}),
         startAdresse,
         fuerAdresse: abrufAdresse,
@@ -462,7 +497,7 @@
     const mitNummer = folgen.filter((f) => Number.isFinite(f.nummer))
     const kollisionen = mitNummer.filter((f) => {
       const alt = z.folgen.get(f.nummer)
-      return alt && alt.kennung && f.kennung && alt.kennung !== f.kennung
+      return alt && alt.kennung && f.kennung && alt.kennung !== f.kennung && !istZweiteAusgabe(alt, f)
     })
     const gueltig = mitNummer.filter((f) => !kollisionen.includes(f))
     uebernehmen(z, gueltig)

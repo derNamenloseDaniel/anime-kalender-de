@@ -54,6 +54,13 @@ gleich('Naruto: Teilladung zählt mit der Gesamtzahl', staffelGroessen(naruto), 
 gleich('Naruto: Staffel 2, die Teilladung behauptet nichts', bereiche(urteil(naruto, kette(220, 500), 2)), '1-106,136-220')
 gleich('Naruto: die teilgeladene Staffel selbst bleibt offen', urteil(naruto, kette(220, 500), 5), null)
 
+/* Folgenweise aus einer Teilladung: nur eigene Staffelgrenzen sagen, welche Folgen die Stellen sind. */
+const teilweise = [zeile(1, 12), ...[1, 2].map((n) => zeile(2, 1, { folge_nr: n, notiz: 'Amazon-Seite B0SEITE002: nur 2 von 12 Folgen geladen' })), zeile(2, 12, { seite: 'B0SEITE002' })]
+gleich('Teilladung je Folge ohne eigene Grenzen', urteil(teilweise.slice(0, 3).concat(zeile(1, 10, { seite: 'B0SEITE001' })), kette(12), 2), null)
+const zwoelf = [zeile(1, 12), ...Array.from({ length: 12 }, (_, i) => zeile(2, 1, { folge_nr: i + 1, notiz: 'Amazon-Seite B0SEITE002: nur 12 von 15 Folgen geladen' }))]
+gleich('Teilladung je Folge: ohne Grenzen offen', urteil(zwoelf, kette(24), 2), null)
+gleich('Teilladung je Folge: mit eigenen Grenzen', bereiche(urteil(zwoelf, [{ id: -5, folgen: 24, schnitt: [12, 12] }], 2)), '1-24')
+
 /* InuYasha: sechs Staffeln sind 167, die siebte ist der Folgetitel der Reihe mit 26. */
 const inu = staffeln(27, 27, 28, 28, 28, 29, 26)
 gleich('InuYasha: Lage', lage([27, 27, 28, 28, 28, 29, 26], kette(167, 26)), '100+0x27,100+27x27,100+54x28,100+82x28,100+110x28,100+138x29,101+0x26')
@@ -73,8 +80,11 @@ gleich('Staffel weicht um zwei ab und Summe ungenau', urteil(staffeln(20, 18, 22
 gleich('Cosmo und Wanda (69 von 268)', lage([13, 13, 13, 13, 17], kette(268)), null)
 gleich('Emily Erdbeer (36 von 50)', lage([4, 12, 4, 16], kette(50)), null)
 gleich('Helluva Boss (20 von 35)', lage([8, 12], kette(35)), null)
-gleich('Eine Folge zu wenig geht auf', lage([10, 11], kette(22)), '100+0x10,100+10x11')
-gleich('Zwei Folgen zu wenig bleiben offen', lage([10, 10], kette(22)), null)
+gleich('Mehrere Staffeln genau', lage([10, 12], kette(22)), '100+0x10,100+10x12')
+gleich('Mehrere Staffeln, eine Folge zu wenig: Versätze unsicher', lage([10, 11], kette(22)), null)
+gleich('Mehrere Staffeln, eine Folge zu viel: Versätze unsicher', lage([11, 12], kette(22)), null)
+gleich('Eine Staffel, eine Folge zu wenig', lage([21], kette(22)), '100+0x21')
+gleich('Eine Staffel, zwei zu wenig', lage([20], kette(22)), null)
 gleich('Eine Folge zu viel geht auf und wird gekappt', lage([12, 14], kette(12, 13)), '100+0x12,101+0x13')
 gleich('Zwei Folgen zu viel bleiben offen', lage([13, 15], kette(13, 13)), null)
 gleich('Staffel ragt über den Titel', lage([12, 24, 12], kette(24, 24)), null)
@@ -244,6 +254,15 @@ gleich('Lauf ohne Staffel 1: Grund steht da', ohneErste.ausgabe.includes('Staffe
 const vorhanden = `- anilistId: 900401\n  platform: primevideo\n  url: ${URL_REIHE}\n  dub: true\n  checkedAt: '2026-09-01'\n`
 const schmal = lauf([meldung(2, 12)], [meldung(2, 12), meldung(1, 12), { ...meldung(3, 12), notiz: 'Amazon-Seite B0SEITE003: nur 11 von 12 Folgen geladen' }], vorhanden)
 gleich('Lauf: ein ganzes Ja wird nicht zu Bereichen', [schmal.belege, schmal.erledigt], [vorhanden, [960002]])
+
+/* InuYasha-Muster: Staffel 4 ist der Folgetitel der Reihe und steht an der gelesenen Seite. */
+const vier = [meldung(1, 12), meldung(2, 12), meldung(3, 12), meldung(4, 10)]
+const folgetitel = lauf([vier[3]!], vier)
+gleich('Lauf Folgetitel: Beleg am Folgetitel', [...new Set(folgetitel.belege.match(/anilistId: \d+/g))], ['anilistId: 900402'])
+gleich('Lauf Folgetitel: an der gelesenen Seite', folgetitel.belege.match(/url: .*/g), ['url: https://www.amazon.de/gp/video/detail/B0SEITE004'])
+gleich('Lauf Folgetitel: abgehakt', folgetitel.erledigt, [960004])
+const zweiTeile = [meldung(1, 12), meldung(2, 12), meldung(3, 12), meldung(4, 5), meldung(5, 5)]
+gleich('Lauf Folgetitel mit zwei Staffeln bleibt offen', lauf([zweiTeile[3]!], zweiTeile).erledigt, [])
 
 const suche = 'https://www.amazon.de/s?k=Kulissenheld&i=instant-video'
 const ueberSuche = lauf([meldung(2, 12, suche)], [meldung(1, 12, suche), meldung(2, 12, suche), meldung(3, 12, suche)])

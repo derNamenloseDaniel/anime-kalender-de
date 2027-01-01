@@ -43,7 +43,11 @@ async function ueberReihe({ p, gruppe, ids, staffelNr, reihe, liste, archiv }: G
     const t = liste.find((x) => x.id === m.id)
     return { id: m.id, folgen: t?.episodes, schnitt: t && eigenerSchnitt(t) }
   })
-  return ordneUeberAnbieterstaffeln({ gruppe, alle: alle as unknown as Pruefung[], kette, staffelNr })
+  const urteil = ordneUeberAnbieterstaffeln({ gruppe, alle: alle as unknown as Pruefung[], kette, staffelNr })
+  if (!urteil) return null
+  const folgetitel = !ids.includes(urteil.id)
+  /* Mehrere Staffeln eines Folgetitels stünden an mehreren Seiten: ein Knopf je Staffel. */
+  return folgetitel && urteil.teile > 1 ? null : { ...urteil, eigeneSeite: folgetitel }
 }
 
 export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste, archiv, nachUrl, gtiLage, anbieterStruktur }: Gruppe & {

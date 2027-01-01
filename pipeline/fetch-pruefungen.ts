@@ -18,6 +18,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs
 import { hatGemessenesJa, nichtGefuehrtZeilen } from './lib/beleg-nicht-gefuehrt.ts'
 import { wegGiltGanzerAdresse, wegWiderspruchtSich } from './lib/weg-entwerten.ts'
 import { echteAmazonAdresse } from './lib/amazon-adresse.js'
+import { wegAusMeldung } from './lib/weg-aus-meldung.ts'
 import { resolve } from 'node:path'
 import {
   beschreibeBereiche,
@@ -679,7 +680,9 @@ for (const gruppe of jeAdresse.values()) {
     if (gekappt !== eigene) warn(`Titel ${id}: ${beschreibeBereiche(eigene)} über der Folgenzahl ${t?.episodes} — ${gekappt.length ? 'gekappt' : 'verworfen'}`)
     if ((cartoon || gekappt !== eigene) && !gekappt.length) continue
     eigene = gekappt
-    if (ausReihe && schonGanzBelegt(handbelege, id, p.plattform, p.url, eigene)) {
+    /* Der Beleg aus der Staffelliste gilt der Serie: Er steht an ihrer Adresse, beim Folgetitel an der gelesenen Seite. */
+    const belegP = ausReihe && !ausReihe.eigeneSeite ? { ...p, seiten_kennung: null } : p
+    if (ausReihe && schonGanzBelegt(handbelege, id, p.plattform, wegAusMeldung(belegP), eigene)) {
       for (const x of gruppe) erledigteIds.add(x.id)
       continue
     }
@@ -727,8 +730,7 @@ for (const gruppe of jeAdresse.values()) {
       continue
     }
 
-    /* Der Beleg aus der Staffelliste gilt der Serie: Er steht an ihrer Adresse, nicht an der Seite einer Staffel. */
-    kopfZeilenDerGruppe({ zeilen, id, t, p: ausReihe ? { ...p, seiten_kennung: null } : p, gruppe })
+    kopfZeilenDerGruppe({ zeilen, id, t, p: belegP, gruppe })
     urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe, staffelnGemessen: cartoon?.staffeln })
     uebernommen++
     geschrieben++

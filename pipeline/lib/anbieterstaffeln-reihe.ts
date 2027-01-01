@@ -11,7 +11,7 @@ import type { DisneyStaffel } from './disney-gesamtnummer.ts'
 import { adressKern } from './dub-confirmed.ts'
 import { leseAnbieterStaffeln } from './staffelsumme-gruppe.ts'
 
-/** So weit darf ein Titel neben der Summe seiner Anbieter-Staffeln liegen (Naruto 219 zu 220, Avatar 60 zu 61), nicht weiter. */
+/** So weit darf eine Anbieter-Staffel neben unserer liegen (Avatar Buch 2: 19 zu 20). Mehrere Staffeln in einem Titel ohne eigene Grenzen müssen genau aufgehen. */
 export const REIHE_TOLERANZ = 1
 
 export interface ReiheMeldung {
@@ -47,16 +47,21 @@ export interface ReiheUrteil {
   widersprueche: number[]
   /** Gemessene eigene Staffeln eines Cartoons (`staffelnGemessen`). */
   staffeln: number[]
+  /** Wie viele Anbieter-Staffeln der Titel trägt. */
+  teile: number
+  /** Ein Folgetitel der Reihe: Sein Beleg steht an der gelesenen Seite, nicht an der Auftragsadresse. */
+  eigeneSeite?: boolean
   offen: never[]
 }
 
 const kanal = (m: ReiheMeldung): boolean => /Kanal-Titel/.test(m.notiz ?? '')
 const seite = (m: ReiheMeldung): string => /Amazon-Seite ([A-Z0-9]{10,26})/.exec(m.notiz ?? '')?.[1] ?? ''
 /** Eine Aussage zur ganzen Staffel, bei der die Seite nicht alles geladen hatte („nur 28 von 29“): Gesamtzahl, sonst `null`. */
-const nurTeilVon = (m: ReiheMeldung): number | null => {
-  const t = m.folge_nr == null ? /nur (\d+) von (\d+) Folgen geladen/.exec(m.notiz ?? '') : null
+const teilVon = (m: ReiheMeldung): number | null => {
+  const t = /nur (\d+) von (\d+) Folgen geladen/.exec(m.notiz ?? '')
   return t && Number(t[1]) < Number(t[2]) ? Number(t[2]) : null
 }
+const nurTeilVon = (m: ReiheMeldung): number | null => (m.folge_nr == null ? teilVon(m) : null)
 
 /** Disney+ nennt die Liste in jeder Meldung; `gesamt: null` heißt, die Seite nannte die Größe nicht sicher. */
 function ausListe(zeilen: readonly ReiheMeldung[]): number[] | null | undefined {
@@ -88,11 +93,12 @@ export function staffelGroessen(zeilen: readonly ReiheMeldung[]): number[] | nul
   return groessen.every((g): g is number => g !== null) ? (groessen as number[]) : null
 }
 
-/** Cartoon mit eigenen Staffeln: passen Zahl und Größen, zählen unsere Grenzen; sonst nur bei exakter Summe. */
+/** Cartoon mit eigenen Staffeln: passen Zahl und Größen, zählen unsere Grenzen. Sonst nur bei exakter Summe oder einer einzigen Staffel (Versatz 0). */
 function nachEigenemSchnitt(lage: Lage[], groessen: number[], titel: KettenTitel): Lage[] | null {
-  if (!titel.schnitt?.length) return lage
+  const genau = lage.reduce((n, l) => n + groessen[l.nr - 1]!, 0) === titel.folgen
+  if (!titel.schnitt?.length) return genau || lage.length === 1 ? lage : null
   const passt = lage.length === titel.schnitt.length && lage.every((l, i) => Math.abs(groessen[l.nr - 1]! - titel.schnitt![i]!) <= REIHE_TOLERANZ)
-  if (!passt) return lage.reduce((n, l) => n + groessen[l.nr - 1]!, 0) === titel.folgen ? lage : null
+  if (!passt) return genau ? lage : null
   let davor = 0
   return lage.map((l, i) => {
     const versatz = davor
@@ -123,9 +129,11 @@ export function legeAus(groessen: number[], kette: readonly KettenTitel[]): Lage
 }
 
 /** Die Befunde einer Anbieter-Staffel in der Zählung unseres Titels: je Folge gemeldet, sonst die jüngste Aussage zur ganzen Staffel. */
-function bereicheDerLage(zeilen: readonly ReiheMeldung[], l: Lage): { bereiche: Folgenbereich[]; widersprueche: number[] } {
+function bereicheDerLage(zeilen: readonly ReiheMeldung[], l: Lage, eigeneGrenzen: boolean): { bereiche: Folgenbereich[]; widersprueche: number[] } {
   const eigene = zeilen.filter((m) => m.staffel === l.nr && m.befund !== 'weg').sort((a, b) => a.gemeldet_am.localeCompare(b.gemeldet_am))
   const jeFolge = eigene.filter((m) => m.folge_nr != null && m.folge_nr <= l.laenge)
+  /* Teilladung „26 von 36“: Ob die geladenen Stellen unsere Folgen 1–26 sind, tragen nur eigene Staffelgrenzen. */
+  if (jeFolge.length && !eigeneGrenzen && jeFolge.some((m) => teilVon(m) !== null)) return { bereiche: [], widersprueche: [] }
   if (jeFolge.length) return bildeBereiche(jeFolge.map((m) => ({ folge: l.versatz + m.folge_nr!, dub: m.befund === 'dub' })))
   /* Welche Folge ungeprüft blieb, weiß niemand: Aus einer Teilladung folgt nichts. */
   const ganze = eigene.filter((m) => m.folge_nr == null && nurTeilVon(m) === null)
@@ -164,10 +172,11 @@ export function ordneUeberAnbieterstaffeln({ gruppe, alle, kette, staffelNr }: {
   if (!lage || !ziel) return null
   const art = gruppe.some(kanal)
   const gleiche = zeilen.filter((m) => kanal(m) === art)
-  const aus: ReiheUrteil = { id: ziel.id, bereiche: [], widersprueche: [], staffeln: [], offen: [] }
+  const imTitel = lage.filter((x) => x.id === ziel.id)
+  const aus: ReiheUrteil = { id: ziel.id, bereiche: [], widersprueche: [], staffeln: [], teile: imTitel.length, offen: [] }
   const titel = kette.find((t) => t.id === ziel.id)!
-  for (const [index, l] of lage.filter((x) => x.id === ziel.id).entries()) {
-    const teil = bereicheDerLage(gleiche, l)
+  for (const [index, l] of imTitel.entries()) {
+    const teil = bereicheDerLage(gleiche, l, Boolean(titel.schnitt))
     if (l.nr === staffelNr && !teil.bereiche.length) return null
     for (const b of teil.bereiche) haengeAn(aus.bereiche, b)
     aus.widersprueche.push(...teil.widersprueche)

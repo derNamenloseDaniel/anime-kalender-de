@@ -11,9 +11,6 @@ globalThis.AK_DISNEY_FREMD = (() => {
   const WORKER = 'https://newsletter.animekalender.workers.dev/pruefung'
   let standDa = false
 
-  /** „Bleach | Disney+“ → „Bleach“. Der Titel steht erst kurz nach dem Seitenwechsel da, darum beim Lesen, nicht beim Anlegen. */
-  const seitenTitel = (kennung) => /^(.+?)\s*\|\s*Disney\+\s*$/.exec(document.title)?.[1] ?? `Disney+-Seite ${kennung}`
-
   /** Was der Worker zu dieser Adresse weiß: `true` gemeldet, `false` nie, `null` keine Auskunft. */
   async function jeGemeldet(url) {
     try {
@@ -38,7 +35,7 @@ globalThis.AK_DISNEY_FREMD = (() => {
     const unserTitel = globalThis.AK_DISNEY_WEITERE?.[kennung]
     return {
       get titel() {
-        return unserTitel || seitenTitel(kennung)
+        return unserTitel || akDisneySeitenTitel(kennung)
       },
       url: location.href.split(/[?#]/)[0],
       staffeln: [{ nr: 1, id: null, folgen: null, film: false, offen: true }],
@@ -48,3 +45,10 @@ globalThis.AK_DISNEY_FREMD = (() => {
 
   return { eintrag, standIstDa: () => (standDa = true) }
 })()
+
+/** „Bleach | Disney+“ → „Bleach“. Der Titel steht erst kurz nach dem Seitenwechsel da, darum beim Lesen, nicht beim Anlegen. */
+function akDisneySeitenTitel(kennung) {
+  const teile = document.title.split('|')
+  const anbieter = teile.pop().trim()
+  return (anbieter === 'Disney+' && teile.join('|').trim()) || `Disney+-Seite ${kennung}`
+}

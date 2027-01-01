@@ -562,7 +562,8 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       pruefe('Prüfstand ohne Disney+-Liste → alter Weg', l.anfragen === 1 && l.setze[0] === false, l)
       l = await lauf(ok({ anbieter: [{ plattform: 'disneyplus' }] }), NARUTO)
       pruefe('Disney+ ohne ziele-Feld → alter Weg', l.anfragen === 1 && l.setze[0] === false, l)
-
+    })(),
+    (async () => {
       /* Seiten, die nicht auf der Liste stehen (`disney-fremd.js`). */
       const FREMD = '11111111-aaaa'
       const fremdLauf = async ({ gemeldet = { nummern: [], paare: [] }, weitere, standDa = true, durchgang = false, ok: geht = true, weg = false } = {}) => {
@@ -600,6 +601,10 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       ohneTitel.ktx.document.title = 'Disney+'
       ohneTitel.ktx.AK_DISNEY_FREMD.standIstDa()
       pruefe('Seite ohne Namen: die Kennung statt eines falschen Titels', ohneTitel.ktx.AK_DISNEY_FREMD.eintrag(FREMD).titel === 'Disney+-Seite ' + FREMD)
+      ohneTitel.ktx.document.title = 'Anmelden | MyDisney'
+      pruefe('… ebenso, wenn der Name nicht zu Disney+ gehört', ohneTitel.ktx.AK_DISNEY_FREMD.eintrag(FREMD).titel === 'Disney+-Seite ' + FREMD)
+      ohneTitel.ktx.document.title = 'A | B | Disney+'
+      pruefe('ein Strich im Namen bleibt stehen', ohneTitel.ktx.AK_DISNEY_FREMD.eintrag(FREMD).titel === 'A | B')
       const nachStand = async (antwort) => {
         const s = seite(ok(antwort))
         await s.ktx.akDisneyStandEinarbeiten({}, kennungVon)
@@ -607,7 +612,8 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       }
       pruefe('erst der Worker-Stand gibt „unbekannt“ frei, ein Stand ohne Disney+ nicht', (await nachStand(stand))?.titel === 'Heidi' && (await nachStand({ anbieter: [] })) === null)
       pruefe('disney.js fragt beide Male danach und reicht die Klärung weiter', quelleDisney.includes('liste[jetzt] ?? globalThis.AK_DISNEY_FREMD.eintrag(jetzt)') && quelleDisney.includes('liste[seite] ?? globalThis.AK_DISNEY_FREMD.eintrag(seite)') && quelleDisney.includes('fremd: eintrag.fremd,'))
-
+    })(),
+    (async () => {
       /* Einmal je Seite geholt. */
       let abrufe = 0
       const s = seite(async () => (abrufe++, { ok: true, json: async () => stand }))

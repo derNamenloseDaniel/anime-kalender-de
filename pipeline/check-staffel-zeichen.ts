@@ -54,8 +54,11 @@ gleich('Naruto: eine Staffel der ersten Serie ist nicht die zweite Serie', nachS
 gleich('Zwischen den Nummern fehlt eine Folgenzahl', nachSumme([[12, 1], [12], [undefined], [12, 4]], 2, { 2: 12 }), null)
 gleich('Hinter der nächsten Nummer stört sie nicht', nachSumme([[12, 1], [12], [12, 3], [undefined]], 2, { 2: 12 }), [102])
 gleich('Keine Nummer davor', nachSumme([[12], [12], [12, 3]], 2, { 2: 12 }), null)
-gleich('Nummern einer Unterserie fallen zurück', nachSumme([[12, 1], [24, 2], [12, 1], [13]], 3, { 3: 13 }), null)
-gleich('Die Summe beginnt hinter der nächsten Nummer', nachSumme([[12, 1], [13, 3], [14]], 2, { 2: 14 }), null)
+gleich('Nummern einer Unterserie fallen zurück', nachSumme([[12, 1], [24, 2], [12, 1], [12, 2], [13]], 3, { 3: 13 }), null)
+gleich('Zwischen den Nummern ist kein Platz', nachSumme([[12, 1], [14, 3]], 2, { 2: 14 }), null)
+gleich('Die Staffel dahinter hat eine Folge mehr als unsere', nachSumme([[12, 1], [13], [14]], 2, { 2: 13, 3: 15 }), null)
+gleich('Die Staffel dahinter passt', nachSumme([[12, 1], [13], [14]], 2, { 2: 13, 3: 14 }), [102])
+gleich('Die Staffel davor reicht schon über die nächste Nummer', nachSumme([[12, 1], [12], [12, 4], [13]], 3, { 2: 24, 3: 13 }), null)
 
 /* --- Die Nummer in Klammern, wie aniSearch sie schreibt. --- */
 const glied = (id: number, name: string, jpStart: string) => ({ id, name, format: 'TV', jpStart })

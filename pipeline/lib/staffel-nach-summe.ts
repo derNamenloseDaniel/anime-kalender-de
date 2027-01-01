@@ -86,13 +86,14 @@ export function titelNachSumme(lage: SummenLage): number[] | null {
   let ziel: Lauf = { von: frei.von, bis: frei.von }
   for (let nr = frei.anker + 1; nr <= staffelNr; nr++) {
     const lauf = laufAb(kette, ziel.bis, groessen.get(nr) ?? 0)
-    if (!lauf || lauf.von >= frei.bis) return null
+    if (!lauf) return null
     ziel = lauf
   }
   const ende = spaetestens(lage, frei)
   if (ende === null) return null
   /* Ohne Staffel dahinter darf die gesuchte über den nächsten Titel mit Nummer reichen (Tokyo Ghoul: Staffel 3 mit 24 Folgen sind „:re“ und „:re 2“). */
   const schluss = ende === frei.bis ? kette.length : ende
+  /* Passt `ziel` nicht davor, passt auch keine spätere Stelle mit derselben Summe: Eine einzige ist immer `ziel`. */
   const stellen = Array.from({ length: ende - ziel.von }, (_, i) => laufAb(kette, ziel.von + i, groessen.get(staffelNr)!)).filter((l) => passtVor(l, schluss))
-  return stellen.length === 1 && stellen[0]!.von === ziel.von ? kette.slice(ziel.von, ziel.bis).map((t) => t.id) : null
+  return stellen.length === 1 ? kette.slice(ziel.von, ziel.bis).map((t) => t.id) : null
 }

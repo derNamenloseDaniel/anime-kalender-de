@@ -37,6 +37,15 @@ export function zitatTreffer(zitat, jobs, bereinigt) {
   return aus
 }
 
+/** `bereinigt` mit Gedächtnis je Log: jedes Zitat durchsucht dieselben Logs, bereinigen muss sie nur das erste. */
+const jeLogEinmal = (bereinigt) => {
+  const fertig = new Map()
+  return (log) => {
+    if (!fertig.has(log)) fertig.set(log, bereinigt(log))
+    return fertig.get(log)
+  }
+}
+
 /** Dateitext: Hinweis, dann je Zitat die Treffer mit Jobname oder "kein Treffer". */
 export function baueZitateDatei({ kopf, zitate, jobs, hinweis, bereinigt, fehlMarke }) {
   const z = [hinweis, `Zitate der Nachträge (Backticks ab ${ZITAT_MIN} Zeichen) und ihre Treffer im vollen Log der abgeschlossenen Jobs des Kopfs ${kopf}.`]
@@ -48,9 +57,10 @@ export function baueZitateDatei({ kopf, zitate, jobs, hinweis, bereinigt, fehlMa
   if (offen) z.push(`${offen} Job(s) liefen beim Abruf noch: "kein Treffer" gilt für sie nicht.`)
   if (ohneLog) z.push(`${ohneLog} Job-Log(s) nicht abrufbar: "kein Treffer" gilt für sie nicht.`)
   if (!zitate.length) z.push('Keine Zitate in den Nachträgen gefunden.')
+  const zeilenVon = jeLogEinmal(bereinigt)
   for (const zitat of zitate) {
     z.push('', `Zitat: ${einzeilig(zitat)}`)
-    const t = zitatTreffer(zitat, jobs, bereinigt)
+    const t = zitatTreffer(zitat, jobs, zeilenVon)
     z.push(...(t.length ? t.map((x) => `  Treffer in "${x.job}": ${x.zeile}`) : ['  kein Treffer']))
   }
   return `${z.join('\n')}\n`

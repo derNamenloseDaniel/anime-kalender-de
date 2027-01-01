@@ -164,7 +164,7 @@ await archivFaelle()
 gleich('Eigener Schnitt: nur Cartoons', [eigenerSchnitt({ id: -1, episodes: 5, staffeln: [{ nr: 1, folgen: 2 }, { nr: 2, folgen: 3 }] }), eigenerSchnitt({ id: 1, episodes: 5, staffeln: [{ nr: 1, folgen: 5 }] })], [[2, 3], undefined])
 
 const ADRESSE = 'https://www.amazon.de/gp/video/detail/B0REIHE0001'
-const frage = async (x: { url?: string; kennung?: string; plattform?: string; ids?: number[]; struktur?: Record<string, unknown> }) => {
+const frage = async (x: { url?: string; kennung?: string; plattform?: string; ids?: number[]; struktur?: Record<string, unknown>; erste?: number }) => {
   const p = { ...zeile(2, 12), id: 1, plattform: x.plattform ?? 'primevideo', url: x.url ?? ADRESSE, seiten_kennung: x.kennung ?? '' } as never
   const u = await ordneOhneNummer({
     p,
@@ -172,7 +172,7 @@ const frage = async (x: { url?: string; kennung?: string; plattform?: string; id
     ids: x.ids ?? [100],
     staffelNr: 2,
     reihe: [100, 101].map((id, i) => ({ id, name: `Reihe ${i}`, format: 'TV', jpStart: `200${i}-01-01` })),
-    liste: [{ id: 100, episodes: 24 }, { id: 101, episodes: 12 }],
+    liste: [{ id: 100, episodes: x.erste ?? 24 }, { id: 101, episodes: 12 }],
     archiv: async () => [zeile(1, 12), zeile(2, 12)] as never,
     nachUrl: new Map([[schluesselAdresse(amazonTitelAdresse('B0VERWEIS0')), [101]]]),
     gtiLage: {} as never,
@@ -184,7 +184,8 @@ gleich('Ohne Nummer: Reihe', await frage({}), 'reihe 100')
 gleich('Ohne Nummer: der Verweis der Seite geht vor', await frage({ kennung: 'B0VERWEIS0' }), 'titel 101')
 const NETFLIX = 'https://www.netflix.com/title/900001'
 gleich('Ohne Nummer: Netflix eigene Aufteilung geht vor', await frage({ url: NETFLIX, plattform: 'netflix', struktur: { '900001': { staffeln: [{ seq: 2, folgen: 12 }] } } }), 'netflix')
-gleich('Ohne Nummer: Reihe beginnt nicht beim Auftragstitel', await frage({ ids: [101] }), 'offen')
+gleich('Ohne Nummer: Reihe beginnt nicht beim Auftragstitel', await frage({ ids: [101], erste: 12 }), 'offen')
+gleich('Ohne Nummer: Folgetitel', await frage({ erste: 12 }), 'reihe 101')
 gleich('Ohne Nummer: fremder Anbieter', await frage({ plattform: 'adn' }), 'offen')
 gleich('Ohne Nummer: Suchadresse', await frage({ url: 'https://www.amazon.de/s?k=Reihe' }), 'offen')
 
@@ -263,6 +264,11 @@ gleich('Lauf Folgetitel: an der gelesenen Seite', folgetitel.belege.match(/url: 
 gleich('Lauf Folgetitel: abgehakt', folgetitel.erledigt, [960004])
 const zweiTeile = [meldung(1, 12), meldung(2, 12), meldung(3, 12), meldung(4, 5), meldung(5, 5)]
 gleich('Lauf Folgetitel mit zwei Staffeln bleibt offen', lauf([zweiTeile[3]!], zweiTeile).erledigt, [])
+
+/* Bereiche aus der Staffelliste kommen im Beleg an. */
+const nein = { ...meldung(3, 12), befund: 'kein_dub' }
+const gemischt = lauf([nein], [meldung(1, 12), meldung(2, 12), nein])
+gleich('Lauf: Bereiche je Anbieter-Staffel', [/from: 1\s+to: 24\s+dub: true/.test(gemischt.belege), /from: 25\s+to: 36\s+dub: false/.test(gemischt.belege)], [true, true])
 
 const suche = 'https://www.amazon.de/s?k=Kulissenheld&i=instant-video'
 const ueberSuche = lauf([meldung(2, 12, suche)], [meldung(1, 12, suche), meldung(2, 12, suche), meldung(3, 12, suche)])

@@ -23,3 +23,4 @@ Teile von `docs/wissen/quellen.md`, neue Abschnitte. Einstieg: [quellen.md](../q
 - [aniSearch: Bewertungsteil umgebaut (29.12.2026)](anisearch-bewertungsteil-umgebaut-29-12-2026.md)
 - [Amazon: halb geladene Folgenliste belegt kein „kein Deutsch“ (01.01.2027)](amazon-halb-geladene-folgenliste-01-01-2027.md)
 - [Alte Sperrvermerke der Linkprüfung gegen neuere Meldungen (01.01.2027)](alte-sperrvermerke-gegen-neue-meldungen-01-01-2027.md)
+- [Prime-Seite mit mehreren Kanälen erbt das Deutsch ihres Anbieters (01.01.2027)](prime-seite-mit-mehreren-kanaelen-erbt-01-01-2027.md)

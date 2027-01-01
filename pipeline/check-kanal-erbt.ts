@@ -13,7 +13,7 @@ import { lueckeOhneAnbieter } from '../web/src/components/detail/folgen-ohne-anb
 import { addDays, todayIso } from '../shared/time.ts'
 import { kanalErbtVomAnbieter } from './bau/kanal-erbt-anbieter.ts'
 import { belegteDeutscheSynchro, ersterTerminMitGrund } from './bau/nebendateien.ts'
-import { geerbteWege } from '../shared/kanal-anbieter.ts'
+import { anbieterDerKanaele, geerbteWege } from '../shared/kanal-anbieter.ts'
 import { istLautAnbieter } from '../shared/saison.ts'
 import { kanalQuelle } from '../web/src/components/detail/prime-kanal.ts'
 import { baueNews, type NewsHistorie } from './lib/news.ts'
@@ -75,6 +75,7 @@ pruefe('Weg des Kanals nur noch als Vermerk: unberührt', erbe([cr({ dub: true }
 
 /* Eine Seite mit mehreren Kanälen trägt `kanaele` statt `kanal` (Spy × Family 140960: RTL+ und Crunchyroll, 01.01.2027). */
 const mehrere = (extra: Partial<StreamLink> = {}): StreamLink => kanal({ kanal: undefined, kanaele: ['RTL+', 'Crunchyroll'], ...extra })
+pruefe('Die Anbieter hinter den Kanälen: unbekannte fallen weg, ein einzelner Kanal geht vor', anbieterDerKanaele(mehrere()).join() === 'crunchyroll' && anbieterDerKanaele(mehrere({ kanal: 'ADN' })).join() === 'adn')
 const spy = erbe([cr({ dub: true, dubRanges: bereiche }), mehrere()])
 pruefe('Spy × Family: zwei Kanäle, Crunchyroll Ja: die Seite bekommt Ja und die Bereiche', spy.weg.dub === true && spy.weg.dubAbgeleitet === 'kanal-erbt' && JSON.stringify(spy.weg.dubRanges) === JSON.stringify(bereiche) && spy.n === 1, spy)
 pruefe('Mehrere Kanäle, keiner mit eigenem Anbieter-Ja: bleibt offen', erbe([cr({ dub: true }), mehrere({ kanaele: ['RTL+', 'aniverse'] })]).weg.dub === undefined)

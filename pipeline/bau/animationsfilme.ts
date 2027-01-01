@@ -5,6 +5,7 @@
  */
 import { hinweisDeutsch, verworfenWeil } from '../lib/animationsfilm.ts'
 import { animeFilmIndex, type AnimeFilme } from '../lib/animationsfilm-zwilling.ts'
+import { mitGezeigterLaufzeit } from '../lib/anisearch-felder.ts'
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
 import { plattformVon } from '../lib/cartoons.ts'
 import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
@@ -163,7 +164,7 @@ export function schreibeAnimationsfilme(anime: Title[]): Release[] {
     return []
   }
   const ohneSynchro = readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])
-  const index = animeFilmIndex([...anime, ...ohneSynchro], mitHandvorrang(readJson('data/tmdb-titles.json', {})))
+  const index = animeFilmIndex([...anime, ...ohneSynchro].map(mitGezeigterLaufzeit), mitHandvorrang(readJson('data/tmdb-titles.json', {})))
   const gemerkt = mitGefuehrtemStart(roh, readJson<Release[]>(`${OUT}/releases.json`, []))
   const { titel, filme } = baueFilmTitel(gemerkt, index, loadDubChecks(), todayIso())
   const erst = setzeCartoonErstausgabe(titel, erstausgabenVonHand(true))

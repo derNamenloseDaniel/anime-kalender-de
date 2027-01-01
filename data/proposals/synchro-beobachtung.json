@@ -1,20 +1,6 @@
 {
-  "stand": "2026-12-31",
+  "stand": "2027-01-01",
   "eintraege": [
-    {
-      "titel": "Warriors Brisk in Snow",
-      "id": 122510,
-      "anbieter": "unbekannt",
-      "start": "2026-12-17",
-      "seit": "2026-12-18"
-    },
-    {
-      "titel": "The First Order 2",
-      "id": 206283,
-      "anbieter": "unbekannt",
-      "start": "2026-12-17",
-      "seit": "2026-11-17"
-    },
     {
       "titel": "Bocchi the Rock!",
       "id": 130003,
@@ -91,6 +77,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-02",
       "seit": "2026-12-06"
+    },
+    {
+      "titel": "The Cat and the Dragon Staffel 2",
+      "id": 217011,
+      "anbieter": "unbekannt",
+      "start": "2027-01-02",
+      "seit": "2026-12-13"
     },
     {
       "titel": "The Kept Man of the Princess Knight",
@@ -366,13 +359,6 @@
       "seit": "2026-12-10"
     },
     {
-      "titel": "The Cat and the Dragon Staffel 2",
-      "id": 217011,
-      "anbieter": "unbekannt",
-      "start": "2027-01-09",
-      "seit": "2026-12-13"
-    },
-    {
       "titel": "Mashle: Magic and Muscles - Staffel 3",
       "id": 177704,
       "anbieter": "unbekannt",
@@ -527,13 +513,6 @@
       "seit": "2026-12-19"
     },
     {
-      "titel": "Bitte zieh dich an, Takamine!",
-      "id": 179965,
-      "anbieter": "disc",
-      "start": "2027-01-15",
-      "seit": "2026-12-16"
-    },
-    {
       "titel": "Mobile Suit Gundam Seed Freedom Zero",
       "id": 183692,
       "anbieter": "unbekannt",
@@ -591,6 +570,27 @@
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Bitte zieh dich an, Takamine!",
+      "id": 179965,
+      "anbieter": "disc",
+      "start": "2027-01-15",
+      "seit": "2026-12-16"
+    },
+    {
+      "titel": "Warriors Brisk in Snow",
+      "id": 122510,
+      "anbieter": "unbekannt",
+      "start": "2026-12-17",
+      "seit": "2026-12-18"
+    },
+    {
+      "titel": "The First Order 2",
+      "id": 206283,
+      "anbieter": "unbekannt",
+      "start": "2026-12-17",
+      "seit": "2026-11-17"
+    },
     {
       "titel": "Kubo Won’t Let Me Be Invisible",
       "id": 148969,

@@ -45,9 +45,11 @@ export function zuschneide(e: ZuschnittEintrag, listen: StaffelListen, titel: Zu
   if (ziel === undefined) return `Netflix kennt keine Staffel ${e.staffel} (${folgen.length} Staffeln)`
   if (e.glieder.length < 2) return 'weniger als zwei Glieder'
   const an = titelAnAdresse(kennung, titel)
-  if (an.some((t) => !t.episodes)) return `Folgenzahl fehlt bei ${an.filter((t) => !t.episodes).map((t) => t.id).join(', ')}`
   const platz = e.glieder.map((g) => an.findIndex((t) => t.id === g))
   if (platz.some((p, i) => p < 0 || p !== platz[0]! + i)) return `Glieder ${e.glieder.join(', ')} nicht lückenlos in Reihenfolge an der Adresse (${an.map((t) => t.id).join(', ')})`
+  // Nur bis zum letzten Glied: eine angekündigte spätere Staffel ohne Folgenzahl (Sakamoto Days 2, 01.01.2027) ändert an der Rechnung nichts.
+  const ohneZahl = an.slice(0, platz.at(-1)! + 1).filter((t) => !t.episodes)
+  if (ohneZahl.length) return `Folgenzahl fehlt bei ${ohneZahl.map((t) => t.id).join(', ')}`
   const vorher = summe(an.slice(0, platz[0]).map((t) => t.episodes!))
   const erwartet = summe(folgen.slice(0, e.staffel - 1))
   if (vorher !== erwartet) return `Position: unsere Folgen davor ${vorher}, Netflix ${erwartet}`

@@ -97,7 +97,7 @@ shared/      Typen, Zeit-/ICS-Logik, Mappings — von Pipeline, Web und Worker g
 pipeline/    TS-Skripte: fetch → build → validate
 data/        curated/*.yaml (Handarbeit) · curated-ids.json (aufgelöste IDs) · cache/ (nicht im Repo)
 public/data/ erzeugter Datensatz + ICS-Feeds, wird mit committet
-web/         Vite + React + Tailwind
+web/         Vite + React-Quelltext + Tailwind, ausgeliefert mit Preact (tools/vite-preact.ts)
 worker/      Cloudflare Worker für den Newsletter (siehe worker/README.md)
 ```
 

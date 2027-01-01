@@ -7,6 +7,7 @@ import { akUmleitung } from './lib/ak-umleitung.ts'
 import { speicherLesen } from './lib/speicher.ts'
 import { TippzieleSchalter } from './components/tippziele.tsx'
 import { pruefeVersionBeimLaden } from './lib/aktualisierung.ts'
+import './lib/preact-bildquelle.ts'
 import './styles.css'
 
 // Theme-Wahl vor dem ersten Rendern anwenden, damit es nicht kurz aufblitzt.

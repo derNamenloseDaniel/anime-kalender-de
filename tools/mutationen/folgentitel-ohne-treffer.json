@@ -1,8 +1,7 @@
 [
 {"name":"Folgentitel: Zählung egal","aenderungen":[{"datei":"pipeline/lib/episodentitel-block.ts","suche":"versatz === gezaehlt","ersetze":"true"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
 {"name":"Folgentitel: Treffer in anderem Block egal","aenderungen":[{"datei":"pipeline/lib/episodentitel-block.ts","suche":"const wieGezaehlt = rang.length === 1 && ","ersetze":"const wieGezaehlt = "}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
-{"name":"Folgentitel: Doppelfolgen egal","aenderungen":[{"datei":"pipeline/lib/episodentitel-block.ts","suche":" && !mitTitel.some(istDoppelfolge)","ersetze":""}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Folgentitel: Doppelfolgen egal","aenderungen":[{"datei":"pipeline/lib/episodentitel-block.ts","suche":" && !mitTitel.some((m) => istDoppelfolge(m.titel))","ersetze":""}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
 {"name":"Folgentitel: ein Treffer genügt","aenderungen":[{"datei":"pipeline/lib/episodentitel-block.ts","suche":"uebereinstimmend < 2)","ersetze":"uebereinstimmend < 1)"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
-{"name":"Folgentitel: fehlender Treffer wieder Widerspruch","aenderungen":[{"datei":"pipeline/lib/episodentitel-block.ts","suche":", !wieGezaehlt)","ersetze":", true)"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
-{"name":"Folgentitel: Lücke in der Staffelliste egal","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"davor.length === seq - 1 ?","ersetze":"true ?"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]}
+{"name":"Folgentitel: fehlender Treffer wieder Widerspruch","aenderungen":[{"datei":"pipeline/lib/episodentitel-block.ts","suche":", !wieGezaehlt)","ersetze":", true)"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]}
 ]

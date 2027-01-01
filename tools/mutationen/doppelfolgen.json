@@ -1,0 +1,13 @@
+[
+{"name":"Doppelfolgen: fehlender Titel egal","aenderungen":[{"datei":"pipeline/lib/doppelfolgen.ts","suche":"if (titelJeStelle.size < folgen || ","ersetze":"if ("}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: Staffeln davor in Folgen gezählt","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"davor += inTeilen ? block.teilung!.titel.length : st.folgen","ersetze":"davor += st.folgen"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: nur der erste Teil","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"(urteil.teilung?.nummern[pos - 1] ?? [pos])","ersetze":"(urteil.teilung?.nummern[pos - 1]?.slice(0, 1) ?? [pos])"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: Umsortiertes ohne Mindestanteil","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"const MIN_IM_BLOCK = 0.8","ersetze":"const MIN_IM_BLOCK = 0.1"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: Umsortiertes nicht erkannt","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"if (umsortiert) return umsortiert","ersetze":""}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: belegte Stelle doppelt vergeben","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"return belegt.has(stelle) ? [] : [stelle]","ersetze":"return [stelle]"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: Titel allein genügen nicht mehr","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"inTeilen.sicher ? { ...inTeilen, teilung }","ersetze":"false ? { ...inTeilen, teilung }"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: Widerspruch der Teile fällt auf die Zahl zurück","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"inTeilen.widerspruch ? inTeilen : ganz","ersetze":"ganz"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: Teile vor ganzen Folgen","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"if (ganz.sicher || !teilung) return ganz","ersetze":"if (!teilung) return ganz"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: Lücke in der Staffelliste egal","aenderungen":[{"datei":"pipeline/lib/titel-bloecke.ts","suche":"if (st.seq !== letzte + 1) davor = undefined","ersetze":""}],"tests":["npx tsx pipeline/check-episodentitel.ts"]},
+{"name":"Doppelfolgen: Folgensumme sperrt trotz Titeln","aenderungen":[{"datei":"pipeline/lib/meldungen-verteilen.ts","suche":"verteilung.ueberFolgentitel === gezaehlt.length","ersetze":"false"}],"tests":["npx tsx pipeline/check-episodentitel.ts"]}
+]

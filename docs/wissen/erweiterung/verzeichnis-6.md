@@ -3,3 +3,4 @@
 Teile von `docs/wissen/erweiterung.md` in der Reihenfolge der Quelle (ungefähr alt → neu). Einstieg: [erweiterung.md](../erweiterung.md). Ein Teil = ein `##`-Abschnitt, wortgleich.
 
 - [Prime-Durchgang: drei Seiten offen, auch von verschiedenen Titeln (31.12.2026)](prime-durchgang-mehrere-titel-31-12-2026.md)
+- [Prime-Seite ohne Folgen ist meldbar (01.01.2027)](prime-seite-ohne-folgen-ist-meldbar-01-01-2027.md)

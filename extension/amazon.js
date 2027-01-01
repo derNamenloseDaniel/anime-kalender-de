@@ -6868,7 +6868,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (jetzt - frameZustand.start > PRIME_SEITE_HOECHSTENS_MS || globalThis.akPrimeLeerSteht?.(text, jetzt - frameZustand.textSeit)) return frameFertig(...globalThis.akPrimeFrist(text, gesehen))
     const hier = String(asin() ?? '')
     if (!hier) return
-    const ruhig = jetzt - frameZustand.textSeit >= PRIME_RUHE_MS
+    const ruhig = jetzt - frameZustand.textSeit >= globalThis.akPrimeRuheMs(text, PRIME_RUHE_MS)
     const sichtbar = knopf.isConnected && knopf.style.display !== 'none'
     const bietetMelden = sichtbar && !knopf.disabled && globalThis.akPrimeBietetMelden(text)
     /*

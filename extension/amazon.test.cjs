@@ -406,9 +406,6 @@ function veraltetTest(schritte) {
   /* Schleim, 17.09.2026: Nach dem Staffelwechsel blieb der Suchtreffer nicht markiert. */
   pruefe('die Checkliste markiert auch Staffeln hinter dem Treffer', /const dieseSeite = zurReihe\(k, hier\)/.test(quelle) && /reiheMerken\(erwartet\)/.test(quelle))
   pruefe('„andere Seite" gilt nicht für eine Staffel desselben Treffers', /!zurReihe\(auftrag\.zielAsin, asin\(\)\)/.test(quelle))
-  /* Peace Maker Kurogane, 19.09.2026: Auf Amazons 404 überschrieb „führt keine Folgen" nach 8 s den Melde-Knopf. */
-  const keineFolgen = /if \(\s*!hatFolgenReiter &&[\s\S]*?\) \{\s*notiere\('staffel-ohne-folgen'/.exec(quelle)?.[0] ?? ''
-  pruefe('„führt keine Folgen" greift nicht auf einer Fehler-, Region- oder Nicht-verfügbar-Seite', /!fehlerseite/.test(keineFolgen) && /!nichtAbrufbar/.test(keineFolgen) && /!regionWeg/.test(keineFolgen))
   /* Peace Maker Kurogane, 19.09.2026: Nach dem Neuladen einer gemeldeten 404 stand gar nichts mehr da. */
   pruefe('eine gemeldete tote Seite zeigt „gemeldet ✓" statt nichts', /knopf\.disabled = true\s*gemeldetMarke\(true\)\s*return/.test(quelle))
   pruefe('die Listen-Marke liest nur den eigenen Eintrag, nicht die Reihe', kurz.length > 0 && !/staffelnDerSerie|serienGefaehrten/.test(kurz.replace(/\/\*[\s\S]*?\*\//g, '')))

@@ -1,0 +1,4 @@
+[
+{"name":"Film-Zwilling: wieder mit der Laufzeit von AniList","aenderungen":[{"datei":"pipeline/bau/animationsfilme.ts","suche":".map(mitGezeigterLaufzeit)","ersetze":""}],"tests":["npx tsx pipeline/check-animationsfilm-ausgabe.ts"]},
+{"name":"Film-Zwilling: aniSearch nur als Lückenfüller","aenderungen":[{"datei":"pipeline/lib/anisearch-felder.ts","suche":"return min ? { ...t, runtimeMin: min } : t","ersetze":"return min && !t.runtimeMin ? { ...t, runtimeMin: min } : t"}],"tests":["npx tsx pipeline/check-animationsfilm-ausgabe.ts"]}
+]

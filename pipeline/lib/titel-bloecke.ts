@@ -72,7 +72,7 @@ const MIN_IM_BLOCK = 0.8
 /**
  * Derselbe Block, nur anders sortiert (Peppa Wutz Staffel 2: alle 52 Teile liegen in unseren Folgen 53–104, 11 davon an anderer Stelle): Liegen
  * mindestens 80 % der Teile dort, wo die Zählung den Block erwartet, gilt er. Ein Teil bekommt die Nummer seines Titels, ohne Treffer
- * die seiner Stelle, solange kein anderer Teil sie belegt.
+ * die seiner Stelle, solange kein anderer Teil sie belegt. Nennt sein Titel eine Folge außerhalb des Blocks, bekommt er keine.
  */
 function urteileUmsortiert(teilung: Teilung, liste: UnsereFolge[], versatz: number): Blockurteil | null {
   const anzahl = teilung.titel.length
@@ -87,7 +87,7 @@ function urteileUmsortiert(teilung: Teilung, liste: UnsereFolge[], versatz: numb
   const nummerVon = (stelle: number): number[] => {
     const nr = treffer[stelle - 1]!
     if (imBlock(nr)) return [nr]
-    return belegt.has(stelle) ? [] : [stelle]
+    return nr !== null || belegt.has(stelle) ? [] : [stelle]
   }
   const abweichend = treffer.filter((nr) => nr !== null && !imBlock(nr)).length
   return { sicher: true, versatz, uebereinstimmend: drin, geprueft: anzahl, abweichend, teilung: { ...teilung, nummern: teilung.nummern.map((teile) => teile.flatMap(nummerVon)) } }
@@ -95,15 +95,22 @@ function urteileUmsortiert(teilung: Teilung, liste: UnsereFolge[], versatz: numb
 
 /**
  * Ganze Folgen zuerst: Ein „/“ im Titel macht noch keine Doppelfolge (Neon Genesis Evangelion, 26 Folgen hier wie dort). Tragen sie nicht,
- * zählen die Teile. Widersprechen die sich, bleibt der Block offen, denn die Zahl allein legte jede Doppelfolge auf eine falsche Nummer.
+ * zählen die Teile. Tragen auch die nicht, bleibt der Block offen, ebenso jeder Block ohne Titel hinter einem in Teilen (`verschoben`): Die
+ * Zahl allein legte ihn auf falsche Nummern (Kazoops Staffel 3 auf die Folgen 1–12 von Staffel 1). Die Zahl gilt weiter, wo der Anbieter so
+ * viele Folgen zählt wie wir (`gleichViele`) und wo nur ein Titel ein „/“ trägt (Archer Staffel 5, 13 Folgen).
  */
-function urteileBlock({ st, meldungen, teilung }: Block, liste: UnsereFolge[], davor: number | undefined): Blockurteil {
+const nurEinTeilMehr = (teilung: Teilung, st: AnbieterStaffel): boolean => teilung.titel.length === st.folgen + 1
+
+function urteileBlock({ st, meldungen, teilung }: Block, liste: UnsereFolge[], davor: number | undefined, verschoben: boolean, gleichViele: boolean): Blockurteil {
   const ganz = ordneBlockZu(meldungen, liste, st.folgen, davor)
-  if (ganz.sicher || !teilung) return ganz
+  if (ganz.sicher || gleichViele) return ganz
+  if (!teilung) return verschoben && !ganz.widerspruch ? { sicher: false, grund: `Doppelfolgen in den Staffeln davor, ${ganz.grund}`, widerspruch: true } : ganz
   const umsortiert = davor === undefined ? null : urteileUmsortiert(teilung, liste, davor)
   if (umsortiert) return umsortiert
   const inTeilen = ordneBlockZu(teilung.titel.map((titel, i) => ({ pos: i + 1, titel })), liste, teilung.titel.length, davor)
-  return inTeilen.sicher ? { ...inTeilen, teilung } : inTeilen.widerspruch ? inTeilen : ganz
+  if (inTeilen.sicher) return { ...inTeilen, teilung }
+  if (nurEinTeilMehr(teilung, st) && !verschoben) return ganz
+  return { sicher: false, grund: `Doppelfolgen, ${inTeilen.grund}`, widerspruch: true }
 }
 
 /**
@@ -114,13 +121,16 @@ export function blockUrteile(gruppe: BlockEingang[], anbieter: AnbieterStaffel[]
   const urteile = new Map<number, Blockurteil>()
   let davor: number | undefined = 0
   let letzte = 0
+  let verschoben = false
+  const gleichViele = anbieter.reduce((n, x) => n + (x.seq >= 1 ? x.folgen : 0), 0) === liste.length
   for (const st of anbieter.filter((x) => x.seq >= 1).sort((x, y) => x.seq - y.seq)) {
     if (st.seq !== letzte + 1) davor = undefined
     letzte = st.seq
     const block = leseBlock(gruppe, st)
-    const urteil = block.meldungen.length ? urteileBlock(block, liste, davor) : undefined
+    const urteil = block.meldungen.length ? urteileBlock(block, liste, davor, verschoben, gleichViele) : undefined
     if (urteil) urteile.set(st.seq, urteil)
-    const inTeilen = block.teilung && !(urteil?.sicher && !urteil.teilung)
+    const inTeilen = block.teilung && urteil && (urteil.sicher ? urteil.teilung : urteil.widerspruch)
+    if (inTeilen) verschoben = true
     if (davor !== undefined) davor += inTeilen ? block.teilung!.titel.length : st.folgen
   }
   return urteile

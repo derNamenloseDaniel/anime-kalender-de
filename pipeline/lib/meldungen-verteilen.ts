@@ -62,8 +62,10 @@ export function verteileMeldungen(
   const urteile = liste ? blockUrteile(gruppe, anbieterStaffeln, liste) : new Map()
   protokolliere(urteile, verteilung.zuPruefen)
   for (const grund of verteilung.zuPruefen) meldeZuPruefen(grund)
-  const gezaehlt = gruppe.filter((m) => m.befund !== 'weg' && m.folge_nr != null && m.folge_nr >= 1)
-  for (const m of gezaehlt) {
+  let gezaehlt = 0
+  for (const m of gruppe) {
+    if (m.befund === 'weg' || m.folge_nr == null || m.folge_nr < 1) continue
+    gezaehlt++
     const ueberBlock = liste ? nummernUeberBlock(m, anbieterStaffeln, urteile) : null
     if (ueberBlock === 'pruefen') continue
     /*
@@ -74,19 +76,20 @@ export function verteileMeldungen(
     const anker =
       m.plattform === 'netflix' ? folgeUeberTitel(folgentitelAusNotiz(m.notiz), staffeln.map((x) => x.id)) : null
     const ankerStaffel = anker ? staffeln.find((x) => x.id === anker.id) : undefined
-    const ueberSumme = summenVersatz === undefined ? null : nummerUeberSumme(summenVersatz, anbieterStaffeln, m.staffel, m.folge_nr!)
+    const ueberSumme = summenVersatz === undefined ? null : nummerUeberSumme(summenVersatz, anbieterStaffeln, m.staffel, m.folge_nr)
     const nachSumme = ueberSumme ? { staffel: staffeln[0]!, folgeInStaffel: ueberSumme } : null
-    const einzeln = ankerStaffel
-      ? { staffel: ankerStaffel, folgeInStaffel: anker!.nr }
-      : nachSumme ?? ordneMeldungZuPlattform(m.plattform, { folge: m.folge_nr!, staffel: m.staffel }, staffeln, anbieterStaffeln)
-    const treffer = ueberBlock ? { staffel: staffeln[0]!, folgen: ueberBlock } : einzeln && { staffel: einzeln.staffel, folgen: [einzeln.folgeInStaffel] }
+    const treffer = ueberBlock
+      ? { staffel: staffeln[0]!, folgeInStaffel: ueberBlock[0]! }
+      : ankerStaffel
+        ? { staffel: ankerStaffel, folgeInStaffel: anker!.nr }
+        : nachSumme ?? ordneMeldungZuPlattform(m.plattform, { folge: m.folge_nr, staffel: m.staffel }, staffeln, anbieterStaffeln)
     if (!treffer) continue
     if (ueberBlock || ankerStaffel) verteilung.ueberFolgentitel++
     const bisher = verteilung.jeStaffel.get(treffer.staffel.id) ?? []
-    for (const folge of treffer.folgen) bisher.push({ folge, dub: m.befund === 'dub' })
+    for (const folge of ueberBlock ?? [treffer.folgeInStaffel]) bisher.push({ folge, dub: m.befund === 'dub' })
     verteilung.jeStaffel.set(treffer.staffel.id, bisher)
     if (m.notiz) verteilung.notizJeStaffel.set(treffer.staffel.id, m.notiz)
   }
-  verteilung.alleUeberFolgentitel = gezaehlt.length > 0 && verteilung.ueberFolgentitel === gezaehlt.length
+  verteilung.alleUeberFolgentitel = gezaehlt > 0 && verteilung.ueberFolgentitel === gezaehlt
   return verteilung
 }

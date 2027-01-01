@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { regeln } from '../tools/pruef-bestand.mjs'
 import { readJson } from './lib/util.ts'
 import { ordneBlockZu, folgenZuTitel, unsereFolgen, type CartoonFolge, type UnsereFolge } from './lib/episodentitel-block.ts'
+import { istDoppelfolge, teileBlock, teileVon } from './lib/doppelfolgen.ts'
 import { blockUrteile, folgenlisteVon, nummernUeberBlock, probelisten, type BlockEingang } from './lib/titel-bloecke.ts'
 import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
 import { ordneMeldungZu, ordneNachStaffelliste, type AnbieterStaffel } from './lib/folgenbereiche.ts'
@@ -210,6 +211,10 @@ const verteilt = (folgen: Folge[], groessen: Array<[number, number]>) => {
     groessen.map(([seq, folgenZahl]) => ({ seq, name: `Staffel ${seq}`, folgen: folgenZahl, erste: 1 })), [{ id: KURZ, titel: 'Kurzfolgen', folgen: 40 }])
   return { nr: (v.jeStaffel.get(KURZ) ?? []).map((x) => x.folge).join(), nein: (v.jeStaffel.get(KURZ) ?? []).filter((x) => !x.dub).map((x) => x.folge).join(), alle: v.alleUeberFolgentitel, offen: v.zuPruefen.length }
 }
+pruefe('teileVon trennt an „ / “, ein Titel ohne bleibt ganz', teileVon('A / B / C').join() === 'A,B,C' && teileVon('Fate/Zero').join() === 'Fate/Zero')
+pruefe('istDoppelfolge: nur mit „ / “, fehlender Titel nie', istDoppelfolge('A / B') && !istDoppelfolge('Fate/Zero') && !istDoppelfolge(null))
+const geteilt = teileBlock(new Map([[1, 'A'], [2, 'B / C']]), 2)
+pruefe('teileBlock zählt die Teile durch, ohne „ / “ oder mit Lücke nichts', JSON.stringify(geteilt?.nummern) === '[[1],[2,3]]' && teileBlock(new Map([[1, 'A']]), 1) === null && teileBlock(new Map([[2, 'B / C']]), 2) === null, geteilt)
 const S1 = doppelt(1, [[1, 2], [3, 4], [5, 6]])
 const S2 = doppelt(2, [[7, 8], [9, 10], [11, 12]])
 const beide = verteilt([...S1, ...S2], [[1, 3], [2, 3]])
@@ -224,6 +229,18 @@ const quer = verteilt([...S1, ...doppelt(2, [[9, 8], [7, 10], [12, 11]])], [[1, 
 pruefe('Staffel anders sortiert: jeder Teil bekommt die Nummer seines Titels', quer.nr === '1,2,3,4,5,6,9,8,7,10,12,11', quer)
 const querLuecke = verteilt([...S1, ...doppelt(2, [[9, 8], [7, 10], [12, 99]])], [[1, 3], [2, 3]])
 pruefe('Teil ohne Treffer, seine Stelle ist belegt: keine Nummer statt einer falschen', querLuecke.nr === '1,2,3,4,5,6,9,8,7,10,12', querLuecke)
+const querDraussen = verteilt([...S1, ...doppelt(2, [[9, 8], [7, 10], [11, 31]])], [[1, 3], [2, 3]])
+pruefe('Teil gehört laut Titel in einen anderen Block: keine Nummer, auch wenn seine Stelle frei ist', querDraussen.nr === '1,2,3,4,5,6,9,8,7,10,11', querDraussen)
+const ohneTreffer = verteilt([...S1, ...doppelt(2, [[91, 92], [93, 94], [95, 96]])], [[1, 3], [2, 3]])
+pruefe('Doppelfolgen ohne Treffer: offen statt nach der Zahl', ohneTreffer.nr === '1,2,3,4,5,6' && ohneTreffer.offen === 1, ohneTreffer)
+const danach = verteilt([...S1, ...doppelt(2, [[91], [92], [93]])], [[1, 3], [2, 3]])
+pruefe('einfache Folgen ohne Treffer hinter Doppelfolgen: offen statt auf 4–6', danach.nr === '1,2,3,4,5,6' && danach.offen === 1, danach)
+const davorEinfach = verteilt([...doppelt(1, [[91], [92], [93]]), ...doppelt(2, [[7, 8], [9, 10], [11, 12]])], [[1, 3], [2, 3]])
+pruefe('einfache Folgen ohne Treffer vor Doppelfolgen: die Zahl gilt weiter', davorEinfach.nr === '1,2,3,7,8,9,10,11,12' && davorEinfach.offen === 0, davorEinfach)
+const gleich = verteilt(doppelt(1, Array.from({ length: lang.length }, (_, i) => (i === 3 || i === 5 ? [91 + i, 191 + i] : [91 + i]))), [[1, lang.length]])
+pruefe('so viele Folgen wie bei uns: die Zahl gilt trotz „/“', gleich.nr.startsWith('1,2,3,4,5,') && gleich.offen === 0, gleich)
+const einSchraeg = verteilt(doppelt(1, [[91], [92, 192], [93]]), [[1, 3]])
+pruefe('ein einzelnes „/“ ohne Treffer ist ein Titel, keine Doppelfolge: die Zahl gilt (Archer Staffel 5)', einSchraeg.nr === '1,2,3' && einSchraeg.offen === 0, einSchraeg)
 const ohne = verteilt([S1[0]!, S1[1]!, { ...S1[2]!, ohneTitel: true }], [[1, 3]])
 pruefe('ein Titel fehlt: nicht in Teilen gezählt', !ohne.alle && !ohne.nr.includes('4'), ohne)
 const daneben = verteilt([...S1, ...doppelt(2, [[7, 8], [31, 32], [35, 36]])], [[1, 3], [2, 3]])

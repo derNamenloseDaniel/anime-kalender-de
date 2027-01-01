@@ -33,8 +33,8 @@ export async function ladeTitelliste(lade: Lade, kern: () => Promise<Title[]>, m
 export async function ladeTermine(lade: Lade, releases: Promise<Release[]>): Promise<ReleaseEvent[]> {
   const liste = await lade<DuenneTermine>(`${TERMIN_DUENN_DATEI}.json`, { pausen: [0] }).catch((e: Error) => void console.warn(e.message))
   if (liste) {
-    const ganze = fuelleTermine(liste, await releases)
-    if (ganze) return ganze
+    const termine = fuelleTermine(liste, await releases)
+    if (termine) return termine
     console.warn(`${TERMIN_DUENN_DATEI}.json passt nicht zu releases.json, lade events.json`)
   }
   return lade<ReleaseEvent[]>('events.json')

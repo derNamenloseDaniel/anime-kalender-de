@@ -17,7 +17,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { distPruefen } from './dist-frisch.mjs'
-import { antworteLive, ERSATZ_SVG, liveArgument, liveDatenstand } from './kachel-ecken-live.mjs'
+import { antworteLive, DUENNE_TERMINE, ERSATZ_SVG, liveArgument, liveDatenstand } from './kachel-ecken-live.mjs'
 
 const WURZEL = path.resolve(import.meta.dirname, '..')
 const arg = (name) => (process.argv.includes(name) ? path.resolve(process.argv[process.argv.indexOf(name) + 1]) : undefined)
@@ -59,7 +59,8 @@ async function antworte(route) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return route.continue()
   if (url.hostname !== 'ak.test') return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: ERSATZ_SVG })
   const datei = path.join(DIST, url.pathname === '/' ? '/index.html' : url.pathname)
-  if (!datei.startsWith(DIST) || !existsSync(datei)) return route.fulfill({ status: 404, body: '' })
+  /* Ohne die dünne Datei holt die Seite `events.json`, und nur dort steht die Kulisse. */
+  if (!datei.startsWith(DIST) || !existsSync(datei) || url.pathname === DUENNE_TERMINE) return route.fulfill({ status: 404, body: '' })
   const inhalt = await readFile(datei)
   const body = kulisseWochen.length ? kulisseAntwort(path.basename(datei), inhalt, kulisseWochen) : inhalt
   return route.fulfill({ status: 200, contentType: TYPEN[path.extname(datei)] ?? 'application/octet-stream', body })

@@ -11,15 +11,15 @@ import type { Release, ReleaseEvent } from './types.ts'
 export const TERMIN_DUENN_DATEI = 'events-duenn'
 
 const VOM_RELEASE = ['titleId', 'releaseType', 'platform', 'name'] as const
-type VomRelease = (typeof VOM_RELEASE)[number]
 
-/** `null`: Dieser Termin hat das Feld nicht, obwohl sein Release es führt (oder das Release fehlt). */
-export type DuennerTermin = Omit<ReleaseEvent, VomRelease | 'id'> & { id?: string } & { [F in VomRelease]?: ReleaseEvent[F] | null }
+export type DuennerTermin = Partial<Pick<ReleaseEvent, 'id' | (typeof VOM_RELEASE)[number]>> & Omit<ReleaseEvent, 'id' | (typeof VOM_RELEASE)[number]>
 
 export interface DuenneTermine {
   /** Fingerabdruck der Releases, gegen die ausgedünnt wurde (`releaseStempel`). */
   releases: string
   termine: DuennerTermin[]
+  /** Stellen in `termine`, die ganz dastehen und nie aufgefüllt werden: ohne Release, oder dem Termin fehlt selbst eines der Felder. */
+  ganz: number[]
 }
 
 /** Zahl der Releases und Länge der Werte, die Termine von ihnen übernehmen: Stammen beide Dateien aus verschiedenen Bauten (Zwischenspeicher), passt er in aller Regel nicht. */
@@ -35,37 +35,38 @@ const kennung = (e: { releaseSlug: string; date: string }): string => `${e.relea
 /** Schneidet die dünne Liste: gleiche Termine in gleicher Reihenfolge, die Vorlage bleibt unberührt. */
 export function duenneTermine(events: readonly ReleaseEvent[], releases: readonly Release[]): DuenneTermine {
   const je = nachSlug(releases)
-  const termine = events.map((e) => {
+  const ganz: number[] = []
+  const termine = events.map((e, i) => {
     const r = je.get(e.releaseSlug)
     const zeile: DuennerTermin = { ...e }
-    if (e.id === kennung(e)) delete zeile.id
-    for (const f of VOM_RELEASE) {
-      if (!(f in e)) {
-        if (!r || f in r) zeile[f] = null
-      } else if (r && r[f] === e[f]) delete zeile[f]
+    if (!r || !('id' in e) || VOM_RELEASE.some((f) => !(f in e))) ganz.push(i)
+    else {
+      if (e.id === kennung(e)) delete zeile.id
+      for (const f of VOM_RELEASE) if (r[f] === e[f]) delete zeile[f]
     }
     return zeile
   })
-  return { releases: releaseStempel(releases), termine }
+  return { releases: releaseStempel(releases), termine, ganz }
 }
 
 /**
- * Die ganzen Termine wieder, an den Zeilen selbst ergänzt (Kopien kosteten am Handy doppelt). `undefined`, wenn die Releases nicht zur Liste passen oder einer
- * Zeile ihr Release fehlt: dann gilt die Liste als Ganzes nicht, nie ein halber Termin.
+ * Die ganzen Termine wieder, an den Zeilen selbst ergänzt und Feld für Feld ausgeschrieben (eine Schleife über die Feldnamen oder Kopien der Zeilen kosteten
+ * messbar mehr, als das kürzere Parsen spart). `undefined`, wenn die Releases nicht zur Liste passen oder einer Zeile ihr Release fehlt: dann gilt die Liste
+ * als Ganzes nicht, nie ein halber Termin.
  */
 export function fuelleTermine(liste: DuenneTermine, releases: readonly Release[]): ReleaseEvent[] | undefined {
   if (liste.releases !== releaseStempel(releases)) return undefined
   const je = nachSlug(releases)
-  for (const zeile of liste.termine as Record<string, unknown>[]) {
-    const r = je.get(zeile.releaseSlug as string)
-    for (const f of VOM_RELEASE) {
-      if (zeile[f] === null) delete zeile[f]
-      else if (zeile[f] === undefined) {
-        if (!r) return undefined
-        if (f in r) zeile[f] = r[f]
-      }
-    }
-    zeile.id ??= kennung(zeile as unknown as ReleaseEvent)
+  const ganz = new Set(liste.ganz)
+  for (const [i, zeile] of liste.termine.entries()) {
+    if (ganz.has(i)) continue
+    const r = je.get(zeile.releaseSlug)
+    if (!r) return undefined
+    zeile.titleId ??= r.titleId
+    zeile.releaseType ??= r.releaseType
+    zeile.platform ??= r.platform
+    zeile.name ??= r.name
+    zeile.id ??= kennung(zeile)
   }
   return liste.termine as ReleaseEvent[]
 }

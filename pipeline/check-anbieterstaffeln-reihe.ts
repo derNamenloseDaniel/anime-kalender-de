@@ -132,6 +132,25 @@ gleich('Anderer Titel', ganz([{ ...ja, anilistId: 21 }], teil, true), 'frei')
 gleich('Anderer Anbieter', ganz([{ ...ja, platform: 'netflix' }], teil, true), 'frei')
 gleich('Kein Ja', ganz([{ ...ja, dub: false }]), 'frei')
 
+/* Größen und Aussagen an den Rändern. */
+const T = (n: number) => `2026-12-${String(n).padStart(2, '0')}T00:00:00Z`
+gleich('Größe: eine spätere kleinere Zeile derselben Seite zählt nicht zurück', staffelGroessen([zeile(1, 12), zeile(1, 1, { folge_nr: 3 })]), [12])
+gleich('Größe: Zeile ohne Staffel zählt nicht', staffelGroessen([zeile(1, 12), zeile(1, 5, { staffel: null })]), [12])
+gleich('Größe: „nur 12 von 12“ ist keine Teilladung', bereiche(urteil([zeile(1, 12, { notiz: 'Amazon-Seite B0SEITE001: nur 12 von 12 Folgen geladen' })], kette(12), 1)), '1-12')
+const wechsel = [zeile(1, 12, { gemeldet_am: T(2) }), zeile(1, 12, { befund: 'kein_dub', gemeldet_am: T(1) })]
+gleich('Dieselbe Seite: die jüngste Aussage gilt', bereiche(urteil(wechsel, kette(12), 1)), '1-12')
+gleich('Gefragte Staffel jenseits der Liste', urteil(staffeln(12), kette(12), 9), null)
+const jeFolge = (s: number, n: number, x: Record<string, unknown> = {}) => Array.from({ length: n }, (_, i) => zeile(s, 1, { folge_nr: i + 1, ...x }))
+const gemischteFolgen = [...jeFolge(1, 3).slice(1), zeile(1, 1, { folge_nr: 1, befund: 'kein_dub' }), ...jeFolge(2, 3)]
+gleich('Gemischte Befunde ohne Kappung gelten je Folge', bereiche(urteil(gemischteFolgen, kette(6), 1)), '1-1n,2-6')
+gleich('Anime nennt keine gemessenen Staffeln', urteil(gemischteFolgen, kette(6), 1)?.staffeln, [])
+const doppelt = [...jeFolge(1, 3), zeile(1, 1, { folge_nr: 2, befund: 'kein_dub', seite: 'B0ANDERE02' }), ...jeFolge(1, 3, { seite: 'B0ANDERE02' }).filter((m) => m.folge_nr !== 2)]
+gleich('Widerspruch je Folge wird weitergereicht', urteil(doppelt, kette(3), 1)?.widersprueche, [2])
+gleich('Zusammengehängte Bereiche behalten ihre Belege', urteil([...jeFolge(1, 2), ...jeFolge(2, 2)], kette(4), 1)?.bereiche.map((b) => [b.von, b.bis, b.belegt]), [[1, 4, [1, 2, 3, 4]]])
+const anbieterListe = (seq: number[], folgen: number) => JSON.stringify(seq.map((s) => ({ seq: s, folgen })))
+const disney = [zeile(1, 12, { staffeln: anbieterListe([2, 1], 13), gemeldet_am: T(3) }), zeile(1, 12, { staffeln: anbieterListe([1, 2], 12), gemeldet_am: T(1) })]
+gleich('Disney-Liste: die jüngste gilt, nach Nummer sortiert', staffelGroessen(disney), [13, 13])
+
 /* Das Archiv: einmal je Lauf, nur Prime und Disney+, Nachspiel aus der Datei, Zurückgestelltes zählt nicht, Störung ist `null`. */
 async function archivFaelle(): Promise<void> {
   const tmp = mkdtempSync(join(tmpdir(), 'anbieterstaffeln-archiv-'))

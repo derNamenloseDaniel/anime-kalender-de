@@ -55063,3 +55063,13 @@
       checked: [1, 3]
   checkedAt: '2026-10-16'
   note: "Folgen 1–3 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, es-ES|Spanisch (Spanien), pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 3: Reign of Winter"
+
+# --- Anime2You-Automatik, 2027-01-01: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
+
+- anilistId: 97981
+  title: "Mary und die Blume der Hexen"
+  platform: joyn
+  dub: true
+  nurArtikel: true
+  checkedAt: '2027-01-01'
+  note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/ (2027-01-01): „»Mary und die Blume der Hexen« Laufzeit: 103 Minuten Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."

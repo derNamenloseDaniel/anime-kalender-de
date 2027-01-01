@@ -1,0 +1,14 @@
+## Prüfbereich des Zuordners: erst die Regel, dann die Hand (01.01.2027)
+
+Daniel, 30.12.2026: Melden ist unabhängig vom Zuordnen, der Zuordner arbeitet automatisch. Was er nicht kann, kommt in einen Prüfbereich; dort verbessert eine KI zuerst die Automatik und trägt nur von Hand ein, was keine Regel sicher kann.
+
+**Der Bereich:** `node tools/zuordner-ursachen.mjs` fasst `data/meldungen-liegen.json` nach Ursache zusammen, die größte zuerst. Stand 01.01.2027: 2100 Meldungen, 254 Sätze, 17 Ursachen. Ein Auftrag ist eine Ursache, nie ein einzelner Titel.
+
+**Ablauf je Ursache:**
+1. Die oberste Ursache nehmen, an der kein offener PR arbeitet. „Ohne Grund“ heißt: zuerst den Zuordner den Grund nennen lassen, sonst lässt sich nichts verbessern.
+2. Drei bis fünf Fälle Folge für Folge lesen (Meldung, Seite, unser Titel). Was hätte die richtige Zuordnung belegt?
+3. Die Regel im Zuordner bauen. Gegenprobe über alle Meldungen: Wie viele kommen neu an, und stimmt jede neue? Eine falsche Zuordnung ist schlimmer als eine offene; widersprechen sich zwei Zeichen, bleibt sie offen.
+4. Ergebnis in `data/zuordner-versuche.yaml`: `regel` mit PR und Rest, oder `nicht-automatisch` mit Begründung. Das Werkzeug zeigt den jüngsten Vermerk an der Ursache und bricht bei einem ohne Begründung ab.
+5. Erst bei `nicht-automatisch` von Hand eintragen, mit Beleg wie jeder andere (`data/dub-confirmed.yaml`).
+
+**Nie:** Daniel die Seite noch einmal melden lassen. Die Meldung liegt vor, eine bessere Regel ordnet sie beim nächsten Bau zu.

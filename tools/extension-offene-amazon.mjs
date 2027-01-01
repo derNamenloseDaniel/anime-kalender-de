@@ -40,6 +40,7 @@ const wurzel = process.env.AK_ROOT ?? resolve(dirname(fileURLToPath(import.meta.
 import yaml from 'js-yaml'
 import { belegeJeTitel, nurWegOhneSeite, wartendeTitel } from '../pipeline/lib/prime-wartet-termin.ts'
 import { mitFaelligen } from './prime-faellig.mjs'
+import { suchenNachLeererSeite } from './leere-prime-seiten.mjs'
 import { mitAngenommenen } from './pruefliste-angenommen.mjs'
 import { ladeHandbelege } from '../pipeline/lib/dub-confirmed.ts'
 import { mitSchwesterAdressen, schwesterSeiten } from './prime-schwester-seiten.mjs'
@@ -606,6 +607,8 @@ try {
   /* Noch keine Gegenprobe gelaufen — nichts zu suchen. */
 }
 if (zweiteAusgaben) console.log(`  ${zweiteAusgaben} Suchen nach einer zweiten Ausgabe mit deutschem Ton`)
+
+for (const [url, auftrag] of suchenNachLeererSeite(titel, belegeJeKennung, { istFortsetzung: istNachrangigeStaffel, nachschlag })) suche[url] ??= auftrag
 
 writeFileSync(
   resolve(wurzel, 'extension/offene-amazon-suche.js'),

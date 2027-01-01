@@ -40,7 +40,7 @@ import { istUnbekannteSeite, katalogTreffer, neuerZaehler, urteileUnbekannt, wid
 import { reiheJeTitel, staffelNummern, type Reiheneintrag } from './lib/staffel-nummern.ts'
 import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
 import { liegenGeblieben, schreibeMeldungenListe, type OhneZuordnung } from './lib/meldungen-liste.ts'
-import { gruendeJeMeldung, GRUND_UMLEITUNG, GRUND_WEG, schreibeLiegen, type Verworfen, wegNirgends } from './lib/meldungen-liegen.ts'
+import { grundNirgends, gruendeJeMeldung, GRUND_UMLEITUNG, schreibeLiegen, type Verworfen } from './lib/meldungen-liegen.ts'
 import { seiteFremd } from './lib/meldung-seite.ts'
 import { passtZuAndererStaffel } from './lib/folgenzahl-andere-staffel.ts'
 import { ladePruefTitel } from './lib/pruef-titel.ts'
@@ -361,10 +361,10 @@ for (const gruppe of jeAdresse.values()) {
       ids = eindeutig
       selbstZugeordnet++
       if (unbekannt) unbekanntZaehler.eindeutig++
-    } else if (wegNirgends(gruppe, unbekannt, eindeutig)) {
+    } else if (grundNirgends(gruppe, unbekannt, eindeutig)) {
       for (const x of gruppe) {
         erledigteIds.add(x.id)
-        verworfen.push({ id: x.id, url: x.url, plattform: x.plattform, grund: GRUND_WEG, am: heute })
+        verworfen.push({ id: x.id, url: x.url, plattform: x.plattform, grund: grundNirgends(gruppe, unbekannt, eindeutig)!, am: heute })
       }
       continue
     } else {
@@ -638,6 +638,7 @@ for (const gruppe of jeAdresse.values()) {
       plattform: p.plattform,
       befund: gruppe.map((x) => `St.${x.staffel ?? '?'}/Flg.${x.folge_nr ?? '?'} ${x.befund}`).join(', '),
       vorschlag: ids,
+      zuTun: 'Staffelaufteilung des Anbieters klären',
     })
     offenGeblieben.push(`${p.url} — ${zuordnung.problem}`)
     continue

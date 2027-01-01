@@ -6,6 +6,7 @@ import { liefereRohfolgen } from './pruefung-rohfolgen.ts'
 import { beantworteStand } from './pruefung-stand-fassung.ts'
 import { leseGemeldet } from './pruefung-gemeldet.ts'
 import { GEMELDET_SEKUNDEN, gemeldetSchluessel } from './pruefung-gemeldet-cache.ts'
+import { leseSeite, SEITE_SEKUNDEN } from './pruefung-seite.ts'
 import { type AusCache } from './cache-kurz.ts'
 import { abzuegeFuerBau } from './netflix-abzug.ts'
 import { allePruefungen, offenePruefungen } from './titelzeile-lesen.ts'
@@ -25,6 +26,12 @@ export async function beantwortePruefungLesen(k: LeseKontext) {
     const { request, env, antwort, ausCache } = k
     const fuer = new URL(request.url).searchParams.get('gemeldet')
     if (fuer) return gemeldetRoute(k, fuer)
+
+    const seite = new URL(request.url).searchParams.get('seite')
+    if (seite) return ausCache(async () => {
+      const stand = await leseSeite(env, seite)
+      return stand ? antwort(stand) : antwort({ error: 'Keine Amazon-Kennung' }, 400)
+    }, SEITE_SEKUNDEN)
 
     /**
      * **Eine Zahl, eine Stelle, die sie rechnet** (Netflix-Regel „gedeckt“: `pruefung-gedeckt.ts`, Wächter hält die Erweiterung gleich).

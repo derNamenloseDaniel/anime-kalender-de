@@ -1,0 +1,6 @@
+# Was an den Ursachen aus `node tools/zuordner-ursachen.mjs` schon versucht wurde. Je Versuch ein Eintrag, der jüngste unten:
+# - ursache: wortgleich aus der Ausgabe
+#   am: '2027-01-02'
+#   ergebnis: regel (Automatik verbessert) oder nicht-automatisch (erst dann von Hand eintragen)
+#   notiz: PR und was übrig bleibt, oder warum keine Regel es sicher kann
+[]

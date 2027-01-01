@@ -29,6 +29,7 @@ import { ladeAdnStaffelzuordnung } from './lib/adn-staffelzuordnung.ts'
 import { leseAnbieterStaffeln, summeFuerGruppe } from './lib/staffelsumme-gruppe.ts'
 import { ergaenzeUmEntfernte, mitEntfernten, staffelnMitAdresse } from './lib/entfernte-verweise.ts'
 import { log, readJson, ROOT, warn } from './lib/util.ts'
+import { schonGanzBelegt, type ReiheUrteil } from './lib/anbieterstaffeln-reihe.ts'
 import { ordneOhneNummer } from './lib/pruefungen-staffel-unbekannt.ts'
 import { adressKern, loadDubChecks } from './lib/dub-confirmed.ts'
 import { haengeBelegeAn } from './lib/belege-anhaengen.ts'
@@ -58,7 +59,7 @@ import { staffelEinsFremdeSeite } from './lib/pruefungen-staffel-eins.ts'
 import { nimmStaffelseiten } from './lib/pruefungen-staffelseite.ts'
 import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
 import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
-import { ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
+import { meldungsArchiv, ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
 import { merkeAnbieterStruktur } from './lib/anbieter-struktur-merken.ts'
 import { ergaenzeVorschlagsAdressen } from './lib/pruefungen-adressen-ergaenzen.ts'
 import { ordneNachFolgentitel } from './lib/folgentitel-nebenausgabe.ts'
@@ -290,6 +291,7 @@ for (const p of staffelseiten.rest) {
 let ueberFolgentitel = 0
 
 /** Die Reihe je Titel, aus dem gebauten Datensatz. */
+const archiv = meldungsArchiv(`${WORKER}/pruefung`, TOKEN)
 const reiheVon = reiheJeTitel(JSON.parse(readFileSync(resolve(ROOT, 'public/data/franchises.json'), 'utf8')) as Record<string, Reiheneintrag[]>)
 for (const gruppe of jeAdresse.values()) {
   abschnitte.push({ gruppe, ab: ohneZuordnung.length })
@@ -422,6 +424,8 @@ for (const gruppe of jeAdresse.values()) {
     ergänzt um Namen wie „Golden Kamuy 4". Lässt sich die Staffel nicht
     bestimmen, wird die Meldung nicht geschrieben und bleibt im Briefkasten.
   */
+  /* Die Staffelliste des Anbieters hat Titel und Bereiche bestimmt (`anbieterstaffeln-reihe.ts`). */
+  let ausReihe: ReiheUrteil | undefined
   {
     /*
       **Nur, wenn die ganze Gruppe eine Staffel meint** (18.09.2026). Eine Gruppe ist
@@ -473,9 +477,10 @@ for (const gruppe of jeAdresse.values()) {
         ids = ziel
         nachStaffelZugeordnet++
       } else if (!ziel.length && ids.some((id) => nummern.has(id))) {
-        const u = ordneOhneNummer({ p, staffelNr, nachUrl, gtiLage, anbieterStruktur })
-        if (u.art === 'titel') {
+        const u = await ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste, archiv, nachUrl, gtiLage, anbieterStruktur })
+        if (u.art === 'titel' || u.art === 'reihe') {
           ids = u.ids
+          if (u.art === 'reihe') ausReihe = u.urteil
           nachStaffelZugeordnet++
         } else if (u.art === 'offen') {
           liegenGeblieben(offenGeblieben, ohneZuordnung, p, u.grund, ids, u.zuTun)
@@ -599,7 +604,7 @@ for (const gruppe of jeAdresse.values()) {
   for (const x of gruppe) if (!riegelIds.has(x.id)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
   /* Ein Cartoon mit vielen Disney+-Staffeln: jede zählt für sich, statt alle übereinander (Die Simpsons, 27.12.2026). */
-  const { cartoon, nichtAngekommen } = ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
+  const { cartoon, nichtAngekommen } = ausReihe ? { cartoon: ausReihe, nichtAngekommen: [] } : ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
   const summenGrund = staffeln.length === 1 && !cartoon ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
   if (summenGrund && gruppe.some((x) => x.folge_nr != null)) {
     liegenGeblieben(offenGeblieben, ohneZuordnung, p, summenGrund, ids, 'Folgenzählung klären')
@@ -674,6 +679,10 @@ for (const gruppe of jeAdresse.values()) {
     if (gekappt !== eigene) warn(`Titel ${id}: ${beschreibeBereiche(eigene)} über der Folgenzahl ${t?.episodes} — ${gekappt.length ? 'gekappt' : 'verworfen'}`)
     if ((cartoon || gekappt !== eigene) && !gekappt.length) continue
     eigene = gekappt
+    if (ausReihe && schonGanzBelegt(handbelege, id, p.plattform, p.url, eigene)) {
+      for (const x of gruppe) erledigteIds.add(x.id)
+      continue
+    }
 
     /**
      * **Ein Eintrag ohne Aussage darf gar nicht erst entstehen.**
@@ -718,7 +727,8 @@ for (const gruppe of jeAdresse.values()) {
       continue
     }
 
-    kopfZeilenDerGruppe({ zeilen, id, t, p, gruppe })
+    /* Der Beleg aus der Staffelliste gilt der Serie: Er steht an ihrer Adresse, nicht an der Seite einer Staffel. */
+    kopfZeilenDerGruppe({ zeilen, id, t, p: ausReihe ? { ...p, seiten_kennung: null } : p, gruppe })
     urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe, staffelnGemessen: cartoon?.staffeln })
     uebernommen++
     geschrieben++

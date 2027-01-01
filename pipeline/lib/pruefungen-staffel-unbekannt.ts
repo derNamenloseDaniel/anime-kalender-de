@@ -3,26 +3,54 @@
  * (Aufrufer: `fetch-pruefungen.ts`.)
  */
 import { amazonTitelAdresse } from './amazon-adresse.js'
+import { ordneUeberAnbieterstaffeln, type ReiheUrteil } from './anbieterstaffeln-reihe.ts'
+import type { meldungsArchiv } from './meldungen-nachlesen.ts'
 import { bekannteNetflixStaffeln } from './netflix-staffeln-bekannt.ts'
 import { KEIN_GTI_URTEIL, titelUeberGti } from './prime-gti-titel.ts'
-import type { Pruefung } from './pruefungen-hilfen.ts'
+import type { ListenTitel, Pruefung } from './pruefungen-hilfen.ts'
+import { eigenerSchnitt } from './pruefungen-je-staffel.ts'
+import { hauptStaffeln, type Reiheneintrag } from './staffel-nummern.ts'
 import { log } from './util.ts'
 import { schluesselAdresse } from './zuordnung.ts'
 
 export type OhneNummer =
   /** Genau ein Titel nimmt die Staffel auf. */
   | { art: 'titel'; ids: number[] }
+  /** Die Staffelliste aus allen Meldungen der Adresse geht in der Reihe auf (`anbieterstaffeln-reihe.ts`). */
+  | { art: 'reihe'; ids: number[]; urteil: ReiheUrteil }
   /** Netflix' eigene Aufteilung verteilt weiter unten. */
   | { art: 'netflix' }
   | { art: 'offen'; grund: string; zuTun: string }
 
-export function ordneOhneNummer({ p, staffelNr, nachUrl, gtiLage, anbieterStruktur }: {
+interface Gruppe {
   p: Pruefung
+  gruppe: Pruefung[]
+  ids: number[]
   staffelNr: number
+  reihe: Reiheneintrag[]
+  liste: ListenTitel[]
+  archiv: ReturnType<typeof meldungsArchiv>
+}
+
+/** Nur Prime und Disney+ mit Titeladresse (eine Suchadresse schriebe je Staffel einen eigenen Weg); die Reihe beginnt beim Auftragstitel. */
+async function ueberReihe({ p, gruppe, ids, staffelNr, reihe, liste, archiv }: Gruppe): Promise<ReiheUrteil | null> {
+  if (!['primevideo', 'disneyplus'].includes(p.plattform) || /\/s\?/.test(p.url)) return null
+  const haupt = hauptStaffeln(reihe)
+  if (!haupt.length || !ids.includes(haupt[0]!.id)) return null
+  const alle = await archiv(p.plattform, p.url)
+  if (!alle) return null
+  const kette = haupt.map((m) => {
+    const t = liste.find((x) => x.id === m.id)
+    return { id: m.id, folgen: t?.episodes, schnitt: t && eigenerSchnitt(t) }
+  })
+  return ordneUeberAnbieterstaffeln({ gruppe, alle: alle as unknown as Pruefung[], kette, staffelNr })
+}
+
+export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste, archiv, nachUrl, gtiLage, anbieterStruktur }: Gruppe & {
   nachUrl: ReadonlyMap<string, number[]>
   gtiLage: Parameters<typeof titelUeberGti>[1]
   anbieterStruktur: Record<string, unknown>
-}): OhneNummer {
+}): Promise<OhneNummer> {
   /*
     **Die Seite der Staffel kennt den Titel, auch wenn die Zählung ihn nicht kennt.**
 
@@ -54,6 +82,11 @@ export function ordneOhneNummer({ p, staffelNr, nachUrl, gtiLage, anbieterStrukt
   if (bekannt.some((st) => st.seq === staffelNr)) {
     log(`Staffel ${staffelNr} von ${p.url}: über Netflix' Staffelaufteilung verteilt`)
     return { art: 'netflix' }
+  }
+  const urteil = await ueberReihe({ p, gruppe, ids, staffelNr, reihe, liste, archiv })
+  if (urteil) {
+    log(`Staffel ${staffelNr} von ${p.url}: laut Staffelliste des Anbieters in Titel ${urteil.id}`)
+    return { art: 'reihe', ids: [urteil.id], urteil }
   }
   return { art: 'offen', grund: `Staffel ${staffelNr} in der Reihe nicht zu bestimmen`, zuTun: `Seite ${kennung || p.url} als Verweis an den Titel von Staffel ${staffelNr} eintragen` }
 }

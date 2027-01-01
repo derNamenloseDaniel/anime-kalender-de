@@ -8,7 +8,7 @@
  * Es endet von selbst: Sobald ein Beleg des Titels über `bis` hinausreicht, keine Folgenbereiche braucht oder seine Staffeln nennt
  * (`staffelnGemessen`), wird nichts mehr nachgelesen. Geschrieben oder abgehakt wird dafür nichts.
  */
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ladeYaml } from './lauf-speicher.ts'
 import { log, ROOT, warn } from './util.ts'
@@ -58,15 +58,15 @@ interface Seite {
   weiter?: number | null
 }
 
-/** Alle Meldungen des Briefkastens zu `urls`, seitenweise; `null` bei einer Störung. */
-async function leseAlle(adresse: string, token: string, urls: ReadonlySet<string>): Promise<Meldung[] | null> {
+/** Alle Meldungen des Briefkastens, die `passt`, seitenweise; `null` bei einer Störung. */
+async function leseAlle(adresse: string, token: string, passt: (m: Meldung) => boolean): Promise<Meldung[] | null> {
   const aus: Meldung[] = []
   let nach: number | null = 0
   while (nach !== null) {
     const r: Response = await fetch(`${adresse}?alle=1&nach=${nach}`, { headers: { Authorization: `Bearer ${token}` } })
     if (!r.ok) return null
     const { pruefungen, weiter } = (await r.json()) as Seite
-    aus.push(...pruefungen.filter((m) => urls.has(m.url)))
+    aus.push(...pruefungen.filter(passt))
     /* Nur vorwärts: Eine Antwort, die auf der Stelle tritt, darf den Lauf nicht festhalten. */
     nach = weiter && weiter > nach ? weiter : null
   }
@@ -77,7 +77,8 @@ async function leseAlle(adresse: string, token: string, urls: ReadonlySet<string
 export async function mitNachgelesenen<T extends Meldung>(offene: T[], adresse: string, token: string, wurzel = ROOT): Promise<T[]> {
   const faelle = offeneNachlesefaelle(ladeBelege(wurzel))
   if (!faelle.length) return offene
-  const alle = await leseAlle(adresse, token, new Set(faelle.map((f) => f.url)))
+  const urls = new Set(faelle.map((f) => f.url))
+  const alle = await leseAlle(adresse, token, (m) => urls.has(m.url))
   if (!alle) {
     warn(`Meldungen nachlesen: Briefkasten antwortet nicht — ${faelle.map((f) => f.id).join(', ')} bleiben für den nächsten Lauf`)
     return offene
@@ -93,4 +94,36 @@ export async function mitNachgelesenen<T extends Meldung>(offene: T[], adresse: 
 export function ohneNachgelesene(erledigt: Set<number>, meldungen: readonly Meldung[]): Set<number> {
   for (const m of meldungen) if (m.nachgelesen) erledigt.delete(m.id)
   return erledigt
+}
+
+type ArchivZeile = Meldung & { plattform: string }
+
+/**
+ * **Jede Meldung einer Adresse, auch die abgehakte** (`anbieterstaffeln-reihe.ts`): Die Staffelliste des Anbieters steht nur
+ * über alle zusammen fest. Gelesen wird einmal je Lauf und erst bei Bedarf. Wie der offene Stapel liegt der Auszug für das
+ * Eingrenzen daneben (`MELDUNGEN_SICHERN`/`MELDUNGEN_ANTWORT`, Endung `.alle`); Zurückgestelltes (`MELDUNGEN_OHNE`) zählt nicht.
+ * `null`: Störung, dann wird nichts zugeordnet.
+ */
+export function meldungsArchiv(adresse: string, token: string): (plattform: string, url: string) => Promise<ArchivZeile[] | null> {
+  let stapel: Promise<ArchivZeile[] | null> | undefined
+  const lies = async (): Promise<ArchivZeile[] | null> => {
+    const nachspiel = process.env.MELDUNGEN_ANTWORT
+    const sichern = process.env.MELDUNGEN_SICHERN
+    const ohneDatei = process.env.MELDUNGEN_OHNE
+    let alle: ArchivZeile[] | null
+    if (nachspiel) alle = existsSync(`${nachspiel}.alle`) ? (JSON.parse(readFileSync(`${nachspiel}.alle`, 'utf8')) as ArchivZeile[]) : null
+    else {
+      const passt = (m: Meldung) => ['primevideo', 'disneyplus'].includes((m as ArchivZeile).plattform)
+      alle = (await leseAlle(adresse, token, passt)) as ArchivZeile[] | null
+      if (alle && sichern) writeFileSync(`${sichern}.alle`, JSON.stringify(alle))
+    }
+    if (!alle) warn('Meldungsarchiv nicht lesbar: Anbieterstaffeln bleiben für den nächsten Lauf offen')
+    if (!alle || !ohneDatei) return alle
+    const ohne = new Set(JSON.parse(readFileSync(ohneDatei, 'utf8')) as number[])
+    return alle.filter((m) => !ohne.has(m.id))
+  }
+  return async (plattform, url) => {
+    stapel ??= lies()
+    return (await stapel)?.filter((m) => m.plattform === plattform && m.url === url) ?? null
+  }
 }

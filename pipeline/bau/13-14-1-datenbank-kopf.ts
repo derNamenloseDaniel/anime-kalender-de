@@ -20,7 +20,8 @@ const kb = (n: number): string => (n / 1024).toFixed(1)
 export function schreibeDatenbankKopf(): void {
   const cartoons = liesWestliche()
   const kern = readJson<Title[]>(`${OUT}/titles-core.json`, [])
-  const kacheln = fuelleAuf(readJson<DuenneListe>(`${OUT}/${DB_KACHEL_DATEI}.json`, { kern: '', titel: [] }), kern) ?? []
+  const kacheln = fuelleAuf(readJson<DuenneListe>(`${OUT}/${DB_KACHEL_DATEI}.json`, { kern: '', titel: [] }), kern)
+  if (!kacheln?.length) throw new Error('datenbank-kacheln.json passt nicht zu titles-core.json oder ist leer — Bau abgebrochen.')
   const releases = readJson<Release[]>(`${OUT}/releases.json`, [])
   const heute = todayIso()
   const { liste, gesamt } = vorgabeListe(kacheln, cartoons, kern, releases, heute)

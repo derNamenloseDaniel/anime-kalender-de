@@ -19,6 +19,11 @@ export const OHNE_SERIE: Record<number, string> = {
   [-47480]: 'Die Tom und Jerry Show: die Figur „tom-und-jerry“ hat keine Serie im Katalog',
   [-38693]: 'LEGO Ninjago: Meister des Spinjitzu: 15 Ninjago-Serien, keine trägt den Namen des Titels (Sammeltitel über viele Staffeln)',
 }
+/**
+ * Bakugan: Die Serienseiten passen zum Namen, TOGGO führt sie aber mit 11 Minuten je Folge (`masse.minuten`, Stand 01.01.2027), unsere Titel mit 22 bis 25.
+ * Faktor 0,44 bis 0,50, also unter der Grenze; keine Fehlzuordnung. Der neue Sammlerstand brachte die Maße erst mit (Lauf 53080268735, Issue 8759).
+ */
+export const LAUFZEIT_ANDERS = new Set([108852, 116415, 131096, 146885, 169826, 177166])
 /* Titel ohne Link, die `data/toggo.json` einer Serie zuordnet, stehen mit Beleg unter `falsch` in `data/curated/toggo-seiten.yaml`. */
 
 const lies = <T>(pfad: string): T | undefined => (existsSync(pfad) ? (JSON.parse(readFileSync(pfad, 'utf8')) as T) : undefined)
@@ -57,7 +62,7 @@ const katalogFehlend = fehlend.filter((t) => !fest.has(t.id))
 const serienIds = new Map(daten.katalog.map((s) => [s.uname, s.id]))
 const unpassend = anime.filter((t) => {
   const masse = (t.watchLinks ?? []).map((w) => toggoDatei?.masse?.[serienIds.get(serienName(w.url) ?? '') ?? '']).find(Boolean)
-  return masse !== undefined && !laufzeitPasst(t.runtimeMin, masse.minuten)
+  return masse !== undefined && !LAUFZEIT_ANDERS.has(t.id) && !laufzeitPasst(t.runtimeMin, masse.minuten)
 })
 
 let fehler = 0

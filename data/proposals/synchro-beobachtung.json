@@ -79,6 +79,13 @@
       "seit": "2026-12-06"
     },
     {
+      "titel": "The Cat and the Dragon Staffel 2",
+      "id": 217011,
+      "anbieter": "unbekannt",
+      "start": "2027-01-02",
+      "seit": "2026-12-13"
+    },
+    {
       "titel": "The Kept Man of the Princess Knight",
       "id": 186741,
       "anbieter": "unbekannt",
@@ -352,13 +359,6 @@
       "seit": "2026-12-10"
     },
     {
-      "titel": "The Cat and the Dragon Staffel 2",
-      "id": 217011,
-      "anbieter": "unbekannt",
-      "start": "2027-01-09",
-      "seit": "2026-12-13"
-    },
-    {
       "titel": "Mashle: Magic and Muscles - Staffel 3",
       "id": 177704,
       "anbieter": "unbekannt",
@@ -513,13 +513,6 @@
       "seit": "2026-12-19"
     },
     {
-      "titel": "Bitte zieh dich an, Takamine!",
-      "id": 179965,
-      "anbieter": "disc",
-      "start": "2027-01-15",
-      "seit": "2026-12-16"
-    },
-    {
       "titel": "Mobile Suit Gundam Seed Freedom Zero",
       "id": 183692,
       "anbieter": "unbekannt",
@@ -577,6 +570,13 @@
     }
   ],
   "abgeloest": [
+    {
+      "titel": "Bitte zieh dich an, Takamine!",
+      "id": 179965,
+      "anbieter": "disc",
+      "start": "2027-01-15",
+      "seit": "2026-12-16"
+    },
     {
       "titel": "Warriors Brisk in Snow",
       "id": 122510,

@@ -15,7 +15,7 @@ export const titelMitLeererSeite = (titel, belegeJeKennung, istFortsetzung) =>
     const belege = belegeJeKennung.get(t.id) ?? []
     const leer = new Set(belege.filter(istLeer).map((b) => kennung(b.url)))
     if (!leer.size || istFortsetzung(t)) return false
-    const hatSeite = (t.streams ?? []).some((s) => s.platform === 'primevideo' && s.url && !/\/s\?/.test(s.url))
+    const hatSeite = (t.streams ?? []).some((s) => s.platform === 'primevideo' && s.url && !/\/s\?/.test(s.url) && !leer.has(kennung(s.url)))
     return !hatSeite && belege.every((b) => leer.has(kennung(b.url ?? '')))
   })
 

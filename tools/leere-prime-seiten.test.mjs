@@ -53,6 +53,7 @@ const LEERE = { url: ALT, staffelseiteGesperrt: true, note: 'x, nur-staffelseite
 const offen = (belege, streams = [], fortsetzung = false) => titelMitLeererSeite([{ id: 1, streams }], new Map([[1, belege]]), () => fortsetzung).length === 1
 assert.equal(offen([LEERE]), true)
 assert.equal(offen([]), false, 'kein Beleg')
+assert.equal(offen([LEERE], [{ platform: 'primevideo', url: ALT }]), true, 'der leere Weg selbst, noch im Bestand, ist keine andere Seite')
 assert.equal(offen([LEERE], [], true), false, 'Fortsetzung: die Suche führt auf Staffel 1')
 assert.equal(offen([{ ...LEERE, note: 'x, nur-staffelseite=1' }]), false, 'nur in der Region gesperrt')
 assert.equal(offen([{ url: ALT, available: false, note: 'ohne-folgen=1' }]), false, 'Zeichen ohne Sperre')

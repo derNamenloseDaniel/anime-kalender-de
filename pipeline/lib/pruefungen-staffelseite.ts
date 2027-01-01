@@ -34,14 +34,24 @@ function titelDerSeite(seite: string, quellen: { handbelege: DubCheck[]; nachUrl
   return [...new Set([...ausBelegen, ...ausWegen, ...ausFolgen])]
 }
 
-const zeilenFuer = (id: number, t: ListenTitel | undefined, p: Pruefung): string[] => {
+/**
+ * Der Titel des Auftrags an dessen eigener Adresse (01.01.2027): Die Prüfliste nennt viele Seiten mit Amazons gti, geöffnet wird eine andere
+ * Kennung, und die Seite gehörte dann niemandem. Die Erweiterung schickt `titel_id` nur mit, wenn die Seite die des Auftrags ist.
+ */
+const auftragsAdresse = (p: Pruefung, nachUrl: Map<string, number[]>): string | null => {
+  const schluessel = schluesselAdresse(p.url)
+  if (p.titel_id == null || schluessel === schluesselAdresse(amazonTitelAdresse(p.seiten_kennung!))) return null
+  return nachUrl.get(schluessel)?.includes(p.titel_id) ? p.url : null
+}
+
+const zeilenFuer = (id: number, t: ListenTitel | undefined, p: Pruefung, url: string): string[] => {
   const name = t?.titleDe ?? t?.titleEn
   return [
     '',
     `- anilistId: ${id}`,
     ...(name ? [`  title: ${JSON.stringify(name)}`] : []),
     '  platform: primevideo',
-    `  url: ${amazonTitelAdresse(p.seiten_kennung!)}`,
+    `  url: ${url}`,
     '  staffelseiteGesperrt: true',
     ...(typeof p.staffel === 'number' ? [`  staffel: ${p.staffel}`] : []),
     `  checkedAt: '${berlinDatum(p.gemeldet_am)}'`,
@@ -67,11 +77,13 @@ export function nimmStaffelseiten(o: {
   let geschrieben = 0
   let ohneTitel = 0
   for (const p of seiten) {
-    const ids = titelDerSeite(p.seiten_kennung!, o)
-    for (const id of ids) o.zeilen.push(...zeilenFuer(id, o.liste.find((t) => t.id === id), p))
-    geschrieben += ids.length
+    const wege = titelDerSeite(p.seiten_kennung!, o).map((id) => ({ id, url: amazonTitelAdresse(p.seiten_kennung!) }))
+    const auftrag = auftragsAdresse(p, o.nachUrl)
+    if (auftrag) wege.push({ id: p.titel_id!, url: auftrag })
+    for (const { id, url } of wege) o.zeilen.push(...zeilenFuer(id, o.liste.find((t) => t.id === id), p, url))
+    geschrieben += wege.length
     o.erledigteIds.add(p.id)
-    if (ids.length) continue
+    if (wege.length) continue
     ohneTitel++
     o.verworfen.push({ id: p.id, url: amazonTitelAdresse(p.seiten_kennung!), plattform: p.plattform, grund: GRUND_OHNE_TITEL, am: o.heute })
   }

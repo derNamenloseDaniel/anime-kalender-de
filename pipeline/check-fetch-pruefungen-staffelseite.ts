@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import yaml from 'js-yaml'
+import { titelMitLeererSeite } from '../tools/leere-prime-seiten.mjs'
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), '..')
 const tsx = createRequire(join(wurzel, 'package.json')).resolve('tsx/cli')
@@ -25,8 +26,9 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 
 const detail = (kennung: string) => `https://www.amazon.de/gp/video/detail/${kennung}`
 const titel = (id: number, titleDe: string, url: string) => ({ id, titleDe, format: 'TV', episodes: 500, streams: [{ platform: 'primevideo', url }] })
+const GTI = 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.11111111-2222-3333-4444-555555555555'
 /** Eine lange Serie mit einer Kennung und einer Staffelseite als Weg, daneben ein zweiter Titel. */
-const BESTAND = [titel(900301, 'Sperrprobe', detail('B0SPERRE01')), titel(900302, 'Nachbarprobe', 'https://www.amazon.de/dp/B0SPERRE05')]
+const BESTAND = [titel(900301, 'Sperrprobe', detail('B0SPERRE01')), titel(900302, 'Nachbarprobe', 'https://www.amazon.de/dp/B0SPERRE05'), titel(900303, 'Gtiprobe', GTI)]
 const ZUGEORDNET = { [`${detail('B0SPERRE01')}#1`]: { titleId: 900302, seite: 'B0SPERRE03', plattform: 'primevideo', folgen: [] } }
 const HANDBELEG = `- anilistId: 900301\n  title: "Sperrprobe"\n  platform: primevideo\n  url: ${detail('B0SPERRE02')}\n  dub: true\n  checkedAt: '2026-10-16'\n  note: "Tonspuren: Deutsch — Amazon-Seite B0SPERRE02: alle 20 Folgen geprüft"\n`
 
@@ -54,7 +56,7 @@ const meldung = (nr: number, seite: string, o: Record<string, unknown> = {}, mar
   ...o,
 })
 
-type Beleg = { anilistId: number; url?: string; dub?: boolean; available?: boolean; staffelseiteGesperrt?: boolean; staffel?: number; checkedAt?: string }
+type Beleg = { anilistId: number; url?: string; note?: string; dub?: boolean; available?: boolean; staffelseiteGesperrt?: boolean; staffel?: number; checkedAt?: string }
 
 function lauf(meldungen: unknown[], extra: string[] = []) {
   const tmp = mkdtempSync(join(tmpdir(), 'fetch-pruefungen-staffelseite-'))
@@ -96,6 +98,19 @@ pruefe('Staffelnummer und Tag der Meldung stehen dabei, ohne Nummer fehlt das Fe
 pruefe('Seite ohne Titel: verworfen mit Grund, kein Beleg über den Namen geraten', a.verworfen.length === 1 && a.verworfen[0]!.id === 960005 && a.verworfen[0]!.grund.includes('gehört zu keinem Titel') && !an('B0SPERRE09').length, a.verworfen)
 pruefe('der Lauf zählt: 5 gemeldet, 5 Belege, 1 verworfen', a.ausgabe.includes('5 gesperrte Staffelseite(n) gemeldet: 5 Beleg(e), 1 ohne Titel verworfen'), a.ausgabe.slice(-400))
 pruefe('Schlusszeile zählt die Belege mit, alle fünf Meldungen werden abgehakt', a.ausgabe.includes('5 Einträge geschrieben') && a.ausgabe.includes('5 Meldungen werden nach dem Commit abgehakt'), a.ausgabe.slice(-400))
+
+console.log('\nAuftrag mit gti: geöffnet wird eine andere Kennung, die Seite führt keine Folgen')
+/* Wortlaut der Notiz wie `extension/prime-meldung-koerper.js` sie für eine belegt leere Seite der Prüfliste baut. */
+const LEER = { url: GTI, titel_id: 900303, titel: 'Gtiprobe', staffel: 1, notiz: 'Amazon-Seite B0SPERRE08: nur 0 von null Folgen geladen — Rest ungeprüft, Abos: keine Angabe, nur-staffelseite=1, ohne-folgen=1, zugang=abo' }
+const gti = lauf([meldung(6, 'B0SPERRE08', LEER)])
+pruefe('die Sperre steht an der Adresse des Auftrags, mit dem ganzen Vermerk', gti.belege.length === 1 && gti.belege[0]!.anilistId === 900303 && gti.belege[0]!.url === GTI && gti.belege[0]!.staffelseiteGesperrt === true && gti.belege[0]!.note === LEER.notiz, gti.belege)
+const gesucht = (belege: Beleg[], url = GTI) => titelMitLeererSeite([titel(900303, 'Gtiprobe', url)], new Map([[900303, belege]]), () => false).length
+pruefe('aus genau diesem Beleg wird ein Suchauftrag, auch solange der Weg noch im Bestand steht', gesucht(gti.belege) === 1 && gesucht(gti.belege, detail('B0SPERRE07')) === 0)
+pruefe('zwei gti-Adressen sind zwei Seiten', gesucht(gti.belege, GTI.replace('1111', '9999')) === 0)
+const fremd = lauf([meldung(7, 'B0SPERRE08', { ...LEER, titel_id: null }), meldung(8, 'B0SPERRE08', { ...LEER, titel_id: 900301 })])
+pruefe('ohne Titel des Auftrags oder mit einem, dem die Adresse nicht gehört: verworfen', fremd.belege.length === 0 && fremd.verworfen.length === 2, fremd.belege)
+const eigene = lauf([meldung(9, 'B0SPERRE01', { url: 'https://www.amazon.de/dp/B0SPERRE01', titel_id: 900301 })])
+pruefe('Auftrag und Seite sind dieselbe Adresse: kein zweiter Beleg', eigene.belege.filter((b) => b.anilistId === 900301).length === 1, eigene.belege)
 
 console.log('\nGegenfälle')
 const ohne = lauf([meldung(1, 'B0SPERRE01', {}, '')])

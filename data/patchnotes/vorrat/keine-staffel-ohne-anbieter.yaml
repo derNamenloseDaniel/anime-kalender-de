@@ -1,0 +1,5 @@
+kategorie: bugfix
+thema: links
+titel: ['Vampirina', 'Die Simpsons', 'LEGO Ninjago: Meister des Spinjitzu']
+wartetAuf: 'Nächster Bestandsbau nach dem Merge. Probe: Vampirina (-74323) hat in public/data/cartoons.json bei disneyplus nur noch einen Weg mit teilBereich 1–49.'
+seit: '2027-01-01'

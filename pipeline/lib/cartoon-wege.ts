@@ -66,3 +66,12 @@ export function verteileWeg(
   const je = bereiche.map((b) => wegJeStaffel(weg, b, jwStand(b.nr)))
   return je.some((w) => w.dub === true || w.dubQuelle) ? je : [weg]
 }
+
+/**
+ * **Kein Weg für eine Staffel, die der Anbieter nicht führt** (01.01.2027). Der ganze Weg belegt nur „der Anbieter hat die Serie“; die Verteilung
+ * machte daraus „Staffel 2 bei Disney+, Sprache offen“, obwohl Disney+ von Vampirina nur Staffel 1 hat. `fehlt` nennt diese Staffeln; ein eigenes
+ * Urteil (Ja oder Nein) geht vor. Erwartet die Wege aus `verteileWeg`: einer je Staffel, oder der unverteilte Weg, der bleibt.
+ */
+export function nurGefuehrteStaffeln(teile: StreamLink[], bereiche: StaffelBereich[], fehlt: (staffelNr: number) => boolean): StreamLink[] {
+  return teile.length < 2 ? teile : teile.filter((w, i) => w.dub !== undefined || !fehlt(bereiche[i]!.nr))
+}

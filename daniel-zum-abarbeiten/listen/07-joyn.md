@@ -1,15 +1,8 @@
 # Joyn: was noch zu prüfen ist
 
-Stand 2027-01-01 · **1 offene Verweise** in **1 Zeilen**.
+Stand 2027-01-01 · **keine Verweise ohne Angabe**.
 
-Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Die Kurzschrift zum
-Antworten steht in [07-alle-anbieter.md](07-alle-anbieter.md).
-
-**Warum dieser Anbieter unsicher ist:** Joyn nennt die Sprachfassung nirgends öffentlich.
-
-| # | Datum | Reihe | Noch zu bestätigen |
-|---|---|---|---|
-| 1 | 2026-12-31 | Mary und die Blume der Hexen | [Hauptserie]() |
+Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**.
 
 ## Nur angenommen, Seite nie gelesen (62)
 

@@ -10,6 +10,7 @@ import { isDeepStrictEqual } from 'node:util'
 import type { FilmRoh } from './lib/animationsfilm-roh.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
 import type { Title } from '../shared/types.ts'
+import type { SynopsisEintrag } from './bau/13-1-anreichern.ts'
 
 const SERIE = -76718
 const FILM = -100430162
@@ -26,6 +27,7 @@ const { mitHandkorrekturen } = await import('./lib/cartoon-aufnahme.ts')
 const { schreibeAnimationsfilme } = await import('./bau/animationsfilme.ts')
 const { ergaenzeFilmWege } = await import('./bau/film-wege.ts')
 const { alteAdressen } = await import('./lib/seiten-umleitungen.ts')
+const { mitSerienAngeboten } = await import('./lib/serie-als-film.ts')
 
 let verletzt = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -59,10 +61,27 @@ schreibe('data/animationsfilme.json', { [FILM]: film(FILM, 'Revolting Rhymes'), 
 schreibe('data/justwatch-audio.json', { [SERIE]: { angebote: [{ anbieter: 'Apple TV Store', art: 'BUY', audio: [], url: APPLE }] } })
 schreibeAnimationsfilme([])
 const filme = (await import('./lib/util.ts')).readJson<Title[]>('public/data/animationsfilme.json', [])
-const eintraege: Record<number, { wege?: { url: string }[] }> = {}
+const eintraege: Record<number, SynopsisEintrag> = {}
 ergaenzeFilmWege(eintraege, filme)
 pruefe('das Angebot der Serie steht als Weg am Film', (eintraege[FILM]?.wege ?? []).map((w) => w.url), [APPLE])
 pruefe('am anderen Film nicht', (eintraege[-100000007]?.wege ?? []).map((w) => w.url), [])
+
+/* Zwei Paare und ein Film, der fehlt: Die Tonspur kommt nur mit, wo JustWatch sie nennt. */
+const dazu = mitSerienAngeboten(
+  {
+    '-100000001': film(-100000001, 'Eins'),
+    '-100000002': film(-100000002, 'Zwei'),
+  },
+  {
+    '-1': { angebote: [{ anbieter: 'Apple TV Store', art: 'BUY', audio: ['de', 'en'], url: APPLE }] },
+    '-2': { angebote: [{ anbieter: 'Rakuten TV', art: 'RENT', audio: ['en'], url: APPLE }] },
+  },
+  { [-3]: -100000003, [-1]: -100000001, [-2]: -100000002 },
+)
+pruefe('die Angebote hängen hinter den eigenen, deutscher Ton nur wie gemessen', Object.values(dazu).map((f) => f.jw!.map((a) => [a.anbieter, a.de ?? false])), [
+  [['Netflix', false], ['Apple TV Store', true]],
+  [['Netflix', false], ['Rakuten TV', false]],
+])
 
 const liste = alteAdressen({
   zusammengefuehrt: [],

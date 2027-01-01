@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { Title } from '@shared/types.ts'
 import { ohneStreamingWeg } from '@shared/ohne-weg.ts'
-import { loadDiscAusgaben, loadGeschichte, loadKinoZuletzt, loadNews, loadSynopsis } from '../../lib/data.ts'
+import { loadDiscAusgaben, loadNews, loadSynopsis } from '../../lib/data.ts'
+import { loadGeschichte, loadKinoZuletzt } from '../../lib/data-panel.ts'
 import { holeVerzeichnis } from './folgen-bereich.tsx'
 import { loadOhneWeg } from './ohne-weg.ts'
 

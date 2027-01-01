@@ -1,7 +1,8 @@
 import { readJson, log } from '../lib/util.ts'
 import { ladeVorstand } from '../lib/vorstand.ts'
 import { adressKern, dubKey, type DubCheck } from '../lib/dub-confirmed.ts'
-import { handStichtGegenLink, istTot, juengsteJeKern } from '../lib/link-befund.ts'
+import { handGesehenAm } from '../lib/hand-gesehen.ts'
+import { handStichtGegenLink, istTot, juengsteJeKern, ohneWiderlegte } from '../lib/link-befund.ts'
 import { deutscheWegeJeTitel, hat404, netflix404EntferntNicht, wegBelegtDeutsch } from '../lib/link-rauschen.ts'
 import { ladeGewerteteBefunde, ungewertetZeile } from '../lib/netflix-404-gate.ts'
 import { type Title, type PlatformId } from '../../shared/types.ts'
@@ -108,8 +109,11 @@ interface Lage {
   zaehler: Zaehler
 }
 
-/** Antwortstatus je Anbieter-Adresse: der jüngste Befund einer Seite gilt, egal unter welcher Schreibweise sie gemessen wurde. */
-function baueLinkBefunde() {
+/**
+ * Antwortstatus je Anbieter-Adresse: der jüngste Befund einer Seite gilt, egal unter welcher Schreibweise sie gemessen wurde.
+ * `gesehen` (Adresskern → Tag) widerlegt ältere Abgänge. Hier und nicht an den Lesestellen: Bis 01.01.2027 kannte die Ausnahme nur der erste Filter.
+ */
+function baueLinkBefunde(gesehen: ReadonlyMap<string, string>) {
   /** Antwortstatus je Anbieter-Adresse aus `pipeline/check-links.ts`. */
   const { befunde: linkBefundeRoh, ungewertet: netflix404Ungewertet } = ladeGewerteteBefunde(todayIso())
   const zeile404 = ungewertetZeile(netflix404Ungewertet)
@@ -124,7 +128,7 @@ function baueLinkBefunde() {
     die exakte Schreibweise einen **älteren** Eintrag hat (29.09.2026, „The Dragon Dentist").
     So bleiben alle zehn Nachschlagestellen, wie sie sind.
   */
-  const befundJeKern = juengsteJeKern(linkBefundeRoh)
+  const befundJeKern = ohneWiderlegte(juengsteJeKern(linkBefundeRoh), gesehen)
   const linkBefunde = new Proxy(linkBefundeRoh, {
     /*
     **Dieselbe Seite, zwei Adressformen — der jüngste Befund entscheidet** (29.09.2026).
@@ -505,7 +509,8 @@ export function werteLinkpruefungAus({
     kanalMitEntfernt: 0,
   }
   const { ytAudio, ytTrailer, deutscheKanaele } = ladeYoutubeBefunde(ytKanal, ytKauf)
-  const { linkBefunde, lautPruefungTot } = baueLinkBefunde()
+  const gesehen = handGesehenAm([...checksJePlattform.values()].flat(), [...vonHandBelegtAm].map(([url, belegtAm]) => ({ url, belegtAm })))
+  const { linkBefunde, lautPruefungTot } = baueLinkBefunde(gesehen)
   /** Welche Anbieter der zuletzt ausgelieferte Stand je Titel mit „DE ✓" führte — für die Abgänge. */
   const vorherStand = vorherTitles ?? ladeVorstand<Title[] | Record<string, Title>>('public/data/titles.json')
   const vorherDeutsch = deutschJeTitel(vorherStand)

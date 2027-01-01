@@ -32,7 +32,7 @@ function schneide(name) {
 }
 const leser = vm.createContext({ JSON, Number, Array, Map, Set })
 vm.runInContext(
-  `${['namenAus', 'folgeAusDetail', 'uebernehmen', 'rohMerken', 'abschnittAuswerten'].map(schneide).join('\n')}\n;globalThis.__auswerten = abschnittAuswerten;`,
+  `${['namenAus', 'folgeAusDetail', 'tagZahl', 'istZweiteAusgabe', 'ausgabeRang', 'uebernehmen', 'rohMerken', 'abschnittAuswerten'].map(schneide).join('\n')}\n;globalThis.__auswerten = abschnittAuswerten; globalThis.__uebernehmen = uebernehmen; globalThis.__tag = tagZahl;`,
   leser,
 )
 const detail = (kennung, nummer, titel, extra = {}) => ({
@@ -61,6 +61,16 @@ pruefe('Gegenprobe: leere Tonspuren überschreiben keine gefüllten', (() => {
   leser.__auswerten(z3, 't', { episodes: [detail('G', 1, 'x', { audioTracks: [] })] })
   return z3.rohAlle.get('G').sprachen.length === 1
 })())
+
+const inZweiAusgaben = (...folgen) => {
+  const z4 = { ...zustand(), zweitAusgaben: new Set() }
+  leser.__uebernehmen(z4, folgen.map((f) => ({ nummer: 1, erschienen: '11. Jan. 2011', sprachen: ['English'], ...f })))
+  return [z4.folgen.get(1).kennung, [...z4.zweitAusgaben].join()].join('|')
+}
+pruefe('zwei Ausgaben: eine gesperrte deutsche schlägt die abrufbare fremde nicht', inZweiAusgaben({ kennung: 'FREMD' }, { kennung: 'DE', sprachen: ['Deutsch'], verfuegbar: false }) === 'FREMD|DE')
+pruefe('zwei Ausgaben: wird dieselbe Seite noch einmal gelesen, bleibt es bei einer zweiten', inZweiAusgaben({ kennung: 'FREMD' }, { kennung: 'DE', sprachen: ['Deutsch'] }, { kennung: 'FREMD' }, { kennung: 'DE', sprachen: ['Deutsch'] }) === 'DE|FREMD')
+pruefe('zwei Ausgaben: wird die deutsche später doch abrufbar, zählt nur die fremde als zweite', inZweiAusgaben({ kennung: 'FREMD' }, { kennung: 'DE', sprachen: ['Deutsch'], verfuegbar: false }, { kennung: 'DE', sprachen: ['Deutsch'] }) === 'DE|FREMD')
+pruefe('Erscheinungstag: Juni, März und Sept. lesbar, eine andere Form nicht', leser.__tag('1. Juni 2011') - leser.__tag('31. März 2011') === 62 && leser.__tag('2. Sept. 2011') - leser.__tag('1. Juni 2011') === 93 && leser.__tag('Jan 9, 2011') === null && leser.__tag(null) === null)
 
 /* --- Die Meldung: jede Rohfolge geht mit ---------------------------------------------------------------------- */
 const meldung = vm.createContext({})

@@ -6,7 +6,7 @@
  *
  * Schreibt `<ordner>/kettenlog.txt` (Übersicht: Jobtabelle plus Ergebniszeilen, klein genug für Read),
  * `<ordner>/kettenlog-zitate.txt` (Zitate der Nachträge mit Treffern im vollen Log, auch jenseits der Kappung der
- * Übersicht; für den Abnahme-Prüfer ohne Grep) und
+ * Übersicht; für den Abnahme-Prüfer ohne Grep; dazu höchstens 5 in den Nachträgen verlinkte Läufe dieses Repos) und
  * `<ordner>/kettenlog-voll.txt` (alle Logzeilen der abgeschlossenen Jobs ohne Zeitstempel, für Grep). Die Kette startet
  * zeitgleich mit dem Prüfer: der Schritt wartet bis zur Frist auf das Ende des Laufs und sagt in der Datei ausdrücklich,
  * wenn er keinen oder nur einen unfertigen Lauf fand ("nicht beurteilt" ist dann richtig, sonst nie).
@@ -20,7 +20,8 @@ import { budgetHinweise } from './pr-kettenlog-budget.mjs'
 import { ERGEBNIS_MUSTER } from './ergebnis-muster.mjs'
 import { basisNummer, basisZeile } from './pr-pruefer-basis-offen.mjs'
 import { rotEintraege, rotKopfzeilen } from './pr-kettenlog-rot.mjs'
-import { baueZitateDatei, zitateAusBeschreibung } from './pr-kettenlog-zitate.mjs'
+import { holeLaufKopf, laufAdressen, leseLaeufe } from './pr-kettenlog-laeufe.mjs'
+import { KEINE_LAEUFE, baueZitateDatei, nachtraege, zitateAusBeschreibung } from './pr-kettenlog-zitate.mjs'
 import { leseZip } from './zip-lesen.mjs'
 
 const TAKT_MS = 15_000
@@ -166,14 +167,16 @@ export function holeJobs(repo, runId, gh) {
   })
 }
 
+// Der gh des Runners verweigert (gemessen 28.10.2026) Logs mit ANSI-Farben ohne diese Option; bereinige() entfernt sie danach.
+const holeJobLog = (repo, j, gh) => gh(['api', '--allow-escape-sequences', `repos/${repo}/actions/jobs/${j.id}/logs`])
+
 /** Log eines Jobs; ein frisch abgeschlossener Lauf liefert ihn mitunter erst nach einer Weile, darum Wiederholungen. */
 async function holeLog(repo, j, gh, warte, versuche) {
   let letzter = null
   for (let versuch = 0; versuch < versuche; versuch++) {
     if (versuch > 0) await warte(LOG_PAUSE_MS)
     try {
-      // Der gh des Runners verweigert (gemessen 28.10.2026) Logs mit ANSI-Farben ohne diese Option; bereinige() entfernt sie danach.
-      return gh(['api', '--allow-escape-sequences', `repos/${repo}/actions/jobs/${j.id}/logs`])
+      return holeJobLog(repo, j, gh)
     } catch (e) {
       letzter = e
     }
@@ -251,12 +254,6 @@ export function basisKopfzeile({ repo, lauf, beschreibung, gh }) {
   return basisZeile({ beschreibung, lauf, basisStand })
 }
 
-/** `kettenlog-zitate.txt`: Zitate aus den Nachträgen der Beschreibungsdatei mit Treffern im vollen Log; fehlende Datei = keine Zitate. */
-export function zitateDatei(kopf, jobs, beschreibungPfad) {
-  const text = leseBeschreibung(beschreibungPfad)
-  return baueZitateDatei({ kopf, zitate: zitateAusBeschreibung(text), jobs, hinweis: HINWEIS, bereinigt: bereinige, fehlMarke: FEHL_LOG })
-}
-
 /** Ein Abruf `actions/runs/{id}/logs` statt eines je Job (spart Kontingent); `holeZip(runId)` liefert den Buffer. Fehler = leere Map plus Grund. */
 export function archivLogs(holeZip, lauf, jobs) {
   if (!holeZip || jobs.filter((j) => j.status === 'completed').length < 2) return { logs: new Map(), hinweis: '' }
@@ -265,6 +262,22 @@ export function archivLogs(holeZip, lauf, jobs) {
   } catch (e) {
     return { logs: new Map(), hinweis: `ZIP-Abruf fehlgeschlagen, Einzelabrufe (${sauber(e?.message ?? e)})` }
   }
+}
+
+/** `kettenlog-zitate.txt`: Zitate aus den Nachträgen der Beschreibungsdatei mit Treffern im vollen Log und in den verlinkten Läufen; fehlende Datei = keine Zitate, ohne Zitate kein Abruf. */
+export function zitateDatei({ repo, sha, lauf, jobs, beschreibung, gh, holeZip }) {
+  const text = leseBeschreibung(beschreibung)
+  const zitate = zitateAusBeschreibung(text)
+  const laeufe = zitate.length
+    ? leseLaeufe(laufAdressen(nachtraege(text), repo), {
+      holeKopf: (id) => holeLaufKopf(repo, id, gh),
+      holeJobs: (id) => holeJobs(repo, id, gh),
+      holeArchiv: (l, fertig) => archivLogs(holeZip, l, fertig),
+      holeEinzelLog: (j) => holeJobLog(repo, j, gh),
+      bereinigt: bereinige,
+    }, lauf?.id)
+    : KEINE_LAEUFE
+  return baueZitateDatei({ kopf: sha, zitate, jobs, hinweis: HINWEIS, bereinigt: bereinige, fehlMarke: FEHL_LOG, laeufe, repo })
 }
 
 /** Holt Lauf und Logs (mit Wartefrist in ms) und schreibt beide Dateien in `ordner`; gibt die Statuszeile zurück. */
@@ -283,8 +296,9 @@ export async function schreibeKettenlog({ repo, sha, ordner, frist, gh, warte, j
   fs.mkdirSync(ordner, { recursive: true })
   fs.writeFileSync(path.join(ordner, 'kettenlog.txt'), uebersicht)
   fs.writeFileSync(path.join(ordner, 'kettenlog-voll.txt'), voll)
-  fs.writeFileSync(path.join(ordner, 'kettenlog-zitate.txt'), zitateDatei(sha, mitLog, beschreibung))
   fs.writeFileSync(path.join(ordner, 'kettenlog-stand.json'), JSON.stringify(baueStand({ kopf: sha, lauf, jobs: mitLog, basis })))
+  // Zuletzt: Scheitert der Zusatzabruf der verlinkten Läufe, stehen die Dateien der Kette schon.
+  fs.writeFileSync(path.join(ordner, 'kettenlog-zitate.txt'), zitateDatei({ repo, sha, lauf, jobs: mitLog, beschreibung, gh, holeZip }))
   return `Kettenlog ${sha.slice(0, 9)}: ${lauf ? `Lauf ${lauf.id} (${lauf.status})` : `kein Lauf${fehler ? ` (Abruffehler: ${fehler})` : ''}`},${uebersicht.split('\n').length} Übersichtszeilen, ${voll.split('\n').length} Zeilen gesamt${diagnosezeile(mitLog)}${archiv.hinweis ? `; ${archiv.hinweis}` : ''}`
 }
 

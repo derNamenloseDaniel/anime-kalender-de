@@ -39,6 +39,7 @@ function seite(href, ziele = [{ url: PAKET, titel: 'Paket' }, { url: NEU, titel:
     ZIEL_SCHLUESSEL: 'ak-disney-ziel',
     akGemeldetSeit: async () => {},
     akPruefstand: async () => ({ anbieter: [{ plattform: 'disneyplus', ziele }] }),
+    AK_DISNEY_FREMD: { eintrag: () => null, standIstDa() {} },
     AK_DISNEY_BEANTWORTET: { entfernen() {}, klaere: (d) => geklaert.push(d.url) },
     gemeldeteHolen: async () => new Set(),
     vielleichtFehlerseite: () => false,

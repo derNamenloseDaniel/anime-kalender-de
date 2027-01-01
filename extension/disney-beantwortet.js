@@ -2,8 +2,9 @@
   **Ist dieser Titel im Datensatz schon beantwortet?** (08.10.2026)
 
   Der Prüfstand (`?stand=1`) führt in `anbieter[].ziele` genau die Adressen, die noch offen sind. Steht
-  eine Disney+-Seite dort nicht, ist sie erledigt — dann bietet der Kasten kein „melden" an, sondern
-  zeigt „im Datensatz beantwortet" mit einem kleinen „trotzdem erneut melden". Ohne diese Prüfung
+  eine Disney+-Seite dort nicht, ist sie erledigt — dann zeigt der Kasten „im Datensatz beantwortet" und bietet
+  kein „melden" an (Daniel, 30.12.2026: Gemeldetes ist nicht noch einmal meldbar, außer es steht wieder auf der Liste).
+  Seiten, die in der Liste fehlen, klärt `disney-fremd.js`. Ohne diese Prüfung
   zählte `gemeldeteHolen` nur Meldungen ab dem Prüfstand und bot Naruto Shippuden und Shield Hero
   erneut an (Extension 4.24.13). Verglichen wird die Kennung, nicht die Adresse.
 
@@ -15,7 +16,6 @@
   nicht als beantwortet und der bisherige Weg prüft und meldet alle Folgen erneut.
 */
 globalThis.AK_DISNEY_BEANTWORTET = (() => {
-  let zweitKnopf = null
   /* Höchste Folge laut Datensatz zur gerade geprüften Seite (`null`: unbekannt). */
   let bekannt = null
   /* Solange der Kasten „beantwortet" zeigt: nimmt die Folgenzahl der Seite entgegen, wenn sie größer ist als `bekannt`. */
@@ -34,25 +34,12 @@ globalThis.AK_DISNEY_BEANTWORTET = (() => {
   }
 
   function entfernen() {
-    zweitKnopf?.remove()
-    zweitKnopf = null
     weiter = null
   }
 
   /** Die Seite meldet, wie viele Folgen sie hat (`gemeldet`: wie viele davon schon im Briefkasten liegen). */
   function folgenZahl(erwartet, gemeldet) {
     weiter?.(erwartet, gemeldet)
-  }
-
-  /** Der kleine Zweitknopf neben dem Kasten-Knopf. */
-  function erneutKnopf(nach, bei) {
-    entfernen()
-    zweitKnopf = document.createElement('button')
-    zweitKnopf.type = 'button'
-    zweitKnopf.className = 'ak-melder ak-klein'
-    zweitKnopf.textContent = 'trotzdem erneut melden'
-    zweitKnopf.onclick = bei
-    nach?.parentNode?.appendChild(zweitKnopf)
   }
 
   /**
@@ -62,7 +49,7 @@ globalThis.AK_DISNEY_BEANTWORTET = (() => {
    * Seite nach ihrer Folgenliste fragen (zweimal, der Leser ist nicht sofort bereit); die Antworten treibt der
    * Nachrichten-Hörer in `disney.js`.
    */
-  async function klaere({ url, kennungVon, aktuell, zeige, knopf, setze, signal, anfrage, zahlen = () => ({}), sofort = () => false }) {
+  async function klaere({ url, kennungVon, aktuell, zeige, setze, signal, anfrage, fremd = null, zahlen = () => ({}), sofort = () => false }) {
     const anfangen = (hinweis = 'sammle Folgen …') => {
       setze(false)
       zeige(hinweis, { laeuft: true })
@@ -71,6 +58,7 @@ globalThis.AK_DISNEY_BEANTWORTET = (() => {
     }
     const anbieten = (hinweis) =>
       sofort() ? anfangen(hinweis) : zeige(`▸ ${hinweis ?? 'prüfen und melden'}`, { klasse: 'gut', klick: () => anfangen(hinweis) })
+    if (fremd) return fremd({ url, aktuell, zeige, anfangen })
     const ja = await istBeantwortet(url, kennungVon)
     if (!aktuell()) return
     if (!ja) return anbieten()
@@ -84,10 +72,6 @@ globalThis.AK_DISNEY_BEANTWORTET = (() => {
     if (neueFolgen(zahlen().erwartet, zahlen().gemeldet)) return
     setze(true)
     zeige('✓ im Datensatz beantwortet', { klasse: 'gut' })
-    erneutKnopf(knopf(), () => {
-      entfernen()
-      anfangen()
-    })
     weiter = neueFolgen
     signal({ zuMelden: 0, schon: 1, beantwortet: true })
   }

@@ -509,12 +509,11 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       globalThis: null,
       fetch: holen,
       setTimeout: (f) => f && 0,
-      document: {
-        createElement: () => ({ remove() { this.weg = true } }),
-      },
+      document: { title: 'Heidi | Disney+' },
+      location: { href: 'https://www.disneyplus.com/de-de/browse/entity-11111111-aaaa?x=1#oben' },
     }
     ktx.globalThis = ktx
-    for (const datei of ['pruefstand-zeit.js', 'disney-stand-ziele.js', 'disney-beantwortet.js']) vm.runInNewContext(readFileSync(__dirname + '/' + datei, 'utf8'), ktx)
+    for (const datei of ['pruefstand-zeit.js', 'disney-stand-ziele.js', 'disney-sammel.js', 'disney-beantwortet.js', 'disney-fremd.js']) vm.runInNewContext(readFileSync(__dirname + '/' + datei, 'utf8'), ktx)
     return { ktx, knoepfe, modul: ktx.AK_DISNEY_BEANTWORTET }
   }
   const ok = (j) => async () => ({ ok: true, json: async () => j })
@@ -542,10 +541,7 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       let l = await lauf(ok(stand), NARUTO)
       pruefe('Adresse nicht in ziele → passiver Zustand, nichts gesammelt', l.anfragen === 0 && l.setze[0] === true && /im Datensatz beantwortet/.test(l.zeigt[0][0]) && l.zeigt[0][1].klasse === 'gut', l)
       pruefe('Passiv meldet dem Durchgang „schon gemeldet", keine Meldung', l.signale[0]?.zuMelden === 0 && l.signale[0]?.schon === 1, l.signale)
-      pruefe('Passiv bietet „trotzdem erneut melden" an', l.zweit?.textContent === 'trotzdem erneut melden' && typeof l.zweit?.onclick === 'function', l.zweit)
-      const anfragenVorKlick = l.anfragen
-      l.zweit.onclick()
-      pruefe('„trotzdem erneut melden" startet den bisherigen Weg', anfragenVorKlick === 0 && l.anfragen === 1 && l.setze.at(-1) === false && /sammle Folgen/.test(l.zeigt.at(-1)[0]), l)
+      pruefe('Beantwortet und nicht auf der Liste: nicht noch einmal meldbar', l.zeigt.length === 1 && !l.zeigt[0][1].klick && !l.zweit, l)
 
       l = await lauf(ok(stand), SHIELD)
       pruefe('Auch Shield Hero (nicht in ziele) ist passiv', l.anfragen === 0 && l.setze[0] === true, l)
@@ -566,6 +562,51 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
       pruefe('Prüfstand ohne Disney+-Liste → alter Weg', l.anfragen === 1 && l.setze[0] === false, l)
       l = await lauf(ok({ anbieter: [{ plattform: 'disneyplus' }] }), NARUTO)
       pruefe('Disney+ ohne ziele-Feld → alter Weg', l.anfragen === 1 && l.setze[0] === false, l)
+
+      /* Seiten, die nicht auf der Liste stehen (`disney-fremd.js`). */
+      const FREMD = '11111111-aaaa'
+      const fremdLauf = async ({ gemeldet = { nummern: [], paare: [] }, weitere, standDa = true, durchgang = false, ok: geht = true, weg = false } = {}) => {
+        const gefragt = []
+        const s = seite(async (u) => (gefragt.push(u), { ok: geht, status: geht ? 200 : 500, json: async () => gemeldet }))
+        s.ktx.AK_DISNEY_WEITERE = weitere
+        s.ktx.AK_DISNEY_DURCHGANG = { laeuft: () => durchgang }
+        if (standDa) s.ktx.AK_DISNEY_FREMD.standIstDa()
+        const eintrag = s.ktx.AK_DISNEY_FREMD.eintrag(FREMD)
+        if (!eintrag) return { eintrag, gefragt }
+        const zeigt = [], setze = []
+        let anfragen = 0
+        await s.modul.klaere({ url: eintrag.url, kennungVon, aktuell: () => !weg, fremd: eintrag.fremd, zeige: (t, o) => zeigt.push([t, o]), setze: (b) => setze.push(b), signal() {}, anfrage: () => anfragen++ })
+        return { eintrag, gefragt, zeigt, setze, anfragen: () => anfragen }
+      }
+      let f = await fremdLauf()
+      pruefe('unbekannte Seite: sagt es und lässt melden, beim Öffnen passiert nichts', /^Kennen wir nicht\. Anime oder Cartoon\?\n▸ prüfen und melden$/.test(f.zeigt[0]?.[0]) && f.anfragen() === 0 && !f.setze.length, f)
+      pruefe('… mit dem Namen der Seite, ohne Titelnummer, Adresse ohne Anhängsel', f.eintrag.titel === 'Heidi' && f.eintrag.staffeln[0].id === null && f.eintrag.url === 'https://www.disneyplus.com/de-de/browse/entity-11111111-aaaa', f.eintrag)
+      pruefe('… gefragt wird der Worker nach genau dieser Adresse', f.gefragt.length === 1 && f.gefragt[0].endsWith('?gemeldet=' + encodeURIComponent(f.eintrag.url)), f.gefragt)
+      f.zeigt[0][1].klick()
+      pruefe('… der Klick beginnt mit dem Sammeln', f.anfragen() === 1 && f.setze.at(-1) === false && /sammle Folgen/.test(f.zeigt.at(-1)[0]), f)
+      f = await fremdLauf({ gemeldet: { nummern: [1], paare: [] } })
+      pruefe('schon gemeldet: kein Knopf', f.zeigt.length === 1 && f.zeigt[0][0] === '✓ schon gemeldet, wird noch zugeordnet' && !f.zeigt[0][1].klick, f)
+      f = await fremdLauf({ gemeldet: { nummern: [], paare: [{ nummer: 1 }] } })
+      pruefe('schon gemeldet, nur als Paar geführt: kein Knopf', f.zeigt[0]?.[0] === '✓ schon gemeldet, wird noch zugeordnet', f)
+      f = await fremdLauf({ weitere: { [FREMD]: 'Encanto' } })
+      pruefe('unser Film außerhalb der Liste: bei uns, kein Knopf, keine Frage an den Worker', f.zeigt.length === 1 && f.zeigt[0][0] === '✓ schon bei uns' && !f.zeigt[0][1].klick && f.eintrag.titel === 'Encanto' && !f.gefragt.length, f)
+      f = await fremdLauf({ ok: false })
+      pruefe('Worker ohne Auskunft: nichts behauptet', f.zeigt.length === 0, f)
+      f = await fremdLauf({ weg: true })
+      pruefe('inzwischen andere Seite: nichts gezeigt', f.zeigt.length === 0, f)
+      pruefe('Stand noch nicht da: kein Eintrag', (await fremdLauf({ standDa: false })).eintrag === null)
+      pruefe('im Durchgang: kein Eintrag, er meldet nur Aufgelistetes', (await fremdLauf({ durchgang: true })).eintrag === null)
+      const ohneTitel = seite(ok({}))
+      ohneTitel.ktx.document.title = 'Disney+'
+      ohneTitel.ktx.AK_DISNEY_FREMD.standIstDa()
+      pruefe('Seite ohne Namen: die Kennung statt eines falschen Titels', ohneTitel.ktx.AK_DISNEY_FREMD.eintrag(FREMD).titel === 'Disney+-Seite ' + FREMD)
+      const nachStand = async (antwort) => {
+        const s = seite(ok(antwort))
+        await s.ktx.akDisneyStandEinarbeiten({}, kennungVon)
+        return s.ktx.AK_DISNEY_FREMD.eintrag(FREMD)
+      }
+      pruefe('erst der Worker-Stand gibt „unbekannt“ frei, ein Stand ohne Disney+ nicht', (await nachStand(stand))?.titel === 'Heidi' && (await nachStand({ anbieter: [] })) === null)
+      pruefe('disney.js fragt beide Male danach und reicht die Klärung weiter', quelleDisney.includes('liste[jetzt] ?? globalThis.AK_DISNEY_FREMD.eintrag(jetzt)') && quelleDisney.includes('liste[seite] ?? globalThis.AK_DISNEY_FREMD.eintrag(seite)') && quelleDisney.includes('fremd: eintrag.fremd,'))
 
       /* Einmal je Seite geholt. */
       let abrufe = 0
@@ -647,7 +688,7 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
   pruefe('disney.js ruft die Klärung nach dem Seitenwechsel auf', quelleDisney.includes('AK_DISNEY_BEANTWORTET.klaere('))
   pruefe('Manifest lädt disney-beantwortet.js vor disney.js', (() => {
     const js = JSON.parse(readFileSync(__dirname + '/manifest.json', 'utf8')).content_scripts.find((g) => g.js.includes('disney.js')).js
-    return js.indexOf('disney-beantwortet.js') >= 0 && js.indexOf('disney-beantwortet.js') < js.indexOf('disney.js') && js.indexOf('pruefstand-zeit.js') < js.indexOf('disney-beantwortet.js')
+    return js.indexOf('disney-fremd.js') >= 0 && js.indexOf('disney-fremd.js') < js.indexOf('disney.js') && js.indexOf('offene-disney-weitere.js') >= 0 && js.indexOf('disney-beantwortet.js') >= 0 && js.indexOf('disney-beantwortet.js') < js.indexOf('disney.js') && js.indexOf('pruefstand-zeit.js') < js.indexOf('disney-beantwortet.js')
   })())
 }
 

@@ -16,7 +16,7 @@
  *
  * Aufruf: node tools/extension-offene-disney.mjs
  */
-import { writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -98,5 +98,20 @@ for (const [id, eintraege] of nachAlter(nachRang(jeAdresse, 'disneyplus'))) {
 
 const ziel = resolve(wurzel, 'extension/offene-disney.js')
 writeFileSync(ziel, 'globalThis.AK_OFFENE_DISNEY = ' + JSON.stringify(offen) + '\n')
+/**
+ * Unsere Seiten, die nicht auf der Liste stehen: Filme, die JustWatch schon deutsch nennt (346 am 01.01.2027, `ladeFilme`).
+ * Ohne sie hielte die Erweiterung (`disney-fremd.js`) „Encanto“ für eine unbekannte Seite und bäte um eine Meldung.
+ */
+const weitere = {}
+for (const datei of ['titles', 'cartoons', 'animationsfilme']) {
+  const pfad = resolve(wurzel, `public/data/${datei}.json`)
+  for (const t of existsSync(pfad) ? Object.values(JSON.parse(readFileSync(pfad, 'utf8'))) : []) {
+    for (const s of t.streams ?? []) {
+      const id = s.platform === 'disneyplus' ? kennung(s.url ?? '') : null
+      if (id && !offen[id]) weitere[id] ??= t.titleDe ?? t.titleEn ?? t.titleRomaji ?? ''
+    }
+  }
+}
+writeFileSync(resolve(wurzel, 'extension/offene-disney-weitere.js'), 'globalThis.AK_DISNEY_WEITERE = ' + JSON.stringify(weitere) + '\n')
 const staffeln = Object.values(offen).reduce((n, o) => n + o.staffeln.filter((s) => s.offen).length, 0)
 console.log(`${Object.keys(offen).length} Disney+-Adressen mit ${staffeln} offenen Staffeln`)

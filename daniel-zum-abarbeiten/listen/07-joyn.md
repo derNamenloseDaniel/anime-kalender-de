@@ -11,7 +11,7 @@ Antworten steht in [07-alle-anbieter.md](07-alle-anbieter.md).
 |---|---|---|---|
 | 1 | 2026-12-31 | Mary und die Blume der Hexen | [Hauptserie]() |
 
-## Nur angenommen, Seite nie gelesen (61)
+## Nur angenommen, Seite nie gelesen (64)
 
 Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 
@@ -53,6 +53,8 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Higurashi: When They Cry Gou | 114446 | [öffnen](https://www.joyn.de/serien/higurashi-when-they-cry-gou) |
 | K: Seven Stories Movie 1 - R:B - Blaze | 21798 | [öffnen](https://www.joyn.de/filme/k-seven-stories-movie-5) |
 | K: Seven Stories Movie 2 - Side:Blue - Like Sirius | 102346 | [öffnen](https://www.joyn.de/filme/k-seven-stories-movie-2) |
+| Digimon Adventure tri. - Chapter 3: Confession | 21596 | [öffnen](https://www.joyn.de/filme/digimon-adventure-tri-chapter-3-confession) |
+| Digimon Adventure tri. - Chapter 1: Reunion | 20802 | [öffnen](https://www.joyn.de/filme/digimon-adventure-tri-chapter-1-reunion) |
 | To Love Ru: Darkness | 13663 | [öffnen](https://www.joyn.de/serien/to-love-ru-darkness) |
 | Higurashi: When They Cry Sotsu | 131149 | [öffnen](https://www.joyn.de/serien/higurashi-when-they-cry-gou) |
 | Eyeshield 21 | 15 | [öffnen](https://www.joyn.de/serien/eyeshield-21) |
@@ -74,6 +76,7 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Mit Willy Fog 20.000 Meilen unter dem Meer – Teil 2 | 10004821 | [öffnen](https://www.joyn.de/serien/mit-willy-fog-zum-mittelpunkt-der-erde) |
 | Mit Willy Fog zum Mittelpunkt der Erde – Teil 1 | 10004442 | [öffnen](https://www.joyn.de/serien/mit-willy-fog-zum-mittelpunkt-der-erde) |
 | Dogtanian und die drei Musketiere | 3761 | [öffnen](https://www.joyn.de/serien/dartagnan-und-die-drei-musketiere) |
+| Die Barbapapas | 2823 | [öffnen](https://www.joyn.de/serien/barbapapa-und-familie) |
 | Boonie Bears: Ein tierisches Abenteuer | 10015611 | [öffnen](https://www.joyn.de/filme/boonie-bears-ein-tierisches-abenteuer) |
 | Die Boonies: Eine bärenstarke Zeitreise | 10015405 | [öffnen](https://www.joyn.de/filme/die-boonies-eine-baerenstarke-zeitreise) |
 | Happy Fish 2: Hai-Alarm im Hochwasser | 10013226 | [öffnen](https://www.joyn.de/filme/happy-fish-2-hai-alarm-im-hochwasser) |

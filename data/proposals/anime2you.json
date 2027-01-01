@@ -1,12 +1,11 @@
 {
-  "scrapedAt": "2027-01-01T12:02:06.275Z",
+  "scrapedAt": "2027-01-01T15:02:40.576Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 44,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 15,
-    "schon in einem Rubrik-Feed gelesen": 5,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "schon in einem Rubrik-Feed gelesen": 9,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -27,6 +26,79 @@
         {
           "month": "2027-02",
           "context": "sammen mit den enthaltenen Extras weiter unten ansehen könnt. Release im Februar 2027 Die Komplettbox erscheint nach aktueller Planung am 19"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix kündigt zwei weitere Anime-Neuzugänge an",
+      "articleUrl": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
+      "publishedAt": "2027-01-01",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [],
+      "dub": "ja",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Drei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+      "articleUrl": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/",
+      "publishedAt": "2027-01-01",
+      "category": "streaming",
+      "platforms": [
+        "primevideo"
+      ],
+      "dates": [],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "AniMoon-Angebot: Beide »Haganai«-Staffeln zu Sonderpreisen",
+      "articleUrl": "https://www.anime2you.de/news/1090710/animoon-monatsangebot-haganai/",
+      "publishedAt": "2027-01-01",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "month": "2027-01",
+          "context": "eisen erhältlich sind. Wir fassen zusammen. Beide Staffeln im Angebot Im Januar 2027 kostet das Komplett-Bundle der ersten Staffel nur 69 Eu"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "MediaMarkt startet große »Mehrwertsteuer geschenkt«-Aktion",
+      "articleUrl": "https://www.anime2you.de/news/1090565/mediamarkt-mehrwertsteuer-aktion-januar-2027/",
+      "publishedAt": "2027-01-01",
+      "category": "disc",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-01-06",
+          "context": "roßen »Mehrwertsteuer geschenkt«-Aktion ein. Wir fassen zusammen. Bis 6. Januar 2027 Die Rabattaktion startet am heutigen 1. Januar 2027 um"
+        },
+        {
+          "iso": "2027-01-01",
+          "context": "sen zusammen. Bis 6. Januar 2027 Die Rabattaktion startet am heutigen 1. Januar 2027 um 12:00 Uhr in den Onlineshops von MediaMarkt und SATU"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Konkreter Termin der vierten »Laid-Back Camp«-Staffel + Visual",
+      "articleUrl": "https://www.anime2you.de/news/1090742/laid-back-camp-staffel-4-termin/",
+      "publishedAt": "2027-01-01",
+      "category": "allgemein",
+      "platforms": [],
+      "dates": [
+        {
+          "iso": "2027-04-01",
+          "context": ".: »Yuru Camp«) wurde heute verkündet, dass die vierte Staffel ab dem 1. April 2027 im japanischen Fernsehen ausgestrahlt wird. Wir fassen z"
         }
       ],
       "dub": "unklar",

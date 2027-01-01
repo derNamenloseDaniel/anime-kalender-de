@@ -11,7 +11,7 @@ Antworten steht in [07-alle-anbieter.md](07-alle-anbieter.md).
 |---|---|---|---|
 | 1 | 2026-12-31 | Mary und die Blume der Hexen | [Hauptserie]() |
 
-## Nur angenommen, Seite nie gelesen (61)
+## Nur angenommen, Seite nie gelesen (62)
 
 Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 
@@ -74,6 +74,7 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Mit Willy Fog 20.000 Meilen unter dem Meer – Teil 2 | 10004821 | [öffnen](https://www.joyn.de/serien/mit-willy-fog-zum-mittelpunkt-der-erde) |
 | Mit Willy Fog zum Mittelpunkt der Erde – Teil 1 | 10004442 | [öffnen](https://www.joyn.de/serien/mit-willy-fog-zum-mittelpunkt-der-erde) |
 | Dogtanian und die drei Musketiere | 3761 | [öffnen](https://www.joyn.de/serien/dartagnan-und-die-drei-musketiere) |
+| Die Barbapapas | 2823 | [öffnen](https://www.joyn.de/serien/barbapapa-und-familie) |
 | Boonie Bears: Ein tierisches Abenteuer | 10015611 | [öffnen](https://www.joyn.de/filme/boonie-bears-ein-tierisches-abenteuer) |
 | Die Boonies: Eine bärenstarke Zeitreise | 10015405 | [öffnen](https://www.joyn.de/filme/die-boonies-eine-baerenstarke-zeitreise) |
 | Happy Fish 2: Hai-Alarm im Hochwasser | 10013226 | [öffnen](https://www.joyn.de/filme/happy-fish-2-hai-alarm-im-hochwasser) |

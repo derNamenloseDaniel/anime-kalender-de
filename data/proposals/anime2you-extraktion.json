@@ -2768,6 +2768,11 @@
       "am": "2026-12-31",
       "vorschlaege": 1
     },
+    "1079236": {
+      "am": "2027-01-01",
+      "vorschlaege": 0,
+      "grund": "Merchandise-Figur ohne Deutschland-Bezug"
+    },
     "1079303": {
       "am": "2026-12-01",
       "vorschlaege": 0
@@ -4116,6 +4121,10 @@
       "am": "2026-12-18",
       "vorschlaege": 5
     },
+    "1087081": {
+      "am": "2027-01-01",
+      "vorschlaege": 1
+    },
     "1087082": {
       "am": "2026-12-19",
       "vorschlaege": 15
@@ -4931,6 +4940,20 @@
       "am": "2026-12-31",
       "vorschlaege": 0,
       "grund": "nur japanischer Termin, kein Simulcast bestätigt"
+    },
+    "1090699": {
+      "am": "2027-01-01",
+      "vorschlaege": 0,
+      "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1090719": {
+      "am": "2027-01-01",
+      "vorschlaege": 3
+    },
+    "1090742": {
+      "am": "2027-01-01",
+      "vorschlaege": 0,
+      "grund": "nur japanischer Sendetermin"
     }
   },
   "vorschlaege": [
@@ -35943,6 +35966,78 @@
       "quelle": "https://www.anime2you.de/news/1090499/crunchyroll-reincarnated-elf-und-mehr/",
       "veroeffentlicht": "2026-12-31",
       "gelesenAm": "2026-12-31"
+    },
+    {
+      "titel": "YAIBA: Samurai Legend",
+      "zitat": "Ab sofort: »YAIBA: Samurai Legend« – Staffel 1 Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090719",
+      "artikel": "Netflix kündigt zwei weitere Anime-Neuzugänge an",
+      "quelle": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
+      "veroeffentlicht": "2027-01-01",
+      "gelesenAm": "2027-01-01"
+    },
+    {
+      "titel": "Call of the Night",
+      "zitat": "25. Januar: »Call of the Night« – Staffel 2 Episoden: 12 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "netflix",
+      "datum": "2027-01-25",
+      "uhrzeit": null,
+      "anbieter": "Netflix",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12",
+      "unsicher": null,
+      "wochentag": "Montag",
+      "warnungen": [
+        "anbieter „Netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „netflix“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090719",
+      "artikel": "Netflix kündigt zwei weitere Anime-Neuzugänge an",
+      "quelle": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
+      "veroeffentlicht": "2027-01-01",
+      "gelesenAm": "2027-01-01"
+    },
+    {
+      "titel": "To Be Hero X",
+      "zitat": "Die Komplettbox erscheint nach aktueller Planung am 19. Februar 2027 im Handel und beinhaltet alle 24 Episoden der ersten Staffel mit deutscher, japanischer und chinesischer Sprachausgabe sowie deutschen Untertiteln auf vier Blu-rays.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-02-19",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1087081",
+      "artikel": "Design und Extras der Blu-ray-Komplettbox von »To Be Hero X«",
+      "quelle": "https://www.anime2you.de/news/1087081/to-be-hero-x-komplettbox-design-extras/",
+      "veroeffentlicht": "2027-01-01",
+      "gelesenAm": "2027-01-01",
+      "kauf": "https://akibapassshop.de/products/26cr181-to-be-hero-x-season-1-gesamtausgabe-bluray"
     }
   ]
 }

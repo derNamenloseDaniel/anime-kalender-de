@@ -29,6 +29,7 @@ function globaleLaden() {
   k.globalThis = k
   vm.runInContext(lies('prime-stand.js'), k)
   vm.runInContext(lies('prime-region.js'), k)
+  vm.runInContext(lies('prime-bekannt.js'), k)
   vm.runInContext(lies('roh-folge.js'), k)
   vm.runInContext(lies('prime-meldung-koerper.js'), k)
   vm.runInContext(lies('prime-seitentitel.js'), k)
@@ -169,6 +170,7 @@ async function klicken({ frueher, kopf, adresse, seitenKennung, titel, verlassen
     vorfallMelden: async () => {},
     globalThis: k,
   }
+  delete k.akKontext // der Klick liest den Zugang über die Attrappe `chrome` oben; das Gerüst legt `akKontext` in jeden Kontext, der `prime-bekannt.js` lädt
   const { klick } = handlerKompilieren(handler, echt)
   await klick(null)
   return { gruende, gesendet }

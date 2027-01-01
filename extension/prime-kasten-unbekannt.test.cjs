@@ -22,6 +22,7 @@ function pruefe(name, ok, gefunden) {
 const k = vm.createContext({ Date, String, Number, Boolean, Object, JSON, Math, Set })
 k.globalThis = k
 vm.runInContext(lies('prime-region.js'), k)
+vm.runInContext(lies('prime-bekannt.js'), k)
 const quelle = amazonQuelltext()
 
 console.log('Unbekannte Seite: Knopf weg?')
@@ -67,6 +68,16 @@ function kopf(eintrag, titel) {
 }
 pruefe('amazon.js: unbekannter Eintrag → „Nicht auf der Prüfliste: …"', kopf({ titel: null, unbekannt: true }, "Devils' Crest") === "Nicht auf der Prüfliste: Devils' Crest · B0H", kopf({ titel: null, unbekannt: true }, "Devils' Crest"))
 pruefe('amazon.js: Kontrolle, bekannter Eintrag → „meldet: …"', kopf({ titel: null }, 'Petals') === 'meldet: Petals · B0H')
+/* Mit Urteil (`prime-bekannt.js`): Die Zeile sagt, dass wir die Seite nicht kennen; die Farbe hängt an `data-art`. */
+const echtesUrteil = k.akPrimeSeitenUrteil
+k.akPrimeSeitenUrteil = () => ({ art: 'neu', melden: true })
+k.window = { name: '' }
+k.AK_ZEICHNEN_WELT = {}
+k.akPrimeSeiteEinordnen({ eintrag: { unbekannt: true }, kennungen: ['B0H'], seiteGelesen: true, gemeldet: true, lesung: {} })
+k.akPrimeSeitenUrteil = echtesUrteil
+pruefe('amazon.js: unbekannte Seite fällt auf', kopf({ titel: null, unbekannt: true }, "Devils' Crest") === "Kennen wir nicht. Anime oder Cartoon? Dann melden: Devils' Crest · B0H", kopf({ titel: null, unbekannt: true }, "Devils' Crest"))
+pruefe('amazon.js schreibt die Art an die Zeile, melder.css hebt „neu“ hervor',
+  quelle.includes('z.dataset.art = globalThis.akPrimeSeitenArt(kennungJetzt)') && lies('melder.css').includes(".ak-meldet[data-art='neu'] {") && k.akPrimeSeitenArt('B0H') === 'neu')
 const versteckt = handlerKompilieren(kopfText, { liste: {}, id: 'B0H', listenId: 'B0H', kennungJetzt: 'B0H', eintrag: {}, meldenVersteckt: () => true, suchauftrag: () => null, zurReihe: () => true, seitenTitel: () => 'X', globalThis: k }).klick
 pruefe('amazon.js: wo der Knopf wegbleibt, steht auch keine Kopfzeile', versteckt === '', versteckt)
 

@@ -44,7 +44,15 @@ console.log('\nbannerBild: Handybreite zuerst, breite Schirme w1280:')
 const b = bannerBild(tmdb('w1280'))
 pruefe('TMDB w1280: src w780', b.src === tmdb('w780'), b)
 pruefe('TMDB w1280: srcset w780 780w, w1280 1280w', b.srcSet === `${tmdb('w780')} 780w, ${tmdb('w1280')} 1280w`, b)
-pruefe('sizes = Panelbreite (512 px, am Handy volle Breite)', b.sizes === '(min-width: 512px) 512px, 100vw' && PANEL_BILD_SIZES === b.sizes, b)
+pruefe('sizes = Panelbreite (512 px), am Handy 260 px', b.sizes === '(min-width: 512px) 512px, 260px' && PANEL_BILD_SIZES === b.sizes, b)
+/** Die Datei, die der Browser nimmt: die kleinste, die `sizes` × Dichte deckt (HTML-Norm, „select an image source“), sonst die größte. */
+const gewaehlt = (breite: number, dichte: number): number => {
+  const px = breite >= 512 ? 512 : Number(/, (\d+)px$/.exec(b.sizes ?? '')?.[1])
+  const stufen = [...(b.srcSet ?? '').matchAll(/ (\d+)w/g)].map((m) => Number(m[1]))
+  return stufen.find((w) => w >= px * dichte) ?? Math.max(...stufen)
+}
+for (const [breite, dichte, soll] of [[360, 3, 780], [390, 3, 780], [430, 3, 780], [412, 2.625, 780], [412, 3.5, 1280], [1280, 1, 780], [1280, 2, 1280]] as const)
+  pruefe(`Fenster ${breite} px, Dichte ${dichte}: w${soll}`, gewaehlt(breite, dichte) === soll, gewaehlt(breite, dichte))
 pruefe('TMDB w300 gespeichert: dieselben zwei Breiten', bannerBild(tmdb('w300')).src === tmdb('w780'), bannerBild(tmdb('w300')))
 pruefe('AniList-Banner: unverändert, ohne srcset', JSON.stringify(bannerBild(anilist)) === JSON.stringify({ src: anilist }), bannerBild(anilist))
 pruefe('kein Banner: leer', JSON.stringify(bannerBild(undefined)) === '{}' && JSON.stringify(bannerBild('')) === '{}')
@@ -55,7 +63,7 @@ const mitBanner = renderToStaticMarkup(h(KopfGrund, { banner: tmdb('w1280'), cov
 const img = /<img [^>]*>/.exec(mitBanner)?.[0] ?? ''
 pruefe('Banner: genau ein <img>', (mitBanner.match(/<img /g) ?? []).length === 1, mitBanner)
 pruefe('Banner: fetchpriority="high"', img.includes('fetchPriority="high"') || img.includes('fetchpriority="high"'), img)
-pruefe('Banner: src w780, srcset mit w1280, sizes', img.includes(`src="${tmdb('w780')}"`) && img.includes(`${tmdb('w1280')} 1280w`) && img.includes('sizes="(min-width: 512px) 512px, 100vw"'), img)
+pruefe('Banner: src w780, srcset mit w1280, sizes', img.includes(`src="${tmdb('w780')}"`) && img.includes(`${tmdb('w1280')} 1280w`) && img.includes('sizes="(min-width: 512px) 512px, 260px"'), img)
 pruefe('Banner: alt="" (Schmuck, Kasten aria-hidden)', img.includes('alt=""') && mitBanner.startsWith('<div aria-hidden="true"'), mitBanner)
 pruefe('Banner: Zuschnitt wie vorher (object-cover, 50% 30%), volle Fläche', /class="size-full object-cover object-\[50%_30%\]"/.test(img), img)
 pruefe('Banner: kein CSS-Hintergrund mehr, nicht lazy', !mitBanner.includes('background-image') && !img.includes('loading='), mitBanner)

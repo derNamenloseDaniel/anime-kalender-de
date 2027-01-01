@@ -59,6 +59,7 @@
     "prime-meldung-koerper.js",
     "prime-seitentitel.js",
     "prime-listen-zeilen.js",
+    "prime-bekannt.js",
     "prime-briefkasten.js",
     "prime-seiten-lage.js",
     "prime-titel-abgleich.js",

@@ -55,7 +55,7 @@ for (const [quelle, banner] of [['TMDB', TMDB], ['AniList', ANILIST]] as const) 
     pruefe(`${art}, ${quelle}: preload als Bild mit hoher Priorität, Adresse und srcset wie das <img> (bannerBild)`, p[0] === soll, p[0])
     /* Gegenprobe ohne den Helfer: feste Werte, damit ein Fehler in bannerBild nicht beide Seiten gleich verschiebt. */
     pruefe(`${art}, ${quelle}: feste Werte`, quelle === 'TMDB'
-      ? p[0].includes('href="https://image.tmdb.org/t/p/w780/7SJ4Oz86UgKuKivmMXvOanTVCJa.jpg"') && p[0].includes('1280w"') && p[0].includes('imagesizes="(min-width: 512px) 512px, 100vw"')
+      ? p[0].includes('href="https://image.tmdb.org/t/p/w780/7SJ4Oz86UgKuKivmMXvOanTVCJa.jpg"') && p[0].includes('1280w"') && p[0].includes('imagesizes="(min-width: 512px) 512px, 260px"')
       : !p[0].includes('imagesrcset') && p[0].includes(`href="${banner}"`), p[0])
     pruefe(`${art}, ${quelle}: preconnect auf dieselbe Herkunft, ohne crossorigin`, zeilen(html, /rel="preconnect"/).join() === `    <link rel="preconnect" href="${new URL(banner).origin}" />`)
     pruefe(`${art}, ${quelle}: preload steht vor dem Skript, das den Hash setzt`, html.indexOf('rel="preload"') < html.indexOf('<script>'))

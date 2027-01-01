@@ -1,0 +1,12 @@
+[
+  {"name":"Leere Seite: Kontrolle (unmutiert)","aenderungen":[],"tests":["node tools/leere-prime-seiten.test.mjs"]},
+  {"name":"Leere Seite: jede gesperrte Seite wird gesucht","aenderungen":[{"datei":"tools/leere-prime-seiten.mjs","suche":" && /\\bohne-folgen=1\\b/.test(b.note ?? '')","ersetze":""}],"tests":["node tools/leere-prime-seiten.test.mjs"]},
+  {"name":"Leere Seite: Zeichen ohne Sperre genügt","aenderungen":[{"datei":"tools/leere-prime-seiten.mjs","suche":"b.staffelseiteGesperrt === true && ","ersetze":""}],"tests":["node tools/leere-prime-seiten.test.mjs"]},
+  {"name":"Leere Seite: Fortsetzungen suchen mit","aenderungen":[{"datei":"tools/leere-prime-seiten.mjs","suche":" || istFortsetzung(t)) return","ersetze":") return"}],"tests":["node tools/leere-prime-seiten.test.mjs"]},
+  {"name":"Leere Seite: andere Seite egal","aenderungen":[{"datei":"tools/leere-prime-seiten.mjs","suche":"!hatSeite && belege","ersetze":"belege"}],"tests":["node tools/leere-prime-seiten.test.mjs"]},
+  {"name":"Leere Seite: Suchadresse zählt als Seite","aenderungen":[{"datei":"tools/leere-prime-seiten.mjs","suche":" && !/\\/s\\?/.test(s.url)","ersetze":""}],"tests":["node tools/leere-prime-seiten.test.mjs"]},
+  {"name":"Leere Seite: jeder Anbieter zählt als Prime-Seite","aenderungen":[{"datei":"tools/leere-prime-seiten.mjs","suche":"s.platform === 'primevideo' && s.url","ersetze":"s.url"}],"tests":["node tools/leere-prime-seiten.test.mjs"]},
+  {"name":"Leere Seite: Suche endet nie","aenderungen":[{"datei":"tools/leere-prime-seiten.mjs","suche":" && belege.every((b) => leer.has(kennung(b.url ?? '')))","ersetze":""}],"tests":["node tools/leere-prime-seiten.test.mjs"]},
+  {"name":"Leere Seite: älterer Beleg derselben Seite beendet die Suche","aenderungen":[{"datei":"tools/leere-prime-seiten.mjs","suche":"belege.every((b) => leer.has(kennung(b.url ?? '')))","ersetze":"belege.every(istLeer)"}],"tests":["node tools/leere-prime-seiten.test.mjs"]},
+  {"name":"Leere Seite: kein Auftrag in der Liste","aenderungen":[{"datei":"tools/extension-offene-amazon.mjs","suche":"suche[url] ??= auftrag","ersetze":"void auftrag"}],"tests":["node tools/leere-prime-seiten.test.mjs"]}
+]

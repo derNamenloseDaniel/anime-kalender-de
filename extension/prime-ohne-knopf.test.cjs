@@ -86,6 +86,25 @@ pruefe('Zweig, Haken-Kennung, Haken und Zielseite stehen in der Antwort', JSON.s
 for (const weg of ['alles-gemeldet', 'seite-gemeldet']) {
   pruefe(`${weg}: mit Beleg schon gemeldet`, frame({ weg, seiteOffen: false })?.ohne?.schonGemeldet === true)
 }
+{
+  /* Die echte Sperre versteckt den Knopf eines eben gemeldeten Films (5 Filme, 29.12.2026: weg null, Text „gemeldet ✓“). */
+  const gesperrt = (vorher, seiteOffen) => {
+    const { k } = welt({ Map, Promise, chrome: undefined })
+    vm.runInContext(lies('melde-sperre.js'), k)
+    k.AK_MELDE_SPEICHER = { laden: async () => {}, sichern: async () => {} }
+    Object.assign(k.knopf, { setAttribute: () => {}, removeAttribute: () => {} })
+    const sperre = k.AK_MELDE_SPERRE.fuer(k.knopf, { befund: () => 'film', angekommen: () => true, zeichneRoh: () => vorher && k.akPrimeKnopfAus(k.knopf, vorher), standVergessen: () => {}, lesen: null, schreiben: null })
+    void sperre.vermerken()
+    sperre.zeichnen()
+    sperre.zeichnen()
+    return k.akPrimeOhneKnopf(k.knopf, () => ({ seiteGemeldet: !seiteOffen, listenId: GTI, haken: [], ziel: '/x' }))
+  }
+  const film = gesperrt(null, false)
+  pruefe('von der Melde-Sperre versteckt, mit Beleg: schon gemeldet', film?.schonGemeldet === true && film.weg === 'melde-sperre', film)
+  pruefe('Gegenprobe: ohne Beleg bleibt er offen', gesperrt(null, true)?.schonGemeldet === false)
+  const falsch = gesperrt('falsche-staffel', false)
+  pruefe('Gegenprobe: ein anderer Zweig behält seinen Namen', falsch?.schonGemeldet === false && falsch.weg === 'falsche-staffel', falsch)
+}
 pruefe('Gegenprobe: führt der Briefkasten die Seite nicht, ist nichts belegt', frame({ weg: 'staffel-gemeldet', seiteOffen: true })?.ohne?.schonGemeldet === false)
 for (const weg of ['falsche-staffel', 'unbekannt', 'kein-prime', 'suchseite']) {
   pruefe(`Gegenprobe: ${weg} ist nie „schon gemeldet“`, frame({ weg, seiteOffen: false })?.ohne?.schonGemeldet === false)

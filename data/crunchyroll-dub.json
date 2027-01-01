@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-28T15:01:50.303Z",
+  "scrapedAt": "2026-12-31T17:01:52.515Z",
   "serien": [
     {
       "url": "http://www.crunchyroll.com/de/a-place-further-than-the-universe",
@@ -59782,7 +59782,7 @@
       "seriesId": "GDKHZEP21",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-24",
+      "geprueftAm": "2026-12-31",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -59871,9 +59871,9 @@
         {
           "name": "Staffel 2",
           "staffelId": "GS00384045JAJP",
-          "folgen": 11,
-          "kacheln": 11,
-          "deutsch": 9,
+          "folgen": 12,
+          "kacheln": 12,
+          "deutsch": 10,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
@@ -59930,11 +59930,18 @@
               "guid": "GE00384359DEDE",
               "laufend": 9,
               "verfuegbarAb": "2026-12-24T17:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GE00384360DEDE",
+              "laufend": 10,
+              "verfuegbarAb": "2026-12-31T17:00:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00384360DEDE",
         "GE00384359DEDE",
         "GE00384358DEDE",
         "GE00384357DEDE",
@@ -113457,7 +113464,7 @@
       "seriesId": "G24H1N334",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-23",
+      "geprueftAm": "2026-12-30",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -113546,9 +113553,9 @@
         {
           "name": "Staffel 2",
           "staffelId": "GS00385708JAJP",
-          "folgen": 12,
-          "kacheln": 12,
-          "deutsch": 9,
+          "folgen": 13,
+          "kacheln": 13,
+          "deutsch": 10,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
@@ -113605,11 +113612,18 @@
               "guid": "GE00389827DEDE",
               "laufend": 9,
               "verfuegbarAb": "2026-12-23T13:30:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GE00389828DEDE",
+              "laufend": 10,
+              "verfuegbarAb": "2026-12-30T13:30:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00389828DEDE",
         "GE00389827DEDE",
         "GE00389826DEDE",
         "GE00389825DEDE",
@@ -137229,7 +137243,7 @@
       "seriesId": "GT00383994",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-23",
+      "geprueftAm": "2026-12-30",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -137237,7 +137251,7 @@
           "staffelId": "GS00384031JAJP",
           "folgen": 10,
           "kacheln": 10,
-          "deutsch": 9,
+          "deutsch": 10,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
@@ -137294,11 +137308,18 @@
               "guid": "GE00385877DEDE",
               "laufend": 9,
               "verfuegbarAb": "2026-12-23T15:15:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GE00385878DEDE",
+              "laufend": 10,
+              "verfuegbarAb": "2026-12-30T15:15:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00385878DEDE",
         "GE00385877DEDE",
         "GE00385876DEDE",
         "GE00385875DEDE",
@@ -137523,7 +137544,7 @@
       "seriesId": "G24H1N334",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-23",
+      "geprueftAm": "2026-12-30",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -137612,9 +137633,9 @@
         {
           "name": "Staffel 2",
           "staffelId": "GS00385708JAJP",
-          "folgen": 12,
-          "kacheln": 12,
-          "deutsch": 9,
+          "folgen": 13,
+          "kacheln": 13,
+          "deutsch": 10,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
@@ -137671,11 +137692,18 @@
               "guid": "GE00389827DEDE",
               "laufend": 9,
               "verfuegbarAb": "2026-12-23T13:30:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GE00389828DEDE",
+              "laufend": 10,
+              "verfuegbarAb": "2026-12-30T13:30:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00389828DEDE",
         "GE00389827DEDE",
         "GE00389826DEDE",
         "GE00389825DEDE",
@@ -137692,7 +137720,7 @@
       "seriesId": "GDKHZEP21",
       "quelle": "api",
       "katalog": "de",
-      "geprueftAm": "2026-12-24",
+      "geprueftAm": "2026-12-31",
       "deutschImAngebot": true,
       "staffeln": [
         {
@@ -137781,9 +137809,9 @@
         {
           "name": "Staffel 2",
           "staffelId": "GS00384045JAJP",
-          "folgen": 11,
-          "kacheln": 11,
-          "deutsch": 9,
+          "folgen": 12,
+          "kacheln": 12,
+          "deutsch": 10,
           "fremd": 0,
           "deutscheFassung": true,
           "deutscheFolgen": [
@@ -137840,11 +137868,18 @@
               "guid": "GE00384359DEDE",
               "laufend": 9,
               "verfuegbarAb": "2026-12-24T17:00:00Z"
+            },
+            {
+              "nummer": 10,
+              "guid": "GE00384360DEDE",
+              "laufend": 10,
+              "verfuegbarAb": "2026-12-31T17:00:00Z"
             }
           ]
         }
       ],
       "neuFolgen": [
+        "GE00384360DEDE",
         "GE00384359DEDE",
         "GE00384358DEDE",
         "GE00384357DEDE",

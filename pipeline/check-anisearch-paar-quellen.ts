@@ -51,10 +51,12 @@ try {
   const staffeln = [...staffelQuellenAusAnisearch()]
   pruefe('Staffelnummer (staffel-quelle): der Titel mit verworfener Seite bekommt keine, der andere seine', JSON.stringify(staffeln) === '[[900002,3]]', staffeln)
 
-  const { mitLaufzeit } = await import('./lib/anisearch-felder.ts')
+  const { mitGezeigterLaufzeit, mitLaufzeit } = await import('./lib/anisearch-felder.ts')
   const ohneLaufzeit = (id: number): { id: number; runtimeMin?: number } => ({ id })
   const laufzeiten = [mitLaufzeit(ohneLaufzeit(900_001)).runtimeMin, mitLaufzeit(ohneLaufzeit(900_002)).runtimeMin]
   pruefe('Laufzeit (anisearch-felder): die verworfene Seite liefert keine, die andere ihre', JSON.stringify(laufzeiten) === '[null,25]', laufzeiten)
+  const mitSieben = [mitLaufzeit({ id: 900_002, runtimeMin: 7 }), mitGezeigterLaufzeit({ id: 900_002, runtimeMin: 7 }), mitGezeigterLaufzeit({ id: 900_001, runtimeMin: 7 })].map((x) => x.runtimeMin)
+  pruefe('Laufzeit von AniList (7): mitLaufzeit lässt sie stehen, mitGezeigterLaufzeit nimmt aniSearch vor, ohne aniSearch bleibt sie', JSON.stringify(mitSieben) === '[7,25,7]', mitSieben)
   const { anisearchFelderAnwenden } = await import('./lib/anisearch-felder.ts')
   const titelKarten = new Map<number, { id: number; runtimeMin?: number }>([900_001, 900_002].map((id) => [id, { id }] as const))
   const meldung = anisearchFelderAnwenden(titelKarten as never)

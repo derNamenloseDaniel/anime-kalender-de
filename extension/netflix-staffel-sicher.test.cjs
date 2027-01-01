@@ -78,6 +78,13 @@ const stellen = (posts) => new Set(posts.map((p) => `${p.staffel}|${p.folge_nr}`
 const gemerkt = (w, kennung) => w.run(`MELDUNGEN.get('${KAKEGURUI.reihe}')?.jeFolge.get('${kennung}')?.staffel`)
 const abgehakt = (w) => w.run(`[...(erledigt['${KAKEGURUI.reihe}'] ?? [])].sort().join()`)
 const knopfText = (w) => w.run('DURCHLAUF.knopf?.textContent')
+/** Genau `zahl` Staffeln kamen nur als Abzug an, jede mit Ton zu jeder Folge, und die Leiste führt keine unerkannte mehr. */
+const nurAbzug = (w, zahl) => {
+  const statt = w.run('[...(DURCHLAUF.abzug?.statt ?? [])]')
+  const mitTon = new Set(w.abzuege.flatMap((a) => a.abzug.staffeln).filter((s) => s.folgen.every((f) => f.ton)).map((s) => s.seasonId))
+  const gemessen = w.abzuege.flatMap((a) => a.abzug.staffeln).flatMap((s) => s.folgen).some((f) => f.ton === 'gemessen')
+  return gemessen && statt.length === zahl && statt.every((k) => mitTon.has(k)) && !/Staffel nicht erkannt/.test(knopfText(w))
+}
 
 /** 1a. „Alle Folgen anzeigen": jede Staffel kommt an, mit Netflix' Nummer; geladen wurden sie rückwärts. */
 async function ganzeReihe(fall, name) {
@@ -108,6 +115,29 @@ async function nameVorDerNummer() {
     pruefe(`80227705, Auswahlfeld zeigt ${form}: 26 Folgen, jede mit ihrer Staffel`, w.posts.length === 26 && falsche(w.posts).length === 0 && stellen(w.posts) === 26, [w.posts.length, falsche(w.posts).slice(0, 3)])
     pruefe('… die Auswahl steht danach wieder wie vorher', w.run('angezeigterNetflixName()') === kopf && w.gewaehlt.length > 0, [w.run('angezeigterNetflixName()'), w.gewaehlt])
   }
+}
+
+/* Menü wortgleich aus dem Bericht vom 28.12.2026 (80164216). Die Folgentitel sind erfunden, bis auf Staffel 3 Folge 24 „Ladybug“. */
+const TEILE = ['Staffel 1 ', 'Staffel 2: Teil 1 ', 'Staffel 2: Teil 2 ', 'Staffel 3: Teil 1 ', 'Staffel 3: Teil 2 ', 'Staffel 4 ', 'Staffel 5 Part 1 ', 'Staffel 5 Part 2 ']
+const NUMMER_DES_TEILS = [1, 2, 2, 3, 3, 4, 5, 5]
+const LADYBUG = 'Miraculous: Geschichten von Ladybug und Cat Noir'
+const MIRACULOUS = { reihe: '80164216', eintrag: eintrag(LADYBUG, undefined, [[1, 10011124, 26, undefined]]), laengen: [26, 12, 13, 13, 13, 27, 13, 13], beginn: [1, 1, 13, 1, 14, 1, 1, 14] }
+/* Geladen hat Netflix die Staffel mit 27 Folgen zuletzt, im Menü steht sie an sechster Stelle (Bericht vom 29.12.2026). */
+const miraculousSeite = (menue = {}) =>
+  seite(MIRACULOUS, { reihenfolge: [1, 2, 3, 4, 5, 7, 8, 6], name: (n) => TEILE[n - 1], titel: (s, n) => (s === 5 && n === 24 ? 'Ladybug' : `Kapitel ${n} aus Teil ${s}`), menue: { rahmen: [LADYBUG], ...menue } })
+
+/** Der Serientitel steht immer auf der Seite, ein Folgentitel von Staffel 3 steckt darin. Geteilte Staffeln gehen nur als Abzug hinaus. */
+async function geteilteStaffeln() {
+  const w = await klick(await miraculousSeite())
+  const jeTeil = (s) => w.posts.filter((p) => staffelDer(p.folge) === s)
+  pruefe('80164216: Staffel 1 und 4 vollständig gemeldet', jeTeil(1).length === 26 && jeTeil(6).length === 27, [jeTeil(1).length, jeTeil(6).length])
+  pruefe('80164216: keine Folge trägt eine falsche Staffel', w.posts.length > 0 && w.posts.every((p) => p.staffel === NUMMER_DES_TEILS[staffelDer(p.folge) - 1]), verschieden(w.posts, 'staffel'))
+  pruefe('80164216: die geteilten Staffeln stehen in keiner Einzelmeldung, nur im Abzug', w.posts.length === 53 && nurAbzug(w, 6), [w.posts.length, knopfText(w)])
+  const { abzugMangel, abzugVollstaendig, mischeAbzug } = await import('../shared/netflix-abzug.ts')
+  const abzuege = w.abzuege.map((a) => a.abzug)
+  const beimWorker = abzuege.reduce((alt, neu) => mischeAbzug(alt, neu, '2026-12-29T12:00:00Z'), undefined)
+  pruefe('80164216: jeder Abzug erfüllt den Vertrag, zusammen ist er vollständig', abzuege.every((a) => abzugMangel(a) === null) && beimWorker.staffeln.length === 8 && abzugVollstaendig(beimWorker), beimWorker.staffeln.map((s) => s.folgen.length))
+  pruefe('80164216: keine Staffel trägt die Überschrift einer anderen', beimWorker.staffeln.every((s) => s.ueberschrift === null || s.ueberschrift.startsWith(TEILE[700 - Number(s.seasonId) - 1])), beimWorker.staffeln.map((s) => [s.seasonId, s.ueberschrift]))
 }
 
 /** 1b. Einzelmeldung (voller Lauf): dieselbe Staffel, ohne dass der Player sie nennt. */
@@ -195,22 +225,31 @@ async function listeDesPlayers() {
   }
 }
 
-/** 2. Nicht sicher heißt: nichts melden und es sagen. */
+/** Ein Worker, der den Abzug nicht annimmt: nichts gilt als gemeldet, die Leiste sagt es, beide Staffeln bleiben offen. */
+async function abzugAbgelehnt() {
+  const w = await seite(KAKEGURUI, { titel: (_, n) => `Folge ${n}` })
+  w.worker.art = 'alt'
+  await klick(w)
+  pruefe('Abzug abgelehnt: nichts gilt als gemeldet, die Leiste sagt es', w.posts.length === 0 && w.run('DURCHLAUF.gemeldet.size') === 0 && /Staffel nicht erkannt/.test(knopfText(w)), [w.run('DURCHLAUF.gemeldet.size'), knopfText(w)])
+  pruefe('… nur an dieser Adresse', w.run(`akNetflixStaffelUnklar(DURCHLAUF, ${KAKEGURUI.reihe}) !== null && akNetflixStaffelUnklar(DURCHLAUF, '900000') === null`))
+}
+
+/** 2. Nicht sicher heißt: keine Einzelmeldung, nur der Abzug. */
 async function unklareFaelle() {
   const gleich = await klick(await seite(KAKEGURUI, { titel: (_, n) => `Folge ${n}` }))
   pruefe('gleiche Folgentitel in beiden Staffeln: nichts gemeldet', gleich.posts.length === 0, gleich.posts.length)
-  pruefe('… und kein Player geöffnet', gleich.run('DURCHLAUF.fertig') === 0 && gleich.ort.pathname === '/title/80175351', gleich.ort.pathname)
-  pruefe('… die Leiste sagt es', /Staffel nicht erkannt/.test(knopfText(gleich)), knopfText(gleich))
-  pruefe('… nur an dieser Adresse', gleich.run(`akNetflixStaffelUnklar(DURCHLAUF, ${KAKEGURUI.reihe}) !== null && akNetflixStaffelUnklar(DURCHLAUF, '900000') === null`))
+  pruefe('… beide Staffeln liegen als Abzug beim Worker', nurAbzug(gleich, 2), knopfText(gleich))
+  pruefe('… und nur an dieser Adresse gilt „schon gemessen“', gleich.run(`/^schon gemessen/.test(akNetflixNurGesammelt(DURCHLAUF, ${KAKEGURUI.reihe})) && akNetflixNurGesammelt(DURCHLAUF, '900000') === null`))
+  await abzugAbgelehnt()
   /* Der letzte Riegel: Auch wer die Randprobe direkt meldet (Grenzfeld von Hand), kommt ohne Staffel nicht durch. */
   gleich.run(`globalThis.__zahl = randMelden(DURCHLAUF.alleFolgen, { echte: [], deutsch: false, folge: DURCHLAUF.alleFolgen[0] }, null).then((n) => (globalThis.__zahl = n))`)
   await gleich.vergehen(1000)
   gleich.run('void durchlaufMelden(DURCHLAUF.alleFolgen[0], [], false)')
   await gleich.vergehen(1000)
-  pruefe('… und weder Grenzfeld noch Einzelmeldung kommen dort durch', gleich.run('__zahl') === 0 && gleich.posts.length === 0, gleich.posts.length)
+  pruefe('… und weder Grenzfeld noch Einzelmeldung gehen dort als Meldung mit Staffel hinaus', gleich.run('__zahl') === 24 && gleich.posts.length === 0, gleich.posts.length)
   const namen = ['', 'Golden Wind', 'Stone Ocean']
   const benannt = await klick(await seite(KAKEGURUI, { name: (n) => namen[n] }))
-  pruefe('Staffeln mit Namen statt Nummer: nichts gemeldet', benannt.posts.length === 0 && /Staffel nicht erkannt/.test(knopfText(benannt)), [benannt.posts.length, knopfText(benannt)])
+  pruefe('Staffeln mit Namen statt Nummer: nichts gemeldet', benannt.posts.length === 0 && nurAbzug(benannt, 2), [benannt.posts.length, knopfText(benannt)])
   const doppelt = await klick(await seite(KAKEGURUI, { name: () => 'Staffel 2' }))
   pruefe('zwei Menüeinträge mit derselben Nummer: nichts gemeldet', doppelt.posts.length === 0, falsche(doppelt.posts).slice(0, 3))
   const starr = await seite(KAKEGURUI, { menue: { sichtbar: {} } })
@@ -223,10 +262,10 @@ async function unklareFaelle() {
   const eins = teil.folgen.filter((f) => staffelDer(f.videoId) === 1).map((f) => ({ nummer: f.nummer, staffel: 1, staffelBekannt: true, folge: String(f.videoId), am: '2026-10-01T10:00:00Z' }))
   teil.run(`meldungenMerken('${KAKEGURUI.reihe}', ${JSON.stringify(eins)})`)
   await klick(teil)
-  pruefe('eine Staffel bekannt, eine nicht: nur die bekannte gemeldet, der Hinweis bleibt', teil.posts.length === 12 && falsche(teil.posts).length === 0 && /Staffel nicht erkannt/.test(knopfText(teil)), [teil.posts.length, knopfText(teil)])
+  pruefe('eine Staffel bekannt, eine nicht: nur die bekannte gemeldet, die andere als Abzug', teil.posts.length === 12 && falsche(teil.posts).length === 0 && nurAbzug(teil, 1), [teil.posts.length, knopfText(teil)])
 }
 
-/** Kein Lauf: Die Zähler des vorigen zählen nicht noch einmal, die Spur nennt, was zu sehen war; ein einzelner Blick genügt nie. */
+/** Kein Lauf (Netflix nennt keine Staffelkennung): Die Zähler des vorigen zählen nicht noch einmal. Die Spur nennt, was zu sehen war; ein einzelner Blick genügt nie. */
 async function keinLauf() {
   const w = await seite(KAKEGURUI, { titel: (_, n) => `Folge ${n}` })
   w.run('Object.assign(DURCHLAUF, { fertig: 7, gesamt: 9, randprobe: [1] })')
@@ -236,11 +275,13 @@ async function keinLauf() {
   await w.vergehen(120_000)
   w.run(`void staffelKlaeren('${KAKEGURUI.reihe}', DURCHLAUF.alleFolgen)`)
   await w.vergehen(120_000)
-  const zaehler = w.run('JSON.stringify([DURCHLAUF.fertig, DURCHLAUF.gesamt, DURCHLAUF.randprobe])')
-  pruefe('nicht erkannt: Zähler und Stichprobe des vorigen Laufs sind weg', zaehler === '[0,0,null]', zaehler)
   const spur = w.run(`JSON.stringify(DURCHGANG_SPUR.filter((s) => s.was === 'Staffel nicht erkannt').at(-1) ?? null)`)
   const letzte = JSON.parse(spur) ?? {}
   pruefe('… die Spur nennt Reihe, Staffelkennung und Menü', letzte.reihe === KAKEGURUI.reihe && letzte.seasonId === '699' && letzte.menue?.length === 2, spur)
+  w.run(`DURCHLAUF.alleFolgen = DURCHLAUF.alleFolgen.map((f) => ({ ...f, seasonId: null })); void staffelKlaeren('${KAKEGURUI.reihe}', DURCHLAUF.alleFolgen).then((ja) => (globalThis.__lauf = ja))`)
+  await w.vergehen(120_000)
+  const zaehler = w.run('JSON.stringify([__lauf, DURCHLAUF.fertig, DURCHLAUF.gesamt, DURCHLAUF.randprobe])')
+  pruefe('ohne Staffelkennung: kein Lauf, Zähler und Stichprobe des vorigen sind weg', zaehler === '[false,0,0,null]', zaehler)
   const blicke = await w.run(`(() => {
     const gruppen = new Map([['k', [{ nummer: 1, videoId: 1, seasonId: 'k', titel: 'Das Finale' }]]])
     const texte = ['Das Finale', '', 'Das Finale', '']
@@ -298,6 +339,7 @@ async function abbruch() {
   pruefe('während der Suche sagt die Leiste „Staffel wird bestimmt“', /Staffel wird bestimmt/.test(knopfText(w)), knopfText(w))
   w.run('void durchlaufStarten()')
   await w.vergehen(120_000)
+  pruefe('ein zweiter Klick bricht die Suche ab: kein Lauf, keine Staffel gilt als unbekannt', w.abzuege.length === 0 && w.run('DURCHLAUF.fertig') === 0 && w.run('DURCHLAUF.staffelUnklar.gruppen.size') === 0, [w.abzuege.length, w.run('DURCHLAUF.fertig'), w.run('[...DURCHLAUF.staffelUnklar.gruppen]')])
   pruefe('ein zweiter Klick bricht die Suche ab: nichts gemeldet, kein Hinweis', w.posts.length === 0 && !w.run('DURCHLAUF.lernt') && !/nicht erkannt/.test(knopfText(w)), [w.posts.length, knopfText(w)])
 }
 
@@ -397,12 +439,37 @@ function kennungRegeln({ w, ziel, MENUE }) {
   pruefe('Liste: die gespeicherte des Players, wenn sie zum Menü passt', liste({ gespeichert: GESPEICHERT }) === GESPEICHERT && liste({ gespeichert: kurz }) !== kurz && liste({ gespeichert: GESPEICHERT, menue: [] }) === GESPEICHERT)
 }
 
+/** 4d. Ein Folgentitel, der im Serientitel oder in einer anderen Staffel steckt, ist kein Treffer; die Schwellen bleiben. */
+function steckendeTitel(sichtbar) {
+  const folge = (titel, text) => ({ titel, felder: { 'contextualSynopsis.text': text } })
+  const EINS = ['eins', [folge('Der Anfang', 'Ein Dieb raubt das Museum aus.'), folge('Das Gewitter', 'Wie Ladybug und der Pharao kämpfen.'), folge('Die Puppe', 'Eine Puppe erwacht.')]]
+  const DREI = ['drei', [folge('Ladybug', 'Marinette verliert ihre Freunde.'), folge('Der Pharao', 'Alya sucht einen Schatz.'), folge('Der Riese', 'Ein Riese stapft herum.'), folge('Der Zwerg', 'Ein Zwerg versteckt sich.')]]
+  const G = [EINS, DREI]
+  const seite = ([, folgen], mitText = true) => folgen.map((f) => (mitText ? `${f.titel}\n${f.felder['contextualSynopsis.text']}` : f.titel)).join('\n')
+  pruefe('steckt im Serientitel: Staffel 1 bleibt erkennbar', sichtbar(`${LADYBUG}\n${seite(EINS, false)}`, G, LADYBUG) === 'eins')
+  pruefe('… ohne Serientitel bleibt es ein Treffer der anderen Staffel', sichtbar(`${LADYBUG}\n${seite(EINS, false)}`, G) === null)
+  pruefe('… nur als eigenes Stück', sichtbar(`Ladybugs Welt\nLadybug\n${seite(EINS, false)}`, G, 'Ladybugs Welt') === null)
+  pruefe('steckt in der Beschreibung einer anderen Staffel: Staffel 1 bleibt erkennbar', sichtbar(`${seite(EINS)}\nLadybug`, G) === 'eins')
+  pruefe('… nur, wenn diese Beschreibung auf der Seite steht', sichtbar(`${seite(EINS, false)}\nLadybug`, G) === null)
+  pruefe('zwei zugleich sichtbare Staffeln: weiter nicht erkannt', sichtbar(`${LADYBUG}\n${seite(EINS)}\n${seite(DREI)}`, G, LADYBUG) === null)
+  pruefe('… auch wenn von der zweiten neben „Ladybug“ nur ein Titel dasteht', sichtbar(`${LADYBUG}\n${seite(EINS)}\nLadybug\nDer Riese`, G, LADYBUG) === null)
+  pruefe('die eigene Staffel: „Ladybug“ zählt nicht mit, zwei weitere Titel genügen nicht', sichtbar(`${LADYBUG}\nLadybug\nDer Pharao\nDer Riese`, G, LADYBUG) === null && sichtbar(`${LADYBUG}\n${seite(DREI, false)}`, G, LADYBUG) === 'drei')
+  pruefe('… ihre Beschreibung zählt', sichtbar(`${LADYBUG}\nLadybug\nMarinette verliert ihre Freunde.\nDer Pharao\nDer Riese`, G, LADYBUG) === 'drei')
+  const selbst = ['k', [folge('Der Riese', 'Der Riese kommt.'), folge('Der Zwerg', 'Der Zwerg geht.'), folge('Die Fee', 'Die Fee bleibt.')]]
+  pruefe('steckt nur in der eigenen Beschreibung: zählt', sichtbar(seite(selbst, false) + '\nDer Riese kommt.', [selbst, EINS]) === 'k')
+  const kurz = ['kurz', [{ titel: 'Ladybug' }, { titel: 'Der Riese' }]]
+  pruefe('kurze Staffel: ein steckender Titel senkt die Schwelle nicht', sichtbar(`${LADYBUG}\nLadybug\nDer Riese`, [kurz, EINS], LADYBUG) === null)
+  const zeichen = ['z', ['?!?!', '....', '-----'].map((titel) => ({ titel }))]
+  pruefe('Titel nur aus Satzzeichen: zählen wie bisher', sichtbar('?!?!\n....\n-----', [zeichen, EINS]) === 'z')
+}
+
 /** 4c. Welche Gruppe auf der Seite zu sehen ist. */
 function sichtRegeln({ w, A, B }) {
-  const sichtbar = (text, gruppen = [A, B]) => {
-    w.umgebung.fall = { text, gruppen: new Map(gruppen) }
-    return w.run('akNetflixSichtbareGruppe(fall.gruppen, fall.text)')
+  const sichtbar = (text, gruppen = [A, B], titel = undefined) => {
+    w.umgebung.fall = { text, titel, gruppen: new Map(gruppen) }
+    return w.run('akNetflixSichtbareGruppe(fall.gruppen, fall.text, fall.titel)')
   }
+  steckendeTitel(sichtbar)
   pruefe('zu sehen: drei Titel einer Gruppe genügen, zwei nicht', sichtbar('b 10, b 11, b 12') === 'b' && sichtbar('b 10, b 11') === null)
   pruefe('zu sehen: nichts, solange kein Titel dasteht', sichtbar('') === null && sichtbar('Staffel 2') === null)
   const lang = (k) => [k, [{ titel: null }, ...[1, 2, 3, 13].map((n) => ({ titel: `Kapitel ${k}${n}` }))]]
@@ -438,8 +505,15 @@ async function sammeldurchgang() {
   w.run(`selbstAn = true; selbstGesammelt.add('${KAKEGURUI.reihe}'); void selbstStartenSchritt()`)
   await w.vergehen(180_000, () => w.run(`selbstUebersprungen.get('${KAKEGURUI.reihe}') !== undefined`))
   const grund = w.run(`selbstUebersprungen.get('${KAKEGURUI.reihe}')`)
-  pruefe('Sammeldurchgang: der Titel ist mit Grund zurückgestellt', grund === 'Staffel nicht erkannt, nicht gemeldet', grund)
+  pruefe('Sammeldurchgang: nur als Abzug gemeldet, der Titel ist fertig', grund === 'fertig' && w.run('DURCHLAUF.abzug.statt.size') === 2, grund)
   pruefe('… nach einem Anlauf, ohne Meldung', w.run(`selbstVersuche.get('${KAKEGURUI.reihe}')`) === 1 && w.posts.length === 0, w.run(`selbstVersuche.get('${KAKEGURUI.reihe}')`))
+  const alt = await seite(KAKEGURUI, { titel: (_, n) => `Folge ${n}` })
+  alt.worker.art = 'alt'
+  alt.ziele.push({ url: `https://www.netflix.com/title/${KAKEGURUI.reihe}`, titel: 'Kakegurui', seit: '2026-12-24', staffeln: [2] })
+  alt.run(`selbstAn = true; selbstGesammelt.add('${KAKEGURUI.reihe}'); void selbstStartenSchritt()`)
+  await alt.vergehen(600_000, () => alt.run(`selbstUebersprungen.get('${KAKEGURUI.reihe}') !== undefined`))
+  const abgelehnt = alt.run(`[selbstUebersprungen.get('${KAKEGURUI.reihe}'), DURCHLAUF.abbruchGrund ?? null, selbstVersuche.get('${KAKEGURUI.reihe}')]`)
+  pruefe('Sammeldurchgang, Abzug abgelehnt: mit Grund offen, der Durchgang bricht nicht ab', abgelehnt[0] === 'Staffel nicht erkannt, nicht gemeldet' && abgelehnt[1] === null && abgelehnt[2] === 1, abgelehnt)
   /* Gegenfall: Staffel erkannt, aber der Player nennt keine Tonspur. Dann gibt es den zweiten Anlauf wie bisher. */
   const x = await seite(KAKEGURUI, { ton: {} })
   x.ziele.push({ url: `https://www.netflix.com/title/${KAKEGURUI.reihe}`, titel: 'Kakegurui', seit: '2026-12-24', staffeln: [2] })
@@ -453,6 +527,7 @@ async function alles() {
   console.log('Netflix: Staffel ohne die Liste des Players\n')
   await auftragsFaelle()
   await nameVorDerNummer()
+  await geteilteStaffeln()
   await gezeigteStaffel()
   await eineOffeneFolge()
   await ohneEintrag()

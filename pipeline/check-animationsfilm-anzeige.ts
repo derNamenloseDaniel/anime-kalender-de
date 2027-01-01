@@ -63,6 +63,11 @@ const gebaut = baueFilmTitel(roh, leer, [], HEUTE).titel[0]!
 pruefe('„laut JustWatch“ ohne Disc-Händler', JSON.stringify(gebaut.dubHinweis?.anbieter) === '["Netflix"]')
 const nein = baueFilmTitel(roh, leer, [{ anilistId: filmKennung(900001), platform: 'netflix', dub: false, checkedAt: HEUTE }], HEUTE).titel[0]!
 pruefe('Ein Handbeleg „nicht deutsch“ nimmt den Hinweis weg', nein.dubHinweis === undefined)
+/* N205: Die Liste im Panel nennt je Anbieter die Angebotsarten; nur Angebote mit deutscher Tonspur zählen. */
+const angebote = (anbieter: string, art: string, de = true) => ({ anbieter, art, ...(de ? { de: true as const } : {}) })
+const kauf = { a: film({ jw: [angebote('Apple TV Store', 'RENT'), angebote('Apple TV Store', 'BUY'), angebote('Amazon Video', 'BUY'), angebote('Amazon Video', 'RENT', false), angebote('Netflix', 'FLATRATE'), angebote('Netflix Standard with Ads', 'ADS'), angebote('ZDF Live', 'FAST')] }) }
+const hinweis = baueFilmTitel(kauf, leer, [], HEUTE).titel[0]!.dubHinweis!
+pruefe('Angebotsarten je Anbieter, nur mit deutscher Tonspur', JSON.stringify(Object.fromEntries(hinweis.anbieter.map((a, i) => [a, hinweis.arten![i]]))) === JSON.stringify({ 'Apple TV Store': 'kl', 'Amazon Video': 'k', Netflix: 'af', 'ZDF Live': 'f' }))
 
 console.log('Kinotermin:')
 pruefe('Platzhalter wird kein Termin', kinostartVon(film({ kinoDe: ['2027-01-01', '2027-12-31'] })) === undefined)

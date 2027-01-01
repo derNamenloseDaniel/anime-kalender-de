@@ -159,6 +159,26 @@ if (process.env.SZENARIO === 'disney') {
   await proxy.dispose()
   process.exit(0)
 }
+if (process.env.SZENARIO === 'netflix-abzug') {
+  /* Pettersson und Findus: zwei Staffeln zu 13 Folgen, wie heute in Stapeln zu zehn und als ein Abzug (Issue 8582). */
+  const id = (s: number, n: number) => String(900000 + s * 100 + n)
+  const folgen26 = [1, 2].flatMap((s) => Array.from({ length: 13 }, (_, i) => ({ ...netflix(i + 1), staffel: null, folge: id(s, i), rohfolgen: [{ gti: id(s, i), nummer: i + 1, titel: `S${s} ${i}` }] })))
+  const stapel = [0, 10, 20].map((ab) => ({ stapel: folgen26.slice(ab, ab + 10) }))
+  const abzug = (name: string) => ({
+    plattform: 'netflix',
+    url: 'https://www.netflix.com/title/80000001',
+    abzug: { form: 1, reihe: '80000001', serientitel: name, titelId: null, staffel: null, menue: [], menueLaenge: 0, staffeln: [1, 2].map((s) => ({ seasonId: String(s), ueberschrift: null, folgen: Array.from({ length: 13 }, (_, i) => ({ id: id(s, i), nr: i + 1, titel: `S${s} ${i}`, sprachen: ['de|Deutsch'], ton: 'gemessen' })) })) },
+  })
+  await messeDurchgang('N1 einzelne Meldungen, erster Durchgang (26 Folgen, 3 Stapel)', stapel)
+  await messeDurchgang('N2 einzelne Meldungen, unverändert', stapel)
+  await messe('N3 Abzug, erster Durchgang', abzug('A'))
+  await messe('N4 Abzug, unverändert', abzug('A'))
+  await messe('N5 Abzug, geändert', abzug('B'))
+  await messeLesen('N6 Abzüge holen (Bau)', 'abzug=1&seit=&nach=')
+  await messeLesen('N7 offene Meldungen (Bau)', '')
+  await proxy.dispose()
+  process.exit(0)
+}
 await messe('M1 erste Meldung', netflix(1))
 await messe('M2 gleiche Meldung, offen, selber Tag', netflix(1))
 await abhaken()

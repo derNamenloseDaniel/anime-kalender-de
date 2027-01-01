@@ -9,21 +9,21 @@ Abschnitt „JustWatch-Ton je Seite“. Unsere Messung (Handbeleg, Meldung der E
 
 Flagge „Deutsch“: 57 Wege, nur Hinweis: 2.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 9, Mehrteiler 23.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 8, Mehrteiler 23.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
 | aniverse | 2 | 0 | 0.0 % | Flagge |
 | crunchyroll | 9 | 0 | 0.0 % | Flagge |
 | disneyplus | 15 | 0 | 0.0 % | Flagge |
-| primevideo | 162 | 0 | 0.0 % | Flagge |
+| primevideo | 164 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (795)
+### Kandidaten für neue Wege (797)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -56,7 +56,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | InuYasha: Der Film - Die Insel Hourai im Flammenmeer (449) | Crunchyroll | crunchyroll:GEVUWZEEJ | ja |
 | InuYasha: Der Film - Die Insel Hourai im Flammenmeer (449) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.7cbc0a1d-a049-ea34-0225-962753f7970e | nein |
 | InuYasha: Der Film - Das Traumschloss im Inneren der Spiegel (450) | Crunchyroll | crunchyroll:G6XJG2V5R | ja |
-| InuYasha: Der Film - Die Schwerter, die die Welt unterwerfen (451) | Crunchyroll | crunchyroll:GRNVN37Z6 | ja |
+| InuYasha: Der Film - Die Schwerter, die die Welt unterwerfen (451) | Crunchyroll | crunchyroll:G0DUMN872 | ja |
 | InuYasha: Der Film - Gefühle, die die Zeit überwinden (452) | Crunchyroll | crunchyroll:GY1XWJ1KY | ja |
 | One Piece: Abenteuer auf der Spiralinsel (460) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.ae277ef9-aede-4dfd-9eab-9e642bff30f8 | nein |
 | One Piece: Chopper auf der Insel der seltsamen Tiere (461) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.47a90461-03cf-4250-a114-99f6764a8110 | nein |
@@ -92,12 +92,13 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Pokémon 6: Jirachi Wishmaker - Der Film (1121) | Amazon Video | amazon:amzn1.dv.gti.3c69a026-80a9-4a6f-bc4b-aff339887771 | ja |
 | Pokémon 7: Destiny Deoxys - Der Film (1122) | Amazon Video | amazon:amzn1.dv.gti.9d34254e-c539-46b6-b62e-c5f39a9c5dfb | ja |
 | Welcome to the N.H.K. (1210) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.b5e19a7f-b2f2-4269-aa84-801b868e1264 | ja |
-| Detektiv Conan: Der Killer in ihren Augen (1363) | Crunchyroll | crunchyroll:GK9U382EW | ja |
+| Detektiv Conan: Der Killer in ihren Augen (1363) | Crunchyroll | crunchyroll:GG1U2D54G | ja |
 | Detektiv Conan: Countdown zum Himmel (1364) | Crunchyroll | crunchyroll:GEVUZ83XX | ja |
 | Detektiv Conan: Das Phantom der Baker Street (1365) | Crunchyroll | crunchyroll:GZ7UVP3EJ | ja |
 | Detektiv Conan: Die Kreuzung des Labyrinths (1366) | Amazon Video | amazon:amzn1.dv.gti.6b7bd1d2-ddb7-4baa-9087-f9b74a706fc2 | ja |
 | Detektiv Conan: Der Magier mit den Silberschwingen (1367) | Amazon Video | amazon:amzn1.dv.gti.5d885f93-8db5-40b2-8f11-429b5914cb11 | ja |
 | Das Schloss des Cagliostro (1430) | Amazon Video | amazon:amzn1.dv.gti.dcb5f3d5-4452-d799-28dc-339f73850dd6 | ja |
+| Lupin III: Der Höllentrip (1438) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ed880b11-b524-491a-ac7b-ff95d0d82f83 | ja |
 | Memories (1462) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.d227d4c8-1161-40be-9ff3-a9f80d3a87d4 | ja |
 | Memories (1462) | MIDNIGHT FACTORY Amazon Channel | amazon:amzn1.dv.gti.60085c57-dd56-4bf6-9c5a-99ca26fdac6d | ja |
 | Detektiv Conan: Das Komplott über dem Ozean (1505) | Amazon Video | amazon:amzn1.dv.gti.5d9b9254-3c4b-49cc-a331-c44031bbf3dd | ja |
@@ -146,7 +147,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Elysium (2941) | Amazon Video | amazon:amzn1.dv.gti.20bb5572-b2f6-64be-eeed-b794adb37024 | ja |
 | Z wie Zorro (3010) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.5a8b96ab-226b-4fbc-abc0-02f63e871a39 | ja |
 | Kickers (3053) | Crunchyroll | crunchyroll:G50UZ2N2X | nein |
-| Kickers (3053) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6ce36be7-58e4-47f6-aaa5-a808390338a4 | nein |
+| Kickers (3053) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6ce36be7-58e4-47f6-aaa5-a808390338a4 | ja |
 | Resident Evil: Degeneration (3446) | Amazon Video | amazon:amzn1.dv.gti.dfdc25ca-c02c-4092-a04c-8b254a96eb05 | ja |
 | Genji Monogatari: Die Geschichte von Prinz Genji (3488) | Amazon Video | amazon:amzn1.dv.gti.f8b900a5-5074-b9b0-ed95-b40af914b8f7 | ja |
 | Anja und die vier Jahreszeiten (3751) | Amazon Prime Video | amazon:amzn1.dv.gti.80dc8bf6-d375-42dd-a9c5-cd45b9c8c706 | ja |
@@ -187,11 +188,12 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Bleach: The Movie - Hell Verse (8247) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.0842c5a3-0a11-417d-b23d-39a39f6f0ba6 | nein |
 | Gosick (8425) | Amazon Prime Video | amazon:amzn1.dv.gti.91b75e17-bbb0-43d9-9d74-8ab7ed521338 | ja |
 | Fullmetal Alchemist: The Sacred Star of Milos (9135) | Amazon Video | amazon:amzn1.dv.gti.06ba5df2-b217-ab6a-5700-9958479f962c | ja |
-| Motto To Love-Ru: Trouble (9181) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.b736b2f5-0e9f-42f2-bd8b-a0c1ffd62b48 | ja |
+| Motto To Love-Ru: Trouble (9181) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.8d489524-e621-4e40-b925-d78797b6f1f4 | ja |
 | Hanasaku Iroha (9289) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.f9b7be31-ba83-437d-9b7d-c1136dbf3972 | nein |
 | Coppelion (9479) | Crunchyroll | crunchyroll:GZ7UVK717 | ja |
 | Coppelion (9479) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.64003626-91da-4425-98d7-0266a3c3451b | ja |
 | Resident Evil: Damnation (9544) | Amazon Video | amazon:amzn1.dv.gti.bca9f6e1-bd47-1678-b717-de78fbeabb5c | ja |
+| K-On! The Movie (9617) | Crunchyroll | crunchyroll:GWDU8K7EW | nein |
 | Puella Magi Madoka Magica (9756) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.f971eae7-ad4c-48b6-97ff-9c4a6df85c4d | ja |
 | Die Reise nach Agartha (9760) | Amazon Video | amazon:amzn1.dv.gti.e1378c8f-8984-4c02-b790-f39e1cbd5319 | ja |
 | Detektiv Conan: Die 15 Minuten der Stille (9963) | Crunchyroll | crunchyroll:GD9UV2ENK | ja |
@@ -287,7 +289,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Pokémon: Der Film - Hoopa und der Kampf der Geschichte (21266) | Amazon Video | amazon:amzn1.dv.gti.a2b27bb0-efc2-8765-7547-668b5f8fd8c1 | ja |
 | Shirobako (20812) | Amazon Prime Video | amazon:amzn1.dv.gti.64b4f56e-2866-43aa-35e4-40fe1f7230b6 | ja |
 | Maria the Virgin Witch (20840) | Crunchyroll | crunchyroll:G0DUNP093 | ja |
-| Maria the Virgin Witch (20840) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ca08a97c-fba6-4bab-8597-9b1933d510e9 | nein |
+| Maria the Virgin Witch (20840) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ca08a97c-fba6-4bab-8597-9b1933d510e9 | ja |
 | God Eater (20849) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.8ab7354d-af91-7745-52ba-c099757915c4 | ja |
 | Plastic Memories (20872) | Crunchyroll | crunchyroll:G50UZ7KDP | ja |
 | Plastic Memories (20872) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.a5f07df1-bdf9-4f57-8eae-2ed55518eee8 | ja |
@@ -324,7 +326,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Undefeated Bahamut Chronicle (21188) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.b08d4c7f-3276-4e25-a332-b423f6ac12cb | nein |
 | Fairy Tail: The Movie - Dragon Cry (21191) | Crunchyroll | crunchyroll:G2XU03VG5 | ja |
 | Schwarzesmarken (21201) | Crunchyroll | crunchyroll:GRDQX30ZY | ja |
-| Schwarzesmarken (21201) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.42ee4976-a260-4235-934d-34a376071a6f | nein |
+| Schwarzesmarken (21201) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.42ee4976-a260-4235-934d-34a376071a6f | ja |
 | Erased: Die Stadt, in der es mich nicht gibt (21234) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.a0364844-eb76-4e28-ab40-4b94018c1386 | ja |
 | Dimension W (21256) | Crunchyroll | crunchyroll:GG1U2G8ZM | ja |
 | Dimension W (21256) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.08b31f65-8661-86a0-a5fa-b4961bb3ee0f | ja |
@@ -461,7 +463,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Digimon Adventure: Last Evolution Kizuna (108260) | Amazon Video | amazon:amzn1.dv.gti.53305fda-6062-452a-8307-8b7917458d0d | ja |
 | Kabukicho Sherlock (103638) | Amazon Prime Video | amazon:amzn1.dv.gti.df405152-ba2d-4c9c-ba67-6097634219e5 | ja |
 | Sakugan (108987) | Crunchyroll | crunchyroll:GN7UD7DK4 | nein |
-| Sakugan (108987) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.8887496c-42eb-406d-a2ed-2fcaccca1108 | nein |
+| Sakugan (108987) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.8887496c-42eb-406d-a2ed-2fcaccca1108 | ja |
 | Mutafukaz (100356) | Amazon Prime Video | amazon:amzn1.dv.gti.68e09a60-41d1-4e0a-b976-f85e89193c09 | ja |
 | The Magnificent Kotobuki (104253) | Amazon Prime Video | amazon:amzn1.dv.gti.beb99503-2bc2-cc37-6b5c-754dfa29a9d8 | ja |
 | Shikizakura (105119) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.dc808391-6da1-4564-82aa-bb9e4fc5e187 | ja |
@@ -487,7 +489,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Lupin III.: Fujiko Mines Lüge (107313) | Crunchyroll | crunchyroll:GD9UVWEQW | ja |
 | Lupin III.: Fujiko Mines Lüge (107313) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.077c1435-754d-407d-9d26-9ddb34a272d0 | ja |
 | High School Prodigies Have It Easy Even in Another World! (108388) | Crunchyroll | crunchyroll:GPWUK5KXN | ja |
-| High School Prodigies Have It Easy Even in Another World! (108388) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.699d1b66-dba3-4f41-ac90-f8ed26b23755 | nein |
+| High School Prodigies Have It Easy Even in Another World! (108388) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.699d1b66-dba3-4f41-ac90-f8ed26b23755 | ja |
 | Fragtime (108487) | Amazon Video | amazon:amzn1.dv.gti.debbf9d8-9f65-94df-f3ab-7b5ebe30f10d | ja |
 | My Hero Academia: The Movie - Heroes Rising (108553) | Crunchyroll | crunchyroll:GQJUMN14P | nein |
 | Her Blue Sky (108577) | Amazon Prime Video | amazon:amzn1.dv.gti.6d315b5e-cf59-4a03-bbf3-c0b3fb39201b | ja |
@@ -512,7 +514,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Yes, No, or Maybe? (112930) | Amazon Video | amazon:amzn1.dv.gti.fdee804a-898b-49b8-b7c8-d10665f30371 | ja |
 | Monster Girl Doctor (113286) | Crunchyroll | crunchyroll:GWDU8D9ZK | ja |
 | Monster Girl Doctor (113286) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.7738eec0-dc61-49db-a6eb-03da87f75076 | ja |
-| Josie, der Tiger und die Fische (113596) | Crunchyroll | crunchyroll:GEVUZ2K45 | ja |
+| Josie, der Tiger und die Fische (113596) | Crunchyroll | crunchyroll:G0DUN145V | ja |
 | Ranking of Kings (113717) | Crunchyroll | crunchyroll:GQJUG5GW1 | nein |
 | Ranking of Kings (113717) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3c05975-0da9-45b6-9651-3ece6d370ba8 | ja |
 | Higehiro: After Being Rejected, I Shaved and Took in a High School Runaway (114232) | Crunchyroll | crunchyroll:G0DUNDJMP | ja |
@@ -531,13 +533,13 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Die Schleim-Tagebücher (116741) | Crunchyroll | crunchyroll:GVWU05GV2 | ja |
 | Talentless Nana (117343) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.661dcb1d-5a61-465d-bd1d-aeb9614ff722 | ja |
 | Iwakakeru! Sport Climbing Girls (117757) | Crunchyroll | crunchyroll:GZ7UV02XX | ja |
-| Iwakakeru! Sport Climbing Girls (117757) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d51fec51-e066-452b-bbe0-a7685641811d | nein |
+| Iwakakeru! Sport Climbing Girls (117757) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d51fec51-e066-452b-bbe0-a7685641811d | ja |
 | Mother of the Goddess’ Dormitory (117989) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.d8100cd8-f8aa-4818-a437-c9408ed89515 | ja |
 | The Hidden Dungeon Only I Can Enter (118375) | Crunchyroll | crunchyroll:G2XU02GP2 | ja |
-| The Hidden Dungeon Only I Can Enter (118375) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6d6474d8-94fc-43b4-80d0-4e06e2c234c2 | nein |
+| The Hidden Dungeon Only I Can Enter (118375) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6d6474d8-94fc-43b4-80d0-4e06e2c234c2 | ja |
 | The Day I Became a God (118419) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.b42e11d8-1dac-425b-b169-00bb53ac2083 | nein |
 | She Professed Herself Pupil of the Wise Man (119056) | Crunchyroll | crunchyroll:GVWU8NVV2 | ja |
-| She Professed Herself Pupil of the Wise Man (119056) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.21211aa9-7320-47d7-8c9e-6d7438d15718 | nein |
+| She Professed Herself Pupil of the Wise Man (119056) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.21211aa9-7320-47d7-8c9e-6d7438d15718 | ja |
 | The Dungeon of Black Company (120608) | Crunchyroll | crunchyroll:GG1U20Z5J | ja |
 | The Dungeon of Black Company (120608) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.f5a5fcd6-41ab-4ef8-b11e-0b80bd4b940c | ja |
 | Beauty Water (119978) | Amazon Video | amazon:amzn1.dv.gti.46ec2739-8105-49fa-aca6-5de4f07306f9 | ja |
@@ -549,7 +551,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The House of the Lost on the Cape (125838) | Amazon Video | amazon:amzn1.dv.gti.86066a13-12a8-47c5-8172-2a2f32e1403c | ja |
 | Battle Game in 5 Seconds (126047) | Crunchyroll | crunchyroll:G31UX79ZJ | nein |
 | Battle Game in 5 Seconds (126047) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.f620af24-923d-400a-9e74-786160a09af3 | ja |
-| My Hero Academia: World Heroes’ Mission (126659) | Crunchyroll | crunchyroll:GWDU8JVX5 | nein |
 | Full Dive: This Ultimate Next-Gen Full Dive RPG Is Even Shittier than Real Life! (126791) | Crunchyroll | crunchyroll:G4VUQ5W12 | ja |
 | Full Dive: This Ultimate Next-Gen Full Dive RPG Is Even Shittier than Real Life! (126791) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3b5910d-e59e-4a08-852b-b31574a0fad2 | ja |
 | Chainsaw Man (127230) | Crunchyroll | crunchyroll:GE00199446PLPL | nein |
@@ -557,14 +558,14 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Love of Kill (127050) | Crunchyroll | crunchyroll:GWDU8GPQQ | ja |
 | Love of Kill (127050) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0d438688-3dc5-4fa8-a9b7-d9dd70ab99c7 | nein |
 | Platinum End (127401) | Crunchyroll | crunchyroll:GEVUZGZ03 | nein |
-| Platinum End (127401) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6797577e-1a0b-4816-80fe-d93610c4da21 | nein |
+| Platinum End (127401) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6797577e-1a0b-4816-80fe-d93610c4da21 | ja |
 | Shikimori’s Not Just a Cutie (127911) | Crunchyroll | crunchyroll:GX9UQP8ZW | ja |
 | Shikimori’s Not Just a Cutie (127911) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.e2438ebd-2996-49ca-8614-4eabda308fb1 | ja |
 | When Will Ayumu Make His Move? (128223) | Amazon Prime Video | amazon:amzn1.dv.gti.375fd2fc-6086-4038-94b0-8b0a1ada753c | ja |
 | Sacrificial Princess and the King of Beasts (128715) | Crunchyroll | crunchyroll:GVWU04DG9 | nein |
 | Sacrificial Princess and the King of Beasts (128715) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.b1b4912d-a550-4fc9-8890-9e25dbac5608 | ja |
 | Der stärkste Held mit dem Mal der Schwäche (129191) | Crunchyroll | crunchyroll:G9DUE7VPQ | nein |
-| Der stärkste Held mit dem Mal der Schwäche (129191) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ed866c1f-92a5-4754-af3c-d93f031f1647 | nein |
+| Der stärkste Held mit dem Mal der Schwäche (129191) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ed866c1f-92a5-4754-af3c-d93f031f1647 | ja |
 | Bright Sun: Dark Shadows (129201) | Disney Plus | disney:entity-5e235d03-75bc-4322-9c10-c2e49a1ca26d | nein |
 | Detektiv Conan: Das Scharlachrote Alibi (131770) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3ab2dae3-0a4d-445a-8577-1693cd04ee91 | ja |
 | In the Land of Leadale (130166) | Crunchyroll | crunchyroll:G4VUQZ08Q | ja |
@@ -579,7 +580,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The Dawn of the Witch (133175) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.5bff1017-b719-414f-affc-d9443bedd596 | ja |
 | Dragon Ball Super: Super Hero (133898) | Crunchyroll | crunchyroll:G2XU041M5 | nein |
 | Deep Insanity: The Lost Child (136947) | Crunchyroll | crunchyroll:GVWU097PN | ja |
-| Deep Insanity: The Lost Child (136947) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6ef36287-256e-4492-a058-19360a14c8b6 | nein |
+| Deep Insanity: The Lost Child (136947) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.6ef36287-256e-4492-a058-19360a14c8b6 | ja |
 | Fruits Basket: Prelude (136192) | Crunchyroll | crunchyroll:GMEE00119156DEDE | ja |
 | Fruits Basket: Prelude (136192) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3c07bded-7af8-4033-8306-bed11230d4a2 | nein |
 | Detektiv Conan: Die Halloween-Braut (142219) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.73990928-b8c2-4a42-ad73-8eee8a59a954 | ja |
@@ -593,7 +594,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Mobile Suit Gundam: Cucuruz Doan’s Island (139273) | Crunchyroll | crunchyroll:GK9U3DWJ5 | ja |
 | Mobile Suit Gundam: Cucuruz Doan’s Island (139273) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.649263c6-ed5d-4ac8-9be2-1474746c6848 | ja |
 | Mobile Suit Gundam: Cucuruz Doan’s Island (139273) | Amazon Video | amazon:amzn1.dv.gti.c38ba568-4a91-4796-ac66-2577e5c97b8a | ja |
-| Meine Wiedergeburt als Schleim in einer anderen Welt: Der Film - Feuerrote Bande (139498) | Crunchyroll | crunchyroll:GK9U3DGZ8 | nein |
+| Meine Wiedergeburt als Schleim in einer anderen Welt: Der Film - Feuerrote Bande (139498) | Crunchyroll | crunchyroll:GWDU8Q79G | nein |
 | Tribe Nine (139804) | Crunchyroll | crunchyroll:G50UZ0M02 | ja |
 | I’m Quitting Heroing (140457) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.17b17486-76a6-4c4c-9c39-95434fe994af | ja |
 | The Demon Sword Master of Excalibur Academy (140501) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.0a1f6c70-47ec-4308-bea2-d85cb5238b5b | ja |
@@ -605,27 +606,27 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Reign of the Seven Spellblades (142598) | Crunchyroll | crunchyroll:G0DUNDN8K | nein |
 | Reign of the Seven Spellblades (142598) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3a7a6c8e-8ca1-4393-8b16-10778bb9bc35 | nein |
 | Tunnel to Summer (142769) | Amazon Video | amazon:amzn1.dv.gti.6b0e8caf-3776-4e64-8d9e-8d54294b8d88 | ja |
-| Suzume (142770) | Crunchyroll | crunchyroll:G14U4992E | nein |
+| Suzume (142770) | Crunchyroll | crunchyroll:GEVUZXXKX | nein |
 | Suzume (142770) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.29328f26-ef83-4bfc-983e-2eb64a0696c8 | nein |
 | Ayakashi Triangle (142849) | Crunchyroll | crunchyroll:GD9UVXDVJ | nein |
-| Ayakashi Triangle (142849) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0dd46e2d-45e7-41a1-b665-f8ffa219cfc7 | nein |
+| Ayakashi Triangle (142849) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0dd46e2d-45e7-41a1-b665-f8ffa219cfc7 | ja |
 | Lycoris Recoil (143270) | Crunchyroll | crunchyroll:GPWU8X3KW | ja |
 | Lycoris Recoil (143270) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.064065de-ddcc-41ef-a1eb-e7d6a29c407d | ja |
 | Insomniacs after School (143653) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.eefa45cc-f921-4804-83e6-f259301a5dbb | ja |
 | Gods’ Games We Play (144176) | Crunchyroll | crunchyroll:G31UX44DM | nein |
-| Gods’ Games We Play (144176) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4747ce9d-41b9-4a7d-adf8-52e723b438f2 | nein |
+| Gods’ Games We Play (144176) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4747ce9d-41b9-4a7d-adf8-52e723b438f2 | ja |
 | Bibliophile Princess (144533) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.c440fb64-cb84-49ad-8134-eea3e6b13015 | ja |
 | Helck (145140) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.50380163-bcb9-491d-bdc9-68df8e239b30 | ja |
 | Shinobi no Ittoki (145604) | Crunchyroll | crunchyroll:G8WUNZQKJ | nein |
-| Shinobi no Ittoki (145604) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.c9d9bf3e-016b-41d4-bc40-187e8f06c68d | nein |
+| Shinobi no Ittoki (145604) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.c9d9bf3e-016b-41d4-bc40-187e8f06c68d | ja |
 | NieR:Automata Ver1.1a (145665) | Crunchyroll | crunchyroll:G50UZ5VDM | ja |
 | NieR:Automata Ver1.1a (145665) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.96f14089-6dde-4e53-9e32-bd6eddfa0e17 | ja |
-| Spice and Wolf: Merchant Meets the Wise Wolf (145728) | Crunchyroll | crunchyroll:GWDU7V9ZK | nein |
+| Spice and Wolf: Merchant Meets the Wise Wolf (145728) | Crunchyroll | crunchyroll:G7PU3P5GE | nein |
 | Spice and Wolf: Merchant Meets the Wise Wolf (145728) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ace6b3ba-9d82-49c9-883d-da10bb274f0a | ja |
 | I’ve Somehow Gotten Stronger When I Improved My Farm-Related Skills (145815) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.b8512336-9f32-41be-a161-33c8e306f8af | ja |
 | Vermeil in Gold (146210) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.d1b34ba3-3cdd-472a-839b-c7500015a14f | ja |
 | My One-Hit Kill Sister (146234) | Crunchyroll | crunchyroll:G4VUQ8DVK | nein |
-| My One-Hit Kill Sister (146234) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.55e42148-91d6-4261-90fe-63286e7dbb2c | nein |
+| My One-Hit Kill Sister (146234) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.55e42148-91d6-4261-90fe-63286e7dbb2c | ja |
 | Ragna Crimson (146493) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.a652a327-5310-49ca-b459-09b2177628f2 | ja |
 | Atelier of Witch Hat (147105) | Crunchyroll | crunchyroll:GE00258180ES419 | nein |
 | Atelier of Witch Hat (147105) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.a2d0dd19-2845-409e-94fe-6ad98b97f260 | nein |
@@ -633,13 +634,13 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Play It Cool, Guys (147885) | Crunchyroll | crunchyroll:G14U4N71Z | nein |
 | Play It Cool, Guys (147885) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.321b1511-836d-4cf5-a61f-f30b4bbc79a4 | nein |
 | KamiKatsu: Meine Arbeit als Missionar in einer gottlosen Welt (148048) | Crunchyroll | crunchyroll:GWDU8QN47 | nein |
-| KamiKatsu: Meine Arbeit als Missionar in einer gottlosen Welt (148048) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.68602abe-a3b1-4c93-adef-43f3b5c9c4a8 | nein |
+| KamiKatsu: Meine Arbeit als Missionar in einer gottlosen Welt (148048) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.68602abe-a3b1-4c93-adef-43f3b5c9c4a8 | ja |
 | The Legendary Hero Is Dead! (148109) | Crunchyroll | crunchyroll:GEVUZN0P3 | nein |
-| The Legendary Hero Is Dead! (148109) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3917a437-60a6-4e41-b969-f395a97b0ef0 | nein |
+| The Legendary Hero Is Dead! (148109) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.3917a437-60a6-4e41-b969-f395a97b0ef0 | ja |
 | My Unique Skill Makes Me OP Even at Level 1 (148465) | Crunchyroll | crunchyroll:GK9U3MV8M | nein |
-| My Unique Skill Makes Me OP Even at Level 1 (148465) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.e2316a8a-67a0-4054-b08e-01c62be16890 | nein |
+| My Unique Skill Makes Me OP Even at Level 1 (148465) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.e2316a8a-67a0-4054-b08e-01c62be16890 | ja |
 | The Maid I Hired Recently Is Mysterious (149326) | Crunchyroll | crunchyroll:GQJUGV47X | nein |
-| The Maid I Hired Recently Is Mysterious (149326) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.04b5c62c-a6c3-4ae7-8bb1-d85f68189891 | nein |
+| The Maid I Hired Recently Is Mysterious (149326) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.04b5c62c-a6c3-4ae7-8bb1-d85f68189891 | ja |
 | Konosuba: An Explosion on This Wonderful World! (150075) | Crunchyroll | crunchyroll:G0DUN2MJ4 | nein |
 | Konosuba: An Explosion on This Wonderful World! (150075) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.191c0b2c-94e9-43c9-aab7-a374472e310c | ja |
 | Yohane the Parhelion: Sunshine in the Mirror (151513) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.ef096dfb-2686-433b-a814-fdcd16d4017f | ja |
@@ -652,7 +653,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Die Parallelwelt-Chroniken des Aristokraten (153332) | Crunchyroll | crunchyroll:G9DUEMNVZ | nein |
 | Die Parallelwelt-Chroniken des Aristokraten (153332) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d5e9c805-7913-46d3-ab27-7d90a3205e91 | nein |
 | Sweet Reincarnation (153339) | Crunchyroll | crunchyroll:G7PU4MDWW | nein |
-| Sweet Reincarnation (153339) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.b0a5e1d0-8402-48d5-be7d-7042a46d8c15 | nein |
+| Sweet Reincarnation (153339) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.b0a5e1d0-8402-48d5-be7d-7042a46d8c15 | ja |
 | Haikyu!! Das Play-off der Müllhalde (153658) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.467b800e-3262-4857-82b7-ed7a8634cb5b | ja |
 | Psycho-Pass: Providence (153687) | Crunchyroll | crunchyroll:GWDU8JMJG | nein |
 | Lupin III. vs. Ein Supertrio: Cat’s Eye (154924) | Amazon Prime Video | amazon:amzn1.dv.gti.4929f7e5-c6a9-4fd0-a7e6-6e114ba57831 | ja |
@@ -675,14 +676,14 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Given: The Movie - Hiiragi Mix (162987) | Crunchyroll | crunchyroll:GMEE00266946ENUS | nein |
 | Given: The Movie - Hiiragi Mix (162987) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.0d4e7587-ce44-45e8-8958-8a6453d18c05 | nein |
 | Metallic Rouge (162985) | Crunchyroll | crunchyroll:GPWUKV25M | nein |
-| Metallic Rouge (162985) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.469b7bdb-8f19-4710-a8ff-113d65b3365a | nein |
+| Metallic Rouge (162985) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.469b7bdb-8f19-4710-a8ff-113d65b3365a | ja |
 | Quality Assurance in Another World (163077) | Crunchyroll | crunchyroll:G0DUN215V | nein |
-| Quality Assurance in Another World (163077) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.537114b5-6f9d-465d-98f3-d3ab7cebfc60 | nein |
+| Quality Assurance in Another World (163077) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.537114b5-6f9d-465d-98f3-d3ab7cebfc60 | ja |
 | Jellyfish Can’t Swim in the Night (163078) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.9af9483c-d95f-4d7c-9697-c42010e17f35 | ja |
 | Blue Lock: The Movie - Episode Nagi (163147) | Crunchyroll | crunchyroll:GPWU8N4WW | nein |
 | Blue Lock: The Movie - Episode Nagi (163147) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.ae9245d5-07c5-41ce-ba90-d9f8779f046c | ja |
 | Bucchigiri?! (165254) | Crunchyroll | crunchyroll:GN7UNK2EG | nein |
-| Bucchigiri?! (165254) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1ac5d14d-492f-4c26-b816-390d4f267ea9 | nein |
+| Bucchigiri?! (165254) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1ac5d14d-492f-4c26-b816-390d4f267ea9 | ja |
 | A Sign of Affection (166794) | Crunchyroll | crunchyroll:GVWU07DM1 | nein |
 | A Sign of Affection (166794) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.4a2ed737-6647-4c04-8e0e-a611b9c5574e | ja |
 | 365 Days to the Wedding (165790) | Crunchyroll | crunchyroll:GQJUMNK83 | nein |
@@ -705,13 +706,13 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | I Parry Everything! (170695) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.2f37c32f-5435-49b0-bed0-2003cdf82265 | ja |
 | Sand Land: The Series (175642) | Disney Plus | disney:entity-ede9d04a-8330-4524-8976-40b1520d4633 | nein |
 | A Journey through Another World: Raising Kids While Adventuring (171031) | Crunchyroll | crunchyroll:G9DUE0JW4 | nein |
-| A Journey through Another World: Raising Kids While Adventuring (171031) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3030278-8c5f-4641-bcf8-c3fc069b5c1a | nein |
-| Chainsaw Man: The Movie - Reze Arc (171627) | Crunchyroll | crunchyroll:GMEE00351495DEDE | nein |
+| A Journey through Another World: Raising Kids While Adventuring (171031) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d3030278-8c5f-4641-bcf8-c3fc069b5c1a | ja |
+| Chainsaw Man: The Movie - Reze Arc (171627) | Crunchyroll | crunchyroll:GMEE00351495ITIT | nein |
 | From Bureaucrat to Villainess: Dad’s Been Reincarnated! (172453) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.4b9d74ec-fb15-43e6-b8c7-997dc577b316 | nein |
 | Plus-Sized Elf (173388) | Amazon Prime Video | amazon:amzn1.dv.gti.9925c815-aad9-478a-870f-de9dae893efe | ja |
 | Loner Life in Another World (173693) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.5a749de2-9862-4630-a0e9-9e64dc4fc731 | nein |
 | Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells (173694) | Crunchyroll | crunchyroll:GJWUQ7J7P | nein |
-| Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells (173694) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1972f90c-2708-49f9-865e-248df5f681d0 | nein |
+| Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells (173694) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1972f90c-2708-49f9-865e-248df5f681d0 | ja |
 | A Few Moments of Cheers (173935) | Amazon Prime Video | amazon:amzn1.dv.gti.52b945cb-79dd-424e-8161-3cc173c1501e | ja |
 | Viral Hit (174653) | Crunchyroll | crunchyroll:GPWUK988W | nein |
 | Viral Hit (174653) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.34461d33-2c0b-43c9-9988-c0ce2aa5329a | ja |
@@ -759,7 +760,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The Warrior Princess and the Barbaric King (182483) | Crunchyroll | crunchyroll:GE00362255DEDE | nein |
 | The Warrior Princess and the Barbaric King (182483) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.951a0ab7-9933-45a5-ae26-9a85f400d597 | nein |
 | Exorcism Chronicles: The Beginning (163785) | Amazon Video | amazon:amzn1.dv.gti.cdd4f158-777f-4e9a-b166-2bec7aa00c34 | ja |
-| Super Cube (166442) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.60aad115-9fa2-40de-b76e-de755df4201a | nein |
+| Super Cube (166442) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.60aad115-9fa2-40de-b76e-de755df4201a | ja |
 | The Unaware Atelier Meister (183133) | Crunchyroll | crunchyroll:GPWU8JGW2 | nein |
 | The Unaware Atelier Meister (183133) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.dbd3d8d5-ef75-44ca-ab75-be3bdf37a670 | nein |
 | I’m the Evil Lord of an Intergalactic Empire! (183274) | Crunchyroll | crunchyroll:GG1UXV5XX | nein |
@@ -771,7 +772,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The After-Dinner Mysteries (184989) | Amazon Prime Video | amazon:amzn1.dv.gti.791957df-f3b5-4986-8eb5-d366996f3866 | ja |
 | Mobile Suit Gundam GQuuuuuuX (185213) | Amazon Prime Video | amazon:amzn1.dv.gti.f5ad8a9d-f1e5-4d09-934b-6d462852c8e3 | ja |
 | Alice im Wunderland: Dive in Wonderland (186181) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.c916af87-7d88-4180-afae-d285303cf578 | nein |
-| Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll | crunchyroll:GE00389229DEDE | nein |
+| Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll | crunchyroll:GE00389229PTBR | nein |
 | Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.9926471d-ad66-4a84-8ec3-ae569f0ca1f6 | ja |
 | Ein Stern, heller als die Sonne (186621) | Amazon Prime Video | amazon:amzn1.dv.gti.4604d36e-9206-4746-9b00-9ffd17026546 | ja |
 | My Status as an Assassin Obviously Exceeds the Hero’s (186794) | Crunchyroll | crunchyroll:GE00362143DEDE | nein |
@@ -824,6 +825,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Miraculous World: Shanghai, die Legende von Ladydragon (10017074) | Disney Plus | disney:entity-69553fcf-b2e8-4066-a37c-f90d1d8a1221 | nein |
 | Detektiv Conan: Lovestory im Polizeihauptquartier - Am Abend vor der Hochzeit (10017859) | Crunchyroll | crunchyroll:GZ7UVE793 | nein |
 | Attack on Titan: The Last Attack (10019527) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.1af3f16e-7da6-4d78-aac7-1713988ecd89 | nein |
+| Das letzte Einhorn (5000004) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.deb8e669-bac0-6eef-5626-4aed63b63bcd | nein |
 <!-- anime:end -->
 
 <!-- cartoons:start -->
@@ -831,19 +833,19 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 
 Flagge „Deutsch“: 4 Wege, nur Hinweis: 0.
 
-JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 157, Mehrteiler 1.
+JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine Flagge): mehrere Staffeln 152, Mehrteiler 1.
 
 | Anbieter | mit eigener Messung | Widersprüche | Anteil | Anzeige |
 |---|---|---|---|---|
 | disneyplus | 61 | 0 | 0.0 % | Flagge |
-| primevideo | 12 | 0 | 0.0 % | Flagge |
+| primevideo | 15 | 0 | 0.0 % | Flagge |
 
 ### Widersprüche (0)
 
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (149)
+### Kandidaten für neue Wege (151)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -998,4 +1000,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Doktor Dolittle (-14789) | Kixi Select Amazon Channel | amazon:amzn1.dv.gti.ca8b9f87-41fb-48bb-89ff-885e8964764e | nein |
 | Captain Scarlet und die Rache der Mysterons (-486) | FlimmerkisteTV Amazon Channel | amazon:amzn1.dv.gti.25ba45ee-1394-40ec-8545-9350058fb394 | nein |
 | Die Peanuts Classics (-335652) | Apple TV Amazon Channel | amazon:amzn1.dv.gti.e67273cb-f2c7-459b-b371-3e4fdca94a1b | nein |
+| Digley and Dazey (-280331) | Amazon Prime Video | amazon:amzn1.dv.gti.291be64b-85cc-468c-b169-0d9403e2650a | ja |
+| Kiwi & Strit (-88128) | ARD Plus Amazon channel  | amazon:amzn1.dv.gti.428fabdc-8ad4-4c2d-a5af-bb9dd517f056 | nein |
 <!-- cartoons:end -->

@@ -24,10 +24,15 @@ export function animeFilmIndex(anime: Title[], tmdbTitles: Record<string, { tmdb
   return { tmdbIds, nachName }
 }
 
-/** Jahr auf ±1 und Laufzeit passen; fehlt eine Laufzeit, muss der Anime-Eintrag selbst ein Film sein. */
+/**
+ * Jahr auf ±1 und Laufzeit passen; fehlt eine Laufzeit, muss der Anime-Eintrag selbst ein Film sein. Ein Episodenfilm steht bei AniList als
+ * OVA mit der Laufzeit je Folge (Animatrix: 9 × 11 Minuten, der Film 102), deshalb zählt auch die Summe aller Folgen.
+ */
 function passt(film: FilmRoh, t: Title): boolean {
   if (film.jahr === undefined || t.jpYear === undefined || Math.abs(film.jahr - t.jpYear) > 1) return false
-  if (film.laufzeit && t.runtimeMin) return Math.abs(film.laufzeit - t.runtimeMin) <= LAUFZEIT_SPIEL
+  const { laufzeit } = film
+  const { runtimeMin } = t
+  if (laufzeit && runtimeMin) return [1, t.episodes ?? 1].some((folgen) => Math.abs(laufzeit - runtimeMin * folgen) <= LAUFZEIT_SPIEL)
   return t.format === 'MOVIE'
 }
 

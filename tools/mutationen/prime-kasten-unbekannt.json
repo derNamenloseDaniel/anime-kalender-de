@@ -81,7 +81,7 @@
   { "name": "Seite: Meldung immer mit Kennzeichen", "tests": ["node extension/amazon-melden-spa-wechsel.test.cjs"],
     "aenderungen": [{ "datei": "extension/prime-meldung-koerper.js", "suche": "(eintrag.unbekannt ? ' — Staffel nicht im Bestand", "ersetze": "(true ? ' — Staffel nicht im Bestand" }] },
   { "name": "Seite: Kopfzeile immer bekannt", "tests": ["node extension/prime-kasten-unbekannt.test.cjs"],
-    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "akPrimeMeldetZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)", "ersetze": "akPrimeMeldetZeile(false, name, kennungJetzt)" }] },
+    "aenderungen": [{ "datei": "extension/amazon.js", "suche": "akPrimeSeitenZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)", "ersetze": "akPrimeSeitenZeile(false, name, kennungJetzt)" }] },
 
   { "name": "A1 Bau: exakter Name gilt ohne Prüfung gegen den Titel", "tests": ["npx tsx pipeline/check-fetch-pruefungen-unbekannt.ts"],
     "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "if (exakt && !widerspruch) {", "ersetze": "if (exakt) {" }] },

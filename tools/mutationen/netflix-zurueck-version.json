@@ -1,0 +1,9 @@
+[
+  {"name":"Update hebt nichts auf","aenderungen":[{"datei":"extension/netflix-zurueckgestellt.js","suche":"&& e.v !== version","ersetze":"&& false"}],"tests":["node extension/netflix-zurueck-version.test.cjs"]},
+  {"name":"Update hebt auch Urteile auf","aenderungen":[{"datei":"extension/netflix-zurueckgestellt.js","suche":"!e.urteil && ","ersetze":""}],"tests":["node extension/netflix-zurueck-version.test.cjs"]},
+  {"name":"Update hebt auch „gibt es nicht“ auf","aenderungen":[{"datei":"extension/netflix-zurueckgestellt.js","suche":"e.merkmal === undefined && !/^Erinnern/","ersetze":"!/^Erinnern/"}],"tests":["node extension/netflix-zurueck-version.test.cjs"]},
+  {"name":"Update hebt auch Ankündigungen auf","aenderungen":[{"datei":"extension/netflix-zurueckgestellt.js","suche":" && !/^Erinnern/.test(e.grund) && e.v","ersetze":" && e.v"}],"tests":["node extension/netflix-zurueck-version.test.cjs"]},
+  {"name":"unbekannte Version hebt auf","aenderungen":[{"datei":"extension/netflix-zurueckgestellt.js","suche":"version !== null && ","ersetze":""}],"tests":["node extension/netflix-zurueck-version.test.cjs"]},
+  {"name":"Eintrag ohne Version geschrieben","aenderungen":[{"datei":"extension/netflix-zurueckgestellt.js","suche":"...(version && { v: version }), ","ersetze":""}],"tests":["node extension/netflix-zurueck-version.test.cjs"]},
+  {"name":"Prüfung weg","aenderungen":[{"datei":"extension/netflix-zurueckgestellt.js","suche":"if (zurueckUeberholt(e, version)) {","ersetze":"if (false) {"}],"tests":["node extension/netflix-zurueck-version.test.cjs"]}
+]

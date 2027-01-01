@@ -30,6 +30,11 @@ const roh = Object.fromEntries([
   eintrag(21, { anbieterDe: ['Amazon Prime Video'] }),
   eintrag(22, { anbieterDe: ['Amazon Prime Video'] }),
   eintrag(23, {}),
+  /* Folgenzahl von TMDB gegen gemessene deutsche Folgen (N205). */
+  eintrag(24, { episodes: 22 }),
+  eintrag(25, { episodes: 22 }),
+  eintrag(26, {}),
+  eintrag(27, { episodes: 10 }),
 ])
 writeFileSync(join(wurzel, 'data', 'cartoons.json'), JSON.stringify(roh))
 writeFileSync(join(wurzel, 'data', 'kino-ankuendigungen.yaml'), '[]\n')
@@ -41,6 +46,8 @@ writeFileSync(join(wurzel, 'data', 'erstausgabe-von-hand.yaml'), "- anilistId: -
 const zeile = (id: number, platform: string, url: string, urteil: string, tag = '12') =>
   `- anilistId: ${id}\n  title: "Erfunden ${-id}"\n  platform: ${platform}\n  url: ${url}\n  ${urteil}\n  checkedAt: '2026-10-${tag}'\n`
 const prime = (kennung: string) => `https://www.amazon.de/gp/video/detail/${kennung}`
+const bereich = (id: number, platform: string, url: string, teile: [number, number, boolean][]) =>
+  `${zeile(id, platform, url, 'dub: true')}  dubRanges:\n${teile.map(([from, to, dub]) => `    - from: ${from}\n      to: ${to}\n      dub: ${dub}\n`).join('')}`
 writeFileSync(
   join(wurzel, 'data', 'dub-confirmed.yaml'),
   [
@@ -79,6 +86,15 @@ writeFileSync(
     zeile(-22, 'primevideo', prime('B0KKKKKKK22'), 'note: Kanal-Ausgabe, kein Urteil'),
     /* Handweg zu einer Adresse, die ein Handbeleg als „nicht verfügbar“ kennt: kommt nicht an den Cartoon. */
     zeile(-23, 'netflix', 'https://example.org/tot', 'available: false'),
+    /* Zwei Anbieter über der TMDB-Zahl: die höchste gemessene Folge gilt. */
+    bereich(-24, 'netflix', 'https://www.netflix.com/title/2424', [[1, 26, true]]),
+    bereich(-24, 'disneyplus', 'https://example.org/d24', [[1, 24, true]]),
+    /* Weniger gemessen als TMDB nennt: die Zahl bleibt. */
+    bereich(-25, 'netflix', 'https://www.netflix.com/title/2525', [[1, 12, true]]),
+    /* Ohne Zahl von TMDB wird keine gesetzt. */
+    bereich(-26, 'netflix', 'https://www.netflix.com/title/2626', [[1, 5, true]]),
+    /* Folgen ohne deutschen Ton heben nichts an. */
+    bereich(-27, 'netflix', 'https://www.netflix.com/title/2727', [[1, 11, true], [12, 30, false]]),
     /* Ein Beleg zu einem Titel, den es nicht gibt, ändert nichts. */
     zeile(-99, 'primevideo', prime('B0EEEEEEE1'), 'dub: true'),
   ].join(''),
@@ -125,6 +141,11 @@ try {
   const hand = (aus as unknown as { id: number; watchLinks?: { name: string }[] }[]).find((t) => t.id === -23)?.watchLinks
   erwarte('Handweg aus watch-links.yaml kommt an den Cartoon', hand?.map((w) => w.name).join() === 'ZDF', JSON.stringify(hand))
   erwarte('Beleg zu unbekanntem Titel legt keinen an', !aus.some((t) => t.id === -99), String(aus.length))
+  const zahl = (id: number) => (aus as unknown as { id: number; episodes?: number }[]).find((t) => t.id === id)?.episodes
+  erwarte('Folgenzahl nie unter den gemessenen deutschen Folgen', zahl(-24) === 26, String(zahl(-24)))
+  erwarte('Weniger gemessene Folgen senken die Zahl nicht', zahl(-25) === 22, String(zahl(-25)))
+  erwarte('Ohne Folgenzahl wird keine gesetzt', zahl(-26) === undefined, String(zahl(-26)))
+  erwarte('Folgen ohne deutschen Ton zählen nicht', zahl(-27) === 11, String(zahl(-27)))
   const titel = [{ id: -1, streams: [] }, { id: -2, streams: [] }] as unknown as Title[]
   const ja = (anilistId: number, kennung: string) => ({ anilistId, platform: 'primevideo' as const, url: prime(kennung), dub: true })
   erwarte('Rückgabe zählt die Wege mit Ja', wendeCartoonBelegeAn(titel, [ja(-1, 'B0X1'), ja(-2, 'B0X2'), ja(-3, 'B0X3')]) === 2, '')

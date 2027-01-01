@@ -8,7 +8,7 @@ import type { AnbieterStaffel, Staffeleintrag } from './folgenbereiche.ts'
 import type { Blockurteil } from './episodentitel-block.ts'
 import { warn } from './util.ts'
 import { nummerUeberSumme } from './staffelsumme-gruppe.ts'
-import { blockUrteile, folgenlisteVon, nummerUeberBlock } from './titel-bloecke.ts'
+import { blockUrteile, folgenlisteVon, nummernUeberBlock } from './titel-bloecke.ts'
 
 export interface VerteilMeldung {
   befund: string
@@ -29,6 +29,8 @@ export interface Verteilung {
   notizJeStaffel: Map<number, string>
   /** Wie viele Meldungen der Folgentitel zugeordnet hat. */
   ueberFolgentitel: number
+  /** Jede gezählte Meldung hat ihre Folge über die Titel gefunden: Dann sagt eine andere Folgensumme des Anbieters nichts mehr (Doppelfolgen). */
+  alleUeberFolgentitel: boolean
   /** Blöcke, deren Titel sich widersprechen: keine Zuordnung, Grund für die Prüfliste (`episodentitel-block.ts`). */
   zuPruefen: string[]
 }
@@ -37,6 +39,7 @@ export interface Verteilung {
 function protokolliere(urteile: Map<number, Blockurteil>, zuPruefen: string[]): void {
   for (const [seq, u] of urteile) {
     if (!u.sicher && u.widerspruch) zuPruefen.push(`Staffel ${seq} des Anbieters: ${u.grund}`)
+    if (u.sicher && u.offen) zuPruefen.push(`Staffel ${seq} des Anbieters: Titel von ${u.offen.size} Folge(n) gehören nicht zu unseren (${u.teilung ? 'Teil' : 'Folge'} ${[...u.offen].sort((a, b) => a - b).join(', ')})`)
     if (u.sicher && u.abweichend) warn(`Folgentitel: ${u.abweichend} von ${u.geprueft} Titeln der Anbieter-Staffel ${seq} liegen anderswo, der Block gilt`)
   }
 }
@@ -50,7 +53,7 @@ export function verteileMeldungen(
   /** Versatz der Staffelsumme (`staffelsumme.ts`), wo die Liste des Anbieters nicht bei Staffel 1 beginnt und Folgentitel ihn bestätigen. */
   summenVersatz?: number,
 ): Verteilung {
-  const verteilung: Verteilung = { jeStaffel: new Map(), notizJeStaffel: new Map(), ueberFolgentitel: 0, zuPruefen: [] }
+  const verteilung: Verteilung = { jeStaffel: new Map(), notizJeStaffel: new Map(), ueberFolgentitel: 0, alleUeberFolgentitel: false, zuPruefen: [] }
   if (!anbieterStaffeln || !staffeln.length) return verteilung
   /*
     **Bei einem Titel von uns entscheidet je Block der Folgentitel** (`episodentitel-block.ts`), gleich wie der Anbieter
@@ -60,9 +63,11 @@ export function verteileMeldungen(
   const urteile = liste ? blockUrteile(gruppe, anbieterStaffeln, liste) : new Map()
   protokolliere(urteile, verteilung.zuPruefen)
   for (const grund of verteilung.zuPruefen) meldeZuPruefen(grund)
+  let gezaehlt = 0
   for (const m of gruppe) {
     if (m.befund === 'weg' || m.folge_nr == null || m.folge_nr < 1) continue
-    const ueberBlock = liste ? nummerUeberBlock(m, anbieterStaffeln, urteile) : null
+    gezaehlt++
+    const ueberBlock = liste ? nummernUeberBlock(m, anbieterStaffeln, urteile) : null
     if (ueberBlock === 'pruefen') continue
     /*
       **Zuerst der Folgentitel, dann die Zahl** (18.09.2026, `lib/folgentitel-anker.ts`).
@@ -75,16 +80,17 @@ export function verteileMeldungen(
     const ueberSumme = summenVersatz === undefined ? null : nummerUeberSumme(summenVersatz, anbieterStaffeln, m.staffel, m.folge_nr)
     const nachSumme = ueberSumme ? { staffel: staffeln[0]!, folgeInStaffel: ueberSumme } : null
     const treffer = ueberBlock
-      ? { staffel: staffeln[0]!, folgeInStaffel: ueberBlock }
+      ? { staffel: staffeln[0]!, folgeInStaffel: ueberBlock[0]! }
       : ankerStaffel
         ? { staffel: ankerStaffel, folgeInStaffel: anker!.nr }
         : nachSumme ?? ordneMeldungZuPlattform(m.plattform, { folge: m.folge_nr, staffel: m.staffel }, staffeln, anbieterStaffeln)
     if (!treffer) continue
     if (ueberBlock || ankerStaffel) verteilung.ueberFolgentitel++
     const bisher = verteilung.jeStaffel.get(treffer.staffel.id) ?? []
-    bisher.push({ folge: treffer.folgeInStaffel, dub: m.befund === 'dub' })
+    for (const folge of ueberBlock ?? [treffer.folgeInStaffel]) bisher.push({ folge, dub: m.befund === 'dub' })
     verteilung.jeStaffel.set(treffer.staffel.id, bisher)
     if (m.notiz) verteilung.notizJeStaffel.set(treffer.staffel.id, m.notiz)
   }
+  verteilung.alleUeberFolgentitel = gezaehlt > 0 && verteilung.ueberFolgentitel === gezaehlt
   return verteilung
 }

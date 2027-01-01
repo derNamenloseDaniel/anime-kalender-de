@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { ViewId } from '../../lib/router.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { useNewsletterVerbindung } from '../../lib/newsletterSync.ts'
@@ -25,10 +25,9 @@ export function AboMenue({ onView, favorites, einstellungen }: { onView: (v: Vie
         type="button"
         aria-label={t('kopf.abo')}
         aria-haspopup="dialog"
-        className="relative flex size-11 cursor-pointer items-center justify-center rounded-full border border-ak-rand bg-ak-flaeche text-ak-text transition hover:border-ak-leise"
+        className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-ak-rand bg-ak-flaeche text-ak-text transition hover:border-ak-leise"
       >
         <BurgerZeichen groesse={18} />
-        {verbindung.verbunden && <span className="absolute top-1 right-1.5 size-2 rounded-full bg-ak-gut" aria-hidden="true" />}
       </button>
     </Schwebe>
   )
@@ -62,7 +61,7 @@ export function AboInhalt({
       </button>
       <button type="button" data-schliesst onClick={() => nachFensterZu(() => onView('newsletter'))} className={zeile}>
         <span className="text-ak-leise"><PostZeichen groesse={20} /></span>
-        <Text titel={`${t('view.newsletter')}${verbindung.verbunden ? ' ✓' : ''}`} hinweis={newsletterHinweis} />
+        <Text titel={<>{t('view.newsletter')}{verbindung.verbunden && <span className="text-ak-gut-text"> ✓</span>}</>} hinweis={newsletterHinweis} />
       </button>
       <PushZeile favorites={favorites} />
       <InstallZeile {...installation} />
@@ -74,7 +73,7 @@ export function AboInhalt({
   )
 }
 
-function Text({ titel, hinweis }: { titel: string; hinweis: string }) {
+function Text({ titel, hinweis }: { titel: ReactNode; hinweis: string }) {
   return (
     <span className="flex min-w-0 flex-col gap-0.5">
       <span className="text-sm font-bold">{titel}</span>

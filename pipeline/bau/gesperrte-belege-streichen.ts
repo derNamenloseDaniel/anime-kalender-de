@@ -38,14 +38,17 @@ export function streicheGesperrteBelegeImBau(titles: Iterable<Title>): number {
 }
 
 /**
- * Einträge mit `wegEntfaellt` (Issue 8049 G, Heidi an einer Filmseite): Der Weg fällt am Titel weg, und Termine desselben Titels
- * verlieren die Adresse. Der Termin selbst bleibt, er ist eigens belegt.
+ * Einträge mit `wegEntfaellt` (Issue 8049 G, Heidi an einer Filmseite): Der Weg fällt am Titel weg, auch unter „Weitere Anbieter“
+ * (`watchLinks`, Café Terrace Staffel 2 an einer Amazon-Seite ohne Folgen), und Termine desselben Titels verlieren die Adresse. Der Termin selbst bleibt, er ist eigens belegt.
  */
 export function entferneGesperrteWege(titles: Iterable<Title>, termine: readonly (Release | ReleaseEvent)[], entfernt: readonly BelegEntfernt[]): string[] {
   const sperren = entfernt.filter((x) => x.wegEntfaellt)
   const weg: string[] = []
   if (!sperren.length) return weg
   for (const title of titles) {
+    const weitere = (title.watchLinks ?? []).filter((w) => !wegIstGesperrt(sperren, title.id, w))
+    for (const w of title.watchLinks ?? []) if (!weitere.includes(w)) weg.push(`${title.id} ${w.name} ${w.url}`)
+    if (title.watchLinks) title.watchLinks = weitere
     const bleibt = (title.streams ?? []).filter((s) => !wegIstGesperrt(sperren, title.id, s))
     if (bleibt.length === (title.streams ?? []).length) continue
     for (const s of title.streams) if (!bleibt.includes(s)) weg.push(`${title.id} ${s.platform} ${s.url}`)

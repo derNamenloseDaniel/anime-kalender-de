@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//anime-kalender-de//Anime-Kalender DE//DE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Anime-Kalender DE – aniverse
+X-WR-CALNAME:Anime-Kalender DE – Aniverse
 X-WR-CALDESC:Alle Anbieter. Auf Deutsch. Daten von anime-kalender.de unter 
  CC BY 4.0. Hinweise für Webseiten und Apps: https://anime-kalender.de/#/a
  bo
@@ -12,7 +12,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:auto-a2y-27-aniverse@2026-12-31@anime-kalender-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Trinity Blood (neu bei Aniverse) (laut Anime2You)
@@ -20,6 +20,67 @@ DESCRIPTION:Plattform: Aniverse\nRelease-Art: Katalogtitel\nIm Angebot seit
   diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nLaut Ani
  me2You\, vom Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätig
  t.\nDetails: https://anime-kalender.de/t/18/
+CATEGORIES:Aniverse
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-a2y-10689-aniverse@2027-01-07@anime-kalender-de
+DTSTAMP:20270101T131158Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Appleseed XIII: Tartaros (neu bei Aniverse) (laut Anime2You)
+DESCRIPTION:Plattform: Aniverse\nRelease-Art: Film\nDer Film ist ab diesem 
+ Tag im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\nUhr
+ zeit noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/5321/
+CATEGORIES:Aniverse
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-a2y-11763-aniverse@2027-01-14@anime-kalender-de
+DTSTAMP:20270101T131158Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Wanna Be the Strongest in the World! (neu bei Aniverse) (laut Anime
+ 2You)
+DESCRIPTION:Plattform: Aniverse\nRelease-Art: Katalogtitel\nIm Angebot seit
+  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nLaut Ani
+ me2You\, vom Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätig
+ t.\nDetails: https://anime-kalender.de/t/5571/
+CATEGORIES:Aniverse
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-a2y-237-aniverse@2027-01-21@anime-kalender-de
+DTSTAMP:20270101T131158Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Eureka Seven (neu bei Aniverse) (laut Anime2You)
+DESCRIPTION:Plattform: Aniverse\nRelease-Art: Katalogtitel\nIm Angebot seit
+  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nLaut Ani
+ me2You\, vom Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätig
+ t.\nDetails: https://anime-kalender.de/t/206/
+CATEGORIES:Aniverse
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-a2y-67-aniverse@2027-01-28@anime-kalender-de
+DTSTAMP:20270101T131158Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Basilisk: Chronik der Koga-Ninja (neu bei Aniverse) (laut Anime2You
+ )
+DESCRIPTION:Plattform: Aniverse\nRelease-Art: Katalogtitel\nIm Angebot seit
+  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nLaut Ani
+ me2You\, vom Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätig
+ t.\nDetails: https://anime-kalender.de/t/49/
+CATEGORIES:Aniverse
+END:VEVENT
+BEGIN:VEVENT
+UID:auto-a2y-21192-aniverse@2027-01-28@anime-kalender-de
+DTSTAMP:20270101T131158Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Bikini Warriors (neu bei Aniverse) (laut Anime2You)
+DESCRIPTION:Plattform: Aniverse\nRelease-Art: Katalogtitel\nIm Angebot seit
+  diesem Tag – nicht der Erscheinungstag der deutschen Fassung.\nLaut Ani
+ me2You\, vom Anbieter noch nicht bestätigt.\nUhrzeit noch nicht bestätig
+ t.\nDetails: https://anime-kalender.de/t/7662/
 CATEGORIES:Aniverse
 END:VEVENT
 END:VCALENDAR

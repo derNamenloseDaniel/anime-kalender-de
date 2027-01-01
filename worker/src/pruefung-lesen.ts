@@ -6,7 +6,9 @@ import { liefereRohfolgen } from './pruefung-rohfolgen.ts'
 import { beantworteStand } from './pruefung-stand-fassung.ts'
 import { leseGemeldet } from './pruefung-gemeldet.ts'
 import { GEMELDET_SEKUNDEN, gemeldetSchluessel } from './pruefung-gemeldet-cache.ts'
+import { leseSeite, SEITE_SEKUNDEN } from './pruefung-seite.ts'
 import { type AusCache } from './cache-kurz.ts'
+import { abzuegeFuerBau } from './netflix-abzug.ts'
 import { allePruefungen, offenePruefungen } from './titelzeile-lesen.ts'
 
 /** Höchstalter der offenen Liste für den Bau, wenn seitdem gemeldet oder abgehakt wurde. */
@@ -24,6 +26,12 @@ export async function beantwortePruefungLesen(k: LeseKontext) {
     const { request, env, antwort, ausCache } = k
     const fuer = new URL(request.url).searchParams.get('gemeldet')
     if (fuer) return gemeldetRoute(k, fuer)
+
+    const seite = new URL(request.url).searchParams.get('seite')
+    if (seite) return ausCache(async () => {
+      const stand = await leseSeite(env, seite)
+      return stand ? antwort(stand) : antwort({ error: 'Keine Amazon-Kennung' }, 400)
+    }, SEITE_SEKUNDEN)
 
     /**
      * **Eine Zahl, eine Stelle, die sie rechnet** (Netflix-Regel „gedeckt“: `pruefung-gedeckt.ts`, Wächter hält die Erweiterung gleich).
@@ -54,6 +62,9 @@ export async function beantwortePruefungLesen(k: LeseKontext) {
     const sucheP = new URL(request.url).searchParams
     const token = tokenAusKopf(request)
     if (!env.LAUF_TOKEN || !tokenGleich(token, env.LAUF_TOKEN)) return antwort({ error: 'Nicht erlaubt' }, 403)
+
+    /* Die Netflix-Abzüge für den Zuordner im Bau, ab `seit`. */
+    if (sucheP.get('abzug') === '1') return antwort(await abzuegeFuerBau(env, sucheP.get('seit') ?? '', sucheP.get('nach') ?? ''))
 
     return await meldungenMitToken(env, sucheP)
 }

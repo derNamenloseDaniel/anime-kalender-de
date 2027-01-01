@@ -264,6 +264,22 @@ export function providerKind(provider: string): 'stream' | 'buy' {
   return BUY_PROVIDERS.has(canonicalProvider(provider)) || BUY_PROVIDERS.has(provider) ? 'buy' : 'stream'
 }
 
+/** Partner- und Kampagnenkennungen, die überall dasselbe heißen. */
+const KENNUNGEN = ['tag', 'ascsubtag', 'linkCode', 'ref_', 'affiliate']
+
+/**
+ * Dieselben Kennungen unter Namen, die nur bei diesem Anbieter eindeutig sind (28.12.2026: 967 Links aus JustWatch, 723 davon Apple TV). Keine
+ * davon wählt die Seite: Die steht im Pfad, der Wert ist bei allen Titeln eines Anbieters derselbe oder leer. `playableId` und `showId` (Apple)
+ * nennen die Fassung und die Serie und bleiben.
+ */
+const KENNUNGEN_JE_ANBIETER: [string, string[]][] = [
+  ['tv.apple.com', ['at', 'ct', 'itscg', 'itsct']],
+  ['zdf.de', ['at_medium', 'at_campaign']],
+  ['ardmediathek.de', ['at_medium', 'at_campaign', 'at_target']],
+  ['videobuster.de', ['campaign']],
+  ['paramountplus.com', ['searchReferral']],
+]
+
 /**
  * Entfernt fremde Partner-Kennungen aus einer Adresse.
  *
@@ -293,7 +309,9 @@ export function stripAffiliate(url: string): string {
   if (/netflix\.com\/[a-z]{2}\/title\//i.test(url)) return netflixNeutral(url)
   try {
     const parsed = new URL(url)
-    for (const key of ['tag', 'ascsubtag', 'linkCode', 'ref_', 'affiliate', 'utm_source', 'utm_medium']) {
+    const eigene = KENNUNGEN_JE_ANBIETER.filter(([host]) => parsed.hostname === host || parsed.hostname.endsWith(`.${host}`)).flatMap(([, namen]) => namen)
+    const utm = [...parsed.searchParams.keys()].filter((name) => name.startsWith('utm_'))
+    for (const key of [...KENNUNGEN, ...eigene, ...utm]) {
       parsed.searchParams.delete(key)
     }
     // Auch die Pfadform `/dp/<ASIN>/ref=…` trägt gelegentlich noch eine Kennung.

@@ -1,6 +1,54 @@
 {
-  "geholtAm": "2026-12-28T02:01:19.970Z",
+  "geholtAm": "2027-01-01T02:01:04.018Z",
   "artikel": [
+    {
+      "titel": "Mera × Death: Neuer Trailer vor dem Start bei ADN!",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/30/mera-x-death-neuer-trailer-adn/",
+      "datum": "2026-12-30",
+      "showIds": [
+        1448,
+        1377
+      ]
+    },
+    {
+      "titel": "ADN Winter-Line-up 2027: Die neuen Anime im Überblick",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/",
+      "datum": "2026-12-29",
+      "showIds": [
+        1431,
+        1432,
+        1289,
+        273,
+        248,
+        1433,
+        1376,
+        1447,
+        1448,
+        1381,
+        1446,
+        1434,
+        311,
+        1336,
+        1311,
+        546
+      ]
+    },
+    {
+      "titel": "Nia Liston: The Merciless Maiden enthüllt neuen Trailer zu Teil 2",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/29/nia-liston-teil-2-neuer-trailer/",
+      "datum": "2026-12-29",
+      "showIds": [
+        1431
+      ]
+    },
+    {
+      "titel": "Reborn! jetzt komplett bei ADN im Stream",
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/28/reborn-komplett-im-stream-adn/",
+      "datum": "2026-12-28",
+      "showIds": [
+        108
+      ]
+    },
     {
       "titel": "Rilakkuma: Staffel 4 offiziell angekündigt!",
       "url": "https://news.animationdigitalnetwork.com/de/2026/12/24/rilakkuma-staffel-4-offiziell-angekuendigt/",
@@ -511,44 +559,6 @@
       "datum": "2026-08-10",
       "showIds": [
         617
-      ]
-    },
-    {
-      "titel": "Streame Sweetness & Lightning bei ADN: Ein Slice-of-Life-Anime über Kochen & Trauer",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/08/03/streame-sweetness-lightning-bei-adn-ein-slice-of-life-anime-ueber-kochen-trauer/",
-      "datum": "2026-08-03",
-      "showIds": [
-        1392
-      ]
-    },
-    {
-      "titel": "Reincarnated as a Dragon Hatchling kommt mit deutscher Synchro zu ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/08/01/reincarnated-as-a-dragon-hatchling-kommt-mit-deutscher-synchro-zu-adn/",
-      "datum": "2026-08-01",
-      "showIds": [
-        1347
-      ]
-    },
-    {
-      "titel": "7 neue Anime im August 2026 bei ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/07/30/7-neue-anime-im-august-2026-bei-adn/",
-      "datum": "2026-07-30",
-      "showIds": [
-        1331,
-        587,
-        1415,
-        617,
-        1392,
-        1373,
-        1403
-      ]
-    },
-    {
-      "titel": "Urusei Yatsura erscheint mit Synchro bei ADN",
-      "url": "https://news.animationdigitalnetwork.com/de/2026/07/30/urusei-yatsura-erscheint-mit-synchro-bei-adn/",
-      "datum": "2026-07-30",
-      "showIds": [
-        971
       ]
     }
   ]

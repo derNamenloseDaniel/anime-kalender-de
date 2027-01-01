@@ -2305,13 +2305,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:415 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:420 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagVon(title)",
         "ersetze": "ohneTagVon()",
-        "zeile": 415
+        "zeile": 420, "zeilentext": "const ohneTag = antwort.hatSynchro ? undefined : ohneTagVon(title)"
       }
     ],
     "tests": [
@@ -2339,13 +2339,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:417 Parameter am Aufrufort entfernt T (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:422 Parameter am Aufrufort entfernt T (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "T('antwort.synchroAngekuendigt')",
         "ersetze": "T()",
-        "zeile": 417
+        "zeile": 422, "zeilentext": "haupt = T('antwort.synchroAngekuendigt')"
       }
     ],
     "tests": [
@@ -2373,13 +2373,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:418 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:423 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "synchroOhneTagZeile(ohneTag)",
         "ersetze": "synchroOhneTagZeile()",
-        "zeile": 418
+        "zeile": 423, "zeilentext": "neben = synchroOhneTagZeile(ohneTag)"
       }
     ],
     "tests": [
@@ -2407,13 +2407,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:419 Argumente getauscht ohneTagQuelle",
+    "name": "web/src/components/detail/antwort-kopf.tsx:424 Argumente getauscht ohneTagQuelle",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T, ohneTag)",
-        "zeile": 419
+        "zeile": 424, "zeilentext": "nebenTitel = ohneTagQuelle(ohneTag, T)"
       }
     ],
     "tests": [
@@ -2424,13 +2424,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:419 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:424 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T)",
-        "zeile": 419
+        "zeile": 424, "zeilentext": "nebenTitel = ohneTagQuelle(ohneTag, T)"
       }
     ],
     "tests": [
@@ -2441,13 +2441,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:419 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:424 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(ohneTag)",
-        "zeile": 419
+        "zeile": 424, "zeilentext": "nebenTitel = ohneTagQuelle(ohneTag, T)"
       }
     ],
     "tests": [
@@ -2458,13 +2458,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:420 Anweisung → if (false)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:425 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "gedaempft = false",
         "ersetze": "{ if (false) gedaempft = false }",
-        "zeile": 420
+        "zeile": 425, "zeilentext": "gedaempft = false"
       }
     ],
     "tests": [
@@ -2662,13 +2662,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:499 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:504 Parameter am Aufrufort entfernt ohneTagVon (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagVon(title)",
         "ersetze": "ohneTagVon()",
-        "zeile": 499
+        "zeile": 504, "zeilentext": "const ohneTag = ohneTagVon(title)"
       }
     ],
     "tests": [
@@ -2679,13 +2679,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:504 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:509 Parameter am Aufrufort entfernt synchroOhneTagZeile (1. von 1)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "synchroOhneTagZeile(ohneTag)",
         "ersetze": "synchroOhneTagZeile()",
-        "zeile": 504
+        "zeile": 509, "zeilentext": ": ohneTag ? synchroOhneTagZeile(ohneTag) : offen ? ankuendigungOffenZeile(offen, T, releases, today) : deSeitZeile(title, T, !premiere)"
       }
     ],
     "tests": [
@@ -2764,13 +2764,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:506 Argumente getauscht ohneTagQuelle",
+    "name": "web/src/components/detail/antwort-kopf.tsx:511 Argumente getauscht ohneTagQuelle",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T, ohneTag)",
-        "zeile": 506
+        "zeile": 511, "zeilentext": "? ohneTagQuelle(ohneTag, T)"
       }
     ],
     "tests": [
@@ -2781,13 +2781,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:506 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:511 Parameter am Aufrufort entfernt ohneTagQuelle (1. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(T)",
-        "zeile": 506
+        "zeile": 511, "zeilentext": "? ohneTagQuelle(ohneTag, T)"
       }
     ],
     "tests": [
@@ -2798,13 +2798,13 @@
     ]
   },
   {
-    "name": "web/src/components/detail/antwort-kopf.tsx:506 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
+    "name": "web/src/components/detail/antwort-kopf.tsx:511 Parameter am Aufrufort entfernt ohneTagQuelle (2. von 2)",
     "aenderungen": [
       {
         "datei": "web/src/components/detail/antwort-kopf.tsx",
         "suche": "ohneTagQuelle(ohneTag, T)",
         "ersetze": "ohneTagQuelle(ohneTag)",
-        "zeile": 506
+        "zeile": 511, "zeilentext": "? ohneTagQuelle(ohneTag, T)"
       }
     ],
     "tests": [

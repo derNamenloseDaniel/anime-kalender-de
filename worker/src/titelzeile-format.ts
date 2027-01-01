@@ -8,6 +8,7 @@
  */
 
 import { erweiterungVersion } from './erweiterung-version.ts'
+import type { NetflixAbzug } from '../../shared/netflix-abzug.ts'
 
 /** Ids der abgeleiteten Zeilen beginnen hier; darunter liegen `prime_folge` (< 10^9) und `pruefung.rohfolge`. */
 export const TITEL_ID_AB = 2_000_000_000
@@ -65,6 +66,8 @@ export type TitelDaten = {
   t: string | null
   st: string | null
   f: Eintrag[]
+  /** Nur in den eigenen Zeilen der Netflix-Abzüge (`netflix-abzug.ts`); dort ist `f` leer. */
+  a?: NetflixAbzug
 }
 
 /** Id einer Folge für die Leser; `null`, wenn Staffel oder Nummer nicht in die Id passen. */
@@ -141,7 +144,7 @@ export function zaehleOffene(daten: TitelDaten): { meldung: number; rohfolge: nu
  * je `?stand=1`); dieselbe Regel wie in `pruefung`, wo Abhaken `gemeldet_am` nicht anfasst.
  */
 export function juengsteMeldung(daten: TitelDaten): string {
-  return daten.f.reduce((am, e) => (e[AM] > am ? e[AM] : am), '')
+  return daten.f.reduce((am, e) => (e[AM] > am ? e[AM] : am), daten.a?.am ?? '')
 }
 
 export function leereDaten(): TitelDaten {
@@ -150,7 +153,7 @@ export function leereDaten(): TitelDaten {
 
 export function lies(text: string): TitelDaten {
   const d = JSON.parse(text) as Partial<TitelDaten>
-  return { s: d.s ?? null, t: d.t ?? null, st: d.st ?? null, f: Array.isArray(d.f) ? d.f : [] }
+  return { s: d.s ?? null, t: d.t ?? null, st: d.st ?? null, f: Array.isArray(d.f) ? d.f : [], ...(d.a ? { a: d.a } : {}) }
 }
 
 /** Der Kopf des Titels aus der Meldung: Staffelstruktur, Titel, Serientitel. */

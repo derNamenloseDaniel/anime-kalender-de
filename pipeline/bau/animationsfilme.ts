@@ -5,8 +5,9 @@
  */
 import { hinweisDeutsch, verworfenWeil } from '../lib/animationsfilm.ts'
 import { animeFilmIndex, type AnimeFilme } from '../lib/animationsfilm-zwilling.ts'
+import { mitGezeigterLaufzeit } from '../lib/anisearch-felder.ts'
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
-import { plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
+import { plattformVon } from '../lib/cartoons.ts'
 import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
 import { gesperrteStaffelseiten } from '../lib/staffelseite-gesperrt.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
@@ -17,7 +18,7 @@ import { synchroBelegt } from '../../shared/titles.ts'
 import { istSuchadresse } from '../../shared/pillen-ziel.ts'
 import { todayIso } from '../../shared/time.ts'
 import type { PlatformId, Release, StreamLink, Title } from '../../shared/types.ts'
-import { PHYSISCHE_SHOPS } from './11-2-2-wege-ohne-weg.ts'
+import { hinweisMitArten } from './film-arten.ts'
 import { erstausgabenVonHand, setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { OUT } from './grundlagen.ts'
@@ -81,17 +82,17 @@ export function filmTitel(f: FilmRoh, heute: string): Title {
 /** „laut JustWatch“ am Titel, nie `dub` am Verweis. Disc-Händler zählen nicht; ein Handbeleg „dort nicht deutsch“ nimmt den Anbieter heraus. */
 function tonHinweis(t: Title, f: FilmRoh, nein: ReadonlySet<string>): void {
   if (originalDeutsch(f) || !hinweisDeutsch(f)) return
-  const roh = (f.jw ?? [])
-    .filter((a) => a.de && !PHYSISCHE_SHOPS.test(a.anbieter) && !nein.has(`${t.id}|${plattformVon(a.anbieter)}`))
-    .map((a) => a.anbieter)
-  const anbieter = tonAnbieterNamen([...new Set(roh)], (f.jw ?? []).map((a) => a.anbieter))
-  if (anbieter.length) t.dubHinweis = { quelle: 'justwatch', anbieter }
+  const hinweis = hinweisMitArten(f.jw ?? [], (a) => nein.has(`${t.id}|${plattformVon(a.anbieter)}`))
+  if (hinweis) t.dubHinweis = hinweis
 }
 
-/** Die JustWatch-Angebote in der Form, die die Bezugswege-Runden lesen. */
-function jwForm(filme: FilmRoh[]): Record<string, unknown> {
+/**
+ * Die JustWatch-Angebote in der Form, die die Bezugswege-Runden lesen. `plattform`: nur Dienste mit eigener Plattform (sie stehen am Titel) oder
+ * nur die übrigen (Kauf, Leihe, kleine Abos). Die lädt erst das offene Panel (`film-wege.ts`), sonst wüchse die Filmliste jedes Besuchs.
+ */
+export function jwForm(filme: FilmRoh[], plattform = true): Record<string, unknown> {
   return Object.fromEntries(filme.map((f) => [String(f.id), {
-    angebote: (f.jw ?? []).map((a) => ({ anbieter: a.anbieter, art: a.art, url: a.url, audio: a.de ? ['de'] : [] })),
+    angebote: (f.jw ?? []).filter((a) => Boolean(plattformVon(a.anbieter)) === plattform).map((a) => ({ anbieter: a.anbieter, art: a.art, url: a.url, audio: a.de ? ['de'] : [] })),
   }]))
 }
 
@@ -163,7 +164,7 @@ export function schreibeAnimationsfilme(anime: Title[]): Release[] {
     return []
   }
   const ohneSynchro = readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])
-  const index = animeFilmIndex([...anime, ...ohneSynchro], mitHandvorrang(readJson('data/tmdb-titles.json', {})))
+  const index = animeFilmIndex([...anime, ...ohneSynchro].map(mitGezeigterLaufzeit), mitHandvorrang(readJson('data/tmdb-titles.json', {})))
   const gemerkt = mitGefuehrtemStart(roh, readJson<Release[]>(`${OUT}/releases.json`, []))
   const { titel, filme } = baueFilmTitel(gemerkt, index, loadDubChecks(), todayIso())
   const erst = setzeCartoonErstausgabe(titel, erstausgabenVonHand(true))

@@ -3,6 +3,7 @@ import type { Title } from '../../shared/types.ts'
 import { log, readJson, writeJson } from '../lib/util.ts'
 import type { SynopsisEintrag } from './13-1-anreichern.ts'
 import { FILME_AUSGABE } from './animationsfilme.ts'
+import { ergaenzeFilmWege } from './film-wege.ts'
 import { OUT } from './grundlagen.ts'
 import { ergaenzeCartoonSaetze } from './handlung-satz-einbinden.ts'
 import { schreibeSynopsenGruppen } from './synopsen-gruppen.ts'
@@ -27,6 +28,7 @@ export function lagereCartoonHandlungenAus(): void {
   const mitText = Object.keys(handlungen).length
   if (!mitText) return
   ergaenzeCartoonSaetze(handlungen, new Set(westliche.map((t) => t.id)))
+  ergaenzeFilmWege(handlungen, westliche)
   schreibeSynopsenGruppen(handlungen, 'cartoons')
   for (const { datei, titel } of dateien) if (titel.length) writeJson(`${OUT}/${datei}`, titel.map(({ synopsis: _text, ...rest }) => rest))
   log(`Handlung von ${mitText} Cartoons und Filmen in die Synopsen-Gruppen gelegt`)

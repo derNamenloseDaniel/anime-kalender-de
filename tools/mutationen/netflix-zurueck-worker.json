@@ -211,13 +211,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:209 Zahl 0 → 1",
+  "name": "extension/netflix-zurueckgestellt.js:217 Zahl 0 → 1",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "0",
     "ersetze": "1",
-    "zeile": 209
+    "zeile": 217, "zeilentext": "if (rest > 0) return { art: 'spaeter', spaeter: rest }"
    }
   ],
   "tests": [
@@ -361,13 +361,13 @@
   ]
  },
  {
-  "name": "extension/netflix-zurueckgestellt.js:248 Aufruf entfernt",
+  "name": "extension/netflix-zurueckgestellt.js:256 Aufruf entfernt",
   "aenderungen": [
    {
     "datei": "extension/netflix-zurueckgestellt.js",
     "suche": "melde()",
     "ersetze": "void 0",
-    "zeile": 248
+    "zeile": 256, "zeilentext": "wartet = false\nmelde()"
    }
   ],
   "tests": [

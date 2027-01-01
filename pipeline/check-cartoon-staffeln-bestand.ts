@@ -30,6 +30,10 @@ if (existsSync(OUT)) {
   // Ein Handbeleg ist selbst die Prüfung.
   const abweichend = meldeVerletzte(mit, 'cartoon-staffeln', 'Staffelsumme passt nicht zur Gesamtfolgenzahl', (t) => t.staffelnQuelle !== 'handbeleg' && Boolean(t.episodes) && Math.abs(summe(t.staffeln!) - t.episodes!) > SUMMEN_TOLERANZ && !liste.has(t.id))
   pruefe('Bestand: Staffelsumme passt zur Gesamtfolgenzahl (±3) oder der Titel steht auf der Prüfliste', abweichend.length === 0, abweichend.map((t) => t.id).slice(0, 10).join())
+  /* N205 (28.12.2026): „22 Folgen“ über „Fg. 1–26“ beim Anbieter. */
+  const zuWenig = meldeVerletzte(readJson<Title[]>(OUT, []), 'cartoon-staffeln', 'Folgenzahl unter den gemessenen deutschen Folgen', (t) =>
+    Boolean(t.episodes) && t.streams.some((s) => s.dubRanges?.some((r) => r.dub && r.to > t.episodes!)))
+  pruefe('Bestand: kein Cartoon nennt weniger Folgen, als deutsch gemessen sind', zuWenig.length === 0, zuWenig.map((t) => t.id).slice(0, 12).join())
 }
 
 if (fehler) {

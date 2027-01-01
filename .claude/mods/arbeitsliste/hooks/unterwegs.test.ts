@@ -101,8 +101,10 @@ test('Lebenslauf einer erfundenen Meldung: Info → Pipeline → Live, jeder Wec
   expect([c.status, haengt(c, um(23, 0)), dauerText(c), langsam(c)]).toEqual(['Live', false, 'Info → live 50 min', true])
 })
 
-// Pane: Wegwerf-Stempel „01.01. 00:00“ liegt immer weit zurück (Live fällt weg, Pipeline hängt), ohne die echte Uhr zu lesen.
-const MIT_ABSCHNITT = `# Stand\n\n## Daniel-Todo\n### Jetzt\n- 🔴 **Dringend** Text\n\n${KOPF}\n- [Pipeline 01.01. 00:00] Pane-Titel S1E1 — de Synchro seit 01.01.2026 (Anbieter) · Info 01.01. 00:00 · live 01.01. 00:10\n- [Queue 01.01. 00:00] Schnell S1E1 — x · Info 01.01. 00:00 · live 01.01. 00:03\n- [Live 01.01. 00:00] Alter Live — x\n- [Fertig 01.01. 00:00] Fremdstatus — x\n\n## In Arbeit (Stand 08.11.2026 12:00)\n- **Nur eins**\n`
+// Pane: Wegwerf-Stempel immer 200 Tage zurück (Live fällt weg, Pipeline hängt). Fest „01.01.“ war am 01.01.2027 erst Stunden alt und hielt jeden Deploy auf.
+const VOR_200_TAGEN = new Date(Date.now() - 200 * 86_400_000) // uhr-echt: der Pane rechnet das Alter gegen die echte Uhr
+const ALT = [VOR_200_TAGEN.getDate(), VOR_200_TAGEN.getMonth() + 1].map(n => String(n).padStart(2, '0') + '.').join('')
+const MIT_ABSCHNITT = `# Stand\n\n## Daniel-Todo\n### Jetzt\n- 🔴 **Dringend** Text\n\n${KOPF}\n- [Pipeline ${ALT} 00:00] Pane-Titel S1E1 — de Synchro seit 01.01.2026 (Anbieter) · Info ${ALT} 00:00 · live ${ALT} 00:10\n- [Queue ${ALT} 00:00] Schnell S1E1 — x · Info ${ALT} 00:00 · live ${ALT} 00:03\n- [Live ${ALT} 00:00] Alter Live — x\n- [Fertig ${ALT} 00:00] Fremdstatus — x\n\n## In Arbeit (Stand 08.11.2026 12:00)\n- **Nur eins**\n`
 
 test('Pane: Bereich direkt unter „Jetzt“, Label mit Zeitstempel, hängend rot, altes Live fehlt, unbekannter Status mit „?“', async ($, on) => {
   starte(on, null, [], true, MIT_ABSCHNITT)
@@ -113,9 +115,9 @@ test('Pane: Bereich direkt unter „Jetzt“, Label mit Zeitstempel, hängend ro
   const kopf = z.indexOf('Titel unterwegs')
   expect(kopf).toBeGreaterThan(z.findIndex(s => s.includes('Jetzt')))
   expect(z[kopf - 1]).toContain('Dringend')
-  expect(z[kopf + 1]).toMatch(/^ Pipeline 01\.01\. 00:00  Pane-Titel S1E1 · de Synchro seit 01\.01\.2026 \(Anbieter\) · seit \d{3} d \d+ h · Info → live 10 min$/)
-  expect(z[kopf + 2]).toMatch(/^ Queue 01\.01\. 00:00  Schnell S1E1 · x · seit \d{3} d \d+ h · Info → live 3 min$/)
-  expect(z[kopf + 3]).toContain(' ?Fertig 01.01. 00:00 ')
+  expect(z[kopf + 1]).toMatch(new RegExp(`^ Pipeline ${ALT} 00:00  Pane-Titel S1E1 · de Synchro seit 01.01.2026 \\(Anbieter\\) · seit \\d{3} d \\d+ h · Info → live 10 min$`))
+  expect(z[kopf + 2]).toMatch(new RegExp(`^ Queue ${ALT} 00:00  Schnell S1E1 · x · seit \\d{3} d \\d+ h · Info → live 3 min$`))
+  expect(z[kopf + 3]).toContain(` ?Fertig ${ALT} 00:00 `)
   expect(z.join('\n')).not.toContain('Alter Live')
   // Farben einzeln: Alter hängend rot, Dauer 10 min rot, Dauer 3 min nicht
   expect(farbeVon(gezeichnet, ' · seit ')).toEqual(['error', 'error', 'error'])

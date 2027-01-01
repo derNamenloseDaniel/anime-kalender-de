@@ -109,7 +109,10 @@ globalThis.AK_MELDE_SPERRE = (() => {
         }
         zeichneRoh()
         gesperrt = anwenden(knopf, gemeldet, befund(), Date.now(), angekommen()) === 'gesperrt'
-        if (gesperrt) knopf.style.display = 'none'
+        if (!gesperrt || knopf.style.display === 'none') return
+        /* Der Durchgang liest den Zweig: Ohne ihn standen schon gemeldete Filme gelb unter „selbst prüfen“ (29.12.2026). */
+        knopf.style.display = 'none'
+        if (knopf.dataset) knopf.dataset.weg = 'melde-sperre'
       },
       /* Ein Klick auf den gesperrten Knopf meldet nichts — auch nicht, wenn er aus dem Code kommt. `tun` bekommt den Befund des Klicks als erstes Argument. */
       mitSperre: (tun) => (...args) => (lage() === 'gesperrt' ? undefined : tun(befund(), ...args)),

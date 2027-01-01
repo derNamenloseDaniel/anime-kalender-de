@@ -1,0 +1,6 @@
+[
+{"name":"Zuschnitt: spätere Staffel ohne Folgenzahl sperrt wieder","aenderungen":[{"datei":"pipeline/lib/anbieter-zuschnitt.ts","suche":"an.slice(0, platz.at(-1)! + 1).filter((t) => !t.episodes)","ersetze":"an.filter((t) => !t.episodes)"}],"tests":["npx tsx pipeline/check-anbieter-zuschnitt.ts"]},
+{"name":"Zuschnitt: letztes Glied nicht mehr geprüft","aenderungen":[{"datei":"pipeline/lib/anbieter-zuschnitt.ts","suche":"an.slice(0, platz.at(-1)! + 1)","ersetze":"an.slice(0, platz.at(-1)!)"}],"tests":["npx tsx pipeline/check-anbieter-zuschnitt.ts"]},
+{"name":"Zuschnitt: Staffel davor nicht mehr geprüft","aenderungen":[{"datei":"pipeline/lib/anbieter-zuschnitt.ts","suche":"an.slice(0, platz.at(-1)! + 1)","ersetze":"an.slice(platz[0]!, platz.at(-1)! + 1)"}],"tests":["npx tsx pipeline/check-anbieter-zuschnitt.ts"]},
+{"name":"Zuschnitt: fehlende Folgenzahl egal","aenderungen":[{"datei":"pipeline/lib/anbieter-zuschnitt.ts","suche":"if (ohneZahl.length)","ersetze":"if (false)"}],"tests":["npx tsx pipeline/check-anbieter-zuschnitt.ts"]}
+]

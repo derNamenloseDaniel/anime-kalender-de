@@ -23,4 +23,9 @@ Auftrag: „finde weitere titel die bei uns fehlen und füg alle hinzu“. Kein 
 - Kinotermine erst ab dem 25.12.2026, nie 01.01./31.12.; `sprache: offen`, außer bei deutschem Original.
 - Alter Film in einer Meldung: nur der genaue Name zählt (`alterFilm` in `lib/meldungen.ts`).
 - Invariante DD-62 (`tools/daten-detektiv/regeln-filme.ts`).
-- Offen: Anbieter ohne eigene Plattform (Apple TV, Amazon Video, MagentaTV) fehlen, weil der Sammler deren Adressen nicht speichert.
+- Kauf, Leihe, kleine Abos (28.12.2026): Der Sammler speichert auch die Adressen von Apple TV, Amazon Video, maxdome und anderen (dieselbe JustWatch-Antwort, kein Abruf mehr); sie stehen in `synopses/c<n>.json` (`bau/film-wege.ts`), nicht in `animationsfilme.json`, und kommen mit der Handlung ins offene Panel.
+- Liste (28.12.2026, N205): Anbieter aus dem Kopfsatz ohne Adresse stehen unter den Pillen als Text je Angebotsart (`jw-genannt.ts`, `dubHinweis.arten`), nach allen Wegen mit Link; die Kopfzeile wird nicht gekürzt. Einzeln als Pillen gebaut waren es bis zu zehn antippbar aussehende Zeilen, Kasten 732 statt 406 px (390 px).
+- YouTube-Wege ohne Adresse (847, TMDB, JustWatch ohne Angebot) zeigen „Link folgt“; ob sie bleiben, ist offen.
+- Cartoons: Folgenzahl nie unter den gemessenen deutschen Folgen (`hebeFolgenzahlAufGemessene`, Prüfung in `check-cartoon-staffeln-bestand.ts`).
+
+**Episodenfilme (31.12.2026):** Animatrix und Batman: Gotham Knight standen doppelt auf der Seite, einmal als Anime (AniList: OVA, 9 × 11 und 6 × 13 Minuten), einmal als Film (102 und 76 Minuten). `lib/animationsfilm-zwilling.ts` verglich nur die Laufzeit je Folge; jetzt zählt auch die Summe aller Folgen. Gemessen am Live-Bestand (2420 Filme): Name und Jahr ±1 treffen sonst kein weiteres Paar.

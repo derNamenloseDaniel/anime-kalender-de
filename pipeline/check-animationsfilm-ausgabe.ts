@@ -112,15 +112,11 @@ function pruefeWege(): void {
   const leer = animeFilmIndex([], {})
   const bau = (f: FilmRoh, belege: Parameters<typeof baueFilmTitel>[2] = [], heute = HEUTE) => baueFilmTitel({ a: f }, leer, belege, heute)
   const r = bau(film({ jw: ANGEBOTE }))
-  pruefe('Bezugswege aus JustWatch', r.titel[0]!.watchLinks?.map((w) => `${w.name} ${w.zugang} ${w.url}`), [
-    'YouTube kostenlos https://www.youtube.com/watch?v=abc',
-    'Apple TV kauf https://tv.apple.com/de/movie/x/umc.1',
-    'MagentaTV kauf https://web.magentatv.de/film/x',
-  ])
+  pruefe('Bezugswege aus JustWatch: am Titel nur Dienste mit eigener Plattform, Kauf und Leihe lädt das Panel (`film-wege.ts`)', r.titel[0]!.watchLinks?.map((w) => `${w.name} ${w.zugang} ${w.url}`), ['YouTube kostenlos https://www.youtube.com/watch?v=abc'])
   const abo = (anbieter: string, art: string, n: string) => ({ anbieter, art, url: `https://www.netflix.com/title/${n}` })
   const jwDrei = [abo('Netflix', 'BUY', '1'), abo('Netflix', 'FLATRATE', '2'), abo('Netflix Standard with Ads', 'FLATRATE', '3')]
   pruefe('Abo vor Kauf, bei zwei Abo-Angeboten desselben Anbieters gilt das erste', filmTitel(film({ jw: jwDrei }), HEUTE).streams[0]!.url, 'https://www.netflix.com/title/2')
-  pruefe('„laut JustWatch“: nur Angebote mit deutschem Ton', r.titel[0]!.dubHinweis, { quelle: 'justwatch', anbieter: ['Apple TV', 'YouTube'] })
+  pruefe('„laut JustWatch“: nur Angebote mit deutschem Ton', r.titel[0]!.dubHinweis, { quelle: 'justwatch', anbieter: ['Apple TV', 'YouTube'], arten: ['k', 'f'] })
   pruefe('Titel und Rohfilm bleiben gepaart', [r.filme.length, r.filme[0]!.tmdbId], [1, 900001])
   pruefe('deutsches Original: kein Hinweis neben dem Beleg', bau(film({ sprache: 'de', jw: ANGEBOTE })).titel[0]!.dubHinweis, undefined)
   const beleg = { anilistId: id(900001), platform: 'netflix' as const, checkedAt: HEUTE, url: 'https://www.netflix.com/title/9' }
@@ -196,15 +192,17 @@ async function pruefeSchreiber(): Promise<void> {
   pruefe('ohne Rohdatei: keine Termine, keine Datei', [termine, existsSync(join(wurzel, 'public/data/animationsfilme.json'))], [[], false])
   pruefe('ohne Rohdatei: eine Warnung', stumm.includes('animationsfilme.json bleibt auf dem letzten Stand'), true)
   const jahr = (tmdbId: number, j: number): FilmRoh => film({ tmdbId, jahr: j, titleDe: `Film ${tmdbId}`, titleOrig: `Film ${tmdbId}` })
-  const roh = [BELIEBT, jahr(5, 2019), jahr(7, 2022), jahr(9, 2022), film({ tmdbId: 11, kinoDe: ['2099-03-04'], jahr: 2001, titleOrig: 'Kino', titleDe: 'Kino' }), jahr(13, 2015), jahr(15, 2016)]
+  const roh = [BELIEBT, jahr(5, 2019), jahr(7, 2022), jahr(9, 2022), film({ tmdbId: 11, kinoDe: ['2099-03-04'], jahr: 2001, titleOrig: 'Kino', titleDe: 'Kino' }), jahr(13, 2015), jahr(15, 2016), jahr(17, 2003)]
   schreibeDatei('data/animationsfilme.json', Object.fromEntries(roh.map((f) => [f.tmdbId, f])))
   schreibeDatei('data/tmdb-titles.json', { '1': { tmdbId: 13, kind: 'movie' } })
   schreibeDatei('public/data/ohne-synchro.json', [{ id: 2, format: 'MOVIE', titleRomaji: 'Film 15', jpYear: 2016, runtimeMin: 90 }])
   schreibeDatei('data/dub-confirmed.yaml', '- anilistId: -100000005\n  platform: netflix\n  dub: true\n  url: https://www.netflix.com/title/5\n  checkedAt: 2026-12-25\n')
-  const anime = [{ id: 1, format: 'MOVIE', titleRomaji: 'Film 9', jpYear: 2022, runtimeMin: 90 }] as Title[]
+  // Animatrix (01.01.2027): AniList nennt eine andere Laufzeit je Folge; erst die aus aniSearch (9 × 10) passt zum Film mit 90 Minuten.
+  schreibeDatei('data/anisearch.json', { '3': { info: { runtimeMinutes: 10 } } })
+  const anime = [{ id: 1, format: 'MOVIE', titleRomaji: 'Film 9', jpYear: 2022, runtimeMin: 90 }, { id: 3, format: 'OVA', titleRomaji: 'Film 17', jpYear: 2003, episodes: 9, runtimeMin: 7 }] as Title[]
   const aus = await mitAusgabe(() => (termine = schreibeAnimationsfilme(anime)))
   const liste = lies<Title[]>('public/data/animationsfilme.json')
-  pruefe('neueste zuerst; Anime-Zwillinge (Liste, ohne Synchro, TMDB-Kennung) fehlen', liste.map((t) => t.tmdbId), [7, 900010, 5, 11])
+  pruefe('neueste zuerst; Anime-Zwillinge (Liste, ohne Synchro, TMDB-Kennung, Laufzeit laut aniSearch) fehlen', liste.map((t) => t.tmdbId), [7, 900010, 5, 11])
   pruefe('der Handbeleg erreicht den Titel und gibt ihm eine Seite', [liste[2]!.slug, liste[2]!.streams[0]!.dub], ['film-5-100000005', true])
   pruefe('Kinotermin zurück, der Film hat eine Seite', [(termine as { titleId: number }[]).map((r) => r.titleId), liste[3]!.slug], [[id(11)], 'kino-100000011'])
   await mitAusgabe(() => lagereCartoonHandlungenAus())

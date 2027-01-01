@@ -1,0 +1,8 @@
+[
+  {"name": "Kontrolle Einspielen (unmutiert)", "aenderungen": [], "tests": ["npx tsx tools/worker-titelzeile-einspielen.test.ts"]},
+  {"name": "Kontrolle Abhaken (unmutiert)", "aenderungen": [], "tests": ["npx tsx tools/worker-abhaken.test.ts"]},
+  {"name": "Umzug hakt nicht ab", "aenderungen": [{"datei": "tools/worker-titelzeile-einspielen-bau.ts", "suche": "    if (abhaken) ergebnis.push(abhaken)", "ersetze": "    if (abhaken) continue"}], "tests": ["npx tsx tools/worker-titelzeile-einspielen.test.ts"]},
+  {"name": "Nachzügler mit abgehakt", "aenderungen": [{"datei": "tools/worker-titelzeile-einspielen-bau.ts", "suche": " AND id <= ${bis} AND EXISTS", "ersetze": " AND EXISTS"}], "tests": ["npx tsx tools/worker-titelzeile-einspielen.test.ts"]},
+  {"name": "Abhaken ohne Titelzeile", "aenderungen": [{"datei": "tools/worker-titelzeile-einspielen-bau.ts", "suche": " AND EXISTS (SELECT 1 FROM titel_zeile WHERE url = ${text(url)} AND plattform = ${text(plattform)});", "ersetze": ";"}], "tests": ["npx tsx tools/worker-titelzeile-einspielen.test.ts"]},
+  {"name": "Wiederöffnen öffnet verdrängte Altzeilen", "aenderungen": [{"datei": "worker/src/pruefung-speichern.ts", "suche": " AND ${NICHT_VERDRAENGT}", "ersetze": ""}], "tests": ["npx tsx tools/worker-abhaken.test.ts"]}
+]

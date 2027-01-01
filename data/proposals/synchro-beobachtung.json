@@ -1,20 +1,6 @@
 {
-  "stand": "2026-12-28",
+  "stand": "2027-01-01",
   "eintraege": [
-    {
-      "titel": "Warriors Brisk in Snow",
-      "id": 122510,
-      "anbieter": "unbekannt",
-      "start": "2026-12-17",
-      "seit": "2026-12-18"
-    },
-    {
-      "titel": "The First Order 2",
-      "id": 206283,
-      "anbieter": "unbekannt",
-      "start": "2026-12-17",
-      "seit": "2026-11-17"
-    },
     {
       "titel": "Bocchi the Rock!",
       "id": 130003,
@@ -44,7 +30,7 @@
       "seit": "2026-12-09"
     },
     {
-      "titel": "MONOGATARI Series: OFF & MONSTER Season Wazamonogatari: Karen Ogre",
+      "titel": "MONOGATARI Series: OFF & MONSTER Season - Wazamonogatari: Karen Ogre",
       "id": 195448,
       "anbieter": "unbekannt",
       "start": "2026-12-31",
@@ -91,6 +77,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-02",
       "seit": "2026-12-06"
+    },
+    {
+      "titel": "The Cat and the Dragon Staffel 2",
+      "id": 217011,
+      "anbieter": "unbekannt",
+      "start": "2027-01-02",
+      "seit": "2026-12-13"
     },
     {
       "titel": "The Kept Man of the Princess Knight",
@@ -198,7 +191,7 @@
       "seit": "2026-12-22"
     },
     {
-      "titel": "Sekiro: No Defeat",
+      "titel": "Sekiro: No Defeat (2027)",
       "id": 197620,
       "anbieter": "unbekannt",
       "start": "2027-01-06",
@@ -366,13 +359,6 @@
       "seit": "2026-12-10"
     },
     {
-      "titel": "The Cat and the Dragon Staffel 2",
-      "id": 217011,
-      "anbieter": "unbekannt",
-      "start": "2027-01-09",
-      "seit": "2026-12-13"
-    },
-    {
       "titel": "Mashle: Magic and Muscles - Staffel 3",
       "id": 177704,
       "anbieter": "unbekannt",
@@ -394,7 +380,7 @@
       "seit": "2026-12-11"
     },
     {
-      "titel": "Ore to Yuu-nii!",
+      "titel": "Yu-ni and Me!",
       "id": 188546,
       "anbieter": "unbekannt",
       "start": "2027-01-10",
@@ -527,13 +513,6 @@
       "seit": "2026-12-19"
     },
     {
-      "titel": "Bitte zieh dich an, Takamine!",
-      "id": 179965,
-      "anbieter": "disc",
-      "start": "2027-01-15",
-      "seit": "2026-12-16"
-    },
-    {
       "titel": "Mobile Suit Gundam Seed Freedom Zero",
       "id": 183692,
       "anbieter": "unbekannt",
@@ -543,9 +522,9 @@
     {
       "titel": "Sakamoto Days: Staffel 2",
       "id": 204363,
-      "anbieter": "unbekannt",
-      "start": "2027-01-19",
-      "seit": "2026-12-20"
+      "anbieter": "netflix",
+      "start": "2027-01-18",
+      "seit": "2026-12-30"
     },
     {
       "titel": "Aikatsu Stars!: Hoshiboshi no Progress",
@@ -555,20 +534,62 @@
       "seit": "2026-12-23"
     },
     {
+      "titel": "Tougen Anki: Nikko Kegon Falls Arc",
+      "id": 204650,
+      "anbieter": "adn",
+      "start": "2027-01-25",
+      "seit": "2026-12-31"
+    },
+    {
       "titel": "Girls und Panzer: Motto Love Love Sakusen desu! Mini Anime",
       "id": 219063,
       "anbieter": "unbekannt",
       "start": "2027-01-27",
       "seit": "2026-12-28"
-    }
-  ],
-  "abgeloest": [
+    },
+    {
+      "titel": "Isekai Onsen Paradise",
+      "id": 171019,
+      "anbieter": "disc",
+      "start": "2027-01-28",
+      "seit": "2026-12-29"
+    },
     {
       "titel": "Nukitashi: Welcome to Love Island!",
       "id": 174188,
       "anbieter": "disc",
-      "start": "2026-12-10",
-      "seit": "2026-12-11"
+      "start": "2027-01-29",
+      "seit": "2026-12-30"
+    },
+    {
+      "titel": "Pole Princess!!: Croix du Nord",
+      "id": 219237,
+      "anbieter": "unbekannt",
+      "start": "2027-01-29",
+      "seit": "2026-12-30"
+    }
+  ],
+  "abgeloest": [
+    {
+      "titel": "Bitte zieh dich an, Takamine!",
+      "id": 179965,
+      "anbieter": "disc",
+      "start": "2027-01-15",
+      "seit": "2026-12-16"
+    },
+    {
+      "titel": "Warriors Brisk in Snow",
+      "id": 122510,
+      "anbieter": "unbekannt",
+      "start": "2026-12-17",
+      "seit": "2026-12-18"
+    },
+    {
+      "titel": "The First Order 2",
+      "id": 206283,
+      "anbieter": "unbekannt",
+      "start": "2026-12-17",
+      "seit": "2026-11-17"
     },
     {
       "titel": "Kubo Won’t Let Me Be Invisible",
@@ -597,13 +618,6 @@
       "anbieter": "unbekannt",
       "start": "2026-11-20",
       "seit": "2026-11-22"
-    },
-    {
-      "titel": "Orochi: Seventh Echoes Pilot Film",
-      "id": 219880,
-      "anbieter": "unbekannt",
-      "start": "2026-11-13",
-      "seit": "2026-11-14"
     },
     {
       "titel": "2.5 Dimensional Seduction",

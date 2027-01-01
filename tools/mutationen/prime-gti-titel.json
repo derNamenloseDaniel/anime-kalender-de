@@ -66,5 +66,7 @@
   {"name":"Bestandsprüfung liest die gti nicht","aenderungen":[{"datei":"pipeline/check-handbeleg-notizseite-bestand.ts","suche":"baueBesitz(titel, zugeordnet, belege, belegt)","ersetze":"baueBesitz(titel, zugeordnet, belege)"}],"tests":["npx tsx pipeline/check-handbeleg-notizseite-lauf.ts"]},
   {"name":"fremde Adresse: gti zählt nicht","aenderungen":[{"datei":"pipeline/lib/fremde-adressen.ts","suche":"|| fremdUeberGti(url)","ersetze":""}],"tests":["npx tsx pipeline/check-lib-direkt-y.ts"]},
   {"name":"fremde Adresse: eigener Handbeleg hebt die gti nicht auf","aenderungen":[{"datei":"pipeline/lib/fremde-adressen.ts","suche":"if (gti) fremdeGti.delete(gti)","ersetze":"if (false) fremdeGti.delete(gti!)"}],"tests":["npx tsx pipeline/check-lib-direkt-y.ts"]},
-  {"name":"fremde Adresse: jede belegte gti sperrt","aenderungen":[{"datei":"pipeline/lib/fremde-adressen.ts","suche":"gti !== undefined && fremdeGti.has(gti)","ersetze":"gti !== undefined"}],"tests":["npx tsx pipeline/check-lib-direkt-y.ts"]}
+  {"name":"fremde Adresse: jede belegte gti sperrt","aenderungen":[{"datei":"pipeline/lib/fremde-adressen.ts","suche":"gti !== undefined && fremdeGti.has(gti)","ersetze":"gti !== undefined"}],"tests":["npx tsx pipeline/check-lib-direkt-y.ts"]},
+  {"name":"Liste kennt die Umleitung nicht (alter Stand)","aenderungen":[{"datei":"tools/extension-offene-amazon.mjs","suche":"...schwestern(e.t.id, e.url)","ersetze":""}],"tests":["npx tsx pipeline/check-prime-gti-lauf.ts"]},
+  {"name":"Liste nimmt jede Umleitung als geprüft","aenderungen":[{"datei":"tools/extension-offene-amazon.mjs","suche":".some((k) => geprueftePrime.kennungen.has(k))","ersetze":".length > 0"}],"tests":["npx tsx pipeline/check-prime-gti-lauf.ts"]}
 ]

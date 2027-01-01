@@ -5688,8 +5688,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       })()
       const wasGemeldetWird = (() => {
         /*
-          **Keine Kopfzeile über einer leeren Meldezeile** (Daniel, 13.09.2026): Wo der Knopf wegbleibt,
-          wird auch nichts angekündigt — dieselbe Entscheidung wie beim Knopf.
+          **Keine Kopfzeile über einer leeren Meldezeile** (Daniel, 13.09.2026): dieselbe Entscheidung wie beim Knopf.
         */
         try {
           if (meldenVersteckt()) return ''
@@ -5711,7 +5710,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
           }
         })()
         const name = e?.titel ?? ausAuftrag ?? seitenTitel() ?? null
-        return globalThis.akPrimeMeldetZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)
+        return globalThis.akPrimeSeitenZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)
       })()
       let z = meldetZeile.querySelector('.ak-meldet')
       if (wasGemeldetWird) {
@@ -5720,9 +5719,10 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
           z.className = 'ak-meldet'
           meldetZeile.appendChild(z)
         }
-        /* Nur bei echter Änderung schreiben — sonst flackert der Kasten. */
+        // Nur bei echter Änderung schreiben — sonst flackert der Kasten.
         if (z.textContent !== wasGemeldetWird) z.textContent = wasGemeldetWird
         if (z.dataset.kennung !== (kennungJetzt ?? '')) z.dataset.kennung = kennungJetzt ?? ''
+        if (z.dataset.art !== globalThis.akPrimeSeitenArt(kennungJetzt)) z.dataset.art = globalThis.akPrimeSeitenArt(kennungJetzt)
       } else if (z) {
         z.remove()
       }
@@ -6591,7 +6591,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     **Bis 4.22.9 navigierte der Durchgang die sichtbare Seite** von Staffel zu Staffel. Gemessen am
     ersten Lauf (102 Seiten): rund 10 s je Seite, die Hälfte davon Laden, und Daniel: „das ist kaum
     zumutbar". Jetzt steuert die sichtbare Seite nur noch; jede Staffel lädt in einem unsichtbaren
-    Frame derselben Domain (`x-frame-options: SAMEORIGIN`, gemessen), bis zu drei gleichzeitig. Im
+    Frame derselben Domain (`x-frame-options: SAMEORIGIN`, gemessen), bis zu drei gleichzeitig, auch von verschiedenen Titeln. Im
     Frame läuft dieselbe Erweiterung mit demselben Knopf — kein zweiter Meldeweg, und Staffeln über
     24 Folgen lädt der Leser dort nach wie auf einer geöffneten Seite. Der Weg „Staffel per Abruf
     lesen" wurde im PoC gemessen (Ton 31/31) und verworfen, weil er eine zweite Fassung der Meldung
@@ -6638,10 +6638,17 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     notiere(`durchgang-${was}`, daten)
   }
 
-  /** Titel mit eigener Titelseite, die dieser Lauf noch nicht hatte — in der Reihenfolge des Dialogs. */
+  /* Eine Deklaration, kein `const`: Der Takt läuft auf der Startseite schon, während das Skript oben noch auf eine Kennung wartet. */
+  function primeOffeneSeiten() {
+    return [...primeFrames.values()].map((f) => f.kennung)
+  }
+
+  /** Titel mit eigener Titelseite, die dieser Lauf noch nicht hatte und die neben den laufenden aufgehen dürfen — in der Reihenfolge des Dialogs. */
   function primeNaechsterTitel(lauf) {
+    const offen = primeOffeneSeiten()
     return Object.keys(liste)
       .filter((a) => !fertig(a) && akPrimeHatTitelseite(liste[a]) && !lauf.fertig.includes(a))
+      .filter((a) => globalThis.akPrimeTitelFrei(lauf, a, liste[a].titel, akPrimeStartKennung(liste[a].url, kennungAus), offen))
       .sort(akPrimeVergleich(liste))[0]
   }
 
@@ -6655,6 +6662,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       planBekannt: false,
       staffelNr: {},
       laufend: [],
+      neben: [],
       fertig: [],
       uebersprungen: [],
       spur: [],
@@ -6766,6 +6774,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     el.remove()
     const lauf = primeLaufLesen()
     if (!lauf) return
+    globalThis.akPrimeTitelVor(lauf, f.kennung)
     lauf.laufend = lauf.laufend.filter((k) => k !== f.kennung)
     primeSpur(lauf, 'seite', { kennung: f.kennung, ok: Boolean(daten.ok), grund: daten.grund ?? null, tagebuch: daten.tagebuch ?? null, abschnitte: daten.abschnitte ?? undefined })
     /* Gezählt und überbrückt wird nur, was der Frame abgeschickt hat; ohne Senden steht ein vom Worker geführter Titel mit Grund in der Handliste (04.12.2026). */
@@ -6820,27 +6829,11 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     const haengend = [...primeFrames].filter(([, f]) => jetzt - f.start > PRIME_FRAME_HOECHSTENS_MS)
     for (const [el, f] of haengend) primeFrameErgebnis(el, { ok: false, grund: globalThis.akPrimeFrameStumm(f.leben, globalThis.akPrimeFrameFensterAdresse(el)) })
     if (haengend.length) return
-    /* Nach einem Neuladen der sichtbaren Seite sind ihre Frames weg — deren Staffeln kommen zurück in den Plan. */
-    const offen = new Set([...primeFrames.values()].map((f) => f.kennung))
-    const verwaist = lauf.laufend.filter((k) => !offen.has(k))
-    if (verwaist.length) {
-      lauf.plan.unshift(...verwaist)
-      lauf.laufend = lauf.laufend.filter((k) => offen.has(k))
-    }
+    const platz = { hoechstens: PRIME_FRAMES, offen: primeOffeneSeiten, oeffnen: (k) => primeFrameOeffnen(lauf, k) }
+    globalThis.akPrimePlaetzeFuellen(lauf, platz, () => primeNaechsterTitel(lauf), (t) => primeTitelBeginnen(lauf, t))
     if (!lauf.titel) {
-      const naechster = primeNaechsterTitel(lauf)
-      if (naechster) primeTitelBeginnen(lauf, naechster)
-      else if (!primeSucheBeginnen(lauf)) return primeLaufBeenden(lauf, 'nichts mehr offen')
-    }
-    /* Bis die Staffelliste da ist, genau ein Frame; Treffer einer Suche einzeln (ein Auftrag im Tab-Speicher). */
-    const grenze = lauf.planBekannt && !lauf.suche ? PRIME_FRAMES : 1
-    while (primeFrames.size < grenze && lauf.plan.length) primeFrameOeffnen(lauf, lauf.plan.shift())
-    if (!primeFrames.size && !lauf.plan.length) {
-      if (!lauf.fertig.includes(lauf.titel)) lauf.fertig.push(lauf.titel)
-      lauf.titel = null
-      lauf.suche = null
-      primeLaufSchreiben(lauf)
-      return primeKoordinieren()
+      if (!primeSucheBeginnen(lauf)) return primeLaufBeenden(lauf, 'nichts mehr offen')
+      globalThis.akPrimeTitelFuellen(lauf, platz)
     }
     primeLaufSchreiben(lauf)
   }
@@ -6875,7 +6868,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
     if (jetzt - frameZustand.start > PRIME_SEITE_HOECHSTENS_MS || globalThis.akPrimeLeerSteht?.(text, jetzt - frameZustand.textSeit)) return frameFertig(...globalThis.akPrimeFrist(text, gesehen))
     const hier = String(asin() ?? '')
     if (!hier) return
-    const ruhig = jetzt - frameZustand.textSeit >= PRIME_RUHE_MS
+    const ruhig = jetzt - frameZustand.textSeit >= globalThis.akPrimeRuheMs(text, PRIME_RUHE_MS)
     const sichtbar = knopf.isConnected && knopf.style.display !== 'none'
     const bietetMelden = sichtbar && !knopf.disabled && globalThis.akPrimeBietetMelden(text)
     /*

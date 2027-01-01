@@ -17,11 +17,12 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     const { deutsch, geladen, fehlerseite, stoerung, nichtAbrufbar, gesperrteFolgen, regionWeg, wartet, zahlenStehen, freigabeReif, ladeFristReif } = lesestandBilden()
     if (knopfGrundzustand({ deutsch, geladen, wartet, zahlenStehen, freigabeReif, ladeFristReif })) return
 
+    if (!geladen && seiteErledigtZeigen({ deutsch, geladen, vollstaendig: false })) return
     if (!geladen) return zeichnenUngeladen({ stoerung, fehlerseite, regionWeg, nichtAbrufbar, wartet, ladeFristReif })
     knopf.dataset.tot = 'false'
     const { wegInRegion, vollstaendig, istFilm, umfang, kanalHinweis, zugang } = umfangBilden({ geladen, regionWeg, wartet })
 
-    if (gemeldetAnzeigen({ deutsch })) return
+    if (gemeldetAnzeigen({ deutsch }) || seiteErledigtZeigen({ deutsch, geladen, vollstaendig })) return
 
     /*
       Die Sperre steht auch beim Zeichnen, nicht nur im Melde-Pfad (Domestic Girlfriend, 28.08.2026): Ein Knopf, der etwas anbietet
@@ -501,12 +502,13 @@ with (globalThis.AK_ZEICHNEN_WELT) {
       !regionWeg &&
       Date.now() - letzterFortschritt > 8000
     ) {
-      knopf.dataset.tot = 'true'
+      /* Die gelesenen Folgen gehören zu einer anderen Staffel: weder sie noch ein „weg“ melden, sondern neu lesen. */
+      knopf.dataset.tot = 'false'
+      knopf.dataset.neuLaden = 'true'
       knopf.disabled = false
-      knopf.dataset.deutsch = String(deutsch)
-      knopf.textContent = '✕ keine Folgen für diese Staffel — melden'
-      knopf.title =
-        'Diese Seite führt keine Folgenliste. Was hier an Zahlen steht, stammt aus einer anderen Staffel.'
+      knopf.dataset.deutsch = 'false'
+      knopf.textContent = '↻ Seite neu laden — die Folgen gehören zu einer anderen Staffel'
+      knopf.title = 'Diese Seite führt keine Folgenliste. Was hier an Zahlen steht, stammt aus einer anderen Staffel.'
       return true
     }
     if (!nichtAbrufbar && !istFilm && !vollstaendig && gesehen.gesamt) {
@@ -578,6 +580,22 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     }
     return false
   }
+  /** Wahr, wenn eine Seite außerhalb der Prüfliste nichts Neues bringt (`prime-bekannt.js`): Knopf weg, die Marke sagt warum. */
+  const seiteErledigtZeigen = (lesung) => {
+    const urteil = globalThis.akPrimeSeiteEinordnen({
+      eintrag,
+      kennungen: [asinAusAdresse(), asinAusSeite(), gesehen.seite?.gti],
+      seiteGelesen: Boolean(gesehen.seite),
+      gemeldet: !seiteOffen(),
+      lesung,
+    })
+    if (urteil.melden) return false
+    globalThis.akPrimeKnopfAus(knopf, urteil.art === 'gemeldet' ? 'seite-gemeldet' : 'seite-bekannt')
+    knopf.disabled = true
+    durchFuerPfad = weiterTextPfad = location.pathname
+    weiterText = globalThis.akPrimeSeitenMarke(urteil)
+    return true
+  }
   /** Vollständigkeit, Umfangstext, Kanalhinweis und Zugangsart des Knopfes aus dem, was gelesen wurde. */
   const umfangBilden = ({ geladen, regionWeg, wartet }) => {
     /* Folgen, die in dieser Region nicht mehr laufen, fehlen nicht, sie sind weg (Mahouka S2, 25.08.2026): Die Staffel gilt als vollständig gelesen. */
@@ -612,7 +630,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
   }
   /** Setzt den Grundzustand des Knopfes; wahr, wenn nichts mehr zu zeichnen ist (Stand unverändert, Knopf versteckt, Seite wechselt). */
   const knopfGrundzustand = ({ deutsch, geladen, wartet, zahlenStehen, freigabeReif, ladeFristReif }) => {
-    const stand = globalThis.akPrimeZeichenStand(deutsch, geladen, gesehen.gesamt, wartet, zahlenStehen, freigabeReif, ladeFristReif, standGeladen)
+    const stand = globalThis.akPrimeZeichenStand(deutsch, geladen, gesehen.gesamt, wartet, zahlenStehen, freigabeReif, ladeFristReif, standGeladen, Boolean(gesehen.seite))
     if (stand === letzterStand) return true
     letzterStand = stand
     try {

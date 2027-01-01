@@ -46,6 +46,16 @@ assert.deepEqual([termin.platformUrl, fremd.platformUrl], [undefined, `${SEITE}B
 assert.deepEqual(weg, [`2225 primevideo ${SEITE}B0F6Y9H5Q4`, '21518 primevideo https://www.amazon.de/dp/B0FW93J46S'], 'genau die entfallenen Wege werden gemeldet')
 assert.deepEqual(entferneGesperrteWege([titel(1, `${SEITE}B0CWLSM344`)], [], [{ anilistId: 1, url: `${SEITE}B0CWLSM344`, grund: 'x', entferntAm: 'x' }]), [], 'ohne wegEntfaellt bleibt der Verweis')
 
+/* Derselbe Weg unter „Weitere Anbieter“: Café Terrace Staffel 2 (166477), Amazon-Seite ohne Folgen. */
+const cr = { name: 'Crunchyroll', url: 'https://www.crunchyroll.com/de/series/GQWH0MPQ7/the-caf-terrace-and-its-goddesses' }
+const leer = { name: 'Amazon Prime (Crunchyroll)', url: `${SEITE}B0D72JZL6K` }
+const cafe = (id: number, ...watchLinks: object[]): Title => ({ id, streams: [], watchLinks }) as unknown as Title
+const cafe2 = cafe(166477, leer, cr)
+const cafe1 = cafe(154412, leer)
+assert.deepEqual(entferneGesperrteWege([cafe2, cafe1], [], sperrliste), [`166477 Amazon Prime (Crunchyroll) ${SEITE}B0D72JZL6K`], 'der entfallene weitere Weg wird gemeldet')
+assert.deepEqual(cafe2.watchLinks, [cr], '166477: der Weg zur leeren Amazon-Seite bleibt nicht, die übrigen schon')
+assert.deepEqual(cafe1.watchLinks, [leer], 'ein anderer Titel behält seinen weiteren Weg')
+
 const schreiben = readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8')
 assert.ok(schreiben.includes('entferneGesperrteWegeImBau(allTitles, [...releases, ...events])'), '13-schreiben ruft den Schritt')
-console.log('check-prime-seite-je-staffel: 1 Adresse berichtigt, 2 Wege entfernt ✓')
+console.log('check-prime-seite-je-staffel: 1 Adresse berichtigt, 3 Wege entfernt ✓')

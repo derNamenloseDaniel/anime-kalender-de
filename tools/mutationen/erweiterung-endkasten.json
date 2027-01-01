@@ -388,5 +388,8 @@
     "tests": [
       "node --require ./extension/test-kontext.cjs extension/prime-ohne-knopf.test.cjs"
     ]
-  }
+  },
+  {"name":"Melde-Sperre nennt ihren Zweig nicht","aenderungen":[{"datei":"extension/melde-sperre.js","suche":"if (knopf.dataset) knopf.dataset.weg = 'melde-sperre'","ersetze":""}],"tests":["node extension/prime-ohne-knopf.test.cjs"]},
+  {"name":"Melde-Sperre überschreibt einen anderen Zweig","aenderungen":[{"datei":"extension/melde-sperre.js","suche":"if (!gesperrt || knopf.style.display === 'none') return","ersetze":"if (!gesperrt) return"}],"tests":["node extension/prime-ohne-knopf.test.cjs"]},
+  {"name":"Zweig der Melde-Sperre zählt nicht als gemeldet","aenderungen":[{"datei":"extension/prime-region.js","suche":"'seite-gemeldet', 'melde-sperre']","ersetze":"'seite-gemeldet']"}],"tests":["node extension/prime-ohne-knopf.test.cjs"]}
 ]

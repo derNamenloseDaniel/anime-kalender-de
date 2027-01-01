@@ -201,6 +201,7 @@ const grenzfaelle = [
   { id: 6, format: 'MOVIE', titleRomaji: 'Doppelname', jpYear: 2005, runtimeMin: 90 },
   { id: 7, format: 'MOVIE', titleRomaji: 'Ohne Dauer', jpYear: 2000 },
   { id: 8, format: 'MOVIE', titleRomaji: 'Ohne Jahr', runtimeMin: 90 },
+  { id: 9, format: 'OVA', titleRomaji: 'Episodenfilm', jpYear: 2000, runtimeMin: 11, episodes: 9 },
 ] as Title[]
 const enge = animeFilmIndex(grenzfaelle, {})
 const paar = (titleOrig: string, o: Partial<FilmRoh> = {}) => istAnimeZwilling(film({ titleOrig, jahr: 2000, laufzeit: 90, ...o }), enge)
@@ -213,6 +214,8 @@ pruefe('Film ohne Jahr: kein Zwilling', !paar('Up', { jahr: undefined }))
 pruefe('Anime ohne Jahr: kein Zwilling', !paar('Ohne Jahr'))
 pruefe('Laufzeit genau 10 Minuten daneben: Zwilling', paar('Up', { laufzeit: 100 }) && paar('Up', { laufzeit: 80 }))
 pruefe('Laufzeit 11 Minuten daneben: kein Zwilling', !paar('Up', { laufzeit: 101 }) && !paar('Up', { laufzeit: 79 }))
+pruefe('Episodenfilm (Animatrix: 9 × 11 Minuten): die Summe der Folgen zählt, auf 10 Minuten genau', paar('Episodenfilm', { laufzeit: 102 }) && paar('Episodenfilm', { laufzeit: 109 }) && !paar('Episodenfilm', { laufzeit: 110 }))
+pruefe('… eine einzelne Folge daraus bleibt ein Zwilling, etwas dazwischen nicht', paar('Episodenfilm', { laufzeit: 12 }) && !paar('Episodenfilm', { laufzeit: 50 }))
 pruefe('Anime-Film ohne Laufzeit: das Format genügt', paar('Ohne Dauer'))
 pruefe('Film ohne Laufzeit, Anime ist ein Film: Zwilling', paar('Up', { laufzeit: undefined }))
 
@@ -224,7 +227,7 @@ const offers = [
 ]
 const angebote = angeboteVon(offers)
 pruefe('Je Anbieter und Art eine Zeile, deutsch wenn eine Auflösung es meldet', angebote.length === 2 && angebote.find((a) => a.anbieter === 'Netflix')?.de === true)
-pruefe('Adresse nur bei Anbietern, die die Seite zeigt', angebote.find((a) => a.anbieter === 'Kleinstladen')?.url === undefined && angebote.find((a) => a.anbieter === 'Netflix')?.url === 'https://beleg.invalid/a')
+pruefe('Beide Anbieter tragen ihre Adresse, die erste je Zeile (Auswahl: `check-film-wege.ts`)', angebote.find((a) => a.anbieter === 'Kleinstladen')?.url === 'https://beleg.invalid/c' && angebote.find((a) => a.anbieter === 'Netflix')?.url === 'https://beleg.invalid/a')
 const karte = jeTmdbKennung([
   { objectType: 'SHOW', content: { externalIds: { tmdbId: '900007' } }, offers },
   { objectType: 'MOVIE', content: { externalIds: { tmdbId: '900008' } }, offers },

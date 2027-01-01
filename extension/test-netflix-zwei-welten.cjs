@@ -73,10 +73,14 @@ function player(ort, uhr, ton) {
   return { appContext: { state: { playerApp: { getAPI: () => ({ videoPlayer }) } } } }
 }
 
-/** Die Antworten des Workers: Meldungen landen in `posts`, der Stand nennt die Aufträge `ziele`. */
-const workerFetch = (posts, ziele) => async (url, opt) => {
+/** Die Antworten des Workers: Meldungen landen in `posts`, Abzüge in `abzuege` (`alt`: kennt sie nicht), der Stand nennt die Aufträge `ziele`. */
+const workerFetch = ({ posts, ziele, abzuege, worker }) => async (url, opt) => {
   if (opt?.method !== 'POST') return { ok: true, status: 200, json: async () => ({ anbieter: [{ plattform: 'netflix', ziele }] }), text: async () => '' }
   const rumpf = JSON.parse(opt.body)
+  if (rumpf.abzug) {
+    abzuege.push(rumpf)
+    return { ok: worker.art === 'neu', status: worker.art === 'neu' ? 200 : 400, json: async () => (worker.art === 'neu' ? { ok: true, abzug: rumpf.abzug.reihe } : { error: 'unbekannt' }) }
+  }
   const teile = rumpf.stapel ?? [rumpf]
   if (String(url).endsWith('/pruefung')) posts.push(...teile)
   return { ok: true, status: 200, json: async () => ({ ergebnisse: teile.map(() => ({ ok: true })) }) }
@@ -86,10 +90,11 @@ const workerFetch = (posts, ziele) => async (url, opt) => {
  * Die Staffelauswahl: Ein Klick auf einen Eintrag ändert sofort die Beschriftung und `verzug` ms später die Folgentitel auf der
  * Seite (`sichtbar`: Menütext → Titel; ohne Angabe bleibt die Seite leer). `starr`: Die Beschriftung bleibt stehen. `gewaehlt`
  * sammelt die Klicks. `feld`: Was das Auswahlfeld nach der Wahl eines Eintrags zeigt (ohne Angabe sein Text ohne Folgenzahl).
+ * `rahmen`: Text, der unabhängig von der Auswahl auf der Seite steht (der Serientitel).
  */
-function auswahlBauen(dokument, uhr, { kopf, eintraege, sichtbar = {}, verzug = 0, starr = false, gewaehlt = [], feld }) {
+function auswahlBauen(dokument, uhr, { kopf, eintraege, sichtbar = {}, verzug = 0, starr = false, gewaehlt = [], feld, rahmen = [] }) {
   const ohneZahl = (text) => text.replace(/\s*\(\d+ Folgen\)$/, '')
-  const titel = (text) => (sichtbar[eintraege.find((e) => ohneZahl(e) === ohneZahl(text))] ?? []).join('\n')
+  const titel = (text) => [...rahmen, ...(sichtbar[eintraege.find((e) => ohneZahl(e) === ohneZahl(text))] ?? [])].join('\n')
   const knopf = { textContent: kopf, getAttribute: () => 'false', click() {} }
   dokument.body.innerText = titel(kopf)
   const klick = (text) => {
@@ -175,7 +180,7 @@ async function zweiWelten({ reihe, titel, ton, menue = null, umleitung = {} }) {
   const [seitenHoerer, dokumentHoerer, leserHoerer] = [hoererListe(), hoererListe(), hoererListe()]
   seiteBauen(umgebung.document, dokumentHoerer)
   if (menue) auswahlBauen(umgebung.document, uhr, menue)
-  const griff = { posts: [], ziele: [], gesendet: [], leserStumm: false, merker, ort, dokument: umgebung.document }
+  const griff = { posts: [], ziele: [], abzuege: [], worker: { art: 'neu' }, gesendet: [], leserStumm: false, merker, ort, dokument: umgebung.document }
   let leser = null
   const senden = (data) => {
     const vomLeser = data?.marke === 'ak-spuren'
@@ -194,7 +199,7 @@ async function zweiWelten({ reihe, titel, ton, menue = null, umleitung = {} }) {
     ...uhr.griffe,
     addEventListener: seitenHoerer.an,
     postMessage: senden,
-    fetch: workerFetch(griff.posts, griff.ziele),
+    fetch: workerFetch(griff),
     PopStateEvent: Seitenereignis,
   })
   umgebung.dispatchEvent = (e) => {

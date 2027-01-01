@@ -1662,6 +1662,14 @@ button.ak-zu:hover { color: #e6edf3; }
   color: #8b949e;
   overflow-wrap: anywhere;
 }
+/* Eine Seite, die wir nicht kennen, soll auffallen (Daniel, 30.12.2026). */
+.ak-meldet[data-art='neu'] {
+  padding: 4px 6px;
+  border: 1px solid #d29922;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #f0c04a;
+}
 
 /*
   Der „nicht da"-Knopf in der Prüfliste. Gleiche Bauart wie die übrigen

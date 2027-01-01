@@ -11,157 +11,79 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-21#814@anime-kalende
- r-de
-DTSTAMP:20261228T183652Z
-DTSTART:20261221T173000Z
-DTEND:20261221T180000Z
-SUMMARY:ONE PIECE – Folge 814/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
- s: https://anime-kalender.de/t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-21#815@anime-kalende
- r-de
-DTSTAMP:20261228T183652Z
-DTSTART:20261221T175500Z
-DTEND:20261221T182500Z
-SUMMARY:ONE PIECE – Folge 815/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
- s: https://anime-kalender.de/t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-22#816@anime-kalende
- r-de
-DTSTAMP:20261228T183652Z
-DTSTART:20261222T173000Z
-DTEND:20261222T180000Z
-SUMMARY:ONE PIECE – Folge 816/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
- s: https://anime-kalender.de/t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-22#817@anime-kalende
- r-de
-DTSTAMP:20261228T183652Z
-DTSTART:20261222T180000Z
-DTEND:20261222T183000Z
-SUMMARY:ONE PIECE – Folge 817/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
- s: https://anime-kalender.de/t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:das-schloss-im-himmel-prosieben-fun-2026-12@2026-12-22@anime-kalender-d
- e
-DTSTAMP:20261228T183652Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Das Schloss im Himmel (neu bei Prime Video)
-DESCRIPTION:Plattform: Prime Video\nRelease-Art: Film\nDer Film ist ab dies
- em Tag im Angebot.\nUhrzeit noch nicht bestätigt.\nDetails: https://anime
- -kalender.de/t/469/
-CATEGORIES:Prime Video
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-23#818@anime-kalende
- r-de
-DTSTAMP:20261228T183652Z
-DTSTART:20261223T173000Z
-DTEND:20261223T180000Z
-SUMMARY:ONE PIECE – Folge 818/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
- s: https://anime-kalender.de/t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
-UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-23#819@anime-kalende
- r-de
-DTSTAMP:20261228T183652Z
-DTSTART:20261223T175500Z
-DTEND:20261223T182500Z
-SUMMARY:ONE PIECE – Folge 819/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
- s: https://anime-kalender.de/t/12/
-CATEGORIES:ProSieben MAXX
-END:VEVENT
-BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-28#820@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART:20261228T173000Z
 DTEND:20261228T180000Z
 SUMMARY:ONE PIECE – Folge 820/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nDetail
  s: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-28#821@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART:20261228T175500Z
 DTEND:20261228T182500Z
 SUMMARY:ONE PIECE – Folge 821/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nDetail
  s: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-29#822@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART:20261229T173000Z
 DTEND:20261229T180000Z
 SUMMARY:ONE PIECE – Folge 822/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nDetail
  s: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-29#823@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART:20261229T175500Z
 DTEND:20261229T182500Z
 SUMMARY:ONE PIECE – Folge 823/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nDetail
  s: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-30#824@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART:20261230T173000Z
 DTEND:20261230T180000Z
 SUMMARY:ONE PIECE – Folge 824/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nDetail
  s: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2026-12-30#825@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART:20261230T175500Z
 DTEND:20261230T182500Z
 SUMMARY:ONE PIECE – Folge 825/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nDetail
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nDetail
  s: https://anime-kalender.de/t/12/
 CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-04#826@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:ONE PIECE – Folge 826–827/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -170,11 +92,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-05#828@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:ONE PIECE – Folge 828–829/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -183,11 +105,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-06#830@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:ONE PIECE – Folge 830–831/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -196,11 +118,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-07#832@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:ONE PIECE – Folge 832–833/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -209,11 +131,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-08#834@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:ONE PIECE – Folge 834–835/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -222,11 +144,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-11#836@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:ONE PIECE – Folge 836–837/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -235,11 +157,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-12#838@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:ONE PIECE – Folge 838–839/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -248,11 +170,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-13#840@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:ONE PIECE – Folge 840–841/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -261,11 +183,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-14#842@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:ONE PIECE – Folge 842–843/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -274,11 +196,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-15#844@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:ONE PIECE – Folge 844–845/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -287,11 +209,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-18#846@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:ONE PIECE – Folge 846–847/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -300,11 +222,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-19#848@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:ONE PIECE – Folge 848–849/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -313,11 +235,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-20#850@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:ONE PIECE – Folge 850–851/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -326,11 +248,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-21#852@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:ONE PIECE – Folge 852–853/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -339,11 +261,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-22#854@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:ONE PIECE – Folge 854–855/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -352,11 +274,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-25#856@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:ONE PIECE – Folge 856–857/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -365,11 +287,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-26#858@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:ONE PIECE – Folge 858–859/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -378,11 +300,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-27#860@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:ONE PIECE – Folge 860–861/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -391,11 +313,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-28#862@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:ONE PIECE – Folge 862–863/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -404,11 +326,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-01-29#864@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:ONE PIECE – Folge 864–865/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -417,11 +339,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-01#866@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:ONE PIECE – Folge 866–867/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -430,11 +352,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-02#868@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:ONE PIECE – Folge 868–869/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -443,11 +365,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-03#870@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:ONE PIECE – Folge 870–871/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -456,11 +378,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-04#872@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:ONE PIECE – Folge 872–873/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -468,7 +390,7 @@ CATEGORIES:ProSieben MAXX
 END:VEVENT
 BEGIN:VEVENT
 UID:auto-171630-netflix@2027-02-04@anime-kalender-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:The One Piece (laut Anime2You)
@@ -480,11 +402,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-05#874@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:ONE PIECE – Folge 874–875/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/
@@ -493,11 +415,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:one-piece-whole-cake-island-prosieben-maxx@2027-02-08#876@anime-kalende
  r-de
-DTSTAMP:20261228T183652Z
+DTSTAMP:20270101T131158Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
 SUMMARY:ONE PIECE – Folge 876–877/877
-DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Ausstrahlung\nUhrzei
+DESCRIPTION:Plattform: ProSieben MAXX\nRelease-Art: TV-Wiederholung\nUhrzei
  t noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter
   Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: ht
  tps://anime-kalender.de/t/12/

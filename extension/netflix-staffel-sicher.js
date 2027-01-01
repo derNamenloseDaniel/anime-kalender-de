@@ -176,25 +176,56 @@ const eng = (text) => text.replace(/\s+/g, ' ').trim()
 const merkmale = (f) => [f.titel, f.felder?.['contextualSynopsis.text']].filter((t) => typeof t === 'string').map(eng).filter((t) => t.length > 3)
 
 /**
- * Die Kennung der einen Gruppe, deren Folgen auf der Seite stehen; `null`, wenn keine oder mehrere zu sehen sind („Alle Folgen
- * anzeigen") oder nichts sie unterscheidet. Heißen die Folgen in jeder Staffel gleich, entscheidet die Beschreibung
- * (Rainbow High: „Teil 1" bis „Teil 5" in beiden Staffeln, 26.12.2026).
+ * Steckt ein Merkmal schon im Serientitel oder in einem Merkmal einer anderen Gruppe, das auf der Seite steht? Dann sagt sein Vorkommen
+ * nichts: „Ladybug“ steht durch „Geschichten von Ladybug und Cat Noir“ immer da. `aufSeite`: die Merkmale dort, `gehoert`: ihre
+ * Gruppe. Verglichen wird nur mit Trägern des seltensten Wortes (One Piece: bis 2.280 Merkmale).
  */
-globalThis.akNetflixSichtbareGruppe = (gruppen, text) => {
+function steckPruefung(aufSeite, gehoert, serientitel) {
+  const woerter = (text) => [...new Set(text.match(/[\p{L}\p{N}]+/gu))]
+  const jeWort = new Map()
+  const traeger = [{ text: eng(serientitel ?? ''), gruppe: undefined }, ...aufSeite.map((text) => ({ text, gruppe: gehoert.get(text) }))]
+  for (const t of traeger) for (const wort of woerter(t.text)) jeWort.has(wort) ? jeWort.get(wort).push(t) : jeWort.set(wort, [t])
+  return (m) => {
+    const [seltenste = []] = woerter(m).map((wort) => jeWort.get(wort)).sort((a, b) => a.length - b.length)
+    return seltenste.some((t) => t.gruppe !== gehoert.get(m) && stehtDa(t.text, m))
+  }
+}
+
+/** Je Gruppe: `moeglich` Folgen mit einem Merkmal, das nur sie trägt, und wie viele davon auf der Seite stehen (`da`). */
+function gruppenAufDerSeite(gruppen, text, serientitel) {
   const seite = eng(text)
   /* Je Merkmal die Gruppe, zu der es gehört; `null`, sobald eine zweite es auch trägt. */
   const gehoert = new Map()
   for (const [kennung, gruppe] of gruppen) for (const m of gruppe.flatMap(merkmale)) gehoert.set(m, gehoert.has(m) && gehoert.get(m) !== kennung ? null : kennung)
-  const sichtbar = [...gruppen]
-    .map(([kennung, gruppe]) => {
-      /* Je Folge zählt ein Treffer: Klappt Netflix die Beschreibungen ein, genügen weiter die Titel. Gleiche Folgen zählen einmal. */
-      const eigene = new Map(gruppe.map((f) => merkmale(f).filter((m) => gehoert.get(m) === kennung)).filter((e) => e.length).map((e) => [e.join('\n'), e]))
-      return { kennung, moeglich: eigene.size, da: [...eigene.values()].filter((e) => e.some((m) => stehtDa(seite, m))).length }
-    })
-    .filter((g) => g.da > 0)
+  const aufSeite = [...gehoert.keys()].filter((m) => stehtDa(seite, m))
+  const steckt = steckPruefung(aufSeite, gehoert, serientitel)
+  const treffer = new Set(aufSeite.filter((m) => !steckt(m)))
+  return [...gruppen].map(([kennung, gruppe]) => {
+    /* Je Folge zählt ein Treffer: Klappt Netflix die Beschreibungen ein, genügen weiter die Titel. Gleiche Folgen zählen einmal. */
+    const eigene = new Map(gruppe.map((f) => merkmale(f).filter((m) => gehoert.get(m) === kennung)).filter((e) => e.length).map((e) => [e.join('\n'), e]))
+    return { kennung, moeglich: eigene.size, da: [...eigene.values()].filter((e) => e.some((m) => treffer.has(m))).length }
+  })
+}
+
+/** Die Kennung der einen Gruppe, von der genug zu sehen ist; `null`, wenn von keiner oder von mehreren etwas dasteht. */
+function einzigeSichtbare(aufDerSeite) {
+  const sichtbar = aufDerSeite.filter((g) => g.da > 0)
   if (sichtbar.length !== 1) return null
   const [g] = sichtbar
   return g.da >= Math.min(STAFFEL_TITEL, g.moeglich) ? g.kennung : null
+}
+
+/**
+ * Die Kennung der einen Gruppe, deren Folgen auf der Seite stehen; `null`, wenn keine oder mehrere zu sehen sind („Alle Folgen
+ * anzeigen") oder nichts sie unterscheidet. Heißen die Folgen in jeder Staffel gleich, entscheidet die Beschreibung
+ * (Rainbow High: „Teil 1" bis „Teil 5" in beiden Staffeln, 26.12.2026). `serientitel` steht immer auf der Seite.
+ */
+globalThis.akNetflixSichtbareGruppe = (gruppen, text, serientitel) => einzigeSichtbare(gruppenAufDerSeite(gruppen, text, serientitel))
+
+/** Die eine Gruppe, die gerade auf der Seite steht. */
+const zuSehen = (w) => {
+  const { gruppen, eintrag } = w.kontext()
+  return globalThis.akNetflixSichtbareGruppe(gruppen, w.text(), eintrag?.titel)
 }
 
 /** Nennt das Auswahlfeld (`anzeige`) diesen Menüeintrag? Mit Nummer zählt die Nummer, sonst der Wortlaut ohne Folgenzahl. */
@@ -220,7 +251,7 @@ function eintragPasst(e, kennung, w) {
 async function eintragBeobachten(e, davor, w) {
   let zuletzt = null
   for (let i = 0; i < STAFFEL_BLICKE && !w.durchlauf.abbruch; i++) {
-    const kennung = zeigtEintrag(w.anzeige(), e.text) ? globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text()) : null
+    const kennung = zeigtEintrag(w.anzeige(), e.text) ? zuSehen(w) : null
     const gilt = kennung !== null && kennung !== davor && eintragPasst(e, kennung, w)
     if (gilt && kennung === zuletzt) {
       w.durchlauf.staffelGesehen.set(kennung, e.nr)
@@ -234,13 +265,13 @@ async function eintragBeobachten(e, davor, w) {
 
 /** Wählt `e` im Menü und beobachtet. War seine Gruppe schon vorher allein zu sehen, geht es einmal über einen anderen Eintrag. */
 async function eintragWaehlen(e, w) {
-  const davor = globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text())
+  const davor = zuSehen(w)
   if (!(await w.waehlen(e.text))) return
   if ((await eintragBeobachten(e, davor, w)) || davor === null || w.durchlauf.abbruch) return
   const umweg = w.kontext().menue.find((x) => x !== e)
   if (!umweg || !(await w.waehlen(umweg.text))) return
-  for (let i = 0; i < STAFFEL_BLICKE && globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text()) === davor; i++) await w.warte(STAFFEL_PAUSE_MS)
-  const jetzt = globalThis.akNetflixSichtbareGruppe(w.kontext().gruppen, w.text())
+  for (let i = 0; i < STAFFEL_BLICKE && zuSehen(w) === davor; i++) await w.warte(STAFFEL_PAUSE_MS)
+  const jetzt = zuSehen(w)
   if (jetzt !== davor && (await w.waehlen(e.text))) await eintragBeobachten(e, jetzt, w)
 }
 
@@ -262,8 +293,9 @@ async function staffelLernen(folge, w) {
 }
 
 /**
- * **Vor dem ersten Öffnen: Ist die Staffel der Folgen sicher?** Sonst wird sie über das Menü bestimmt; gelingt das nicht, startet
- * der Lauf nicht (`false`), und `akNetflixStaffelUnklar` nennt den Grund. `w`: `{ durchlauf, reihe, kontext() (für
+ * **Vor dem ersten Öffnen: Ist die Staffel der Folgen sicher?** Sonst wird sie über das Menü bestimmt. Gelingt das nicht, startet der
+ * Lauf trotzdem (29.12.2026) und meldet statt einzelner Folgen den Abzug (`akNetflixAbzugStatt`); kommt der nicht an, nennt
+ * `akNetflixStaffelUnklar` den Grund. `false`: abgebrochen, oder Netflix nennt keine Staffelkennung (kein Abzug möglich). `w`: `{ durchlauf, reihe, kontext() (für
  * `akNetflixMeldeZiel`), anzeige(), text(), waehlen(text | Prüffunktion), warte(ms), zeigen(), spur(was, dazu) }`.
  */
 globalThis.akNetflixStaffelKlaeren = async (folgen, w) => {
@@ -288,6 +320,7 @@ globalThis.akNetflixStaffelKlaeren = async (folgen, w) => {
     for (const f of jeGruppe.values()) D.staffelUnklar.gruppen[unklar(f) ? 'add' : 'delete'](kennungDerGruppe(f))
     if (!rest) return true
     w.spur('Staffel nicht erkannt', { reihe: w.reihe, seasonId: kennungDerGruppe(rest), menue: w.kontext().menue.map((e) => e.text) })
+    if ([...jeGruppe].every(([kennung, f]) => kennung || !unklar(f))) return true
   }
   /* Kein Lauf: Die Zähler des vorigen dürfen nicht noch einmal zählen. */
   Object.assign(D, { fertig: 0, gesamt: 0, randprobe: null })

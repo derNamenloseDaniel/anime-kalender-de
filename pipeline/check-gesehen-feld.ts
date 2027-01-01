@@ -88,9 +88,18 @@ const oeffne = (id: number, format: string, antwort: Antwort, favoriten = [90020
 const fertig24: Antwort = { art: 'fertig', raus: 24, gesamt: 24 }
 await oeffne(900201, 'TV', fertig24)
 assert.equal(String(eingabe()?.value), '7', 'Titel 1 zeigt seinen Stand')
+/* „alle gesehen“ (Daniel, 31.12.2026): setzt auf die neueste Folge und ist danach gesperrt. */
+const alleKnopf = () => alle(dom.wurzel).find((k) => k.localName === 'button' && k.textContent === 'alle gesehen')
+assert.ok(alleKnopf() && !alleKnopf()!.hasAttribute('disabled'), 'bei 7 von 24 ist „alle gesehen“ klickbar')
+await act(async () => klicke(dom.wurzel, alleKnopf()!))
+assert.equal(JSON.parse(speicher.get('gesehenBis')!)['900201'], 24, '„alle gesehen“ speichert die neueste Folge')
+assert.equal(String(eingabe()?.value), '24', 'und das Feld zeigt sie')
+assert.ok(alleKnopf()!.hasAttribute('disabled'), 'bei 24 von 24 ist der Knopf gesperrt')
 await oeffne(900202, 'TV', fertig24)
+assert.ok(alleKnopf() && !alleKnopf()!.hasAttribute('disabled'), 'ohne Eintrag ist er klickbar')
 assert.equal(String(eingabe()?.value ?? ''), '', 'Titel 2 ohne Eintrag bleibt leer')
 await oeffne(900203, 'MOVIE', film(true))
+assert.equal(alleKnopf(), undefined, 'neben dem Häkchen steht kein zweiter Knopf')
 const haken = eingabe()!
 haken.checked = true
 await act(async () => klicke(dom.wurzel, haken))

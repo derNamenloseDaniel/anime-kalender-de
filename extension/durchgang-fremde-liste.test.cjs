@@ -154,6 +154,9 @@ async function sammle({ menue = 5, gruppen = 5, nachladen = 0, ruhe = 5000, alte
     leserLaedtNach: nachladen,
     selbstSammelStand: { reihe: '1', seit: Date.now() - alter, menue: Array.from({ length: menue }, (_, i) => ({ text: `Staffel ${i + 1}`, folgen: 10 })), alleGewaehlt },
     selbstGesammelt: new Set(),
+    abzug: [],
+    abzugSeite: (reihe) => reihe,
+    akNetflixAbzugGesammelt: (reihe) => kontext.abzug.push(reihe),
     gescrollt: 0,
     window: { scrollTo: () => kontext.gescrollt++ },
     document: { documentElement: { scrollHeight: 5000 } },
@@ -167,11 +170,11 @@ async function sammle({ menue = 5, gruppen = 5, nachladen = 0, ruhe = 5000, alte
   }
   vm.createContext(kontext)
   vm.runInContext(`${sammelCode}\nergebnis = selbstSammeln('1')`, kontext)
-  return { fertig: await kontext.ergebnis, gescrollt: kontext.gescrollt }
+  return { fertig: await kontext.ergebnis, gescrollt: kontext.gescrollt, abzug: kontext.abzug.join() }
 }
 const sammelFaelle = [
-  ['alle fünf Staffeln da, Leser ruhig → fertig', sammle({}), (e) => e.fertig === true],
-  ['drei von fünf Staffeln → weiter scrollen', sammle({ gruppen: 3 }), (e) => e.fertig === false && e.gescrollt === 1],
+  ['alle fünf Staffeln da, Leser ruhig → fertig', sammle({}), (e) => e.fertig === true && e.abzug === '1'],
+  ['drei von fünf Staffeln → weiter scrollen', sammle({ gruppen: 3 }), (e) => e.fertig === false && e.gescrollt === 1 && e.abzug === ''],
   ['Leser lädt noch nach → warten', sammle({ nachladen: 1 }), (e) => e.fertig === false],
   ['Liste eben geändert → warten', sammle({ ruhe: 500 }), (e) => e.fertig === false],
   ['nach 40 s mit dem, was da ist', sammle({ gruppen: 3, alter: 41000 }), (e) => e.fertig === true],

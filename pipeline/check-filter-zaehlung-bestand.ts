@@ -13,6 +13,7 @@ import { EMPTY_FILTERS, filterTitles, type FilterState } from '../web/src/lib/fi
 import { groupByFranchise } from '../web/src/lib/db-gruppen.ts'
 import { ordneListe } from '../web/src/lib/db-liste.ts'
 import { titelQuelle } from '../web/src/lib/titel-quelle.ts'
+import { istOhneBelegteSynchro } from '../web/src/lib/titel-sortierung.ts'
 import { zaehleFilterGen, type FilterZaehlung } from '../web/src/lib/filter-zaehlung.ts'
 
 let verletzt = 0
@@ -70,8 +71,10 @@ for (const [gruppiert, sort, suche] of [[false, 'relevanz', ''], [true, 'relevan
 
 console.log('\nDisc-Zahl unabhängig von der Weg-Logik, direkt aus den Releases (Plattform disc ODER Art disc) und der Erstausgabe beim Disc-Verlag (F156):')
 {
+  /* Hinter dem Schalter „ohne deutsche Synchro“ zählt der Filter nicht mit (Hell Mode, 31.12.2026: nur ein geschätzter Disc-Termin). */
+  const versteckt = new Set(titel.filter(istOhneBelegteSynchro).map((t) => t.id))
   const direkt = new Set<number>()
-  for (const [id, rs] of releasesByTitle) if (rs.some((r) => r.platform === 'disc' || r.releaseType === 'disc')) direkt.add(id)
+  for (const [id, rs] of releasesByTitle) if (!versteckt.has(id) && rs.some((r) => r.platform === 'disc' || r.releaseType === 'disc')) direkt.add(id)
   for (const t of quelle) if (erstausgabeIstDiscWeg(t.deErstausgabe)) direkt.add(t.id)
   const z = zaehle(false, 'relevanz')
   pruefe(`Art Disc zählt ${direkt.size} Titel`, z.releaseTypes.get('disc') === direkt.size, z.releaseTypes.get('disc'))

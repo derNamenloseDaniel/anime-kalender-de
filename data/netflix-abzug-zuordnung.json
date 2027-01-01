@@ -1,0 +1,145 @@
+{
+  "zugeordnet": [
+    {
+      "reihe": "70302573",
+      "seasonId": "81029066",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 24,
+      "titelId": 100182,
+      "staffel": null,
+      "zeichen": [
+        "folgentitel"
+      ],
+      "ohneNummer": 0,
+      "ohneBeleg": "kein Ton gemeldet"
+    },
+    {
+      "reihe": "70302573",
+      "seasonId": "70302156",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 25,
+      "titelId": 11757,
+      "staffel": 1,
+      "zeichen": [
+        "folgentitel"
+      ],
+      "ohneNummer": 0,
+      "ohneBeleg": "kein Ton gemeldet"
+    },
+    {
+      "reihe": "70302573",
+      "seasonId": "81110939",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 12,
+      "titelId": 108759,
+      "staffel": null,
+      "zeichen": [
+        "aufteilung"
+      ],
+      "ohneNummer": 0,
+      "ohneBeleg": "kein Ton gemeldet"
+    },
+    {
+      "reihe": "70302573",
+      "seasonId": "81110939",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 11,
+      "titelId": 114308,
+      "staffel": null,
+      "zeichen": [
+        "aufteilung"
+      ],
+      "ohneNummer": 0,
+      "ohneBeleg": "kein Ton gemeldet"
+    },
+    {
+      "reihe": "70302573",
+      "seasonId": "80041088",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 24,
+      "titelId": 20594,
+      "staffel": null,
+      "zeichen": [
+        "folgentitel"
+      ],
+      "ohneNummer": 0,
+      "ohneBeleg": "kein Ton gemeldet"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "80164099",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 26,
+      "titelId": 10011124,
+      "staffel": 1,
+      "zeichen": [
+        "folgentitel"
+      ],
+      "ohneNummer": 2
+    }
+  ],
+  "offen": [
+    {
+      "reihe": "80164216",
+      "seasonId": "81756221",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "zu wenige eindeutige Folgentitel, keine Überschrift"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "81756235",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "zu wenige eindeutige Folgentitel, keine Überschrift"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "81754917",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 27,
+      "grund": "zu wenige eindeutige Folgentitel, „Staffel 4  (27 Folgen)“ passt nicht sicher zu unserer Zählung"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "80164242",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "Adresse gehört Handbeleg:10011124, Handbeleg:10016892: Zuordnung zu 10013153 abgewiesen"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "81035714",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "Adresse gehört Handbeleg:10011124, Handbeleg:10016892: Zuordnung zu 10013153 abgewiesen"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "80990747",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 13,
+      "grund": "Adresse gehört Handbeleg:10011124, Handbeleg:10016892: Zuordnung zu 10013153 abgewiesen"
+    },
+    {
+      "reihe": "80164216",
+      "seasonId": "80164326",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 12,
+      "grund": "Adresse gehört Handbeleg:10011124, Handbeleg:10016892: Zuordnung zu 10013153 abgewiesen"
+    }
+  ]
+}

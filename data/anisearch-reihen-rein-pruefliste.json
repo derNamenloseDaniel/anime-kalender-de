@@ -1,7 +1,7 @@
 {
-  "stand": "2026-12-28",
+  "stand": "2027-01-01",
   "bestand": {
-    "inReihen": 3066,
+    "inReihen": 3067,
     "reihen": 830,
     "pruefliste": [
       {
@@ -1603,8 +1603,8 @@
     ]
   },
   "katalog": {
-    "inReihen": 12120,
-    "reihen": 3084,
+    "inReihen": 12125,
+    "reihen": 3086,
     "pruefliste": [
       {
         "art": "verschmilzt",

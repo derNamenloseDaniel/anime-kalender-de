@@ -205,6 +205,7 @@ pipeline/check-animationsfilm-ausgabe.ts
 pipeline/check-westlich-adressen.ts
 pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
+pipeline/check-film-wege.ts
 pipeline/check-quellen-westlich.ts
 pipeline/check-jahrzehnte-filter.ts
 pipeline/check-cartoon-aufnahme-bau.ts
@@ -707,6 +708,8 @@ pipeline/check-nein-wiedervorlage-lesen.ts
 pipeline/check-nein-wiedervorlage.ts
 pipeline/check-netflix-404-gate.ts
 pipeline/check-netflix-fremde-meldung-lauf.ts
+pipeline/check-netflix-abzug-lauf.ts
+pipeline/check-netflix-abzug-zuordnen.ts
 pipeline/check-netflix-ohne-staffel-lauf.ts
 pipeline/check-netflix-ohne-staffel.ts
 pipeline/check-netflix-fremde-meldung.ts

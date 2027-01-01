@@ -137,6 +137,9 @@ QUELLEN=(
   # Rohbestand je Anbieter (20.12.2026): was der Anbieter zeigt, 1:1 (Staffeln, Nummern, Titel, Ton).
   data/anbieter-roh.json
   data/netflix-folgen-staffel.json
+  # Netflix-Abzüge ohne Beschreibung und das Urteil je Netflix-Staffel (28.12.2026, `pipeline/fetch-netflix-abzug.ts`).
+  data/netflix-abzug.json
+  data/netflix-abzug-zuordnung.json
   # Lückenliste je Anbieter (20.12.2026), aus dem Rohbestand berechnet.
   data/anbieter-luecken.json
   # Stempel der jüngsten Übernahme (18.10.2026), liest tools/briefkasten-wache.mjs.

@@ -360,6 +360,8 @@
       (eintrag.unbekannt ? ' — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1' : '') +
       /* Der Einleser (`pipeline/lib/pruefungen-staffelseite.ts`) wertet eine Meldung mit diesem Zeichen nur für die Seite aus, auf der sie entstand. */
       (globalThis.akPrimeNurStaffelseite({ nichtAbrufbar, geladen, eintrag, gesehen, seitenLage, asin, kennungAus }) ? ', nur-staffelseite=1' : '') +
+      /* Damit sucht der Bau nach einer anderen Seite, statt den Titel aufzugeben. */
+      (nichtAbrufbar && globalThis.akPrimeLeerBelegt({ gesehen, seitenLage, asin, eintrag }) ? ', ohne-folgen=1' : '') +
       // Beide Kennungen, solange sie auseinandergehen können: Die eine
       // steht in der Adresse, die andere im Quelltext, und nur die
       // zweite meint die gezeigte Staffel.

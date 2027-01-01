@@ -259,6 +259,7 @@
 {"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/anbieter-roh.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-netflix-ohne-staffel-lauf.ts","liest":"data/anbieter-staffeln.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-animationsfilm-ausgabe.ts","liest":"data/animationsfilme.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-animationsfilm-ausgabe.ts","liest":"data/anisearch.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-animationsfilm-ausgabe.ts","liest":"data/tmdb-titles.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-film-reihen-bau.ts","liest":"data/kennungen.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
 {"datei":"pipeline/check-tv-zeiten.ts","liest":"data/tv-programm.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
@@ -266,3 +267,8 @@
 {"datei":"pipeline/check-prime-gti-lauf.ts","liest":"data/prime-zugeordnet.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test liest, was der Abholer dort geschrieben hat, nie die echte Datei"}
 {"datei":"pipeline/check-prime-gti-lauf.ts","liest":"data/prime-unzugeordnet.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test liest, was der Abholer dort geschrieben hat, nie die echte Datei"}
 {"datei":"pipeline/check-handbeleg-notizseite-bestand.ts","liest":"data/amazon-gti-belegt.json","grund":"Bestandsprüfung: Tabelle Seite → gti als Ganzes, um Seiten derselben Ausgabe zu erkennen, kein fester Schlüssel"}
+{"datei":"pipeline/check-netflix-abzug-lauf.ts","liest":"data/netflix-abzug.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test liest, was der Abholer dort geschrieben hat, nie die echte Datei"}
+{"datei":"pipeline/check-netflix-abzug-lauf.ts","liest":"data/netflix-abzug-zuordnung.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test liest, was der Abholer dort geschrieben hat, nie die echte Datei"}
+{"datei":"pipeline/check-netflix-abzug-lauf.ts","liest":"data/prime-zugeordnet.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test legt die Datei selbst an, kein Lesen des echten Bestands"}
+{"datei":"pipeline/check-netflix-abzug-bestand.ts","liest":"data/netflix-abzug.json","grund":"Bestandsprüfung: jede Staffel als Ganzes gegen die Urteilsliste, kein fester Schlüssel"}
+{"datei":"pipeline/check-netflix-abzug-bestand.ts","liest":"data/netflix-abzug-zuordnung.json","grund":"Bestandsprüfung: offene Staffeln als Ganzes, kein fester Schlüssel"}

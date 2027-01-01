@@ -6,6 +6,7 @@ tools/pruefstand-titel.d.mts # reine Typdeklaration zu pruefstand-titel.mjs, ohn
 tools/bau-umgebung.d.mts # reine Typdeklaration zu bau-umgebung.mjs, ohne Laufzeitcode; die Passung prüft tsc über check-geheimnis-testlauf.ts, die Funktionen testet bau-umgebung.test.mjs
 tools/zug-abfahrt.d.mts # reine Typdeklaration zu zug-abfahrt.mjs, ohne Laufzeitcode; die Passung prüft tsc über worker-wecker.test.ts (check:worker), die Funktionen testen zug-tagesgrenze.test.mjs und zug-abfahrt.test.mjs
 tools/lighthouse-urteil.d.mts # reine Typdeklaration zu lighthouse-urteil.mjs, ohne Laufzeitcode; die Funktion testet lighthouse-urteil.test.mjs, die Nutzung check-tbt-drift.ts
+tools/leere-prime-seiten.d.mts # reine Typdeklaration zu leere-prime-seiten.mjs, ohne Laufzeitcode; die Passung prüft tsc über check-fetch-pruefungen-staffelseite.ts, die Funktion testet leere-prime-seiten.test.mjs
 tools/extension-tests.mjs # ist selbst der Läufer aller Erweiterungstests (extension/*.test.*) und hängt als Schritt in check:extension (package.json); ein Fehlschlag eines Tests macht ihn rot, ein eigener Test dafür wäre nur ein Doppelgänger
 tools/pille-blase-messen.ts # braucht Chromium und das gebaute CSS, das der Testjob nicht hat; ist selbst der Wächter in check:panel-teile, Mutationsprobe im PR (vorher 116 Verletzungen)
 tools/pille-eckknopf-messen.ts # braucht Chromium und das gebaute CSS, das der Testjob nicht hat; ist selbst der Wächter in check:panel-teile, Mutationsprobe im PR 6381 (w-fit, Kontrast, Platz, 24 px je rot)

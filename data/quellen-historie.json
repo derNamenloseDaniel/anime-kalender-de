@@ -812,18 +812,19 @@
   ],
   "please-put-them-on-takamine-vol1": [
     {
+      "url": "https://www.anisearch.de/article/191369,bitte-zieh-dich-an-takamine-vol-1-3-limited-edition-blu-ray-sammelschuber",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-01",
+      "sagt": "2027-02-05",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-20",
       "sagt": "2027-01-15",
-      "stand": "aktuell"
-    },
-    {
-      "url": "https://www.anisearch.de/article/191369,bitte-zieh-dich-an-takamine-vol-1-3-limited-edition-blu-ray-sammelschuber",
-      "name": "anisearch.de",
-      "gesehenAm": "2026-12-06",
-      "sagt": "2027-01-15",
-      "stand": "vermutlich-ueberholt"
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -831,7 +832,7 @@
       "gesehenAm": "2026-11-07",
       "sagt": "2026-12-18",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
@@ -839,7 +840,7 @@
       "gesehenAm": "2026-10-03",
       "sagt": "2026-11-20",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
@@ -847,7 +848,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-10-02",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1033082/disc-neuheiten-august-2026/",
@@ -855,7 +856,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-09-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1035909/24-blu-ray-termine-verschoben/",
@@ -863,7 +864,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-09-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     }
   ],
   "demon-slayer-s1-steelbook": [
@@ -2666,7 +2667,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/07/30/urusei-yatsura-erscheint-mit-synchro-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2022-10-13"
     }
   ],
@@ -2683,7 +2684,7 @@
       "url": "https://news.animationdigitalnetwork.com/de/2026/07/30/urusei-yatsura-erscheint-mit-synchro-bei-adn/",
       "name": "news.animationdigitalnetwork.com",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
+      "stand": "vermutlich-ueberholt",
       "sagt": "2024-01-11"
     }
   ],
@@ -6452,7 +6453,7 @@
       "url": "https://www.anime2you.de/news/1044479/afro-samurai-steelbook-blu-ray-edition/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "sagt": "2026-12-18",
+      "sagt": "2027-03-05",
       "stand": "ueberholt",
       "grund": "Termin verschoben auf: 2027-05-07"
     },
@@ -10315,11 +10316,18 @@
   ],
   "auto-156092-disc": [
     {
+      "url": "https://www.anime2you.de/news/1087081/to-be-hero-x-komplettbox-design-extras/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-01",
+      "sagt": "2027-02-19",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1073204/to-be-hero-x-blu-ray-komplettbox/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-21",
       "sagt": "2027-02-19",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-158927-disc": [
@@ -12022,6 +12030,13 @@
   ],
   "auto-a2y-197619-netflix": [
     {
+      "url": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-06",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1089930/fantasy-isekai-winter-2027/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-28",
@@ -12033,7 +12048,7 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-21",
       "sagt": "2027-01-06",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "blue-eye-samurai-s2-netflix": [
@@ -12097,11 +12112,18 @@
   ],
   "auto-a2y-2890-tv-prosieben-maxx": [
     {
+      "url": "https://www.anime2you.de/news/1090418/prosieben-maxx-ueber-14-stunden-anime/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2026-12-31",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1088443/prosieben-maxx-heiligabend-ghibli-marathon/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-23",
       "sagt": "2026-12-31",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     }
   ],
   "auto-202282-disneyplus": [
@@ -13944,6 +13966,153 @@
       "url": "https://www.anime2you.de/news/1089860/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-28",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-10689-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-07",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-11763-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-14",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-237-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-21",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-67-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-28",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-21192-aniverse": [
+    {
+      "url": "https://www.anime2you.de/news/1090066/aniverse-januar-2027-neuzugaenge/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-28",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-7674-adn": [
+    {
+      "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-11",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-a2y-204363-netflix": [
+    {
+      "url": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-30",
+      "sagt": "2027-01-18",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-4898-adn": [
+    {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-6707-adn": [
+    {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-20606-adn": [
+    {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-20670-adn": [
+    {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-21425-adn": [
+    {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    }
+  ],
+  "adn-1311-s2-synchro-20270125": [
+    {
+      "url": "https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/",
+      "name": "news.animationdigitalnetwork.com",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-31",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1054748/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-31",
       "stand": "aktuell"
     }
   ]

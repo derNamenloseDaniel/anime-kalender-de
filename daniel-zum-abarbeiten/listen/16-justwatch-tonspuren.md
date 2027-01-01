@@ -1,23 +1,26 @@
 # Was JustWatch zu offenen Verweisen sagt
 
-Stand: 2026-12-27. Erzeugt von `npm run data:justwatch`.
+Stand: 2026-12-30. Erzeugt von `npm run data:justwatch`.
 
 **Das sind Kandidaten, keine Belege.** Die Angabe gilt der **Serie**, nicht der
 einzelnen Folge — bei „Kill Blue" meldet JustWatch `de` für alle zwölf, belegt
 sind acht. Und ein fehlendes `de` belegt nichts: Netflix meldet dort gar keine
 Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 
-25 offene Verweise, zu denen JustWatch eine Tonspur nennt.
+33 offene Verweise, zu denen JustWatch eine Tonspur nennt.
 
 | Titel | Anbieter | JustWatch sagt | Tonspuren | Quelle |
 |---|---|---|---|---|
-| [Pokémon](https://anime-kalender.de/#/datenbank?t=483) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Pokemon) |
-| [Pokémon](https://anime-kalender.de/#/datenbank?t=483) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Pokemon) |
-| [Junjo Romantica](https://anime-kalender.de/#/datenbank?t=2526) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/junjo-romantica) |
-| [Yu-Gi-Oh! 5D’s](https://anime-kalender.de/#/datenbank?t=2973) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Yu-Gi-Oh-5Ds) |
-| [Konosuba: God’s Blessing on This Wonderful World!](https://anime-kalender.de/#/datenbank?t=7668) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/KonoSuba-Gods-blessing-on-this-wonderful-world) |
-| [Beauty Water](https://anime-kalender.de/#/datenbank?t=11700) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ko` | [JustWatch](https://www.justwatch.com/de/Film/Beauty-Water) |
-| [Plus-Sized Elf](https://anime-kalender.de/#/datenbank?t=15645) | primevideo | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/plus-sized-elf) |
+| [Pokémon](https://anime-kalender.de/t/483/) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Pokemon) |
+| [Pokémon](https://anime-kalender.de/t/483/) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Pokemon) |
+| [Junjo Romantica](https://anime-kalender.de/t/2526/) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/junjo-romantica) |
+| [Yu-Gi-Oh! 5D’s](https://anime-kalender.de/t/2973/) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Yu-Gi-Oh-5Ds) |
+| [Steins;Gate](https://anime-kalender.de/t/4784/) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, en, es, ja, pt` | [JustWatch](https://www.justwatch.com/de/Serie/Steins-Gate) |
+| [Attack on Titan: Staffel 2](https://anime-kalender.de/t/7496/) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Attack-on-Titan) |
+| [Konosuba: God’s Blessing on This Wonderful World!](https://anime-kalender.de/t/7668/) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/KonoSuba-Gods-blessing-on-this-wonderful-world) |
+| [Attack on Titan: Staffel 3](https://anime-kalender.de/t/8669/) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Attack-on-Titan) |
+| [Beauty Water](https://anime-kalender.de/t/11700/) | crunchyroll | 🇩🇪 **Deutsch dabei** | `de, ko` | [JustWatch](https://www.justwatch.com/de/Film/Beauty-Water) |
+| [Plus-Sized Elf](https://anime-kalender.de/t/15645/) | primevideo | 🇩🇪 **Deutsch dabei** | `de, ja` | [JustWatch](https://www.justwatch.com/de/Serie/plus-sized-elf) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-217167) | crunchyroll | kein Deutsch | `en, hi, ta, te` | [JustWatch](https://www.justwatch.com/de/Serie/karna-the-guardian) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-204084) | crunchyroll | kein Deutsch | `en, fr, ja` | [JustWatch](https://www.justwatch.com/de/Serie/dreamland-2026) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-219080) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, es, fr, hi, it, ja, pl, pt, th, tr` | [JustWatch](https://www.justwatch.com/de/Serie/mighty-nein) |
@@ -27,6 +30,10 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 | [undefined](https://anime-kalender.de/#/datenbank?t=-13247) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Sylvanian-Families) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-13247) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Sylvanian-Families) |
 | [Bobby und Bill](https://anime-kalender.de/#/datenbank?t=-72376) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en` | [JustWatch](https://www.justwatch.com/de/Serie/Bobby-und-Bill) |
+| [Zoom - Der weiße Delfin](https://anime-kalender.de/#/datenbank?t=-82065) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Zoom-Der-weisse-Delfin) |
+| [Das Dschungelbuch](https://anime-kalender.de/#/datenbank?t=-35335) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en` | [JustWatch](https://www.justwatch.com/de/Serie/The-Jungle-Book) |
+| [Das Dschungelbuch](https://anime-kalender.de/#/datenbank?t=-35335) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en` | [JustWatch](https://www.justwatch.com/de/Serie/The-Jungle-Book) |
+| [Das Dschungelbuch](https://anime-kalender.de/#/datenbank?t=-35335) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en` | [JustWatch](https://www.justwatch.com/de/Serie/The-Jungle-Book) |
 | [My Little Pony - Freundschaft ist Magie](https://anime-kalender.de/#/datenbank?t=-33765) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, fr` | [JustWatch](https://www.justwatch.com/de/Serie/My-Little-Pony-Friendship-Is-Magic) |
 | [My Little Pony - Freundschaft ist Magie](https://anime-kalender.de/#/datenbank?t=-33765) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, fr` | [JustWatch](https://www.justwatch.com/de/Serie/My-Little-Pony-Friendship-Is-Magic) |
 | [My Little Pony - Freundschaft ist Magie](https://anime-kalender.de/#/datenbank?t=-33765) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, fr` | [JustWatch](https://www.justwatch.com/de/Serie/My-Little-Pony-Friendship-Is-Magic) |
@@ -35,20 +42,20 @@ Tonspur. Was hier steht, sagt, **wo sich das Nachsehen lohnt**.
 | [My Little Pony - Freundschaft ist Magie](https://anime-kalender.de/#/datenbank?t=-33765) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, fr` | [JustWatch](https://www.justwatch.com/de/Serie/My-Little-Pony-Friendship-Is-Magic) |
 | [My Little Pony - Freundschaft ist Magie](https://anime-kalender.de/#/datenbank?t=-33765) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, fr` | [JustWatch](https://www.justwatch.com/de/Serie/My-Little-Pony-Friendship-Is-Magic) |
 | [My Little Pony - Freundschaft ist Magie](https://anime-kalender.de/#/datenbank?t=-33765) | primevideo | 🇩🇪 **Deutsch dabei** | `de, en, fr` | [JustWatch](https://www.justwatch.com/de/Serie/My-Little-Pony-Friendship-Is-Magic) |
+| [Mr. Bean - Die Cartoon-Serie](https://anime-kalender.de/#/datenbank?t=-2530) | primevideo | 🇩🇪 **Deutsch dabei** | `de` | [JustWatch](https://www.justwatch.com/de/Serie/Mr-Bean-The-Animated-Series) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-2192) | crunchyroll | kein Deutsch | `en` | [JustWatch](https://www.justwatch.com/de/Serie/Robotech) |
 
 ## Titel ganz ohne Bezugsweg
 
-42 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
+49 Titel im Hauptbestand haben keinen einzigen Weg — hier nennt JustWatch einen.
 Ein Titel im Hauptbestand hat per Definition eine belegte deutsche Synchro; das 🇩🇪 sagt,
 dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 
 | Titel | Angebote laut JustWatch |
 |---|---|
-| [Harem in the Labyrinth of Another World](https://anime-kalender.de/#/datenbank?t=26570) | [Crunchyroll](https://www.crunchyroll.com/watch/G8WUNXM7V) |
-| [Witch on the Holy Night](https://anime-kalender.de/#/datenbank?t=13800) | [Cinestar](https://www.cinestar.de/kino-berlin-hellersdorf/veranstaltung-witch-on-the-holy-night-anime-nights-2027), [UCI Kino](https://www.uci-kinowelt.de/film/witch-on-the-holy-night/422306), [CinemaxX](https://www.cinemaxx.de/film/witch-on-the-holy-night) |
-| [Dusk Beyond the End of the World](https://anime-kalender.de/#/datenbank?t=16894) | [Aniverse Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.13bde570-6de4-421c-8495-4979bd84ff87), [Anime Digital Network Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.13bde570-6de4-421c-8495-4979bd84ff87), [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.32466d79-d505-4816-9cfe-41adaff4075e) |
-| [Detektiv Conan: Der gefallene Engel des Highways](https://anime-kalender.de/#/datenbank?t=17003) | [UCI Kino](https://www.uci-kinowelt.de/film/detektiv-conan-film-29-der-gefallene-engel-des-highways/420556) |
+| [Witch on the Holy Night](https://anime-kalender.de/t/13800/) | [Cinestar](https://www.cinestar.de/kino-berlin-hellersdorf/veranstaltung-witch-on-the-holy-night-anime-nights-2027), [UCI Kino](https://www.uci-kinowelt.de/film/witch-on-the-holy-night/422306), [CinemaxX](https://www.cinemaxx.de/film/witch-on-the-holy-night) |
+| [Dusk Beyond the End of the World](https://anime-kalender.de/t/16894/) | [Aniverse Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.13bde570-6de4-421c-8495-4979bd84ff87), [Anime Digital Network Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.13bde570-6de4-421c-8495-4979bd84ff87), [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.32466d79-d505-4816-9cfe-41adaff4075e) |
+| [Detektiv Conan: Der gefallene Engel des Highways](https://anime-kalender.de/t/17003/) | [UCI Kino](https://www.uci-kinowelt.de/film/detektiv-conan-film-29-der-gefallene-engel-des-highways/420556) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-255760) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.5876a543-a76d-4ff0-bfb5-f4211aba99d8), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.5876a543-a76d-4ff0-bfb5-f4211aba99d8) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-302696) | [Netflix](https://www.netflix.com/title/82174859), [Netflix Standard with Ads](https://www.netflix.com/title/82174859) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-300894) | [Netflix](https://www.netflix.com/title/82063102), [Netflix Standard with Ads](https://www.netflix.com/title/82063102) |
@@ -72,12 +79,18 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 | [undefined](https://anime-kalender.de/#/datenbank?t=-120126) | [Disney Plus](https://www.disneyplus.com/browse/entity-4d6b96db-ac16-458c-b2c2-060aa470a218) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-117074) | [Disney Plus](https://www.disneyplus.com/browse/entity-e8e91af6-5356-40f5-bb12-f7432dcec4fb) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-94661) | [Netflix](https://www.netflix.com/title/81020066), [Netflix Kids](https://www.netflix.com/title/81020066) |
+| [Mighty Mops](https://anime-kalender.de/#/datenbank?t=-92803) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.82d11546-090a-486f-b772-dacf3f27995c) 🇩🇪 |
 | [Der kleine Bheem – einfach stark](https://anime-kalender.de/#/datenbank?t=-88393) | [Netflix](https://www.netflix.com/title/80211492), [Netflix Kids](https://www.netflix.com/title/80211492), [Netflix Standard with Ads](https://www.netflix.com/title/80211492) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-218998) | [Disney Plus](https://www.disneyplus.com/browse/entity-4fd733c9-0097-4eda-850b-7ddd3e6f5ebb) |
+| [Mirette ermittelt](https://anime-kalender.de/#/datenbank?t=-82075) | [KiKA](https://www.kika.de/mirette-ermittelt/mirette-ermittelt-100) |
+| [Dennis & Fletscher – Blämtastisch!](https://anime-kalender.de/#/datenbank?t=-74879) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.fb6562e8-c175-40c9-9a39-7dc59a992133) 🇩🇪 |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-71819) | [Amazon Prime Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d8ae79b2-3f2f-7f4b-43e2-7d08428286b5), [Amazon Prime Video with Ads](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d8ae79b2-3f2f-7f4b-43e2-7d08428286b5) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-70933) | [Disney Plus](https://www.disneyplus.com/browse/entity-ccf1f1a3-7509-435e-aae1-88eb6b3342b0) |
+| [undefined](https://anime-kalender.de/#/datenbank?t=-82279) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.31204e4d-6e51-4570-b743-d3e3e0f824ee) 🇩🇪 |
+| [Noddy, der kleine Detektiv](https://anime-kalender.de/#/datenbank?t=-73811) | [RTL+ Max Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.d60620c0-048b-40d6-8f42-a0748e400c28) 🇩🇪 |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-67111) | [Crunchyroll](https://www.crunchyroll.com/watch/GN7UDV5QV) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-224231) | [Netflix](https://www.netflix.com/title/80048100), [Netflix Standard with Ads](https://www.netflix.com/title/80048100) |
+| [undefined](https://anime-kalender.de/#/datenbank?t=-61174) | [Netflix](https://www.netflix.com/title/81245457) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-46848) | [Disney Plus](https://www.disneyplus.com/browse/entity-c752c178-c507-4c43-a73f-b6b64abf06d9), [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.faa9f6b6-b747-4fb8-8b36-0e93bab76961), [Videobuster](https://www.videobuster.de/dvd-bluray-verleih/189149/angry-birds-toons-staffel-1?campaign=vb50feed#rental&rental-dvd), [MagentaTV](https://www.magenta.tv/serie/angry-birds-toons/staffel-2/GN_SEASON_9835465_DE_2) |
 | [undefined](https://anime-kalender.de/#/datenbank?t=-89675) | [Kinderwelt Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.2223c2c1-7531-4ec5-9a76-8b5d58c77b8a) 🇩🇪, [Amazon Video](https://watch.amazon.de/detail?gti=amzn1.dv.gti.78b616f2-8a51-5730-9711-a25897e2907f) |
 | [Shaun das Schaf - Meisterschaf](https://anime-kalender.de/#/datenbank?t=-82679) | [Disney Plus](https://www.disneyplus.com/browse/entity-cb9eb827-5e12-4dba-b823-4261e8c92108) |
@@ -87,3 +100,5 @@ dass JustWatch für dieses Angebot auch eine deutsche Tonspur kennt.
 | [undefined](https://anime-kalender.de/#/datenbank?t=-932) | [maxdome Store](https://store.maxdome.de/se40682945) |
 | [X-Men - The Animated Series](https://anime-kalender.de/#/datenbank?t=-4574) | [Disney Plus](https://www.disneyplus.com/browse/entity-8eaac297-16fe-4d83-bb0f-ca0a280b8b82) |
 | [Star Wars - Freunde im All](https://anime-kalender.de/#/datenbank?t=-25) | [Disney Plus](https://www.disneyplus.com/browse/entity-0c0d1bd1-e88c-4be0-a61d-83871eb8baf2) |
+| [Kiwi & Strit](https://anime-kalender.de/#/datenbank?t=-88128) | [ARD Mediathek](https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS8wN2I4OGE0YS1iZTFjLTQ2YTEtOGNkZC1lZGQ3MWI4YjM4MDI?at_campaign=c0040&at_medium=justwatch&at_target=Fang+die+Kuh), [ARD Plus](https://www.ardplus.de/details/a0T010000002iEp-kiwi-und-strit?utm_source=justwatch&utm_medium=feed&utm_campaign=justwatch), [ARD Plus Apple TV channel](https://tv.apple.com/de) 🇩🇪, [KiKA](https://www.kika.de/kiwi-strit/kiwi-und-strit-100) |
+| [undefined](https://anime-kalender.de/#/datenbank?t=-5677) | [Apple TV Store](https://tv.apple.com/de/show/plonsters/umc.cmc.176nc42vbkgygldq1jyubotpl?at=1000l3V2&ct=app_tv&itscg=30200&itsct=justwatch_tv), [ARD Plus](https://www.ardplus.de/details/a0T010000001nMg-plonsters?utm_source=justwatch&utm_medium=feed&utm_campaign=justwatch), [ARD Plus Apple TV channel](https://tv.apple.com/de) 🇩🇪, [Kinderwelt Amazon Channel](https://watch.amazon.de/detail?gti=amzn1.dv.gti.f8c4eece-fe68-4f66-9d03-fce16e2f5133) 🇩🇪 |

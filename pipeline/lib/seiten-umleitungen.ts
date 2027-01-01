@@ -54,11 +54,14 @@ function sammleAdressen(q: {
  * Alle alten Adressen mit ihrem Ziel. Führt eine zu einem Cartoon, trägt dessen Seite seinen Namen, nicht die Kennung; bei einem doppelten Cartoon
  * (`SERIE_VON_HAND`) ist das der Name nach dem Zusammenlegen, den die Rohdaten allein nicht kennen.
  */
-export function alteAdressen(q: Parameters<typeof sammleAdressen>[0]): AlteAdresse[] {
+export function alteAdressen(q: Parameters<typeof sammleAdressen>[0] & { westlicheSeiten?: ReadonlyMap<number, string> }): AlteAdresse[] {
   const cartoons = mitHandkorrekturen(q.cartoons)
   return sammleAdressen(q).map((a) => {
     const ziel = a.ak < 0 ? cartoons[String(a.ak)] : undefined
-    return ziel ? { ...a, adresse: alsTitel(ziel).slug } : a
+    if (ziel) return { ...a, adresse: alsTitel(ziel).slug }
+    /* Eine Serie, die als Film geführt wird: Der Film steht nicht in den Cartoon-Rohdaten, seine Seite kennt nur der Seitenbau. */
+    const seite = q.westlicheSeiten?.get(a.ak)
+    return seite ? { ...a, adresse: seite } : a
   })
 }
 

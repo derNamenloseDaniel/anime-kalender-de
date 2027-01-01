@@ -60,6 +60,12 @@ gleich('Teilladung je Folge ohne eigene Grenzen', urteil(teilweise.slice(0, 3).c
 const zwoelf = [zeile(1, 12), ...Array.from({ length: 12 }, (_, i) => zeile(2, 1, { folge_nr: i + 1, notiz: 'Amazon-Seite B0SEITE002: nur 12 von 15 Folgen geladen' }))]
 gleich('Teilladung je Folge: ohne Grenzen offen', urteil(zwoelf, kette(24), 2), null)
 gleich('Teilladung je Folge: mit eigenen Grenzen', bereiche(urteil(zwoelf, [{ id: -5, folgen: 24, schnitt: [12, 12] }], 2)), '1-24')
+/* My Little Pony: je Folge eine deutsche und eine englische Zeile, nur die Hälfte geladen. Das Nein belegt nichts, die Lücke bleibt offen. */
+const mitNein = (zeilen: ReiheMeldung[], ...folgen: number[]) => zeilen.map((m) => (m.staffel === 2 && folgen.includes(m.folge_nr!) ? { ...m, befund: 'kein_dub' } : m))
+const zweiAusgaben = [{ id: -5, folgen: 24, schnitt: [12, 12] }]
+gleich('Teilladung mit Ja und Nein: Nein bleibt offen', bereiche(urteil(mitNein(zwoelf, 2, 3, 12), zweiAusgaben, 2)), '1-13,16-23')
+gleich('Teilladung nur mit Nein: bleibt ein Nein', bereiche(urteil(mitNein(zwoelf, ...Array.from({ length: 12 }, (_, i) => i + 1)), zweiAusgaben, 2)), '1-12,13-24n')
+gleich('alle Zeilen geladen: das Nein gilt', bereiche(urteil(mitNein(zwoelf.map((m) => ({ ...m, notiz: m.notiz!.replace('12 von 15', '12 von 12') })), 2), zweiAusgaben, 2)), '1-13,14-14n,15-24')
 
 /* InuYasha: sechs Staffeln sind 167, die siebte ist der Folgetitel der Reihe mit 26. */
 const inu = staffeln(27, 27, 28, 28, 28, 29, 26)

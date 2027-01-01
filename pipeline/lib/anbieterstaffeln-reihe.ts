@@ -10,6 +10,7 @@ import { bildeBereiche, type Folgenbereich } from './folgenbereiche.ts'
 import type { DisneyStaffel } from './disney-gesamtnummer.ts'
 import { adressKern } from './dub-confirmed.ts'
 import { leseAnbieterStaffeln } from './staffelsumme-gruppe.ts'
+import { gemischteTeilladung } from './teilladung.ts'
 
 /**
  * Die zwei belegten Abweichungen um eine Folge, sonst zählt nur die genaue Summe:
@@ -146,7 +147,11 @@ function bereicheDerLage(zeilen: readonly ReiheMeldung[], l: Lage, eigeneGrenzen
   /* Eine Folge zu viel: Welche Stelle die zusätzliche ist, weiß die Meldung nicht. Bei zwei Befunden verschöbe sich das Nein. */
   if (l.gekappt && new Set(eigene.map((m) => m.befund)).size > 1) return { bereiche: [], widersprueche: [] }
   if (jeFolge.length && !eigeneGrenzen && jeFolge.some((m) => teilVon(m) !== null)) return { bereiche: [], widersprueche: [] }
-  if (jeFolge.length) return bildeBereiche(jeFolge.map((m) => ({ folge: l.versatz + m.folge_nr!, dub: m.befund === 'dub' })))
+  if (jeFolge.length) {
+    const { bereiche, widersprueche } = bildeBereiche(jeFolge.map((m) => ({ folge: l.versatz + m.folge_nr!, dub: m.befund === 'dub' })))
+    /* Die Lücke bleibt offen: Der Bereich endet vor ihr, niemand schließt sie. */
+    return { bereiche: gemischteTeilladung(jeFolge.map((m) => m.notiz), bereiche) ? bereiche.filter((b) => b.dub) : bereiche, widersprueche }
+  }
   /* Welche Folge ungeprüft blieb, weiß niemand: Aus einer Teilladung folgt nichts. */
   const ganze = eigene.filter((m) => m.folge_nr == null && nurTeilVon(m) === null)
   /* Zwei Ausgaben, zwei Tonspuren: Welche die Serie führt, ist offen. */

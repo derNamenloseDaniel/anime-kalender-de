@@ -15,6 +15,7 @@ import yaml from 'js-yaml'
 import { vereinigeBereiche, vereinigeGleichzeitige, type DubBereich } from './dub-bereiche.ts'
 import { ladeYaml } from './lauf-speicher.ts'
 import { oderAusgesetzt } from './beleg-sperre.ts'
+import { gemischteTeilladung } from './teilladung.ts'
 import { ROOT } from './util.ts'
 import { adressKern, adressGleich, istSammelKern } from '../../shared/adresse-kern.ts'
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
@@ -196,14 +197,14 @@ export function handJaSchluessel(checks: DubCheck[]): Set<string> {
  * führen. Gemessen: 10 Belege mit Lücken zwischen deutschen Folgen, 8 davon
  * Kanal-Titel. Die Lücken fallen hier weg; die Folgen gelten als nicht
  * erfasst, das Ja bleibt. Die Rohmeldung steht unverändert in der Datei.
+ *
+ * **Dasselbe gilt für eine halb geladene Folgenliste** (`gemischteTeilladung`, 01.01.2027).
  */
-function ohneKanalLuecken(eintrag: DubCheck): DubCheck {
-  const kanalMitLuecken =
-    /Kanal-Titel/.test(eintrag?.note ?? '') &&
-    Boolean(eintrag?.dubRanges?.some((r) => r.dub)) &&
-    Boolean(eintrag?.dubRanges?.some((r) => !r.dub))
-  const item = kanalMitLuecken ? { ...eintrag, dubRanges: eintrag.dubRanges!.filter((r) => r.dub) } : eintrag
-  return item
+function ohneLueckenOhneBeleg(eintrag: DubCheck): DubCheck {
+  const bereiche = eintrag?.dubRanges ?? []
+  const belegtNichts = /Kanal-Titel/.test(eintrag?.note ?? '') || gemischteTeilladung([eintrag?.note], bereiche)
+  const mitLuecken = belegtNichts && bereiche.some((r) => r.dub) && bereiche.some((r) => !r.dub)
+  return mitLuecken ? { ...eintrag, dubRanges: bereiche.filter((r) => r.dub) } : eintrag
 }
 
 /**
@@ -263,7 +264,7 @@ export function ladeHandbelege(): DubCheck[] {
   const gesperrt = wirksameSperren(zeilen, seitenSchluessel, (c) => !ladefehlerNein(c))
   for (const eintrag of zeilen) {
     if (eintrag?.staffelseiteGesperrt) continue
-    const item = ohneKanalLuecken(eintrag)
+    const item = ohneLueckenOhneBeleg(eintrag)
     if (!eintragGenuegt(item)) continue
     /**
      * **Zwei Ausgaben sind zwei Belege — verschmolzen wird nur, was dieselbe

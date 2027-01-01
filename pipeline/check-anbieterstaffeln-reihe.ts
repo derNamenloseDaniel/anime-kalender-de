@@ -151,6 +151,12 @@ const anbieterListe = (seq: number[], folgen: number) => JSON.stringify(seq.map(
 const disney = [zeile(1, 12, { staffeln: anbieterListe([2, 1], 13), gemeldet_am: T(3) }), zeile(1, 12, { staffeln: anbieterListe([1, 2], 12), gemeldet_am: T(1) })]
 gleich('Disney-Liste: die jüngste gilt, nach Nummer sortiert', staffelGroessen(disney), [13, 13])
 
+gleich('Disney-Liste: Größe nicht sicher', staffelGroessen([zeile(1, 12, { staffeln: '[{"seq":1,"folgen":12,"gesamt":null}]' })]), null)
+gleich('Staffel 0 gehört nicht zur Liste', staffelGroessen([zeile(0, 3), zeile(1, 12)]), [12])
+const elf = Array.from({ length: 11 }, (_, i) => zeile(11 - i, 11 - i))
+gleich('Ab zehn Staffeln nach Zahl sortiert', staffelGroessen(elf), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+gleich('Teilladung in einer Nachbarstaffel: die gefragte gilt', bereiche(urteil([zeile(1, 3), ...jeFolge(2, 3, { notiz: 'Amazon-Seite B0SEITE002: nur 3 von 4 Folgen geladen' }), zeile(2, 4, { seite: 'B0SEITE002' })], kette(7), 1)), '1-3')
+
 /* Das Archiv: einmal je Lauf, nur Prime und Disney+, Nachspiel aus der Datei, Zurückgestelltes zählt nicht, Störung ist `null`. */
 async function archivFaelle(): Promise<void> {
   const tmp = mkdtempSync(join(tmpdir(), 'anbieterstaffeln-archiv-'))
@@ -220,6 +226,21 @@ const amTitel = { anilistId: 100, platform: 'primevideo', url: ADRESSE, dub: tru
 gleich('Ohne Nummer: steht schon am Titel', await frage({ belege: [amTitel] }), 'schon')
 gleich('Ohne Nummer: Folgetitel mit anderem Weg', await frage({ erste: 12, belege: [{ ...amTitel, anilistId: 101, url: 'https://www.amazon.de/gp/video/detail/B0ANDERE03' }] }), 'offen')
 gleich('Ohne Nummer: Beleg an der gelesenen Seite des Folgetitels', await frage({ erste: 12, kennung: 'B0SEITE002', belege: [{ ...amTitel, anilistId: 101, url: 'https://www.amazon.de/gp/video/detail/B0SEITE002' }] }), 'schon')
+/* Ein Cartoon bringt seine gemessenen Staffeln mit: Prime führt eine Folge weniger als wir. */
+const cartoon = await ordneOhneNummer({
+  p: { ...zeile(2, 12), id: 1, plattform: 'primevideo', url: ADRESSE, seiten_kennung: '' } as never,
+  gruppe: [zeile(2, 12) as never],
+  ids: [-100],
+  staffelNr: 2,
+  reihe: [{ id: -100, name: 'Reihe', format: 'TV', jpStart: '2000-01-01' }],
+  liste: [{ id: -100, episodes: 25, staffeln: [{ nr: 1, folgen: 13 }, { nr: 2, folgen: 12 }] }] as never,
+  archiv: async () => [zeile(1, 12), zeile(2, 12)] as never,
+  nachUrl: new Map(),
+  gtiLage: { belegt: {}, besitzer: new Map() } as never,
+  anbieterStruktur: {},
+  belege: [],
+})
+gleich('Ohne Nummer: Cartoon nach eigenen Staffeln', cartoon.art === 'reihe' && cartoon.urteil.bereiche.map((b) => `${b.von}-${b.bis}`).join(), '1-12,14-25')
 gleich('Ohne Nummer: fremder Anbieter', await frage({ plattform: 'adn' }), 'offen')
 gleich('Ohne Nummer: Suchadresse', await frage({ url: 'https://www.amazon.de/s?k=Reihe' }), 'offen')
 

@@ -170,7 +170,7 @@ test('Status bei langen Titeln', async ($, on) => {
   expect(status).toContain('Arbeitsliste: 8 Titel über 36 Zeichen')
 })
 
-// Feste Daten weit auseinander (01.01. schon vorbei, 31.12. noch nicht), unabhängig von der Uhrzeit.
+// Feste Daten weit auseinander (01.01. 00:00 schon vorbei, auch am Neujahrsmorgen, 31.12. noch nicht), unabhängig von der Uhrzeit.
 const MIT_DANIEL = `${STAND}
 ## Daniel-Todo
 ### Jetzt
@@ -178,7 +178,7 @@ const MIT_DANIEL = `${STAND}
 - **rtk-Hook aus settings.json entfernen** — zweiter Block
 - 🔴 **Live falsch: Termin prüfen** — b
 ### Später
-- 📅 **01.01. 08:00 Alt fällig prüfen** — x
+- 📅 **01.01. 00:00 Alt fällig prüfen** — x
 - 📅 **31.12. 23:59 Spät prüfen** — y
 - ⏳ **Impressum-Antwort abwarten** — z
 - 🚫 **Rechtsfrage Handlung klären** — w
@@ -204,13 +204,13 @@ test('Pane: Jetzt nach Dringlichkeit gefärbt und sortiert, Icon statt Nummer, n
   await oeffneAlle(pane)
   const baum = await pane.drawn()
   const z = zeilen(baum)
-  const reihe = ['  🔴 Live falsch: Termin prüfen', '  🟠 rtk-Hook aus settings.json entfernen', '  ⏰ 01.01. 08:00 Alt fällig prüfen', '  🔵 Wenn Zeit ist: Aufräumen']
+  const reihe = ['  🔴 Live falsch: Termin prüfen', '  🟠 rtk-Hook aus settings.json entfernen', '  ⏰ 01.01. 00:00 Alt fällig prüfen', '  🔵 Wenn Zeit ist: Aufräumen']
   expect(reihe.map(r => z.indexOf(r)).every(i => i >= 0)).toBe(true)
   expect(reihe.map(r => z.indexOf(r))).toEqual([...reihe.map(r => z.indexOf(r))].sort((a, b) => a - b))
   const f = farben(baum)
   expect(f['Live falsch: Termin prüfen']).toEqual({ farbe: 'error', gedimmt: false })
   expect(f['rtk-Hook aus settings.json entfernen']).toEqual({ farbe: 'warning', gedimmt: false })
-  expect(f['01.01. 08:00 Alt fällig prüfen']).toEqual({ farbe: 'warning', gedimmt: false })
+  expect(f['01.01. 00:00 Alt fällig prüfen']).toEqual({ farbe: 'warning', gedimmt: false })
   // [klein] bleibt in Jetzt farbig statt grau
   expect(f['Wenn Zeit ist: Aufräumen']).toEqual({ farbe: 'suggestion', gedimmt: false })
   await pane.unmount()
@@ -224,7 +224,7 @@ test('Pane: Jetzt mit Icons vorn, Fälliges wandert nach Jetzt, Später steht ni
   const z = zeilen(await pane.drawn())
   expect(z).toContain('▾ Jetzt 4')
   expect(z).toContain('  🟠 rtk-Hook aus settings.json entfernen')
-  expect(z).toContain('  ⏰ 01.01. 08:00 Alt fällig prüfen')
+  expect(z).toContain('  ⏰ 01.01. 00:00 Alt fällig prüfen')
   expect(z.some(s => s.includes('Spät prüfen') || s.includes('Impressum-Antwort'))).toBe(false)
   await pane.unmount()
 })

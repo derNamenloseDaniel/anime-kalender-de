@@ -8,7 +8,8 @@ import { kanalImNamen } from './13-1-weg-adresse-bezugsweg.ts'
 
 /** Ein Kanal-Weg: `kanal` am Weg, oder ein Bezugsweg „Amazon Prime (Kanal)“ desselben Titels auf derselben Seite (der Rohfolgen-Weg aus `09-3` kennt seinen Kanal nicht). */
 function istKanalWeg(s: StreamLink, titel: Title): boolean {
-  if (s.kanal) return true
+  /* Eine Seite mit mehreren Kanälen trägt `kanaele`; nur ihr geerbtes Ja fällt, ein eigenes Urteil der Seite nicht. */
+  if (s.kanal || (s.dubAbgeleitet === 'kanal-erbt' && s.kanaele?.length)) return true
   return (titel.watchLinks ?? []).some((w) => w.kind === 'stream' && kanalImNamen(w.name) !== undefined && adressKern(w.url) === adressKern(s.url))
 }
 

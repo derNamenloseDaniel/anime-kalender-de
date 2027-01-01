@@ -54577,7 +54577,6 @@
   nurArtikel: true
   checkedAt: '2026-12-31'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1089809/streaming-guide-53-2026/ (2026-12-27): „31. Dezember: »Dragon Ball Super: Super Hero« Laufzeit: 99 Minuten Sprache: Deutsch Stream: Joyn (nach der TV-Ausstrahlung auf ProSieben MAXX)“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 # --- Anime2You-Automatik, 2027-01-01: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
 
 - anilistId: 20802
@@ -54587,7 +54586,6 @@
   nurArtikel: true
   checkedAt: '2027-01-01'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 1 – Reunion« Laufzeit: 96 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
-
 - anilistId: 21596
   title: "Digimon Adventure tri. - Chapter 3: Confession"
   platform: joyn
@@ -55063,7 +55061,6 @@
       checked: [1, 3]
   checkedAt: '2026-10-16'
   note: "Folgen 1–3 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, es-ES|Spanisch (Spanien), pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 3: Reign of Winter"
-
 # --- Anime2You-Automatik, 2027-01-01: Synchro-Aussage im Artikel, Titel und Weg eindeutig ---
 
 - anilistId: 97981
@@ -55073,3 +55070,170 @@
   nurArtikel: true
   checkedAt: '2027-01-01'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/ (2027-01-01): „»Mary und die Blume der Hexen« Laufzeit: 103 Minuten Sprache: Deutsch“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+# --- Aus dem Browser gemeldet, abgeholt am 2027-01-01 ---
+
+- anilistId: 269
+  title: "Bleach"
+  platform: disneyplus
+  url: https://www.disneyplus.com/de-de/series/bleach/6g48QKlgQdWK
+  dub: true
+  checkedAt: '2026-09-25'
+  note: "Folgen 1–366 mit deutschem Ton — Tonspuren: de, en, es-419, fr-FR, ja, pt-BR"
+- anilistId: 5277
+  title: "Sekirei: Pure Engagement"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GJ7PZZNP
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-09-28'
+  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GJ7PZZNP: alle 14 Folgen geprüft, Abos: aniversede, zugang=abo, gti=amzn1.dv.gti.c5a55939-852f-4707-8722-0b8e3193eb95 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: -33765
+  title: "My Little Pony - Freundschaft ist Magie"
+  platform: primevideo
+  url: https://watch.amazon.de/detail?gti=amzn1.dv.gti.94a9f6d9-5665-d8c6-5364-5222c3b2847e
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 1
+      dub: true
+      checked: [1]
+    - from: 4
+      to: 5
+      dub: true
+      checked: [4, 5]
+    - from: 8
+      to: 8
+      dub: true
+      checked: [8]
+    - from: 10
+      to: 11
+      dub: true
+      checked: [10, 11]
+    - from: 13
+      to: 13
+      dub: true
+      checked: [13]
+    - from: 17
+      to: 17
+      dub: true
+      checked: [17]
+    - from: 19
+      to: 21
+      dub: true
+      checked: [19, 20, 21]
+    - from: 23
+      to: 23
+      dub: true
+      checked: [23]
+    - from: 28
+      to: 29
+      dub: true
+      checked: [28, 29]
+    - from: 33
+      to: 33
+      dub: true
+      checked: [33]
+    - from: 35
+      to: 38
+      dub: true
+      checked: [35, 36, 37, 38]
+    - from: 41
+      to: 42
+      dub: true
+      checked: [41, 42]
+    - from: 44
+      to: 45
+      dub: true
+      checked: [44, 45]
+    - from: 47
+      to: 47
+      dub: true
+      checked: [47]
+    - from: 51
+      to: 84
+      dub: true
+      checked: [51, 52, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84]
+    - from: 86
+      to: 91
+      dub: true
+      checked: [86, 87, 88, 89, 90, 91]
+    - from: 118
+      to: 132
+      dub: true
+      checked: [118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132]
+    - from: 135
+      to: 221
+      dub: true
+      checked: [135, 136, 137, 138, 139, 140, 141, 142, 143]
+  staffelnGemessen: [1, 2, 3, 4, 6, 7, 8, 9]
+  checkedAt: '2026-10-12'
+  note: "Folge 1 mit deutschem Ton, 2–3 ungeprüft, Folgen 4–5 mit deutschem Ton, 6–7 ungeprüft, Folge 8 mit deutschem Ton, 9–9 ungeprüft, Folgen 10–11 mit deutschem Ton, 12–12 ungeprüft, Folge 13 mit deutschem Ton, 14–16 ungeprüft, Folge 17 mit deutschem Ton, 18–18 ungeprüft, Folgen 19–21 mit deutschem Ton, 22–22 ungeprüft, Folge 23 mit deutschem Ton, 24–27 ungeprüft, Folgen 28–29 mit deutschem Ton, 30–32 ungeprüft, Folge 33 mit deutschem Ton, 34–34 ungeprüft, Folgen 35–38 mit deutschem Ton, 39–40 ungeprüft, Folgen 41–42 mit deutschem Ton, 43–43 ungeprüft, Folgen 44–45 mit deutschem Ton, 46–46 ungeprüft, Folge 47 mit deutschem Ton, 48–50 ungeprüft, Folgen 51–84 mit deutschem Ton, 85–85 ungeprüft, Folgen 86–91 mit deutschem Ton, 92–117 ungeprüft, Folgen 118–132 mit deutschem Ton, 133–134 ungeprüft, Folgen 135–221 mit deutschem Ton — Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0DSBSL3ZK: alle 26 Folgen geprüft, Abos: Prime, zugang=abo_und_kauf, gti=amzn1.dv.gti.ca7a2ed9-0b31-423b-8639-21819d74ffc1"
+- anilistId: 249
+  title: "InuYasha"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FW2J99HL
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–167 mit deutschem Ton — Tonspuren: Deutsch, Deutsch [Audiobeschreibung], 日本語 — Amazon-Seite B0D5293PDZ: alle 28 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.22860e10-f9fa-4a26-8fcd-1eab61eb529b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 249
+  title: "InuYasha"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FW2J99HL
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–167 mit deutschem Ton — Tonspuren: Deutsch, Deutsch [Audiobeschreibung], 日本語 — Amazon-Seite B0CVGSFPWY: alle 28 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.5e266b0c-65c2-4dea-bc0d-05a0b60da17c — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 249
+  title: "InuYasha"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0D6NNGL96
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–167 mit deutschem Ton — Tonspuren: Deutsch, Deutsch [Audiobeschreibung], 日本語 — Amazon-Seite B0D5293PDZ: alle 28 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.22860e10-f9fa-4a26-8fcd-1eab61eb529b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 249
+  title: "InuYasha"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0D6NNGL96
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–167 mit deutschem Ton — Tonspuren: Deutsch, Deutsch [Audiobeschreibung], 日本語 — Amazon-Seite B0CVGSFPWY: alle 28 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.5e266b0c-65c2-4dea-bc0d-05a0b60da17c — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 110733
+  title: "Zombie Land Saga Revenge"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CH5GN3JW
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: Deutsch, English, Русский, 日本語 — Amazon-Seite B0CH5GN3JW: alle 12 Folgen geprüft, Abos: crunchyrollde, zugang=abo_und_kauf, gti=amzn1.dv.gti.33b63d57-dae5-43b8-aa31-3e21b8636da0 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 20606
+  title: "Black Butler: Book of Circus"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CVF6Q2JS
+  kanalMessung: nein
+  checkedAt: '2026-12-06'
+  note: "Folgen 1–10 ohne deutschen Ton — Tonspuren: English, English [Audio Description], Español (Latinoamérica), Español (Latinoamérica) [descripción de audio], Português (Brasil), Português (Brasil) [Descrição do áudio], 日本語 — Amazon-Seite B0CVF6Q2JS: alle 10 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.f496b366-f273-43fb-be2f-b98e707a6b0a — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 232
+  title: "Cardcaptor Sakura"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GYDLTDD8
+  kanalMessung: nein
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–70 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0GWVR4Q9Z: alle 24 Folgen geprüft, Abos: animedigitalde, zugang=abo, gti=amzn1.dv.gti.600a562d-6da2-4cde-8f2b-065d15489e19 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 232
+  title: "Cardcaptor Sakura"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GYDLTDD8
+  kanalMessung: nein
+  checkedAt: '2026-12-25'
+  note: "Folgen 1–70 ohne deutschen Ton — Tonspuren: 日本語 — Amazon-Seite B0H2PWXL7B: alle 11 Folgen geprüft, Abos: animedigitalde, zugang=abo, gti=amzn1.dv.gti.98c9d289-ed03-4d3a-9990-cdf027abc98c — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 4752
+  title: "Vampire Knight Guilty"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0FJYPGRW4
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: Deutsch, English, 日本語 — Amazon-Seite B0FJYPGRW4: alle 13 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.fbcb7512-87cb-47a7-b132-5b3d52be8508 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

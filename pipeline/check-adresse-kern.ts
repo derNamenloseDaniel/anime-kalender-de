@@ -2,7 +2,7 @@
  * Direkte Zusicherungen zu `shared/adresse-kern.ts`: Kern ohne Protokoll, Parameter und Schrägstrich; Amazon über die Kennung,
  * YouTube und Awin über ihren Parameter; Sammelseiten; Staffelmarke nur bei Netflix. Läuft in `check:logic`.
  */
-import { adressGleich, adressKern, crunchyrollKern, istSammelKern, ohneStaffelMarke } from '../shared/adresse-kern.ts'
+import { adressGleich, adressKern, crunchyrollKern, istSammelKern, ohneNetflixSprache, ohneStaffelMarke } from '../shared/adresse-kern.ts'
 import { schluesselAdresse } from './lib/zuordnung.ts'
 
 let fehler = 0
@@ -38,6 +38,8 @@ for (const [name, kern] of [['adressKern', adressKern], ['schluesselAdresse', sc
   pruefe(`${name}: nur vor /title/`, kern('https://www.netflix.com/de/browse'), 'netflix.com/de/browse')
   pruefe(`${name}: nur Netflix`, kern('https://www.example.com/de/title/1'), 'example.com/de/title/1')
 }
+
+pruefe('ohneNetflixSprache lässt einen fremden Pfad stehen', ohneNetflixSprache('netflix.com/de-en/watch/1'), 'netflix.com/de-en/watch/1')
 
 // adressGleich
 pruefe('Amazon gleich trotz Pfadform', adressGleich('https://amazon.de/dp/B0ABCDEFGH', 'https://www.amazon.de/gp/video/detail/B0ABCDEFGH'), true)

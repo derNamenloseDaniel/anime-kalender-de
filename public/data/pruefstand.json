@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2027-01-01T14:58:40.444Z",
+ "erzeugtAm": "2027-01-01T15:26:06.466Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -495,7 +495,7 @@
    "gemeldet": 1009,
    "gesamt": 1111,
    "offen": 102,
-   "ohneSeite": 16,
+   "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81272431",
    "ziele": [
     {

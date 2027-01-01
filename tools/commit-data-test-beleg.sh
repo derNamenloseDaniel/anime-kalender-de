@@ -99,6 +99,7 @@ pruefe "Commit trägt die Beleg-Zeile" ja "$([ -n "$(beleg_im_fernstand)" ] && e
 echo "Lesespur von anderem Code: alles läuft"
 SPUR_CODE=alt mit_spur spur-alt
 pruefe "check:logic einmal, nichts ausgelassen" "1 " "$(aufrufe spur-alt check:logic) $(ausgelassen spur-alt)"
+pruefe "check:logic ohne --ohne aufgerufen" 0 "$(aufrufe spur-alt --ohne)"
 pruefe "Log nennt den Grund" ja "$(grep -q 'check:logic voll: seit der Spur geändert: tools/logik-spur.mjs' "$ARBEIT/spur-alt/log.txt" && echo ja || echo nein)"
 
 echo "Lesespur fehlt: alles läuft"

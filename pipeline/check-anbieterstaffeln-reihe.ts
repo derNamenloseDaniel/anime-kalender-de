@@ -71,7 +71,7 @@ gleich('InuYasha: Staffel 4 bleibt beim Auftragstitel', bereiche(urteil(inu, ket
 /* Avatar: Prime führt 20/19/21, wir 20/20/21 — unsere Staffelgrenzen zählen, Buch 3 beginnt bei 41. */
 const avatar: KettenTitel[] = [{ id: -246, folgen: 61, schnitt: [20, 20, 21] }]
 gleich('Avatar: Buch 3 beginnt bei 41', bereiche(urteil(staffeln(20, 19, 21), avatar, 3)), '1-39,41-61')
-gleich('Cartoon: eine Staffel länger als unsere, Summe ungenau', urteil(staffeln(20, 21, 19), avatar, 3), null)
+gleich('Cartoon: eine Staffel länger als unsere, Summe ungenau', urteil(staffeln(19, 21, 20), avatar, 3), null)
 gleich('Eine Folge zu viel: zwei Befunde, keine Aussage', bereiche(urteil([...Array.from({ length: 14 }, (_, n) => zeile(1, 14, { folge_nr: n + 1, befund: n ? 'dub' : 'kein_dub' }))], kette(13), 1)), null)
 gleich('Eine Folge zu viel: ein Befund gilt', bereiche(urteil(Array.from({ length: 14 }, (_, n) => zeile(1, 14, { folge_nr: n + 1 })), kette(13), 1)), '1-13')
 gleich('Avatar: gemessene Staffeln', urteil(staffeln(20, 19, 21), avatar, 3)?.staffeln, [1, 2, 3])

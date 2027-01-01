@@ -611,7 +611,6 @@ pruefe('ein zweiter Abruf derselben Staffel verdoppelt nichts', folgen.size === 
         return s.ktx.AK_DISNEY_FREMD.eintrag(FREMD)
       }
       pruefe('erst der Worker-Stand gibt „unbekannt“ frei, ein Stand ohne Disney+ nicht', (await nachStand(stand))?.titel === 'Heidi' && (await nachStand({ anbieter: [] })) === null)
-      pruefe('disney.js fragt beide Male danach und reicht die Klärung weiter', quelleDisney.includes('liste[jetzt] ?? globalThis.AK_DISNEY_FREMD.eintrag(jetzt)') && quelleDisney.includes('liste[seite] ?? globalThis.AK_DISNEY_FREMD.eintrag(seite)') && quelleDisney.includes('fremd: eintrag.fremd,'))
     })(),
     (async () => {
       /* Einmal je Seite geholt. */

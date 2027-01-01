@@ -50,6 +50,8 @@ export function verteileWege(titel: Title[], jw: Record<string, Befund>, ungepru
  */
 function fehltBeimAnbieter(t: Title, jw: Record<string, Befund>, weg: StreamLink): (nr: number) => boolean {
   if (t.staffelnQuelle !== 'justwatch') return () => false
-  const fuehrt = new Map((jw[t.id]?.staffeln ?? []).map((s) => [s.nr, (s.angebote ?? []).some((a) => nennt(a.anbieter, weg))]))
+  /* Die Amazon-Seite führt auch Staffeln, die es dort nur über einen Kanal gibt (Sylvanian Families: Staffel 1 und 3 bei RTL+ Max). */
+  const amazon = weg.platform === 'primevideo' && !weg.kanal
+  const fuehrt = new Map((jw[t.id]?.staffeln ?? []).map((s) => [s.nr, (s.angebote ?? []).some((a) => nennt(a.anbieter, weg) || (amazon && /amazon/i.test(a.anbieter)))]))
   return (nr) => fuehrt.get(nr) === false && [...fuehrt.values()].some(Boolean)
 }

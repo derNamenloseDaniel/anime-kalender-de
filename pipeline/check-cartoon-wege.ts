@@ -87,6 +87,11 @@ const disney = (quelle: 'justwatch' | 'tmdb'): Title => ({ ...titel(-9, quelle),
 const nachBau = (t: Title, befund: ReturnType<typeof nurStaffel1>) => (verteileWege([t], { '-9': befund }, new Set()), teile(t.streams))
 pruefe('Bau: JustWatch nennt Disney+ nur bei Staffel 1, Staffel 2 bekommt keinen Weg', nachBau(disney('justwatch'), nurStaffel1('Disney Plus')) === '1-13')
 pruefe('Bau: JustWatch kennt Disney+ bei keiner Staffel, das Schweigen nimmt nichts weg', nachBau(disney('justwatch'), nurStaffel1('Netflix')) === '1-13,14-23')
+const zweiStaffeln = (erste: string, zweite: string) => ({ geprueftAm: '2027-01-01', staffeln: [{ nr: 1, folgen: 13, angebote: angebot(erste) }, { nr: 2, folgen: 10, angebote: angebot(zweite) }] })
+const prime = (kanal?: string): Title => ({ ...titel(-9, 'justwatch'), streams: [{ platform: 'primevideo', url: 'x', dub: true, ...(kanal ? { kanal } : {}), dubRanges: [{ from: 1, to: 13, dub: true }] }] }) as unknown as Title
+pruefe('Bau: Die Amazon-Seite behält eine Staffel, die es dort nur über einen Kanal gibt', nachBau(prime(), zweiStaffeln('Amazon Prime Video', 'RTL+ Max Amazon Channel')) === '1-13,14-23')
+pruefe('Bau: Die Amazon-Seite verliert eine Staffel, die nur ein anderer Anbieter führt', nachBau(prime(), zweiStaffeln('Amazon Prime Video', 'Netflix')) === '1-13')
+pruefe('Bau: Ein Kanal-Weg zählt fremde Amazon-Angebote nicht mit', nachBau(prime('RTL+ Max'), zweiStaffeln('RTL+ Max Amazon Channel', 'Amazon Prime Video')) === '1-13')
 pruefe('Bau: bei TMDB-Staffeln gelten JustWatchs Nummern nicht, beide Wege bleiben', nachBau(disney('tmdb'), nurStaffel1('Disney Plus')) === '1-13,14-23')
 
 if (fehler) {

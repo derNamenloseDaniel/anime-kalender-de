@@ -42,6 +42,8 @@ type Kulisse = {
   zugang527?: string
   /** Anime-Titel mit 25 Minuten und TOGGO-Link; die Serie dahinter hat laut Maßen so viele Minuten. */
   laufzeit?: number
+  /** Kennung dieses Titels; sonst 900001. */
+  laufzeitId?: number
   /** Anzahl der Einträge in `tg` der Detaildatei von 527. */
   tg?: number
 }
@@ -56,7 +58,7 @@ function lauf(k: Kulisse): { status: number | null; aus: string } {
     const mitLaufzeit = k.laufzeit !== undefined
     const toggo = { katalog: [...katalog(k.leer), ...(mitLaufzeit ? [serie] : [])], masse: mitLaufzeit ? { VSE777: { folgen: 78, minuten: k.laufzeit, staffeln: 1 } } : {}, titel: {} }
     writeFileSync(join(wurzel, 'data/toggo.json'), JSON.stringify(toggo))
-    const laufzeitTitel = { id: 900001, titleEn: 'Laufzeit Fixture', runtimeMin: 25, watchLinks: [{ name: 'TOGGO', url: `${B}/laufzeit-fig/serien/laufzeit-serie`, kind: 'stream', zugang: 'kostenlos' }] }
+    const laufzeitTitel = { id: k.laufzeitId ?? 900001, titleEn: 'Laufzeit Fixture', runtimeMin: 25, watchLinks: [{ name: 'TOGGO', url: `${B}/laufzeit-fig/serien/laufzeit-serie`, kind: 'stream', zugang: 'kostenlos' }] }
     writeFileSync(join(wurzel, 'public/data/titles.json'), JSON.stringify([...titel(k.pokemon, k.zugang527), ...(mitLaufzeit ? [laufzeitTitel] : [])]))
     if (k.tg !== undefined) {
       mkdirSync(join(wurzel, 'public/data/folgen'), { recursive: true })
@@ -92,6 +94,8 @@ fall('Pokémon 1564 ohne Link unter dem Stand: grün', { pokemon: { 1564: null }
 fall('Pokémon 527 mit Zugang „kauf“ auf kostenloser Serie: rot', { zugang527: 'kauf' }, 1, 'Stand 0, nur sinken: 527')
 fall('Titel mit 25 min auf TOGGO-Serie mit 12 min (Wickie 1974 gegen 2014): rot mit Marke', { laufzeit: 12 }, 1, '"titleId":900001,"pruefung":"toggo-seiten"')
 fall('… die Meldung nennt die Laufzeit-Regel', { laufzeit: 12 }, 1, 'TOGGO-Serie anderer Laufzeit (Faktor außerhalb 0,6 bis 1,65), Fehlzuordnung (unter „falsch“ in data/curated/toggo-seiten.yaml eintragen): 900001')
+fall('Bakugan (108852) mit 25 min auf TOGGO-Serie mit 11 min, zwei Hälften je Folge: grün', { laufzeit: 11, laufzeitId: 108852 }, 0, 'TOGGO-Seiten: 13 Titel', 'FEHLER')
+fall('Bakugan (108852) auf einer Serie mit 24 min: rot, die Prüfung bleibt für ihn an', { laufzeit: 24, laufzeitId: 108852 }, 1, '"titleId":108852,"pruefung":"toggo-seiten"')
 fall('Titel mit 25 min auf TOGGO-Serie mit 24 min: grün', { laufzeit: 24 }, 0, 'TOGGO-Seiten: 13 Titel', 'FEHLER')
 fall('`tg` von 527 mit 1 statt 5 Staffeln: rot mit Marke', { tg: 1 }, 1, '"titleId":527,"pruefung":"toggo-seiten","grund":"TOGGO-Link fehlt"')
 fall('`tg` von 527 mit allen 5 Staffeln: grün', { tg: 5 }, 0, 'fest fehlend 0 (Stand 0)', 'FEHLER')

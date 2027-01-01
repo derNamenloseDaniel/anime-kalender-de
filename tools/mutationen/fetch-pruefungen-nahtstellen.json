@@ -62,7 +62,7 @@
   },
   {
     "name": "Abholer: Kopfzeilen des Eintrags nicht geschrieben",
-    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "kopfZeilenDerGruppe({ zeilen, id, t, p, gruppe })", "ersetze": "void 0" }],
+    "aenderungen": [{ "datei": "pipeline/fetch-pruefungen.ts", "suche": "kopfZeilenDerGruppe({ zeilen, id, t, p: belegP, gruppe })", "ersetze": "void 0" }],
     "tests": ["npx tsx pipeline/check-fetch-pruefungen-nahtstellen.ts", "npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
   },
   {

@@ -21,3 +21,4 @@ Teile von `docs/wissen/quellen.md`, neue Abschnitte. Einstieg: [quellen.md](../q
 - [Neue Disc-Termine aus Monatsübersicht und Verschiebungstabelle (28.12.2026, N186)](disc-termine-aus-uebersicht-und-tabelle-28-12-2026.md)
 - [Disc: Verschiebung gegen alten aniSearch-Tag (28.12.2026, N180)](disc-verschiebung-gegen-alten-anisearch-tag-28-12-2026.md)
 - [aniSearch: Bewertungsteil umgebaut (29.12.2026)](anisearch-bewertungsteil-umgebaut-29-12-2026.md)
+- [Amazon: halb geladene Folgenliste belegt kein „kein Deutsch“ (01.01.2027)](amazon-halb-geladene-folgenliste-01-01-2027.md)

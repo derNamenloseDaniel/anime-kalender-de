@@ -1,0 +1,6 @@
+[
+  {"name":"Player im Prüffenster: Kontrolle (unmutiert)","aenderungen":[],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-player-frame.test.cjs"]},
+  {"name":"Player im Prüffenster: zählt wieder","aenderungen":[{"datei":"extension/amazon-player.js","suche":"if (window !== window.top && window.name === 'ak-durchgang') return false","ersetze":""}],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-player-frame.test.cjs"]},
+  {"name":"Player im Prüffenster: jedes Fenster in der Seite","aenderungen":[{"datei":"extension/amazon-player.js","suche":" && window.name === 'ak-durchgang') return false","ersetze":") return false"}],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-player-frame.test.cjs"]},
+  {"name":"Player im Prüffenster: der Name allein genügt","aenderungen":[{"datei":"extension/amazon-player.js","suche":"if (window !== window.top && window.name","ersetze":"if (window.name"}],"tests":["node --require ./extension/test-kontext.cjs extension/amazon-player-frame.test.cjs"]}
+]

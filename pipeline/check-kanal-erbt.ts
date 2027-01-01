@@ -13,7 +13,9 @@ import { lueckeOhneAnbieter } from '../web/src/components/detail/folgen-ohne-anb
 import { addDays, todayIso } from '../shared/time.ts'
 import { kanalErbtVomAnbieter } from './bau/kanal-erbt-anbieter.ts'
 import { belegteDeutscheSynchro, ersterTerminMitGrund } from './bau/nebendateien.ts'
-import { geerbteWege } from '../shared/kanal-anbieter.ts'
+import { anbieterDerKanaele, geerbteWege } from '../shared/kanal-anbieter.ts'
+import { istLautAnbieter } from '../shared/saison.ts'
+import { kanalQuelle } from '../web/src/components/detail/prime-kanal.ts'
 import { baueNews, type NewsHistorie } from './lib/news.ts'
 import { deutschNurAusSpracheTermin } from './lib/pruefung.ts'
 import { unbedingteAufrufe } from './lib/unbedingte-aufrufe.ts'
@@ -70,6 +72,29 @@ pruefe('Kanal ohne Anbieter-Weg im Bestand (Aniverse): unberührt', erbe([cr({ d
 pruefe('Prime ohne Kanal-Angabe: unberührt', erbe([cr({ dub: true }), kanal({ kanal: undefined })]).weg.dub === undefined)
 pruefe('Kanal-Angabe an einem anderen Anbieter-Weg (Netflix): unberührt', erbe([cr({ dub: true }), kanal({ platform: 'netflix' })]).weg.dub === undefined)
 pruefe('Weg des Kanals nur noch als Vermerk: unberührt', erbe([cr({ dub: true }), kanal({ entferntAm: '2026-09-01' })]).weg.dub === undefined)
+
+/* Eine Seite mit mehreren Kanälen trägt `kanaele` statt `kanal` (Spy × Family 140960: RTL+ und Crunchyroll, 01.01.2027). */
+const mehrere = (extra: Partial<StreamLink> = {}): StreamLink => kanal({ kanal: undefined, kanaele: ['RTL+', 'Crunchyroll'], ...extra })
+pruefe('Die Anbieter hinter den Kanälen: unbekannte fallen weg, ein einzelner Kanal geht vor', anbieterDerKanaele(mehrere()).join() === 'crunchyroll' && anbieterDerKanaele(mehrere({ kanal: 'ADN' })).join() === 'adn')
+const spy = erbe([cr({ dub: true, dubRanges: bereiche }), mehrere()])
+pruefe('Spy × Family: zwei Kanäle, Crunchyroll Ja: die Seite bekommt Ja und die Bereiche', spy.weg.dub === true && spy.weg.dubAbgeleitet === 'kanal-erbt' && JSON.stringify(spy.weg.dubRanges) === JSON.stringify(bereiche) && spy.n === 1, spy)
+pruefe('Mehrere Kanäle, keiner mit eigenem Anbieter-Ja: bleibt offen', erbe([cr({ dub: true }), mehrere({ kanaele: ['RTL+', 'aniverse'] })]).weg.dub === undefined)
+pruefe('Mehrere Kanäle, Anbieter Nein: bleibt offen', erbe([cr({ dub: false }), mehrere()]).weg.dub === undefined)
+pruefe('Die Seite führt auch Prime selbst: kein Erbe, der Weg steht für Prime', erbe([cr({ dub: true }), mehrere({ imPrimeAbo: true })]).weg.dub === undefined)
+pruefe('Mehrere Kanäle an einem anderen Anbieter (Netflix): unberührt', erbe([cr({ dub: true }), mehrere({ platform: 'netflix' })]).weg.dub === undefined)
+pruefe('Die Anzeige nennt das Erbe „Deutsch“ wie beim Anbieter, nicht „laut Anbieter“', !istLautAnbieter(spy.weg, [cr({ dub: true }), spy.weg]))
+pruefe('Die Zahl der Folgen folgt dem Anbieter', kanalQuelle(spy.weg, [cr({ dub: true }), spy.weg])?.platform === 'crunchyroll')
+pruefe('Ein eigenes Ja der Seite mit mehreren Kanälen zählt selbst', kanalQuelle(mehrere({ dub: true }), [cr({ dub: true })]) === undefined)
+/* Demon Slayer Hashira Training 166240: Der Prime-Termin sagt „Synchro offen“, das geerbte Ja fällt; ein eigenes Ja der Seite bleibt. */
+const nachTermin = (weg: StreamLink): StreamLink => {
+  const t = { id: 166240, streams: [cr({ dub: true, dubRanges: bereiche }), weg] } as unknown as Title
+  kanalErbtVomAnbieter([t])
+  nimmKanalJaGegenSprachTermin([t], [{ titleId: 166240, platform: 'primevideo', sprache: 'offen' }] as unknown as Release[], [])
+  return t.streams![1]!
+}
+const ohneErbe = nachTermin(mehrere())
+pruefe('Termin „Synchro offen“: das geerbte Ja einer Seite mit mehreren Kanälen fällt samt Bereichen', ohneErbe.dub === undefined && ohneErbe.dubRanges === undefined && ohneErbe.dubAbgeleitet === undefined, ohneErbe)
+pruefe('Termin „Synchro offen“: ein eigenes Ja der Seite mit mehreren Kanälen bleibt', nachTermin(mehrere({ dub: true })).dub === true)
 
 /* Eigene Urteile des Kanals bleiben, Ja wie Nein. */
 const kanalNein = erbe([cr({ dub: true, dubRanges: bereiche }), kanal({ dub: false })])

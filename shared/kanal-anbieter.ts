@@ -11,10 +11,23 @@ declare module './types.ts' {
   }
 }
 
+export type KanalWeg = { platform?: string } & Partial<Pick<StreamLink, 'kanal' | 'kanaele' | 'imPrimeAbo'>>
+
+/**
+ * Die Anbieter hinter den Kanälen eines Prime-Wegs, in der Reihenfolge des Wegs. Eine Seite mit mehreren Kanälen („RTL+, Crunchyroll“: Spy × Family)
+ * nennt sie in `kanaele`; jeder davon ist ein eigener Zugang zur selben Seite. Führt die Seite auch Prime selbst (`imPrimeAbo`), steht der Weg für Prime,
+ * und ein Kanal sagt nichts über ihn.
+ */
+export function anbieterDerKanaele(s: KanalWeg): PlatformId[] {
+  if (s.platform !== 'primevideo') return []
+  const namen = s.kanal ? [s.kanal] : s.imPrimeAbo ? [] : (s.kanaele ?? [])
+  return namen.flatMap((k) => anbieterDesKanals(k) ?? [])
+}
+
 /** Der Anbieter-Weg desselben Titels (Crunchyroll, ADN), dessen belegtes Ja einen Prime-Kanal-Weg trägt; `entferntAm` markiert einen Weg, der nur noch als Vermerk steht. */
-export function anbieterWegMitJa(s: Pick<StreamLink, 'platform' | 'kanal'>, streams: StreamLink[]): StreamLink | undefined {
-  const plattform = s.platform === 'primevideo' ? anbieterDesKanals(s.kanal) : undefined
-  return plattform ? streams.find((q) => q.platform === plattform && q.dub === true && !q.entferntAm) : undefined // dub-lesart: irgendwie – jeder Weg mit Ja zählt (Menge/Weiche), auch ein abgeleiteter
+export function anbieterWegMitJa(s: KanalWeg, streams: StreamLink[]): StreamLink | undefined {
+  const plattformen = anbieterDerKanaele(s)
+  return streams.find((q) => plattformen.includes(q.platform) && q.dub === true && !q.entferntAm) // dub-lesart: irgendwie – jeder Weg mit Ja zählt (Menge/Weiche), auch ein abgeleiteter
 }
 
 /**
@@ -22,9 +35,9 @@ export function anbieterWegMitJa(s: Pick<StreamLink, 'platform' | 'kanal'>, stre
  * wie der Anbieter: Annahme nach Daniels Regel (Anbieter belegt → Prime-Kanal desselben Anbieters, 13.10./27.11.2026), kein eigener Beleg der
  * Kanal-Tonspur. Ein JustWatch-Nein an der Kanal-Seite schlägt sie schon im Bau (`kanalErbtVomAnbieter`: kein Erbe, kein „Deutsch“).
  */
-export function anbieterBelegtKanal(s: Partial<Pick<StreamLink, 'platform' | 'kanal'>>, streams: StreamLink[]): boolean {
-  const plattform = s.platform === 'primevideo' ? anbieterDesKanals(s.kanal) : undefined
-  return plattform !== undefined && streams.some((q) => q.platform === plattform && q.dub === true && !q.dubAbgeleitet && !q.dubHintOnly && !q.entferntAm)
+export function anbieterBelegtKanal(s: KanalWeg, streams: StreamLink[]): boolean {
+  const plattformen = anbieterDerKanaele(s)
+  return streams.some((q) => plattformen.includes(q.platform) && q.dub === true && !q.dubAbgeleitet && !q.dubHintOnly && !q.entferntAm)
 }
 
 /**

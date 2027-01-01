@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { loadKinoZuletzt } from '../../lib/data.ts'
+import { loadKinoZuletzt } from '../../lib/data-panel.ts'
 import type { Translate } from '../../lib/i18n.tsx'
 import { fragtKinoZuletzt, kinoMonatText } from './kino-zuletzt.ts'
 import type { berechneAntwort } from './antwort-berechnen.ts'

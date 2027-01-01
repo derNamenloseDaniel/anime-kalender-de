@@ -34,6 +34,19 @@ assert.deepEqual(FOLGETAG_ROUTEN.map((r) => [r.route, dateienFuer(r.route, '/gib
     rmSync(geteilt, { recursive: true, force: true })
   }
 }
+// Die große Titeldatei ist die, die der Bau führt: vor dem ersten Bestandsbau `titles.json`, danach `titles-rest.json`, nie beide
+{
+  const bau = mkdtempSync(path.join(tmpdir(), 'cls-titel-'))
+  try {
+    mkdirSync(path.join(bau, 'data'))
+    const titel = () => ['#/datenbank', '#/entdecken'].map((r) => dateienFuer(r, bau, SONNTAG).filter((d) => d.startsWith('titles') && d !== 'titles-core.json'))
+    assert.deepEqual(titel(), [['titles.json'], ['titles.json']])
+    writeFileSync(path.join(bau, 'data/titles-rest.json'), '{}')
+    assert.deepEqual(titel(), [['titles-rest.json'], ['titles-rest.json']])
+  } finally {
+    rmSync(bau, { recursive: true, force: true })
+  }
+}
 assert.deepEqual([RUHE_NACH_DATEI_MS, BELEGT_ANTEIL, RUHE_TAKT_MS], [1000, 0.5, 250])
 // Jede Route wartet auf ihre letzten Daten und auf das Paket ihrer Ansicht (die Woche steckt im Startskript)
 assert.deepEqual(

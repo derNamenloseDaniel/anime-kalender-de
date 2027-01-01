@@ -1,0 +1,5 @@
+kategorie: bugfix
+thema: deutsch
+titel: ['Rick and Morty', 'My Little Pony - Freundschaft ist Magie', 'Trolls - Die Party geht weiter!']
+wartetAuf: 'Nächster Bestandsbau nach dem Merge. Probe: Rick and Morty (-60625) hat in public/data/cartoons.json bei Netflix für die Staffeln 1 bis 8 (Folgen 1–81) dub: true.'
+seit: '2027-01-01'

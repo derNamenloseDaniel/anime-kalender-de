@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import type { Release, ReleaseEvent, Title } from '../shared/types.ts'
 import { pruefeWochenDatei, type WochenDatei } from '../shared/wochen-datei.ts'
 import { DB_KACHEL_DATEI, pruefeDatenbankKacheln } from '../shared/datenbank-kacheln.ts'
+import { TITEL_REST_DATEI, fuelleAuf, pruefeDuenneListe, type DuenneListe } from '../shared/titel-rest.ts'
 import { pruefeKachelDatei } from '../shared/wochen-kacheln.ts'
 import { entpackeKachel } from '../shared/wochen-packen.ts'
 import { ladeAkVon, uebersetzeDatei } from './lib/ausgabe-kennung.ts'
@@ -26,11 +27,24 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 function pruefeDatenbankDatei(lies: <T>(name: string) => T, uebersetzt: (name: string, daten: unknown) => unknown): void {
   const name = `${DB_KACHEL_DATEI}.json`
   if (!existsSync(`public/data/${name}`)) return pruefe(`public/data/${name} ist da (Bau: schreibeDatenbankKacheln, npm run data:build)`, false)
-  const [kacheln, titel] = [lies<Title[]>(name), lies<Title[]>('titles.json')]
-  const roh = pruefeDatenbankKacheln(kacheln, titel)
+  const [liste, titel, kern] = [lies<DuenneListe | Title[]>(name), lies<Title[]>('titles.json'), lies<Title[]>('titles-core.json')]
+  /* Aufgefüllt verglichen, mit dem Kern über titles.json wie auf der Seite; eine Datei aus einem Bau vor den dünnen Zeilen ist schon voll. */
+  const vergleiche = (roh: DuenneListe | Title[], voll: Title[], k: Title[]): string[] => {
+    const ganze = fuelleAuf(roh, k)
+    if (!ganze) return ['Die dünnen Zeilen passen nicht zu titles-core.json']
+    if (Array.isArray(roh)) return pruefeDatenbankKacheln(ganze, voll)
+    const kerne = new Map(k.map((t) => [t.id, t]))
+    return pruefeDatenbankKacheln(ganze.map((t) => ({ ...t, ...kerne.get(t.id) })), voll.map((t) => ({ ...t, ...kerne.get(t.id) })))
+  }
+  const roh = vergleiche(liste, titel, kern)
   pruefe(`Bestand: ${name} passt zu titles.json (Titel, Reihenfolge, Felder)`, roh.length === 0, roh.slice(0, 3))
-  const nach = pruefeDatenbankKacheln(uebersetzt(name, kacheln) as Title[], uebersetzt('titles.json', titel) as Title[])
+  const nach = vergleiche(uebersetzt(name, liste) as DuenneListe, uebersetzt('titles.json', titel) as Title[], uebersetzt('titles-core.json', kern) as Title[])
   pruefe(`Bestand: auch ${name} nach der Übersetzung in eigene Kennungen`, nach.length === 0, nach.slice(0, 3))
+  /* `titles-rest.json` entsteht erst mit dem nächsten Bau; bis dahin lädt die Seite titles.json. */
+  const rest = `${TITEL_REST_DATEI}.json`
+  if (!existsSync(`public/data/${rest}`)) return
+  const fehler = pruefeDuenneListe(uebersetzt(rest, lies<DuenneListe>(rest)) as DuenneListe, uebersetzt('titles.json', titel) as Title[], uebersetzt('titles-core.json', kern) as Title[])
+  pruefe(`Bestand: ${rest} und Kern ergeben titles.json, auch in eigenen Kennungen`, fehler.length === 0, fehler.slice(0, 3))
 }
 
 {

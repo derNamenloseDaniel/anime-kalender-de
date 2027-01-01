@@ -33,7 +33,7 @@ assert.deepEqual(LADEFAELLE.map((f) => `${f.erwartet}:${f.verhalten}`), [
 ])
 // Die Datenbank startet in der Vorgabe aus der Kopfdatei (N-591), sonst (hier mit ?sort=titel) aus der Kachel-Datei (PR 7166): jeder Fall hält seine eigene Datei an
 const dbDateien = LADEFAELLE.filter((f) => f.route.startsWith('#/datenbank') && f.verhalten === 'haengen').map((f) => `${f.route}|${f.datei.source}`)
-assert.deepEqual(dbDateien, ['#/datenbank?sort=titel|datenbank-kacheln\\.json', '#/datenbank?sort=titel|datenbank-kacheln\\.json', '#/datenbank|titles\\.json', '#/datenbank|datenbank-kopf\\.json'], 'Kachel-Datei lädt und hängt (nicht in der Vorgabe), Vollbestand und Kopfdatei hängen (in der Vorgabe)')
+assert.deepEqual(dbDateien, ['#/datenbank?sort=titel|datenbank-kacheln\\.json', '#/datenbank?sort=titel|datenbank-kacheln\\.json', '#/datenbank|titles(-rest)?\\.json', '#/datenbank|datenbank-kopf\\.json'], 'Kachel-Datei lädt und hängt (nicht in der Vorgabe), Vollbestand und Kopfdatei hängen (in der Vorgabe)')
 // Ohne Verzögerung gewinnt das Laden gegen das erste Zeichnen, und die Messung sieht den Sprung nicht (Prüfer 4042, N3)
 assert.ok(DATEN_VERZOEGERUNG_MS >= 200, `Datenverzögerung ${DATEN_VERZOEGERUNG_MS} ms ist zu klein`)
 // Warten auf Ereignisse statt feste Zeit ab dem Laden-Ereignis (N-756: bei ausgelastetem Rechner stand die Seite nach 1,5 s noch nicht, „News lädt“ fiel mit Hinweis 0 durch)

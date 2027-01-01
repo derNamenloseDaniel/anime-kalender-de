@@ -27,7 +27,8 @@ export function jwNeinAus(befunde: Record<string, JwBefund>, heute: string): (t:
  * Reborn as a Space Mercenary). Hat der Anbieter-Weg (Crunchyroll, ADN) ein belegtes Ja und der Kanal-Weg kein eigenes
  * Urteil, übernimmt der Kanal `dub` und `dubRanges`. Ein Nein oder ein offenes Urteil des Anbieters (Golden Wind, Hell Mode),
  * ein fehlender Anbieter-Weg, ein eigenes Urteil des Kanals (Ja oder Nein) und JustWatchs Ton an der Kanal-Seite (Flagge, `jwNein`)
- * bleiben unberührt: JustWatch zur selben Seite schlägt die Annahme. Gibt die Zahl der Wege zurück.
+ * bleiben unberührt: JustWatch zur selben Seite schlägt die Annahme. Nennt die Seite mehrere Kanäle (`kanaele`), genügt einer, dessen
+ * Anbieter Deutsch belegt (Spy × Family: RTL+ und Crunchyroll, 01.01.2027). Gibt die Zahl der Wege zurück.
  */
 export function kanalErbtVomAnbieter(titles: Iterable<Title>, jwNein: (t: Title, s: StreamLink) => boolean = () => false): number {
   let geerbt = 0

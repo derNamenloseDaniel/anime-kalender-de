@@ -1,5 +1,5 @@
 {
- "letzteId": 3751,
+ "letzteId": 3752,
  "tage": {
   "2026-12-25": {
    "durchgang-zaehlung|netflix": 3,
@@ -30,6 +30,9 @@
   "2026-12-31": {
    "wochenprogramm|crunchyroll": 24,
    "durchgang-zaehlung|netflix": 1
+  },
+  "2027-01-01": {
+   "wochenprogramm|crunchyroll": 1
   }
  }
 }

@@ -4,13 +4,13 @@
     "aenderungen": []
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:91 Parameter-Vorgabe → 0 gemergt",
+    "name": "tools/nacht-merger-welt.mjs:93 Parameter-Vorgabe → 0 gemergt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gemergt = new Set()",
         "ersetze": "gemergt = 0",
-        "zeile": 91
+        "zeile": 93, "zeilentext": "export function mitLaufSpeicher(gh, gemergt = new Set()) {"
       }
     ],
     "tests": [
@@ -289,13 +289,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:100 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:102 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gh(args)",
         "ersetze": "gh()",
-        "zeile": 100
+        "zeile": 102, "zeilentext": "if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))\nreturn gh(args)"
       }
     ],
     "tests": [
@@ -349,13 +349,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:99 === → !==",
+    "name": "tools/nacht-merger-welt.mjs:101 === → !==",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "args[0] === 'api'",
         "ersetze": "args[0] !== 'api'",
-        "zeile": 99
+        "zeile": 101, "zeilentext": "if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))"
       }
     ],
     "tests": [
@@ -364,13 +364,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:99 Zahl 0 → 1",
+    "name": "tools/nacht-merger-welt.mjs:101 Zahl 0 → 1",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "0",
         "ersetze": "1",
-        "zeile": 99
+        "zeile": 101, "zeilentext": "if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))"
       }
     ],
     "tests": [
@@ -394,13 +394,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:99 Zahl 1 → 0",
+    "name": "tools/nacht-merger-welt.mjs:101 Zahl 1 → 0",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "1",
         "ersetze": "0",
-        "zeile": 99
+        "zeile": 101, "zeilentext": "if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))"
       }
     ],
     "tests": [
@@ -484,13 +484,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:100 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:102 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gh(args)",
         "ersetze": "gh()",
-        "zeile": 100
+        "zeile": 102, "zeilentext": "if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))\nreturn gh(args)"
       }
     ],
     "tests": [
@@ -499,13 +499,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:100 Anweisung → if (false)",
+    "name": "tools/nacht-merger-welt.mjs:102 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "return gh(args)",
         "ersetze": "{ if (false) return gh(args) }",
-        "zeile": 100
+        "zeile": 102, "zeilentext": "if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))\nreturn gh(args)"
       }
     ],
     "tests": [
@@ -514,13 +514,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:100 Parameter am Aufrufort entfernt gh (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:102 Parameter am Aufrufort entfernt gh (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "gh(args)",
         "ersetze": "gh()",
-        "zeile": 100
+        "zeile": 102, "zeilentext": "if (args[0] === 'api' && FESTER_COMMIT.test(args[1] ?? '') && args.includes('--jq')) return gemerkt(JSON.stringify(args), () => gh(args))\nreturn gh(args)"
       }
     ],
     "tests": [
@@ -784,13 +784,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:291 Parameter am Aufrufort entfernt String (1. von 1)",
+    "name": "tools/nacht-merger-welt.mjs:302 Parameter am Aufrufort entfernt String (1. von 1)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "String(n)",
         "ersetze": "String()",
-        "zeile": 291
+        "zeile": 302, "zeilentext": "const exit = nachrechnenMain([String(n)], ghNachrechnen, (t) => meldungen.push(t), undefined, git, null, beleg)"
       }
     ],
     "tests": [
@@ -829,13 +829,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:303 Aufruf entfernt",
+    "name": "tools/nacht-merger-welt.mjs:314 Aufruf entfernt",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "void 0",
-        "zeile": 303
+        "zeile": 314, "zeilentext": "mergeMit5xxPruefung(gh, pr)"
       }
     ],
     "tests": [
@@ -844,13 +844,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:303 Argumente getauscht mergeMit5xxPruefung",
+    "name": "tools/nacht-merger-welt.mjs:314 Argumente getauscht mergeMit5xxPruefung",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(pr, gh)",
-        "zeile": 303
+        "zeile": 314, "zeilentext": "mergeMit5xxPruefung(gh, pr)"
       }
     ],
     "tests": [
@@ -859,13 +859,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:303 Parameter am Aufrufort entfernt mergeMit5xxPruefung (1. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:314 Parameter am Aufrufort entfernt mergeMit5xxPruefung (1. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(pr)",
-        "zeile": 303
+        "zeile": 314, "zeilentext": "mergeMit5xxPruefung(gh, pr)"
       }
     ],
     "tests": [
@@ -874,13 +874,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:303 Parameter am Aufrufort entfernt mergeMit5xxPruefung (2. von 2)",
+    "name": "tools/nacht-merger-welt.mjs:314 Parameter am Aufrufort entfernt mergeMit5xxPruefung (2. von 2)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(gh)",
-        "zeile": 303
+        "zeile": 314, "zeilentext": "mergeMit5xxPruefung(gh, pr)"
       }
     ],
     "tests": [
@@ -889,13 +889,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:303 Argument → Nachbar mergeMit5xxPruefung (1. durch 2.)",
+    "name": "tools/nacht-merger-welt.mjs:314 Argument → Nachbar mergeMit5xxPruefung (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(pr, pr)",
-        "zeile": 303
+        "zeile": 314, "zeilentext": "mergeMit5xxPruefung(gh, pr)"
       }
     ],
     "tests": [
@@ -904,13 +904,13 @@
     ]
   },
   {
-    "name": "tools/nacht-merger-welt.mjs:303 Argument → Nachbar mergeMit5xxPruefung (2. durch 1.)",
+    "name": "tools/nacht-merger-welt.mjs:314 Argument → Nachbar mergeMit5xxPruefung (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "tools/nacht-merger-welt.mjs",
         "suche": "mergeMit5xxPruefung(gh, pr)",
         "ersetze": "mergeMit5xxPruefung(gh, gh)",
-        "zeile": 303
+        "zeile": 314, "zeilentext": "mergeMit5xxPruefung(gh, pr)"
       }
     ],
     "tests": [

@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { duenneTermine, fuelleTermine, pruefeDuenneTermine, releaseStempel, type DuenneTermine } from '../shared/termin-duenn.ts'
+import { gleicheFelder } from '../shared/titel-rest.ts'
 import type { Release, ReleaseEvent } from '../shared/types.ts'
 import { eigeneKennungen, uebersetzteKopie } from '../tools/vite-kennungen.ts'
 import { vorladeSkript } from '../tools/vite-vorladen.ts'
@@ -78,6 +79,7 @@ pruefe('ein verlorener eigener Name fällt auf und nennt die Stelle', pruefeDuen
 pruefe('ein Feld zu viel fällt auf', pruefeDuenneTermine(mit(0, { ...duenn.termine[0], time: '10:00' }), VOLL, RELEASES).length === 1)
 pruefe('ein Termin zu viel fällt auf', pruefeDuenneTermine({ ...duenn, termine: [...duenn.termine, duenn.termine[0]!] }, VOLL, RELEASES).join() === 'Dünne Termine: 9 statt 8')
 pruefe('ein Termin zu wenig fällt auf', pruefeDuenneTermine({ ...duenn, termine: duenn.termine.slice(0, 7) }, VOLL, RELEASES).length === 2)
+pruefe('verglichen werden Felder und Werte, nicht ihre Reihenfolge', gleicheFelder({ a: 1, b: [2] }, { b: [2], a: 1 }) && !gleicheFelder({ a: 1 }, { a: 1, b: 2 }) && !gleicheFelder({ a: 1, b: 2 }, { a: 1 }) && !gleicheFelder({ a: 1 }, { a: 2 }) && !gleicheFelder({ a: undefined }, { b: undefined }))
 pruefe('fremde Releases fallen auf', pruefeDuenneTermine(duenn, VOLL, [A]).length === 1)
 
 console.log('\nSeitenbau: beide Kopien tragen die Datei, mit unseren Kennungen')
@@ -91,7 +93,10 @@ console.log('\nSeitenbau: beide Kopien tragen die Datei, mit unseren Kennungen')
     pruefe('ohne Quellen entsteht nichts', ergaenzeDuenneTermine(quelle) === undefined)
     schreibe('events', VOLL)
     pruefe('ohne Releases auch nicht', ergaenzeDuenneTermine(quelle) === undefined && !existsSync(join(quelle, 'events-duenn.json')))
+    rmSync(join(quelle, 'events.json'))
     schreibe('releases', RELEASES)
+    pruefe('ohne Termine auch nicht', ergaenzeDuenneTermine(quelle) === undefined && !existsSync(join(quelle, 'events-duenn.json')))
+    schreibe('events', VOLL)
     writeFileSync(join(wurzel, 'data/kennungen.json'), JSON.stringify({ titel: [1, 2, 3, 8, 9].map((n) => [n, 900000 + n, 0]) }))
     const ziel = uebersetzteKopie(wurzel)
     const lies = <T>(ordner: string, n: string): T => JSON.parse(readFileSync(join(ordner, `${n}.json`), 'utf8')) as T
@@ -134,6 +139,9 @@ g.localStorage = { getItem: () => null, setItem() {}, removeItem() {} }
 g.__DATEI_KENNUNGEN__ = { 'events-duenn.json': 'k', 'events.json': 'k' }
 const { ladeTermine } = await import('../web/src/lib/titel-rest-laden.ts')
 const { loadDataset } = await import('../web/src/lib/data.ts')
+/* Derselbe Code in einem Bau, der die dünne Datei nicht führt: eigene Fassung des Moduls, weil die Tabelle beim Laden gelesen wird. */
+g.__DATEI_KENNUNGEN__ = { 'events.json': 'k' }
+const ohneDuenn = (await import(`../web/src/lib/data.ts${'?ohne-duenne-termine'}`)) as { loadDataset: typeof loadDataset }
 /** Fährt `tu` mit stummer Konsole; liefert Ergebnis oder Fehler und die abgerufenen Dateien. */
 async function lauf<T>(dateien: Record<string, unknown>, tu: (lade: <D>(datei: string) => Promise<D>) => Promise<T>): Promise<{ wert?: T; fehler?: string; gefragt: string[]; gewarnt: number }> {
   const gefragt: string[] = []
@@ -171,6 +179,8 @@ async function lauf<T>(dateien: Record<string, unknown>, tu: (lade: <D>(datei: s
   const voll = { 'titles-core.json': [], 'releases.json': RELEASES, 'meta.json': { genres: [] }, ...BEIDE }
   const d = await lauf(voll, () => loadDataset())
   pruefe('der Datensatz holt jede Datei einmal und die volle Terminliste gar nicht', [...d.gefragt].sort().join() === 'events-duenn.json,meta.json,releases.json,titles-core.json', d.gefragt)
+  const o = await lauf(voll, () => ohneDuenn.loadDataset())
+  pruefe('kennt der Bau die dünne Datei nicht, wird sie nicht gefragt', o.gefragt.includes('events.json') && !o.gefragt.includes('events-duenn.json') && gleich(o.wert?.events, VOLL), o.gefragt)
   pruefe('seine Termine sind die vollen', gleich(d.wert?.events, VOLL), d.wert?.events)
   pruefe('auch der Termin, dessen Release nur Untertitel hat und darum nicht gezeigt wird', d.wert?.events[3]?.titleId === 900002 && !d.wert.releaseBySlug.has('b'))
 }

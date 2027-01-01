@@ -13,8 +13,11 @@ name: Zug — Fahrt
 #  - workflow_dispatch: `start` baut die nächste Fahrt, `bau-deploy` startet Bau und Deploy (bestand-bauen.yml und deploy.yml überspringen Push-Läufe
 #    der Daten-App, sie laufen darum nicht von selbst), `urteil` fällt das Urteil für den Kettenlauf `lauf` auf `zug-fahrt` von Hand. Nur dort schiebt `schieben`
 #    main wirklich (Fast-Forward, danach Bau und Deploy); dazu muss `trocken` auf `nein` stehen. Von Hand ist `ja` (nichts schreiben) der sichere Weg.
-#  - Takt (ab 01.12.2026): Der Cloudflare-Wecker startet zu jeder geraden UTC-Stunde `start` ohne Eingaben, nur wenn der Zug Fracht hat (shared/weckplan.ts,
+#  - Takt (ab 01.12.2026): Der Cloudflare-Wecker startet zu jeder geraden UTC-Stunde `start` mit `ausloeser: takt`, nur wenn der Zug Fracht hat (shared/weckplan.ts,
 #    worker/src/wecker.ts). Die Vorgabe `trocken: auto` macht daraus `start --auto`: scharf nur, wenn tools/zug-aktiv.json auf main `aktiv: true` trägt, sonst trocken.
+#  - Von Hand (28.12.2026): Wecker und Handstart sehen für GitHub gleich aus (beide workflow_dispatch, gleiches Konto, gleiche Eingaben; Läufe 52290383156 und
+#    52306622980). Darum die eigene Eingabe `ausloeser`: Was nicht `takt` sagt, gilt als von Hand und wird abgewiesen, wenn es einer noch ausstehenden geplanten
+#    Fahrt des Berliner Tages den Platz nähme (handstartSperre in tools/zug-abfahrt.mjs).
 #
 # Zugänge: Das Token der Daten-App sieht nur der Checkout (Art `checkout` in tools/app-token-sperre.mjs); die App pusht, weil ein Push mit dem Workflow-Token keine
 # Kette startet. gh läuft mit dem Workflow-Token (PR anlegen und kommentieren, Läufe lesen, Bau und Deploy anstoßen). Ein PR, den dieses Token öffnet, startet
@@ -50,6 +53,11 @@ on:
         type: choice
         options: [auto, ja, nein]
         default: auto
+      ausloeser:
+        description: 'Nur der Wecker setzt takt. Von Hand: hand lassen; die Fahrt startet nur, wenn danach alle geplanten Fahrten des Tages noch unter die Tagesgrenze passen'
+        type: choice
+        options: [hand, takt]
+        default: hand
 
 permissions:
   contents: read
@@ -138,6 +146,7 @@ jobs:
           EREIGNIS: ${{ github.event_name }}
           MODUS: ${{ inputs.modus }}
           TROCKEN: ${{ inputs.trocken }}
+          AUSLOESER: ${{ inputs.ausloeser }}
           KETTENLAUF: ${{ inputs.lauf }}
           SCHIEBEN: ${{ inputs.schieben }}
           ZWEIG: ${{ github.event.workflow_run.head_branch }}
@@ -152,6 +161,8 @@ jobs:
             node tools/zug-fahrt.mjs "${args[@]}"
           elif [ "$TROCKEN" = nein ]; then
             node tools/zug-fahrt.mjs "$MODUS"
+          elif [ "$TROCKEN" = auto ] && [ "$MODUS" = start ] && [ "$AUSLOESER" = takt ]; then
+            node tools/zug-fahrt.mjs start --auto --takt
           elif [ "$TROCKEN" = auto ] && [ "$MODUS" = start ]; then
             node tools/zug-fahrt.mjs start --auto
           else

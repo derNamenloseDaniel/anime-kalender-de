@@ -7,6 +7,7 @@
 #
 # Aufruf: bash tools/pr-einreichen.sh [--ausnahme] "<Titel>" ["<Text für die Squash-Nachricht>"]
 # Sammelzug (Daniel, 01.12.2026): Steht `tools/zug-aktiv.json` auf an, ist die Basis `zug` und die PR-Tagesgrenze entfällt (die Fahrten begrenzen die Merges).
+# Ändert der Zweig gegenüber origin/main nur die Browser-Erweiterung (tools/pr-nur-erweiterung.mjs, 28.12.2026), ist die Basis von selbst main, ohne Label.
 # `--ausnahme` reicht am Zug vorbei auf main ein und setzt das Label `ausnahme` (nur Ausfall, falsche Daten live, Sicherheit; Tor: tools/zug-tor.mjs).
 # `PR_BASIS` setzt die Basis ausdrücklich. Der Text gehört beim Merge als --body in die Squash-Nachricht (das Skript druckt den Befehl); `deploy.yml` liest dort `[schlank]`.
 # Alles über REST (`gh api`): Cloud-Sitzungen sperren GraphQL, die `gh pr`-Befehle scheitern dort mit HTTP 403 (gemessen 27.11.2026).
@@ -45,9 +46,25 @@ konto_aus="$(gh api "users/$EIGNER" 2>&1 >/dev/null)" || case "$konto_aus" in
   *"HTTP 404"*) echo "✖ Einreichen abgebrochen: GET /users/$EIGNER liefert 404, das GitHub-Konto ist vermutlich markiert (Notbremse). Nichts gepusht." >&2; exit 1 ;;
 esac
 
-# Basis: --ausnahme → main, sonst PR_BASIS, sonst zug bei gelegtem Schalter, sonst main. Schalter über tools/zug-aktiv.mjs (Exit 0 = an; fehlt oder kaputt = aus).
+# Flacher Klon (N-626, N-628, N-629, 19.12.2026): die Vorprüfung scheiterte an „no merge base“. Erst vollständig holen (nie --depth/--deepen, das sperrt der Hook), dann main und zug auffrischen.
+# Beides bricht nie still ab: scheitert ein Fetch, steht die Meldung auf stderr, und die Vorprüfung entscheidet mit dem vorhandenen Stand.
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = true ]; then
+  git fetch -q --unshallow origin || echo "⚠ Klon ist flach und 'git fetch --unshallow origin' scheiterte; die Vorprüfung kann an „no merge base“ scheitern (dann von Hand vertiefen)." >&2
+fi
+git fetch -q origin main zug || echo "⚠ 'git fetch origin main zug' scheiterte; die Vorprüfung rechnet mit dem vorhandenen Stand von origin/main und origin/zug." >&2
+
+# Basis: --ausnahme → main, sonst PR_BASIS, sonst bei gelegtem Schalter main für reine Erweiterungs-PRs und zug für alle anderen, sonst main. Schalter über tools/zug-aktiv.mjs (Exit 0 = an; fehlt oder kaputt = aus).
 ZUG_AN=''
 if node tools/zug-aktiv.mjs 2>/dev/null; then ZUG_AN=1; fi
+# Nur Erweiterung? Jeder Fehler heißt nein, dann gilt der Zug. Ein Zweig von origin/zug trägt dessen Fracht mit und zählt darum als nein; die Zeile sagt, was hilft.
+NUR_ERWEITERUNG=''
+if [ -n "$ZUG_AN" ] && [ -z "$AUSNAHME" ]; then
+  if umfang="$(node tools/pr-nur-erweiterung.mjs origin/main HEAD 2>/dev/null)"; then
+    NUR_ERWEITERUNG=1
+  elif node tools/pr-nur-erweiterung.mjs origin/zug HEAD >/dev/null 2>&1; then
+    echo "⚠ Der Zweig ändert nur die Erweiterung, trägt aber Fracht von zug ($umfang). Ohne Zug nach main: git rebase --onto origin/main origin/zug $ZWEIG" >&2
+  fi
+fi
 if [ -n "$AUSNAHME" ]; then
   if [ "${PR_BASIS:-main}" != main ]; then
     echo "✖ --ausnahme geht nur auf main, PR_BASIS ist $PR_BASIS. Nichts gepusht." >&2
@@ -57,13 +74,16 @@ if [ -n "$AUSNAHME" ]; then
   echo "⚠ Ausnahme am Sammelzug vorbei (Basis main, Label ausnahme): nur bei Ausfall, falschen Daten live oder Sicherheit; der PR-Text nennt den Grund." >&2
 elif [ -n "${PR_BASIS:-}" ]; then
   BASIS="$PR_BASIS"
+elif [ -n "$NUR_ERWEITERUNG" ]; then
+  BASIS=main
+  echo "Nur Erweiterung ($umfang): Basis main, ohne Sammelzug und ohne Label."
 elif [ -n "$ZUG_AN" ]; then
   BASIS=zug
 else
   BASIS=main
 fi
-if [ -n "$ZUG_AN" ] && [ "$BASIS" = main ] && [ -z "$AUSNAHME" ]; then
-  echo "✖ Sammelzug an: Basis main nur mit --ausnahme (Ausfall, falsche Daten live, Sicherheit), sonst ohne PR_BASIS einreichen (Basis zug). Nichts gepusht." >&2
+if [ -n "$ZUG_AN" ] && [ "$BASIS" = main ] && [ -z "$AUSNAHME$NUR_ERWEITERUNG" ]; then
+  echo "✖ Sammelzug an: Basis main nur mit --ausnahme (Ausfall, falsche Daten live, Sicherheit) oder für reine Erweiterungs-PRs, sonst ohne PR_BASIS einreichen (Basis zug). Nichts gepusht." >&2
   exit 1
 fi
 if [ "$BASIS" != main ] && ! gh api "$REPO_PFAD/branches/$BASIS" --silent 2>/dev/null; then
@@ -130,13 +150,6 @@ if ! titel_taugt "$TITEL"; then
   echo "⚠ Titel „$ALT_TITEL“ ist der Zweigname; übernommen aus $herkunft: $TITEL" >&2
 fi
 
-# Flacher Klon (N-626, N-628, N-629, 19.12.2026): die Vorprüfung scheiterte an „no merge base“. Erst vollständig holen (nie --depth/--deepen, das sperrt der Hook), dann main und zug auffrischen.
-# Beides bricht nie still ab: scheitert ein Fetch, steht die Meldung auf stderr, und die Vorprüfung entscheidet mit dem vorhandenen Stand.
-if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = true ]; then
-  git fetch -q --unshallow origin || echo "⚠ Klon ist flach und 'git fetch --unshallow origin' scheiterte; die Vorprüfung kann an „no merge base“ scheitern (dann von Hand vertiefen)." >&2
-fi
-git fetch -q origin main zug || echo "⚠ 'git fetch origin main zug' scheiterte; die Vorprüfung rechnet mit dem vorhandenen Stand von origin/main und origin/zug." >&2
-
 # Vorprüfung (tools/pr-vorpruefung.mjs): fängt vor dem Push, was der CI-Prüfer sonst mit „ändern“ zurückgibt. Rot bricht ab.
 # Gibt es den PR schon, gilt seine (unveränderliche) Beschreibung, sonst der Text dieses Aufrufs.
 if [ -n "$(pr_feld number)" ]; then
@@ -160,6 +173,10 @@ fi
 echo "PR eingereicht: $PR_URL (Basis $BASIS)"
 if [ "$BASIS" = zug ]; then
   echo "Nächster Schritt: der Nacht-Merger nimmt den PR nach grüner Kette und Prüfer-Urteil ok in den Zug (Workflow-PRs von Hand, ebenfalls nach zug); die Fahrt bringt ihn nach main."
+  exit 0
+fi
+if [ "$BASIS" = main ] && [ -n "$NUR_ERWEITERUNG" ]; then
+  echo "Nächster Schritt: der Nacht-Merger nimmt den PR nach grüner Kette und Freigabe des Prüfers direkt nach main (alle 20 min)."
   exit 0
 fi
 echo "Nächster Schritt (kein Auto-Merge): node tools/pr-nachrechnen.mjs $PR_NR, bei Exit 0 dann:"

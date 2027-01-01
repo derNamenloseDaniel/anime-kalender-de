@@ -14,7 +14,7 @@ import { KONTO_ALARM, kontoMarkiert, meldeKontoMarkiert, mergebereitePrs, zugHat
  */
 export const STANDARD_REPO = 'derNamenloseDaniel/anime-kalender-de'
 const NACHT_MERGER = 'nacht-merger.yml'
-/** Der Start ist der Einsteigeschluss; ohne Eingaben läuft er als `start --auto` (scharf nur bei gelegtem Schalter auf main). */
+/** Der Start ist der Einsteigeschluss; er läuft als `start --auto --takt` (scharf nur bei gelegtem Schalter auf main, `eingaben` im Weckplan). */
 const ZUG_FAHRT = 'zug-fahrt.yml'
 
 export const KOPF = (env: Env) => ({
@@ -31,7 +31,7 @@ export async function letzteLaeufe(env: Env, repo: string, workflow: string): Pr
   return ((await r.json()) as { workflow_runs?: LaufStand[] }).workflow_runs ?? []
 }
 
-async function starte(env: Env, repo: string, workflow: string, jetzt: Date, schnell: boolean): Promise<void> {
+async function starte(env: Env, repo: string, workflow: string, jetzt: Date, schnell: boolean, eingaben?: Record<string, string>): Promise<void> {
   /* Doppelstarts abfangen: Am 05.10.2026 kamen zwei Starts im Abstand von zehn Sekunden; Ursache ungeklärt, der Schutz gilt unabhängig davon. */
   const laeufe = await letzteLaeufe(env, repo, workflow).catch(() => null)
   if (laeufe === null && schnell) {
@@ -45,7 +45,7 @@ async function starte(env: Env, repo: string, workflow: string, jetzt: Date, sch
   const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`, {
     method: 'POST',
     headers: KOPF(env),
-    body: JSON.stringify({ ref: 'main' }),
+    body: JSON.stringify({ ref: 'main', inputs: eingaben }),
   })
   if (r.status !== 204) console.error(`[wecker] ${repo}/${workflow}: HTTP ${r.status}`)
 }
@@ -72,7 +72,7 @@ export async function starteFaelligeLaeufe(env: Env, jetzt: Date = new Date(), n
     console.log('[wecker] zug-fahrt.yml: Zug leer, kein Start')
     faellig = faellig.filter((p) => p.workflow !== ZUG_FAHRT)
   }
-  await Promise.all(faellig.map((p) => starte(env, p.repo ?? STANDARD_REPO, p.workflow, jetzt, nurFuenfMinutenCron).catch((e) => fehlerLog(`[wecker] ${p.workflow}`, e))))
+  await Promise.all(faellig.map((p) => starte(env, p.repo ?? STANDARD_REPO, p.workflow, jetzt, nurFuenfMinutenCron, p.eingaben).catch((e) => fehlerLog(`[wecker] ${p.workflow}`, e))))
 }
 
 /** Der 5-Minuten-Cron: startet nur Einträge mit `auchImFuenfMinutenCron`. Zur vollen Stunde nicht: dort läuft zeitgleich der Stunden-Cron, zwei Aufrufe überholten sich beim Doppelstart-Schutz. */

@@ -30,7 +30,7 @@ interface Eingabe {
   jetzt?: Date
 }
 
-type Weg = { platform?: string; kanal?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; ergaenzteFolgen?: number[]; dub?: boolean; nachzumessen?: true; fenster?: StreamLink['fenster'] }
+type Weg = Partial<Pick<StreamLink, 'kanaele' | 'imPrimeAbo' | 'dubAbgeleitet'>> & { platform?: string; kanal?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; ergaenzteFolgen?: number[]; dub?: boolean; nachzumessen?: true; fenster?: StreamLink['fenster'] }
 
 type Bereiche = NonNullable<StreamLink['dubRanges']>
 

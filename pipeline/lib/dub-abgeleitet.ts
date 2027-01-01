@@ -1,9 +1,10 @@
 import type { StreamLink, Title } from '../../shared/types.ts'
+import { anbieterDerKanaele } from '../../shared/kanal-anbieter.ts'
 
-/** Hat der Weg die Form, in der der Bau sein Ja annimmt: Joyn, oder Prime mit Kanal? */
+/** Hat der Weg die Form, in der der Bau sein Ja annimmt: Joyn, oder Prime mit Kanal (auch mit mehreren auf einer Seite)? */
 function darfAbgeleitetSein(s: StreamLink): boolean {
   if (s.dubAbgeleitet === 'joyn-pauschal') return s.platform === 'joyn'
-  return s.platform === 'primevideo' && Boolean(s.kanal)
+  return s.platform === 'primevideo' && (Boolean(s.kanal) || anbieterDerKanaele(s).length > 0)
 }
 
 /** Zusicherung für die Auslieferung: `dubAbgeleitet` steht nur neben `dub: true` und nur an Joyn bzw. einem Prime-Kanal-Weg. */

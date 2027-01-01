@@ -91,6 +91,30 @@ console.log('\nfruehBilder: die ersten sechs Cover im Raster, gefunden über das
   pruefe('weniger als sechs Bilder: alle', fruehBilder({ querySelectorAll: () => bilderImRaster.slice(0, 3) }).length === 3)
 }
 
+console.log('\nMini-DOM: das Raster wird mit der echten Wahl gefunden (`tools/mini-dom.ts`):')
+{
+  const knoten = (name: string, merkmal?: string) => {
+    const k = new MiniKnoten(1, name, null)
+    if (merkmal) k.setAttribute(merkmal, '')
+    return k
+  }
+  const raster = knoten('div')
+  const zeile = raster.appendChild(knoten('div', 'data-kachel-bild'))
+  raster.appendChild(knoten('img'))
+  const tief = zeile.appendChild(knoten('img', 'data-kachel-bild'))
+  const flach = raster.appendChild(knoten('img', 'data-kachel-bild'))
+  raster.appendChild(knoten('img', 'data-anderes'))
+  const gefunden = fruehBilder(raster) as unknown[]
+  pruefe('nur Bilder mit dem Merkmal, auch verschachtelte, in Dokumentreihenfolge', gefunden.length === 2 && gefunden[0] === tief && gefunden[1] === flach, gefunden.length)
+  let meldung = ''
+  try {
+    raster.querySelectorAll('img')
+  } catch (e) {
+    meldung = (e as Error).message
+  }
+  pruefe('eine Wahl, die das Mini-DOM nicht kann, wirft', meldung === 'Mini-DOM: Wahl nicht unterstützt: img', meldung)
+}
+
 console.log('\nbeobachteFruehBilder: prüft im Takt, ruft einmal `frei`, räumt auf:')
 {
   let jetzt = 1000
@@ -167,11 +191,6 @@ pruefe('Kachel 6 und 7: noch keine Quelle (warten auf die ersten Bilder)', bilde
 
 console.log('\nDbRaster im Mini-DOM: Freigabe erreicht die späten Kacheln (Effekt, Ref, setFrei):')
 {
-  /* Das Mini-DOM kennt kein querySelectorAll; die Attrappe sucht wie der Browser nach dem Merkmal der Kachel. */
-  const proto = MiniKnoten.prototype as unknown as { querySelectorAll?: (wahl: string) => MiniKnoten[] }
-  proto.querySelectorAll = function (this: MiniKnoten, wahl: string) {
-    return this.finde((k) => `${k.localName}[data-kachel-bild]` === wahl && k.hasAttribute('data-kachel-bild'))
-  }
   const uhr = attrappeUhr()
   const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
   /* Takt des Beobachters: `setInterval` des Laufs wird festgehalten und von Hand ausgelöst (es zählt nur `complete`, nicht die Zeit). */
@@ -214,10 +233,7 @@ console.log('\nDbRaster im Mini-DOM: Freigabe erreicht die späten Kacheln (Effe
 
 console.log('\nDbRaster aus der Kopfdatei: ein Cover nach dem anderen')
 {
-  const proto = MiniKnoten.prototype as unknown as { querySelectorAll?: (wahl: string) => MiniKnoten[] }
-  proto.querySelectorAll = function (this: MiniKnoten, wahl: string) {
-    return this.finde((k) => `${k.localName}[data-kachel-bild]` === wahl && k.hasAttribute('data-kachel-bild'))
-  }
+  const proto = MiniKnoten.prototype
   const dom = installiereMiniDom({ ...attrappeUhr(), matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))
   const g = globalThis as unknown as Record<string, unknown>
   const echt = Object.fromEntries(['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'].map((n) => [n, g[n]]))

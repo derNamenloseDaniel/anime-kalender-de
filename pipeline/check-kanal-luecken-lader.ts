@@ -7,6 +7,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { gemischteTeilladung, zeilenBeiTeilladung } from './lib/teilladung.ts'
 
 const wurzel = mkdtempSync(join(tmpdir(), 'kanal-luecken-'))
 process.env.AK_ROOT = wurzel
@@ -16,6 +17,12 @@ const erwarte = (name: string, ist: unknown, soll: unknown) => {
   faelle++
   if (JSON.stringify(ist) !== JSON.stringify(soll)) fehler.push(`${name}: ${JSON.stringify(ist)} statt ${JSON.stringify(soll)}`)
 }
+
+erwarte('Teilladung: Zahl aller Zeilen', zeilenBeiTeilladung('Amazon-Seite B0SEITE005: nur 26 von 52 Folgen geladen'), 52)
+erwarte('Teilladung: nichts geladen ist ein Ladefehler, keine halbe Liste', zeilenBeiTeilladung('nur 0 von 12 Folgen geladen'), null)
+erwarte('Teilladung: ohne Notiz', zeilenBeiTeilladung(null), null)
+erwarte('gemischt: eine Notiz der Gruppe genügt', gemischteTeilladung([null, 'nur 1 von 2 Folgen geladen'], [{ dub: true }, { dub: false }]), true)
+erwarte('nicht gemischt: nur Ja', gemischteTeilladung(['nur 1 von 2 Folgen geladen'], [{ dub: true }]), false)
 
 const bereiche = `  dubRanges:
     - { from: 1, to: 3, dub: true }

@@ -197,7 +197,6 @@ export function handJaSchluessel(checks: DubCheck[]): Set<string> {
  * führen. Gemessen: 10 Belege mit Lücken zwischen deutschen Folgen, 8 davon
  * Kanal-Titel. Die Lücken fallen hier weg; die Folgen gelten als nicht
  * erfasst, das Ja bleibt. Die Rohmeldung steht unverändert in der Datei.
- *
  * **Dasselbe gilt für eine halb geladene Folgenliste** (`gemischteTeilladung`, 01.01.2027).
  */
 function ohneLueckenOhneBeleg(eintrag: DubCheck): DubCheck {

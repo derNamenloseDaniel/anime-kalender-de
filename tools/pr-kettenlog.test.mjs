@@ -295,6 +295,12 @@ pruefe('nicht abrufbares Log: genau LOG_VERSUCHE Versuche mit Pause dazwischen',
   pruefe('Treffer im laufenden Job zählen nicht, Hinweis auf offenen Job', !z1.includes('nie lesen') && z1.includes('1 Job(s) liefen beim Abruf noch'))
   pruefe('Zitat ohne Treffer: "kein Treffer"', datei(['diese Zeile gibt es im Log nirgends']).includes('  kein Treffer'))
   pruefe('Zitat nur im laufenden Job: kein Treffer', datei([`nie lesen ${ZEILE}`]).includes('  kein Treffer'))
+  {
+    let n = 0
+    const zaehlend = (log) => { n++; return bereinige(log) }
+    baueZitateDatei({ kopf: SHA, zitate: [ZEILE, KAPPUNG, 'gibt es nicht im Log'], jobs, hinweis: HINWEIS, bereinigt: zaehlend, fehlMarke: 'x' })
+    gleich('jedes fertige Log wird für alle Zitate nur einmal bereinigt', n, 2)
+  }
   pruefe('Treffer je Zitat begrenzt', (datei(['waechter']).match(/Treffer in/g) ?? []).length === 3)
   pruefe('keine Zitate: sagt es ausdrücklich', datei([]).includes('Keine Zitate in den Nachträgen gefunden.'))
   pruefe('Zitate-Datei beginnt mit dem Hinweis auf unvertrauenswürdige Daten', z1.startsWith(HINWEIS))
@@ -320,6 +326,23 @@ pruefe('nicht abrufbares Log: genau LOG_VERSUCHE Versuche mit Pause dazwischen',
   const ue = fs.readFileSync(path.join(ordner, 'kettenlog.txt'), 'utf8')
   pruefe('Gesamtlauf: Zeile nur in kettenlog-zitate.txt, nicht in kettenlog.txt', zi.includes(`Treffer in "Kette – Logik": ${ZEILE}`) && !ue.includes(ZEILE), { zi, ue })
   pruefe('Gesamtlauf: auch die Datei aus dem Lauf beginnt mit dem Hinweis auf Daten', zi.startsWith(HINWEIS))
+  {
+    // PR 8813: Das Zitat steht nur im verlinkten Lauf (Nachtprüfung auf altem Commit), nicht in der Kette. Grenzen und Lücken: pr-kettenlog-laeufe.test.mjs.
+    const NUR_LAUF = 'check:logic: 8 von 8 Prüfungen grün.'
+    fs.writeFileSync(beschr, nachtrag(NUR_LAUF, 'https://github.com/o/r/actions/runs/900021 und weiter'))
+    const ghLauf = (args) => {
+      const url = args.find((a) => a.startsWith('repos/')) ?? ''
+      if (url.endsWith('/actions/runs/900021')) return `completed\tsuccess\t${'d'.repeat(40)}\tfeat/x\tworkflow_dispatch\t.github/workflows/nacht-pruefung.yml\to/r\t1\n`
+      if (url.includes('/runs/900021/jobs')) return '31\tVorher\tcompleted\tsuccess\n32\tNacht – Logik\tcompleted\tsuccess\n33\tNachher\tcompleted\tsuccess\n'
+      if (/\/jobs\/3[13]\/logs/.test(url)) return 'check:logic: 7 von 8 Prüfungen grün.'
+      if (url.includes('/jobs/32/logs')) return NUR_LAUF
+      return ghGross(args)
+    }
+    await schreibeKettenlog({ repo: 'o/r', sha: SHA, ordner, frist: 0, gh: ghLauf, warte: u4.warte, jetzt: u4.jetzt, beschreibung: beschr })
+    const zl = fs.readFileSync(path.join(ordner, 'kettenlog-zitate.txt'), 'utf8')
+    pruefe('Zitat nur im verlinkten Lauf: Treffer mit Lauf, fremdem Commit und Job, nicht als Treffer der Kette', zl.includes(`  Treffer NICHT aus der Kette des Kopfs: Lauf 900021 (Commit ddddddddd = ANDERER STAND als der geprüfte Kopf ${SHA.slice(0, 9)}), Job "Nacht – Logik" (success): ${NUR_LAUF}`) && !zl.includes('  Treffer in '), zl)
+    fs.writeFileSync(beschr, nachtrag(ZEILE))
+  }
   const praefix = datei(['waechter0: okay-nicht-im-log'], [job('Kette – Logik', 'completed', 'success', 'waechter0: ok')])
   pruefe('Zitat nur als Anfang einer Logzeile: kein Treffer (ganze Zitat muss enthalten sein)', praefix.includes('  kein Treffer') && !praefix.includes('Treffer in'), praefix)
   {

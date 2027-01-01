@@ -9,7 +9,7 @@ import type { FilmAngebot } from './jw-filmkatalog.ts'
 
 /** Serie (Cartoon-Kennung) → Film-Kennung. */
 export const SERIE_IM_FILM: Record<number, number> = {
-  [-76718]: -100430162, // Revolting Rhymes: „two-part television film“, BBC One 26./27.12.2016 (https://en.wikipedia.org/wiki/Revolting_Rhymes_(film))
+  [-76718]: -100430162, // Revolting Rhymes: „two-part television film“, BBC One, Weihnachten 2016 (https://en.wikipedia.org/wiki/Revolting_Rhymes_(film))
 }
 
 type SerienAngebote = Record<string, { angebote?: (FilmAngebot & { audio?: string[] })[] } | undefined>

@@ -8,7 +8,6 @@ import { animeFilmIndex, type AnimeFilme } from '../lib/animationsfilm-zwilling.
 import { mitGezeigterLaufzeit } from '../lib/anisearch-felder.ts'
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
 import { plattformVon } from '../lib/cartoons.ts'
-import { mitSerienAngeboten } from '../lib/serie-als-film.ts'
 import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
 import { gesperrteStaffelseiten } from '../lib/staffelseite-gesperrt.ts'
 import { mitHandvorrang } from '../lib/tmdb-von-hand.ts'
@@ -159,7 +158,7 @@ export function mitGefuehrtemStart(roh: Record<string, FilmRoh>, bisher: Release
 
 /** Schreibt die Ausgabedateien und gibt die Kinotermine zurück. Ohne Rohdatei bleibt der letzte Stand stehen. */
 export function schreibeAnimationsfilme(anime: Title[]): Release[] {
-  const roh = mitSerienAngeboten(mitHandTitel(readJson<Record<string, FilmRoh>>(FILM_DATEI, {}), ladeTitelDe()), readJson('data/justwatch-audio.json', {}))
+  const roh = mitHandTitel(readJson<Record<string, FilmRoh>>(FILM_DATEI, {}), ladeTitelDe())
   if (!Object.keys(roh).length) {
     warn(`Keine ${FILM_DATEI} — ${FILME_AUSGABE} bleibt auf dem letzten Stand.`)
     return []

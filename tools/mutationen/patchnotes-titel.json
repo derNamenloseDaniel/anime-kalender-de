@@ -1,0 +1,6 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx pipeline/check-patchnotes-titel.ts"] },
+  { "name": "patchnotes-titel: angezeigte Namen bleiben im Text", "aenderungen": [{ "datei": "pipeline/lib/patchnotes-titel.ts", "suche": "  const rest = ohneAngezeigte(text, angezeigt)", "ersetze": "  const rest = text" }], "tests": ["npx tsx pipeline/check-patchnotes-titel.ts"] },
+  { "name": "patchnotes-titel: jeder Text mit einem angezeigten Namen gilt als gedeckt", "aenderungen": [{ "datei": "pipeline/lib/patchnotes-titel.ts", "suche": "rest.replace(wortRegex(a, 'gu'), '\\n'), text)", "ersetze": "'', text)" }], "tests": ["npx tsx pipeline/check-patchnotes-titel.ts"] },
+  { "name": "patchnotes-titel: ohne Wortgrenze herausgenommen", "aenderungen": [{ "datei": "pipeline/lib/patchnotes-titel.ts", "suche": "rest.replace(wortRegex(a, 'gu'), '\\n'), text)", "ersetze": "rest.replaceAll(a, '\\n'), text)" }], "tests": ["npx tsx pipeline/check-patchnotes-titel.ts"] }
+]

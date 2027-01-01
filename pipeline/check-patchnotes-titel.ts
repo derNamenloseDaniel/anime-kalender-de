@@ -61,6 +61,10 @@ function gegenprobenReihenUndKopf(): void {
   const andere = [t(1, 'Die Boonies: Zeitreise', 'Boonie Bears: Blast into the Past'), t(2, 'Boonie Bears: Ein tierisches Abenteuer')]
   pruefe('Reihenname aus einem anderen Titel: „Boonie Bears“ ist kein Fund', meldungen('Zum Beispiel Boonie Bears', andere) === 0)
   pruefe('Kurzform des eigenen Titels: „Pororo“ für „Pororo: The Racing Adventure“ ist kein Fund', meldungen('Auch Pororo', [t(1, 'Pororo: The Racing Adventure', 'Pororo: The Racing Adventure')]) === 0)
+  const lego = [t(1, 'LEGO Ninjago: Tag der Erinnerungen', 'Ninjago: Day of the Departed'), t(2, 'LEGO Ninjago: Meister des Spinjitzu'), t(3, 'LEGO Ninjago')]
+  pruefe('Kürzel im vollen Namen eines anderen Titels ist kein Fund („Ninjago“ in „LEGO Ninjago: Meister des Spinjitzu“)', meldungen('Vampirina, LEGO Ninjago: Meister des Spinjitzu', lego) === 0)
+  pruefe('Kürzel zusätzlich allein im Text bleibt ein Fund', meldungen('LEGO Ninjago: Meister des Spinjitzu, auch Ninjago', lego) === 1)
+  pruefe('Voller Name mit Ziffer dahinter deckt das Kürzel nicht', meldungen('LEGO Ninjago: Meister des Spinjitzu2', [lego[0], lego[1]]) === 1)
   pruefe('Nur ein anderer Titel trägt den Namen nicht am Anfang: Fund', meldungen('Zum Beispiel Boonie Bears', [andere[0]]) === 1)
 }
 

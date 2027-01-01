@@ -4,7 +4,8 @@
     "2026-09": 68,
     "2026-10": 99,
     "2026-11": 102,
-    "2026-12": 48
+    "2026-12": 48,
+    "2027-01": 2
   },
   "gesehen": {
     "26341901:netflix": {
@@ -1295,7 +1296,7 @@
       "imdbId": "tt2548214",
       "tmdbId": "tv/42025",
       "dienst": "prime",
-      "am": "2026-10-19",
+      "am": "2026-12-31",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -2365,7 +2366,7 @@
       "imdbId": "tt29921437",
       "tmdbId": "tv/240459",
       "dienst": "prime",
-      "am": "2026-12-12",
+      "am": "2026-12-31",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -2563,7 +2564,7 @@
       "imdbId": "tt11192306",
       "tmdbId": "tv/95057",
       "dienst": "prime",
-      "am": "2026-12-11",
+      "am": "2027-01-01",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -2769,7 +2770,7 @@
       "imdbId": "tt2805096",
       "tmdbId": "tv/58841",
       "dienst": "prime",
-      "am": "2026-12-08",
+      "am": "2026-12-31",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -3296,7 +3297,7 @@
       "imdbId": "tt14115938",
       "tmdbId": "tv/119495",
       "dienst": "prime",
-      "am": "2026-12-28",
+      "am": "2026-12-31",
       "deutsch": true,
       "deutschBeiDienst": false
     },
@@ -3612,9 +3613,9 @@
       "imdbId": "tt0892700",
       "tmdbId": "tv/7869",
       "dienst": "prime",
-      "am": "2026-11-13",
+      "am": "2026-12-31",
       "deutsch": true,
-      "deutschBeiDienst": false
+      "deutschBeiDienst": true
     },
     "removed:2437612:prime": {
       "art": "removed",
@@ -3813,8 +3814,9 @@
       "imdbId": "tt16764368",
       "tmdbId": "tv/154524",
       "dienst": "prime",
-      "am": "2026-09-07",
-      "deutsch": false
+      "am": "2026-12-31",
+      "deutsch": true,
+      "deutschBeiDienst": true
     },
     "removed:10286:prime": {
       "art": "removed",
@@ -7473,7 +7475,7 @@
       "imdbId": "tt0206512",
       "tmdbId": "tv/387",
       "dienst": "prime",
-      "am": "2026-12-14",
+      "am": "2027-01-01",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -10484,9 +10486,9 @@
       "imdbId": "tt30701310",
       "tmdbId": "tv/239566",
       "dienst": "prime",
-      "am": "2026-11-26",
+      "am": "2026-12-31",
       "deutsch": true,
-      "deutschBeiDienst": false
+      "deutschBeiDienst": true
     },
     "removed:24338862:prime": {
       "art": "removed",
@@ -11793,7 +11795,7 @@
       "imdbId": "tt15978444",
       "tmdbId": "tv/154030",
       "dienst": "prime",
-      "am": "2026-11-13",
+      "am": "2027-01-01",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -13608,9 +13610,9 @@
       "imdbId": "tt28279848",
       "tmdbId": "tv/229926",
       "dienst": "prime",
-      "am": "2026-11-21",
+      "am": "2026-12-31",
       "deutsch": true,
-      "deutschBeiDienst": false
+      "deutschBeiDienst": true
     },
     "removed:14851:prime": {
       "art": "removed",
@@ -13729,7 +13731,7 @@
       "imdbId": "tt9111220",
       "tmdbId": "tv/87940",
       "dienst": "prime",
-      "am": "2026-12-08",
+      "am": "2026-12-31",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -15500,9 +15502,9 @@
       "imdbId": "tt3132738",
       "tmdbId": "tv/49157",
       "dienst": "prime",
-      "am": "2026-12-12",
-      "deutsch": false,
-      "deutschBeiDienst": false
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
     },
     "removed:78954:prime": {
       "art": "removed",
@@ -20838,7 +20840,205 @@
       "am": "2026-12-29",
       "deutsch": true,
       "deutschBeiDienst": true
+    },
+    "new:6302:prime": {
+      "art": "new",
+      "titel": "Private Eyes",
+      "originalTitel": "Private Eyes",
+      "imdbId": "tt5722298",
+      "tmdbId": "tv/66599",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:29111293:netflix": {
+      "art": "new",
+      "titel": "We Live in Nanjing",
+      "originalTitel": "我们生活在南京",
+      "imdbId": "tt38490648",
+      "tmdbId": "tv/290897",
+      "dienst": "netflix",
+      "am": "2026-12-31",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:9311824:prime": {
+      "art": "new",
+      "titel": "Nursing Aide at Your Side",
+      "originalTitel": "となりのナースエイド",
+      "imdbId": "tt32485139",
+      "tmdbId": "tv/241747",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:10657:prime": {
+      "art": "new",
+      "titel": "Producing Nobuta",
+      "originalTitel": "野ブタ。をプロデュース",
+      "imdbId": "tt0481046",
+      "tmdbId": "tv/13493",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:30927:prime": {
+      "art": "new",
+      "titel": "44 Cats",
+      "originalTitel": "44 Gatti",
+      "imdbId": "tt9699148",
+      "tmdbId": "tv/89387",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:15794:prime": {
+      "art": "new",
+      "titel": "Huntik: Secrets & Seekers",
+      "originalTitel": "Huntik: Secrets & Seekers",
+      "imdbId": "tt1696969",
+      "tmdbId": "tv/16361",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:51523:prime": {
+      "art": "new",
+      "titel": "PopPixie",
+      "originalTitel": "PopPixie",
+      "imdbId": "tt1976263",
+      "tmdbId": "tv/68350",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:626:prime": {
+      "art": "new",
+      "titel": "Charmed",
+      "originalTitel": "Charmed",
+      "imdbId": "tt0158552",
+      "tmdbId": "tv/1981",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:28716378:prime": {
+      "art": "new",
+      "titel": "The 16th Night Kitchen",
+      "originalTitel": "十六夜膳房",
+      "imdbId": "tt49760999",
+      "tmdbId": "tv/334351",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:28697166:netflix": {
+      "art": "new",
+      "titel": "Last Note",
+      "originalTitel": "ラストノート",
+      "imdbId": "tt43618934",
+      "tmdbId": "tv/324581",
+      "dienst": "netflix",
+      "am": "2026-12-31",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:28722611:netflix": {
+      "art": "new",
+      "titel": "Purple Dahlia",
+      "originalTitel": "紫色大丽花",
+      "imdbId": "tt37140489",
+      "tmdbId": "tv/297430",
+      "dienst": "netflix",
+      "am": "2026-12-30",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:31424:netflix": {
+      "art": "new",
+      "titel": "BOSS",
+      "originalTitel": "BOSS",
+      "imdbId": "tt1422234",
+      "tmdbId": "tv/45884",
+      "dienst": "netflix",
+      "am": "2026-12-30",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:27714:prime": {
+      "art": "removed",
+      "titel": "Afghanistan: The Wounded Land",
+      "originalTitel": "Afghanistan: Das verwundete Land",
+      "imdbId": "tt12100420",
+      "tmdbId": "tv/101617",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:7147:prime": {
+      "art": "removed",
+      "titel": "Cheese in the Trap",
+      "originalTitel": "치즈인더트랩",
+      "imdbId": "tt4741110",
+      "tmdbId": "tv/64548",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:6471:prime": {
+      "art": "removed",
+      "titel": "Franklin",
+      "originalTitel": "Franklin",
+      "imdbId": "tt0203254",
+      "tmdbId": "tv/1458",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:10563:prime": {
+      "art": "removed",
+      "titel": "Bella and the Bulldogs",
+      "originalTitel": "Bella and the Bulldogs",
+      "imdbId": "tt3596178",
+      "tmdbId": "tv/62725",
+      "dienst": "prime",
+      "am": "2026-12-31",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:788:disney": {
+      "art": "removed",
+      "titel": "Young Sheldon",
+      "originalTitel": "Young Sheldon",
+      "imdbId": "tt6226232",
+      "tmdbId": "tv/71728",
+      "dienst": "disney",
+      "am": "2026-12-31",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:17134:netflix": {
+      "art": "removed",
+      "titel": "See No Evil",
+      "originalTitel": "See No Evil",
+      "imdbId": "tt4189570",
+      "tmdbId": "tv/65824",
+      "dienst": "netflix",
+      "am": "2026-12-30",
+      "deutsch": true,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2026-12-30T04:11:07.567Z"
+  "fetchedAt": "2027-01-01T04:08:58.402Z"
 }

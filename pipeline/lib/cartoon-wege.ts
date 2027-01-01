@@ -56,13 +56,18 @@ function wegJeStaffel(weg: StreamLink, b: StaffelBereich, jwStand: string | unde
  * Eine Staffel, zu der der Beleg nichts sagt, bekommt keines.
  * Verteilt wird nur, wenn mindestens eine Staffel etwas Eigenes trägt (Häkchen oder JustWatch-Hinweis); sonst sagte die Verteilung
  * nur „der Anbieter hat die Serie“ in n Pillen (Entscheidung 11.10.2026: American Dad hätte 44 Pillen).
+ *
+ * `fehlt` nennt die Staffeln, die der Anbieter nach JustWatch nicht führt. Ohne eigenes Urteil fällt ihr Weg: Der ganze Weg belegt nur „der
+ * Anbieter hat die Serie“, und die Verteilung machte daraus „Staffel 2 bei Disney+, Sprache offen“ (Vampirina: Disney+ hat nur Staffel 1, 01.01.2027).
  */
 export function verteileWeg(
   weg: StreamLink,
   bereiche: StaffelBereich[],
   jwStand: (staffelNr: number) => string | undefined = () => undefined,
+  fehlt: (staffelNr: number) => boolean = () => false,
 ): StreamLink[] {
   if (!teilbar(weg) || bereiche.length < 2) return [weg]
   const je = bereiche.map((b) => wegJeStaffel(weg, b, jwStand(b.nr)))
-  return je.some((w) => w.dub === true || w.dubQuelle) ? je : [weg]
+  if (!je.some((w) => w.dub === true || w.dubQuelle)) return [weg]
+  return je.filter((w, i) => w.dub !== undefined || !fehlt(bereiche[i]!.nr))
 }

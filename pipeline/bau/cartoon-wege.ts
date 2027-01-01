@@ -9,7 +9,7 @@ import { staffelBereiche, verteileWeg } from '../lib/cartoon-wege.ts'
 import type { Staffel } from '../lib/jw-staffeln.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 
-type Befund = { geprueftAm?: string; staffeln?: Staffel[] }
+export type Befund = { geprueftAm?: string; staffeln?: Staffel[] }
 
 /** Meint JustWatchs Anbietername diesen Weg? Ein Kanal-Weg hört nur auf seinen Kanal; dem Anbieter selbst zählt auch sein Kanal (JustWatch nennt den Ton bei RTL+ nur dort). */
 const nennt = (name: string, weg: StreamLink): boolean => (weg.kanal ? istAmazonKanal(name, weg.kanal) : plattformVon(name) === weg.platform)
@@ -26,6 +26,17 @@ function jwStandJeStaffel(t: Title, befund: Befund | undefined, weg: StreamLink)
   }
 }
 
+/**
+ * Führt der Anbieter diese Staffel nach JustWatch nicht? Nur ein Ja, wenn JustWatch ihn bei einer anderen Staffel nennt: Kennt JustWatch ihn für
+ * den Titel gar nicht, sagt das Schweigen nichts. Gegen 48 gemeldete Seiten geprüft (01.01.2027): Keine Staffel, die JustWatch beim Anbieter
+ * auslässt, stand in der Meldung mit derselben Zählung.
+ */
+export function fehltBeimAnbieter(t: Title, befund: Befund | undefined, weg: StreamLink): (nr: number) => boolean {
+  if (t.staffelnQuelle !== 'justwatch') return () => false
+  const fuehrt = new Map((befund?.staffeln ?? []).map((s) => [s.nr, (s.angebote ?? []).some((a) => nennt(a.anbieter, weg))]))
+  return (nr) => fuehrt.get(nr) === false && [...fuehrt.values()].some(Boolean)
+}
+
 export function verteileWege(titel: Title[], jw: Record<string, Befund>, ungeprueft: Set<number>): void {
   let titelAnzahl = 0
   let wege = 0
@@ -34,8 +45,8 @@ export function verteileWege(titel: Title[], jw: Record<string, Befund>, ungepru
     const bereiche = staffelBereiche(t.staffeln)
     const vorher = t.streams.length
     t.streams = t.streams.flatMap((s) => {
-      const teile = verteileWeg(s, bereiche, jwStandJeStaffel(t, jw[String(t.id)], s))
-      if (teile.length > 1) wege++
+      const teile = verteileWeg(s, bereiche, jwStandJeStaffel(t, jw[String(t.id)], s), fehltBeimAnbieter(t, jw[String(t.id)], s))
+      if (teile[0]?.teilBereich && !s.teilBereich) wege++
       return teile
     })
     if (t.streams.length !== vorher) titelAnzahl++

@@ -225,8 +225,7 @@
     "check:stichprobe": "node tools/panel-stichprobe.mjs"
   },
   "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "preact": "11.3.0"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.54.0",
@@ -246,6 +245,8 @@
     "globals": "^14.0.0",
     "js-yaml": "^4.1.0",
     "playwright": "^1.62.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
     "sharp": "^0.35.3",
     "tailwindcss": "^4.1.7",
     "terser": "5.51.4",

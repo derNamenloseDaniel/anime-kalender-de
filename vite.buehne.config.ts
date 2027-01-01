@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
 import { anbieterZeichen } from './web/buehne/vite-anbieter.ts'
 import { buehnenWeichen } from './web/buehne/vite-weichen.ts'
+import { PREACT_ALIAS } from './tools/vite-preact.ts'
 
 /**
  * Eigener Bau der Bühne (`npm run buehne:bauen`, Konzept: `daniel-zum-abarbeiten/listen/mockup-buehne-konzept.md`).
@@ -18,6 +19,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), buehnenWeichen(), anbieterZeichen()],
   resolve: {
     alias: {
+      ...PREACT_ALIAS,
       '@': fileURLToPath(new URL('./web/src', import.meta.url)),
       '@shared': fileURLToPath(new URL('./shared', import.meta.url)),
     },

@@ -10,6 +10,7 @@ import { kopfAnsichtBilder, kopfBilder } from './tools/vite-vorladen-bilder.ts'
 import { ansichtPakete, panelPakete, type Paket } from './tools/vite-vorladen-pakete.ts'
 import { kalenderPaket } from './tools/vite-buendel-schnitt.ts'
 import { iconKennungen } from './tools/icon-kennung.mjs'
+import { PREACT_ALIAS } from './tools/vite-preact.ts'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { quellBaum } from './tools/quell-baum.ts'
@@ -148,6 +149,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), datenVorladen(), eigeneKennungen(uebersetzt), versionDatei(), iconKennungen(fileURLToPath(new URL('./public', import.meta.url)))],
   resolve: {
     alias: {
+      ...PREACT_ALIAS,
       '@/lib/i18n-knoten.ts': fileURLToPath(new URL('./web/src/lib/i18n-knoten-leer.ts', import.meta.url)),
       '@': fileURLToPath(new URL('./web/src', import.meta.url)),
       '@shared': fileURLToPath(new URL('./shared', import.meta.url)),

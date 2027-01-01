@@ -26,7 +26,9 @@ applyDocumentLanguage()
 
 /* Zusammengeführte Titel ziehen vor dem ersten Rendern auf ihren Nachfolger um (`ak-umleitung.json`). */
 void akUmleitung().then(() => {
-  createRoot(document.getElementById('root')!).render(
+  const wurzel = document.getElementById('root')!
+  wurzel.textContent = '' // den Rohbau wegräumen: Preact übernähme sonst dessen Knoten samt fremder Attribute
+  createRoot(wurzel).render(
     <StrictMode>
       <App />
       <TippzieleSchalter />

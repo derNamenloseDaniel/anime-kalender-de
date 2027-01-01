@@ -9,7 +9,7 @@ import { nurGefuehrteStaffeln, staffelBereiche, verteileWeg } from '../lib/carto
 import type { Staffel } from '../lib/jw-staffeln.ts'
 import type { StreamLink, Title } from '../../shared/types.ts'
 
-export type Befund = { geprueftAm?: string; staffeln?: Staffel[] }
+type Befund = { geprueftAm?: string; staffeln?: Staffel[] }
 
 /** Meint JustWatchs Anbietername diesen Weg? Ein Kanal-Weg hört nur auf seinen Kanal; dem Anbieter selbst zählt auch sein Kanal (JustWatch nennt den Ton bei RTL+ nur dort). */
 const nennt = (name: string, weg: StreamLink): boolean => (weg.kanal ? istAmazonKanal(name, weg.kanal) : plattformVon(name) === weg.platform)
@@ -48,7 +48,7 @@ export function verteileWege(titel: Title[], jw: Record<string, Befund>, ungepru
  * den Titel gar nicht, sagt das Schweigen nichts. Gegen 48 gemeldete Seiten geprüft (01.01.2027): Von 65 Staffeln, die JustWatch beim Anbieter
  * auslässt, fehlten 64 auch in der Meldung; die eine (Danger Mouse 1981, Staffel 5) behält ihren Weg, sobald ihre Meldung zugeordnet ist.
  */
-export function fehltBeimAnbieter(t: Title, jw: Record<string, Befund>, weg: StreamLink): (nr: number) => boolean {
+function fehltBeimAnbieter(t: Title, jw: Record<string, Befund>, weg: StreamLink): (nr: number) => boolean {
   if (t.staffelnQuelle !== 'justwatch') return () => false
   const fuehrt = new Map((jw[t.id]?.staffeln ?? []).map((s) => [s.nr, (s.angebote ?? []).some((a) => nennt(a.anbieter, weg))]))
   return (nr) => fuehrt.get(nr) === false && [...fuehrt.values()].some(Boolean)

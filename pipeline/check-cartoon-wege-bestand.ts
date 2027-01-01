@@ -7,7 +7,6 @@ import { existsSync } from 'node:fs'
 import { readJson } from './lib/util.ts'
 import { loadDubChecks } from './lib/dub-confirmed.ts'
 import { staffelBereiche } from './lib/cartoon-wege.ts'
-import { fehltBeimAnbieter, type Befund } from './bau/cartoon-wege.ts'
 import { PRUEFLISTE, type StaffelPruefung } from './bau/cartoon-staffeln.ts'
 import { jwKennzeichnungFehler } from './lib/jw-seite.ts'
 import { adnShowJeCartoon, adnShowsLesen } from './bau/cartoon-adn.ts'
@@ -30,15 +29,16 @@ function keiner(name: string, betroffen: Title[], info = ''): void {
   pruefe(name, betroffen.length === 0, info)
 }
 
-const jw = readJson<Record<string, Befund>>('data/justwatch-audio.json', {})
-
-/** Jeder Teilbereich ist genau eine Staffel, keiner doppelt; eine Staffel ohne Weg führt der Anbieter nicht (`fehltBeimAnbieter`). */
+/**
+ * Jeder Teilbereich ist genau eine Staffel, keiner doppelt. Ohne Weg bleibt eine Staffel nur, wenn die Zählung aus JustWatch stammt (`fehltBeimAnbieter`
+ * im Bau). Bewusst nicht gegen `justwatch-audio.json` gehalten: Der Sammler schreibt sie zwischen zwei Bauten fort, und jede neue Staffel machte
+ * diese Prüfung rot, bis der Bestand neu gebaut ist.
+ */
 function staffelnStimmen(t: Title, wege: StreamLink[]): boolean {
   const staffeln = staffelBereiche(t.staffeln ?? [])
   const da = new Set(wege.map((s) => `${s.teilBereich?.von}-${s.teilBereich?.bis}`))
-  const ohneWeg = staffeln.filter((b) => !da.delete(`${b.von}-${b.bis}`))
-  const fehlt = fehltBeimAnbieter(t, jw, wege[0]!)
-  return da.size === 0 && wege.length === staffeln.length - ohneWeg.length && ohneWeg.every((b) => fehlt(b.nr))
+  const ohneWeg = staffeln.filter((b) => !da.delete(`${b.von}-${b.bis}`)).length
+  return da.size === 0 && wege.length === staffeln.length - ohneWeg && (ohneWeg === 0 || t.staffelnQuelle === 'justwatch')
 }
 
 /** Echter Bestand (nach einem Bau): Teilbereiche, Häkchen und Prüfliste stimmen zusammen. */
@@ -54,7 +54,7 @@ function pruefeBestand(titelListe: Title[]): void {
     for (const s of t.streams) jeWeg.set(`${s.platform}|${s.url}`, [...(jeWeg.get(`${s.platform}|${s.url}`) ?? []), s])
     for (const [weg, ss] of jeWeg) {
       if (!ss.some((s) => s.teilBereich)) continue
-      keiner('Bestand: jede Staffel hat genau einen Weg; ohne Weg nur, was der Anbieter nach JustWatch nicht führt', staffelnStimmen(t, ss) ? [] : [t], `${t.id} ${weg}`)
+      keiner('Bestand: jede Staffel hat genau einen Weg; ohne Weg nur bei Staffeln aus JustWatch', staffelnStimmen(t, ss) ? [] : [t], `${t.id} ${weg}`)
       keiner('Bestand: ein verteilter Weg trägt in mindestens einer Staffel Haken oder JustWatch-Hinweis', ss.some((s) => s.dub === true || s.dubQuelle) ? [] : [t], `${t.id} ${weg}`)
     }
   }

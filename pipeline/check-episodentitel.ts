@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { regeln } from '../tools/pruef-bestand.mjs'
 import { readJson } from './lib/util.ts'
 import { ordneBlockZu, folgenZuTitel, unsereFolgen, type CartoonFolge, type UnsereFolge } from './lib/episodentitel-block.ts'
+import { fremdeStellen } from './lib/folgentitel-fremd.ts'
 import { istDoppelfolge, teileBlock, teileVon } from './lib/doppelfolgen.ts'
 import { blockUrteile, folgenlisteVon, nummernUeberBlock, probelisten, type BlockEingang } from './lib/titel-bloecke.ts'
 import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
@@ -182,9 +183,11 @@ pruefe('Titel ohne Treffer: nicht sicher, aber kein Widerspruch (die Zahl entsch
 
 /** Mission Scooby-Doo, Netflix Staffel 2 (01.01.2027): von den Titeln des Blocks trifft nur ein Teil, der Rest ist anders übersetzt. */
 console.log('\nTitel ohne Treffer widersprechen nicht, wo die Zählung dasselbe sagt')
+/** Unsere Liste führt diese Folgen nur englisch (`de` = `en`): Ein deutscher Titel daneben lässt sich nicht vergleichen. */
+const nurEnglisch = lang.map((f) => ({ ...f, en: f.de }))
 const fremd = (pos: number) => ({ pos, titel: `Ganz anders übersetzt ${pos}` })
 const teils = (treffer: number, von = 21) => [...block(lang, von, von + treffer - 1), ...Array.from({ length: 10 - treffer }, (_, i) => fremd(treffer + i + 1))]
-const urteilZu = (m: Parameters<typeof ordneBlockZu>[0], gezaehlt?: number) => ordneBlockZu(m, lang, 10, gezaehlt)
+const urteilZu = (m: Parameters<typeof ordneBlockZu>[0], gezaehlt?: number) => ordneBlockZu(m, nurEnglisch, 10, gezaehlt)
 const sicherMit = (u: ReturnType<typeof ordneBlockZu>, versatz: number) => u.sicher && u.versatz === versatz
 const streitig = (u: ReturnType<typeof ordneBlockZu>) => !u.sicher && u.widerspruch
 pruefe('5 von 10 treffen, alle wie gezählt: sicher', sicherMit(urteilZu(teils(5), 20), 20), urteilZu(teils(5), 20))
@@ -195,7 +198,7 @@ pruefe('ein Treffer in einem anderen Block: bleibt Widerspruch', streitig(urteil
 pruefe('Doppelfolge („A / B“) im Block: bleibt Widerspruch', streitig(urteilZu([...teils(5).slice(0, 9), { pos: 10, titel: 'Der Held des Tages / Eine kalte Angelegenheit' }], 20)))
 const zuStaffel3 = (seqs: number[], von: number) => blockUrteile(
   teils(5, von).map((m) => ({ staffel: 3, folge_nr: m.pos, notiz: `Folge ${m.pos}: ${m.titel} — Netflix: Staffel 3`, befund: 'dub' })),
-  seqs.map((seq) => ({ seq, name: `Staffel ${seq}`, folgen: 10, erste: 1 })), lang).get(3)
+  seqs.map((seq) => ({ seq, name: `Staffel ${seq}`, folgen: 10, erste: 1 })), nurEnglisch).get(3)
 pruefe('Staffelliste 1–3: Staffel 3 zählt ab Versatz 20, sicher', zuStaffel3([1, 2, 3], 21)?.sicher === true, zuStaffel3([1, 2, 3], 21))
 pruefe('Staffelliste ohne Staffel 1 (2, 3): keine Zählung, bleibt Widerspruch', streitig(zuStaffel3([2, 3], 11)!), zuStaffel3([2, 3], 11))
 
@@ -244,11 +247,43 @@ pruefe('ein einzelnes „/“ ohne Treffer ist ein Titel, keine Doppelfolge: die
 const ohne = verteilt([S1[0]!, S1[1]!, { ...S1[2]!, ohneTitel: true }], [[1, 3]])
 pruefe('ein Titel fehlt: nicht in Teilen gezählt', !ohne.alle && !ohne.nr.includes('4'), ohne)
 const daneben = verteilt([...S1, ...doppelt(2, [[7, 8], [31, 32], [35, 36]])], [[1, 3], [2, 3]])
+const teilFremd = verteilt(doppelt(1, [[1, 2], [3, 91], [92, 93], [7, 8]]), [[1, 4]])
+pruefe('ein fremder Teil bekommt keine Nummer, sein Nachbar in derselben Folge schon', teilFremd.nr === '1,2,3,7,8' && teilFremd.offen === 1 && !teilFremd.alle, teilFremd)
 const schraeg = blockUrteile(
   [1, 2, 3, 4, 5, 6].map((n) => ({ staffel: 1, folge_nr: n, befund: 'dub', notiz: `Folge ${n}: ${n === 6 ? `${lang[5]!.de} / Zweitname im Test` : lang[n - 1]!.de} — Netflix: Staffel 1` })),
   [{ seq: 1, name: 'Staffel 1', folgen: 6, erste: 1 }], lang).get(1)
 pruefe('ein „/“ im Titel macht keine Doppelfolge, wo die ganzen Folgen passen (Evangelion)', schraeg?.sicher === true && schraeg.teilung === undefined, schraeg)
 pruefe('Teile quer über unsere Liste: Staffel 2 bleibt offen', daneben.nr === '1,2,3,4,5,6' && daneben.offen === 1, daneben)
+
+/** Dieselbe Prüfung mit deutschen Titeln auf unserer Seite: Anders übersetzt gilt, eine fremde Folge bleibt offen (Wortlaute aus echten Meldungen). */
+console.log('\nTitel einer fremden Folge bleiben offen')
+const PAARE: Array<[gemeldet: string, de: string | null, en: string | null]> = [
+  ['Der verborgene Tempel', 'Der verborgene Tempel', 'The Hidden Temple'],
+  ['Das Rennen am Morgen', 'Das Rennen am Morgen', 'The Race'],
+  ['Rätselhafter Neuling', 'Der rätselhafte Schulwechsler', null],
+  ['Ein Beweis für das, was Du bist', 'Der Selbstbeweis', null],
+  ['Der Gumbledex', 'The Gumbledex', 'The Gumbledex'],
+  ['Die Tiefseejagd', 'Die Tiefseejagd', 'The Hunt'],
+  ['Das Weihnachts-Special', 'Der Extremitäten-Triangulierer', 'The Extremity Triangulator'],
+  ['CoComelon zum Mitsingen', 'Unicorn Academy', 'Unicorn Academy'],
+  ['Operation: Köder', 'Operation: Robo', 'The Robo Caper'],
+]
+const paarListe: UnsereFolge[] = [
+  ...PAARE.map(([, de, en], i) => ({ nr: i + 1, de, en })),
+  ...['Daisho', 'Carnevale', 'Fashionista', 'Luchadora'].map((wort, i) => ({ nr: PAARE.length + 1 + i, de: `Operation: ${wort}`, en: null })),
+]
+const paarBlock = PAARE.map(([titel], i) => ({ pos: i + 1, titel }))
+const offeneStellen = (m: Parameters<typeof ordneBlockZu>[0]) => { const u = ordneBlockZu(m, paarListe, m.length, 0); return u.sicher ? [...(u.offen ?? [])].sort((a, b) => a - b) : u }
+const gleichListe = (a: unknown, b: number[]) => JSON.stringify(a) === JSON.stringify(b)
+pruefe('andere Übersetzung, gleicher Stamm und nur englisch geführte Folge gelten', gleichListe(offeneStellen(paarBlock.slice(0, 6)), []), offeneStellen(paarBlock.slice(0, 6)))
+pruefe('fremder Titel bleibt offen, die englisch geführte Nachbarfolge mit ihm, das Serienwort „Operation“ belegt nichts', gleichListe(offeneStellen(paarBlock), [7, 8, 9]), offeneStellen(paarBlock))
+pruefe('mit Versatz verglichen wird unsere Folge an der verschobenen Stelle', fremdeStellen([{ pos: 1, titel: 'Rätselhafter Neuling' }], 2, paarListe).size === 0 && fremdeStellen([{ pos: 1, titel: 'Rätselhafter Neuling' }], 6, paarListe).size === 1)
+pruefe('eine Stelle hinter unserer Liste bleibt offen', gleichListe((() => { const u = ordneBlockZu([...paarBlock.slice(0, 2), { pos: 3, titel: 'Die Flucht' }, { pos: 4, titel: 'Die Belagerung' }], paarListe.slice(0, 2), 4, 0); return u.sicher ? [...(u.offen ?? [])] : u })(), [3, 4]))
+pruefe('ein Treffer neben einem fremden Titel: Widerspruch statt Zahl', streitig(ordneBlockZu([paarBlock[1]!, paarBlock[6]!].map((m) => ({ ...m })), paarListe, 9, 0)))
+probelisten.set(-900001, paarListe)
+const mitFremden = verteileMeldungen(paarBlock.map((m) => ({ staffel: 1, folge_nr: m.pos, notiz: `Folge ${m.pos}: ${m.titel} — Netflix: Staffel 1`, befund: 'dub', plattform: 'netflix' })), [{ seq: 1, name: 'Staffel 1', folgen: 9, erste: 1 }], [{ id: -900001, titel: 'Probe', folgen: 13 }])
+pruefe('verteilt werden nur die Folgen 1–6, die offenen stehen mit Grund auf der Prüfliste', gleichListe(mitFremden.jeStaffel.get(-900001)?.map((x) => x.folge), [1, 2, 3, 4, 5, 6]) && mitFremden.zuPruefen.some((g) => g.includes('Folge 7, 8, 9')), mitFremden)
+probelisten.delete(-900001)
 
 const fixture = readJson<{ cartoons: Record<string, { folgen: CartoonFolge[] }>; anime: Record<string, UnsereFolge[]> }>('pipeline/fixtures/cartoon-folgen-probe.json', { cartoons: {}, anime: {} })
 for (const [id, c] of Object.entries(fixture.cartoons)) probelisten.set(Number(id), unsereFolgen(c.folgen))

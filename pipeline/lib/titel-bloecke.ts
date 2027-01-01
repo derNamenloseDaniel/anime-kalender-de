@@ -146,5 +146,8 @@ export function nummernUeberBlock(m: BlockEingang, anbieter: AnbieterStaffel[], 
   if (!st || !urteil) return null
   if (!urteil.sicher) return urteil.widerspruch ? 'pruefen' : null
   const pos = stelleImBlock(m, st)
-  return pos ? (urteil.teilung?.nummern[pos - 1] ?? [pos]).map((n) => n + urteil.versatz) : null
+  if (!pos) return null
+  const stellen = urteil.teilung?.nummern[pos - 1] ?? [pos]
+  const gueltig = stellen.filter((n) => !urteil.offen?.has(n))
+  return stellen.length && !gueltig.length ? 'pruefen' : gueltig.map((n) => n + urteil.versatz)
 }

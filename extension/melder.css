@@ -1769,14 +1769,6 @@ button.ak-zu:hover { color: #e6edf3; }
   white-space: pre-line;
 }
 
-/* „trotzdem erneut melden" (disney-beantwortet.js): klein, nicht der Hauptweg. */
-.ak-disney-kasten .ak-melder.ak-klein {
-  width: auto;
-  font-size: 11px;
-  padding: 2px 8px;
-  opacity: 0.7;
-}
-
 /* Bereich „Erneut melden“ der Prime-Liste (07.12.2026): der Grund ganz, umbrechend; eine Gruppe ohne Offenes nur mit „erledigte zeigen“. */
 .ak-grund {
   margin-top: 2px;

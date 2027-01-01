@@ -62,7 +62,7 @@ datei('public/data/releases.json', JSON.stringify([primeTermin(900003, 'eins'), 
 datei('public/data/pruefliste-stand.json', '{}')
 datei('data/erneut-melden.yaml', '[]\n')
 datei('data/dub-confirmed.yaml', '[]\n')
-for (const d of ['offene-netflix.js', 'offene-amazon-stand.js', 'offene-amazon-suche.js', 'offene-disney.js']) datei(`extension/${d}`, '')
+for (const d of ['offene-netflix.js', 'offene-amazon-stand.js', 'offene-amazon-suche.js', 'offene-disney.js', 'offene-disney-weitere.js']) datei(`extension/${d}`, '')
 datei('public/data/prime-suche.json', '{}')
 datei('extension/offene-amazon.js', '900001 900003')
 datei('.gitignore', 'node_modules\n')

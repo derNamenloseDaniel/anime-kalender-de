@@ -406,6 +406,7 @@ QUELLEN=(
   extension/offene-netflix.js
   data/erneut-melden.yaml
   extension/offene-disney.js
+  extension/offene-disney-weitere.js
   # Pillen mit Haken und ohne Folgenzahl (11.10.2026), Eingabe der Prüflisten; entsteht im selben Schritt.
   data/pillen-luecken.json
   # Die zweite Hälfte desselben Generatorschritts (21.09.2026). Die Prüflisten oben

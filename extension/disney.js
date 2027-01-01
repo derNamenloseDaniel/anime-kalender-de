@@ -764,7 +764,7 @@
     if (jetzt === seite) return
     seite = jetzt
     /* Der Klick schlägt die Adresse — aber nur für die Seite, auf die er führt (`zielFuer`). */
-    eintrag = zielFuer(jetzt) ?? (jetzt ? liste[jetzt] : null)
+    eintrag = zielFuer(jetzt) ?? (jetzt ? (liste[jetzt] ?? globalThis.AK_DISNEY_FREMD.eintrag(jetzt)) : null)
     gelaufen = false
     angefordert = false
     folgen = []
@@ -786,7 +786,7 @@
   /** Der Stand des Workers kommt nach dem Seitenaufbau: Kennt erst er den Titel dieser Seite, beginnt die Prüfung jetzt. Gelesene Folgen bleiben. */
   function eintragNachtragen() {
     if (eintrag || !seite) return
-    eintrag = zielFuer(seite) ?? liste[seite] ?? null
+    eintrag = zielFuer(seite) ?? liste[seite] ?? globalThis.AK_DISNEY_FREMD.eintrag(seite)
     if (eintrag) eintragKlaeren(seite)
   }
 
@@ -800,10 +800,10 @@
     void globalThis.AK_DISNEY_BEANTWORTET.klaere({
       url: eintrag.url ?? location.href.split('?')[0],
       kennungVon: kennung,
+      fremd: eintrag.fremd,
       zahlen: () => ({ erwartet, gemeldet: gemeldeteNummern.size }),
       aktuell: () => jetzt === seite,
       zeige: (text, o) => zeigePruefung(`${eintrag.titel}\n${text}`, o),
-      knopf: () => pruefKnopf,
       setze: (b) => (beantwortet = b),
       signal: (d) => signal('geprueft', { url: eintrag.url, ...d }),
       anfrage: () => window.postMessage({ marke: MARKE_STEUER, frageListe: true }, '*'),

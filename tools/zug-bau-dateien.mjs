@@ -32,7 +32,7 @@ export const BAU_DATEIEN = [
  * kommen alle von main, der nächste Bau erzeugt sie neu (Zug-Halt 24.12.: Wiedervorlagen per Zug-PR neben einem Bot-Lauf).
  */
 export const LISTEN_DATEIEN = [
-  'extension/offene-netflix.js', 'extension/offene-amazon.js', 'extension/offene-amazon-stand.js', 'extension/offene-amazon-suche.js', 'extension/offene-disney.js',
+  'extension/offene-netflix.js', 'extension/offene-amazon.js', 'extension/offene-amazon-stand.js', 'extension/offene-amazon-suche.js', 'extension/offene-disney.js', 'extension/offene-disney-weitere.js',
   'public/data/pruefliste-stand.json', 'public/data/pruefstand.json', 'public/data/prime-suche.json',
 ]
 

@@ -406,7 +406,7 @@ for (const [name, fremd] of [['Code-Datei', 'web/src/q.ts'], ['Tonspur-Datei (sc
 }
 console.log('Wiedervorlage-Listen: kollidiert eine, kommen alle acht von main (Zug-Halt 24.12.)')
 const ACHT = [
-  'extension/offene-netflix.js', 'extension/offene-amazon.js', 'extension/offene-amazon-stand.js', 'extension/offene-amazon-suche.js', 'extension/offene-disney.js',
+  'extension/offene-netflix.js', 'extension/offene-amazon.js', 'extension/offene-amazon-stand.js', 'extension/offene-amazon-suche.js', 'extension/offene-disney.js', 'extension/offene-disney-weitere.js',
   'public/data/pruefliste-stand.json', 'public/data/pruefstand.json', 'public/data/prime-suche.json',
 ]
 pruefe('die acht Listen', LISTEN_DATEIEN.join() === ACHT.join(), LISTEN_DATEIEN)

@@ -52,7 +52,8 @@ pruefe('ein Feld, das weder Kern noch Zeile trägt, fällt auf', pruefeDuenneLis
 pruefe('ein erfundenes Feld fällt auf', pruefeDuenneListe(mit(0, { id: 1, tr: 11, neu: 1 }), VOLL, KERN).length > 0)
 pruefe('ein geänderter Wert in einer ganzen Zeile fällt auf', pruefeDuenneListe(mit(1, { ...VOLL[1], score: 1 }), VOLL, KERN).length > 0)
 pruefe('ein fehlender Titel fällt auf', pruefeDuenneListe({ ...duenn, titel: duenn.titel.slice(0, 3) }, VOLL, KERN).length > 0)
-pruefe('vertauschte Reihenfolge fällt auf', pruefeDuenneListe({ ...duenn, titel: [...duenn.titel].reverse() }, VOLL, KERN).length > 0)
+pruefe('vertauschte Reihenfolge fällt auf und nennt die Stelle', pruefeDuenneListe({ ...duenn, titel: [...duenn.titel].reverse() }, VOLL, KERN)[0] === 'Dünne Liste: Titel an Stelle 0 ist 4 statt 1')
+pruefe('ein überzähliger Titel fällt auf', pruefeDuenneListe({ ...duenn, titel: [...duenn.titel, titel(9)] }, VOLL, KERN).join() === 'Dünne Liste: 5 Titel statt 4')
 
 console.log('\nEigene Kennungen')
 const ak = (n: number) => n + 1000

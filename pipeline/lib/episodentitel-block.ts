@@ -9,6 +9,10 @@
  * mindestens 80 % seiner Titel in **demselben** Block unserer Liste landen; daraus folgt der Versatz (Buch 2 → 20). Ein
  * einzelner Treffer entscheidet nie allein — erst zwei Titel, die denselben Versatz nennen. Bei Gleichstand zweier Versätze,
  * zu wenigen Titeln oder zu wenig Übereinstimmung gibt es keine Zuordnung, sondern einen Grund für die Prüfliste.
+ *
+ * **Ein Titel ohne Treffer widerspricht nicht** (01.01.2027). Unsere Liste führt viele Folgen nur englisch („Home“, Netflix: „Zuhause“);
+ * bei Mission Scooby-Doo trafen 13 von 26 Titeln, alle im selben Block, und die Staffel blieb trotzdem liegen. Zeigen alle Treffer auf
+ * den Versatz, den auch die Zählung der Staffeln ergibt (`gezaehlt`), sagen zwei Quellen dasselbe.
  */
 import { folgentitelKern, traegt } from './folgentitel-anker.ts'
 
@@ -96,6 +100,12 @@ function nein(grund: string, widerspruch: boolean): Blockurteil {
   return { sicher: false, grund, widerspruch }
 }
 
+/**
+ * Zwei Kurzfolgen in einer („Der Held des Tages / Eine kalte Angelegenheit“): Der Anbieter zählt eine, wir zwei. Ab da verschiebt sich
+ * jede weitere Folge, die Zählung bestätigt also nichts.
+ */
+const istDoppelfolge = (m: BlockMeldung): boolean => (m.titel ?? '').includes(' / ')
+
 /** Unsere Nummern, die eine Meldung nennt, und der Versatz, den jede bedeutet. */
 function versaetze(m: BlockMeldung, liste: UnsereFolge[]): number[] {
   return folgenZuTitel(m.titel, liste).map((nr) => nr - m.pos)
@@ -103,9 +113,10 @@ function versaetze(m: BlockMeldung, liste: UnsereFolge[]): number[] {
 
 /**
  * Entscheidung je Block (Regel im Kopf der Datei). `blockFolgen` ist die Größe des Blocks beim Anbieter: Ein Versatz, bei dem
- * er über das Ende unserer Liste hinausragte (mehr als drei Folgen Spielraum für Specials), ist keiner.
+ * er über das Ende unserer Liste hinausragte (mehr als drei Folgen Spielraum für Specials), ist keiner. `gezaehlt` ist der Versatz aus
+ * den Staffeln davor; fehlt er, zählt nur die Übereinstimmung der Titel.
  */
-export function ordneBlockZu(meldungen: BlockMeldung[], liste: UnsereFolge[], blockFolgen?: number): Blockurteil {
+export function ordneBlockZu(meldungen: BlockMeldung[], liste: UnsereFolge[], blockFolgen?: number, gezaehlt?: number): Blockurteil {
   const mitTitel = meldungen.filter((m) => traegt(folgentitelKern(m.titel)))
   if (mitTitel.length < 2) return nein(`nur ${mitTitel.length} Folgentitel in der Meldung — ein einzelner Treffer entscheidet nicht`, false)
   const stimmen = new Map<number, number>()
@@ -122,7 +133,10 @@ export function ordneBlockZu(meldungen: BlockMeldung[], liste: UnsereFolge[], bl
     return nein(`Block passt mit Versatz ${versatz} nicht in unsere ${liste.length} Folgen`, true)
   }
   if (uebereinstimmend / mitTitel.length < 0.8) {
-    return nein(`nur ${uebereinstimmend} von ${mitTitel.length} Titeln liegen im selben Block (Versatz ${versatz})`, true)
+    const wieGezaehlt = rang.length === 1 && versatz === gezaehlt && !mitTitel.some(istDoppelfolge)
+    if (!wieGezaehlt || uebereinstimmend < 2) {
+      return nein(`nur ${uebereinstimmend} von ${mitTitel.length} Titeln liegen im selben Block (Versatz ${versatz})`, !wieGezaehlt)
+    }
   }
   const abweichend = mitTitel.filter((m) => versaetze(m, liste).length === 1 && !versaetze(m, liste).includes(versatz)).length
   return { sicher: true, versatz, uebereinstimmend, geprueft: mitTitel.length, abweichend }

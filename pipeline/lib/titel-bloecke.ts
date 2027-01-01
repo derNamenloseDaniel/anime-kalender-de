@@ -51,6 +51,12 @@ function stelleImBlock(m: BlockEingang, st: AnbieterStaffel): number | null {
   return pos >= 1 && pos <= st.folgen ? pos : null
 }
 
+/** Wie viele Folgen der Anbieter vor diesem Block zählt; `undefined`, wo seine Liste nicht lückenlos bei Staffel 1 beginnt. */
+function gezaehlterVersatz(anbieter: AnbieterStaffel[], seq: number): number | undefined {
+  const davor = anbieter.filter((a) => a.seq >= 1 && a.seq < seq)
+  return davor.length === seq - 1 ? davor.reduce((n, a) => n + a.folgen, 0) : undefined
+}
+
 /** Ein Urteil je Block (Schlüssel = `seq` des Anbieters); Blöcke ohne Meldung fehlen. */
 export function blockUrteile(gruppe: BlockEingang[], anbieter: AnbieterStaffel[], liste: UnsereFolge[]): Map<number, Blockurteil> {
   const urteile = new Map<number, Blockurteil>()
@@ -59,7 +65,7 @@ export function blockUrteile(gruppe: BlockEingang[], anbieter: AnbieterStaffel[]
       const pos = m.staffel === st.seq && m.befund !== 'weg' ? stelleImBlock(m, st) : null
       return pos ? [{ pos, titel: folgentitelAusNotiz(m.notiz) }] : []
     })
-    if (meldungen.length) urteile.set(st.seq, ordneBlockZu(meldungen, liste, st.folgen))
+    if (meldungen.length) urteile.set(st.seq, ordneBlockZu(meldungen, liste, st.folgen, gezaehlterVersatz(anbieter, st.seq)))
   }
   return urteile
 }

@@ -179,6 +179,25 @@ const zuwenig = [...block(lang, 21, 23), ...block(lang, 1, 2).map((m) => ({ ...m
 pruefe('weniger als 80 % im selben Block: nicht sicher, Widerspruch', (() => { const u = ordneBlockZu(zuwenig, lang); return u.sicher === false && u.widerspruch })())
 pruefe('Titel ohne Treffer: nicht sicher, aber kein Widerspruch (die Zahl entscheidet)', (() => { const u = ordneBlockZu([{ pos: 1, titel: 'Unbekannt A B C' }, { pos: 2, titel: 'Unbekannt D E F' }], lang); return u.sicher === false && !u.widerspruch })())
 
+/** Mission Scooby-Doo, Netflix Staffel 2 (01.01.2027): von den Titeln des Blocks trifft nur ein Teil, der Rest ist anders übersetzt. */
+console.log('\nTitel ohne Treffer widersprechen nicht, wo die Zählung dasselbe sagt')
+const fremd = (pos: number) => ({ pos, titel: `Ganz anders übersetzt ${pos}` })
+const teils = (treffer: number, von = 21) => [...block(lang, von, von + treffer - 1), ...Array.from({ length: 10 - treffer }, (_, i) => fremd(treffer + i + 1))]
+const urteilZu = (m: Parameters<typeof ordneBlockZu>[0], gezaehlt?: number) => ordneBlockZu(m, lang, 10, gezaehlt)
+const sicherMit = (u: ReturnType<typeof ordneBlockZu>, versatz: number) => u.sicher && u.versatz === versatz
+const streitig = (u: ReturnType<typeof ordneBlockZu>) => !u.sicher && u.widerspruch
+pruefe('5 von 10 treffen, alle wie gezählt: sicher', sicherMit(urteilZu(teils(5), 20), 20), urteilZu(teils(5), 20))
+pruefe('1 von 10 trifft, wie gezählt: die Zahl entscheidet, kein Widerspruch', !urteilZu(teils(1), 20).sicher && !streitig(urteilZu(teils(1), 20)), urteilZu(teils(1), 20))
+pruefe('Treffer neben der Zählung: bleibt Widerspruch', streitig(urteilZu(teils(5), 10)) && streitig(urteilZu(teils(1), 10)))
+pruefe('ohne Zählung: bleibt Widerspruch', streitig(urteilZu(teils(5))))
+pruefe('ein Treffer in einem anderen Block: bleibt Widerspruch', streitig(urteilZu([...teils(5).slice(0, 9), { pos: 10, titel: variante(lang[2]!.de) }], 20)))
+pruefe('Doppelfolge („A / B“) im Block: bleibt Widerspruch', streitig(urteilZu([...teils(5).slice(0, 9), { pos: 10, titel: 'Der Held des Tages / Eine kalte Angelegenheit' }], 20)))
+const zuStaffel3 = (seqs: number[], von: number) => blockUrteile(
+  teils(5, von).map((m) => ({ staffel: 3, folge_nr: m.pos, notiz: `Folge ${m.pos}: ${m.titel} — Netflix: Staffel 3`, befund: 'dub' })),
+  seqs.map((seq) => ({ seq, name: `Staffel ${seq}`, folgen: 10, erste: 1 })), lang).get(3)
+pruefe('Staffelliste 1–3: Staffel 3 zählt ab Versatz 20, sicher', zuStaffel3([1, 2, 3], 21)?.sicher === true, zuStaffel3([1, 2, 3], 21))
+pruefe('Staffelliste ohne Staffel 1 (2, 3): keine Zählung, bleibt Widerspruch', streitig(zuStaffel3([2, 3], 11)!), zuStaffel3([2, 3], 11))
+
 const fixture = readJson<{ cartoons: Record<string, { folgen: CartoonFolge[] }>; anime: Record<string, UnsereFolge[]> }>('pipeline/fixtures/cartoon-folgen-probe.json', { cartoons: {}, anime: {} })
 for (const [id, c] of Object.entries(fixture.cartoons)) probelisten.set(Number(id), unsereFolgen(c.folgen))
 for (const [id, liste] of Object.entries(fixture.anime)) probelisten.set(Number(id), liste)

@@ -2,6 +2,8 @@
  * Kontingent-Takt (Daniel 13.12.2026 18:16, Wochenverbrauch 45 %): Reset Fr 01:00 Europe/Berlin, Normalbetrieb bis Do 13:00 (156 h),
  * Grenze = 75 % × Stunden seit Reset / 156, danach intensiv. Erwartete Werte stehen fest hier (von Hand gerechnet, nicht aus dem Werkzeug).
  */
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { taktModus } from './kontingent-takt.mjs'
 
 const fehler = []
@@ -55,6 +57,18 @@ fall('Mär: Do 12:59 MESZ noch Takt, 80 %: sparen', 80, '2026-04-02T10:59:00Z', 
 // Sommer ohne Umstellung: Fr 03.07.2026 01:00 MESZ = 02.07. 23:00Z; Fr 00:59 MESZ = 22:59Z gehört zur Vorwoche.
 fall('Sommer: Fr 00:59 MESZ Vorwoche intensiv', 10, '2026-07-02T22:59:00Z', { modus: 'intensiv' })
 fall('Sommer: Fr 01:00 MESZ Reset', 0, '2026-07-02T23:00:00Z', { modus: 'normal', stunden: 0 })
+
+console.log('kontingent-takt: Aufruf als Prozess')
+// Ohne --jetzt läuft das Werkzeug mit der echten Uhr; geprüft wird nur, was von ihr nicht abhängt.
+const aufruf = (...argv) => spawnSync(process.execPath, [fileURLToPath(new URL('./kontingent-takt.mjs', import.meta.url)), ...argv], { encoding: 'utf8', timeout: 60000 })
+const nurZahl = aufruf('9')
+pruefe('nur die Zahl: Exit 0, Zeile nennt 9 %', nurZahl.status === 0 && nurZahl.stdout.startsWith('Takt: 9 % genutzt'), nurZahl)
+const zahlJson = aufruf('9', '--json')
+pruefe('Zahl und --json ohne --jetzt: Exit 0, prozent 9', zahlJson.status === 0 && JSON.parse(zahlJson.stdout).prozent === 9, zahlJson)
+const mitJetzt = aufruf('--jetzt', '2026-12-13T17:16:00Z', '45', '--json')
+pruefe('--jetzt vor der Zahl: sein Wert zählt nicht als Prozent', mitJetzt.status === 0 && JSON.parse(mitJetzt.stdout).prozent === 45 && JSON.parse(mitJetzt.stdout).modus === 'sparen', mitJetzt)
+const zwei = aufruf('9', '10')
+pruefe('zwei Zahlen: Aufruf-Fehler, Exit 2', zwei.status === 2, zwei)
 
 if (fehler.length > 0) {
   console.error(`${fehler.length} Fehler`)

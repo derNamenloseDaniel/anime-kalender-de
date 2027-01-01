@@ -37,6 +37,7 @@ export interface Verteilung {
 function protokolliere(urteile: Map<number, Blockurteil>, zuPruefen: string[]): void {
   for (const [seq, u] of urteile) {
     if (!u.sicher && u.widerspruch) zuPruefen.push(`Staffel ${seq} des Anbieters: ${u.grund}`)
+    if (u.sicher && u.offen) zuPruefen.push(`Staffel ${seq} des Anbieters: Titel von ${u.offen.size} Folge(n) gehören nicht zu unseren (Folge ${[...u.offen].sort((a, b) => a - b).join(', ')})`)
     if (u.sicher && u.abweichend) warn(`Folgentitel: ${u.abweichend} von ${u.geprueft} Titeln der Anbieter-Staffel ${seq} liegen anderswo, der Block gilt`)
   }
 }

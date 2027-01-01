@@ -12,9 +12,11 @@
  *
  * **Ein Titel ohne Treffer widerspricht nicht** (01.01.2027). Unsere Liste führt viele Folgen nur englisch („Home“, Netflix: „Zuhause“);
  * bei Mission Scooby-Doo trafen 13 von 26 Titeln, alle im selben Block, und die Staffel blieb trotzdem liegen. Zeigen alle Treffer auf
- * den Versatz, den auch die Zählung der Staffeln ergibt (`gezaehlt`), sagen zwei Quellen dasselbe.
+ * den Versatz, den auch die Zählung der Staffeln ergibt (`gezaehlt`), sagen zwei Quellen dasselbe. Folgen, deren Titel erkennbar eine
+ * andere Folge meint, bleiben dabei offen (`folgentitel-fremd.ts`).
  */
 import { folgentitelKern, traegt } from './folgentitel-anker.ts'
+import { fremdeStellen } from './folgentitel-fremd.ts'
 
 /** Eine Folge, wie `data/cartoon-folgen.json` sie führt (Staffel 0 = Extras). `de` steht nur, wo es vom englischen Titel abweicht. */
 export interface CartoonFolge {
@@ -92,6 +94,8 @@ export type Blockurteil =
       geprueft: number
       /** Titel mit eindeutigem Treffer an anderer Stelle — die Abweichungen, die `check:folgen` zählt. */
       abweichend: number
+      /** Stellen im Block, deren Titel eine andere Folge meint (`folgentitel-fremd.ts`): Sie bekommen keine Nummer. */
+      offen?: ReadonlySet<number>
     }
   /** `widerspruch`: Titel liegen vor und widersprechen sich — dann ordnet auch die Zahl nichts zu; sonst fehlen nur Titel, die Zahl bleibt der Weg. */
   | { sicher: false; grund: string; widerspruch: boolean }
@@ -132,12 +136,14 @@ export function ordneBlockZu(meldungen: BlockMeldung[], liste: UnsereFolge[], bl
   if (versatz < 0 || (blockFolgen !== undefined && versatz + blockFolgen > liste.length + 3)) {
     return nein(`Block passt mit Versatz ${versatz} nicht in unsere ${liste.length} Folgen`, true)
   }
+  let offen: ReadonlySet<number> | undefined
   if (uebereinstimmend / mitTitel.length < 0.8) {
     const wieGezaehlt = rang.length === 1 && versatz === gezaehlt && !mitTitel.some(istDoppelfolge)
+    offen = fremdeStellen(mitTitel.filter((m) => !versaetze(m, liste).includes(versatz)), versatz, liste)
     if (!wieGezaehlt || uebereinstimmend < 2) {
-      return nein(`nur ${uebereinstimmend} von ${mitTitel.length} Titeln liegen im selben Block (Versatz ${versatz})`, !wieGezaehlt)
+      return nein(`nur ${uebereinstimmend} von ${mitTitel.length} Titeln liegen im selben Block (Versatz ${versatz})`, !wieGezaehlt || offen.size > 0)
     }
   }
   const abweichend = mitTitel.filter((m) => versaetze(m, liste).length === 1 && !versaetze(m, liste).includes(versatz)).length
-  return { sicher: true, versatz, uebereinstimmend, geprueft: mitTitel.length, abweichend }
+  return { sicher: true, versatz, uebereinstimmend, geprueft: mitTitel.length, abweichend, ...(offen?.size ? { offen } : {}) }
 }

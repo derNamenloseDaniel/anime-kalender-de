@@ -80,5 +80,6 @@ export function nummerUeberBlock(m: BlockEingang, anbieter: AnbieterStaffel[], u
   if (!st || !urteil) return null
   if (!urteil.sicher) return urteil.widerspruch ? 'pruefen' : null
   const pos = stelleImBlock(m, st)
+  if (pos && urteil.offen?.has(pos)) return 'pruefen'
   return pos ? pos + urteil.versatz : null
 }

@@ -236,6 +236,22 @@ gleich('Ohne Nummer: steht schon am Titel', await frage({ belege: [amTitel] }), 
 gleich('Ohne Nummer: Folgetitel mit anderem Weg', await frage({ erste: 12, belege: [{ ...amTitel, anilistId: 101, url: 'https://www.amazon.de/gp/video/detail/B0ANDERE03' }] }), 'offen')
 gleich('Ohne Nummer: Beleg an der gelesenen Seite des Folgetitels', await frage({ erste: 12, kennung: 'B0SEITE002', belege: [{ ...amTitel, anilistId: 101, url: 'https://www.amazon.de/gp/video/detail/B0SEITE002' }] }), 'schon')
 /* Ein Cartoon bringt seine gemessenen Staffeln mit: Prime führt eine Folge weniger als wir. */
+const ohneDeutsch = { ...zeile(2, 12, { befund: 'kein_dub' }), id: 1, plattform: 'primevideo', url: ADRESSE, seiten_kennung: '' } as never
+const neinBereich: DubCheck = { anilistId: -100, platform: 'primevideo', url: ADRESSE, checkedAt: '2026-09-01', dubRanges: [{ from: 14, to: 25, dub: false }] }
+const cartoonNein = await ordneOhneNummer({
+  p: ohneDeutsch,
+  gruppe: [ohneDeutsch],
+  ids: [-100],
+  staffelNr: 2,
+  reihe: [{ id: -100, name: 'Reihe', format: 'TV', jpStart: '2000-01-01' }],
+  liste: [{ id: -100, episodes: 25, staffeln: [{ nr: 1, folgen: 13 }, { nr: 2, folgen: 12 }] }] as never,
+  archiv: async () => [],
+  nachUrl: new Map(),
+  gtiLage: { belegt: {}, besitzer: new Map() } as never,
+  anbieterStruktur: {},
+  belege: [neinBereich],
+})
+gleich('Ohne Nummer: Cartoon, der Bereich an der Adresse sagt es schon', cartoonNein.art, 'schon')
 const cartoon = await ordneOhneNummer({
   p: { ...zeile(2, 12), id: 1, plattform: 'primevideo', url: ADRESSE, seiten_kennung: '' } as never,
   gruppe: [zeile(2, 12) as never],
@@ -349,11 +365,17 @@ const dreiTitel = lauf(staffelDrei, staffelDrei, '', steine)
 gleich('Lauf: die Folgensumme nennt drei Titel', dreiTitel.belege.match(/anilistId: \d+/g), ['anilistId: 900403', 'anilistId: 900404', 'anilistId: 900405'])
 gleich('Lauf: alle drei an der gelesenen Seite', [...new Set(dreiTitel.belege.match(/url: .*/g))], ['url: https://www.amazon.de/gp/video/detail/B0SEITE003'])
 gleich('Lauf: die Folgensumme hakt ab', dreiTitel.erledigt, [960003])
+gleich('Lauf: das Protokoll nennt die drei', dreiTitel.ausgabe.includes(`Staffel 3 von ${URL_REIHE}: gehört zu 900403, 900404, 900405`), true)
+const andereZaehlung = lauf(staffelDrei, [meldung(1, 60), ...staffelDrei], '', steine)
+gleich('Lauf: eine abgehakte Staffel 1 mit 60 statt 24 Folgen zählt anders als wir', [andereZaehlung.erledigt, andereZaehlung.belege.includes('anilistId')], [[], false])
+const zuLang = lauf([meldung(2, 24)], [meldung(2, 24)], '', steine)
+gleich('Lauf: Staffel 2 mit 24 statt 11 Folgen bleibt offen', [zuLang.erledigt, zuLang.ausgabe.includes('Staffel 2: 24 Folgen gemeldet, Zielstaffel hat 11')], [[], true])
 const ungenau = lauf([meldung(3, 36)], [meldung(3, 36)], '', steine)
 gleich('Lauf: eine ungenaue Folgensumme bleibt offen', [ungenau.erledigt, ungenau.belege.includes('anilistId'), ungenau.ausgabe.includes('Staffel 3 in der Reihe nicht zu bestimmen')], [[], false, true])
 const jaAn = (...ids: number[]) => ids.map((id) => `- anilistId: ${id}\n  platform: primevideo\n  url: https://www.amazon.de/gp/video/detail/B0ANDERE${id % 100}\n  dub: true\n  checkedAt: '2026-09-01'\n`).join('')
 const schonDa = lauf(staffelDrei, staffelDrei, jaAn(900403, 900404, 900405), steine)
 gleich('Lauf: steht das Ja an allen drei, wird nur abgehakt', [schonDa.belege, schonDa.erledigt], [jaAn(900403, 900404, 900405), [960003]])
+gleich('Lauf: das Protokoll sagt es', schonDa.ausgabe.includes(`Staffel 3 von ${URL_REIHE}: steht schon an 900403, 900404, 900405`), true)
 const neinDrei = [{ ...meldung(3, 37), befund: 'kein_dub' }]
 const gegenJa = lauf(neinDrei, neinDrei, jaAn(900404), steine)
 gleich('Lauf: ein Nein gegen ein Ja der Folgensumme bleibt offen', [gegenJa.belege, gegenJa.erledigt, gegenJa.ausgabe.includes('Staffel 3: „kein Deutsch“ widerspräche dem Beleg am Titel 900404')], [jaAn(900404), [], true])

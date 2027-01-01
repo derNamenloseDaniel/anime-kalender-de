@@ -3,11 +3,12 @@
  * Freigabe wie in `merge-reihe-zug.sh` (`sperrGruende`: kein Entwurf, kein Konflikt, Kette grün, Prüfer-ok auf dem Kopf), seit 07.12.2026 dazu
  * das Tor am PR (Kopf enthält die zug-Spitze oder liegt seit F176, 11.12.2026, ohne Überschneidung dahinter; Prüfkette SUCCESS, nicht übersprungen;
  * `zugTorGruende` in `nacht-merger-wahl.mjs`); ein PR auf `main` dasselbe Urteil wie das Tor der Kette (`torUrteil`: Fahrt, Daten-Bot, Label
- * `ausnahme`), auch wenn sein Grün älter ist.
+ * `ausnahme`, nur Erweiterung), auch wenn sein Grün älter ist.
  */
 import { spawnSync } from 'node:child_process'
 import { kopfZeitVon } from './liegegut.mjs'
 import { hinterZugGrund, ketteErfolgGrund, nurHinterZug, ueberschneidung } from './nacht-merger-wahl.mjs'
+import { nurErweiterungPr } from './pr-nur-erweiterung.mjs'
 import { unionPfade } from './union-pfade.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 import { torUrteil } from './zug-tor.mjs'
@@ -210,6 +211,7 @@ export function zugSperre(pr, gh, git = gitLokal, beleg = null) {
     autor: autorLogin(pr.author),
     aktiv: () => true,
     labels: () => (pr.labels ?? []).map((l) => l.name),
+    nurErweiterung: () => nurErweiterungPr(gh, '{owner}/{repo}', pr.number, pr.headRefOid),
   })
   return tor.frei ? null : { exit: EXIT_ZUG_SPERRE, grund: `Sammelzug-Tor: ${tor.grund}` }
 }

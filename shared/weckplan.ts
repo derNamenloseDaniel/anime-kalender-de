@@ -21,6 +21,8 @@ export interface Weckplan {
   auchImFuenfMinutenCron?: boolean
   /** Ereignisarten (`event` der Läufe-API), die für Sperre und Abstand nicht zählen; fehlt das Feld, zählt jeder Lauf. */
   ereignisseOhneSperre?: string[]
+  /** Eingaben des `workflow_dispatch`; der Workflow muss sie auf main schon kennen, sonst antwortet GitHub mit 422. */
+  eingaben?: Record<string, string>
 }
 
 export const WECKPLAN: Weckplan[] = [
@@ -56,8 +58,9 @@ export const WECKPLAN: Weckplan[] = [
   // Sammelzug (ab 01.12.2026): Einsteigeschluss zu jeder geraden UTC-Stunde; der Start friert den Zug als Schnappschuss ein. Abfahrt: auf dem schnellen Weg (Zug-Stand
   // schon geprüft, main bringt nur Daten; ab 07.12.2026) im selben Lauf, Vorlauf wenige Minuten (Ziel ≤ 5); sonst nach grüner Kette auf dem Fahrt-PR (~30 min).
   // Der Wecker startet nur bei Fracht (zug vor main). Urteilsläufe (workflow_run) zählen nicht (23.12.2026: zwei Fahrten fielen aus); gegen Doppelstarts schützen
-  // concurrency-Gruppe und `start` (bricht bei laufender Fahrt ab).
-  { workflow: 'zug-fahrt.yml', stunden: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], abstandMin: 10, ereignisseOhneSperre: ['workflow_run'] },
+  // concurrency-Gruppe und `start` (bricht bei laufender Fahrt ab). `ausloeser: takt` trennt den Wecker vom Start von Hand (28.12.2026, tools/zug-abfahrt.mjs);
+  // die Stunden stehen dort noch einmal (`TAKT_STUNDEN_UTC`).
+  { workflow: 'zug-fahrt.yml', stunden: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22], eingaben: { ausloeser: 'takt' }, abstandMin: 10, ereignisseOhneSperre: ['workflow_run'] },
 ]
 
 /** Mindestabstand eines Workflows in Minuten (Vorgabe 30 für Unbekannte). */

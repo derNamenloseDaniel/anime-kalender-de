@@ -1,12 +1,14 @@
 /**
  * Ausnahme-Tor des Sammelzugs (Daniel, 01.12.2026): Bei gelegtem Schalter fahren normale PRs auf `zug`. Ein PR mit Basis `main`
  * lässt der Sammeljob `PR-Prüfkette` nur durch, wenn er die Fahrt selbst ist (Kopf `zug-fahrt`/`zug-probe` aus diesem Repo, angelegt von `FAHRT_AUTOR`),
- * vom Daten-Bot kommt oder das Label `ausnahme` trägt (nur für Ausfall, falsche Daten live, Sicherheit).
+ * vom Daten-Bot kommt, das Label `ausnahme` trägt (nur für Ausfall, falsche Daten live, Sicherheit) oder nur die Browser-Erweiterung ändert
+ * (28.12.2026, Regel: tools/pr-nur-erweiterung.mjs; nur aus diesem Repo, nie aus einem Fork).
  * Schalter und Labels werden live gelesen: der Schalter von main (der PR-Stand könnte ihn umlegen), die Labels vom PR
  * (ein neu gestarteter Sammeljob trägt das Ereignis vom Push, ohne später gesetzte Labels). Unlesbar ist rot.
  * Nur Node-Bordmittel: der Sammeljob läuft ohne `npm ci`.
  */
 import { readFileSync } from 'node:fs'
+import { nurErweiterungPr } from './pr-nur-erweiterung.mjs'
 import { ZUG } from './zug-aktiv.mjs'
 
 export const AUSNAHME_LABEL = 'ausnahme'
@@ -17,9 +19,9 @@ export const FAHRT_AUTOR = 'github-actions[bot]'
 export const AUSNAHME_GRUENDE = 'Ausfall, falsche Daten live, Sicherheit'
 
 /**
- * Urteil { frei, grund }. `kopfRepo`, `autor` (Ereignisdatei), `aktiv()` und `labels()` (Abrufe) werden erst gelesen, wenn die Regel sie braucht:
+ * Urteil { frei, grund }. `kopfRepo`, `autor` (Ereignisdatei), `aktiv()`, `labels()` und `nurErweiterung()` (Abrufe) werden erst gelesen, wenn die Regel sie braucht:
  * ein PR auf `zug` braucht kein Ereignis und keinen Abruf.
- * @param {{ basis: string, kopf: string, kopfRepo: string, repo: string, autor: string, aktiv: () => boolean, labels: () => string[] }} pr
+ * @param {{ basis: string, kopf: string, kopfRepo: string, repo: string, autor: string, aktiv: () => boolean, labels: () => string[], nurErweiterung: () => { ja: boolean, grund: string } }} pr
  */
 export function torUrteil(pr) {
   if (!pr.basis) return { frei: false, grund: 'Basis des PR unbekannt (GITHUB_BASE_REF fehlt)' }
@@ -28,7 +30,9 @@ export function torUrteil(pr) {
   if (pr.autor === DATEN_BOT) return { frei: true, grund: 'Daten-Bot' }
   if (!pr.aktiv()) return { frei: true, grund: 'Sammelzug aus' }
   if (pr.labels().includes(AUSNAHME_LABEL)) return { frei: true, grund: `Label ${AUSNAHME_LABEL}` }
-  return { frei: false, grund: `Basis main ist bei gelegtem Sammelzug nur für Ausnahmen offen (${AUSNAHME_GRUENDE})` }
+  const erweiterung = pr.kopfRepo === pr.repo ? pr.nurErweiterung() : { ja: false, grund: 'Kopf nicht aus diesem Repo' }
+  if (erweiterung.ja) return { frei: true, grund: `nur Erweiterung (${erweiterung.grund})` }
+  return { frei: false, grund: `Basis main ist bei gelegtem Sammelzug nur für Ausnahmen offen (${AUSNAHME_GRUENDE}) und für PRs, die nur die Erweiterung ändern (hier nicht: ${erweiterung.grund})` }
 }
 
 /** Was ein roter PR tun kann (Basiswechsel allein startet die Kette nicht: `edited` ist kein Auslöser). */
@@ -85,6 +89,7 @@ export function torLauf(env, ausgabe, lesen) {
       },
       aktiv: () => schalterAufMain(lesen, repo),
       labels: () => labelsVon(lesen, repo, ereignis().number),
+      nurErweiterung: () => nurErweiterungPr((args) => mitWiederholung(lesen, args), repo, ereignis().number),
     })
   } catch (e) {
     ausgabe(`zug-tor: rot – nicht lesbar: ${ersteZeile(e)}`)

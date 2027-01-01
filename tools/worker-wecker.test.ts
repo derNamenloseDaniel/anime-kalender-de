@@ -13,6 +13,7 @@ import type { Env } from '../worker/src/env.ts'
 import { fetchAttrappe, neueDatenbank, r2Attrappe, testEnv, zaehlerZurueck } from './worker-unteraufrufe-attrappe.ts'
 import { offeneAlarme } from '../worker/src/waechter-alarm.ts'
 import { festeUhr } from './feste-uhr.ts'
+import { TAKT_STUNDEN_UTC } from './zug-abfahrt.mjs'
 
 let fehler = 0
 const pruefe = (bedingung: boolean, text: string) => {
@@ -40,6 +41,8 @@ const HAUPT = 'derNamenloseDaniel/anime-kalender-de'
 /** Antwort der Attrappe auf einen Start im Fremd-Repo. */
 let fremdStatus = 204
 const kopfZeilen: string[] = []
+/** Rumpf jedes Starts im Hauptrepo, je Workflow der letzte. */
+const koerper: Record<string, unknown> = {}
 /** Antwort der Attrappe auf "letzte Läufe" (neuester zuerst); leer = nie gelaufen. */
 let bisherige: { created_at: string; status: string; conclusion: string }[] = []
 /** Antwort der Attrappe auf die Lauf-Abfrage (403 und 500: GitHub nicht lesbar). */
@@ -61,6 +64,7 @@ function mitAufzeichnung(): void {
     const url = typeof eingabe === 'string' ? eingabe : eingabe instanceof URL ? eingabe.href : eingabe.url
     const treffer = /repos\/([^/]+\/[^/]+)\/actions\/workflows\/([^/]+)\/dispatches$/.exec(url)
     if (treffer && init?.method === 'POST') {
+      if (treffer[1] === HAUPT) koerper[treffer[2]] = JSON.parse(String(init.body))
       if (treffer[1] === HAUPT) gestartet.push(treffer[2])
       else fremdGestartet.push(`${treffer[1]}/${treffer[2]}`)
       kopfZeilen.push(String((init.headers as Record<string, string>).Authorization))
@@ -329,6 +333,9 @@ const MIT_ZUG = ['refresh-hourly.yml', 'nacht-merger.yml', 'refresh-data.yml', '
 vergleich = 3
 vergleichAbrufe = 0
 pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), MONTAG_VIER)), MIT_ZUG), '04:00 UTC, Zug 3 Commits vor main: Zug-Fahrt startet')
+pruefe(JSON.stringify(koerper['zug-fahrt.yml']) === '{"ref":"main","inputs":{"ausloeser":"takt"}}', 'Zug-Fahrt trägt ausloeser: takt (sonst gälte sie als von Hand gestartet, 28.12.2026)')
+pruefe(JSON.stringify(koerper['refresh-hourly.yml']) === '{"ref":"main"}', 'andere Starts bleiben ohne Eingaben')
+pruefe(JSON.stringify(WECKPLAN.filter((p) => p.workflow === 'zug-fahrt.yml').map((p) => p.stunden)) === JSON.stringify([TAKT_STUNDEN_UTC]), 'Stunden der Fahrt im Weckplan = TAKT_STUNDEN_UTC in tools/zug-abfahrt.mjs')
 pruefe(vergleichAbrufe === 1, `ein Vergleichsabruf je Takt (${vergleichAbrufe})`)
 pruefe(gleich(await nach(() => starteFaelligeLaeufe(env('t'), new Date('2026-10-19T22:00:00.000Z'))), ['refresh-hourly.yml', 'nacht-merger.yml', 'zug-fahrt.yml']), '22:00 UTC (gerade Stunde): Zug-Fahrt startet')
 vergleichAbrufe = 0

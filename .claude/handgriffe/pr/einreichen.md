@@ -6,6 +6,7 @@ Ein Commit im Worktree `C:/code/_worktrees/anime-kalender-de/<thema>` ist fertig
 ## Vorher
 - Zweigname `<kategorie>/<thema>`, Kategorie aus feat, fix, data, pipeline, ci, config, docs, test, refactor, chore.
 - Zweig auf `origin/zug` aufsetzen (Basis ist `zug`, solange `tools/zug-aktiv.json` an steht): `git fetch -q origin zug && git switch -c <kategorie>/<thema> origin/zug`.
+- Ändert der Auftrag nur die Erweiterung (`extension/`, ihr Wissen, ihre Mutantenlisten): Zweig von `origin/main`; das Skript reicht dann von selbst auf main ein.
 - Vor dem ersten Commit: `bash C:/code/ai/__assets/tools/worktree-junction.sh <worktree>` (node_modules).
 - Commit-Nachricht endet mit `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 

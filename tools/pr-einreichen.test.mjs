@@ -106,6 +106,7 @@ function szenario({ zweig = 'fix/test', vorhanden = false, vorpruefungExit = 0, 
     if (tools) copyFileSync(SKRIPT, join(arbeit, 'tools', 'pr-einreichen.sh'))
     copyFileSync(join(dirname(SKRIPT), 'berlin-tagesanfang.mjs'), join(arbeit, 'tools', 'berlin-tagesanfang.mjs'))
     copyFileSync(join(dirname(SKRIPT), 'zweig-kategorien.mjs'), join(arbeit, 'tools', 'zweig-kategorien.mjs'))
+    copyFileSync(join(dirname(SKRIPT), 'pr-nur-erweiterung.mjs'), join(arbeit, 'tools', 'pr-nur-erweiterung.mjs'))
     if (zug) {
       copyFileSync(join(dirname(SKRIPT), 'zug-aktiv.mjs'), join(arbeit, 'tools', 'zug-aktiv.mjs'))
       writeFileSync(join(arbeit, 'tools', 'zug-aktiv.json'), JSON.stringify({ aktiv: zug === 'an' }))

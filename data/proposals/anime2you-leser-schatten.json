@@ -10528,38 +10528,26 @@
     },
     {
       "am": "2027-01-01",
-      "leser": 549,
-      "verglichen": 317,
-      "gleich": 306,
-      "abweichend": 11,
-      "nurLeser": 232,
-      "nurClaude": 87,
-      "quote": 0.0347,
-      "belastbar": 182,
-      "widerspruch": 1,
-      "deutschJa": 251,
+      "leser": 566,
+      "verglichen": 330,
+      "gleich": 318,
+      "abweichend": 12,
+      "nurLeser": 236,
+      "nurClaude": 96,
+      "quote": 0.0364,
+      "belastbar": 201,
+      "widerspruch": 2,
+      "deutschJa": 256,
       "ausgelassen": {
         "Anbieter nicht eindeutig": 54,
         "Tag nicht genannt (tag-der-meldung)": 141,
-        "kein genauer Tag": 60,
+        "kein genauer Tag": 58,
         "Tag nicht genannt (abgeleitet-kw)": 51,
         "Art omu-start ist kein Termin": 34,
         "Art synchro-angekuendigt ist kein Termin": 5,
         "Art disc-verschoben ist kein Termin": 22
       },
       "faelle": [
-        {
-          "art": "nurLeser",
-          "titel": "M.A.S.K.",
-          "artikel": "1065078",
-          "tag": "2026-11-01"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "The Forsaken Saintess and Her Foodie Road Trip in Another World",
-          "artikel": "1065078",
-          "tag": "2026-11-01"
-        },
         {
           "art": "nurLeser",
           "titel": "Angel’s Egg",
@@ -10589,18 +10577,6 @@
           "titel": "The Most Heretical Last Boss Queen",
           "artikel": "1065078",
           "tag": "2026-11-26"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "Goblin Slayer II",
-          "artikel": "1066653",
-          "tag": "2026-11-01"
-        },
-        {
-          "art": "nurLeser",
-          "titel": "Shin-chan Spin-off: Alien vs. Shinnosuke",
-          "artikel": "1066653",
-          "tag": "2026-11-01"
         },
         {
           "art": "nurLeser",
@@ -10913,9 +10889,30 @@
           "art": "nurLeser",
           "titel": "I Got A Cheat Skill",
           "artikel": "1081668"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "World’s Finest Assassin",
+          "artikel": "1081668"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Sonic the Hedgehog 2",
+          "artikel": "1083096"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Sonic the Hedgehog 3",
+          "artikel": "1083096"
+        },
+        {
+          "art": "nurLeser",
+          "titel": "Chrono Crusade",
+          "artikel": "1083341",
+          "tag": "2026-12-10"
         }
       ],
-      "faelleGekappt": 270
+      "faelleGekappt": 284
     }
   ]
 }

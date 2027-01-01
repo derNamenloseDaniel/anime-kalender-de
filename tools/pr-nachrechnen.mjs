@@ -9,7 +9,7 @@
  * Aufruf (Dirigent, vor jedem Merge): node tools/pr-nachrechnen.mjs [--trocken] <PR>
  *   Exit 5: Sammelzug-Schalter an (`tools/zug-aktiv.json`) und der PR ist nicht frei (`pr-nachrechnen-zug.mjs`): auf `zug` ohne grüne
  *           Kette oder Prüfer-ok auf dem Kopf (Prüfkette übersprungen zählt nicht als grün), auf `main` ohne Tor-Freigabe (Fahrt, Daten-Bot,
- *           Label `ausnahme`): nicht mergen.
+ *           Label `ausnahme`, nur Erweiterung): nicht mergen.
  *   Exit 6 (07.12.2026): Basis `zug`, alles frei außer: der Kopf enthält die aktuelle zug-Spitze nicht (`compare/zug...<kopf>`, `behind_by` > 0)
  *           und eine Datei des PR hat zug seit der Merge-Basis auch geändert (oder das ist unlesbar). Ohne Überschneidung darf der Kopf hinter der
  *           Spitze liegen (F176, Daniel 11.12.2026: „prs müssen konfliktfrei und fehlerfrei sein, eine 100% commitspitze ist nicht notwendig“).

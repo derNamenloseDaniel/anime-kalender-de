@@ -64,11 +64,11 @@
     "gleichwertig": "rohFolge() setzt felder.nummer ohnehin auf false, wenn die Nummer nicht gelesen ist (roh-folge.js:35)"
   },
   {
-    "name": "extension/amazon-leser.js:382 leere Tonspuren überschreiben gefüllte",
+    "name": "extension/amazon-leser.js:416 leere Tonspuren überschreiben gefüllte",
     "aenderungen": [
       {
         "datei": "extension/amazon-leser.js",
-        "zeile": 382,
+        "zeile": 416,
         "suche": "if (alt?.sprachen?.length && !f.sprachen?.length) continue",
         "ersetze": "if (false) continue"
       }

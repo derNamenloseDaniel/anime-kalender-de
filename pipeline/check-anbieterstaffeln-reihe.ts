@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { legeAus, ordneUeberAnbieterstaffeln, schonGanzBelegt, staffelGroessen, type KettenTitel, type ReiheMeldung } from './lib/anbieterstaffeln-reihe.ts'
+import { legeAus, ordneUeberAnbieterstaffeln, vorhandenerBeleg, staffelGroessen, type KettenTitel, type ReiheMeldung } from './lib/anbieterstaffeln-reihe.ts'
 import { meldungsArchiv } from './lib/meldungen-nachlesen.ts'
 import { eigenerSchnitt } from './lib/pruefungen-je-staffel.ts'
 import { ordneOhneNummer } from './lib/pruefungen-staffel-unbekannt.ts'
@@ -112,15 +112,20 @@ gleich('Die offene Gruppe zählt ohne Archivzeile mit', bereiche(urteil([zeile(1
 /* Ein Ja für den ganzen Titel wird nicht zu Teilbereichen. */
 const ja = { anilistId: 20, platform: 'primevideo', url: 'https://www.amazon.de/gp/video/detail/B07VP6VPVR', dub: true }
 const teil = [{ von: 1, bis: 106, dub: true, belegt: [] }]
-const ganz = (belege: Parameters<typeof schonGanzBelegt>[0], b = teil) => schonGanzBelegt(belege, 20, 'primevideo', ja.url, b)
-gleich('Ganzes Ja an der Adresse', ganz([ja]), true)
-gleich('Ein Nein unter den Bereichen wird geschrieben', ganz([ja], [{ von: 1, bis: 5, dub: false, belegt: [] }]), false)
-gleich('Dort stehen schon Bereiche', ganz([{ ...ja, dubRanges: [{}] }, { ...ja, url: undefined }]), false)
-gleich('Ohne Beleg der Adresse zählt der für die Plattform', ganz([{ ...ja, url: undefined }]), true)
-gleich('Ja an anderer Adresse', ganz([{ ...ja, url: 'https://www.amazon.de/gp/video/detail/B0ANDERE03' }]), false)
-gleich('Anderer Titel', ganz([{ ...ja, anilistId: 21 }]), false)
-gleich('Anderer Anbieter', ganz([{ ...ja, platform: 'netflix' }]), false)
-gleich('Kein Ja', ganz([{ ...ja, dub: false }]), false)
+const nein1 = [{ von: 1, bis: 5, dub: false, belegt: [] }]
+const ganz = (belege: Parameters<typeof vorhandenerBeleg>[0], bereiche = teil, folgetitel = false) => vorhandenerBeleg(belege, { id: 20, plattform: 'primevideo', url: ja.url, bereiche, folgetitel })
+const anders = { ...ja, url: 'https://www.amazon.de/gp/video/detail/B0ANDERE03' }
+gleich('Ganzes Ja an der Adresse', ganz([ja]), 'schon')
+gleich('Ein Nein träfe auf das ganze Ja', ganz([ja], nein1), 'offen')
+gleich('Dort stehen schon Bereiche', ganz([{ ...ja, dubRanges: [{}] }, { ...ja, url: undefined }], nein1), 'frei')
+gleich('Ohne Beleg der Adresse zählt der für die Plattform', ganz([{ ...ja, url: undefined }]), 'schon')
+gleich('Ja an anderer Adresse', ganz([anders]), 'frei')
+gleich('Folgetitel hat den Anbieter schon woanders', ganz([anders], teil, true), 'offen')
+gleich('Folgetitel ohne Beleg', ganz([], teil, true), 'frei')
+gleich('Folgetitel mit Ja an der Seite', ganz([ja, anders], teil, true), 'schon')
+gleich('Anderer Titel', ganz([{ ...ja, anilistId: 21 }], teil, true), 'frei')
+gleich('Anderer Anbieter', ganz([{ ...ja, platform: 'netflix' }], teil, true), 'frei')
+gleich('Kein Ja', ganz([{ ...ja, dub: false }]), 'frei')
 
 /* Das Archiv: einmal je Lauf, nur Prime und Disney+, Nachspiel aus der Datei, Zurückgestelltes zählt nicht, Störung ist `null`. */
 async function archivFaelle(): Promise<void> {
@@ -164,7 +169,7 @@ await archivFaelle()
 gleich('Eigener Schnitt: nur Cartoons', [eigenerSchnitt({ id: -1, episodes: 5, staffeln: [{ nr: 1, folgen: 2 }, { nr: 2, folgen: 3 }] }), eigenerSchnitt({ id: 1, episodes: 5, staffeln: [{ nr: 1, folgen: 5 }] })], [[2, 3], undefined])
 
 const ADRESSE = 'https://www.amazon.de/gp/video/detail/B0REIHE0001'
-const frage = async (x: { url?: string; kennung?: string; plattform?: string; ids?: number[]; struktur?: Record<string, unknown>; erste?: number }) => {
+const frage = async (x: { url?: string; kennung?: string; plattform?: string; ids?: number[]; struktur?: Record<string, unknown>; erste?: number; belege?: Parameters<typeof vorhandenerBeleg>[0] }) => {
   const p = { ...zeile(2, 12), id: 1, plattform: x.plattform ?? 'primevideo', url: x.url ?? ADRESSE, seiten_kennung: x.kennung ?? '' } as never
   const u = await ordneOhneNummer({
     p,
@@ -175,10 +180,11 @@ const frage = async (x: { url?: string; kennung?: string; plattform?: string; id
     liste: [{ id: 100, episodes: x.erste ?? 24 }, { id: 101, episodes: 12 }],
     archiv: async () => [zeile(1, 12), zeile(2, 12)] as never,
     nachUrl: new Map([[schluesselAdresse(amazonTitelAdresse('B0VERWEIS0')), [101]]]),
-    gtiLage: {} as never,
+    gtiLage: { belegt: {}, besitzer: new Map() } as never,
+    belege: x.belege ?? [],
     anbieterStruktur: x.struktur ?? {},
   })
-  return u.art === 'offen' || u.art === 'netflix' ? u.art : `${u.art} ${u.ids.join()}`
+  return 'ids' in u ? `${u.art} ${u.ids.join()}` : u.art
 }
 gleich('Ohne Nummer: Reihe', await frage({}), 'reihe 100')
 gleich('Ohne Nummer: der Verweis der Seite geht vor', await frage({ kennung: 'B0VERWEIS0' }), 'titel 101')
@@ -186,6 +192,10 @@ const NETFLIX = 'https://www.netflix.com/title/900001'
 gleich('Ohne Nummer: Netflix eigene Aufteilung geht vor', await frage({ url: NETFLIX, plattform: 'netflix', struktur: { '900001': { staffeln: [{ seq: 2, folgen: 12 }] } } }), 'netflix')
 gleich('Ohne Nummer: Reihe beginnt nicht beim Auftragstitel', await frage({ ids: [101], erste: 12 }), 'offen')
 gleich('Ohne Nummer: Folgetitel', await frage({ erste: 12 }), 'reihe 101')
+const amTitel = { anilistId: 100, platform: 'primevideo', url: ADRESSE, dub: true }
+gleich('Ohne Nummer: steht schon am Titel', await frage({ belege: [amTitel] }), 'schon')
+gleich('Ohne Nummer: Folgetitel mit anderem Weg', await frage({ erste: 12, belege: [{ ...amTitel, anilistId: 101, url: 'https://www.amazon.de/gp/video/detail/B0ANDERE03' }] }), 'offen')
+gleich('Ohne Nummer: Beleg an der gelesenen Seite des Folgetitels', await frage({ erste: 12, kennung: 'B0SEITE002', belege: [{ ...amTitel, anilistId: 101, url: 'https://www.amazon.de/gp/video/detail/B0SEITE002' }] }), 'schon')
 gleich('Ohne Nummer: fremder Anbieter', await frage({ plattform: 'adn' }), 'offen')
 gleich('Ohne Nummer: Suchadresse', await frage({ url: 'https://www.amazon.de/s?k=Reihe' }), 'offen')
 
@@ -255,6 +265,9 @@ gleich('Lauf ohne Staffel 1: Grund steht da', ohneErste.ausgabe.includes('Staffe
 const vorhanden = `- anilistId: 900401\n  platform: primevideo\n  url: ${URL_REIHE}\n  dub: true\n  checkedAt: '2026-09-01'\n`
 const schmal = lauf([meldung(2, 12)], [meldung(2, 12), meldung(1, 12), { ...meldung(3, 12), notiz: 'Amazon-Seite B0SEITE003: nur 11 von 12 Folgen geladen' }], vorhanden)
 gleich('Lauf: ein ganzes Ja wird nicht zu Bereichen', [schmal.belege, schmal.erledigt], [vorhanden, [960002]])
+
+const widerspruch = lauf([{ ...meldung(3, 12), befund: 'kein_dub' }], [meldung(1, 12), meldung(2, 12), { ...meldung(3, 12), befund: 'kein_dub' }], vorhanden)
+gleich('Lauf: ein Nein gegen ein ganzes Ja bleibt offen', [widerspruch.belege, widerspruch.erledigt, widerspruch.ausgabe.includes('widerspräche dem Beleg am Titel 900401')], [vorhanden, [], true])
 
 /* InuYasha-Muster: Staffel 4 ist der Folgetitel der Reihe und steht an der gelesenen Seite. */
 const vier = [meldung(1, 12), meldung(2, 12), meldung(3, 12), meldung(4, 10)]

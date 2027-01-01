@@ -58,15 +58,15 @@ interface Seite {
   weiter?: number | null
 }
 
-/** Alle Meldungen des Briefkastens, die `passt`, seitenweise; `null` bei einer Störung. */
-async function leseAlle(adresse: string, token: string, passt: (m: Meldung) => boolean): Promise<Meldung[] | null> {
+/** Alle Meldungen des Briefkastens zu `urls`, seitenweise; `null` bei einer Störung. */
+async function leseAlle(adresse: string, token: string, urls: Pick<ReadonlySet<string>, 'has'>): Promise<Meldung[] | null> {
   const aus: Meldung[] = []
   let nach: number | null = 0
   while (nach !== null) {
     const r: Response = await fetch(`${adresse}?alle=1&nach=${nach}`, { headers: { Authorization: `Bearer ${token}` } })
     if (!r.ok) return null
     const { pruefungen, weiter } = (await r.json()) as Seite
-    aus.push(...pruefungen.filter(passt))
+    aus.push(...pruefungen.filter((m) => urls.has(m.url)))
     /* Nur vorwärts: Eine Antwort, die auf der Stelle tritt, darf den Lauf nicht festhalten. */
     nach = weiter && weiter > nach ? weiter : null
   }
@@ -77,8 +77,7 @@ async function leseAlle(adresse: string, token: string, passt: (m: Meldung) => b
 export async function mitNachgelesenen<T extends Meldung>(offene: T[], adresse: string, token: string, wurzel = ROOT): Promise<T[]> {
   const faelle = offeneNachlesefaelle(ladeBelege(wurzel))
   if (!faelle.length) return offene
-  const urls = new Set(faelle.map((f) => f.url))
-  const alle = await leseAlle(adresse, token, (m) => urls.has(m.url))
+  const alle = await leseAlle(adresse, token, new Set(faelle.map((f) => f.url)))
   if (!alle) {
     warn(`Meldungen nachlesen: Briefkasten antwortet nicht — ${faelle.map((f) => f.id).join(', ')} bleiben für den nächsten Lauf`)
     return offene
@@ -113,8 +112,8 @@ export function meldungsArchiv(adresse: string, token: string): (plattform: stri
     let alle: ArchivZeile[] | null
     if (nachspiel) alle = existsSync(`${nachspiel}.alle`) ? (JSON.parse(readFileSync(`${nachspiel}.alle`, 'utf8')) as ArchivZeile[]) : null
     else {
-      const passt = (m: Meldung) => ['primevideo', 'disneyplus'].includes((m as ArchivZeile).plattform)
-      alle = (await leseAlle(adresse, token, passt)) as ArchivZeile[] | null
+      const gelesen = (await leseAlle(adresse, token, { has: () => true })) as ArchivZeile[] | null
+      alle = gelesen?.filter((m) => m.plattform === 'primevideo' || m.plattform === 'disneyplus') ?? null
       if (alle && sichern) writeFileSync(`${sichern}.alle`, JSON.stringify(alle))
     }
     if (!alle) warn('Meldungsarchiv nicht lesbar: Anbieterstaffeln bleiben für den nächsten Lauf offen')

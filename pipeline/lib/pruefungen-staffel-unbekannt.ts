@@ -3,7 +3,7 @@
  * (Aufrufer: `fetch-pruefungen.ts`.)
  */
 import { amazonTitelAdresse } from './amazon-adresse.js'
-import { ordneUeberAnbieterstaffeln, type ReiheUrteil } from './anbieterstaffeln-reihe.ts'
+import { ordneUeberAnbieterstaffeln, vorhandenerBeleg, type ReiheUrteil } from './anbieterstaffeln-reihe.ts'
 import type { meldungsArchiv } from './meldungen-nachlesen.ts'
 import { bekannteNetflixStaffeln } from './netflix-staffeln-bekannt.ts'
 import { KEIN_GTI_URTEIL, titelUeberGti } from './prime-gti-titel.ts'
@@ -11,6 +11,7 @@ import type { ListenTitel, Pruefung } from './pruefungen-hilfen.ts'
 import { eigenerSchnitt } from './pruefungen-je-staffel.ts'
 import { hauptStaffeln, type Reiheneintrag } from './staffel-nummern.ts'
 import { log } from './util.ts'
+import { wegAusMeldung } from './weg-aus-meldung.ts'
 import { schluesselAdresse } from './zuordnung.ts'
 
 export type OhneNummer =
@@ -18,6 +19,8 @@ export type OhneNummer =
   | { art: 'titel'; ids: number[] }
   /** Die Staffelliste aus allen Meldungen der Adresse geht in der Reihe auf (`anbieterstaffeln-reihe.ts`). */
   | { art: 'reihe'; ids: number[]; urteil: ReiheUrteil }
+  /** Die Liste sagt nur, was am Titel schon steht. */
+  | { art: 'schon' }
   /** Netflix' eigene Aufteilung verteilt weiter unten. */
   | { art: 'netflix' }
   | { art: 'offen'; grund: string; zuTun: string }
@@ -50,7 +53,8 @@ async function ueberReihe({ p, gruppe, ids, staffelNr, reihe, liste, archiv }: G
   return folgetitel && urteil.teile > 1 ? null : { ...urteil, eigeneSeite: folgetitel }
 }
 
-export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste, archiv, nachUrl, gtiLage, anbieterStruktur }: Gruppe & {
+export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste, archiv, nachUrl, gtiLage, anbieterStruktur, belege }: Gruppe & {
+  belege: Parameters<typeof vorhandenerBeleg>[0]
   nachUrl: ReadonlyMap<string, number[]>
   gtiLage: Parameters<typeof titelUeberGti>[1]
   anbieterStruktur: Record<string, unknown>
@@ -89,6 +93,10 @@ export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste,
   }
   const urteil = await ueberReihe({ p, gruppe, ids, staffelNr, reihe, liste, archiv })
   if (urteil) {
+    const url = wegAusMeldung(urteil.eigeneSeite ? p : { ...p, seiten_kennung: null })
+    const stand = vorhandenerBeleg(belege, { id: urteil.id, plattform: p.plattform, url, bereiche: urteil.bereiche, folgetitel: Boolean(urteil.eigeneSeite) })
+    if (stand === 'schon') return { art: 'schon' }
+    if (stand === 'offen') return { art: 'offen', grund: `Staffel ${staffelNr}: Die Staffelliste des Anbieters widerspräche dem Beleg am Titel ${urteil.id}`, zuTun: `Beleg am Titel ${urteil.id} prüfen` }
     log(`Staffel ${staffelNr} von ${p.url}: laut Staffelliste des Anbieters in Titel ${urteil.id}`)
     return { art: 'reihe', ids: [urteil.id], urteil }
   }

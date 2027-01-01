@@ -18,7 +18,6 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs
 import { hatGemessenesJa, nichtGefuehrtZeilen } from './lib/beleg-nicht-gefuehrt.ts'
 import { wegGiltGanzerAdresse, wegWiderspruchtSich } from './lib/weg-entwerten.ts'
 import { echteAmazonAdresse } from './lib/amazon-adresse.js'
-import { wegAusMeldung } from './lib/weg-aus-meldung.ts'
 import { resolve } from 'node:path'
 import {
   beschreibeBereiche,
@@ -30,7 +29,7 @@ import { ladeAdnStaffelzuordnung } from './lib/adn-staffelzuordnung.ts'
 import { leseAnbieterStaffeln, summeFuerGruppe } from './lib/staffelsumme-gruppe.ts'
 import { ergaenzeUmEntfernte, mitEntfernten, staffelnMitAdresse } from './lib/entfernte-verweise.ts'
 import { log, readJson, ROOT, warn } from './lib/util.ts'
-import { schonGanzBelegt, type ReiheUrteil } from './lib/anbieterstaffeln-reihe.ts'
+import { type ReiheUrteil } from './lib/anbieterstaffeln-reihe.ts'
 import { ordneOhneNummer } from './lib/pruefungen-staffel-unbekannt.ts'
 import { adressKern, loadDubChecks } from './lib/dub-confirmed.ts'
 import { haengeBelegeAn } from './lib/belege-anhaengen.ts'
@@ -478,11 +477,14 @@ for (const gruppe of jeAdresse.values()) {
         ids = ziel
         nachStaffelZugeordnet++
       } else if (!ziel.length && ids.some((id) => nummern.has(id))) {
-        const u = await ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste, archiv, nachUrl, gtiLage, anbieterStruktur })
+        const u = await ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste, archiv, nachUrl, gtiLage, anbieterStruktur, belege: handbelege })
         if (u.art === 'titel' || u.art === 'reihe') {
           ids = u.ids
           if (u.art === 'reihe') ausReihe = u.urteil
           nachStaffelZugeordnet++
+        } else if (u.art === 'schon') {
+          for (const x of gruppe) erledigteIds.add(x.id)
+          continue
         } else if (u.art === 'offen') {
           liegenGeblieben(offenGeblieben, ohneZuordnung, p, u.grund, ids, u.zuTun)
           continue
@@ -682,10 +684,6 @@ for (const gruppe of jeAdresse.values()) {
     eigene = gekappt
     /* Der Beleg aus der Staffelliste gilt der Serie: Er steht an ihrer Adresse, beim Folgetitel an der gelesenen Seite. */
     const belegP = ausReihe && !ausReihe.eigeneSeite ? { ...p, seiten_kennung: null } : p
-    if (ausReihe && schonGanzBelegt(handbelege, id, p.plattform, wegAusMeldung(belegP), eigene)) {
-      for (const x of gruppe) erledigteIds.add(x.id)
-      continue
-    }
 
     /**
      * **Ein Eintrag ohne Aussage darf gar nicht erst entstehen.**

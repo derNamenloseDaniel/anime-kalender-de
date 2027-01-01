@@ -186,20 +186,20 @@ export function ordneUeberAnbieterstaffeln({ gruppe, alle, kette, staffelNr }: {
 }
 
 /**
- * **Die Staffelliste nimmt nichts zurück.** Gilt an der Adresse schon ein Ja für den ganzen Titel, schmälerten Teilbereiche
- * ihn: Beim Lesen ersetzen Bereiche ein Ja ohne Bereiche (Naruto: 81–135 fielen weg). Dann trägt der Beleg die Meldung.
+ * Darf das Urteil an den Titel? Kein bestehender Beleg wird verschoben:
+ * - 'schon': Dort steht ein Ja für den ganzen Titel, und die Liste sagt nichts dagegen. Nichts zu schreiben.
+ * - 'offen': Bereiche mit einem Nein träfen auf dieses Ja, oder ein Folgetitel hat den Anbieter schon an anderer Adresse.
+ * - 'frei': schreiben.
  */
-export function schonGanzBelegt(
+export function vorhandenerBeleg(
   belege: readonly { anilistId?: number; platform?: string; url?: string; dub?: boolean; dubRanges?: unknown[] }[],
-  id: number,
-  plattform: string,
-  url: string,
-  bereiche: readonly Folgenbereich[],
-): boolean {
-  if (bereiche.some((b) => !b.dub)) return false
+  { id, plattform, url, bereiche, folgetitel }: { id: number; plattform: string; url: string; bereiche: readonly Folgenbereich[]; folgetitel: boolean },
+): 'frei' | 'schon' | 'offen' {
   const eigene = belege.filter((c) => c.anilistId === id && c.platform === plattform)
   /* Maßgeblich ist der Beleg an dieser Adresse; erst ohne ihn der für die ganze Plattform (Bleach: dort stehen schon Bereiche). */
   const anAdresse = eigene.filter((c) => c.url && adressKern(c.url) === adressKern(url))
+  if (folgetitel && !anAdresse.length && eigene.length) return 'offen'
   const massgeblich = anAdresse.length ? anAdresse : eigene.filter((c) => !c.url)
-  return massgeblich.some((c) => c.dub === true) && !massgeblich.some((c) => c.dubRanges?.length)
+  if (!massgeblich.some((c) => c.dub === true) || massgeblich.some((c) => c.dubRanges?.length)) return 'frei'
+  return bereiche.some((b) => !b.dub) ? 'offen' : 'schon'
 }

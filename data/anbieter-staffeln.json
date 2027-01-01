@@ -784,6 +784,29 @@
   ],
   "gemeldetAm": "2026-12-26"
  },
+ "80026226": {
+  "staffeln": [
+   {
+    "seq": 1,
+    "name": "St. 1",
+    "folgen": 26,
+    "erste": 1
+   },
+   {
+    "seq": 7,
+    "name": "St. 7",
+    "folgen": 26,
+    "erste": 1
+   },
+   {
+    "seq": 8,
+    "name": "St. 8",
+    "folgen": 26,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2027-01-01"
+ },
  "80028732": {
   "staffeln": [
    {

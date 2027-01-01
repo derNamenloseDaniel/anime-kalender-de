@@ -1721,7 +1721,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:244 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+    "name": "pipeline/lib/dub-confirmed.ts:246 Parameter am Aufrufort entfernt existsSync (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
@@ -1736,7 +1736,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:245 Parameter am Aufrufort entfernt ladeYaml (1. von 1)",
+    "name": "pipeline/lib/dub-confirmed.ts:247 Parameter am Aufrufort entfernt ladeYaml (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
@@ -1751,7 +1751,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:245 Argumente getauscht readFileSync",
+    "name": "pipeline/lib/dub-confirmed.ts:247 Argumente getauscht readFileSync",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
@@ -1766,7 +1766,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:245 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+    "name": "pipeline/lib/dub-confirmed.ts:247 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
@@ -1781,7 +1781,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:245 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
+    "name": "pipeline/lib/dub-confirmed.ts:247 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
@@ -1797,7 +1797,7 @@
     "gleichwertig": "js-yaml wandelt die Eingabe mit String() um; ein Buffer ergibt denselben UTF-8-Text"
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:247 Anweisung → if (false)",
+    "name": "pipeline/lib/dub-confirmed.ts:249 Anweisung → if (false)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
@@ -1812,7 +1812,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:247 ?: Zweige vertauscht",
+    "name": "pipeline/lib/dub-confirmed.ts:249 ?: Zweige vertauscht",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
@@ -1827,7 +1827,7 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:247 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
+    "name": "pipeline/lib/dub-confirmed.ts:249 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",

@@ -160,6 +160,8 @@ szenario() {
   "${START_EXTRA:-:}" "$d/start"
   git -C "$d/start" add -A
   git -C "$d/start" -c user.name=t -c user.email=t@t commit -q -m start
+  # START_DANACH: Funktion, die nach dem Startstand weitere Commits anlegt (Argument: Ordner).
+  "${START_DANACH:-:}" "$d/start"
   git -C "$d/start" push -q origin HEAD:main
   git clone -q "$ORIGIN" "$d/lauf" 2>/dev/null
   git clone -q "$ORIGIN" "$d/anderer" 2>/dev/null

@@ -199,6 +199,13 @@ const abdruckIn = (ordner) => {
   ok(!existsSync(ausgabe2), 'außerhalb eines Repos wird nichts geschrieben')
   gleich(main(['abdruck'], kein, () => {}), 1, 'abdruck außerhalb eines Repos: Exit 1')
   gleich(main(['gleich', 'a'.repeat(64)], kein, () => {}), 1, 'gleich außerhalb eines Repos: Exit 1')
+  const belegtAus = []
+  gleich([main(['belegt'], r.ordner, (z) => belegtAus.push(z)), belegtAus], [0, [abdruckIn(r.ordner)]], 'belegt: Beleg im Verlauf, Exit 0 und der volle Abdruck')
+  r.schreibe('tools/a.mjs', 'zwei')
+  const nichts = []
+  gleich([main(['belegt'], r.ordner, (z) => nichts.push(z)), nichts], [1, []], 'belegt: Code geändert, Exit 1 ohne Ausgabe')
+  r.schreibe('tools/a.mjs', 'eins')
+  gleich(main(['belegt'], kein, () => {}), 1, 'belegt außerhalb eines Repos: Exit 1')
   gleich(main(['unbekannt'], r.ordner, () => {}), 2, 'unbekannter Befehl: Exit 2')
   // Als eigener Prozess (Aufruf wie im Workflow).
   const prozess = execFileSync(process.execPath, [join(tools, 'logik-beleg.mjs'), 'gueltig'], { cwd: r.ordner, encoding: 'utf8', windowsHide: true, env: { ...process.env, GITHUB_OUTPUT: join(wegwerf, 'prozess.txt') } })

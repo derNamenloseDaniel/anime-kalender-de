@@ -9,6 +9,7 @@
  *   abdruck            druckt den Abdruck der Arbeitskopie (Dateien nach git, ohne ignorierte).
  *   gleich <abdruck>   Exit 0, wenn der Abdruck nicht leer ist und der der Arbeitskopie gleicht (commit-data.sh, Bau-Lauf).
  *   zeile <abdruck>    druckt die Beleg-Zeile für die Commit-Nachricht, wenn der Abdruck der Arbeitskopie gleicht, sonst nichts.
+ *   belegt             Bau (commit-data.sh): druckt den Abdruck, wenn ein Bau-Commit der letzten 30 ihn belegt (Exit 0), sonst nichts (Exit 1).
  *   gueltig            Deploy: schreibt `gueltig=1` nach $GITHUB_OUTPUT, wenn ein Bau-Commit der letzten 30 den Abdruck der Arbeitskopie belegt.
  */
 import { execFileSync } from 'node:child_process'
@@ -81,7 +82,7 @@ function letzteCommits(anzahl, cwd) {
 export function gueltigkeit(cwd, commits = letzteCommits) {
   try {
     const abdruck = abdruckAusGit(cwd)
-    return belegt(commits(30, cwd), abdruck) ? { gueltig: true, grund: `Abdruck ${abdruck.slice(0, 12)} im Bau-Commit belegt` } : { gueltig: false, grund: `kein Bau-Commit belegt Abdruck ${abdruck.slice(0, 12)}` }
+    return belegt(commits(30, cwd), abdruck) ? { gueltig: true, abdruck, grund: `Abdruck ${abdruck.slice(0, 12)} im Bau-Commit belegt` } : { gueltig: false, grund: `kein Bau-Commit belegt Abdruck ${abdruck.slice(0, 12)}` }
   } catch (fehler) {
     return { gueltig: false, grund: `Abdruck nicht berechenbar (${String(fehler.message).split('\n')[0]})` }
   }
@@ -119,13 +120,18 @@ export function main([befehl, arg], cwd = process.cwd(), ausgabe = console.log, 
     if (befehl === 'zeile' && gleich) zeileOderGrund(cwd, arg, ausgabe, warnung)
     return befehl === 'gleich' && !gleich ? 1 : 0
   }
+  if (befehl === 'belegt') {
+    const stand = gueltigkeit(cwd)
+    if (stand.gueltig) ausgabe(stand.abdruck)
+    return stand.gueltig ? 0 : 1
+  }
   if (befehl === 'gueltig') {
     const { gueltig, grund } = gueltigkeit(cwd)
     ausgabe(gueltig ? `check:logic entfällt: ${grund}` : `check:logic läuft: ${grund}`)
     if (gueltig && umgebung.GITHUB_OUTPUT) appendFileSync(umgebung.GITHUB_OUTPUT, 'gueltig=1\n')
     return 0
   }
-  ausgabe('Aufruf: node tools/logik-beleg.mjs abdruck | gleich <abdruck> | zeile <abdruck> | gueltig')
+  ausgabe('Aufruf: node tools/logik-beleg.mjs abdruck | gleich <abdruck> | zeile <abdruck> | belegt | gueltig')
   return 2
 }
 

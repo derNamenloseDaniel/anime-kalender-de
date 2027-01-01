@@ -52,6 +52,26 @@ pruefe "leere Datei: check:logic einmal" 1 "$(aufrufe beleg-leer check:logic)"
 bau_szenario beleg-fehlt LOGIK_GRUEN_DATEI="$ARBEIT/beleg-fehlt/gibt-es-nicht.txt"
 pruefe "fehlende Datei: Exit 0, check:logic einmal" "0 1" "$CODE $(aufrufe beleg-fehlt check:logic)"
 
+# Ein früherer Bau-Commit im Verlauf: BELEG_ZEILE_ALT in seiner Nachricht, BELEG_AUTOR als Adresse.
+frueherer_bau() { git -C "$1" -c user.name=t -c "user.email=$BELEG_AUTOR" commit -q --allow-empty -m "chore(data): Bestand neu gebaut" -m "$BELEG_ZEILE_ALT"; }
+BOT_ADRESSE="41898282+github-actions[bot]@users.noreply.github.com"
+
+echo "Logik-Beleg: ein Bau-Commit im Verlauf belegt denselben Inhalt: check:logic entfällt, der neue Commit trägt den Beleg weiter"
+UNBEWEGT=ja START_DANACH=frueherer_bau BELEG_AUTOR="$BOT_ADRESSE" BELEG_ZEILE_ALT="$BELEG_EIGEN" bau_szenario beleg-verlauf
+pruefe "Exit 0" 0 "$CODE"
+pruefe "check:logic nicht gefahren" 0 "$(aufrufe beleg-verlauf check:logic)"
+pruefe "check:bestand trotzdem gefahren" 1 "$(aufrufe beleg-verlauf check:bestand)"
+pruefe "Log nennt die Auslassung" ja "$(grep -q 'check:logic übersprungen: ein Bau-Commit der letzten 30' "$ARBEIT/beleg-verlauf/log.txt" && echo ja || echo nein)"
+pruefe "Commit trägt denselben Beleg" "$BELEG_EIGEN" "$(beleg_im_fernstand)"
+
+echo "Logik-Beleg: dieselbe Zeile von einem Menschen belegt nichts"
+UNBEWEGT=ja START_DANACH=frueherer_bau BELEG_AUTOR="mensch@example.org" BELEG_ZEILE_ALT="$BELEG_EIGEN" bau_szenario beleg-verlauf-mensch
+pruefe "check:logic einmal" 1 "$(aufrufe beleg-verlauf-mensch check:logic)"
+
+echo "Logik-Beleg: der Bau-Commit im Verlauf belegt einen anderen Inhalt: check:logic läuft"
+UNBEWEGT=ja START_DANACH=frueherer_bau BELEG_AUTOR="$BOT_ADRESSE" BELEG_ZEILE_ALT="Logik-geprueft: $(printf 'e%.0s' $(seq 1 64))" bau_szenario beleg-verlauf-fremd
+pruefe "check:logic einmal" 1 "$(aufrufe beleg-verlauf-fremd check:logic)"
+
 echo "Logik-Beleg: check:logic rot: kein Beleg im Commit (nur die Quellen gehen hinaus)"
 bau_szenario beleg-rot FAKE_LOGIK=fail
 pruefe "Exit ≠ 0" ja "$([ "$CODE" -ne 0 ] && echo ja || echo nein)"

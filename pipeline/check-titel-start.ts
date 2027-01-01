@@ -11,6 +11,7 @@
  * 6. Die drei großen Titeldateien (`web/src/lib/data.ts`): Lädt der Ausschnitt zuerst, kennt der volle Datensatz ihre Titel trotzdem.
  * Aufruf: `npm run check:logic` (steckt darin) oder `tsx pipeline/check-titel-start.ts`.
  */
+import { duenneAus } from '../shared/titel-rest.ts'
 import { registerHooks } from 'node:module'
 import vm from 'node:vm'
 import { act, createElement as h } from 'react'
@@ -115,6 +116,8 @@ console.log('\nVorladen: die Titelseite holt nur, was sie braucht')
 /* Netz: jede Datei wartet, bis der Test sie freigibt; ohne Eintrag kommt 404. */
 const META = { generatedAt: '2026-12-25T03:00:00Z', genres: ['Action'], keywords: [], titleCount: 1, releaseCount: 1, eventCount: 1, attribution: [], platforms: [] }
 const INHALT: Record<string, unknown> = { 'meta.json': META, 'titles-core.json': KERN, 'releases.json': RELEASES, 'events.json': EVENTS, 'titles.json': TITEL, 'woche-start.json': { von: '2026-12-21', bis: '2026-12-27', titles: [KERN[1]], releases: [RELEASES[0]], events: [EVENTS[2]] }, 'news.json': [], 'franchises.json': REIHEN, 'index.json': [], 'cartoons.json': CARTOONS, 'ohne-synchro.json': [{ id: 900030, titleDe: 'Titel 900030', format: 'TV', genres: ['Action'], coverImage: 'dreissig.jpg' }] }
+/* Die dünne Liste der Titel zu ihrem Kern, wie der Bau sie schreibt (`shared/titel-rest.ts`). */
+INHALT['titles-rest.json'] = duenneAus(TITEL, KERN)
 const VOLLE = ['titles-core.json', 'releases.json', 'events.json']
 let gefragt: string[] = []
 let gesperrt: string[] = []
@@ -215,7 +218,7 @@ console.log('\nWeiche und Datensatz des Panels')
   await zehn
   pruefe('kennt ihn der Kern, kommt er samt Releases ohne weiteren Abruf', d.titleById.get(900010) === voll.titleById.get(900010) && d.releasesByTitle.get(900010)!.length === 1 && gefragt.length === 0, gefragt)
   await ladeTitelBestand(d, 900011)
-  pruefe('kennt ihn der Kern nicht, holt der volle Datensatz `titles.json` (einmal)', d.titleById.get(900011)?.titleDe === 'Titel 900011' && gefragt.join() === 'titles.json' && d.releasesByTitle.get(900011)!.length === 0, gefragt)
+  pruefe('kennt ihn der Kern nicht, holt der volle Datensatz die Titelliste (dünn, mit Kern, einmal)', d.titleById.get(900011)?.titleDe === 'Titel 900011' && gefragt.join() === 'titles-rest.json,titles-core.json' && d.releasesByTitle.get(900011)!.length === 0, gefragt)
 
   const neu = baueDataset(structuredClone(KERN), RELEASES, EVENTS, META as never)
   const vorher = neu.titleById.get(900001)
@@ -495,7 +498,7 @@ console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')
   pruefe('das Panel steht mit dem Titel der Seite', erstes !== undefined && erstes.textContent.includes('Titel 900003'), erstes?.textContent.slice(0, 120))
   const plakat = erstes?.finde((k) => k.getAttribute('data-poster') !== null)[0]?.getAttribute('src')
   pruefe('das Plakat im Panel hat die Adresse, die der Start angefordert hat (kein zweiter Abruf)', plakat === PLAKAT, plakat)
-  pruefe('ohne eine der vollen Dateien, ohne `titles.json` und ohne die Reihendatei', [...VOLLE, 'titles.json', 'franchises.json'].every((d) => !gefragt.includes(d)), gefragt)
+  pruefe('ohne eine der vollen Dateien, ohne `titles.json` und ohne die Reihendatei', [...VOLLE, 'titles.json', 'titles-rest.json', 'franchises.json'].every((d) => !gefragt.includes(d)), gefragt)
   pruefe('dahinter steht das Wochen-Skelett, keine leere Woche', skelett() && !karten())
   pruefe('neben dem Skelett steht kein Kalender ohne Termine', !kalender())
   await act(async () => hoerer.get('pointerdown')?.forEach((f) => f()))
@@ -506,7 +509,7 @@ console.log('\nEchte App: Panel aus der Seite, volle Dateien danach')
   await ruhig()
   pruefe('sind sie da, weicht das Skelett dem Kalender', !skelett() && kalender())
   pruefe('das Panel bleibt derselbe Knoten (kein zweites Öffnen) und zeigt weiter den Titel', erstes !== undefined && panel() === erstes && erstes.textContent.includes('Titel 900003'))
-  pruefe('`titles.json` und die Reihendatei werden auch danach nie geholt', !gefragt.includes('titles.json') && !gefragt.includes('franchises.json'), gefragt)
+  pruefe('`titles.json` und die Reihendatei werden auch danach nie geholt', !gefragt.includes('titles.json') && !gefragt.includes('titles-rest.json') && !gefragt.includes('franchises.json'), gefragt)
   await act(async () => wurzel.unmount())
 
   /* „Ähnliche Titel“ lädt seine Liste mit dem Ausschnitt; der angetippte Titel steht nicht im Kern und hat seine Veröffentlichungen nur im vollen Datensatz. */

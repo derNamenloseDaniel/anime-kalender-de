@@ -8,6 +8,7 @@ const WEGWERF_WURZEL = {
   'tools/briefkasten-wache.test.mjs': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-liegen.json', 'data/meldungen-uebernahme.json', 'data/meldungen-zurueckgestellt.json'],
   'tools/briefkasten-wache-lauf.test.mjs': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-zurueckgestellt.json'],
   'tools/disney-staffeln-eine-kennung.test.mjs': ['data/meldungen-liegen.json'],
+  'tools/prime-bekannt.test.mjs': ['data/meldungen-liegen.json'],
   'tools/dringend-zuerst.test.ts': ['data/source-health.json'],
   'tools/fund-schonen.test.mjs': ['data/source-health.json'],
   'tools/link-check-ende.test.ts': ['data/source-health.json'],

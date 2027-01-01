@@ -17,13 +17,13 @@ export const ZUG_BOT_DATEIEN = ['daniel-zum-abarbeiten/00-wache.md', 'data/meldu
 /**
  * Ausgaben des Bestandsbaus unter `public/data/`, die nur `pipeline/bau/` (samt den Bibliotheken, die nur er ruft) schreibt: nie von Hand, bei Konflikt beim
  * Holen von main gewinnt main, der nächste Bau erzeugt sie neu (Zug-Halt 23.12., Lauf 51247002620: `datenbank-kopf.json`). Ein Eintrag ohne Endung ist
- * ein Ordner. Nicht dabei, weil ein anderer Schreiber sie erzeugt: `voices/` (fetch-voices, fetch-ann-voices), `pruefstand.json` (tools/pruefstand.mjs),
+ * ein Ordner. `prime-bekannt.json` (tools/prime-bekannt.mjs) steht hier statt bei den Listen: Ein Konflikt an ihr zieht die acht nicht mit. Nicht dabei, weil ein anderer Schreiber sie erzeugt: `voices/` (fetch-voices, fetch-ann-voices), `pruefstand.json` (tools/pruefstand.mjs),
  * `prime-suche.json` (tools/extension-offene-amazon.mjs), `pruefliste-stand.json`, `blocker.json`. Eine neue Ausgabe bleibt bis zum Eintrag hier ein Konflikt (sichere Seite).
  */
 export const BAU_DATEIEN = [
   'aktionen.json', 'cartoons.json', 'datenbank-kacheln.json', 'datenbank-kopf.json', 'disc', 'eingabe-stand.json', 'empfehlung.json', 'events.json', 'feeds',
   'folgen', 'franchises.json', 'geschichte.json', 'kino-zuletzt.json', 'meldungen.json', 'meta.json', 'neu-mit-synchro.json', 'news.json', 'ohne-synchro-namen.json',
-  'ohne-synchro.json', 'ohne-weg.json', 'patchnotes.json', 'reihen.json', 'releases.json', 'saison-ausblick.json', 'saison-kopf.json', 'saison.json', 'sprecher',
+  'ohne-synchro.json', 'ohne-weg.json', 'patchnotes.json', 'prime-bekannt.json', 'reihen.json', 'releases.json', 'saison-ausblick.json', 'saison-kopf.json', 'saison.json', 'sprecher',
   'sprecher.json', 'synonyme.json', 'synopses', 'titles-core.json', 'titles.json', 'woche-kacheln.json', 'woche.json', 'worker-termine.json',
 ].map((name) => `public/data/${name}`)
 

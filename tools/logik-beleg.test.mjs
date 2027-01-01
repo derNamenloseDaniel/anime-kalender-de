@@ -338,6 +338,28 @@ const abdruckIn = (ordner) => {
   const vor = Object.values(bau.jobs).flatMap((j) => j.steps).find((s) => s.name === 'Neue Handbelege prüfen')
   ok(vor.run.includes('node tools/logik-beleg.mjs abdruck > "$RUNNER_TEMP/logik-gruen.txt"'), 'bestand-bauen.yml: Vorprüfung schreibt den Abdruck')
   ok(vor.run.includes('echo "LOGIK_GRUEN_DATEI=$RUNNER_TEMP/logik-gruen.txt" >> "$GITHUB_ENV"'), 'bestand-bauen.yml: Vorprüfung reicht die Datei weiter')
+  // Der Schritt wörtlich an einem Klon mit Tiefe 1: vorher findet `belegt` nichts, danach den Bau-Commit; origin/main rückt nicht weiter.
+  const bauSchritte = bau.jobs.bauen.steps
+  const verlauf = bauSchritte.findIndex((s) => s.name === 'Bau-Verlauf für den Logik-Beleg holen')
+  ok(verlauf > 0 && verlauf < bauSchritte.findIndex((s) => s.name === 'Änderungen committen'), 'bestand-bauen.yml: Verlauf kommt vor dem Commit-Skript')
+  const fern = repo()
+  fern.schreibe('tools/a.mjs', 'eins')
+  fern.commit('Code')
+  fern.commit('chore(data): Bestand neu gebaut', BOT_MAIL, belegZeile(abdruckIn(fern.ordner)))
+  fern.schreibe(`${DATEN}/x.json`, '{}')
+  fern.commit('chore(data): Sendezeiten gesammelt')
+  const flach = join(wegwerf, 'flach')
+  const shell = (befehl, cwd) => spawnSync('bash', ['-c', befehl], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60_000 })
+  execFileSync('git', ['clone', '-q', '--depth=1', `file://${fern.ordner.replaceAll('\\', '/').replace(/^(?=[A-Za-z]:)/, '/')}`, flach], { windowsHide: true, timeout: 60_000, stdio: 'pipe' })
+  gleich(main(['belegt'], flach, () => {}), 1, 'flacher Klon ohne den Schritt: kein Beleg')
+  const stand = shell('git rev-parse origin/main', flach).stdout
+  fern.commit('danach')
+  gleich(shell(bauSchritte[verlauf].run, flach).status, 0, 'Schritt läuft im flachen Klon')
+  gleich(main(['belegt'], flach, () => {}), 0, 'flacher Klon nach dem Schritt: Beleg gefunden')
+  gleich(shell('git rev-parse origin/main', flach).stdout, stand, 'der Schritt zieht origin/main nicht nach')
+  const ohneFern = repo()
+  ohneFern.commit('leer')
+  gleich(shell(bauSchritte[verlauf].run, ohneFern.ordner).status, 0, 'ohne erreichbaren Fern-Stand: der Bau geht weiter')
   const skript = readFileSync(join(tools, 'commit-data.sh'), 'utf8')
   ok(skript.includes(`BOT_MAIL="${BOT_MAIL}"`), 'commit-data.sh: Autor-Adresse gleicht BOT_MAIL des Belegs')
 }

@@ -212,7 +212,7 @@ for versuch in $(seq 1 "$VERSUCHE"); do
       echo "check:logic übersprungen: gleicher Inhalt außerhalb der Datenpfade wie beim grünen Lauf (Abdruck ${LOGIK_ABDRUCK:0:12})." >> "$TEMP_LAUF/bestand-pruefung.txt"
       return 0
     fi
-    # Derselbe Nachweis wie beim Deploy: Ein Bau-Commit der letzten 30 hat genau diesen Inhalt schon belegt. Ohne Verlauf (flacher Klon) findet er nichts.
+    # Derselbe Nachweis wie beim Deploy: Ein Bau-Commit der letzten 30 hat genau diesen Inhalt schon belegt. Den Verlauf holt bestand-bauen.yml; im flachen Klon findet er nichts.
     local frueher
     if frueher="$(node tools/logik-beleg.mjs belegt)"; then
       LOGIK_ABDRUCK="$frueher"

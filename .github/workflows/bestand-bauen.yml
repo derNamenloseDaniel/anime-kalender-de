@@ -476,6 +476,10 @@ jobs:
           key: logik-spur-${{ github.run_id }}
           restore-keys: logik-spur-
 
+      # Der Checkout hat Tiefe 1; `logik-beleg.mjs belegt` liest die letzten 30 Commits. Geholt wird nur der Verlauf des bekannten Stands, origin/main bleibt.
+      - name: Bau-Verlauf für den Logik-Beleg holen
+        run: git fetch --no-tags --depth=60 origin "$(git rev-parse origin/main)" || echo "Verlauf nicht geholt, der Beleg im Verlauf entfällt."
+
       - name: Änderungen committen
         env:
           BAU_LAUF: '1'

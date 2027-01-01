@@ -39,16 +39,19 @@ export const NIE_COMMITTET = ['data/dub-pruefliste-zurueckgestellt.md']
 /** Zählt der Pfad zum Abdruck? Nein bei Datenpfaden und bei Ausgaben, die nie in einen Commit gehen. */
 export const zaehlt = (pfad) => !istDatenpfad(pfad) && !NIE_COMMITTET.includes(pfad)
 
-/** Abdruck der Arbeitskopie in `cwd`. */
-export function abdruckAusGit(cwd = process.cwd(), lauf = git) {
+/** Pfad und Inhalts-Hash jeder zählenden Datei der Arbeitskopie in `cwd`. */
+export function dateiStaende(cwd = process.cwd(), lauf = git) {
   const roh = lauf(['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd })
   const alle = [...new Set(roh.split('\0').filter(Boolean))]
   if (alle.some((p) => p.includes('\n'))) throw new Error('Pfad mit Zeilenumbruch')
   const pfade = alle.filter((p) => zaehlt(p) && existsSync(`${cwd}/${p}`))
   const hashes = lauf(['hash-object', '--stdin-paths'], { cwd, input: `${pfade.join('\n')}\n` }).split('\n').filter(Boolean)
   if (hashes.length !== pfade.length) throw new Error('Hash-Anzahl weicht von der Dateizahl ab')
-  return abdruckVon(pfade.map((p, i) => [p, hashes[i]]))
+  return pfade.map((p, i) => [p, hashes[i]])
 }
+
+/** Abdruck der Arbeitskopie in `cwd`. */
+export const abdruckAusGit = (cwd = process.cwd(), lauf = git) => abdruckVon(dateiStaende(cwd, lauf))
 
 /**
  * Zählende Pfade, in denen die Arbeitskopie vom Index abweicht (geändert, gelöscht, neu und ungestagt). Der Commit nähme sie nicht mit, geprüft

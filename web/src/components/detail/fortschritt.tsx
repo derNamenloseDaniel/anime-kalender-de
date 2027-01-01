@@ -36,7 +36,12 @@ export function Fortschritt({ data, title, antwort }: { data: Dataset; title: Ti
             max={neueste}
             value={bis ?? ''}
             placeholder="–"
-            onChange={(e) => setzen(e.target.value === '' ? undefined : Math.min(neueste, Math.max(0, Number(e.target.value))))}
+            onChange={(e) => {
+              const wert = e.target.value === '' ? undefined : Math.min(neueste, Math.max(0, Number(e.target.value)))
+              /* Gekappt ins Feld zurück: Bleibt der Zustand gleich, setzt Preact die Eingabe nicht selbst zurück. */
+              if (wert !== undefined && wert !== Number(e.target.value)) e.target.value = String(wert)
+              setzen(wert)
+            }}
             className="w-16 rounded-lg border border-ak-rand bg-transparent px-2 py-1 text-right tabular-nums"
           />
           <span className="text-ak-leise">/ {neueste}</span>

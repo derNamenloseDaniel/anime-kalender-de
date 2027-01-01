@@ -130,8 +130,8 @@ interface SchwebeKarteProps {
 function SchwebeKarte({ children, karte, id, art, label, breite, pos, betreten, verlassen, schliessen, schleier }: SchwebeKarteProps) {
   return createPortal(
     <>
-    {/* Sein Klick kommt durch das Portal am Auslöser an und schaltet dort zu. */}
-    {schleier && <div aria-hidden="true" className="fixed inset-0 z-40" />}
+    {/* Selbst schließen: Nur Reacts Portal reicht den Klick an den Auslöser weiter, Preact nicht. */}
+    {schleier && <div aria-hidden="true" onClick={(e) => (e.stopPropagation(), schliessen())} className="fixed inset-0 z-40" />}
     <div
       ref={karte}
       id={id}

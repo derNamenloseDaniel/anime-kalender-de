@@ -94,13 +94,20 @@ const holeKern = () => (kern = loadJson<Title[]>('titles-core.json'))
 const ladeKern = () => kern?.catch(holeKern) ?? (vorab = holeKern())
 const titelRest = () => import('./titel-rest-laden.ts')
 
+/** Die Termine, dünn (`shared/termin-duenn.ts`), wo dieser Bau sie führt; `releases` ist der Abruf desselben Datensatzes. Fehlt das nachgeladene Paket (alter Tab), kommen sie ganz. */
+function ladeTermine(releases: Promise<Release[]>): Promise<ReleaseEvent[]> {
+  const ganz = () => loadJson<ReleaseEvent[]>('events.json')
+  return 'events-duenn.json' in KENNUNGEN ? titelRest().then((m) => m.ladeTermine(loadJson, releases), ganz) : ganz()
+}
+
 export async function loadDataset(): Promise<Dataset> {
+  const roh = loadJson<Release[]>('releases.json')
   const schonDa = vorab?.catch(holeKern)
   vorab = undefined
   const [titles, releases, events, meta] = await Promise.all([
     schonDa ?? holeKern(),
-    loadJson<Release[]>('releases.json'),
-    loadJson<ReleaseEvent[]>('events.json'),
+    roh,
+    ladeTermine(roh),
     loadMeta(),
   ])
   return baueDataset(titles, releases, events, meta)

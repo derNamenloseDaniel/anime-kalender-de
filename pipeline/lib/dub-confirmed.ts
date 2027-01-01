@@ -165,6 +165,8 @@ export interface DubCheck {
    * (`lib/staffelseite-gesperrt.ts`).
    */
   staffelseiteGesperrt?: true
+  /** Nur im Lader, nie in der Datei: die zweite Adresse derselben Amazon-Seite aus der Notiz („Seitenadresse: …“); bleibt beim Verschmelzen stehen. */
+  auchUnter?: string
   /** Nur neben `staffelseiteGesperrt`: die Staffelnummer, die der Anbieter auf der Seite nennt. */
   staffel?: number
 }
@@ -259,7 +261,7 @@ export function ladeHandbelege(): DubCheck[] {
   // Schlüssel (Titel, Plattform, Adresskern) → Platz in `out`; ein Suchlauf je Eintrag war quadratisch.
   const stelle = new Map<string, number>()
   const nurSprung = oderAusgesetzt(nurAusAdnSprung())
-  const zeilen = (raw as DubCheck[]).filter((e) => !istEinzelneBrowserTotmeldung(e) && !nurSprung(e)).map(ohneKanalSprache)
+  const zeilen = (raw as DubCheck[]).filter((e) => !istEinzelneBrowserTotmeldung(e) && !nurSprung(e)).map(ohneKanalSprache).map(mitSeitenadresse)
   const gesperrt = wirksameSperren(zeilen, seitenSchluessel, (c) => !ladefehlerNein(c))
   for (const eintrag of zeilen) {
     if (eintrag?.staffelseiteGesperrt) continue
@@ -358,6 +360,12 @@ export function verschmelze(a0: DubCheck, b0: DubCheck): DubCheck {
   if (kanalJaUeberholtNein(alt, neu)) delete verschmolzen.available
   if (!jaNurAusArtikeln(verschmolzen, [alt, neu])) delete verschmolzen.nurArtikel
   return alt.seiteNichtWerk || neu.seiteNichtWerk ? seiteNichtWerkUrteil(verschmolzen) : verschmolzen
+}
+
+/** Merkt die zweite Adresse derselben Amazon-Seite, bevor eine jüngere Zeile die Notiz ersetzt. */
+function mitSeitenadresse(c: DubCheck): DubCheck {
+  const auchUnter = /Seitenadresse: ([A-Z0-9]{10,26})\b/.exec(c?.note ?? '')?.[1]
+  return auchUnter ? { ...c, auchUnter } : c
 }
 
 /** Trägt die verschmolzene Zeile ein Ja, das allein aus Artikeln stammt? Eine Zeile mit gelesenem Ja oder ein Nein als Ergebnis macht sie zur Messung. */

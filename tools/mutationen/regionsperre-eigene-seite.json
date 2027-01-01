@@ -1,0 +1,12 @@
+[
+{"name":"Kontrolle (unmutiert)","tests":["npx tsx pipeline/check-invarianten.ts","npx tsx pipeline/check-dub-seitenadresse.ts"],"aenderungen":[]},
+{"name":"Sperre: gilt für jede Adresse","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"liste.filter((c) => !sperrtNurAndereSeite(c, url))","ersetze":"liste"}]},
+{"name":"Sperre: auch ohne Adresse übergangen","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"Boolean(c.url) && !(c.auchUnter","ersetze":"!(c.auchUnter"}]},
+{"name":"Sperre: auch ein Ja wird übergangen","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"urteilVon(c) === 'nein' && (c.note","ersetze":"(c.note"}]},
+{"name":"Sperre: jedes Nein wird übergangen","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":" && (c.note ?? '').includes('regionsperre=')","ersetze":""}]},
+{"name":"Sperre: zweite Quelle zählt nicht","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"!c.zweiteQuelle && ","ersetze":""}]},
+{"name":"Sperre: zweite Adresse derselben Seite unbekannt","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"!(c.auchUnter && adressKern(amazonTitelAdresse(c.auchUnter)) === adressKern(url)) && ","ersetze":""}]},
+{"name":"Sperre: jede zweite Adresse zählt","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"!(c.auchUnter && adressKern(amazonTitelAdresse(c.auchUnter)) === adressKern(url))","ersetze":"!c.auchUnter"}]},
+{"name":"Seitenadresse: der Lader merkt sie nicht","tests":["npx tsx pipeline/check-dub-seitenadresse.ts"],"aenderungen":[{"datei":"pipeline/lib/dub-confirmed.ts","suche":".map(ohneKanalSprache).map(mitSeitenadresse)","ersetze":".map(ohneKanalSprache)"}]},
+{"name":"Seitenadresse: die gelesene Seite statt der zweiten","tests":["npx tsx pipeline/check-dub-seitenadresse.ts"],"aenderungen":[{"datei":"pipeline/lib/dub-confirmed.ts","suche":"/Seitenadresse: ([A-Z0-9]{10,26})\\b/","ersetze":"/Amazon-Seite ([A-Z0-9]{10,26})\\b/"}]}
+]

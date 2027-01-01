@@ -608,7 +608,7 @@ for (const gruppe of jeAdresse.values()) {
    * Ohne die Aufteilung des Anbieters bleibt es beim alten Weg: Bereiche über
    * die ganze Reihe, danach über die Folgenzahlen verteilt.
    */
-  const { jeStaffel, notizJeStaffel, ueberFolgentitel: ueberTitel } = verteileMeldungen(gruppe, anbieterStaffeln, staffeln, (grund) => liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Folgentitel widersprechen sich — ${grund}`, ids, 'Meldung des Blocks prüfen'), summe?.ok ? summe.versatz : undefined)
+  const { jeStaffel, notizJeStaffel, ueberFolgentitel: ueberTitel, alleUeberFolgentitel } = verteileMeldungen(gruppe, anbieterStaffeln, staffeln, (grund) => liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Folgentitel widersprechen sich — ${grund}`, ids, 'Meldung des Blocks prüfen'), summe?.ok ? summe.versatz : undefined)
   ueberFolgentitel += ueberTitel
 
   /**
@@ -626,7 +626,7 @@ for (const gruppe of jeAdresse.values()) {
 
   /* Ein Cartoon mit vielen Disney+-Staffeln: jede zählt für sich, statt alle übereinander (Die Simpsons, 27.12.2026). */
   const { cartoon, nichtAngekommen } = ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
-  const summenGrund = staffeln.length === 1 && !cartoon ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
+  const summenGrund = staffeln.length === 1 && !cartoon && !alleUeberFolgentitel ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
   if (summenGrund && gruppe.some((x) => x.folge_nr != null)) {
     liegenGeblieben(offenGeblieben, ohneZuordnung, p, summenGrund, ids, 'Folgenzählung klären')
     continue

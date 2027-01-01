@@ -15,6 +15,7 @@
  * den Versatz, den auch die Zählung der Staffeln ergibt (`gezaehlt`), sagen zwei Quellen dasselbe. Folgen, deren Titel erkennbar eine
  * andere Folge meint, bleiben dabei offen (`folgentitel-fremd.ts`).
  */
+import { istDoppelfolge, type Teilung } from './doppelfolgen.ts'
 import { folgentitelKern, traegt } from './folgentitel-anker.ts'
 import { fremdeStellen } from './folgentitel-fremd.ts'
 
@@ -94,6 +95,8 @@ export type Blockurteil =
       geprueft: number
       /** Titel mit eindeutigem Treffer an anderer Stelle — die Abweichungen, die `check:folgen` zählt. */
       abweichend: number
+      /** Gesetzt, wo der Block in Teilen zählt (`doppelfolgen.ts`): `versatz` gilt dann für die Nummern der Teile. */
+      teilung?: Teilung
       /** Stellen im Block, deren Titel eine andere Folge meint (`folgentitel-fremd.ts`): Sie bekommen keine Nummer. */
       offen?: ReadonlySet<number>
     }
@@ -103,12 +106,6 @@ export type Blockurteil =
 function nein(grund: string, widerspruch: boolean): Blockurteil {
   return { sicher: false, grund, widerspruch }
 }
-
-/**
- * Zwei Kurzfolgen in einer („Der Held des Tages / Eine kalte Angelegenheit“): Der Anbieter zählt eine, wir zwei. Ab da verschiebt sich
- * jede weitere Folge, die Zählung bestätigt also nichts.
- */
-const istDoppelfolge = (m: BlockMeldung): boolean => (m.titel ?? '').includes(' / ')
 
 /** Unsere Nummern, die eine Meldung nennt, und der Versatz, den jede bedeutet. */
 function versaetze(m: BlockMeldung, liste: UnsereFolge[]): number[] {
@@ -138,7 +135,8 @@ export function ordneBlockZu(meldungen: BlockMeldung[], liste: UnsereFolge[], bl
   }
   let offen: ReadonlySet<number> | undefined
   if (uebereinstimmend / mitTitel.length < 0.8) {
-    const wieGezaehlt = rang.length === 1 && versatz === gezaehlt && !mitTitel.some(istDoppelfolge)
+    /* Eine Doppelfolge, die hier noch ungeteilt ankommt, verschiebt jede Folge nach ihr: Die Zählung bestätigt dann nichts. */
+    const wieGezaehlt = rang.length === 1 && versatz === gezaehlt && !mitTitel.some((m) => istDoppelfolge(m.titel))
     offen = fremdeStellen(mitTitel.filter((m) => !versaetze(m, liste).includes(versatz)), versatz, liste)
     if (!wieGezaehlt || uebereinstimmend < 2) {
       return nein(`nur ${uebereinstimmend} von ${mitTitel.length} Titeln liegen im selben Block (Versatz ${versatz})`, !wieGezaehlt || offen.size > 0)

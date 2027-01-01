@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { unterSpur } from './lauf-tempo.mjs'
+import { BOT_DATEIEN_OHNE_LESER } from './pr-nachrechnen-bot-pfade.mjs'
 import { BEWEGLICH, GUELTIG_STUNDEN, auswerten, geaendert, main, spurBauen, waehlen } from './logik-spur.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
@@ -55,10 +56,11 @@ try {
   }
 
   // Eingaben ohne Dateistand und Netz: beides sieht die Auswahl nicht, also immer.
-  for (const pfad of [`${D}/source-health.json`, `${D}/abruf-stempel.json`, `${D}/bestand-historie.jsonl`]) {
-    gleich(spur(oeffne(pfad)).immer, `fasst ${pfad} ohne Dateistand an`, `ohne Stand: ${pfad}`)
-  }
-  gleich(spur(oeffne(`${D}/ann-raw`, 'O_RDONLY|O_DIRECTORY')).immer, `fasst ${D}/ann-raw ohne Dateistand an`, 'Auflistung eines Ordners ohne Dateistände')
+  const ohneLeser = BOT_DATEIEN_OHNE_LESER.filter((p) => p.startsWith(`${D}/`))
+  const ordnerOhne = ohneLeser.find((p) => p.endsWith('-raw'))
+  assert.ok(ohneLeser.length > 2 && ordnerOhne, 'die Liste der Bot-Dateien ohne Leser ist gelesen')
+  for (const pfad of ohneLeser) gleich(spur(oeffne(pfad)).immer, `fasst ${pfad} ohne Dateistand an`, `ohne Stand: ${pfad}`)
+  gleich(spur(oeffne(ordnerOhne, 'O_RDONLY|O_DIRECTORY')).immer, `fasst ${ordnerOhne} ohne Dateistand an`, 'Auflistung eines Ordners ohne Dateistände')
   gleich(spur(oeffne('public/og', 'O_RDONLY|O_DIRECTORY')).immer, 'fasst public/og ohne Dateistand an', 'dort liegen Bot-Bilder ohne Dateistand')
   const muster = readFileSync(join(WURZEL, '.gitignore'), 'utf8').split(/\r?\n/).filter((z) => /^(data|daniel-zum-abarbeiten|public\/og|extension\/offene-)/.test(z))
   assert.ok(muster.length >= 5, 'die Regeln der .gitignore sind gelesen')
@@ -117,7 +119,7 @@ try {
   const repo = join(wegwerf, 'repo')
   mkdirSync(join(repo, D), { recursive: true })
   writeFileSync(join(repo, D, 'tv.json'), '1')
-  execFileSync('git', ['init', '-q'], { cwd: repo, windowsHide: true })
+  execFileSync('git', ['init', '-q'], { cwd: repo, windowsHide: true, timeout: 60_000 })
   const echt = join(wegwerf, 'spur.json')
   const ausDatei = join(wegwerf, 'aus.txt')
   const ruf = (inhalt) => {
@@ -169,20 +171,20 @@ try {
   gleich([gekuerzt.status, existsSync(marke('a')), existsSync(marke('b'))], [0, false, true], `--ohne: a ausgelassen, b lief ${gekuerzt.stderr}`)
 
   // 6. Echtes strace: nur unter Linux. In der CI muss es da sein, sonst wäre der Auswerter nie an echten Zeilen geprüft.
-  const strace = process.platform === 'linux' && spawnSync('strace', ['-V']).status === 0
+  const strace = process.platform === 'linux' && spawnSync('strace', ['-V'], { timeout: 60_000 }).status === 0
   if (process.platform === 'linux' && process.env.CI === 'true') gleich(strace, true, 'CI: strace ist vorhanden')
   if (strace) {
     mkdirSync(join(repo, D, 'ordner'), { recursive: true })
     writeFileSync(join(repo, 'probe.mjs'), `import { spawnSync } from 'node:child_process'\nimport { existsSync, readdirSync, readFileSync } from 'node:fs'\nreadFileSync('${D}/tv.json')\nexistsSync('${D}/fehlt.json')\nreaddirSync('${D}/ordner')\nspawnSync(process.execPath, ['-e', "require('fs').existsSync('${D}/vom-kind.json')"])\n`)
     const ziel = join(wegwerf, 'echt.strace')
     const a = unterSpur({ befehl: process.execPath, args: ['probe.mjs'] }, ziel)
-    gleich(spawnSync(a.befehl, a.args, { cwd: repo }).status, 0, 'Probe unter strace läuft')
+    gleich(spawnSync(a.befehl, a.args, { cwd: repo, timeout: 60_000 }).status, 0, 'Probe unter strace läuft')
     const s = auswerten(readFileSync(ziel, 'utf8'), repo, 'probe.mjs')
     gleich(s, { liest: [`${D}/tv.json`, `${D}/fehlt.json`, `${D}/vom-kind.json`], ordner: [`${D}/ordner`], immer: null }, 'echte strace-Zeilen')
     for (const [adresse, soll] of [['192.0.2.1', 'spricht mit dem Netz'], ['127.0.0.1', null]]) {
       writeFileSync(join(repo, 'netz.mjs'), `import { connect } from 'node:net'\nconst s = connect(9, '${adresse}')\ns.on('error', () => {})\nsetTimeout(() => s.destroy(), 200)\n`)
       const n = unterSpur({ befehl: process.execPath, args: ['netz.mjs'] }, ziel)
-      gleich(spawnSync(n.befehl, n.args, { cwd: repo }).status, 0, 'Netzprobe läuft')
+      gleich(spawnSync(n.befehl, n.args, { cwd: repo, timeout: 60_000 }).status, 0, 'Netzprobe läuft')
       gleich(auswerten(readFileSync(ziel, 'utf8'), repo, 'netz.mjs').immer, soll, `echter connect nach ${adresse}`)
     }
     const spurZiel = join(wegwerf, 'rohspuren')

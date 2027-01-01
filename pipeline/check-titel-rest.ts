@@ -108,7 +108,6 @@ console.log('\nSeite: Titelseite mit Ausschnitt')
     return { ok: datei in dateien, status: datei in dateien ? 200 : 404, json: async () => dateien[datei] }
   }
   const { baueDataset, loadAllTitles, loadDatenbankStart, loadDataset } = await import('../web/src/lib/data.ts')
-  await loadDataset()
   /* Der Ausschnitt kennt nur einen der drei Kern-Titel und hat den vollen Datensatz noch nicht. */
   const ausschnitt = baueDataset([KERN[1]!], [], [], { genres: ['Action'] } as never)
   ausschnitt.dannVoll = () => {}
@@ -117,7 +116,13 @@ console.log('\nSeite: Titelseite mit Ausschnitt')
   pruefe('titles.json wurde nicht gebraucht', !gefragt.includes('titles.json'), gefragt)
   const start = await loadDatenbankStart(ausschnitt)
   pruefe('auch der Start der Datenbank zeigt nur ganze Titel', start.every((t) => !!t.slug && !!t.titleRomaji) && gleichWieBisher(start), start)
-  pruefe('nach dem vollen Datensatz holt niemand den Kern ein zweites Mal', gefragt.filter((d) => d === 'titles-core.json').length === 1, gefragt)
+  await loadDataset()
+  pruefe('erst die Listen, dann der volle Datensatz: der Kern wird einmal geholt', gefragt.filter((d) => d === 'titles-core.json').length === 1, gefragt)
+  await loadDataset()
+  pruefe('ein weiterer voller Datensatz holt ihn wie bisher selbst', gefragt.filter((d) => d === 'titles-core.json').length === 2, gefragt)
+  await loadAllTitles(ausschnitt)
+  await loadDatenbankStart(ausschnitt)
+  pruefe('nach dem vollen Datensatz holt keine Liste den Kern noch einmal', gefragt.filter((d) => d === 'titles-core.json').length === 2, gefragt)
 }
 
 console.log('\nBau: der Schreiber gegen eine Kulisse')

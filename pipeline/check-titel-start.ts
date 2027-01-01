@@ -361,7 +361,8 @@ console.log('\nStartdaten: wann die vollen Dateien folgen')
     Object.assign(document, { querySelectorAll: () => [] })
     aktuell = dann
     await zeige()
-    const nachher = VOLLE.every((d) => gefragt.includes(d))
+    /* Der Kern kann schon aus einem früheren Fall dieser Datei stammen: Die Seite holt ihn nur einmal. */
+    const nachher = VOLLE.filter((d) => d !== 'titles-core.json').every((d) => gefragt.includes(d))
     const ende = stand!
     await act(async () => w.unmount())
     return { start, ende, gesucht: gesucht.join(), voll: `${vorher}/${nachher}` }

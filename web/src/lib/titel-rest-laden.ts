@@ -3,7 +3,7 @@ import { TITEL_REST_DATEI, fuelleAuf, type DuenneListe } from '@shared/titel-res
 import type { Title } from '@shared/types.ts'
 import { ohneEcchi } from './ecchi.ts'
 
-type Lade = <T>(datei: string) => Promise<T>
+type Lade = <T>(datei: string, opt?: { pausen: number[] }) => Promise<T>
 
 /**
  * Alle Titel wie in `titles.json`: aus `titles-rest.json` und dem Kern. Fehlt die Datei im Bau, scheitert ein Abruf oder passt der Kern nicht
@@ -12,7 +12,8 @@ type Lade = <T>(datei: string) => Promise<T>
 export async function ladeTitelliste(lade: Lade, kern: () => Promise<Title[]>, mitRest: boolean): Promise<Title[]> {
   if (mitRest) {
     try {
-      const [liste, k] = await Promise.all([lade<DuenneListe>(`${TITEL_REST_DATEI}.json`), kern()])
+      const [liste, k] = await Promise.all([/* Ohne Pausen: Für sie gibt es `titles.json`, die offline aus dem Zwischenspeicher kommt (wie beim Wochen-Start). */
+        lade<DuenneListe>(`${TITEL_REST_DATEI}.json`, { pausen: [0] }), kern()])
       const ganze = fuelleAuf(liste, k)
       if (ganze) return ganze
       console.warn(`${TITEL_REST_DATEI}.json passt nicht zum Kern, lade titles.json`)

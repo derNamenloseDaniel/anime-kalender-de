@@ -87,15 +87,18 @@ export function loadJson<T>(path: string, opt?: NeuversuchOptionen): Promise<T> 
 /** `meta.json` wird vom Wochen-Start und vom vollen Datensatz gebraucht — ein Abruf; ein Fehlschlag wird nicht gemerkt (`gemerkt`), damit „Erneut versuchen“ neu abruft. */
 export const loadMeta = () => gemerkt('meta', () => loadJson<DataMeta>('meta.json'))
 
-/* Der Kern: `loadDataset` holt ihn wie bisher selbst, die dünnen Titellisten (`shared/titel-rest.ts`) nehmen den schon geholten, ohne ihn ein zweites Mal zu lesen. */
+/* Der Kern wird einmal geholt, egal wer zuerst fragt: der volle Datensatz oder eine dünne Titelliste (`shared/titel-rest.ts`). `vorab`: Die Liste war zuerst, ihn nimmt der volle Datensatz. */
 let kern: Promise<Title[]> | undefined
+let vorab: Promise<Title[]> | undefined
 const holeKern = () => (kern = loadJson<Title[]>('titles-core.json'))
-const ladeKern = () => kern?.catch(holeKern) ?? holeKern()
+const ladeKern = () => kern?.catch(holeKern) ?? (vorab = holeKern())
 const titelRest = () => import('./titel-rest-laden.ts')
 
 export async function loadDataset(): Promise<Dataset> {
+  const schonDa = vorab?.catch(holeKern)
+  vorab = undefined
   const [titles, releases, events, meta] = await Promise.all([
-    holeKern(),
+    schonDa ?? holeKern(),
     loadJson<Release[]>('releases.json'),
     loadJson<ReleaseEvent[]>('events.json'),
     loadMeta(),

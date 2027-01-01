@@ -168,6 +168,9 @@ schreibeLiegen(new Map([[2, 'x'], [1, 'x']]), [], datei)
 pruefe(readFileSync(datei, 'utf8') === JSON.stringify({ liegt: { x: [1, 2] }, verworfen: [vermerk] }, null, 1) + '\n', `Datei: ${readFileSync(datei, 'utf8')}`)
 schreibeLiegen(new Map([[2, 'x'], [1, 'x']]), [], datei, new Map([[2, 'adn 5'], [1, 'adn 5']]))
 pruefe(readFileSync(datei, 'utf8') === JSON.stringify({ liegt: { x: [1, 2] }, bezug: { 'adn 5': [1, 2] }, verworfen: [vermerk] }, null, 1) + '\n', `Datei mit Bezug: ${readFileSync(datei, 'utf8')}`)
+/* Nach der Nummer, nicht nach der Schreibweise: 9 steht vor 10. */
+schreibeLiegen(new Map([[10, 'x'], [9, 'x']]), [], datei)
+pruefe(readFileSync(datei, 'utf8').replace(/\s/g, '').includes('"x":[9,10]'), `nach Nummer sortiert: ${readFileSync(datei, 'utf8')}`)
 rmSync(ordner, { recursive: true, force: true })
 
 if (fehler.length) {

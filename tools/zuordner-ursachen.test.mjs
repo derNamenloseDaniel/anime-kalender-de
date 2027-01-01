@@ -100,6 +100,13 @@ const ausListe = urteile({ liegt: {
 } }, ZEILEN, urteil)
 assert.deepEqual([...ausListe], [[1, true], [2, false], [3, true], [4, true], [5, true], [6, null]])
 
+/* Nennt die Liste den ganzen Satz samt „;“, wird er nicht zerlegt. */
+const GANZ = listenZeilen(zeile('netflix', 'J', [2], 'Beleg prüfen; Staffel klären'))
+assert.deepEqual([...urteile({ liegt: { 'Beleg prüfen; Staffel klären': [8] } }, GANZ, urteil)], [[8, true]])
+
+/* Gleichstand: nach dem Namen, auch ohne Vermerke und Urteile. */
+assert.deepEqual(ursachen({ 'x klären': [1], 'w klären': [2] }).map((u) => [u.ursache, u.unbestimmt]), [['w klären', 1], ['x klären', 1]])
+
 /* Ein Vermerk ohne Begründung oder mit erfundenem Ergebnis ist ein Fehler. */
 assert.deepEqual(pruefeVersuche(VERMERKE), [])
 assert.deepEqual(pruefeVersuche([{ ...VERMERKE[0], notiz: '' }, { ...VERMERKE[0], ergebnis: 'hand' }, null]), [
@@ -116,10 +123,10 @@ try {
   for (const datei of [LIEGEN, TITEL[0], LISTE]) mkdirSync(dirname(join(wurzel, datei)), { recursive: true })
   writeFileSync(join(wurzel, LIEGEN), JSON.stringify({ liegt: LIEGT, verworfen: [] }))
   TITEL.forEach((datei, i) => writeFileSync(join(wurzel, datei), JSON.stringify(TITELN.slice(i * 2, i * 2 + 2))))
-  writeFileSync(join(wurzel, RELEASES), '[]')
+  writeFileSync(join(wurzel, RELEASES), JSON.stringify([{ titleId: 6, platform: 'netflix', sprache: 'omu' }]))
   assert.equal(lauf().status, 0, 'ohne Arbeitsliste')
   writeFileSync(join(wurzel, LISTE), zeile('netflix', 'F', [6], 'Ausgabe klären'))
-  assert.match(lauf().stdout, /\nNutzen 4 · ohne Nutzen 0 · Titel nicht bestimmbar 9\n1\. Ausgabe klären\n/, 'Titel aus allen Dateien')
+  assert.match(lauf().stdout, /\nNutzen 0 · ohne Nutzen 4 · Titel nicht bestimmbar 9\n/, 'Titel 6 aus der dritten Datei, sein Release nennt nur Untertitel')
   assert.equal(JSON.parse(lauf('--json').stdout).length, 3, 'ohne Vermerkdatei')
   writeFileSync(join(wurzel, VERSUCHE), '# nur ein Kommentar\n')
   assert.match(lauf().stdout, /^13 Meldungen ohne Zuordnung, 3 Ursachen/)

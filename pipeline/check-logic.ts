@@ -6551,13 +6551,13 @@ pruefe(
   )
 }
 {
-  /* Preload der Startdaten (18.09.2026): dieselben Dateien wie loadDataset() und loadWochenStart(), sonst lädt der Browser umsonst. */
+  /* Preload der Startdaten (18.09.2026): dieselben Dateien wie loadDataset() und loadWochenStart(), sonst lädt der Browser umsonst. `events.json` heißt auf beiden Seiten nach derselben Bedingung `events-duenn.json` (`check-termin-duenn.ts`). */
   const vorlade = readFileSync('tools/vite-vorladen.ts', 'utf8')
   const daten = readFileSync('web/src/lib/data.ts', 'utf8')
   const vorgeladen = (name: string) => [...(new RegExp(String.raw`const ${name} = \[([^\]]*)\]`).exec(vorlade)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => `${m[1]}.json`).sort()
   const geladen = (kopf: RegExp) => {
     const block = kopf.exec(daten)?.[0] ?? ''
-    return [...block.matchAll(/loadJson<[^>]+>\('([^']+)'\)/g), ...block.matchAll(/(loadMeta|holeKern)\(\)/g)].map((m) => ({ loadMeta: 'meta.json', holeKern: 'titles-core.json' })[m[1]!] ?? m[1]!).sort()
+    return [...block.matchAll(/loadJson<[^>]+>\('([^']+)'\)/g), ...block.matchAll(/(loadMeta|holeKern|ladeTermine)\((?:roh)?\)/g)].map((m) => ({ loadMeta: 'meta.json', holeKern: 'titles-core.json', ladeTermine: 'events.json' })[m[1]!] ?? m[1]!).sort()
   }
   for (const [name, kopf, liste] of [['loadDataset()', /export async function loadDataset[\s\S]*?\]\)/, 'VOLL'], ['loadWochenStart()', /export function loadWochenStart[\s\S]*?\]\)/, 'WOCHE'], ['loadDatenbankKopfStart()', /export function loadDatenbankKopfStart[\s\S]*?\]\)/, 'DATENBANK'], ['loadSaisonKopfStart()', /export function loadSaisonKopfStart[\s\S]*?\]\)/, 'SAISON']] as const) {
     pruefe(`die vorgeladenen Startdaten (${liste}) sind genau die, die ${name} holt`, vorgeladen(liste).length > 0 && JSON.stringify(vorgeladen(liste)) === JSON.stringify(geladen(kopf)), `${vorgeladen(liste)} / ${geladen(kopf)}`)

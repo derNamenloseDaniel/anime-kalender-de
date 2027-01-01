@@ -109,8 +109,10 @@ pruefe('aus genau diesem Beleg wird ein Suchauftrag, auch solange der Weg noch i
 pruefe('zwei gti-Adressen sind zwei Seiten', gesucht(gti.belege, GTI.replace('1111', '9999')) === 0)
 const fremd = lauf([meldung(7, 'B0SPERRE08', { ...LEER, titel_id: null }), meldung(8, 'B0SPERRE08', { ...LEER, titel_id: 900301 })])
 pruefe('ohne Titel des Auftrags oder mit einem, dem die Adresse nicht gehört: verworfen', fremd.belege.length === 0 && fremd.verworfen.length === 2, fremd.belege)
-const eigene = lauf([meldung(9, 'B0SPERRE01', { url: 'https://www.amazon.de/dp/B0SPERRE01', titel_id: 900301 })])
-pruefe('Auftrag und Seite sind dieselbe Adresse: kein zweiter Beleg', eigene.belege.filter((b) => b.anilistId === 900301).length === 1, eigene.belege)
+const roh = lauf([meldung(10, 'B0SPERRE08', { ...LEER, url: `${GTI}&x: y # dub: true` }), meldung(11, 'B0SPERRE08', { ...LEER, url: `${detail('B0SPERRE02')}?a: b`, titel_id: 900301 })])
+pruefe('Sonderzeichen in der gemeldeten Adresse: geschrieben wird unsere (Weg oder Handbeleg)', roh.belege.map((b) => b.url).join(' ') === `${GTI} ${detail('B0SPERRE02')}`, roh.belege)
+const eigene = lauf([meldung(9, 'B0SPERRE05', { url: 'https://www.amazon.de/dp/B0SPERRE05', titel_id: 900302 })])
+pruefe('Auftrag und Seite sind dieselbe Adresse: kein zweiter Beleg', eigene.belege.filter((b) => b.anilistId === 900302).length === 1, eigene.belege)
 
 console.log('\nGegenfälle')
 const ohne = lauf([meldung(1, 'B0SPERRE01', {}, '')])

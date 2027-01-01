@@ -37,11 +37,14 @@ function titelDerSeite(seite: string, quellen: { handbelege: DubCheck[]; nachUrl
 /**
  * Der Titel des Auftrags an dessen eigener Adresse (01.01.2027): Die Prüfliste nennt viele Seiten mit Amazons gti, geöffnet wird eine andere
  * Kennung, und die Seite gehörte dann niemandem. Die Erweiterung schickt `titel_id` nur mit, wenn die Seite die des Auftrags ist.
+ * Zurück kommt unsere Schreibweise (Weg oder Handbeleg des Titels), nie der Text der Meldung: Er ginge ungeprüft in die Belegdatei.
  */
-const auftragsAdresse = (p: Pruefung, nachUrl: Map<string, number[]>): string | null => {
+const auftragsAdresse = (p: Pruefung, liste: ListenTitel[], handbelege: DubCheck[]): string | null => {
   const schluessel = schluesselAdresse(p.url)
   if (p.titel_id == null || schluessel === schluesselAdresse(amazonTitelAdresse(p.seiten_kennung!))) return null
-  return nachUrl.get(schluessel)?.includes(p.titel_id) ? p.url : null
+  const wege = liste.find((t) => t.id === p.titel_id)?.streams ?? []
+  const belege = handbelege.filter((c) => c.anilistId === p.titel_id)
+  return [...wege, ...belege].find((w) => w.platform === 'primevideo' && w.url && schluesselAdresse(w.url) === schluessel)?.url ?? null
 }
 
 const zeilenFuer = (id: number, t: ListenTitel | undefined, p: Pruefung, url: string): string[] => {
@@ -78,7 +81,7 @@ export function nimmStaffelseiten(o: {
   let ohneTitel = 0
   for (const p of seiten) {
     const wege = titelDerSeite(p.seiten_kennung!, o).map((id) => ({ id, url: amazonTitelAdresse(p.seiten_kennung!) }))
-    const auftrag = auftragsAdresse(p, o.nachUrl)
+    const auftrag = auftragsAdresse(p, o.liste, o.handbelege)
     if (auftrag) wege.push({ id: p.titel_id!, url: auftrag })
     for (const { id, url } of wege) o.zeilen.push(...zeilenFuer(id, o.liste.find((t) => t.id === id), p, url))
     geschrieben += wege.length

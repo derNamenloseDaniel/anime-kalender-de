@@ -28,8 +28,8 @@ function jwStandJeStaffel(t: Title, befund: Befund | undefined, weg: StreamLink)
 
 /**
  * Führt der Anbieter diese Staffel nach JustWatch nicht? Nur ein Ja, wenn JustWatch ihn bei einer anderen Staffel nennt: Kennt JustWatch ihn für
- * den Titel gar nicht, sagt das Schweigen nichts. Gegen 48 gemeldete Seiten geprüft (01.01.2027): Keine Staffel, die JustWatch beim Anbieter
- * auslässt, stand in der Meldung mit derselben Zählung.
+ * den Titel gar nicht, sagt das Schweigen nichts. Gegen 48 gemeldete Seiten geprüft (01.01.2027): Von 65 Staffeln, die JustWatch beim Anbieter
+ * auslässt, fehlten 64 auch in der Meldung; die eine (Danger Mouse 1981, Staffel 5) behält ihren Weg, sobald ihre Meldung zugeordnet ist.
  */
 export function fehltBeimAnbieter(t: Title, befund: Befund | undefined, weg: StreamLink): (nr: number) => boolean {
   if (t.staffelnQuelle !== 'justwatch') return () => false

@@ -11,7 +11,11 @@ import type { DisneyStaffel } from './disney-gesamtnummer.ts'
 import { adressKern } from './dub-confirmed.ts'
 import { leseAnbieterStaffeln } from './staffelsumme-gruppe.ts'
 
-/** So weit darf eine Anbieter-Staffel neben unserer liegen (Avatar Buch 2: 19 zu 20). Mehrere Staffeln in einem Titel ohne eigene Grenzen müssen genau aufgehen. */
+/**
+ * Die zwei belegten Abweichungen um eine Folge, sonst zählt nur die genaue Summe:
+ * eine einzige Anbieter-Staffel ist eine länger als der Titel (Sekirei: Pure Engagement, Prime zählt Folge 0 mit),
+ * oder eine Staffel ist eine kürzer als unsere gemessene (Avatar Buch 2: 19 zu 20).
+ */
 export const REIHE_TOLERANZ = 1
 
 export interface ReiheMeldung {
@@ -38,6 +42,8 @@ interface Lage {
   versatz: number
   /** Wie viele Folgen der Anbieter-Staffel in den Titel reichen. */
   laenge: number
+  /** Die Anbieter-Staffel ist länger als der Titel. */
+  gekappt?: boolean
 }
 
 export interface ReiheUrteil {
@@ -93,17 +99,18 @@ export function staffelGroessen(zeilen: readonly ReiheMeldung[]): number[] | nul
   return groessen.every((g): g is number => g !== null) ? (groessen as number[]) : null
 }
 
-/** Cartoon mit eigenen Staffeln: passen Zahl und Größen, zählen unsere Grenzen. Sonst nur bei exakter Summe oder einer einzigen Staffel (Versatz 0). */
+/** Cartoon mit eigenen Staffeln: passen Zahl und Größen, zählen unsere Grenzen. Sonst nur bei exakter Summe. */
 function nachEigenemSchnitt(lage: Lage[], groessen: number[], titel: KettenTitel): Lage[] | null {
   const genau = lage.reduce((n, l) => n + groessen[l.nr - 1]!, 0) === titel.folgen
-  if (!titel.schnitt?.length) return genau || lage.length === 1 ? lage : null
-  const passt = lage.length === titel.schnitt.length && lage.every((l, i) => Math.abs(groessen[l.nr - 1]! - titel.schnitt![i]!) <= REIHE_TOLERANZ)
+  if (!titel.schnitt?.length) return lage
+  const fehlt = (l: Lage, i: number): number => titel.schnitt![i]! - groessen[l.nr - 1]!
+  const passt = lage.length === titel.schnitt.length && lage.every((l, i) => fehlt(l, i) >= 0 && fehlt(l, i) <= REIHE_TOLERANZ)
   if (!passt) return genau ? lage : null
   let davor = 0
   return lage.map((l, i) => {
     const versatz = davor
     davor += titel.schnitt![i]!
-    return { ...l, versatz, laenge: Math.min(groessen[l.nr - 1]!, titel.schnitt![i]!) }
+    return { ...l, versatz, laenge: groessen[l.nr - 1]! }
   })
 }
 
@@ -114,11 +121,14 @@ export function legeAus(groessen: number[], kette: readonly KettenTitel[]): Lage
   let gefuellt = 0
   for (const [index, groesse] of groessen.entries()) {
     const titel = kette[i]
-    if (!titel?.folgen || gefuellt + groesse > titel.folgen + REIHE_TOLERANZ) return null
+    /* Länger als der Titel darf nur eine Staffel sein, die ihn allein füllt. */
+    const zuviel = gefuellt === 0 ? REIHE_TOLERANZ : 0
+    if (!titel?.folgen || gefuellt + groesse > titel.folgen + zuviel) return null
     jeTitel[i] ??= []
-    jeTitel[i]!.push({ nr: index + 1, id: titel.id, versatz: gefuellt, laenge: Math.min(groesse, titel.folgen - gefuellt) })
+    const laenge = Math.min(groesse, titel.folgen - gefuellt)
+    jeTitel[i]!.push({ nr: index + 1, id: titel.id, versatz: gefuellt, laenge, ...(laenge < groesse ? { gekappt: true } : {}) })
     gefuellt += groesse
-    if (gefuellt >= titel.folgen - REIHE_TOLERANZ) {
+    if (gefuellt >= titel.folgen - (titel.schnitt ? REIHE_TOLERANZ : 0)) {
       i++
       gefuellt = 0
     }
@@ -133,6 +143,8 @@ function bereicheDerLage(zeilen: readonly ReiheMeldung[], l: Lage, eigeneGrenzen
   const eigene = zeilen.filter((m) => m.staffel === l.nr && m.befund !== 'weg').sort((a, b) => a.gemeldet_am.localeCompare(b.gemeldet_am))
   const jeFolge = eigene.filter((m) => m.folge_nr != null && m.folge_nr <= l.laenge)
   /* Teilladung „26 von 36“: Ob die geladenen Stellen unsere Folgen 1–26 sind, tragen nur eigene Staffelgrenzen. */
+  /* Eine Folge zu viel: Welche Stelle die zusätzliche ist, weiß die Meldung nicht. Bei zwei Befunden verschöbe sich das Nein. */
+  if (l.gekappt && new Set(eigene.map((m) => m.befund)).size > 1) return { bereiche: [], widersprueche: [] }
   if (jeFolge.length && !eigeneGrenzen && jeFolge.some((m) => teilVon(m) !== null)) return { bereiche: [], widersprueche: [] }
   if (jeFolge.length) return bildeBereiche(jeFolge.map((m) => ({ folge: l.versatz + m.folge_nr!, dub: m.befund === 'dub' })))
   /* Welche Folge ungeprüft blieb, weiß niemand: Aus einer Teilladung folgt nichts. */

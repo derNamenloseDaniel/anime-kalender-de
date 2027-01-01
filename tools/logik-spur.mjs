@@ -1,0 +1,128 @@
+/**
+ * Lesespur von `check:logic` (01.01.2027): Der Bestandsbau fuhr fast immer alle Prüfungen, auch wenn sich nur Dateien unserer eigenen Läufe bewegt hatten.
+ * Der Job „Lesespur“ in nachlauf.yml fährt `check:logic` unter `strace` und hält je Prüfung fest, welche beweglichen Dateien sie anfasst (`BEWEGLICH`), dazu den Hash
+ * jeder zählenden Datei (`dateiStaende`, tools/logik-beleg.mjs). Der Bau lässt danach nur aus, was in diesem Lauf auf demselben Code grün war und keine
+ * geänderte Datei angefasst hat. Genannt wird, was ausgelassen wird; jede unbekannte Prüfung läuft. Alles Unsichere läuft mit: rote Prüfungen, git-Leser, Zugriffe auf unversionierte Daten, Spur ohne die
+ * Prüfdatei selbst. Voll läuft alles, wenn sich außerhalb von `BEWEGLICH` etwas bewegt hat, die Spur fehlt, unlesbar oder älter als `GUELTIG_STUNDEN` ist.
+ *
+ * Aufrufe:
+ *   node tools/check-logic-alle.mjs --spur <datei>           schreibt die Spur (nur Linux mit strace).
+ *   node tools/logik-spur.mjs waehlen <spur> <aus>           Exit 0: <aus> nennt die auslassbaren Prüfungen; Exit 1: voll (Grund auf stdout).
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { posix } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { dateiStaende } from './logik-beleg.mjs'
+
+/** Pfade, die sich zwischen Spur und Bau bewegen dürfen; nur Zugriffe darauf stehen in der Spur. Code liegt nie hier. */
+export const BEWEGLICH = /^(data\/(?!cache\/)|daniel-zum-abarbeiten\/|public\/og\/|extension\/offene-)/
+/** Ordner, die zu den beweglichen gehören oder über ihnen liegen: ihre Auflistung zählt. */
+const ORDNER = /^(data|daniel-zum-abarbeiten|public|public\/og|extension)(\/|$)/
+/** Unversionierte Daten: im Abdruck nicht sichtbar, wer sie anfasst, läuft immer. */
+const UNSICHTBAR = /^(data\/cache|public\/data)(\/|$)/
+export const GUELTIG_STUNDEN = 24
+
+export const STRACE = ['-f', '-qq', '-y', '--seccomp-bpf', '-e', 'trace=%file', '-e', 'signal=none']
+
+/** Derselbe Auftrag unter `strace`, Spur nach `ziel`. */
+export const unterSpur = (auftrag, ziel) => ({ ...auftrag, befehl: 'strace', args: [...STRACE, '-o', ziel, '--', auftrag.befehl, ...auftrag.args] })
+
+const TEXTE = /"((?:[^"\\]|\\.)*)"|<([^<>]*)>/g
+const BASIS = /AT_FDCWD<([^<>]*)>/
+
+/** Alle Pfade einer strace-Zeile unter `wurzel`, relativ zu ihr (auch aus den Vermerken `<…>` der Dateinummern). */
+function pfadeDerZeile(zeile, wurzel) {
+  const basis = BASIS.exec(zeile)?.[1] ?? wurzel
+  const treffer = []
+  for (const [, text, vermerk] of zeile.matchAll(TEXTE)) {
+    const roh = text ?? vermerk
+    if (!roh) continue
+    const voll = roh.startsWith('/') ? posix.normalize(roh) : posix.join(basis, roh)
+    if (voll.startsWith(`${wurzel}/`)) treffer.push(voll.slice(wurzel.length + 1).replace(/\/$/, ''))
+  }
+  return treffer
+}
+
+/** Spur einer Prüfung: `{ liest, ordner, immer }`; `immer` nennt den Grund, sie nie auszulassen, sonst null. */
+export function auswerten(text, wurzel, datei) {
+  const liest = new Set()
+  const ordner = new Set()
+  let immer = null
+  let selbst = false
+  for (const zeile of text.split('\n')) {
+    const geoeffnet = /\bopen(at2?)?\(/.test(zeile)
+    const auflistung = geoeffnet && zeile.includes('O_DIRECTORY')
+    const wechsel = /\bchdir\(/.test(zeile)
+    for (const pfad of pfadeDerZeile(zeile, wurzel)) {
+      if (pfad === datei && geoeffnet) selbst = true
+      if (geoeffnet && pfad.startsWith('.git/')) immer ??= 'liest git'
+      else if (UNSICHTBAR.test(pfad)) immer ??= `fasst ${pfad.split('/').slice(0, 2).join('/')} an`
+      else if (wechsel && ORDNER.test(pfad)) immer ??= `wechselt nach ${pfad}`
+      else if (auflistung && ORDNER.test(pfad)) ordner.add(pfad)
+      else if (BEWEGLICH.test(pfad)) liest.add(pfad)
+    }
+  }
+  if (!selbst) immer ??= 'Spur ohne die Prüfdatei'
+  return { liest: [...liest], ordner: [...ordner], immer }
+}
+
+/** Spur-Datei aus den Ergebnissen (`{ datei, status, text }`) und den Dateiständen. */
+export function spurBauen(ergebnisse, wurzel, staende, jetzt) {
+  const pruefungen = {}
+  for (const { datei, status, text } of ergebnisse) {
+    const spur = auswerten(text, wurzel, datei)
+    pruefungen[datei] = status === 0 ? spur : { ...spur, immer: `im Spur-Lauf rot (Exit ${status})` }
+  }
+  return { zeit: new Date(jetzt).toISOString(), dateien: Object.fromEntries(staende), pruefungen }
+}
+
+/** Geänderte, neue und gelöschte Pfade zwischen Spur und Arbeitskopie. */
+export function geaendert(vorher, staende) {
+  const jetzt = new Map(staende)
+  const alle = new Set([...Object.keys(vorher), ...jetzt.keys()])
+  return [...alle].filter((p) => vorher[p] !== jetzt.get(p)).sort()
+}
+
+const beruehrt = (spur, pfade) => pfade.some((p) => spur.liest.includes(p) || spur.ordner.some((o) => p.startsWith(`${o}/`)))
+
+/** Welche Prüfungen darf der Stand `staende` auslassen? `{ voll: Grund }` oder `{ aus, von, geaendert }`. */
+export function waehlen(spur, staende, jetzt) {
+  const alter = (jetzt - Date.parse(spur?.zeit)) / 3_600_000
+  if (!(alter >= 0 && alter <= GUELTIG_STUNDEN)) return { voll: `Spur vom ${spur?.zeit} ist nicht aus den letzten ${GUELTIG_STUNDEN} Stunden` }
+  const pfade = geaendert(spur.dateien, staende)
+  const fest = pfade.filter((p) => !BEWEGLICH.test(p))
+  if (fest.length) return { voll: `seit der Spur geändert: ${fest.slice(0, 3).join(', ')}${fest.length > 3 ? ` und ${fest.length - 3} weitere` : ''}` }
+  const alle = Object.entries(spur.pruefungen)
+  const aus = alle.filter(([, p]) => p.immer === null && !beruehrt(p, pfade)).map(([datei]) => datei)
+  return { aus, von: alle.length, geaendert: pfade }
+}
+
+/** Kommandozeile `waehlen`; jeder Fehler heißt voll. */
+export function main([befehl, spurDatei, ausDatei], cwd = process.cwd(), ausgabe = console.log, jetzt = Date.now()) {
+  if (befehl !== 'waehlen' || !ausDatei) {
+    ausgabe('Aufruf: node tools/logik-spur.mjs waehlen <spur.json> <aus.txt>')
+    return 2
+  }
+  try {
+    if (!existsSync(spurDatei)) {
+      ausgabe('check:logic voll: keine Lesespur vorhanden')
+      return 1
+    }
+    const spur = JSON.parse(readFileSync(spurDatei, 'utf8'))
+    const r = waehlen(spur, dateiStaende(cwd), jetzt)
+    if (r.voll || !r.aus.length) {
+      ausgabe(`check:logic voll: ${r.voll ?? 'nichts auslassbar'}`)
+      return 1
+    }
+    writeFileSync(ausDatei, `${r.aus.join('\n')}\n`)
+    ausgabe(`check:logic lässt ${r.aus.length} von ${r.von} Prüfungen aus: Code gleich, ${r.geaendert.length} Datendatei(en) seit der Lesespur vom ${spur.zeit} geändert, keine davon lesen sie.`)
+    return 0
+  } catch (fehler) {
+    ausgabe(`check:logic voll: Lesespur nicht auswertbar (${String(fehler.message).split('\n')[0]})`)
+    return 1
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exit(main(process.argv.slice(2)))
+}

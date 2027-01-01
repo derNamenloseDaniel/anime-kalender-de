@@ -220,7 +220,13 @@ for versuch in $(seq 1 "$VERSUCHE"); do
       return 0
     fi
     LOGIK_ABDRUCK=""
-    npm run check:logic >> "$TEMP_LAUF/bestand-pruefung.txt" 2>&1 || return 1
+    # Lesespur (tools/logik-spur.mjs): Bewegten sich seit ihr nur Daten, läuft nur, was sie liest oder nicht sicher ist; jeder Fehler heißt voll.
+    local aus=()
+    if [ -n "${LOGIK_SPUR_DATEI:-}" ] && node tools/logik-spur.mjs waehlen "$LOGIK_SPUR_DATEI" "$TEMP_LAUF/logik-aus.txt" > "$TEMP_LAUF/logik-wahl.txt" 2>&1; then
+      aus=(-- --ohne "$TEMP_LAUF/logik-aus.txt")
+    fi
+    if [ -f "$TEMP_LAUF/logik-wahl.txt" ]; then cat "$TEMP_LAUF/logik-wahl.txt"; fi
+    npm run check:logic ${aus[@]+"${aus[@]}"} >> "$TEMP_LAUF/bestand-pruefung.txt" 2>&1 || return 1
     LOGIK_BASIS="$FERN"
     LOGIK_ABDRUCK="$(node tools/logik-beleg.mjs abdruck 2>/dev/null)" || LOGIK_ABDRUCK=""
   }

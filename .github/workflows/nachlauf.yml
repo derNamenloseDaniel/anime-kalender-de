@@ -65,6 +65,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
+  # Lesespur (tools/logik-spur.mjs): `check:logic` noch einmal unter `strace` (auf ubuntu-latest vorhanden). Der Bestandsbau lässt danach aus, was hier auf
+  # demselben Code grün war und keine seither geänderte Datendatei liest. Kein Tor: Rote Prüfungen melden die Jobs „Logik“, die Spur führt sie als „läuft immer“.
+  spur:
+    name: Nachlauf – Lesespur
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/kette-einrichten
+        with:
+          playwright: 'true'
+      - run: node tools/check-logic-alle.mjs --spur /tmp/logik-spur.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/cache/save@v4
+        with:
+          path: /tmp/logik-spur.json
+          key: logik-spur-${{ github.run_id }}-${{ github.run_attempt }}
+
   # Bau: `npm run build` endet mit Start-Budget und Dateibudget und fährt vorher `check:umfang`; danach Lighthouse mobil gegen dist (Bytes, LCP, TBT, Kategorien gegen
   # `tools/lighthouse-grenzen.mjs`, Ratsche gegen main).
   budget:

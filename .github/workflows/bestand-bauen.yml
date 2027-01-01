@@ -468,9 +468,18 @@ jobs:
       # Stunden unausgeliefert). `BAU_LAUF` nimmt dann alles aus diesem Lauf zurück außer den Abrufen von `data:fetch`
       # (`bau_lauf_zuruecknehmen`): Meldungen, Stempel, Listen und Bestand bleiben auf HEAD, die Meldungen im Briefkasten. Was eine einzelne Meldung
       # auslöst, hat „Neue Handbelege prüfen“ schon eingegrenzt; hier bleibt nur, was erst der gebaute Bestand zeigt.
+      # Lesespur von `check:logic` (Job „Lesespur“ in nachlauf.yml): Ohne sie fährt commit-data.sh alle Prüfungen.
+      - name: Logik-Spur holen
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/logik-spur.json
+          key: logik-spur-${{ github.run_id }}
+          restore-keys: logik-spur-
+
       - name: Änderungen committen
         env:
           BAU_LAUF: '1'
+          LOGIK_SPUR_DATEI: /tmp/logik-spur.json
         run: |
           bash tools/commit-data.sh "chore(data): Bestand neu gebaut"
 

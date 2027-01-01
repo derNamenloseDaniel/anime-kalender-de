@@ -1,18 +1,21 @@
 import { expandEvents } from '@shared/logic.ts'
 import type { Release, StreamLink } from '@shared/types.ts'
-import { anbieterDesKanals } from '@shared/kanal-anbieter.ts'
+import { anbieterDerKanaele, type KanalWeg } from '@shared/kanal-anbieter.ts'
 import { zaehleErschienen } from './antwort-regeln.ts'
+
+type Weg = KanalWeg & Partial<Pick<StreamLink, 'dub' | 'dubAbgeleitet'>>
 
 /**
  * Der Anbieter-Weg, dessen Bestand ein Prime-Kanal-Weg teilt. Nur mit belegtem Deutsch an beiden: Hat der
  * Anbieter ein Ja und der Kanal kein eigenes Urteil, trägt der Bau das Ja an den Kanal (`kanalErbtVomAnbieter`),
  * und die Zahl folgt hier dem Anbieter. Bei Golden Wind liegt auf Crunchyroll nur Französisch und Japanisch
- * (dub false), die Kanal-Pille bleibt ohne Urteil (dub undefined) und erbt davon keine Zahl.
+ * (dub false), die Kanal-Pille bleibt ohne Urteil (dub undefined) und erbt davon keine Zahl. Eine Seite mit mehreren
+ * Kanälen teilt den Bestand nur, wenn sie ihr Ja geerbt hat: Mit eigenem Urteil zählt, was auf der Seite gelesen wurde.
  */
-export function kanalQuelle(s: { platform?: string; kanal?: string; dub?: boolean }, streams: StreamLink[]): StreamLink | undefined {
-  if (s.platform !== 'primevideo' || s.dub !== true) return undefined
-  const anbieter = anbieterDesKanals(s.kanal)
-  return anbieter ? streams.find((q) => q.platform === anbieter && q.dub === true) : undefined
+export function kanalQuelle(s: Weg, streams: StreamLink[]): StreamLink | undefined {
+  if (s.dub !== true || (!s.kanal && s.dubAbgeleitet !== 'kanal-erbt')) return undefined
+  const anbieter = anbieterDerKanaele(s)
+  return streams.find((q) => anbieter.includes(q.platform) && q.dub === true)
 }
 
 type Bereiche = NonNullable<StreamLink['dubRanges']>
@@ -30,7 +33,7 @@ function vereinigeDeutsch(eigene: Bereiche, quelle: Bereiche): Bereiche {
 }
 
 /** Die Plattform, nach deren Releases die Pille zählt: bei einem Kanal-Weg ohne eigene deutsche Bereiche der Anbieter. */
-export function zaehlPlattform(s: { platform?: string; kanal?: string; dub?: boolean; dubRanges?: StreamLink['dubRanges'] }, streams: StreamLink[]): string | undefined {
+export function zaehlPlattform(s: Weg & Pick<StreamLink, 'dubRanges'>, streams: StreamLink[]): string | undefined {
   const anbieter = s.dubRanges?.some((r) => r.dub) ? undefined : kanalQuelle(s, streams)
   return anbieter?.platform ?? s.platform
 }

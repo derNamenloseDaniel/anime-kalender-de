@@ -31,3 +31,4 @@ Fortsetzung der Teile von `docs/wissen/betrieb.md`. Einstieg: [betrieb.md](../be
 - [News: die großen Kacheln stehen im HTML (28.12.2026)](news-erste-kacheln-im-html-28-12-2026.md)
 - [verdraengte-altzeilen-abhaken-28-12-2026.md](verdraengte-altzeilen-abhaken-28-12-2026.md) — Altzeilen unter einer Titelzeile sind erledigt: Umzug hakt sie ab, Wiederöffnen lässt sie zu, Altbestand 11.240 Zeilen
 - [D1-Lesezeilen: offene Rohfolgen, Abhaken und rote Bauten (28.12.2026)](d1-lesezeilen-offene-rohfolgen-und-abhaken-28-12-2026.md)
+- [Lesespur: der Bestandsbau prüft nur das Betroffene (01.01.2027)](logik-lesespur-der-bau-prueft-das-betroffene-01-01-2027.md)

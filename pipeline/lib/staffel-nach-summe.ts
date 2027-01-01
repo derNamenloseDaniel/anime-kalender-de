@@ -54,11 +54,16 @@ function luecke({ kette, staffelNr }: SummenLage): (Lauf & { anker: number }) | 
   return { anker, von: kette.findLastIndex((t) => t.nummer === anker) + 1, bis: nach < 0 ? kette.length : nach }
 }
 
-/** Zählt der Anbieter bis zum Anker wie wir? Eine gemeldete Staffel, die weit danebenliegt, sagt nein. */
+/** Ab dieser Länge schneiden Anbieter eine Serie in mehrere Staffeln (Fairy Tail: unsere 1 hat 175 Folgen, Prime führt 10 Staffeln). */
+const LANGE_SERIE = 60
+
+/** Zählt der Anbieter bis zum Anker wie wir? Eine gemeldete Staffel, die weit danebenliegt, sagt nein; eine lange Serie braucht eine, die passt. */
 function zaehltGleich({ kette, groessen }: SummenLage, anker: number): boolean {
-  return [...groessen].every(([nr, gemeldet]) => {
+  const nummern = new Set(kette.flatMap((t) => t.nummer ?? []).filter((nr) => nr <= anker))
+  return [...nummern].every((nr) => {
     const unsere = summe(kette.filter((t) => t.nummer === nr))
-    return nr > anker || !unsere || passtGrob(gemeldet, unsere)
+    const gemeldet = groessen.get(nr)
+    return gemeldet === undefined ? unsere <= LANGE_SERIE : !unsere || passtGrob(gemeldet, unsere)
   })
 }
 

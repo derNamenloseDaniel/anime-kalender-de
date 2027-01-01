@@ -47,7 +47,7 @@ function schneide(name: string): string {
 }
 const leser = vm.createContext({ JSON, Number, Array, Map, Set }) as vm.Context & { __auswerten: (z: unknown, k: string, a: unknown) => unknown }
 vm.runInContext(
-  `${['namenAus', 'folgeAusDetail', 'uebernehmen', 'rohMerken', 'abschnittAuswerten'].map(schneide).join('\n')}\n;globalThis.__auswerten = abschnittAuswerten;`,
+  `${['namenAus', 'folgeAusDetail', 'tagZahl', 'istZweiteAusgabe', 'ausgabeRang', 'uebernehmen', 'rohMerken', 'abschnittAuswerten'].map(schneide).join('\n')}\n;globalThis.__auswerten = abschnittAuswerten;`,
   leser,
 )
 const detail = (kennung: string, nummer: number | undefined, titel: string) => ({

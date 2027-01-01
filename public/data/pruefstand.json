@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-31T23:10:23.942Z",
+ "erzeugtAm": "2027-01-01T14:36:00.627Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -7,8 +7,12 @@
    "gemeldet": 1583,
    "gesamt": 1613,
    "offen": 30,
-   "ohneSeite": 2,
+   "ohneSeite": 6,
    "suchAdressen": [
+    "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
+    "https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video",
+    "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
+    "https://www.amazon.de/s?k=Bikini%20Warriors&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
@@ -488,10 +492,10 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 971,
-   "gesamt": 1108,
+   "gemeldet": 972,
+   "gesamt": 1109,
    "offen": 137,
-   "ohneSeite": 17,
+   "ohneSeite": 16,
    "ziel": "https://www.netflix.com/title/81608820",
    "ziele": [
     {
@@ -1212,6 +1216,37 @@
     "5ecc8b00-79fd-4c1a-81ed-f44260ef38d4": 13,
     "8220ebf4-997c-4874-816d-4fdaa82c4ebb": 26
    }
+  },
+  {
+   "name": "Suchadressen",
+   "plattform": "suchadressen",
+   "gemeldet": 0,
+   "gesamt": 4,
+   "offen": 4,
+   "titel": 0,
+   "ohneSeite": 4,
+   "ziel": "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
+   "ziele": [
+    {
+     "url": "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
+     "titel": "Appleseed XIII: Tartaros"
+    },
+    {
+     "url": "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
+     "titel": "Basilisk: Chronik der Koga-Ninja"
+    },
+    {
+     "url": "https://www.amazon.de/s?k=Bikini%20Warriors&i=instant-video",
+     "titel": "Bikini Warriors"
+    },
+    {
+     "url": "https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video",
+     "titel": "Eureka Seven"
+    }
+   ],
+   "naechster": "Appleseed XIII: Tartaros",
+   "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
+   "ungeklaert": 10
   }
  ]
 }

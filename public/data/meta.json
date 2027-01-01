@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T13:11:58.843Z",
+  "generatedAt": "2027-01-01T14:33:54.274Z",
   "titleCount": 2948,
   "belegtCount": 2670,
-  "releaseCount": 1230,
-  "eventCount": 5231,
+  "releaseCount": 1233,
+  "eventCount": 5234,
   "genres": [
     "Action",
     "Adventure",
@@ -206,8 +206,8 @@
     "ProSieben Fun Amazon Channel",
     "Seven Entertainment Amazon Channel",
     "Crunchyroll Amazon Channel",
-    "Aniverse Amazon Channel",
     "Netflix",
+    "Aniverse Amazon Channel",
     "Pluto TV",
     "WOW",
     "Arthouse CNMA",
@@ -217,8 +217,8 @@
     "Chili",
     "Crunchyroll",
     "KIXI Select Amazon Channel",
-    "Wow Fiction Amazon Channel",
     "Jpc",
+    "Wow Fiction Amazon Channel",
     "KIXI",
     "Shahid VIP",
     "Amazon Prime (Pokémon TV)",
@@ -317,7 +317,7 @@
     2001,
     2000
   ],
-  "patchnotesStand": "2026-12-31",
+  "patchnotesStand": "2027-01-01",
   "attribution": [
     "Dub-Daten: MyDubList (https://mydublist.com) — CC BY 4.0",
     "Metadaten: AniList (https://anilist.co)",
@@ -330,7 +330,7 @@
   ],
   "anbieterStand": {
     "Anime2You": {
-      "gemeldet": 51,
+      "gemeldet": 52,
       "bestaetigt": 161,
       "widerlegt": 3
     },

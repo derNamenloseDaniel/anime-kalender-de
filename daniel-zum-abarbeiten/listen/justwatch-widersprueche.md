@@ -23,7 +23,7 @@ JustWatch-„de“ nur als Serienangabe (Mehrteiler oder mehrere Staffeln, keine
 | Titel | Anbieter | Adresse | JustWatch | Gemessen |
 |---|---|---|---|---|
 
-### Kandidaten für neue Wege (797)
+### Kandidaten für neue Wege (795)
 
 JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „Weg ohne Kennung“: ein Weg zum Anbieter steht, seine Adresse trägt aber keine Seitenkennung.
 
@@ -82,8 +82,6 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Nana (877) | Amazon Prime Video | amazon:amzn1.dv.gti.66d625a3-74c9-485b-a62f-7aa062d7d625 | ja |
 | Angel’s Egg (885) | Aniverse Amazon Channel | amazon:amzn1.dv.gti.19f4f07a-7fcd-45ce-9936-abf74373c70b | ja |
 | Naruto: The Movie 2 - Die Legende des Steins von Gelel (936) | RTL+ Max Amazon Channel | amazon:amzn1.dv.gti.50b6a7aa-fcb2-0101-245e-1d77ed4d33c2 | ja |
-| Tränen der Erinnerung: Only Yesterday (1029) | ProSieben Fun Amazon Channel | amazon:amzn1.dv.gti.07849700-3808-4a31-9955-3728ed69c9d1 | ja |
-| Tränen der Erinnerung: Only Yesterday (1029) | Amazon Video | amazon:amzn1.dv.gti.d09397e7-d132-4e24-b038-3e4566c17938 | ja |
 | Millennium Actress (1033) | Amazon Video | amazon:amzn1.dv.gti.26bbdb61-4898-3fee-f856-e7c6276404a5 | nein |
 | Pokémon 2: Die Macht des Einzelnen (1117) | Amazon Video | amazon:amzn1.dv.gti.deb27c74-25a4-b579-555f-04a7d40ed797 | ja |
 | Pokémon: Im Bann der Icognito (1118) | Amazon Video | amazon:amzn1.dv.gti.5cb902bc-59e8-88a2-f314-751b7fc7f464 | ja |
@@ -772,7 +770,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | The After-Dinner Mysteries (184989) | Amazon Prime Video | amazon:amzn1.dv.gti.791957df-f3b5-4986-8eb5-d366996f3866 | ja |
 | Mobile Suit Gundam GQuuuuuuX (185213) | Amazon Prime Video | amazon:amzn1.dv.gti.f5ad8a9d-f1e5-4d09-934b-6d462852c8e3 | ja |
 | Alice im Wunderland: Dive in Wonderland (186181) | Anime Digital Network Amazon Channel | amazon:amzn1.dv.gti.c916af87-7d88-4180-afae-d285303cf578 | nein |
-| Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll | crunchyroll:GE00389229PTBR | nein |
+| Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll | crunchyroll:GE00389229ENUS | nein |
 | Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! (186541) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.9926471d-ad66-4a84-8ec3-ae569f0ca1f6 | ja |
 | Ein Stern, heller als die Sonne (186621) | Amazon Prime Video | amazon:amzn1.dv.gti.4604d36e-9206-4746-9b00-9ffd17026546 | ja |
 | My Status as an Assassin Obviously Exceeds the Hero’s (186794) | Crunchyroll | crunchyroll:GE00362143DEDE | nein |
@@ -801,7 +799,7 @@ JustWatch nennt deutschen Ton an einer Seite, zu der wir keinen Weg haben. „We
 | Devils’ Crest (203275) | Amazon Prime Video | amazon:amzn1.dv.gti.ecd9cd5f-7635-438a-9c8d-73e2ae8d9739 | ja |
 | Psyren (204011) | Crunchyroll | crunchyroll:GE00384252DEDE | nein |
 | Psyren (204011) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.859f6f1e-02c3-4d8d-83f5-4f2971a4d06a | nein |
-| Firefly Wedding (205909) | Crunchyroll | crunchyroll:GE00384155ES419 | nein |
+| Firefly Wedding (205909) | Crunchyroll | crunchyroll:GE00384155PLPL | nein |
 | Firefly Wedding (205909) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.d518b586-4bdb-4c0a-8877-a182a4a853b0 | nein |
 | Tomb Raider King (184356) | Crunchyroll | crunchyroll:GE00378903PTBR | nein |
 | Tomb Raider King (184356) | Crunchyroll Amazon Channel | amazon:amzn1.dv.gti.81b890f9-0a3e-48fa-a8bf-ded3405b870e | nein |

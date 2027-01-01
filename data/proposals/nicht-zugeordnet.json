@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31",
+  "stand": "2027-01-01",
   "eintraege": [
     {
       "titel": "Disney Twisted-Wonderland: Episode of Savanaclaw",
@@ -36,15 +36,6 @@
         "primevideo"
       ],
       "quelle": "Sammelartikel"
-    },
-    {
-      "titel": "Netflix kündigt vier neue Anime-Simulcasts für Winter 2027 an",
-      "artikel": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
-      "tag": "2027-01-06",
-      "anbieter": [
-        "netflix"
-      ],
-      "quelle": "Einzelartikel"
     },
     {
       "titel": "Black Butler – Staffel 1 und 2",
@@ -717,26 +708,6 @@
       "grund": "ohneTitel: Kein Titel im Bestand mit genau diesem Namen"
     },
     {
-      "titel": "Bikini Warriors",
-      "artikel": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
-      "tag": "2026-12-10",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Disc-Liste",
-      "grund": "ohneKaufweg: Die Zeile verlinkt keine Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
-    },
-    {
-      "titel": "Peter Pan",
-      "artikel": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
-      "tag": "2026-12-10",
-      "anbieter": [
-        "disc"
-      ],
-      "quelle": "Disc-Liste",
-      "grund": "ohneKaufweg: Die Zeile verlinkt keine Produktseite; ein Handeintrag mit buyUrl macht daraus einen Termin"
-    },
-    {
       "titel": "Pokémon – Staffel 3 bis 5",
       "artikel": "https://www.anime2you.de/news/1073705/disc-neuheiten-dezember-2026/",
       "tag": "2026-12-18",
@@ -775,6 +746,26 @@
       ],
       "quelle": "Disc-Liste",
       "grund": "ausgabeUnklar: Der Kalender führt eine Disc dieses Titels ohne klare Nummer: ob es dieselbe Ausgabe ist, bleibt offen (Dragon Ball Z, 2027-02-19)"
+    },
+    {
+      "titel": "Black Butler",
+      "artikel": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "tag": "2027-01-21",
+      "anbieter": [
+        "adn"
+      ],
+      "quelle": "Sammelartikel",
+      "grund": "Staffel unklar: „Staffel 1 und 2“ — keine Staffel geraten, kein Release"
+    },
+    {
+      "titel": "Tougen Anki",
+      "artikel": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",
+      "tag": "2027-01-25",
+      "anbieter": [
+        "adn"
+      ],
+      "quelle": "Sammelartikel",
+      "grund": "Staffel unklar: „Staffel 2, Episode 1 bis 6“ — keine Staffel geraten, kein Release"
     },
     {
       "titel": "One Punch Man",

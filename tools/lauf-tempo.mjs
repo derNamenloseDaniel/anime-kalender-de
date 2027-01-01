@@ -27,7 +27,7 @@ export const NODE_SCHALTER = ['--min-semi-space-size=16', '--max-semi-space-size
 /**
  * Derselbe Auftrag unter `strace`, alle Dateizugriffe samt Kindprozessen nach `ziel` (Lesespur, ausgewertet von tools/logik-spur.mjs).
  */
-export const unterSpur = (auftrag, ziel) => ({ ...auftrag, befehl: 'strace', args: ['-f', '-qq', '-y', '--seccomp-bpf', '-e', 'trace=%file', '-e', 'signal=none', '-o', ziel, '--', auftrag.befehl, ...auftrag.args] })
+export const unterSpur = (auftrag, ziel) => ({ ...auftrag, befehl: 'strace', args: ['-f', '-qq', '-y', '--seccomp-bpf', '-e', 'trace=%file,connect', '-e', 'signal=none', '-o', ziel, '--', auftrag.befehl, ...auftrag.args] })
 
 /** Unter dieser Zahl lohnt das Vorwärmen nicht (Einzelläufe, Kulissen der Tests). */
 export const VORWAERMEN_AB = 50

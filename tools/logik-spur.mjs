@@ -13,7 +13,7 @@
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { dateiStaende } from './logik-beleg.mjs'
+import { dateiStaende, zaehlt } from './logik-beleg.mjs'
 
 /** Pfade, die sich zwischen Spur und Bau bewegen dürfen; nur Zugriffe darauf stehen in der Spur. Code liegt nie hier. */
 export const BEWEGLICH = /^(data\/(?!cache\/)|daniel-zum-abarbeiten\/|public\/og\/|extension\/offene-)/
@@ -21,6 +21,12 @@ export const BEWEGLICH = /^(data\/(?!cache\/)|daniel-zum-abarbeiten\/|public\/og
 const ORDNER = /^(data|daniel-zum-abarbeiten|public|public\/og|extension)(\/|$)/
 /** Unversionierte Daten: im Abdruck nicht sichtbar, wer sie anfasst, läuft immer. */
 const UNSICHTBAR = /^(data\/cache|public\/data)(\/|$)/
+/** Von `.gitignore` verdeckte Orte unter den beweglichen: ebenfalls ohne Dateistand (der Test gleicht die Liste mit `.gitignore` ab). */
+const IGNORIERT = /^data\/(bestand\.sqlite|proposals\/anime2you-entwurf\.yaml)$|^daniel-zum-abarbeiten\/(uebersicht|bilder|\.uebersicht)|\.(log|tmp|local)$/
+/** Beweglich, aber ohne Dateistand: eine Änderung dort wäre beim Auswählen nicht zu sehen. */
+const ohneStand = (pfad) => BEWEGLICH.test(pfad) && (!zaehlt(pfad) || IGNORIERT.test(pfad))
+/** `connect` über das Netz (Namensauflösung oder fremde Adresse); Verbindungen zum eigenen Rechner zählen nicht. */
+const netz = (zeile) => /\bconnect\(.*sa_family=AF_INET/.test(zeile) && (zeile.includes('htons(53)') || !/"(127\.[\d.]+|::1|::ffff:127\.[\d.]+|0\.0\.0\.0|::)"/.test(zeile))
 export const GUELTIG_STUNDEN = 24
 
 const TEXTE = /"((?:[^"\\]|\\.)*)"|<([^<>]*)>/g
@@ -49,11 +55,13 @@ export function auswerten(text, wurzel, datei) {
     const geoeffnet = /\bopen(at2?)?\(/.test(zeile)
     const auflistung = geoeffnet && zeile.includes('O_DIRECTORY')
     const wechsel = /\bchdir\(/.test(zeile)
+    if (netz(zeile)) immer ??= 'spricht mit dem Netz'
     for (const pfad of pfadeDerZeile(zeile, wurzel)) {
       if (pfad === datei && geoeffnet) selbst = true
       if (geoeffnet && pfad.startsWith('.git/')) immer ??= 'liest git'
       else if (UNSICHTBAR.test(pfad)) immer ??= `fasst ${pfad.split('/').slice(0, 2).join('/')} an`
       else if (wechsel && ORDNER.test(pfad)) immer ??= `wechselt nach ${pfad}`
+      else if (ohneStand(pfad) || (auflistung && ohneStand(`${pfad}/x`))) immer ??= `fasst ${pfad} ohne Dateistand an`
       else if (auflistung && ORDNER.test(pfad)) ordner.add(pfad)
       else if (BEWEGLICH.test(pfad)) liest.add(pfad)
     }

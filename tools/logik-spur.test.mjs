@@ -54,6 +54,23 @@ try {
     gleich(BEWEGLICH.test(pfad), soll, `beweglich ${pfad}`)
   }
 
+  // Eingaben ohne Dateistand und Netz: beides sieht die Auswahl nicht, also immer.
+  for (const pfad of [`${D}/source-health.json`, `${D}/abruf-stempel.json`, `${D}/bestand-historie.jsonl`]) {
+    gleich(spur(oeffne(pfad)).immer, `fasst ${pfad} ohne Dateistand an`, `ohne Stand: ${pfad}`)
+  }
+  gleich(spur(oeffne(`${D}/ann-raw`, 'O_RDONLY|O_DIRECTORY')).immer, `fasst ${D}/ann-raw ohne Dateistand an`, 'Auflistung eines Ordners ohne Dateistände')
+  const muster = readFileSync(join(WURZEL, '.gitignore'), 'utf8').split(/\r?\n/).filter((z) => /^(data|daniel-zum-abarbeiten|public\/og|extension\/offene-)/.test(z))
+  assert.ok(muster.length >= 5, 'die Regeln der .gitignore sind gelesen')
+  for (const m of muster) {
+    const pfad = m.replace(/\/$/, '/x').replaceAll('*', 'x')
+    assert.notEqual(spur(oeffne(pfad)).immer, null, `ignorierter Ort ohne Dateistand: ${m}`)
+  }
+  const verbinde = (adresse, port, familie = 'AF_INET') => spur(`7 connect(21<socket:[5]>, {sa_family=${familie}, sin_port=htons(${port}), sin_addr=inet_addr("${adresse}")}, 16) = -1 EINPROGRESS (x)`).immer
+  gleich(verbinde('140.82.121.6', 443), 'spricht mit dem Netz', 'fremde Adresse')
+  gleich(verbinde('127.0.0.53', 53), 'spricht mit dem Netz', 'Namensauflösung über den Rechner selbst')
+  gleich([verbinde('127.0.0.1', 8080), verbinde('::1', 8080, 'AF_INET6')], [null, null], 'eigener Rechner')
+  gleich(spur('7 connect(3<socket:[6]>, {sa_family=AF_UNIX, sun_path="/run/x"}, 110) = 0').immer, null, 'Unix-Socket ist kein Netz')
+
   // 2. Spur bauen: ein Rot zählt nie als auslassbar.
   const text = (p) => [`7 openat(AT_FDCWD<${W}>, "${p}", O_RDONLY) = 3`, oeffne(`${D}/tv.json`)].join('\n')
   const gebaut = spurBauen([{ datei: 'a.ts', status: 0, text: text('a.ts') }, { datei: 'b.ts', status: 2, text: text('b.ts') }], W, [['a.ts', 'h1']], Date.parse('2027-01-01T10:00:00Z'))
@@ -161,6 +178,12 @@ try {
     gleich(spawnSync(a.befehl, a.args, { cwd: repo }).status, 0, 'Probe unter strace läuft')
     const s = auswerten(readFileSync(ziel, 'utf8'), repo, 'probe.mjs')
     gleich(s, { liest: [`${D}/tv.json`, `${D}/fehlt.json`, `${D}/vom-kind.json`], ordner: [`${D}/ordner`], immer: null }, 'echte strace-Zeilen')
+    for (const [adresse, soll] of [['192.0.2.1', 'spricht mit dem Netz'], ['127.0.0.1', null]]) {
+      writeFileSync(join(repo, 'netz.mjs'), `import { connect } from 'node:net'\nconst s = connect(9, '${adresse}')\ns.on('error', () => {})\nsetTimeout(() => s.destroy(), 200)\n`)
+      const n = unterSpur({ befehl: process.execPath, args: ['netz.mjs'] }, ziel)
+      gleich(spawnSync(n.befehl, n.args, { cwd: repo }).status, 0, 'Netzprobe läuft')
+      gleich(auswerten(readFileSync(ziel, 'utf8'), repo, 'netz.mjs').immer, soll, `echter connect nach ${adresse}`)
+    }
     const spurZiel = join(wegwerf, 'rohspuren')
     writeFileSync(pruefungen[1], 'process.exit(3)\n')
     const lauf = laeufer('--spur', spurZiel)

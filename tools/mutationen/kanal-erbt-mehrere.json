@@ -1,0 +1,9 @@
+[
+ {"name":"MK1 mehrere Kanäle zählen nicht","aenderungen":[{"datei":"shared/kanal-anbieter.ts","suche":"s.imPrimeAbo ? [] : (s.kanaele ?? [])","ersetze":"[]","zeile":23}],"tests":["npx tsx pipeline/check-kanal-erbt.ts"]},
+ {"name":"MK2 Prime selbst wird übergangen","aenderungen":[{"datei":"shared/kanal-anbieter.ts","suche":"s.imPrimeAbo ? [] : (s.kanaele ?? [])","ersetze":"(s.kanaele ?? [])","zeile":23}],"tests":["npx tsx pipeline/check-kanal-erbt.ts"]},
+ {"name":"MK3 Prime-Weiche aus","aenderungen":[{"datei":"shared/kanal-anbieter.ts","suche":"if (s.platform !== 'primevideo') return []","ersetze":"","zeile":22}],"tests":["npx tsx pipeline/check-kanal-erbt.ts"]},
+ {"name":"MK4 nur der erste Kanal zählt","aenderungen":[{"datei":"shared/kanal-anbieter.ts","suche":": (s.kanaele ?? [])","ersetze":": (s.kanaele ?? []).slice(0, 1)","zeile":23}],"tests":["npx tsx pipeline/check-kanal-erbt.ts"]},
+ {"name":"MK5 eigenes Ja der Seite zählt nach dem Anbieter","aenderungen":[{"datei":"web/src/components/detail/prime-kanal.ts","suche":" || (!s.kanal && s.dubAbgeleitet !== 'kanal-erbt')","ersetze":"","zeile":16}],"tests":["npx tsx pipeline/check-kanal-erbt.ts"]},
+ {"name":"MK6 geerbtes Ja mehrerer Kanäle fällt nicht gegen den Termin","aenderungen":[{"datei":"pipeline/bau/deutsch-nicht-gegen-sprach-termin.ts","suche":" || (s.dubAbgeleitet === 'kanal-erbt' && s.kanaele?.length)","ersetze":"","zeile":12}],"tests":["npx tsx pipeline/check-kanal-erbt.ts"]},
+ {"name":"MK7 eigenes Ja der Seite fällt gegen den Termin","aenderungen":[{"datei":"pipeline/bau/deutsch-nicht-gegen-sprach-termin.ts","suche":"(s.dubAbgeleitet === 'kanal-erbt' && s.kanaele?.length)","ersetze":"s.kanaele?.length","zeile":12}],"tests":["npx tsx pipeline/check-kanal-erbt.ts"]}
+]

@@ -1,10 +1,10 @@
 {
-  "stand": "2026-12-31",
+  "stand": "2027-01-01",
   "deckung": {
-    "titel": 20818,
+    "titel": 20820,
     "mitSeite": 16422,
-    "ohneSeite": 7,
-    "ohneAnisearchKennung": 3107,
+    "ohneSeite": 8,
+    "ohneAnisearchKennung": 3108,
     "ohneReferenz": 1282,
     "seitenImArchiv": 17643,
     "kanten": 18677

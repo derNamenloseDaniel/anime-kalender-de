@@ -962,7 +962,7 @@ pikachus-ferien-pokemon-der-film-dvd-2001-11-08 1db206e442
 plastic-memories-crunchyroll-de-2022-06-01 dacce92a7f
 platinum-end-crunchyroll-de-2021-11-18 9a0c95a482
 play-it-cool-guys-crunchyroll-de-2022-12-19 18a9fd810d
-please-put-them-on-takamine-vol1 7fd6916525
+please-put-them-on-takamine-vol1 c1e0a6da76
 please-put-them-on-takamine-vol2 855c160ce1
 please-put-them-on-takamine-vol3 6d2dddf90a
 pokemon-diamant-und-perl-staffel-10-13-dvd 7a9c16b38a

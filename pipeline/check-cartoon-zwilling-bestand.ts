@@ -50,7 +50,7 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   /* Ein zurückgestellter Anime (Titel-Quarantäne) fehlt mit Grund. */
   const anIds = mitZurueckgestellten(new Set(anime.map((a) => a.id)))
   /* Das Ziel ist ein Anime, bei einem doppelten Cartoon (`SERIE_VON_HAND`) der bleibende Cartoon, bei `SERIE_IM_FILM` der Film. */
-  const filmIds = new Set(lies<Title[]>('public/data/animationsfilme.json').map((f) => f.id))
+  const filmIds = new Set(readJson<Title[]>('public/data/animationsfilme.json', []).map((f) => f.id))
   const alsFilm = (a: number) => Object.values(SERIE_IM_FILM).includes(a) && filmIds.has(a)
   const zielDa = (a: number) => (a < 0 ? alsFilm(a) || (ids.has(a) && Object.values(SERIE_VON_HAND).includes(a)) : anIds.has(a))
   pruefe('Umzug: jeder umgezogene Cartoon ist weg, sein Ziel wird ausgeliefert', umzug.every(([c, a]) => c < 0 && !ids.has(c) && zielDa(a)), umzug.filter(([c, a]) => ids.has(c) || !zielDa(a)))

@@ -31,13 +31,23 @@ export function anisearchFelderAnwenden(titles: Map<number, Title>): string {
 
 let laufzeiten: Map<number, number> | undefined
 
-/** Für Titel, die nicht durch die Titelkarte laufen (Katalog hinter dem Toggle): Laufzeit aus aniSearch, wo bekannt. */
-export function mitLaufzeit<T extends { id: number; runtimeMin?: number }>(t: T): T {
+function anisearchLaufzeit(id: number): number | undefined {
   laufzeiten ??= new Map(
     Object.entries(ladeAnisearchAbruf<{ info?: { runtimeMinutes?: number } }>())
       .filter(([, e]) => (e.info?.runtimeMinutes ?? 0) > 0)
       .map(([id, e]) => [Number(id), e.info!.runtimeMinutes!]),
   )
-  const min = laufzeiten.get(t.id)
+  return laufzeiten.get(id)
+}
+
+/** Für Titel, die nicht durch die Titelkarte laufen (Katalog hinter dem Toggle): Laufzeit aus aniSearch, wo bekannt. */
+export function mitLaufzeit<T extends { id: number; runtimeMin?: number }>(t: T): T {
+  const min = anisearchLaufzeit(t.id)
   return min && t.runtimeMin === undefined ? { ...t, runtimeMin: min } : t
+}
+
+/** Die Laufzeit, die der Titel am Ende des Baus zeigt (aniSearch vor AniList), für Phasen vor `anisearchFelderAnwenden`. */
+export function mitGezeigterLaufzeit<T extends { id: number; runtimeMin?: number }>(t: T): T {
+  const min = anisearchLaufzeit(t.id)
+  return min ? { ...t, runtimeMin: min } : t
 }

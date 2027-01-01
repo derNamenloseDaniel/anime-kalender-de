@@ -1,13 +1,13 @@
 {
-  "scrapedAt": "2026-12-31T21:01:52.781Z",
+  "scrapedAt": "2026-12-31T23:01:32.249Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 6,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 13,
-    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 14,
+    "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
     "schon in einem Rubrik-Feed gelesen": 6,
     "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 1,
-    "Sprachhinweis älter als 45 Tage": 5
+    "allgemein: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 2,
+    "Sprachhinweis älter als 45 Tage": 6
   },
   "proposals": [
     {
@@ -4061,25 +4061,6 @@
       "sammelGelesen": "2026-12-24"
     },
     {
-      "articleTitle": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX",
-      "articleUrl": "https://www.anime2you.de/news/1079563/prosieben-maxx-filme-dezember-2026/",
-      "publishedAt": "2026-12-05",
-      "category": "allgemein",
-      "platforms": [],
-      "dates": [
-        {
-          "iso": "2026-12-18",
-          "context": "Uhr mit »Detektiv Conan: Das 1-Million-Dollar-Pentagram«. Am 11. und 18. Dezember 2026 […] Der Beitrag Alle Anime-Filme im Dezember 2026"
-        },
-        {
-          "month": "2026-12",
-          "context": "Alle Anime-Filme im Dezember 2026 auf ProSieben MAXX Der Free-TV-Sender ProSieben MAXX"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
-    },
-    {
       "articleTitle": "Zehn Ghibli-Filme am Sonntag im deutschen Fernsehen",
       "articleUrl": "https://www.anime2you.de/news/1081013/zehn-ghibli-filme-auf-prosieben-fun/",
       "publishedAt": "2026-12-05",
@@ -5789,27 +5770,6 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Design und Extras der ersten »Inazuma Eleven«-Blu-ray-Staffelbox",
-      "articleUrl": "https://www.anime2you.de/news/1074177/inazuma-eleven-staffel-1-blu-ray-design/",
-      "publishedAt": "2026-11-21",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-18",
-          "context": "nsehen. Release im Dezember 2026 Die Blu-ray-Komplettbox erscheint am 18. Dezember 2026 mit allen 26 Episoden der ersten Staffel in der deut"
-        },
-        {
-          "month": "2026-12",
-          "context": "nthüllt. Ein Produktbild könnt ihr euch weiter unten ansehen. Release im Dezember 2026 Die Blu-ray-Komplettbox erscheint am 18. Dezember 202"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
-    },
-    {
       "articleTitle": "Offizielle Sammelkarten zu »Jujutsu Kaisen« vorgestellt + Bilder",
       "articleUrl": "https://www.anime2you.de/news/1074073/offizielle-jujutsu-kaisen-sammelkarten/",
       "publishedAt": "2026-11-21",
@@ -6706,38 +6666,6 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
-    },
-    {
-      "articleTitle": "TOGGO plus plant erneute »Dragon Ball DAIMA«-Wiederholung",
-      "articleUrl": "https://www.anime2you.de/news/1072212/toggo-plus-dragon-ball-daima-erneute-wiederholung/",
-      "publishedAt": "2026-11-16",
-      "category": "allgemein",
-      "platforms": [],
-      "dates": [
-        {
-          "iso": "2026-12-07",
-          "context": "sammen. Wiederholung ab Dezember 2026 »Dragon Ball DAIMA« wird ab dem 7. Dezember 2026 jeweils von Montag bis Freitag um 21:15 Uhr mit deuts"
-        },
-        {
-          "month": "2026-12",
-          "context": "ie Actionserie »Dragon Ball DAIMA« laut der aktuellen Programmplanung im Dezember 2026 erneut ab der ersten Episode. Wir fassen zusammen. Wi"
-        }
-      ],
-      "dub": "ja",
-      "alreadyCurated": true
-    },
-    {
-      "articleTitle": "Netflix ersetzt Originalsongs in deutscher »KPop Demon Hunters«-Fassung",
-      "articleUrl": "https://www.anime2you.de/news/1072174/netflix-ersetzt-kpop-demon-hunters-originalsongs/",
-      "publishedAt": "2026-11-16",
-      "category": "streaming",
-      "platforms": [
-        "netflix"
-      ],
-      "dates": [],
-      "dub": "ja",
-      "hinweis": "sprache",
       "alreadyCurated": false
     },
     {
@@ -9641,28 +9569,6 @@
       "sammelGelesen": "2026-11-09"
     },
     {
-      "articleTitle": "Erste »Kaiju No. 8«-Staffel erscheint im limitierten Steelbook + Design",
-      "articleUrl": "https://www.anime2you.de/news/1058332/kaiju-no-8-staffel-1-steelbook-edition/",
-      "publishedAt": "2026-10-11",
-      "category": "disc",
-      "platforms": [
-        "crunchyroll",
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-04",
-          "context": "rsten Staffel auf zwei Discs beinhaltet, erscheint voraussichtlich am 4. Dezember […] Der Beitrag Erste »Kaiju No. 8«-Staffel erscheint im"
-        },
-        {
-          "month": "2026-12",
-          "context": "dition auf Blu-ray veröffentlichen wird. Wir fassen zusammen. Release im Dezember 2026 Die Steelbook-Komplettbox, die alle zwölf Episoden de"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
-    },
-    {
       "articleTitle": "Sechs weitere Anime-Neustarts ab sofort auf Crunchyroll verfügbar",
       "articleUrl": "https://www.anime2you.de/news/1059679/crunchyroll-firefly-wedding-und-mehr/",
       "publishedAt": "2026-10-10",
@@ -9746,27 +9652,6 @@
       ],
       "dub": "unklar",
       "alreadyCurated": false
-    },
-    {
-      "articleTitle": "»Fate/stay night: Heaven’s Feel« erscheint als limitierte Blu-ray-Komplettbox",
-      "articleUrl": "https://www.anime2you.de/news/1058465/fate-stay-night-heavens-feel-erscheint-als-komplettbox/",
-      "publishedAt": "2026-10-08",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-18",
-          "context": "box von »Fate/stay night: Heaven’s Feel« erscheint voraussichtlich am 18. Dezember 2026 als Digipak und enthält die drei Filme »presage flow"
-        },
-        {
-          "month": "2026-12",
-          "context": "ttbox veröffentlichen wird. Wir fassen alle Details zusammen. Release im Dezember 2026 Die Komplettbox von »Fate/stay night: Heaven’s Feel«"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
     },
     {
       "articleTitle": "Netflix enthüllt neuen Sneak-Peek-Teaser zu »Cyberpunk: Edgerunners II«",
@@ -10333,27 +10218,6 @@
         }
       ],
       "sammelGelesen": "2026-11-10"
-    },
-    {
-      "articleTitle": "Anime-Drama »A New Dawn« erscheint auf Blu-ray + Design",
-      "articleUrl": "https://www.anime2you.de/news/1056972/a-new-dawn-erscheint-auf-blu-ray/",
-      "publishedAt": "2026-10-03",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-04",
-          "context": ". Release im Dezember 2026 »A New Dawn« kommt nach aktuellem Stand am 4. Dezember 2026 auf Blu-ray in den Handel. Diese enthält […] Der Be"
-        },
-        {
-          "month": "2026-12",
-          "context": "eröffentlichen wird. Ein Produktbild findet ihr weiter unten. Release im Dezember 2026 »A New Dawn« kommt nach aktuellem Stand am 4. Dezembe"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
     },
     {
       "articleTitle": "Start von »The Case Files of Biblia Bookstore« + Teaser",
@@ -11279,28 +11143,6 @@
       "volltextGelesen": "2026-10-11"
     },
     {
-      "articleTitle": "Design der limitierten Blu-ray-Box der zweiten »The 100 Girlfriends«-Staffel",
-      "articleUrl": "https://www.anime2you.de/news/1052803/the-100-girlfriends-staffel-2-blu-ray-design/",
-      "publishedAt": "2026-09-22",
-      "category": "disc",
-      "platforms": [
-        "crunchyroll",
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-04",
-          "context": "026 Das erste Volume der zweiten Staffel erscheint voraussichtlich am 4. Dezember 2026 in einer Limited Edition mit […] Der Beitrag Design"
-        },
-        {
-          "month": "2026-12",
-          "context": "ign des Sammelschubers sowie die enthaltenen Extras enthüllt. Release im Dezember 2026 Das erste Volume der zweiten Staffel erscheint voraus"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
-    },
-    {
       "articleTitle": "Deutscher Synchro-Trailer zu »YAIBA: Samurai Legend«",
       "articleUrl": "https://www.anime2you.de/news/1052908/yaiba-samurai-legend-synchro-trailer/",
       "publishedAt": "2026-09-22",
@@ -11395,27 +11237,6 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Anime-Klassiker »Peter Pan« erscheint als Blu-ray-Komplettbox",
-      "articleUrl": "https://www.anime2you.de/news/1052215/peter-pan-erscheint-als-blu-ray-komplettbox/",
-      "publishedAt": "2026-09-21",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-10",
-          "context": "e Details zusammen. Release im Dezember 2026 »Peter Pan« erscheint am 10. Dezember 2026 in einer Blu-ray-Komplettbox, die alle 41 Episoden m"
-        },
-        {
-          "month": "2026-12",
-          "context": "auf Blu-ray in den Handel. Wir fassen alle Details zusammen. Release im Dezember 2026 »Peter Pan« erscheint am 10. Dezember 2026 in einer B"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
-    },
-    {
       "articleTitle": "Disney+ entfernt weitere Streaming-Funktion in Deutschland",
       "articleUrl": "https://www.anime2you.de/news/1052501/disney-entfernt-airplay-in-deutschland/",
       "publishedAt": "2026-09-21",
@@ -11493,23 +11314,6 @@
         }
       ],
       "sammelGelesen": "2026-11-04"
-    },
-    {
-      "articleTitle": "»Die Königin der 1000 Jahre« erscheint als Blu-ray-Komplettbox",
-      "articleUrl": "https://www.anime2you.de/news/1052189/die-koenigin-der-1000-jahre-blu-ray-komplettbox/",
-      "publishedAt": "2026-09-20",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "month": "2026-12",
-          "context": "lu-ray-Komplettbox veröffentlichen wird. Wir fassen zusammen. Release im Dezember 2026 Die Komplettbox von »Die Königin der 1000 Jahre«, die"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
     },
     {
       "articleTitle": "Crunchyroll kündigt zwei neue Simulcast-Lizenzen an",
@@ -11965,24 +11769,6 @@
       "alreadyCurated": false
     },
     {
-      "articleTitle": "Zweite »Apothecary Diaries«-Staffel erscheint auf DVD und Blu-ray",
-      "articleUrl": "https://www.anime2you.de/news/1044146/apothecary-diaries-staffel-2-disc-release/",
-      "publishedAt": "2026-09-06",
-      "category": "disc",
-      "platforms": [
-        "crunchyroll",
-        "disc"
-      ],
-      "dates": [
-        {
-          "month": "2026-12",
-          "context": "Diaries) auf DVD und Blu-ray in den Handel bringen wird. Disc-Release ab Dezember 2026 Das erste Volume der zweiten Staffel von »Die Tagebüc"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
-    },
-    {
       "articleTitle": "Disney+ nimmt zwei Anime-Neuzugänge ins Programm",
       "articleUrl": "https://www.anime2you.de/news/1047034/disney-plus-classroom-of-the-elite-und-mehr/",
       "publishedAt": "2026-09-06",
@@ -12041,28 +11827,6 @@
       ],
       "dub": "unklar",
       "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Zweite Staffel von »Kaiju No. 8« erscheint auf Blu-ray",
-      "articleUrl": "https://www.anime2you.de/news/1044367/kaiju-no-8-staffel-2-disc-release/",
-      "publishedAt": "2026-09-05",
-      "category": "disc",
-      "platforms": [
-        "crunchyroll",
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-04",
-          "context": "026 Die zweite Staffel von »Kaiju No. 8« erscheint voraussichtlich am 4. Dezember 2026 in einer Komplettbox auf Blu-ray, die alle elf […]"
-        },
-        {
-          "month": "2026-12",
-          "context": "chen wird. Wir fassen nachfolgend alle Details zusammen. Disc-Release im Dezember 2026 Die zweite Staffel von »Kaiju No. 8« erscheint voraus"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
     },
     {
       "articleTitle": "Termin der vierten Blu-ray-Box von »Dragon Ball Z« + Design",
@@ -12374,28 +12138,6 @@
       ]
     },
     {
-      "articleTitle": "»Detektiv Conan« erscheint als 30th Anniversary Edition auf Blu-ray",
-      "articleUrl": "https://www.anime2you.de/news/1044465/detektiv-conan-30th-anniversary-edition/",
-      "publishedAt": "2026-09-01",
-      "category": "disc",
-      "platforms": [
-        "crunchyroll",
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-18",
-          "context": "Dezember 2026 Die erste »Detektiv Conan«-Box kommt voraussichtlich am 18. Dezember 2026 in einer »30th Anniversary Edition« erneut auf DVD u"
-        },
-        {
-          "month": "2026-12",
-          "context": "niversary Edition« veröffentlichen wird. Wir fassen zusammen. Release im Dezember 2026 Die erste »Detektiv Conan«-Box kommt voraussichtlich"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
-    },
-    {
       "articleTitle": "Fantasy-Donghua »Lord of Mysteries« erscheint auf Blu-ray",
       "articleUrl": "https://www.anime2you.de/news/1044052/lord-of-mysteries-erscheint-auf-blu-ray/",
       "publishedAt": "2026-09-01",
@@ -12636,24 +12378,6 @@
       ],
       "dub": "unklar",
       "alreadyCurated": false
-    },
-    {
-      "articleTitle": "Blu-ray-Releasetermin der zweiten Staffel von »The 100 Girlfriends«",
-      "articleUrl": "https://www.anime2you.de/news/1044426/the-100-girlfriends-staffel-2-blu-ray-release/",
-      "publishedAt": "2026-08-29",
-      "category": "disc",
-      "platforms": [
-        "crunchyroll",
-        "disc"
-      ],
-      "dates": [
-        {
-          "month": "2026-12",
-          "context": "« auf Blu-ray veröffentlichen wird. Wir fassen zusammen. Disc-Release ab Dezember 2026 Das erste Volume der zweiten »The 100 Girlfriends«-St"
-        }
-      ],
-      "dub": "ja",
-      "alreadyCurated": true
     },
     {
       "articleTitle": "»Detektei Layton« erscheint als Blu-ray-Komplettbox + Design",
@@ -13015,28 +12739,6 @@
         }
       ],
       "discGelesen": "2026-10-28"
-    },
-    {
-      "articleTitle": "»Afro Samurai« erscheint im limitierten Steelbook auf Blu-ray",
-      "articleUrl": "https://www.anime2you.de/news/1044479/afro-samurai-steelbook-blu-ray-edition/",
-      "publishedAt": "2026-08-29",
-      "category": "disc",
-      "platforms": [
-        "crunchyroll",
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-18",
-          "context": "Dezember 2026 Die Steelbook-Komplettbox erscheint voraussichtlich am 18. Dezember 2026 als Blu-ray und beinhaltet sowohl die fünfteilige Se"
-        },
-        {
-          "month": "2026-12",
-          "context": "dition auf Blu-ray veröffentlichen wird. Wir fassen zusammen. Release im Dezember 2026 Die Steelbook-Komplettbox erscheint voraussichtlich a"
-        }
-      ],
-      "dub": "unklar",
-      "alreadyCurated": true
     },
     {
       "articleTitle": "Termin der Fantasy-Serie »Dreamland« auf ADN und Crunchyroll + Trailer",

@@ -812,18 +812,19 @@
   ],
   "please-put-them-on-takamine-vol1": [
     {
+      "url": "https://www.anisearch.de/article/191369,bitte-zieh-dich-an-takamine-vol-1-3-limited-edition-blu-ray-sammelschuber",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-01",
+      "sagt": "2027-02-05",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-20",
       "sagt": "2027-01-15",
-      "stand": "aktuell"
-    },
-    {
-      "url": "https://www.anisearch.de/article/191369,bitte-zieh-dich-an-takamine-vol-1-3-limited-edition-blu-ray-sammelschuber",
-      "name": "anisearch.de",
-      "gesehenAm": "2026-12-06",
-      "sagt": "2027-01-15",
-      "stand": "vermutlich-ueberholt"
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -831,7 +832,7 @@
       "gesehenAm": "2026-11-07",
       "sagt": "2026-12-18",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
@@ -839,7 +840,7 @@
       "gesehenAm": "2026-10-03",
       "sagt": "2026-11-20",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
@@ -847,7 +848,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-10-02",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1033082/disc-neuheiten-august-2026/",
@@ -855,7 +856,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-09-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     },
     {
       "url": "https://www.anime2you.de/news/1035909/24-blu-ray-termine-verschoben/",
@@ -863,7 +864,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-09-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-01-15"
+      "grund": "Termin laut aniSearch: 2027-02-05"
     }
   ],
   "demon-slayer-s1-steelbook": [
@@ -6452,7 +6453,7 @@
       "url": "https://www.anime2you.de/news/1044479/afro-samurai-steelbook-blu-ray-edition/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "sagt": "2026-12-18",
+      "sagt": "2027-03-05",
       "stand": "ueberholt",
       "grund": "Termin verschoben auf: 2027-05-07"
     },

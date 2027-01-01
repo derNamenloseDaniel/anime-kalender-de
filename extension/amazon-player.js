@@ -10,6 +10,11 @@
    * dem ein eingeblendeter Kasten wirklich stört.
    */
   function imPlayer() {
+    /*
+      Im Prüffenster des Durchgangs schaut niemand zu. Ein Vorschauvideo versteckte dort den Melde-Knopf, der Durchgang fand
+      „kein Knopf“ und meldete nichts (Das Dschungelbuch, 30.12.2026).
+    */
+    if (window !== window.top && window.name === 'ak-durchgang') return false
     /* Dasselbe Element wie `querySelector('a, b')`, einzeln gefragt: die Liste kostete je Takt 0,8 ms, einzeln 0,1 ms (26.000 Elemente, 26.12.2026). */
     const ersterTreffer = (a, b) => {
       const x = document.querySelector(a)

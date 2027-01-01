@@ -371,13 +371,13 @@
   /**
    * **Zwei Zeilen, eine Folge.** Amazon führt manche Staffel in zwei Ausgaben auf einer Seite, eine mit deutschem
    * und eine mit fremdem Ton (My Little Pony: 52 Zeilen für 26 Folgen, 01.01.2027). Erkennbar an gleicher Nummer und
-   * fast gleichem Erscheinungstag („Is This a Zombie?": ein bis zwei Tage Abstand). Zählt eine Staffel dagegen neu
+   * fast gleichem Erscheinungstag („Is This a Zombie?": zwölf Paare, einmal ein Tag, elfmal zwei; mehr ist nicht belegt). Zählt eine Staffel dagegen neu
    * (Haikyu!!, zwei Teile je ab 1), liegen die Tage weit auseinander: Das bleibt eine Nummernkollision.
    */
   function istZweiteAusgabe(alt, neu) {
     if (!alt?.kennung || !neu?.kennung || alt.kennung === neu.kennung || alt.nummer !== neu.nummer) return false
     const [a, b] = [tagZahl(alt.erschienen), tagZahl(neu.erschienen)]
-    return a !== null && b !== null && Math.abs(a - b) <= 3
+    return a !== null && b !== null && Math.abs(a - b) <= 2
   }
 
   /** Von zwei Ausgaben gilt die abrufbare, unter abrufbaren die deutsche. */
@@ -458,8 +458,8 @@
         funde,
         /* Die Rohliste: jede Folge, die Amazon führt (`funde` kennt nur die mit eindeutiger Nummer). */
         rohFolgen: [...z.rohAlle.values()],
-        /* Amazons Zahl zählt jede Ausgabe mit; die zweite ist keine weitere Folge. */
-        gesamt: z.gesamt ? Math.max(folgen.length, z.gesamt - z.zweitAusgaben.size) : (z.gesamt ?? (funde.length || null)),
+        /* Amazons Zahl zählt jede Ausgabe mit; die zweite ist keine weitere Folge. Ohne zweite Ausgabe bleibt Amazons Zahl, wie sie ist. */
+        gesamt: z.gesamt && z.zweitAusgaben.size ? Math.max(folgen.length, z.gesamt - z.zweitAusgaben.size) : (z.gesamt ?? (funde.length || null)),
         ...(seite ? { seite } : {}),
         startAdresse,
         fuerAdresse: abrufAdresse,

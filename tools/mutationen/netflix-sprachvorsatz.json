@@ -1,0 +1,7 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-adresse-kern.ts"]},
+  {"name":"adressKern lässt den Netflix-Vorsatz stehen","tests":["npx tsx pipeline/check-adresse-kern.ts"],"aenderungen":[{"datei":"shared/adresse-kern.ts","suche":"awin[1]}` : ohneNetflixSprache(ohne)","ersetze":"awin[1]}` : ohne"}]},
+  {"name":"schluesselAdresse lässt den Netflix-Vorsatz stehen","tests":["npx tsx pipeline/check-adresse-kern.ts"],"aenderungen":[{"datei":"pipeline/lib/zuordnung.ts","suche":".toLowerCase()}` : ohneNetflixSprache(ohne)","ersetze":".toLowerCase()}` : ohne"}]},
+  {"name":"nur Vorsätze mit Region fallen weg","tests":["npx tsx pipeline/check-adresse-kern.ts"],"aenderungen":[{"datei":"shared/adresse-kern.ts","suche":"(?:-[a-z]{2})?\\/title\\/","ersetze":"(?:-[a-z]{2})\\/title\\/"}]},
+  {"name":"der Vorsatz fällt auch vor anderen Pfaden weg","tests":["npx tsx pipeline/check-adresse-kern.ts"],"aenderungen":[{"datei":"shared/adresse-kern.ts","suche":"(?:-[a-z]{2})?\\/title\\//, 'netflix.com/title/'","ersetze":"(?:-[a-z]{2})?\\//, 'netflix.com/'"}]}
+]

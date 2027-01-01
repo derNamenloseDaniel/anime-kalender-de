@@ -30,7 +30,7 @@ export function adressKern(u: string | undefined): string {
     Parameter teilten sich acht Titel einen Kern (gemessen am 22.09.2026).
   */
   const awin = /(?:^|\.)awin1\.com\/pclick\.php$/.test(ohne) ? /[?&]p=(\d+)/.exec(u) : null
-  return awin ? `${ohne}?p=${awin[1]}` : ohne
+  return awin ? `${ohne}?p=${awin[1]}` : ohneNetflixSprache(ohne)
 }
 
 /** Crunchyroll führt dieselbe Seite mit und ohne `/de/` im Pfad (15 Film-Wege im Bau-Vergleich vom 22.12.2026 verloren daran ihren Beleg). */
@@ -66,4 +66,9 @@ export function ohneStaffelMarke(u: string): string {
  */
 export function seitenKern(url: string): string {
   return adressKern(url).replace(/^([^/]+)\/(?:de|en|fr|es|it|pt|ru|ar|pl|tr|ja|ko|hi|nl)(?:-[a-z0-9]{2,3})?(?=\/(?:series|watch|browse|title|video|movies?)\/)/, '$1')
+}
+
+/** Netflix führt `/title/<Nr>` auch unter `/de-en/title/<Nr>` (so nennt es JustWatch): dieselbe Seite. PAW Patrol fand deshalb 78 Meldungen nicht (01.01.2027). Erwartet den Kern ohne Protokoll und `www.`. */
+export function ohneNetflixSprache(kern: string): string {
+  return kern.replace(/^netflix\.com\/[a-z]{2}(?:-[a-z]{2})?\/title\//, 'netflix.com/title/')
 }

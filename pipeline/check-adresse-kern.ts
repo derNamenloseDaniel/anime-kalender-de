@@ -2,7 +2,8 @@
  * Direkte Zusicherungen zu `shared/adresse-kern.ts`: Kern ohne Protokoll, Parameter und Schrägstrich; Amazon über die Kennung,
  * YouTube und Awin über ihren Parameter; Sammelseiten; Staffelmarke nur bei Netflix. Läuft in `check:logic`.
  */
-import { adressGleich, adressKern, crunchyrollKern, istSammelKern, ohneStaffelMarke } from '../shared/adresse-kern.ts'
+import { adressGleich, adressKern, crunchyrollKern, istSammelKern, ohneNetflixSprache, ohneStaffelMarke } from '../shared/adresse-kern.ts'
+import { schluesselAdresse } from './lib/zuordnung.ts'
 
 let fehler = 0
 function pruefe(text: string, ist: unknown, soll: unknown) {
@@ -28,6 +29,17 @@ pruefe('YouTube behält v, Schreibung zählt', adressKern('https://www.youtube.c
 pruefe('YouTube Playlist', adressKern('https://youtube.com/playlist?list=PLx1'), 'youtube.com/playlist?list=PLx1')
 pruefe('YouTube ohne Kennung bleibt Pfad', adressKern('https://www.youtube.com/watch'), 'youtube.com/watch')
 pruefe('Awin behält Produkt', adressKern('https://www.awin1.com/pclick.php?p=123&a=9'), 'awin1.com/pclick.php?p=123')
+
+// Netflix mit Sprachvorsatz: dieselbe Seite, im Kern und im Schlüssel des Zuordners
+for (const [name, kern] of [['adressKern', adressKern], ['schluesselAdresse', schluesselAdresse]] as const) {
+  pruefe(`${name}: /de-en/title/`, kern('https://www.netflix.com/de-en/title/80026226'), 'netflix.com/title/80026226')
+  pruefe(`${name}: /at/title/`, kern('https://www.netflix.com/at/title/80186926'), 'netflix.com/title/80186926')
+  pruefe(`${name}: ohne Vorsatz unverändert`, kern('https://www.netflix.com/title/1'), 'netflix.com/title/1')
+  pruefe(`${name}: nur vor /title/`, kern('https://www.netflix.com/de/browse'), 'netflix.com/de/browse')
+  pruefe(`${name}: nur Netflix`, kern('https://www.example.com/de/title/1'), 'example.com/de/title/1')
+}
+
+pruefe('ohneNetflixSprache lässt einen fremden Pfad stehen', ohneNetflixSprache('netflix.com/de-en/watch/1'), 'netflix.com/de-en/watch/1')
 
 // adressGleich
 pruefe('Amazon gleich trotz Pfadform', adressGleich('https://amazon.de/dp/B0ABCDEFGH', 'https://www.amazon.de/gp/video/detail/B0ABCDEFGH'), true)

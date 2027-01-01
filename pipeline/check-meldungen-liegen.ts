@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { gruendeJeMeldung, schreibeLiegen, wegNirgends } from './lib/meldungen-liegen.ts'
+import { GRUND_OHNE_DEUTSCH, GRUND_WEG, grundNirgends, gruendeJeMeldung, schreibeLiegen } from './lib/meldungen-liegen.ts'
 // @ts-expect-error Werkzeug ohne Typen
 import { ohneGrund } from '../tools/briefkasten-wache-logik.mjs'
 
@@ -20,7 +20,8 @@ const fehler: string[] = []
 const pruefe = (ok: boolean, text: string) => void (ok || fehler.push(text))
 
 const seite = (kennung: string) => `https://www.amazon.de/dp/${kennung}`
-const titel = [{ id: 900011, titleDe: 'Liegeprobe Alpha', format: 'TV', episodes: 12, streams: [{ platform: 'primevideo', url: seite('B0LIEGE001') }, { platform: 'primevideo', url: seite('B0LIEGE002') }] }]
+const beta = { id: 900012, titleDe: 'Staffelprobe', format: 'TV', episodes: 200, streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/81000002' }] }
+const titel = [beta, { id: 900011, titleDe: 'Liegeprobe Alpha', format: 'TV', episodes: 12, streams: [{ platform: 'primevideo', url: seite('B0LIEGE001') }, { platform: 'primevideo', url: seite('B0LIEGE002') }] }]
 
 function zeile(id: number, url: string, befund: string, dazu: object = {}) {
   const weg = befund === 'weg'
@@ -91,6 +92,14 @@ const zeilen = [
   /* „weg“, der Name ähnelt einem Titel (Präfix): ein Vorschlag, also unsicher — bleibt liegen. */
   zeile(9, seite('B0VORSCHL9'), 'weg', { titel: 'Liegeprobe' }),
   zeile(10, seite('B0LIEGE002'), 'weg', { titel: 'Liegeprobe Alpha', sprachen: '["Deutsch"]' }),
+  /* ADN führt die Serie nur mit Untertiteln, wir kennen weder Titel noch Adresse (B King, 01.01.2027). */
+  zeile(11, 'https://animationdigitalnetwork.com/de/video/9999-zzz', 'kein_dub', { plattform: 'adn', sprachen: '["Japanisch"]' }),
+  /* Dieselbe Aussage bei Amazon: Dort verfehlt der Namensvergleich eigene Titel, sie bleibt liegen. */
+  zeile(13, seite('B0OHNEDE13'), 'kein_dub', { sprachen: '["日本語"]' }),
+  /* Netflix beginnt erst bei Staffel 8: Die Aufteilung geht nicht auf, der Grund nennt das. */
+  ...[1, 2].map((n) => zeile(13 + n, 'https://www.netflix.com/title/81000002', 'dub', { plattform: 'netflix', titel: 'Staffelprobe', staffel: 8, folge_nr: n, folge: `Folge ${n}`, staffeln: '[{"seq":8,"folgen":10,"erste":1},{"seq":9,"folgen":10,"erste":1}]' })),
+  /* Dieselbe Aussage, aber der Name ähnelt einem Titel von uns: bleibt liegen. */
+  zeile(12, 'https://animationdigitalnetwork.com/de/video/9998-liegeprobe', 'kein_dub', { plattform: 'adn', titel: 'Liegeprobe', sprachen: '["Japanisch"]' }),
 ]
 const erg = lauf(zeilen, { liegt: {}, verworfen: [{ id: 999, grund: 'früher' }] })
 const liegt = Object.entries(erg.liegen?.liegt ?? {})
@@ -100,13 +109,18 @@ pruefe(erg.abhaken.includes(1), 'weg zu unbekannter Adresse wird abgehakt')
 pruefe(erg.liegen?.verworfen.some((v) => v.id === 1 && v.grund.includes('nirgends')) === true, 'mit Grund vermerkt')
 pruefe(erg.liegen?.verworfen.some((v) => v.id === 999) === true, 'frühere Vermerke bleiben')
 pruefe(!erg.liste.includes(seite('B0WEGWEG01')), 'verworfen steht nicht in der Arbeitsliste')
-for (const id of [2, 3, 4, 5, 6, 9, 10]) {
+pruefe(erg.abhaken.includes(11) && erg.liegen?.verworfen.some((v) => v.id === 11 && v.grund === GRUND_OHNE_DEUTSCH) === true, 'kein Deutsch zu unbekannter Seite: mit Grund abgehakt')
+pruefe(!erg.liste.includes('9999-zzz'), 'steht nicht in der Arbeitsliste')
+pruefe(grundVon(4) === 'Kein Titel passt zu „Zzz Unbekannt“: Titel suchen, sonst anlegen', `Grund ohne Treffer: ${grundVon(4)}`)
+pruefe(grundVon(12) === 'Nur ein ähnlicher Name zu „Liegeprobe“: Folgen vergleichen', `Grund bei ähnlichem Namen: ${grundVon(12)}`)
+pruefe(grundVon(14) === 'Staffelaufteilung des Anbieters klären' && grundVon(15) === grundVon(14), `Grund bei nicht aufgehenden Staffeln: ${grundVon(14)}`)
+for (const id of [2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15]) {
   pruefe(!erg.abhaken.includes(id), `Meldung ${id} bleibt offen`)
   pruefe(Boolean(grundVon(id)), `Meldung ${id} hat einen Grund`)
 }
 pruefe(erg.abhaken.includes(7) && !grundVon(7), 'zugeordnete Meldung wird abgehakt und hat keinen Grund')
 pruefe(!erg.abhaken.includes(8) && grundVon(8)?.includes('Fehltakt') === true, `Fehltakt-Meldung bleibt liegen, mit Grund: ${grundVon(8)}`)
-pruefe(erg.liegen?.verworfen.length === 2, `nur Meldung 1 kommt neu dazu: ${erg.liegen?.verworfen.length}`)
+pruefe(erg.liegen?.verworfen.length === 3, `nur Meldung 1 und 11 kommen neu dazu: ${erg.liegen?.verworfen.length}`)
 pruefe(grundVon(4) !== grundVon(8), 'je Gruppe der eigene Grund')
 /* Tag 2 der Wache: nichts, was dieser Lauf offen ließ, ist ohne Grund. */
 const offen = (zeilen as { id: number; url: string; gemeldet_am: string }[]).filter((z) => !erg.abhaken.includes(z.id))
@@ -118,10 +132,25 @@ const eintrag = (zuTun: string) => ({ url: 'u', name: 'n', plattform: 'primevide
 const nur = gruendeJeMeldung([{ gruppe: [m(1)], ab: 0 }, { gruppe: [m(2), m(3)], ab: 0 }, { gruppe: [m(4)], ab: 1 }], [eintrag('zwei'), eintrag('vier')], new Set([3]))
 pruefe(JSON.stringify([...nur]) === JSON.stringify([[2, 'zwei'], [4, 'vier']]), `Gründe je Gruppe: ${JSON.stringify([...nur])}`)
 
-const weg = (url: string, befund = 'weg') => ({ ...m(1), url, befund })
-pruefe(wegNirgends([weg('https://x/dp/1')], false, []) && !wegNirgends([weg('https://x/dp/1')], true, []), 'weg: unbekannt=1 bleibt')
-pruefe(!wegNirgends([weg('https://x/s?k=1')], false, []) && !wegNirgends([weg('https://x/dp/1'), weg('https://x/dp/1', 'dub')], false, []), 'weg: Suche und gemischte Gruppe bleiben')
-pruefe(!wegNirgends([weg('https://x/dp/1')], false, [7]), 'weg: mit Namensvorschlag bleibt liegen')
+/* Der Grund nennt, was der Namensvergleich ergab: mehrere Treffer, und ohne Namen die Adresse. */
+const ohneHandlung = gruendeJeMeldung([{ gruppe: [m(1)], ab: 0 }, { gruppe: [m(2)], ab: 1 }], [
+  { url: 'u1', name: 'n', plattform: 'adn', befund: 'dub', vorschlag: [1, 2] },
+  { url: 'u2', name: '', plattform: 'adn', befund: 'dub', vorschlag: [] },
+], new Set())
+pruefe(ohneHandlung.get(1) === 'Mehrere Titel passen zu „n“: Folgen vergleichen', `mehrere Treffer: ${ohneHandlung.get(1)}`)
+pruefe(ohneHandlung.get(2) === 'Kein Titel passt zu der Seite u2: Titel suchen, sonst anlegen', `ohne Namen: ${ohneHandlung.get(2)}`)
+
+const weg = (url: string, befund = 'weg') => ({ ...m(1), url, befund, plattform: 'adn' })
+const seiteX = 'https://x/dp/1'
+for (const [befund, grund] of [['weg', GRUND_WEG], ['kein_dub', GRUND_OHNE_DEUTSCH]] as const) {
+  pruefe(grundNirgends([weg(seiteX, befund)], false, []) === grund, `${befund}: verworfen mit eigenem Grund`)
+  pruefe(grundNirgends([weg(seiteX, befund)], true, []) === null, `${befund}: unbekannt=1 bleibt`)
+  pruefe(grundNirgends([weg('https://x/s?k=1', befund)], false, []) === null, `${befund}: Suche bleibt`)
+  pruefe(grundNirgends([weg(seiteX, befund), weg(seiteX, 'dub')], false, []) === null, `${befund}: gemischte Gruppe bleibt`)
+  pruefe(grundNirgends([weg(seiteX, befund)], false, [7]) === null, `${befund}: mit Namensvorschlag bleibt liegen`)
+}
+pruefe(grundNirgends([weg(seiteX), weg(seiteX, 'kein_dub')], false, []) === GRUND_OHNE_DEUTSCH, 'weg und kein Deutsch zusammen: verworfen')
+pruefe(grundNirgends([{ ...weg(seiteX, 'kein_dub'), plattform: 'primevideo' }], false, []) === null, 'kein Deutsch bei Amazon: bleibt liegen')
 
 /* Zweimal geschrieben: derselbe Vermerk steht einmal, der Grund gebündelt und nach Nummer sortiert. */
 const ordner = mkdtempSync(join(tmpdir(), 'liegen-datei-'))

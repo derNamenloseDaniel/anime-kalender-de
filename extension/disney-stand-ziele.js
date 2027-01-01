@@ -34,4 +34,6 @@ globalThis.akDisneyStandEinarbeiten = async (liste, kennungVon) => {
     if (z.seit) eintrag.seit = z.seit
     liste[kennungVon(z.url) ?? z.url] = eintrag
   }
+  /* Erst jetzt lässt sich eine fehlende Seite „unbekannt“ nennen. */
+  globalThis.AK_DISNEY_FREMD?.standIstDa()
 }

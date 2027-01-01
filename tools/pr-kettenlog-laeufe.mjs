@@ -85,7 +85,7 @@ export function leseLaeufe(adressen, zugriff, ketteId) {
     try {
       return leseLauf(l, zugriff)
     } catch (e) {
-      return { id: l.id, kopf: null, jobs: [], luecken: [`nicht lesbar: ${kurz(e?.message ?? e)}`] }
+      return { id: l.id, jobs: [], luecken: [`nicht lesbar: ${kurz(e?.message ?? e)}`] }
     }
   })
   return { gelesen, ueberGrenze: gewollt.slice(LAEUFE_MAX).map((l) => l.id), abgelehnt: adressen.abgelehnt }

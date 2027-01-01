@@ -295,6 +295,12 @@ pruefe('nicht abrufbares Log: genau LOG_VERSUCHE Versuche mit Pause dazwischen',
   pruefe('Treffer im laufenden Job zählen nicht, Hinweis auf offenen Job', !z1.includes('nie lesen') && z1.includes('1 Job(s) liefen beim Abruf noch'))
   pruefe('Zitat ohne Treffer: "kein Treffer"', datei(['diese Zeile gibt es im Log nirgends']).includes('  kein Treffer'))
   pruefe('Zitat nur im laufenden Job: kein Treffer', datei([`nie lesen ${ZEILE}`]).includes('  kein Treffer'))
+  {
+    let n = 0
+    const zaehlend = (log) => { n++; return bereinige(log) }
+    baueZitateDatei({ kopf: SHA, zitate: [ZEILE, KAPPUNG, 'gibt es nicht im Log'], jobs, hinweis: HINWEIS, bereinigt: zaehlend, fehlMarke: 'x' })
+    gleich('jedes fertige Log wird für alle Zitate nur einmal bereinigt', n, 2)
+  }
   pruefe('Treffer je Zitat begrenzt', (datei(['waechter']).match(/Treffer in/g) ?? []).length === 3)
   pruefe('keine Zitate: sagt es ausdrücklich', datei([]).includes('Keine Zitate in den Nachträgen gefunden.'))
   pruefe('Zitate-Datei beginnt mit dem Hinweis auf unvertrauenswürdige Daten', z1.startsWith(HINWEIS))

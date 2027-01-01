@@ -93,7 +93,7 @@ async function fahre({ laeufe, text, kette = kettenLauf(), zip = true }) {
   return aus
 }
 const nachtrag = (...zeilen) => `Beschreibung mit ${adresse(900999)}\n\n## Nachträge (gelten als Teil der Beschreibung)\n\n## Nachtrag\n${zeilen.join('\n')}\n`
-const zeileZu = (text, zitat) => text.split(`Zitat: ${zitat}\n`)[1]?.split('\n\n')[0]
+const zeileZu = (text, zitat) => text.split(`Zitat: ${zitat}\n`)[1]?.split('\n\n')[0].trimEnd()
 const MARKE = 'Treffer NICHT aus der Kette des Kopfs'
 
 {
@@ -160,16 +160,29 @@ for (const [name, l, grund, rest = ''] of [
 {
   const r = await fahre({ laeufe: {}, text: nachtrag(`https://github.com/fremd/repo/actions/runs/900201 \`${ZITAT}\``) })
   pruefe('fremdes Repo: abgelehnt und genannt, kein Abruf, „kein Treffer“ bleibt', r.zitate.includes('- Abgelehnt (anderes Repo), nicht gelesen: https://github.com/fremd/repo/actions/runs/900201') && !r.abrufe.some((a) => a.includes('900201')) && zeileZu(r.zitate, ZITAT).trim() === 'kein Treffer' && r.zitate.includes('\nLogs vollständig: ja\n'), r)
-  const flut = await fahre({ laeufe: {}, text: nachtrag(`${Array.from({ length: 9 }, (_, i) => `https://github.com/fremd/repo/actions/runs/90020${i}`).join(' ')} \`${ZITAT}\``) })
-  pruefe('viele fremde Adressen: fünf genannt, Rest gezählt', flut.zitate.split('- Abgelehnt').length === 6 && flut.zitate.includes('- 4 weitere Adressen abgelehnt'), flut.zitate)
-  const vieleLaeufe = await fahre({ laeufe: {}, text: nachtrag(`${Array.from({ length: LAEUFE_MAX + 7 }, (_, i) => adresse(900201 + i)).join(' ')} \`${ZITAT}\``) })
-  pruefe('viele Läufe über der Grenze: fünf genannt, Rest gezählt', vieleLaeufe.zitate.split(': NICHT GELESEN').length === 6 && vieleLaeufe.zitate.includes('- 2 weitere Läufe NICHT GELESEN'), vieleLaeufe.zitate)
+  const reihe = (n, adr) => fahre({ laeufe: {}, text: nachtrag(`${Array.from({ length: n }, (_, i) => adr(900201 + i)).join(' ')} \`${ZITAT}\``) }).then((x) => x.zitate)
+  const fremd = (i) => `https://github.com/fremd/repo/actions/runs/${i}`
+  for (const [n, rest] of [[5, ''], [6, '- 1 weitere Adressen abgelehnt'], [9, '- 4 weitere Adressen abgelehnt']]) {
+    const z = await reihe(n, fremd)
+    gleich(`${n} fremde Adressen: fünf genannt, Rest gezählt`, [z.split('- Abgelehnt').length - 1, /^- .*weitere Adressen.*$/m.exec(z)?.[0] ?? ''], [5, rest])
+  }
+  for (const [n, rest] of [[5, ''], [6, '- 1 weitere Läufe NICHT GELESEN']]) {
+    const z = await reihe(LAEUFE_MAX + n, adresse)
+    gleich(`${n} Läufe über der Grenze: fünf genannt, Rest gezählt`, [z.split(': NICHT GELESEN').length - 1, /^- .*weitere Läufe.*$/m.exec(z)?.[0] ?? ''], [5, rest])
+  }
   const lang = await fahre({ laeufe: {}, text: nachtrag(`https://github.com/fremd/repo/actions/runs/1?${'x'.repeat(500)} \`${ZITAT}\``) })
   gleich('genannte Adresse höchstens 120 Zeichen', /nicht gelesen: (.*)$/m.exec(lang.zitate)[1].length, 120)
   const ohneZitat = await fahre({ laeufe: { 900202: lauf(zweiJobs(900202, 'x')) }, text: nachtrag(adresse(900202)) })
   pruefe('kein Zitat: kein Abruf der verlinkten Läufe', !ohneZitat.abrufe.some((a) => a.includes('900202')), ohneZitat.abrufe)
   const ohneLink = await fahre({ laeufe: {}, text: nachtrag(`\`${ZITAT}\``) })
   pruefe('keine Lauf-Adresse: Datei ohne Abschnitt', !ohneLink.zitate.includes('Verlinkte Läufe') && zeileZu(ohneLink.zitate, ZITAT).trim() === 'kein Treffer', ohneLink.zitate)
+}
+{
+  const lang = `${ZITAT} ${'y'.repeat(200)}`
+  const r = await fahre({ laeufe: { 900202: lauf([{ id: 1, name: 'N'.repeat(200), log: lang }, { id: 2, name: 'K', status: 'queued', conclusion: '' }], { conclusion: 'cancelled' }) }, text: nachtrag(`${adresse(900202)} \`${ZITAT}\``) })
+  gleich('Jobname auf 80 Zeichen gekürzt, Trefferzeile ganz', zeileZu(r.zitate, ZITAT).split('Job ')[1], `"${'N'.repeat(80)}" (success): ${lang}`)
+  pruefe('mehrere Lücken stehen lesbar nebeneinander', r.zitate.includes('UNVOLLSTÄNDIG: Lauf abgebrochen (cancelled); 1 Job(s) noch nicht fertig\n'), r.zitate)
+  pruefe('Kopf der Datei erklärt „unvollständig“', r.zitate.includes('\nVerlinkte Läufe nicht vollständig gelesen (Gründe unten): "nicht beurteilt" ist richtig, wo "unvollständig" steht.\n'), r.zitate)
 }
 {
   // Fälschung: Log, Jobname und Zweig versuchen, eine eigene Zeile (Treffer der Kette) in die Datei zu setzen.

@@ -5,9 +5,9 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2027-01-01T14:02:24.021Z",
-    "lastRun": "2027-01-01T14:02:24.021Z",
-    "lastCount": 44
+    "lastOk": "2027-01-01T15:02:40.551Z",
+    "lastRun": "2027-01-01T15:02:40.551Z",
+    "lastCount": 43
   },
   "anisearch": {
     "lastOk": "2027-01-01T06:11:54.029Z",
@@ -20,8 +20,8 @@
     "lastCount": 125
   },
   "crunchyroll-dub": {
-    "lastOk": "2026-12-31T17:01:52.555Z",
-    "lastRun": "2026-12-31T17:01:52.555Z",
+    "lastOk": "2027-01-01T15:02:16.494Z",
+    "lastRun": "2027-01-01T15:02:16.494Z",
     "lastCount": 1173
   },
   "anime-offline-database": {
@@ -83,7 +83,7 @@
   },
   "rohfolgen": {
     "lastOk": "2026-12-30T15:04:02.003Z",
-    "lastRun": "2027-01-01T14:12:48.165Z",
+    "lastRun": "2027-01-01T14:56:30.456Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -112,14 +112,15 @@
     "lastCount": 11
   },
   "vorfaelle": {
-    "lastOk": "2027-01-01T14:12:42.309Z",
-    "lastRun": "2027-01-01T14:12:42.309Z",
-    "lastCount": 1
+    "lastOk": "2027-01-01T14:56:25.282Z",
+    "lastRun": "2027-01-01T14:56:25.282Z",
+    "lastCount": 0,
+    "leerSeit": "2027-01-01T14:56:25.282Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2027-01-01T14:01:56.471Z",
-    "lastRun": "2027-01-01T14:01:56.471Z",
-    "lastCount": 272
+    "lastOk": "2027-01-01T15:01:39.312Z",
+    "lastRun": "2027-01-01T15:01:39.312Z",
+    "lastCount": 273
   },
   "cartoons": {
     "lastOk": "2027-01-01T04:19:03.472Z",
@@ -137,8 +138,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2027-01-01T14:02:28.821Z",
-    "lastRun": "2027-01-01T14:02:28.821Z",
+    "lastOk": "2027-01-01T15:02:46.941Z",
+    "lastRun": "2027-01-01T15:02:46.941Z",
     "lastCount": 283
   },
   "tv-de": {
@@ -174,7 +175,7 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2027-01-01T14:01:52.854Z",
+    "lastRun": "2027-01-01T15:01:32.422Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
@@ -184,8 +185,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2027-01-01T14:02:26.940Z",
-    "lastRun": "2027-01-01T14:02:26.940Z",
+    "lastOk": "2027-01-01T15:02:44.178Z",
+    "lastRun": "2027-01-01T15:02:44.178Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -255,8 +256,8 @@
     "lastCount": 15
   },
   "tv-guide": {
-    "lastOk": "2027-01-01T14:02:28.808Z",
-    "lastRun": "2027-01-01T14:02:28.808Z",
+    "lastOk": "2027-01-01T15:02:46.927Z",
+    "lastRun": "2027-01-01T15:02:46.927Z",
     "lastCount": 488
   }
 }

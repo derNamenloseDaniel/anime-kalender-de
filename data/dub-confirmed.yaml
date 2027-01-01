@@ -54595,3 +54595,471 @@
   nurArtikel: true
   checkedAt: '2027-01-01'
   note: "Anime2You-Automatik: Artikel https://www.anime2you.de/news/1088700/13-anime-filme-auf-joyn/ (2026-12-25): „»Digimon Adventure tri. Chapter 3 – Confession« Laufzeit: 106 Minuten Sprache: Deutsch Stream: Joyn“ Aussage des Artikels; Seite des Anbieters nicht geprüft."
+# --- Aus dem Browser gemeldet, abgeholt am 2027-01-01 ---
+
+- anilistId: -18123
+  title: "Mission Scooby-Doo"
+  platform: netflix
+  url: https://www.netflix.com/title/70171947
+  dub: true
+  dubRanges:
+    - from: 40
+      to: 52
+      dub: true
+      checked: [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]
+  checkedAt: '2026-10-11'
+  note: "Folgen 40–52 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 26, dazwischen nicht geprüft — Folge 26: Der Untergang der Welt"
+- anilistId: -38693
+  title: "LEGO Ninjago: Meister des Spinjitzu"
+  platform: netflix
+  url: https://www.netflix.com/title/70252973
+  dub: true
+  dubRanges:
+    - from: 45
+      to: 54
+      dub: true
+      checked: [45, 46, 47, 48, 49, 50, 51, 52, 53, 54]
+  checkedAt: '2026-10-11'
+  note: "Folgen 45–54 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], ru|Russisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, bg|Bulgarisch, ja|Japanisch, ko|Koreanisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), cs|Tschechisch, hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Die verfluchte Welt"
+- anilistId: -38693
+  title: "LEGO Ninjago: Meister des Spinjitzu"
+  platform: netflix
+  url: https://www.netflix.com/title/70252973
+  dub: true
+  dubRanges:
+    - from: 27
+      to: 34
+      dub: true
+      checked: [27, 28, 29, 30, 31, 32, 33, 34]
+  checkedAt: '2026-10-11'
+  note: "Folgen 27–34 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], ru|Russisch, nl|Niederländisch, it|Italienisch, fr|Französisch, el|Griechisch, ko|Koreanisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), cs|Tschechisch, hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 8: Der Goldene Meister — Netflix: Ein Neustart"
+- anilistId: -38693
+  title: "LEGO Ninjago: Meister des Spinjitzu"
+  platform: netflix
+  url: https://www.netflix.com/title/70252973
+  dub: true
+  dubRanges:
+    - from: 35
+      to: 44
+      dub: true
+      checked: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+  checkedAt: '2026-10-11'
+  note: "Folgen 35–44 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], ru|Russisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, bg|Bulgarisch, ja|Japanisch, ko|Koreanisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), cs|Tschechisch, hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Der Pfad der Ältesten"
+- anilistId: -38693
+  title: "LEGO Ninjago: Meister des Spinjitzu"
+  platform: netflix
+  url: https://www.netflix.com/title/70252973
+  dub: true
+  dubRanges:
+    - from: 65
+      to: 74
+      dub: true
+      checked: [65, 66, 67, 68, 69, 70, 71, 72, 73, 74]
+  checkedAt: '2026-10-11'
+  note: "Folgen 65–74 mit deutschem Ton — Tonspuren: de|Deutsch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Reise in die Vergangenheit"
+- anilistId: -38693
+  title: "LEGO Ninjago: Meister des Spinjitzu"
+  platform: netflix
+  url: https://www.netflix.com/title/70252973
+  dub: true
+  dubRanges:
+    - from: 14
+      to: 26
+      dub: true
+      checked: [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  checkedAt: '2026-10-11'
+  note: "Folgen 14–26 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], ru|Russisch, nl|Niederländisch, fr|Französisch, es-ES|Spanisch (Spanien), el|Griechisch, ko|Koreanisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, es|Spanisch (Lateinamerika), cs|Tschechisch, hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: Der Ultimative Spinjitzu-Meister"
+- anilistId: -38693
+  title: "LEGO Ninjago: Meister des Spinjitzu"
+  platform: netflix
+  url: https://www.netflix.com/title/70252973
+  dub: true
+  dubRanges:
+    - from: 55
+      to: 64
+      dub: true
+      checked: [55, 56, 57, 58, 59, 60, 61, 62, 63, 64]
+  checkedAt: '2026-10-11'
+  note: "Folgen 55–64 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], ru|Russisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, ko|Koreanisch, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), cs|Tschechisch, hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Der allmächtige Nadakhan"
+- anilistId: -156935
+  title: "Ollies Odyssee"
+  platform: netflix
+  url: https://www.netflix.com/title/80115119
+  dub: true
+  checkedAt: '2026-10-12'
+  note: "Folgen 1–4 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, uk|Ukrainisch, tr|Türkisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, eu|Baskisch, da|Dänisch, fi|Finnisch, gl|Galizisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ca|Katalanisch, ko|Koreanisch, hr|Kroatisch, ms|Malaiisch, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch, vi|Vietnamesisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 4, dazwischen nicht geprüft — Folge 4: Zuhause"
+- anilistId: -129604
+  title: "Ada Twist"
+  platform: netflix
+  url: https://www.netflix.com/title/80198673
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 12
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  checkedAt: '2026-10-12'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], uk|Ukrainisch, tr|Türkisch, ru|Russisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, hr|Kroatisch, ms|Malaiisch, zh|Mandarin, nl|Niederländisch, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch, vi|Vietnamesisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 6, dazwischen nicht geprüft — Folge 6: Der Große Gestank / Steinharte Kuscheltiere"
+- anilistId: -123594
+  title: "I Heart Arlo"
+  platform: netflix
+  url: https://www.netflix.com/title/80222892
+  dub: true
+  checkedAt: '2026-10-12'
+  note: "Folgen 1–19 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, ar-EG|Arabisch (Ägypten), da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien) — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 19, dazwischen nicht geprüft — Folge 19: Im Herzen des Sumpfes"
+- anilistId: -97266
+  title: "Go! Go! Cory Carson"
+  platform: netflix
+  url: https://www.netflix.com/title/80237347
+  dub: true
+  dubRanges:
+    - from: 46
+      to: 63
+      dub: true
+      checked: [46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+  checkedAt: '2026-10-12'
+  note: "Folgen 46–63 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original] — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 18, dazwischen nicht geprüft — Folge 18: Der Flohmarkt — Netflix: Staffel 6"
+- anilistId: -97266
+  title: "Go! Go! Cory Carson"
+  platform: netflix
+  url: https://www.netflix.com/title/80237347
+  dub: true
+  dubRanges:
+    - from: 15
+      to: 21
+      dub: true
+      checked: [15, 16, 17, 18, 19, 20, 21]
+  checkedAt: '2026-10-12'
+  note: "Folgen 15–21 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original] — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 7, dazwischen nicht geprüft — Folge 7: Fast bis Mitternacht"
+- anilistId: -97645
+  title: "Solar Opposites"
+  platform: netflix
+  url: https://www.netflix.com/title/80240068
+  dub: true
+  dubRanges:
+    - from: 9
+      to: 16
+      dub: true
+      checked: [9, 10, 11, 12, 13, 14, 15, 16]
+  checkedAt: '2026-10-12'
+  note: "Folgen 9–16 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, it|Italienisch, fr|Französisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 9, dazwischen nicht geprüft — Folge 8: Die Solar Opposites holen sich fast eine Xbox — Netflix: Staffel 2"
+- anilistId: -120008
+  title: "Worn Stories"
+  platform: netflix
+  url: https://www.netflix.com/title/80240923
+  dub: true
+  checkedAt: '2026-10-12'
+  note: "Folgen 1–8 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, tr|Türkisch, it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika) — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 8: Liebe — Netflix: Staffel 1"
+- anilistId: -10779
+  title: "Action Pack"
+  platform: netflix
+  url: https://www.netflix.com/title/80993597
+  dub: true
+  dubRanges:
+    - from: 20
+      to: 30
+      dub: true
+      checked: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+  checkedAt: '2026-10-13'
+  note: "Folgen 20–30 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, ms|Malaiisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 6, dazwischen nicht geprüft — Folge 6: Nur einmal pro Jahr — Netflix: Staffel 2"
+- anilistId: -10779
+  title: "Action Pack"
+  platform: netflix
+  url: https://www.netflix.com/title/80993597
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 19
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–19 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, ms|Malaiisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Ein unausgereifter Plan / Held zu sein, ist nicht schwer — Netflix: Staffel 1"
+- anilistId: -119831
+  title: "City of Ghosts"
+  platform: netflix
+  url: https://www.netflix.com/title/80994664
+  dub: true
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–6 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, uk|Ukrainisch, tr|Türkisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 6, dazwischen nicht geprüft — Folge 6: Koreatown"
+- anilistId: -195407
+  title: "Die tierischen Fälle von Kit und Sam"
+  platform: netflix
+  url: https://www.netflix.com/title/81014532
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 23
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–23 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, ms|Malaiisch, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 12, dazwischen nicht geprüft — Folge 12: Das Geheimnis der Sandviper / Das Verschwinden der Peggy Kralle — Netflix: Kapitel 1"
+- anilistId: -110317
+  title: "Mighty Express"
+  platform: netflix
+  url: https://www.netflix.com/title/81033141
+  dub: true
+  dubRanges:
+    - from: 51
+      to: 59
+      dub: true
+      checked: [51, 52, 53, 54, 55, 56, 57, 58, 59]
+  checkedAt: '2026-10-13'
+  note: "Folgen 51–59 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, ja|Japanisch, ko|Koreanisch, hr|Kroatisch, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 6, dazwischen nicht geprüft — Folge 6: Kurzstrecken – Teil 2 — Netflix: Staffel 7"
+- anilistId: -110317
+  title: "Mighty Express"
+  platform: netflix
+  url: https://www.netflix.com/title/81033141
+  dub: true
+  dubRanges:
+    - from: 27
+      to: 34
+      dub: true
+      checked: [27, 28, 29, 30, 31, 32, 33, 34]
+  checkedAt: '2026-10-13'
+  note: "Folgen 27–34 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, hr|Kroatisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 4, dazwischen nicht geprüft — Folge 4: Klonk! / Milos Griff nach den Sternen"
+- anilistId: -103407
+  title: "True: Terrific Tales"
+  platform: netflix
+  url: https://www.netflix.com/title/81035124
+  dub: true
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–8 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 8: Der Kater und die Pustieranke"
+- anilistId: -117162
+  title: "Ein Lustiges Hundeleben"
+  platform: netflix
+  url: https://www.netflix.com/title/81047300
+  dub: true
+  dubRanges:
+    - from: 49
+      to: 74
+      dub: true
+      checked: [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74]
+  checkedAt: '2026-10-13'
+  note: "Folgen 49–74 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], uk|Ukrainisch, tr|Türkisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, he|Hebräisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 14, dazwischen nicht geprüft — Folge 14: Luft-Land-Wasser-Rennen — Netflix: Staffel 4"
+- anilistId: -117162
+  title: "Ein Lustiges Hundeleben"
+  platform: netflix
+  url: https://www.netflix.com/title/81047300
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 16
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–16 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], uk|Ukrainisch, tr|Türkisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, he|Hebräisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 9, dazwischen nicht geprüft — Folge 9: Das Richtige tun"
+- anilistId: -117162
+  title: "Ein Lustiges Hundeleben"
+  platform: netflix
+  url: https://www.netflix.com/title/81047300
+  dub: true
+  dubRanges:
+    - from: 17
+      to: 32
+      dub: true
+      checked: [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+  checkedAt: '2026-10-13'
+  note: "Folgen 17–32 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], uk|Ukrainisch, tr|Türkisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, he|Hebräisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 9, dazwischen nicht geprüft — Folge 9: Herzlichen Glückwunsch, Pfotstadt"
+- anilistId: -91089
+  title: "True Tunes"
+  platform: netflix
+  url: https://www.netflix.com/title/81056491
+  dub: true
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–8 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 8: Der Regenbogen-Bus"
+- anilistId: -106528
+  title: "Word Party Songs"
+  platform: netflix
+  url: https://www.netflix.com/title/81063145
+  dub: true
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–8 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 8: Tanz dich in den Schlaf hinein"
+- anilistId: -127289
+  title: "Ridley Jones"
+  platform: netflix
+  url: https://www.netflix.com/title/81074666
+  dub: true
+  dubRanges:
+    - from: 13
+      to: 21
+      dub: true
+      checked: [13, 14, 15, 16, 17, 18, 19, 20, 21]
+  checkedAt: '2026-10-13'
+  note: "Folgen 13–21 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, hr|Kroatisch, ms|Malaiisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 5, dazwischen nicht geprüft — Folge 5: Die Pioniere / Rettet die Maulwürfe"
+- anilistId: -94252
+  title: "Human Resources"
+  platform: netflix
+  url: https://www.netflix.com/title/81092963
+  dub: true
+  dubRanges:
+    - from: 11
+      to: 20
+      dub: true
+      checked: [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  checkedAt: '2026-10-13'
+  note: "Folgen 11–20 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, tr|Türkisch, it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Purer Hass auf Erden"
+- anilistId: -125574
+  title: "Transformers: BotBots"
+  platform: netflix
+  url: https://www.netflix.com/title/81112503
+  dub: true
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–19 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ko|Koreanisch, ms|Malaiisch, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Mögen die Spiele beginnen!"
+- anilistId: -132983
+  title: "Die Oktonauten auf dem Festland"
+  platform: netflix
+  url: https://www.netflix.com/title/81154899
+  dub: true
+  dubRanges:
+    - from: 26
+      to: 50
+      dub: true
+      checked: [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+  checkedAt: '2026-10-13'
+  note: "Folgen 26–50 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten), tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: Die Oktonauten und die Monarchfalter / Die Oktonauten und die Sandkatze"
+- anilistId: -132983
+  title: "Die Oktonauten auf dem Festland"
+  platform: netflix
+  url: https://www.netflix.com/title/81154899
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 25
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  checkedAt: '2026-10-13'
+  note: "Folgen 1–25 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten), tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: Die Oktonauten und die Papageientaucher / Die Oktonauten und das unheimliche Schuppentier"
+- anilistId: -221504
+  title: "Unicorn Academy"
+  platform: netflix
+  url: https://www.netflix.com/title/81279322
+  dub: true
+  dubRanges:
+    - from: 4
+      to: 9
+      dub: true
+      checked: [4, 5, 6, 7, 8, 9]
+  checkedAt: '2026-10-13'
+  note: "Folgen 4–9 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, da|Dänisch, fi|Finnisch, he|Hebräisch, hi|Hindi, id|Indonesisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), ta|Tamil, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 9, dazwischen nicht geprüft — Folge 9: Gebrochene Herzen"
+- anilistId: -127366
+  title: "Splinter Cell: Deathwatch"
+  platform: netflix
+  url: https://www.netflix.com/title/81306317
+  dub: true
+  checkedAt: '2026-10-15'
+  note: "Folgen 1–8 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, tr|Türkisch, it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), hi|Hindi, id|Indonesisch, ja|Japanisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 8: Chaos Theory: Teil 2"
+- anilistId: -158691
+  title: "My Little Pony: Mit Huf und Herz"
+  platform: netflix
+  url: https://www.netflix.com/title/81443471
+  dub: true
+  dubRanges:
+    - from: 18
+      to: 23
+      dub: true
+      checked: [18, 19, 20, 21, 22, 23]
+  checkedAt: '2026-10-15'
+  note: "Folgen 18–23 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], uk|Ukrainisch, tr|Türkisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, hr|Kroatisch, ms|Malaiisch, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 6, dazwischen nicht geprüft — Folge 6: Alptraumnacht — Netflix: Kapitel 5"
+- anilistId: -138523
+  title: "Thomas & seine Freunde - Alle Maschinen los"
+  platform: netflix
+  url: https://www.netflix.com/title/81553278
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 52
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]
+  checkedAt: '2026-10-15'
+  note: "Folgen 1–52 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fi|Finnisch, el|Griechisch, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 52, dazwischen nicht geprüft — Folge 52: Die Sehenswürdigkeiten von Sodor"
+- anilistId: -234586
+  title: "Barbie Mysteries"
+  platform: netflix
+  url: https://www.netflix.com/title/81572564
+  dub: true
+  dubRanges:
+    - from: 9
+      to: 11
+      dub: true
+      checked: [9, 10, 11]
+  checkedAt: '2026-10-15'
+  note: "Folgen 9–11 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], uk|Ukrainisch, tr|Türkisch, ru|Russisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, it|Italienisch, ja|Japanisch, ko|Koreanisch, ms|Malaiisch, zh|Mandarin, nl|Niederländisch, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 3: Den Spuren hinterher"
+- anilistId: -211069
+  title: "Teletubbies"
+  platform: netflix
+  url: https://www.netflix.com/title/81593310
+  dub: true
+  checkedAt: '2026-10-15'
+  note: "Folgen 1–26 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch (Vereinigte Staaten) [Original], tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, en-GB|Englisch (Vereinigtes Königreich), fil|Filipino, fi|Finnisch, el|Griechisch, he|Hebräisch, hi|Hindi, id|Indonesisch, ja|Japanisch, ko|Koreanisch, ms|Malaiisch, zh-CN|Mandarin (Putonghua), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 26, dazwischen nicht geprüft — Folge 26: Tanzen"
+- anilistId: -247246
+  title: "Cosmo & Wanda – Ein neuer Wunsch"
+  platform: netflix
+  url: https://www.netflix.com/title/81608820
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 20
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20]
+  checkedAt: '2026-10-15'
+  note: "Folgen 1–20 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], uk|Ukrainisch, tr|Türkisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, eu|Baskisch, da|Dänisch, fi|Finnisch, gl|Galizisch, el|Griechisch, he|Hebräisch, id|Indonesisch, it|Italienisch, ja|Japanisch, ca|Katalanisch, ko|Koreanisch, hr|Kroatisch, ms|Malaiisch, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch, vi|Vietnamesisch — Gemessen in der Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Verloren und gefunden: Teil 1 / Verloren und gefunden: Teil 2"
+- anilistId: -225320
+  title: "LEGO DreamZzz"
+  platform: netflix
+  url: https://www.netflix.com/title/81628818
+  dub: true
+  dubRanges:
+    - from: 41
+      to: 60
+      dub: true
+      checked: [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]
+  checkedAt: '2026-10-15'
+  note: "Folgen 41–60 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, bg|Bulgarisch, da|Dänisch, fi|Finnisch, it|Italienisch, ja|Japanisch, yue|Kantonesisch, ko|Koreanisch, zh|Mandarin, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 20, dazwischen nicht geprüft — Folge 20: Der Endkampf"
+- anilistId: -218695
+  title: "LEGO Friends: Das nächste Kapitel"
+  platform: netflix
+  url: https://www.netflix.com/title/81700960
+  dub: true
+  dubRanges:
+    - from: 24
+      to: 43
+      dub: true
+      checked: [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+  checkedAt: '2026-10-15'
+  note: "Folgen 24–43 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, ru|Russisch, nl|Niederländisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, id|Indonesisch, it|Italienisch, ja|Japanisch, yue|Kantonesisch, ko|Koreanisch, zh|Mandarin, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 20, dazwischen nicht geprüft — Folge 20: Kinoticket-Drama — Netflix: Staffel 3"
+- anilistId: -261145
+  title: "Der unglaubliche digitale Zirkus"
+  platform: netflix
+  url: https://www.netflix.com/title/81936142
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 8
+      dub: true
+      checked: [1, 2, 3, 5, 6, 7, 8]
+  checkedAt: '2026-10-16'
+  note: "Folgen 1–8 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, uk|Ukrainisch, tr|Türkisch, ru|Russisch, fr|Französisch, ar|Arabisch, fil|Filipino, hi|Hindi, id|Indonesisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nl|Niederländisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, hu|Ungarisch, ur|Urdu, vi|Vietnamesisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 9, dazwischen nicht geprüft — Folge 8: Hjsakldfhl"
+- anilistId: -231394
+  title: "Die Abenteuer der Teenage Mutant Ninja Turtles"
+  platform: netflix
+  url: https://www.netflix.com/title/81936702
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 12
+      dub: true
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  checkedAt: '2026-10-16'
+  note: "Folgen 1–12 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, uk|Ukrainisch, tr|Türkisch, ru|Russisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, id|Indonesisch, it|Italienisch, ja|Japanisch, hr|Kroatisch, ms|Malaiisch, zh|Mandarin, nl|Niederländisch, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Gemessen in der Randprobe — gemessen: Folge 1 und 12, dazwischen nicht geprüft — Folge 12: Die Perle"
+- anilistId: -195339
+  title: "Pantheon"
+  platform: netflix
+  url: https://www.netflix.com/title/81937398
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 3
+      dub: true
+      checked: [1, 3]
+  checkedAt: '2026-10-16'
+  note: "Folgen 1–3 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, es-ES|Spanisch (Spanien), pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), hu|Ungarisch — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 8, dazwischen nicht geprüft — Folge 3: Reign of Winter"

@@ -88,11 +88,15 @@ try {
   writeFileSync(join(wurzel, 'data/dub-confirmed.yaml'), `- anilistId: 2\n  platform: primevideo\n  url: ${detail('B0DATEI009')}\n  dub: false\n`)
   writeFileSync(join(wurzel, 'data/meldungen-liegen.json'), JSON.stringify({ liegt, verworfen: [] }))
   writeFileSync(join(wurzel, 'data/belege-entfernt.yaml'), `# Kopf\n- anilistId: 3\n  url: ${detail('B0LEER0003')}\n  wegEntfaellt: true\n`)
+  /* Eine Seite, die diesem Titel entzogen ist, kommt auch über die Rohfolgen nicht zurück (`leseZugeordnet`). */
+  const folgen = [{ sprachen: ['Deutsch'] }]
+  const roh = (seite) => ({ titleId: 3, seite, plattform: 'primevideo', folgen })
+  writeFileSync(join(wurzel, 'data/prime-zugeordnet.json'), JSON.stringify({ [`${detail('B0LEER0003')}#1`]: roh('B0LEER0003'), [`${detail('B0ROHF0003')}#1`]: roh('B0ROHF0003') }))
   const lauf = spawnSync(process.execPath, [resolve(import.meta.dirname, 'prime-bekannt.mjs')], { env: { ...process.env, AK_ROOT: wurzel }, encoding: 'utf8', windowsHide: true, timeout: 60_000 })
   assert.equal(lauf.status, 0, lauf.stderr)
   assert.deepEqual(JSON.parse(readFileSync(join(wurzel, 'public/data/prime-bekannt.json'), 'utf8')), {
     titel: ['titles', 'cartoons', 'animationsfilme'],
-    seiten: { B0DATEI000: [0, 1], B0DATEI001: [1, 1], B0DATEI002: [2, 1], B0DATEI009: [1, 0], B0LEER0003: [2, 'weg'], B0LIEGT001: [-1, 'liegt'], B0LIEGT002: [-1, 'liegt'] },
+    seiten: { B0DATEI000: [0, 1], B0DATEI001: [1, 1], B0DATEI002: [2, 1], B0DATEI009: [1, 0], B0LEER0003: [2, 'weg'], B0LIEGT001: [-1, 'liegt'], B0LIEGT002: [-1, 'liegt'], B0ROHF0003: [2, 1] },
   })
 } finally {
   rmSync(wurzel, { recursive: true, force: true })

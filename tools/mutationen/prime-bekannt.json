@@ -31,5 +31,6 @@
   {"name":"Bekannte Seiten: leere Seite gilt als gemeldet","aenderungen":[{"datei":"tools/prime-bekannt.mjs","suche":"e.wegEntfaellt ? [namen.get(e.anilistId) ?? null, 'weg'] : [null, 'liegt']","ersetze":"[null, 'liegt']"}],"tests":["node tools/prime-bekannt.test.mjs"]},
   {"name":"Bekannte Seiten: falsche Seite gilt als leer","aenderungen":[{"datei":"tools/prime-bekannt.mjs","suche":"e.wegEntfaellt ? [namen.get(e.anilistId) ?? null, 'weg'] : [null, 'liegt']","ersetze":"[namen.get(e.anilistId) ?? null, 'weg']"}],"tests":["node tools/prime-bekannt.test.mjs"]},
   {"name":"Bekannte Seiten: entfernte Belege aller Anbieter","aenderungen":[{"datei":"tools/prime-bekannt.mjs","suche":"entfernt.filter((e) => AMAZON.test(e.url ?? ''))","ersetze":"entfernt.filter((e) => e.url)"}],"tests":["node tools/prime-bekannt.test.mjs"]},
-  {"name":"Bekannte Seiten: Platz des Titels falsch","aenderungen":[{"datei":"tools/prime-bekannt.mjs","suche":"platz.get(name) ?? -1","ersetze":"0"}],"tests":["node tools/prime-bekannt.test.mjs"]}
+  {"name":"Bekannte Seiten: Platz des Titels falsch","aenderungen":[{"datei":"tools/prime-bekannt.mjs","suche":"platz.get(name) ?? -1","ersetze":"0"}],"tests":["node tools/prime-bekannt.test.mjs"]},
+  {"name":"Bekannte Seiten: entzogene Seite kommt über die Rohfolgen zurück","aenderungen":[{"datei":"tools/prime-bekannt.mjs","suche":"zugeordnet: leseZugeordnet(),","ersetze":"zugeordnet: liesOder('data/prime-zugeordnet.json', {}),"}],"tests":["node tools/prime-bekannt.test.mjs"]}
 ]

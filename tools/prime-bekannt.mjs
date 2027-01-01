@@ -17,6 +17,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import { kennung } from './prime-liste-namen.mjs'
+import { leseZugeordnet } from '../pipeline/lib/prime-meldung-riegel.ts'
 
 const IN_NOTIZ = /\b(?:Amazon-Seite|Seitenadresse:) ([A-Z0-9]{10,32})\b|\bgti=(amzn1\.dv\.gti\.[0-9a-f-]{36})/g
 const IN_GRUND = /\bSeite (?:https:\/\/\S+\/detail\/)?([A-Z0-9]{10,32})\b/
@@ -103,7 +104,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const seiten = bekanntePrimeSeiten({
     titel: ['titles', 'cartoons', 'animationsfilme'].flatMap((name) => JSON.parse(lies(`public/data/${name}.json`))),
     belege: yaml.load(lies('data/dub-confirmed.yaml')) ?? [],
-    zugeordnet: liesOder('data/prime-zugeordnet.json', {}),
+    zugeordnet: leseZugeordnet(),
     unzugeordnet: liesOder('data/prime-unzugeordnet.json', []),
     liegt: liesOder('data/meldungen-liegen.json', {}).liegt ?? {},
     entfernt: existsSync(resolve(wurzel, 'data/belege-entfernt.yaml')) ? (yaml.load(lies('data/belege-entfernt.yaml')) ?? []) : [],

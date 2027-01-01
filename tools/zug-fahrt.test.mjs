@@ -571,7 +571,7 @@ console.log('Lücken aus der Mutationsprobe: Unter-PR als Merge-Commit, Zug ohne
   const w = weltMitZug()
   const aus = []
   const { gh, schreib } = fakeGh()
-  const exit = main(['start', '--trocken'], { gh, git: w.git, melde: (z) => aus.push(z) })
+  const exit = main(['start', '--trocken'], { gh, git: w.git, melde: (z) => aus.push(z), jetzt: new Date('2026-12-01T10:00:00Z') })
   pruefe('main(start --trocken) schreibt nichts (der Schalter kommt in start an)', exit === 0 && !hatRef(w, 'refs/heads/zug-fahrt') && schreib.length === 0 && /trocken/.test(aus.at(-1)), aus)
 }
 console.log('start --auto (Wecker-Start): scharf nur mit Schalter auf origin/main')
@@ -585,7 +585,7 @@ function autoStart({ schalter = null, lokal = null, args = ['start', '--auto'] }
   if (lokal !== null) w.schreibe('tools/zug-aktiv.json', lokal, 'Schalter nur lokal')
   const aus = []
   const { gh, schreib } = fakeGh()
-  const exit = main(args, { gh, git: w.git, melde: (z) => aus.push(z) })
+  const exit = main(args, { gh, git: w.git, melde: (z) => aus.push(z), jetzt: new Date('2026-12-01T10:00:00Z') })
   return { exit, aus, schreib, gefahren: hatRef(w, 'refs/heads/zug-fahrt') }
 }
 {

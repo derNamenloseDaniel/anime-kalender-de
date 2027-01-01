@@ -24,7 +24,7 @@ export const BAU_DATEIEN = [
   'aktionen.json', 'cartoons.json', 'datenbank-kacheln.json', 'datenbank-kopf.json', 'disc', 'eingabe-stand.json', 'empfehlung.json', 'events.json', 'feeds',
   'folgen', 'franchises.json', 'geschichte.json', 'kino-zuletzt.json', 'meldungen.json', 'meta.json', 'neu-mit-synchro.json', 'news.json', 'ohne-synchro-namen.json',
   'ohne-synchro.json', 'ohne-weg.json', 'patchnotes.json', 'prime-bekannt.json', 'reihen.json', 'releases.json', 'saison-ausblick.json', 'saison-kopf.json', 'saison.json', 'sprecher',
-  'sprecher.json', 'synonyme.json', 'synopses', 'titles-core.json', 'titles.json', 'woche-kacheln.json', 'woche.json', 'worker-termine.json',
+  'sprecher.json', 'synonyme.json', 'synopses', 'titles-core.json', 'titles-rest.json', 'titles.json', 'woche-kacheln.json', 'woche.json', 'worker-termine.json',
 ].map((name) => `public/data/${name}`)
 
 /**

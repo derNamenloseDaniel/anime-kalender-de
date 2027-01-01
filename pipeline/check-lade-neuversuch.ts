@@ -140,7 +140,10 @@ kopfBildFertig()
 const gefragt: string[] = []
 const freigabe: Array<() => void> = []
 let titelStatus = 200
+/* Die dünne Liste und ihr Kern (`titel-rest-laden.ts`) fehlen hier: dann kommt `titles.json`, um die es geht. Vorab geladen, damit der erste Abruf nicht auf den Baustein wartet. */
+await import('../web/src/lib/titel-rest-laden.ts')
 const abrufe = async (a: unknown): Promise<Response> => {
+  if (/titles-(rest|core)/.test(String(a))) return new Response('', { status: 404 })
   const name = String(a).includes('franchises') ? 'franchises' : 'titles'
   gefragt.push(name)
   if (name === 'franchises') return new Response('', { status: 404 }) // 404: Ersatz `{}`, die Zusage wird nicht gemerkt — der nächste Fall fragt neu

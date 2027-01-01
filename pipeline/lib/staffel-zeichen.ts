@@ -110,7 +110,7 @@ function eigeneStaffelBelegt({ gruppe, plattform, url, staffelNr, ids, liste, be
   if (!bisher.some((s) => s.nr === staffelNr)) return false
   const eigene = belege.filter((c) => c.anilistId === titel!.id && c.platform === plattform)
   const deutsch = nurDeutsch(gruppe)
-  if (deutsch && eigene.some((c) => sagtSchon(c, true, 1, Infinity))) return true
+  if (deutsch && eigene.some((c) => sagtSchon(c, true, 1, titel!.episodes ?? Infinity))) return true
   /* Ohne jede frühere Staffel steht nicht fest, bei welcher Folge Staffel N beginnt. */
   if (bisher.length !== staffelNr || !(deutsch || gruppe.every((m) => m.befund === 'kein_dub'))) return false
   const bis = bisher.reduce((n, s) => n + s.folgen, 0)

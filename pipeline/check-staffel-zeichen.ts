@@ -36,11 +36,18 @@ gleich('Super Wings: Staffel 7 führt die Reihe nicht', nachSumme(SUPER_WINGS, 7
 gleich('Super Wings: Staffel 3 mit anderer Folgenzahl', nachSumme(SUPER_WINGS, 3, { 3: 39 }), null)
 gleich('Beim Anbieter ist Staffel 2 halb so lang: andere Zählung', nachSumme(SUPER_WINGS, 3, { 2: 26, 3: 40 }), null)
 gleich('Beim Anbieter ist Staffel 1 doppelt so lang: andere Zählung', nachSumme(SUPER_WINGS, 3, { 1: 104, 3: 40 }), null)
+gleich('Staffel 1 um die Hälfte länger zählt noch gleich', nachSumme([[30, 1], [13]], 2, { 1: 45, 2: 13 }), [102])
+gleich('Staffel 1 noch eine Folge länger nicht mehr', nachSumme([[30, 1], [13]], 2, { 1: 46, 2: 13 }), null)
+gleich('Staffel 1 um ein Drittel kürzer zählt noch gleich', nachSumme([[30, 1], [13]], 2, { 1: 20, 2: 13 }), [102])
+gleich('Staffel 1 noch eine Folge kürzer nicht mehr', nachSumme([[30, 1], [13]], 2, { 1: 19, 2: 13 }), null)
+gleich('Staffel 1 ohne Folgenzahl bei uns widerspricht nicht', nachSumme([[undefined, 1], [13]], 2, { 1: 24, 2: 13 }), [102])
 gleich('Eine spätere Staffel mit Nummer stört nicht', nachSumme(SUPER_WINGS, 3, { 3: 40, 6: 5 }), [103])
 
 const TOKYO_GHOUL: Glied[] = [[12, 1], [12, 2], [12], [12, 4]]
 gleich('Tokyo Ghoul: Staffel 3 mit 24 Folgen reicht über den Titel mit Nummer 4', nachSumme(TOKYO_GHOUL, 3, { 3: 24 }), [103, 104])
 gleich('Tokyo Ghoul: Staffel 3 mit 12 Folgen ist einer', nachSumme(TOKYO_GHOUL, 3, { 3: 12 }), [103])
+
+gleich('Tokyo Ghoul: eine gemeldete Staffel 4 gehört zum Titel mit dieser Nummer', nachSumme(TOKYO_GHOUL, 3, { 3: 12, 4: 12 }), [103])
 
 const IKKI: Glied[] = [[13, 1], [12], [12], [12], [3]]
 gleich('Ikki Tousen: Staffel 2 allein hat drei Stellen', nachSumme(IKKI, 2, { 2: 12 }), null)
@@ -50,6 +57,9 @@ gleich('Ikki Tousen: Staffel 4', nachSumme(IKKI, 4, { 2: 12, 3: 12, 4: 12 }), [1
 gleich('Ikki Tousen: nur Staffel 3 dahinter, zwei Stellen frei', nachSumme(IKKI, 2, { 2: 12, 3: 12 }), null)
 gleich('Ikki Tousen: eine Staffel dahinter passt nirgends', nachSumme(IKKI, 2, { 2: 12, 3: 12, 4: 12, 5: 7 }), null)
 gleich('Ikki Tousen: die Staffel davor passt nicht', nachSumme(IKKI, 3, { 2: 7, 3: 12, 4: 12 }), null)
+gleich('Spätere Staffeln werden von hinten gelegt', nachSumme([[12, 1], [12], [13], [12], [14]], 2, { 2: 12, 3: 13, 4: 14 }), [102])
+gleich('Ein Titel mit einer Folge am Ende der Summe', nachSumme([[12, 1], [12], [1]], 2, { 2: 13 }), [102, 103])
+gleich('Eine unbekannte Staffel davor ist kein Titel mit einer Folge', nachSumme([[12, 1], [1], [13]], 3, { 3: 13 }), null)
 gleich('Naruto: eine Staffel der ersten Serie ist nicht die zweite Serie', nachSumme([[220, 1], [500]], 5, { 1: 19, 2: 33, 3: 28, 4: 26, 5: 29 }), null)
 gleich('Zwischen den Nummern fehlt eine Folgenzahl', nachSumme([[12, 1], [12], [undefined], [12, 4]], 2, { 2: 12 }), null)
 gleich('Hinter der nächsten Nummer stört sie nicht', nachSumme([[12, 1], [12], [12, 3], [undefined]], 2, { 2: 12 }), [102])
@@ -77,7 +87,7 @@ const BESTAND = FLUEGEL.map((m) => ({ id: m.id, episodes: FOLGEN[m.id] }))
 function zeichen(x: Partial<ZeichenLage> = {}) {
   const gruppe = x.gruppe ?? [meldung()]
   const u = ordneUeberZeichen({ gruppe, alle: gruppe, plattform: 'primevideo', url: adresse('B0AUFTRAG1'), kennung: SEITE, staffelNr: 3, ids: [101], reihe: FLUEGEL, liste: BESTAND, belege: [], ausWegen: [], handwege: [], ...x })
-  return u && ('ids' in u ? `${u.art} ${u.ids.join()}` : `offen: ${u.zuTun}`)
+  return u && ('ids' in u ? `${u.art} ${u.ids.join()}` : `${u.art}: ${u.zuTun}`)
 }
 gleich('Ohne Beleg: der Titel bekommt die Seite', zeichen(), 'titel 103')
 gleich('Steht das Ja schon, ist nichts zu schreiben', zeichen({ belege: [beleg(103)] }), 'schon 103')
@@ -100,6 +110,8 @@ gleich('„Nicht verfügbar“ ordnet nichts zu', zeichen({ gruppe: [meldung(), 
 gleich('Netflix hat keine Seite je Staffel', zeichen({ plattform: 'netflix' }), null)
 gleich('Am Tag der Meldung lief die nächste Staffel noch nicht', zeichen({ staffelNr: 7, reihe: [...FLUEGEL, glied(107, 'Flugprobe: Zukunft', '2027-01-09')], liste: [...BESTAND, { id: 107, episodes: 40 }] }), null)
 gleich('Eine Staffel, die am Tag der Meldung begann, zählt', zeichen({ staffelNr: 7, reihe: [...FLUEGEL, glied(107, 'Flugprobe: Zukunft', '2026-12-28')], liste: [...BESTAND, { id: 107, episodes: 40 }] }), 'titel 107')
+gleich('Zwei Tage gemeldet: der spätere zählt', zeichen({ staffelNr: 7, gruppe: [meldung(), meldung({ gemeldet_am: '2026-09-01T10:00:00Z' })], reihe: [...FLUEGEL, glied(107, 'Flugprobe: Zukunft', '2026-12-28')], liste: [...BESTAND, { id: 107, episodes: 40 }] }), 'titel 107')
+gleich('Die Meldungen der Adresse bestätigen unsere Zählung', zeichen({ alle: [meldung(), meldung({ staffel: 2, folgen: 50, notiz: 'Amazon-Seite B0SEITE002: alle 50 Folgen geprüft' })] }), 'titel 103')
 gleich('Andere Ausgabe derselben Staffel: die gelesene Seite zählt', zeichen({ alle: [meldung(), meldung({ folgen: 12, notiz: 'Amazon-Seite B0ANDERE03: alle 12 Folgen geprüft' })] }), 'titel 103')
 gleich('Die Meldungen der Adresse widersprechen unserer Zählung', zeichen({ alle: [meldung(), meldung({ staffel: 2, folgen: 26, notiz: 'Amazon-Seite B0SEITE002: alle 26 Folgen geprüft' })] }), null)
 const ohneGroesse = [meldung({ folgen: null, notiz: null })]
@@ -127,29 +139,34 @@ gleich('Halb geladen an einem Titel: wie überall ein Ja', zeichen({ gruppe: [me
 gleich('Ohne Kennung zählt die Summe', zeichen({ kennung: '', belege: [beleg(106, anSeite)] }), 'titel 103')
 
 /* Ein Cartoon mit eigenen Staffeln: Prime zählt SpongeBob anders, das Ja für die ganze Serie steht schon. */
-const SCHWAMM = [1, 2, 3].map((nr) => ({ nr, folgen: 20 }))
+const SCHWAMM = [20, 22, 18].map((folgen, i) => ({ nr: i + 1, folgen }))
 const SERIE = [glied(-387, 'Schwammprobe', '1999-05-01'), glied(-388, 'Schwammprobe: Ableger', '2021-03-04')]
 const schwamm = (x: Partial<ZeichenLage> = {}) => zeichen({ ids: [-387], reihe: SERIE, liste: [{ id: -387, episodes: 60, staffeln: SCHWAMM }, { id: -388, episodes: 40 }], gruppe: [meldung({ folgen: 26 })], ...x })
 gleich('Cartoon: Staffel 3 ist unsere, das Ja steht', schwamm({ belege: [beleg(-387)] }), 'schon -387')
 gleich('Cartoon: ohne Ja bleibt es offen', schwamm(), null)
+gleich('Cartoon: das Ja eines anderen Anbieters', schwamm({ belege: [beleg(-387, { platform: 'netflix' })] }), null)
+gleich('Cartoon: das Ja des Ablegers', schwamm({ belege: [beleg(-388)] }), null)
+gleich('Cartoon: ein Ja von der ersten bis zur letzten Folge', schwamm({ belege: [beleg(-387, { dubRanges: [{ from: 1, to: 60, dub: true }] })] }), 'schon -387')
+gleich('Cartoon: ein Ja ab Folge 2 an anderer Adresse', schwamm({ belege: [beleg(-387, { dubRanges: [{ from: 2, to: 60, dub: true }] })] }), null)
+gleich('Cartoon: ein Ja ohne die letzte Folge an anderer Adresse', schwamm({ belege: [beleg(-387, { dubRanges: [{ from: 1, to: 59, dub: true }] })] }), null)
 gleich('Cartoon: eine Staffel, die er nicht hat', schwamm({ staffelNr: 4, belege: [beleg(-387)] }), null)
 gleich('Cartoon: „kein Deutsch“ gegen das Ja', schwamm({ gruppe: nein.map((m) => ({ ...m, folgen: 26 })), belege: [beleg(-387)] }), null)
 gleich('Cartoon: zwei Titel am Auftrag', schwamm({ ids: [-387, -388], belege: [beleg(-387)] }), null)
 gleich('Cartoon: nur für westliche Serien', zeichen({ ids: [101], liste: [{ id: 101, episodes: 60, staffeln: SCHWAMM }], gruppe: [meldung({ folgen: 26 })], belege: [beleg(101)] }), null)
-/* Shaun das Schaf: Netflix führt Doppelfolgen, der Handbeleg nennt unsere Folgen 41–60 ohne Deutsch. */
+/* Shaun das Schaf: Netflix führt Doppelfolgen, der Handbeleg nennt unsere Folgen 43–60 ohne Deutsch. */
 const AUFTRAG = adresse('B0AUFTRAG1')
 const bereich = (from: number, to: number, dub = false, url = AUFTRAG) => [beleg(-387, { url, dub: undefined, dubRanges: [{ from, to, dub }] })]
 const schaf = (belege: DubCheck[], x: Partial<ZeichenLage> = {}) => schwamm({ gruppe: nein, belege, ...x })
-gleich('Bereich deckt die Staffel', schaf(bereich(41, 60)), 'schon -387')
-gleich('Bereich deckt sie bei jedem Anbieter', schaf(bereich(41, 60).map((b) => ({ ...b, platform: 'netflix' as const })), { plattform: 'netflix' }), 'schon -387')
-gleich('Bereich beginnt eine Folge später', schaf(bereich(42, 60)), null)
-gleich('Bereich endet eine Folge früher', schaf(bereich(41, 59)), null)
-gleich('Bereich sagt das Gegenteil', schaf(bereich(41, 60, true)), null)
-gleich('Bereich an anderer Adresse', schaf(bereich(41, 60, false, adresse('B0ANDERE07'))), null)
-gleich('Bereich ohne Adresse', schaf(bereich(41, 60).map(({ url: _url, ...b }) => b)), null)
-gleich('Eine frühere Staffel fehlt bei uns: der Beginn ist offen', schaf(bereich(21, 40), { liste: [{ id: -387, episodes: 60, staffeln: SCHWAMM.slice(1) }] }), null)
-gleich('Ja und Nein in der Meldung', schaf(bereich(41, 60), { gruppe: [...nein, meldung()] }), null)
-gleich('Specials zählen nicht zu den früheren Staffeln', schaf(bereich(41, 60), { liste: [{ id: -387, episodes: 60, staffeln: [{ nr: 0, folgen: 5 }, ...SCHWAMM] }] }), 'schon -387')
+gleich('Bereich deckt die Staffel', schaf(bereich(43, 60)), 'schon -387')
+gleich('Bereich deckt sie bei jedem Anbieter', schaf(bereich(43, 60).map((b) => ({ ...b, platform: 'netflix' as const })), { plattform: 'netflix' }), 'schon -387')
+gleich('Bereich beginnt eine Folge später', schaf(bereich(44, 60)), null)
+gleich('Bereich endet eine Folge früher', schaf(bereich(43, 59)), null)
+gleich('Bereich sagt das Gegenteil', schaf(bereich(43, 60, true)), null)
+gleich('Bereich an anderer Adresse', schaf(bereich(43, 60, false, adresse('B0ANDERE07'))), null)
+gleich('Bereich ohne Adresse', schaf(bereich(43, 60).map(({ url: _url, ...b }) => b)), null)
+gleich('Eine frühere Staffel fehlt bei uns: der Beginn ist offen', schaf(bereich(23, 40), { liste: [{ id: -387, episodes: 60, staffeln: SCHWAMM.slice(1) }] }), null)
+gleich('Ja und Nein in der Meldung', schaf(bereich(43, 60), { gruppe: [...nein, meldung()] }), null)
+gleich('Specials zählen nicht zu den früheren Staffeln', schaf(bereich(43, 60), { liste: [{ id: -387, episodes: 60, staffeln: [{ nr: 0, folgen: 5 }, ...SCHWAMM] }] }), 'schon -387')
 
 if (fehler.length) {
   console.error(`✖ check-staffel-zeichen: ${fehler.length}\n  ${fehler.join('\n  ')}`)

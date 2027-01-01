@@ -1,0 +1,10 @@
+[
+{"name":"Kontrolle (unmutiert)","tests":["npx tsx pipeline/check-09-2-linkpruefung-laufzeit.ts"],"aenderungen":[]},
+{"name":"Widerlegt: der Bau kennt die Ausnahme nicht","tests":["npx tsx pipeline/check-09-2-linkpruefung-laufzeit.ts"],"aenderungen":[{"datei":"pipeline/bau/09-2-linkpruefung.ts","suche":"ohneWiderlegte(juengsteJeKern(linkBefundeRoh), gesehen)","ersetze":"juengsteJeKern(linkBefundeRoh)"}]},
+{"name":"Widerlegt: Belege anderer Titel zählen nicht","tests":["npx tsx pipeline/check-09-2-linkpruefung-laufzeit.ts"],"aenderungen":[{"datei":"pipeline/bau/09-2-linkpruefung.ts","suche":"handGesehenAm([...checksJePlattform.values()].flat(), ","ersetze":"handGesehenAm([], "}]},
+{"name":"Widerlegt: bestätigte Wege zählen nicht","tests":["npx tsx pipeline/check-09-2-linkpruefung-laufzeit.ts"],"aenderungen":[{"datei":"pipeline/bau/09-2-linkpruefung.ts","suche":"[...vonHandBelegtAm].map(([url, belegtAm]) => ({ url, belegtAm }))","ersetze":"[]"}]},
+{"name":"Widerlegt: derselbe Tag reicht","tests":["npx tsx pipeline/check-09-2-linkpruefung-laufzeit.ts"],"aenderungen":[{"datei":"pipeline/lib/link-befund.ts","suche":"(gesehen.get(k) ?? '') > String(b.geprueftAm ?? '') ?","ersetze":"(gesehen.get(k) ?? '') >= String(b.geprueftAm ?? '') ?"}]},
+{"name":"Widerlegt: jedes Gesehen reicht","tests":["npx tsx pipeline/check-09-2-linkpruefung-laufzeit.ts"],"aenderungen":[{"datei":"pipeline/lib/link-befund.ts","suche":"(gesehen.get(k) ?? '') > String(b.geprueftAm ?? '') ?","ersetze":"gesehen.has(k) ?"}]},
+{"name":"Widerlegt: auch lebende Seiten werden unklar","tests":["npx tsx pipeline/check-09-2-linkpruefung-laufzeit.ts"],"aenderungen":[{"datei":"pipeline/lib/link-befund.ts","suche":"istTot(b.status) && (gesehen","ersetze":"(gesehen"}]},
+{"name":"Widerlegt: der Messtag geht verloren","tests":["npx tsx pipeline/check-09-2-linkpruefung-laufzeit.ts"],"aenderungen":[{"datei":"pipeline/lib/link-befund.ts","suche":"{ ...b, status: 'unklar' }","ersetze":"{ status: 'unklar' }"}]}
+]

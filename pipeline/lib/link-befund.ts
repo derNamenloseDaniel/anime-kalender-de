@@ -92,3 +92,11 @@ export function istFaellig(alt: LinkBefund | undefined, grenze: string, unklarAb
   if (typeof alt.status === 'number' && alt.status >= 500) return true
   return (alt.geprueftAm ?? 'z') < grenze
 }
+
+/**
+ * Ein toter Befund, den jemand später auf genau dieser Seite widerlegt hat (`gesehen`: Adresskern → Tag, `handGesehenAm`), ist keiner mehr: `unklar`.
+ * Amazon und Joyn rufen wir nicht mehr ab; ihre Befunde vom Herbst 2026 blieben sonst für immer (01.01.2027).
+ */
+export function ohneWiderlegte(jeKern: ReadonlyMap<string, LinkBefund>, gesehen: ReadonlyMap<string, string>): Map<string, LinkBefund> {
+  return new Map([...jeKern].map(([k, b]) => [k, istTot(b.status) && (gesehen.get(k) ?? '') > String(b.geprueftAm ?? '') ? { ...b, status: 'unklar' } : b]))
+}

@@ -148,6 +148,9 @@ console.log('\nBau: der Schreiber gegen eine Kulisse')
   const schritt = readFileSync(new URL('./bau/13-14-datenbank-kacheln.ts', import.meta.url), 'utf8')
   const rufe = unbedingteAufrufe(schritt, 'schreibeDatenbankKacheln')
   pruefe('der Bauschritt ruft den Schreiber mit beiden Listen und dem Kern', rufe.find((a) => a.name === 'schreibeDuenneListen')?.args[1] === 'listen' && schritt.includes('[[DB_KACHEL_DATEI, kacheln], [TITEL_REST_DATEI, titles]]') && schritt.includes('titles-core.json'), rufe.map((a) => a.name))
+  const kopfSchritt = readFileSync(new URL('./bau/13-14-1-datenbank-kopf.ts', import.meta.url), 'utf8')
+  const auffuellen = unbedingteAufrufe(kopfSchritt, 'schreibeDatenbankKopf').find((a) => a.name === 'fuelleAuf')
+  pruefe('der Kopf-Schritt füllt die dünne Kachel-Datei mit dem Kern auf', auffuellen?.args[1] === 'kern' && kopfSchritt.includes('titles-core.json'), auffuellen?.args)
 }
 
 if (verletzt) {

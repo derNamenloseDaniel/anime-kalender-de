@@ -68,6 +68,10 @@ pruefe('Kennzeichen ohne dub: Fehler', dubAbgeleitetFehler([titelMit(1, [kanal({
 pruefe('Kennzeichen neben dub false: Fehler', dubAbgeleitetFehler([titelMit(1, [joyn({ dub: false, dubAbgeleitet: 'joyn-pauschal' })])]).length === 1)
 pruefe('joyn-pauschal an Netflix: Fehler', dubAbgeleitetFehler([titelMit(1, [{ ...netflix(), dub: true, dubAbgeleitet: 'joyn-pauschal' }])]).length === 1)
 pruefe('kanal-erbt an Prime ohne Kanal: Fehler', dubAbgeleitetFehler([titelMit(1, [kanal({ kanal: undefined, dub: true, dubAbgeleitet: 'kanal-erbt' })])]).length === 1)
+const mehrere = (extra: Partial<StreamLink>): number => dubAbgeleitetFehler([titelMit(1, [kanal({ kanal: undefined, dub: true, dubAbgeleitet: 'kanal-erbt', ...extra })])]).length
+pruefe('kanal-erbt an einer Prime-Seite mit mehreren Kanälen (Spy × Family): kein Fehler', mehrere({ kanaele: ['RTL+', 'Crunchyroll'] }) === 0)
+pruefe('kanal-erbt, obwohl die Seite Prime selbst führt: Fehler', mehrere({ kanaele: ['Crunchyroll'], imPrimeAbo: true }) === 1)
+pruefe('kanal-erbt an Kanälen ohne eigenen Anbieter-Weg: Fehler', mehrere({ kanaele: ['RTL+'] }) === 1)
 pruefe('Weg ohne Kennzeichen: kein Fehler', dubAbgeleitetFehler([titelMit(1, [joyn({ dub: true }), netflix()])]).length === 0)
 
 if (verletzt) {

@@ -54,9 +54,9 @@ Dateizahl: <!-- kennzahlen:public-dateien -->6499 Dateien in `public/` (Schwelle
 | `woche-kacheln.json` (Wochenansicht, nur Kachelfelder; der Start lädt daraus `woche-start.json`, max. 10 KB) | <!-- kennzahlen:woche-kacheln-gzip -->10,0 KB gzip (schwankt mit dem Wochenfenster), Stand 12.11.2026<!-- /kennzahlen --> |
 | **Summe** | misst `tools/start-budget.mjs` (keine Handzahl) |
 
-Gezählt wird, was der Wächter `tools/start-budget.mjs` misst (Stand 18.10.2026). Die Zeilen für `index-*.js`, `index-*.css` und `index.html` stammen aus dem Bau von `dist` und sind in diesem Stand (25.10.2026) nicht neu gemessen. Ohne Bedienung lädt die Seite danach innerhalb von
+Gezählt wird, was der Wächter `tools/start-budget.mjs` misst (Stand 18.10.2026). Die Zeilen für `index-*.js`, `index-*.css` und `index.html` stammen aus dem Bau von `dist` (25.10.2026 nicht neu gemessen). Ohne Bedienung lädt die Seite danach innerhalb von
 etwa 6 s die vollen Dateien nach (<!-- kennzahlen:nachladen-gzip -->gzip: `titles-core` 206,5 KB, `releases` 109,3 KB, `events` 76,0 KB, Stand 12.11.2026<!-- /kennzahlen -->, `planeNachladen`; Worker ohne Datenvorrat;
-die Termine kommen als `events-duenn.json` an, gepackt etwa halb so groß, `shared/termin-duenn.ts`):
+Termine als `events-duenn.json`, `shared/termin-duenn.ts`):
 nicht im Wächter, offen als Folgeauftrag. Alle Zahlen: Playwright-Messung gegen `dist`, 360 und 1280 px.
 
 Nachgeladen wird nur, wer es anfordert:

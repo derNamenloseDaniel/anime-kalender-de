@@ -190,6 +190,8 @@ function regionsperreProben(pruefe: Pruefe, lader: DubCheck[]): void {
   const keinTon = beleg({ url: 'https://www.amazon.de/gp/video/detail/B0BZZQ2HGY', dub: false, checkedAt: '2026-09-01' })
   const jaMitSperre = beleg({ url: 'https://www.amazon.de/gp/video/detail/B0BZZQ2HGX', dub: true, note: GESPERRT })
   const ohneAdresse = beleg({ dub: false, note: GESPERRT })
+  const selbeSeite = { ...sperre, auchUnter: 'B0CHQFTP1B' }
+  const andereZweite = { ...sperre, auchUnter: 'B0CHQFTP1X' }
   const zweiQuellen = beleg({ url: 'https://www.amazon.de/dp/B0DPLRJNLG', dub: false, available: false, zweiteQuelle: 'JustWatch: Ton ja, Deutsch nur als Untertitel', note: GESPERRT })
   const gilt = (liste: DubCheck[]) => belegOhneGenaueAdresse(liste, 1, lader, 6702, weg)
   pruefe('Regionssperre einer anderen Seite gilt nicht für den einzigen Weg (kein Deutsch)', gilt([sperre]) === undefined)
@@ -197,6 +199,8 @@ function regionsperreProben(pruefe: Pruefe, lader: DubCheck[]): void {
   pruefe('Hinter der Regionssperre zählt der nächste Beleg', gilt([sperre, keinTon]) === keinTon)
   pruefe('Gemessenes „kein Deutsch“ gilt beim einzigen Weg weiter', gilt([keinTon, sperre]) === keinTon)
   pruefe('Ein Ja mit Vermerk zur Sperre bleibt eine Berichtigung', gilt([jaMitSperre]) === jaMitSperre)
+  pruefe('Ist der Weg nur die zweite Adresse der gesperrten Seite, gilt die Sperre', gilt([selbeSeite]) === selbeSeite)
+  pruefe('… eine andere zweite Adresse zählt nicht', gilt([andereZweite]) === undefined)
   pruefe('„Kein Deutsch“ aus zweiter Quelle gilt trotz Sperre weiter', gilt([zweiQuellen]) === zweiQuellen)
   pruefe('Ein Nein ohne Adresse gilt für den Anbieter, auch mit Vermerk', gilt([ohneAdresse]) === ohneAdresse)
 }

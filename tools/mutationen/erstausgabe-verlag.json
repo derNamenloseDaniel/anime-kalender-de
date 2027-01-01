@@ -1727,7 +1727,7 @@
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "existsSync(DATEI)",
         "ersetze": "existsSync()",
-        "zeile": 244
+        "zeile": 246
       }
     ],
     "tests": [
@@ -1742,7 +1742,7 @@
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "ladeYaml(readFileSync(DATEI, 'utf8'))",
         "ersetze": "ladeYaml()",
-        "zeile": 245
+        "zeile": 247
       }
     ],
     "tests": [
@@ -1757,7 +1757,7 @@
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "readFileSync(DATEI, 'utf8')",
         "ersetze": "readFileSync('utf8', DATEI)",
-        "zeile": 245
+        "zeile": 247
       }
     ],
     "tests": [
@@ -1772,7 +1772,7 @@
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "readFileSync(DATEI, 'utf8')",
         "ersetze": "readFileSync('utf8')",
-        "zeile": 245
+        "zeile": 247
       }
     ],
     "tests": [
@@ -1787,7 +1787,7 @@
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "readFileSync(DATEI, 'utf8')",
         "ersetze": "readFileSync(DATEI)",
-        "zeile": 245
+        "zeile": 247
       }
     ],
     "tests": [
@@ -1803,7 +1803,7 @@
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "return Array.isArray(raw) ? (raw as DubCheck[]).filter((e) => !nurSprung(e)) : []",
         "ersetze": "{ if (false) return Array.isArray(raw) ? (raw as DubCheck[]).filter((e) => !nurSprung(e)) : [] }",
-        "zeile": 247
+        "zeile": 249
       }
     ],
     "tests": [
@@ -1818,7 +1818,7 @@
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "Array.isArray(raw) ? (raw as DubCheck[]).filter((e) => !nurSprung(e)) : []",
         "ersetze": "Array.isArray(raw) ? [] : (raw as DubCheck[]).filter((e) => !nurSprung(e))",
-        "zeile": 247
+        "zeile": 249
       }
     ],
     "tests": [
@@ -1833,7 +1833,7 @@
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "Array.isArray(raw)",
         "ersetze": "Array.isArray()",
-        "zeile": 247
+        "zeile": 249
       }
     ],
     "tests": [

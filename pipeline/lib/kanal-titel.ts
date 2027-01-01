@@ -90,15 +90,17 @@ export function belegOhneGenaueAdresse(liste: DubCheck[], anzahlWege: number, al
   if (url && kanalMenge(alleChecks).has(kanalSchluessel(titelId, url))) return undefined
   if (anzahlWege > 1) return undefined
   const suche = !!url && /amazon\.[a-z.]+\/s\?/i.test(url)
-  const uebertragbar = liste.filter((c) => !sperrtNurDieseSeite(c))
+  const uebertragbar = liste.filter((c) => !sperrtNurAndereSeite(c, url))
   return suche ? uebertragbar.find((c) => !(c.url && (c.available === false || c.dub === false))) : uebertragbar[0]
 }
 
 /**
  * Ein Nein, das nur die Sperre der gelesenen Seite misst (`regionsperre=` in der Notiz der Erweiterung), nicht den Ton und nicht den Anbieter.
- * Sagt eine zweite Quelle „kein Deutsch“, gilt das Nein weiter für den Anbieter (Kakushite! Makina-san!!, JustWatch).
+ * Sagt eine zweite Quelle „kein Deutsch“, gilt das Nein weiter für den Anbieter (Kakushite! Makina-san!!, JustWatch). Nennt der Beleg `url` als
+ * zweite Adresse derselben Seite (`auchUnter`), meint die Sperre auch sie (A Certain Magical Index: The Miracle of Endymion).
  */
-const sperrtNurDieseSeite = (c: DubCheck): boolean => Boolean(c.url) && !c.zweiteQuelle && urteilVon(c) === 'nein' && (c.note ?? '').includes('regionsperre=')
+const sperrtNurAndereSeite = (c: DubCheck, url: string | undefined): boolean =>
+  Boolean(c.url) && !(c.auchUnter && adressKern(amazonTitelAdresse(c.auchUnter)) === adressKern(url)) && !c.zweiteQuelle && urteilVon(c) === 'nein' && (c.note ?? '').includes('regionsperre=')
 
 /** Die Seite, die die Notiz eines Belegs ausdrücklich nennt („Amazon-Seite <ASIN>“). */
 export const notizSeite = (c: Pick<DubCheck, 'note'>): string | undefined => /Amazon-Seite ([A-Za-z0-9]+)/.exec(c.note ?? '')?.[1]

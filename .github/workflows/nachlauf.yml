@@ -76,9 +76,10 @@ jobs:
       - uses: ./.github/actions/kette-einrichten
         with:
           playwright: 'true'
-      - run: node tools/check-logic-alle.mjs --spur /tmp/logik-spur.json
+      - run: node tools/check-logic-alle.mjs --spur /tmp/logik-spuren
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: node tools/logik-spur.mjs bauen /tmp/logik-spuren /tmp/logik-spur.json
       - uses: actions/cache/save@v4
         with:
           path: /tmp/logik-spur.json

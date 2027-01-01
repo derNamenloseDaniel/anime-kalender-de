@@ -57,7 +57,7 @@ frueherer_bau() { git -C "$1" -c user.name=t -c "user.email=$BELEG_AUTOR" commit
 BOT_ADRESSE="41898282+github-actions[bot]@users.noreply.github.com"
 
 echo "Logik-Beleg: ein Bau-Commit im Verlauf belegt denselben Inhalt: check:logic entfällt, der neue Commit trägt den Beleg weiter"
-UNBEWEGT=ja START_DANACH=frueherer_bau BELEG_AUTOR="$BOT_ADRESSE" BELEG_ZEILE_ALT="$BELEG_EIGEN" bau_szenario beleg-verlauf
+START_DANACH=frueherer_bau BELEG_AUTOR="$BOT_ADRESSE" BELEG_ZEILE_ALT="$BELEG_EIGEN" bau_szenario beleg-verlauf
 pruefe "Exit 0" 0 "$CODE"
 pruefe "check:logic nicht gefahren" 0 "$(aufrufe beleg-verlauf check:logic)"
 pruefe "check:bestand trotzdem gefahren" 1 "$(aufrufe beleg-verlauf check:bestand)"
@@ -65,11 +65,11 @@ pruefe "Log nennt die Auslassung" ja "$(grep -q 'check:logic übersprungen: ein 
 pruefe "Commit trägt denselben Beleg" "$BELEG_EIGEN" "$(beleg_im_fernstand)"
 
 echo "Logik-Beleg: dieselbe Zeile von einem Menschen belegt nichts"
-UNBEWEGT=ja START_DANACH=frueherer_bau BELEG_AUTOR="mensch@example.org" BELEG_ZEILE_ALT="$BELEG_EIGEN" bau_szenario beleg-verlauf-mensch
+START_DANACH=frueherer_bau BELEG_AUTOR="mensch@example.org" BELEG_ZEILE_ALT="$BELEG_EIGEN" bau_szenario beleg-verlauf-mensch
 pruefe "check:logic einmal" 1 "$(aufrufe beleg-verlauf-mensch check:logic)"
 
 echo "Logik-Beleg: der Bau-Commit im Verlauf belegt einen anderen Inhalt: check:logic läuft"
-UNBEWEGT=ja START_DANACH=frueherer_bau BELEG_AUTOR="$BOT_ADRESSE" BELEG_ZEILE_ALT="Logik-geprueft: $(printf 'e%.0s' $(seq 1 64))" bau_szenario beleg-verlauf-fremd
+START_DANACH=frueherer_bau BELEG_AUTOR="$BOT_ADRESSE" BELEG_ZEILE_ALT="Logik-geprueft: $(printf 'e%.0s' $(seq 1 64))" bau_szenario beleg-verlauf-fremd
 pruefe "check:logic einmal" 1 "$(aufrufe beleg-verlauf-fremd check:logic)"
 
 # Lesespur wie aus dem Nachlauf, über dem Startstand gebaut: „nie“ liest nichts, „quelle“ liest die Datei, die der Lauf ändert.
@@ -83,10 +83,10 @@ spur_vom_start() {
     const p = (liest) => ({ liest, ordner: [], immer: null })
     const pruefungen = { nie: p([]), quelle: p(["data/anisearch.json"]) }
     writeFileSync(process.env.SPUR_ZIEL, JSON.stringify({ zeit: new Date().toISOString(), dateien: staende, pruefungen }))
-  ')
+  ' spur-vom-start)
 }
 mit_spur() { local name="$1"; shift; mkdir -p "$ARBEIT/$name"; UNBEWEGT=ja START_DANACH=spur_vom_start SPUR_ZIEL="$ARBEIT/$name/spur.json" bau_szenario "$name" LOGIK_SPUR_DATEI="$ARBEIT/$name/spur.json" "$@"; }
-ausgelassen() { cat "$ARBEIT/$1/ohne.txt" 2> /dev/null || true; }
+ausgelassen() { if [ -f "$ARBEIT/$1/ohne.txt" ]; then cat "$ARBEIT/$1/ohne.txt"; fi; }
 
 echo "Lesespur: nur Daten geändert: check:logic läuft ohne die Prüfung, die nichts davon liest; der Beleg steht im Commit"
 mit_spur spur-teil

@@ -6,11 +6,12 @@
  * Prüfdatei selbst. Voll läuft alles, wenn sich außerhalb von `BEWEGLICH` etwas bewegt hat, die Spur fehlt, unlesbar oder älter als `GUELTIG_STUNDEN` ist.
  *
  * Aufrufe:
- *   node tools/check-logic-alle.mjs --spur <datei>           schreibt die Spur (nur Linux mit strace).
+ *   node tools/check-logic-alle.mjs --spur <ordner>          schreibt je Prüfung eine Rohspur und `ergebnisse.json` (nur Linux mit strace).
+ *   node tools/logik-spur.mjs bauen <ordner> <spur>          fasst den Ordner zur Spur zusammen.
  *   node tools/logik-spur.mjs waehlen <spur> <aus>           Exit 0: <aus> nennt die auslassbaren Prüfungen; Exit 1: voll (Grund auf stdout).
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { posix } from 'node:path'
+import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { join, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { dateiStaende } from './logik-beleg.mjs'
 
@@ -21,11 +22,6 @@ const ORDNER = /^(data|daniel-zum-abarbeiten|public|public\/og|extension)(\/|$)/
 /** Unversionierte Daten: im Abdruck nicht sichtbar, wer sie anfasst, läuft immer. */
 const UNSICHTBAR = /^(data\/cache|public\/data)(\/|$)/
 export const GUELTIG_STUNDEN = 24
-
-export const STRACE = ['-f', '-qq', '-y', '--seccomp-bpf', '-e', 'trace=%file', '-e', 'signal=none']
-
-/** Derselbe Auftrag unter `strace`, Spur nach `ziel`. */
-export const unterSpur = (auftrag, ziel) => ({ ...auftrag, befehl: 'strace', args: [...STRACE, '-o', ziel, '--', auftrag.befehl, ...auftrag.args] })
 
 const TEXTE = /"((?:[^"\\]|\\.)*)"|<([^<>]*)>/g
 const BASIS = /AT_FDCWD<([^<>]*)>/
@@ -83,7 +79,8 @@ export function geaendert(vorher, staende) {
   return [...alle].filter((p) => vorher[p] !== jetzt.get(p)).sort()
 }
 
-const beruehrt = (spur, pfade) => pfade.some((p) => spur.liest.includes(p) || spur.ordner.some((o) => p.startsWith(`${o}/`)))
+// Auch unter einem nur angefragten Pfad: Entsteht ein Ordner erst, sieht eine Prüfung, die nach ihm fragte, jetzt etwas anderes.
+const beruehrt = (spur, pfade) => pfade.some((p) => spur.liest.some((l) => p === l || p.startsWith(`${l}/`)) || spur.ordner.some((o) => p.startsWith(`${o}/`)))
 
 /** Welche Prüfungen darf der Stand `staende` auslassen? `{ voll: Grund }` oder `{ aus, von, geaendert }`. */
 export function waehlen(spur, staende, jetzt) {
@@ -97,10 +94,21 @@ export function waehlen(spur, staende, jetzt) {
   return { aus, von: alle.length, geaendert: pfade }
 }
 
-/** Kommandozeile `waehlen`; jeder Fehler heißt voll. */
+/** `bauen`: Rohspuren eines Laufs (`ergebnisse.json`: `{ datei, status, spur }`) zur Spur-Datei. */
+export function bauen(ordner, ziel, cwd = process.cwd(), jetzt = Date.now()) {
+  const ergebnisse = JSON.parse(readFileSync(join(ordner, 'ergebnisse.json'), 'utf8')).map((e) => ({ ...e, text: readFileSync(join(ordner, e.spur), 'utf8') }))
+  writeFileSync(ziel, JSON.stringify(spurBauen(ergebnisse, realpathSync(cwd), dateiStaende(cwd), jetzt)))
+  return ergebnisse.length
+}
+
+/** Kommandozeile `waehlen` (jeder Fehler heißt voll) und `bauen`. */
 export function main([befehl, spurDatei, ausDatei], cwd = process.cwd(), ausgabe = console.log, jetzt = Date.now()) {
+  if (befehl === 'bauen' && ausDatei) {
+    ausgabe(`Lesespur für ${bauen(spurDatei, ausDatei, cwd, jetzt)} Prüfungen nach ${ausDatei} geschrieben.`)
+    return 0
+  }
   if (befehl !== 'waehlen' || !ausDatei) {
-    ausgabe('Aufruf: node tools/logik-spur.mjs waehlen <spur.json> <aus.txt>')
+    ausgabe('Aufruf: node tools/logik-spur.mjs waehlen <spur.json> <aus.txt> | bauen <ordner> <spur.json>')
     return 2
   }
   try {

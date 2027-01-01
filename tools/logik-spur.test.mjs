@@ -9,7 +9,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import yaml from 'js-yaml'
-import { BEWEGLICH, GUELTIG_STUNDEN, auswerten, geaendert, main, spurBauen, unterSpur, waehlen } from './logik-spur.mjs'
+import { unterSpur } from './lauf-tempo.mjs'
+import { BEWEGLICH, GUELTIG_STUNDEN, auswerten, geaendert, main, spurBauen, waehlen } from './logik-spur.mjs'
 
 const WURZEL = resolve(import.meta.dirname, '..')
 const wegwerf = realpathSync(mkdtempSync(join(tmpdir(), 'logik-spur-')))
@@ -79,6 +80,7 @@ try {
   gleich(aus({ [`${D}/tv.json`]: '2' }), ['news', 'ordner', 'neu', 'nie'], 'geänderte Datei: ihr Leser läuft')
   gleich(aus({ [`${D}/news.json`]: null }), ['tv', 'ordner', 'neu', 'nie'], 'gelöschte Datei: ihr Leser läuft')
   gleich(aus({ [`${D}/neu.json`]: '1' }), ['tv', 'news', 'ordner', 'nie'], 'neue Datei, vorher vergeblich gesucht: läuft')
+  gleich(aus({ [`${D}/neu.json/tief.json`]: '1' }), ['tv', 'news', 'ordner', 'nie'], 'ein angefragter Pfad wird zum Ordner: läuft')
   gleich(aus({ [`${D}/proposals/q.json`]: '1' }), ['tv', 'news', 'neu', 'nie'], 'neue Datei in aufgelistetem Ordner: läuft')
   gleich(aus({ [`${D}/proposals/tief/q.json`]: '1' }), ['tv', 'news', 'neu', 'nie'], 'auch tiefer unter dem Ordner')
   gleich(aus({ [`${D}/proposals-alt.json`]: '1' }), ['tv', 'news', 'ordner', 'neu', 'nie'], 'gleicher Namensanfang ist nicht der Ordner')
@@ -119,6 +121,18 @@ try {
   gleich(ruf(datei({ 'p/nie.ts': nichts }, { 'tools/weg.mjs': '1' })).code, 1, 'Code-Unterschied: Exit 1')
   gleich([main(['waehlen', echt], repo, () => {}), main(['anders', echt, ausDatei], repo, () => {})], [2, 2], 'falscher Aufruf: Exit 2')
 
+  // 4b. bauen: Rohspuren samt Exit-Codes zur Spur.
+  const roh = join(wegwerf, 'roh')
+  mkdirSync(roh)
+  writeFileSync(join(roh, 's0'), [`7 openat(AT_FDCWD<${repo.replace(/\\/g, '/')}>, "p.ts", O_RDONLY) = 3`].join('\n'))
+  writeFileSync(join(roh, 'ergebnisse.json'), JSON.stringify([{ datei: 'p.ts', status: 0, spur: 's0' }, { datei: 'q.ts', status: 1, spur: 's0' }]))
+  const gebautDatei = join(wegwerf, 'gebaut.json')
+  const meldung = []
+  gleich(main(['bauen', roh, gebautDatei], repo, (z) => meldung.push(z), jetzt), 0, 'bauen: Exit 0')
+  const inhalt = JSON.parse(readFileSync(gebautDatei, 'utf8'))
+  gleich([Object.keys(inhalt.dateien), inhalt.zeit, inhalt.pruefungen['q.ts'].immer], [[`${D}/tv.json`], new Date(jetzt).toISOString(), 'im Spur-Lauf rot (Exit 1)'], 'bauen: Dateistände, Zeit, Rot')
+  assert.match(meldung[0], /^Lesespur für 2 Prüfungen/)
+
   // 5. Läufer: `--ohne` lässt genau die genannten aus.
   const marke = (n) => join(wegwerf, `lief-${n}`).replace(/\\/g, '/')
   const pruefungen = ['a', 'b'].map((n) => {
@@ -145,11 +159,13 @@ try {
     gleich(spawnSync(a.befehl, a.args, { cwd: repo }).status, 0, 'Probe unter strace läuft')
     const s = auswerten(readFileSync(ziel, 'utf8'), repo, 'probe.mjs')
     gleich(s, { liest: [`${D}/tv.json`, `${D}/fehlt.json`], ordner: [`${D}/ordner`], immer: null }, 'echte strace-Zeilen')
-    const spurZiel = join(wegwerf, 'lauf-spur.json')
+    const spurZiel = join(wegwerf, 'rohspuren')
     writeFileSync(pruefungen[1], 'process.exit(3)\n')
     const lauf = laeufer('--spur', spurZiel)
     gleich(lauf.status, 0, `--spur endet mit 0, auch bei roter Prüfung ${lauf.stderr}`)
-    const geschrieben = JSON.parse(readFileSync(spurZiel, 'utf8'))
+    const datei = join(wegwerf, 'lauf-spur.json')
+    gleich(main(['bauen', spurZiel, datei], WURZEL, () => {}), 0, 'bauen')
+    const geschrieben = JSON.parse(readFileSync(datei, 'utf8'))
     gleich(geschrieben.pruefungen[pruefungen[1]].immer, 'im Spur-Lauf rot (Exit 3)', 'rote Prüfung läuft immer')
     gleich(Object.keys(geschrieben.pruefungen).length, 2, 'jede gelaufene Prüfung steht in der Spur')
     assert.ok(geschrieben.dateien['package.json'], 'die Spur trägt die Dateistände des Repos')
@@ -159,7 +175,7 @@ try {
   const wf = (n) => yaml.load(readFileSync(join(WURZEL, '.github/workflows', n), 'utf8'))
   const nachlauf = wf('nachlauf.yml').jobs.spur.steps
   const pfad = '/tmp/logik-spur.json'
-  gleich(nachlauf.find((s) => s.run?.includes('--spur')).run, `node tools/check-logic-alle.mjs --spur ${pfad}`, 'nachlauf.yml schreibt die Spur')
+  gleich(nachlauf.map((s) => s.run).filter((r) => r?.includes('spur')), ['node tools/check-logic-alle.mjs --spur /tmp/logik-spuren', `node tools/logik-spur.mjs bauen /tmp/logik-spuren ${pfad}`], 'nachlauf.yml schreibt die Spur')
   gleich(nachlauf.find((s) => s.uses?.startsWith('actions/cache/save')).with.path, pfad, 'nachlauf.yml legt sie ab')
   const bau = Object.values(wf('bestand-bauen.yml').jobs).flatMap((j) => j.steps ?? [])
   const holen = bau.findIndex((s) => s.name === 'Logik-Spur holen')

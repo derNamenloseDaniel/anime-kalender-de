@@ -24,6 +24,11 @@ export const tempoUmgebung = (ordner) => ({
  */
 export const NODE_SCHALTER = ['--min-semi-space-size=16', '--max-semi-space-size=32']
 
+/**
+ * Derselbe Auftrag unter `strace`, alle Dateizugriffe samt Kindprozessen nach `ziel` (Lesespur, ausgewertet von tools/logik-spur.mjs).
+ */
+export const unterSpur = (auftrag, ziel) => ({ ...auftrag, befehl: 'strace', args: ['-f', '-qq', '-y', '--seccomp-bpf', '-e', 'trace=%file', '-e', 'signal=none', '-o', ziel, '--', auftrag.befehl, ...auftrag.args] })
+
 /** Unter dieser Zahl lohnt das Vorwärmen nicht (Einzelläufe, Kulissen der Tests). */
 export const VORWAERMEN_AB = 50
 /** Ein Hänger beim Vorwärmen endet hier, der Lauf wartet am Ende höchstens so lange. */

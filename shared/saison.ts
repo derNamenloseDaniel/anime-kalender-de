@@ -39,5 +39,5 @@ export const deutscherTermin = (t: Pick<Title, 'streams' | 'deErstausgabe' | 'ha
   ersterTermin(hatDeutsch(t) ? releases : releases?.filter((r) => !r.sprache))
 
 /** Ein Tonspur-Weg, dessen Deutsch nur abgeleitet ist (Joyn pauschal, Prime-Kanal erbt ohne belegten Anbieter-Weg im Titel): „Deutsch laut Anbieter“. Belegt der Anbieter-Weg sein Ja, zeigt der Kanal „Deutsch“ wie er (`anbieterBelegtKanal`). Pille und Chip fragen hier. Ein Termin belegt die Tonspur nicht; nennt ein Artikel die Sprache, wird er als Handbeleg geführt (`data/dub-confirmed.yaml`), und der Weg trägt kein `dubAbgeleitet` mehr. */
-export const istLautAnbieter = (s: Pick<StreamLink, 'dub' | 'dubAbgeleitet'> & Partial<Pick<StreamLink, 'platform' | 'kanal'>>, streams: StreamLink[]): boolean =>
+export const istLautAnbieter = (s: Pick<StreamLink, 'dub' | 'dubAbgeleitet'> & Partial<Pick<StreamLink, 'platform' | 'kanal' | 'kanaele' | 'imPrimeAbo'>>, streams: StreamLink[]): boolean =>
   s.dub === true && Boolean(s.dubAbgeleitet) && !(s.dubAbgeleitet === 'kanal-erbt' && anbieterBelegtKanal(s, streams))

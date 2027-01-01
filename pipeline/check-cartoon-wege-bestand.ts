@@ -37,7 +37,7 @@ function staffelnStimmen(t: Title, wege: StreamLink[]): boolean {
   const staffeln = staffelBereiche(t.staffeln ?? [])
   const da = new Set(wege.map((s) => `${s.teilBereich?.von}-${s.teilBereich?.bis}`))
   const ohneWeg = staffeln.filter((b) => !da.delete(`${b.von}-${b.bis}`))
-  const fehlt = fehltBeimAnbieter(t, jw[String(t.id)], wege[0]!)
+  const fehlt = fehltBeimAnbieter(t, jw, wege[0]!)
   return da.size === 0 && wege.length === staffeln.length - ohneWeg.length && ohneWeg.every((b) => fehlt(b.nr))
 }
 

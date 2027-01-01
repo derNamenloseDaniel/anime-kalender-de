@@ -1,7 +1,8 @@
 [
- {"name":"fehlende Staffel behält ihren Weg","aenderungen":[{"datei":"pipeline/lib/cartoon-wege.ts","suche":" || !fehlt(bereiche[i]!.nr))","ersetze":" || true)","zeile":72}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
- {"name":"gemessenes Nein fällt mit","aenderungen":[{"datei":"pipeline/lib/cartoon-wege.ts","suche":"je.filter((w, i) => w.dub !== undefined ||","ersetze":"je.filter((w, i) => w.dub === true ||","zeile":72}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
- {"name":"Bau reicht die fehlenden Staffeln nicht durch","aenderungen":[{"datei":"pipeline/bau/cartoon-wege.ts","suche":", fehltBeimAnbieter(t, jw[String(t.id)], s))","ersetze":")","zeile":48}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
- {"name":"gilt auch bei TMDB-Staffeln","aenderungen":[{"datei":"pipeline/bau/cartoon-wege.ts","suche":"  if (t.staffelnQuelle !== 'justwatch') return () => false\n","ersetze":"","zeile":35}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
- {"name":"gilt auch, wenn JustWatch den Anbieter nirgends nennt","aenderungen":[{"datei":"pipeline/bau/cartoon-wege.ts","suche":" && [...fuehrt.values()].some(Boolean)","ersetze":"","zeile":37}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]}
+ {"name":"fehlende Staffel behält ihren Weg","aenderungen":[{"datei":"pipeline/lib/cartoon-wege.ts","suche":" || !fehlt(bereiche[i]!.nr))","ersetze":" || true)","zeile":76}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
+ {"name":"gemessenes Nein fällt mit","aenderungen":[{"datei":"pipeline/lib/cartoon-wege.ts","suche":"teile.filter((w, i) => w.dub !== undefined ||","ersetze":"teile.filter((w, i) => w.dub === true ||","zeile":76}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
+ {"name":"der unverteilte Weg fällt mit","aenderungen":[{"datei":"pipeline/lib/cartoon-wege.ts","suche":"teile.length < 2 ? teile : ","ersetze":"","zeile":76}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
+ {"name":"Bau lässt den Schritt aus","aenderungen":[{"datei":"pipeline/bau/cartoon-wege.ts","suche":"return nurGefuehrteStaffeln(teile, bereiche, fehltBeimAnbieter(t, jw, s))","ersetze":"return teile","zeile":39}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
+ {"name":"gilt auch bei TMDB-Staffeln","aenderungen":[{"datei":"pipeline/bau/cartoon-wege.ts","suche":"  if (t.staffelnQuelle !== 'justwatch') return () => false\n","ersetze":"","zeile":52}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
+ {"name":"gilt auch, wenn JustWatch den Anbieter nirgends nennt","aenderungen":[{"datei":"pipeline/bau/cartoon-wege.ts","suche":" && [...fuehrt.values()].some(Boolean)","ersetze":"","zeile":54}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]}
 ]

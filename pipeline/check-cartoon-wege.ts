@@ -3,7 +3,7 @@
  * Anbieters ergeben genau die Staffelsumme, ein Häkchen gibt es nur aus einem Handbeleg mit Folgenbereichen, JustWatchs Ton
  * je Staffel bleibt Hinweis. Läuft in `check:logic`; der Bestandsteil steht in `check-cartoon-wege-bestand.ts`.
  */
-import { staffelBereiche, verteileWeg } from './lib/cartoon-wege.ts'
+import { nurGefuehrteStaffeln, staffelBereiche, verteileWeg } from './lib/cartoon-wege.ts'
 import { verteileWege } from './bau/cartoon-wege.ts'
 import type { StreamLink, Title } from '../shared/types.ts'
 
@@ -57,11 +57,12 @@ pruefe('JustWatch: ein Handbeleg-Weg trägt keine Kennzeichnung', jack.every((w)
 
 // Vampirina: Disney+ führt nur Staffel 1, der ganze Weg hieß verteilt „Staffel 2 bei Disney+, Sprache offen“ (01.01.2027).
 const nurErste = (nr: number) => nr > 1
-const vampirina = verteileWeg({ platform: 'disneyplus', url: 'x', dub: true, dubRanges: [{ from: 1, to: 49, dub: true }] }, bereiche(49, 49, 49), undefined, nurErste)
+const gefuehrt = (weg: StreamLink, ...folgen: number[]) => nurGefuehrteStaffeln(verteileWeg(weg, bereiche(...folgen)), bereiche(...folgen), nurErste)
+const vampirina = gefuehrt({ platform: 'disneyplus', url: 'x', dub: true, dubRanges: [{ from: 1, to: 49, dub: true }] }, 49, 49, 49)
 pruefe('Staffel, die der Anbieter nicht führt: kein Weg', teile(vampirina) === '1-49', teile(vampirina))
-const gemessen = verteileWeg({ platform: 'netflix', url: 'x', dub: true, dubRanges: [{ from: 1, to: 10, dub: true }, { from: 11, to: 20, dub: false }] }, bereiche(10, 10, 10), undefined, nurErste)
+const gemessen = gefuehrt({ platform: 'netflix', url: 'x', dub: true, dubRanges: [{ from: 1, to: 10, dub: true }, { from: 11, to: 20, dub: false }] }, 10, 10, 10)
 pruefe('Eine gemessene Staffel bleibt (Ja wie Nein), auch wenn JustWatch sie auslässt', teile(gemessen) === '1-10,11-20' && gemessen[1].dub === false, teile(gemessen))
-pruefe('Ohne Haken und Hinweis bleibt der Weg ganz, auch wenn eine Staffel fehlt', verteileWeg(ohneUrteil, bereiche(10, 10), undefined, nurErste)[0] === ohneUrteil)
+pruefe('Ohne Haken und Hinweis bleibt der Weg ganz, auch wenn eine Staffel fehlt', nurGefuehrteStaffeln([ohneUrteil], bereiche(10, 10), () => true)[0] === ohneUrteil)
 
 // Der Bau: JustWatchs Staffelnummern gelten nur bei JustWatch-Staffeln; was auf der Prüfliste steht, bleibt ganz.
 const jwBefund = {

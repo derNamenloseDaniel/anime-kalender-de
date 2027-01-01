@@ -2,6 +2,7 @@ import { gzipSync } from 'node:zlib'
 import type { Release, Title } from '../../shared/types.ts'
 import { DB_KACHEL_DATEI } from '../../shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, DB_SEITE, baueDatenbankKopf, pruefeDatenbankKopf } from '../../shared/datenbank-kopf.ts'
+import { fuelleAuf, type DuenneListe } from '../../shared/titel-rest.ts'
 import { addDays, todayIso } from '../../shared/time.ts'
 import { vorgabeListe } from '../../web/src/lib/datenbank-vorgabe.ts'
 import { log, readJson, writeJson } from '../lib/util.ts'
@@ -17,9 +18,9 @@ const kb = (n: number): string => (n / 1024).toFixed(1)
  * dazu ihre Releases und die Zahlen der ganzen Liste, für heute und für den Folgetag (`morgen`: nach Mitternacht, bis der nächste Bau läuft). Stimmt die Kopfdatei nicht mit der Liste überein, bricht der Bau ab.
  */
 export function schreibeDatenbankKopf(): void {
-  const kacheln = readJson<Title[]>(`${OUT}/${DB_KACHEL_DATEI}.json`, [])
   const cartoons = liesWestliche()
   const kern = readJson<Title[]>(`${OUT}/titles-core.json`, [])
+  const kacheln = fuelleAuf(readJson<DuenneListe>(`${OUT}/${DB_KACHEL_DATEI}.json`, { kern: '', titel: [] }), kern) ?? []
   const releases = readJson<Release[]>(`${OUT}/releases.json`, [])
   const heute = todayIso()
   const { liste, gesamt } = vorgabeListe(kacheln, cartoons, kern, releases, heute)

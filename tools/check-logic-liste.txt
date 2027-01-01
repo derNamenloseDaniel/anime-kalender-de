@@ -1329,6 +1329,7 @@ pipeline/check-news-rohbau.ts
 pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts
+pipeline/check-titel-rest.ts
 pipeline/check-datenbank-erste-liste.ts
 pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts

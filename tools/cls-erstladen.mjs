@@ -24,7 +24,7 @@ export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/datenbank?sort=ti
 /** Datendateien, die jede Ansicht braucht (Termine und Kern der Titel). */
 const KERN_DATEIEN = ['titles-core.json', 'releases.json', 'events.json']
 /** Dazu die große Titeldatei und die Suchwörter, die der Liste der Datenbank zuletzt folgen, samt dem Paket der Ansicht. */
-const DATENBANK_DATEIEN = [...KERN_DATEIEN, 'datenbank-kacheln.json', 'titles.json', 'synonyme.json', 'DatenbankBereich.js']
+const DATENBANK_DATEIEN = [...KERN_DATEIEN, 'datenbank-kacheln.json', 'titles-rest.json', 'titles.json', 'synonyme.json', 'DatenbankBereich.js']
 /** Die Textseiten stecken in einem Paket; News, Saison und „Verpasst?“ haben je ein eigenes. */
 const SEITEN_DATEIEN = [...KERN_DATEIEN, 'SeitenAnsicht.js']
 

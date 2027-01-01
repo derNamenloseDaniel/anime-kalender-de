@@ -88,9 +88,13 @@ export function loadJson<T>(path: string, opt?: NeuversuchOptionen): Promise<T> 
 /** `meta.json` wird vom Wochen-Start und vom vollen Datensatz gebraucht — ein Abruf; ein Fehlschlag wird nicht gemerkt (`gemerkt`), damit „Erneut versuchen“ neu abruft. */
 export const loadMeta = () => gemerkt('meta', () => loadJson<DataMeta>('meta.json'))
 
+/** Der Kern, einmal geholt: für den vollen Datensatz und zum Auffüllen der dünnen Titellisten (`shared/titel-rest.ts`). */
+const ladeKern = () => gemerkt('kern', () => loadJson<Title[]>('titles-core.json'))
+const titelRest = () => import('./titel-rest-laden.ts')
+
 export async function loadDataset(): Promise<Dataset> {
   const [titles, releases, events, meta] = await Promise.all([
-    loadJson<Title[]>('titles-core.json'),
+    ladeKern(),
     loadJson<Release[]>('releases.json'),
     loadJson<ReleaseEvent[]>('events.json'),
     loadMeta(),
@@ -234,7 +238,8 @@ const nurNeue: Einfuehren = (roh, data) => {
  */
 export function loadAllTitles(data: Dataset): Promise<Title[]> {
   gibGrosseFrei() /* `franchises.json` wartete auf diese Anforderung (`kopf-bild-signal.ts`, N-640) */
-  return fuehreEin(data, gemerkt('allTitles', () => loadJson<Title[]>('titles.json')), (titles, ziel) => ohneEcchi(titles.map((t) => {
+  const liste = () => titelRest().then((m) => m.ladeTitelliste(loadJson, ladeKern, imBau('titles-rest.json', KENNUNGEN)))
+  return fuehreEin(data, gemerkt('allTitles', liste), (titles, ziel) => ohneEcchi(titles.map((t) => {
     const existing = ziel.titleById.get(t.id)
     // Kuratierte Ergänzungen aus dem Kern-Datensatz nicht überschreiben. Kopie statt `Object.assign(t, …)`: `t` gehört beiden Datensätzen (~800 Titel, rund 1 ms).
     const ganz = existing ? { ...t, ...existing } : t
@@ -244,15 +249,12 @@ export function loadAllTitles(data: Dataset): Promise<Title[]> {
 }
 
 /**
- * Der Start der Datenbank: die Kachel-Datei (`shared/datenbank-kacheln.ts`, rund 565 KB gzip statt 889 KB) trägt dieselben Titel in derselben
- * Reihenfolge wie `titles.json`, nur ohne die Felder, die Liste, Filter und Suche nie lesen. Der Kern geht vor (wie in `loadAllTitles`), Ecchi
+ * Der Start der Datenbank: die Kachel-Datei (`shared/datenbank-kacheln.ts`) trägt dieselben Titel in derselben Reihenfolge wie `titles.json`, ohne die
+ * Felder, die Liste, Filter und Suche nie lesen, die Kern-Titel dünn (`shared/titel-rest.ts`). Der Kern geht vor (wie in `loadAllTitles`), Ecchi
  * bleibt ausgeblendet. Der Index (`titleById`) bleibt unberührt: Die Kachel-Titel sind nicht vollständig, das Panel holt sich die vollen.
  */
 export function loadDatenbankStart(data: Dataset): Promise<Title[]> {
-  return gemerkt('dbStart', () => loadJson<Title[]>(`${DB_KACHEL_DATEI}.json`).then((kacheln) => ohneEcchi(kacheln.map((t) => {
-    const kern = data.titleById.get(t.id)
-    return kern ? { ...t, ...kern } : t
-  }))))
+  return gemerkt('dbStart', () => Promise.all([loadJson<Title[]>(`${DB_KACHEL_DATEI}.json`), titelRest()]).then(([roh, m]) => m.kachelTitel(roh, ladeKern, data.titleById)))
 }
 
 /**

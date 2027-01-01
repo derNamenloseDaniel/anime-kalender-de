@@ -24,7 +24,8 @@ function antworter(dist) {
     const url = new URL(route.request().url())
     if (url.hostname !== 'ak.test') return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: COVER_SVG })
     const datei = path.join(dist, url.pathname === '/' ? '/index.html' : url.pathname)
-    if (!existsSync(datei)) return route.fulfill({ status: 404, body: '' })
+    /* Ohne die dünne Datei holt die Seite `titles.json`, und nur dort (und im Kern) steht die Vorgabe der Messung. */
+    if (!existsSync(datei) || url.pathname === '/data/titles-rest.json') return route.fulfill({ status: 404, body: '' })
     const roh = await readFile(datei)
     const body = TITEL_DATEI.test(url.pathname) ? JSON.stringify(mitLautFixture(JSON.parse(roh.toString('utf8')))) : roh
     return route.fulfill({ status: 200, contentType: TYPEN[path.extname(datei)] ?? 'application/octet-stream', body })

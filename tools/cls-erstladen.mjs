@@ -16,7 +16,7 @@ import { distPruefen } from './dist-frisch.mjs'
 import { browserDa } from './browser-weiche.mjs'
 import { GRENZE, clsSumme, shiftHaken } from './cls-wechsel.mjs'
 import { bestandGleichstand } from './bestand-gleichstand.mjs'
-import { GRENZE_DETAIL, dateiZaehler, detailAusgeben, detailMessen } from './cls-detail.mjs'
+import { GRENZE_DETAIL, dateiZaehler, detailAusgeben, detailMessen, titelDatei } from './cls-detail.mjs'
 
 /** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. Sortierung und Suche gehen an der Kopfdatei vorbei (PR 8001: 0,65 und 0,34). */
 export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/datenbank?sort=titel', '#/datenbank?q=wolf', '#/news', '#/saison', '#/verpasst', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
@@ -24,7 +24,7 @@ export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/datenbank?sort=ti
 /** Datendateien, die jede Ansicht braucht (Termine und Kern der Titel). */
 const KERN_DATEIEN = ['titles-core.json', 'releases.json', 'events.json']
 /** Dazu die große Titeldatei und die Suchwörter, die der Liste der Datenbank zuletzt folgen, samt dem Paket der Ansicht. */
-const DATENBANK_DATEIEN = [...KERN_DATEIEN, 'datenbank-kacheln.json', 'titles-rest.json', 'titles.json', 'synonyme.json', 'DatenbankBereich.js']
+const DATENBANK_DATEIEN = [...KERN_DATEIEN, 'datenbank-kacheln.json', 'titles.json', 'synonyme.json', 'DatenbankBereich.js']
 /** Die Textseiten stecken in einem Paket; News, Saison und „Verpasst?“ haben je ein eigenes. */
 const SEITEN_DATEIEN = [...KERN_DATEIEN, 'SeitenAnsicht.js']
 
@@ -53,9 +53,9 @@ function wochenPaarAm(dist, tag) {
   return existsSync(naechste) && tag >= JSON.parse(readFileSync(naechste, 'utf8')).von ? NAECHSTE_WOCHE : { start: WOCHE_START, rest: WOCHE_REST }
 }
 
-/** Den Rest der Woche gibt es nur, wenn sie nicht ganz in ihre Startdatei passt (`shared/wochen-teil.ts`); dann baut die Woche nach ihm noch einmal um. `uhr`: Zeitpunkt der Browser-Uhr in ms. */
+/** Den Rest der Woche gibt es nur, wenn sie nicht ganz in ihre Startdatei passt (`shared/wochen-teil.ts`); dann baut die Woche nach ihm noch einmal um. `uhr`: Zeitpunkt der Browser-Uhr in ms. Statt `titles.json` zählt die Titeldatei, die dieser Bau führt (`titelDatei`). */
 export function dateienFuer(route, dist, uhr = Date.now()) {
-  if (route !== '#/woche') return DATEIEN_JE_ROUTE[route]
+  if (route !== '#/woche') return DATEIEN_JE_ROUTE[route]?.map((n) => (n === 'titles.json' ? titelDatei(dist) : n))
   const rest = `${wochenPaarAm(dist, toIsoDate(new Date(uhr))).rest}.json`
   return existsSync(path.join(dist, 'data', rest)) ? [...DATEIEN_JE_ROUTE[route], rest] : DATEIEN_JE_ROUTE[route]
 }
@@ -198,7 +198,7 @@ export const LADEFAELLE = [
   { name: 'News abgewiesen', route: '#/news', datei: /news(-kopf)?\.json/, verhalten: 'abweisen', warteMs: 6500, erwartet: 'frei' },
   { name: 'Saison abgewiesen', route: '#/saison', datei: /saison\.json/, verhalten: 'abweisen', warteMs: 6500, erwartet: 'frei' },
   { name: 'Datenbank hängt', route: '#/datenbank?sort=titel', datei: /datenbank-kacheln\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
-  { name: 'Datenbank-Vollbestand hängt', route: '#/datenbank', datei: /titles\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
+  { name: 'Datenbank-Vollbestand hängt', route: '#/datenbank', datei: /titles(-rest)?\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei' },
   /* Die Vorgabe startet aus der Kopfdatei (N-591); hängt sie, startet nach 4 s der volle Weg (`DB_KOPF_FRIST_MS`), die Liste steht und der Fuß ist da. */
   /* Hier steht nie ein Platzhalter (bis 4 s ist die Seite gar nicht aufgebaut, der Fuß fehlt): kein eindeutiges Ereignis, `ohnePlatz` hält die feste Zeit (N-781). */
   { name: 'Datenbank-Kopf hängt', route: '#/datenbank', datei: /datenbank-kopf\.json/, verhalten: 'haengen', warteMs: 9500, erwartet: 'frei', ohnePlatz: true },

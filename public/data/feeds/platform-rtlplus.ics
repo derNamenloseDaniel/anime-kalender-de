@@ -11,19 +11,8 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:auto-5000004-rtlplus@2026-12-24@anime-kalender-de
-DTSTAMP:20261231T211307Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Das letzte Einhorn (neu bei RTL+) (laut Anime2You)
-DESCRIPTION:Plattform: RTL+\nRelease-Art: Film\nDer Film ist ab diesem Tag 
- im Angebot.\nLaut Anime2You\, vom Anbieter noch nicht bestätigt.\nUhrzeit
-  noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/26539/
-CATEGORIES:RTL+
-END:VEVENT
-BEGIN:VEVENT
 UID:auto-165159-rtlplus-staffel-3@2026-12-25@anime-kalender-de
-DTSTAMP:20261231T211307Z
+DTSTAMP:20270101T114428Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Beyblade X Staffel 3 – Folge 131

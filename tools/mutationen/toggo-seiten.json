@@ -729,7 +729,7 @@
   "aenderungen": [
    {
     "datei": "pipeline/check-toggo-seiten-bestand.ts",
-    "suche": "!laufzeitPasst(t.runtimeMin, masse.minuten)",
+    "suche": "!laufzeitPasst(t.runtimeMin, masse.minuten * (HALBE_FOLGEN.has(t.id) ? 2 : 1))",
     "ersetze": "false"
    }
   ]
@@ -759,5 +759,8 @@
     "ersetze": "[w.url]"
    }
   ]
- }
+ },
+  {"name":"Laufzeit: halbe Folgen nicht verdoppelt","aenderungen":[{"datei":"pipeline/check-toggo-seiten-bestand.ts","suche":"(HALBE_FOLGEN.has(t.id) ? 2 : 1)","ersetze":"1"}],"tests":["npx tsx pipeline/check-toggo-seiten-bestand-lauf.ts"]},
+  {"name":"Laufzeit: für jeden Titel verdoppelt","aenderungen":[{"datei":"pipeline/check-toggo-seiten-bestand.ts","suche":"(HALBE_FOLGEN.has(t.id) ? 2 : 1)","ersetze":"2"}],"tests":["npx tsx pipeline/check-toggo-seiten-bestand-lauf.ts"]},
+  {"name":"Laufzeit: gelistete Titel ganz ausgenommen","aenderungen":[{"datei":"pipeline/check-toggo-seiten-bestand.ts","suche":"masse !== undefined && !laufzeitPasst","ersetze":"masse !== undefined && !HALBE_FOLGEN.has(t.id) && !laufzeitPasst"}],"tests":["npx tsx pipeline/check-toggo-seiten-bestand-lauf.ts"]}
 ]

@@ -11,7 +11,7 @@ Antworten steht in [07-alle-anbieter.md](07-alle-anbieter.md).
 |---|---|---|---|
 | 1 | 2026-12-31 | Mary und die Blume der Hexen | [Hauptserie]() |
 
-## Nur angenommen, Seite nie gelesen (64)
+## Nur angenommen, Seite nie gelesen (62)
 
 Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 
@@ -53,8 +53,6 @@ Auf der Seite steht „deutsch“, gesehen hat es niemand. Antworten wie oben.
 | Higurashi: When They Cry Gou | 114446 | [öffnen](https://www.joyn.de/serien/higurashi-when-they-cry-gou) |
 | K: Seven Stories Movie 1 - R:B - Blaze | 21798 | [öffnen](https://www.joyn.de/filme/k-seven-stories-movie-5) |
 | K: Seven Stories Movie 2 - Side:Blue - Like Sirius | 102346 | [öffnen](https://www.joyn.de/filme/k-seven-stories-movie-2) |
-| Digimon Adventure tri. - Chapter 3: Confession | 21596 | [öffnen](https://www.joyn.de/filme/digimon-adventure-tri-chapter-3-confession) |
-| Digimon Adventure tri. - Chapter 1: Reunion | 20802 | [öffnen](https://www.joyn.de/filme/digimon-adventure-tri-chapter-1-reunion) |
 | To Love Ru: Darkness | 13663 | [öffnen](https://www.joyn.de/serien/to-love-ru-darkness) |
 | Higurashi: When They Cry Sotsu | 131149 | [öffnen](https://www.joyn.de/serien/higurashi-when-they-cry-gou) |
 | Eyeshield 21 | 15 | [öffnen](https://www.joyn.de/serien/eyeshield-21) |

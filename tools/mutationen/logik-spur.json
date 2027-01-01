@@ -2,7 +2,7 @@
   { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
   {"name":"logik-spur ohne Stand: ausgenommene Datei auslassbar","aenderungen":[{"datei":"tools/logik-spur.mjs","suche":"(!zaehlt(pfad) || IGNORIERT.test(pfad))","ersetze":"IGNORIERT.test(pfad)","zeile":27}],"tests":["node tools/logik-spur.test.mjs"]},
   {"name":"logik-spur ohne Stand: ignorierte Datei auslassbar","aenderungen":[{"datei":"tools/logik-spur.mjs","suche":"(!zaehlt(pfad) || IGNORIERT.test(pfad))","ersetze":"!zaehlt(pfad)","zeile":27}],"tests":["node tools/logik-spur.test.mjs"]},
-  {"name":"logik-spur ohne Stand: Auflistung egal","aenderungen":[{"datei":"tools/logik-spur.mjs","suche":"|| (auflistung && ohneStand(`${pfad}/x`))","ersetze":"","zeile":64}],"tests":["node tools/logik-spur.test.mjs"]},
+  {"name":"logik-spur ohne Stand: Auflistung egal","aenderungen":[{"datei":"tools/logik-spur.mjs","suche":"|| (auflistung && ohneStand(`${pfad}/x.png`))","ersetze":"","zeile":64}],"tests":["node tools/logik-spur.test.mjs"]},
   {"name":"logik-spur Netz egal","aenderungen":[{"datei":"tools/logik-spur.mjs","suche":"if (netz(zeile)) immer ??= 'spricht mit dem Netz'","ersetze":"","zeile":58}],"tests":["node tools/logik-spur.test.mjs"]},
   {"name":"logik-spur Netz: Namensauflösung egal","aenderungen":[{"datei":"tools/logik-spur.mjs","suche":"zeile.includes('htons(53)') || ","ersetze":"","zeile":29}],"tests":["node tools/logik-spur.test.mjs"]},
   {"name":"logik-spur strace: connect fehlt","aenderungen":[{"datei":"tools/lauf-tempo.mjs","suche":"'trace=%file,connect'","ersetze":"'trace=%file'","zeile":30}],"tests":["node tools/logik-spur.test.mjs"]},

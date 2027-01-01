@@ -59,6 +59,7 @@ try {
     gleich(spur(oeffne(pfad)).immer, `fasst ${pfad} ohne Dateistand an`, `ohne Stand: ${pfad}`)
   }
   gleich(spur(oeffne(`${D}/ann-raw`, 'O_RDONLY|O_DIRECTORY')).immer, `fasst ${D}/ann-raw ohne Dateistand an`, 'Auflistung eines Ordners ohne Dateistände')
+  gleich(spur(oeffne('public/og', 'O_RDONLY|O_DIRECTORY')).immer, 'fasst public/og ohne Dateistand an', 'dort liegen Bot-Bilder ohne Dateistand')
   const muster = readFileSync(join(WURZEL, '.gitignore'), 'utf8').split(/\r?\n/).filter((z) => /^(data|daniel-zum-abarbeiten|public\/og|extension\/offene-)/.test(z))
   assert.ok(muster.length >= 5, 'die Regeln der .gitignore sind gelesen')
   for (const m of muster) {

@@ -61,7 +61,7 @@ export function auswerten(text, wurzel, datei) {
       if (geoeffnet && pfad.startsWith('.git/')) immer ??= 'liest git'
       else if (UNSICHTBAR.test(pfad)) immer ??= `fasst ${pfad.split('/').slice(0, 2).join('/')} an`
       else if (wechsel && ORDNER.test(pfad)) immer ??= `wechselt nach ${pfad}`
-      else if (ohneStand(pfad) || (auflistung && ohneStand(`${pfad}/x`))) immer ??= `fasst ${pfad} ohne Dateistand an`
+      else if (ohneStand(pfad) || (auflistung && ohneStand(`${pfad}/x.png`))) immer ??= `fasst ${pfad} ohne Dateistand an`
       else if (auflistung && ORDNER.test(pfad)) ordner.add(pfad)
       else if (BEWEGLICH.test(pfad)) liest.add(pfad)
     }

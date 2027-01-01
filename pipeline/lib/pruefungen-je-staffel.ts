@@ -32,6 +32,9 @@ interface Seite {
 /** TMDBs Staffeln eines Cartoons; sie stehen nur in `data/cartoons.json`. */
 const tmdbStaffeln = (id: number): CartoonStaffel[] | undefined => ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))[id]?.staffeln
 
+/** Die eigenen Staffelgrößen eines Cartoons, wo ihre Summe zu seiner Folgenzahl passt. */
+export const eigenerSchnitt = (titel: ListenCartoon): number[] | undefined => (titel.id < 0 ? passenderSchnitt(titel, () => tmdbStaffeln(titel.id))?.map((s) => s.folgen) : undefined)
+
 /** Nur Disney+ zählt je Staffel neu und meldet dabei eine Liste, in der die Größe fehlen kann. */
 export function ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln = [] }: Seite): GruppeJeStaffel {
   if (gruppe.some((m) => m.plattform !== 'disneyplus')) return { nichtAngekommen: [] }

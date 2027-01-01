@@ -17,7 +17,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { hatGemessenesJa, nichtGefuehrtZeilen } from './lib/beleg-nicht-gefuehrt.ts'
 import { wegGiltGanzerAdresse, wegWiderspruchtSich } from './lib/weg-entwerten.ts'
-import { amazonTitelAdresse, echteAmazonAdresse } from './lib/amazon-adresse.js'
+import { echteAmazonAdresse } from './lib/amazon-adresse.js'
 import { resolve } from 'node:path'
 import {
   beschreibeBereiche,
@@ -29,7 +29,8 @@ import { ladeAdnStaffelzuordnung } from './lib/adn-staffelzuordnung.ts'
 import { leseAnbieterStaffeln, summeFuerGruppe } from './lib/staffelsumme-gruppe.ts'
 import { ergaenzeUmEntfernte, mitEntfernten, staffelnMitAdresse } from './lib/entfernte-verweise.ts'
 import { log, readJson, ROOT, warn } from './lib/util.ts'
-import { bekannteNetflixStaffeln } from './lib/netflix-staffeln-bekannt.ts'
+import { type ReiheUrteil } from './lib/anbieterstaffeln-reihe.ts'
+import { ordneOhneNummer } from './lib/pruefungen-staffel-unbekannt.ts'
 import { adressKern, loadDubChecks } from './lib/dub-confirmed.ts'
 import { haengeBelegeAn } from './lib/belege-anhaengen.ts'
 import { kanalOhneAussage, ladeKanalJa } from './lib/kanal-nachmessung-laden.ts'
@@ -43,7 +44,7 @@ import { grundNirgends, gruendeJeMeldung, GRUND_UMLEITUNG, schreibeLiegen, type 
 import { seiteFremd } from './lib/meldung-seite.ts'
 import { passtZuAndererStaffel } from './lib/folgenzahl-andere-staffel.ts'
 import { ladePruefTitel } from './lib/pruef-titel.ts'
-import { KEIN_GTI_URTEIL, ladeGtiLage, titelDerPruefung, titelUeberGti } from './lib/prime-gti-titel.ts'
+import { KEIN_GTI_URTEIL, ladeGtiLage, titelDerPruefung } from './lib/prime-gti-titel.ts'
 import { OFFEN, PRUEFUNGEN_ABHAKEN, quittiereGemerkte } from './lib/spaeter-quittieren.ts'
 import { schalterOderAbbruch } from './lib/schalter.ts'
 import { gemeldeteFolgen, pruefeFolgenzahl, titelMitName } from './lib/meldungs-auffaelligkeiten.ts'
@@ -58,7 +59,7 @@ import { staffelEinsFremdeSeite } from './lib/pruefungen-staffel-eins.ts'
 import { nimmStaffelseiten } from './lib/pruefungen-staffelseite.ts'
 import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
 import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
-import { ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
+import { meldungsArchiv, ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
 import { merkeAnbieterStruktur } from './lib/anbieter-struktur-merken.ts'
 import { ergaenzeVorschlagsAdressen } from './lib/pruefungen-adressen-ergaenzen.ts'
 import { ordneNachFolgentitel } from './lib/folgentitel-nebenausgabe.ts'
@@ -290,6 +291,7 @@ for (const p of staffelseiten.rest) {
 let ueberFolgentitel = 0
 
 /** Die Reihe je Titel, aus dem gebauten Datensatz. */
+const archiv = meldungsArchiv(`${WORKER}/pruefung`, TOKEN)
 const reiheVon = reiheJeTitel(JSON.parse(readFileSync(resolve(ROOT, 'public/data/franchises.json'), 'utf8')) as Record<string, Reiheneintrag[]>)
 for (const gruppe of jeAdresse.values()) {
   abschnitte.push({ gruppe, ab: ohneZuordnung.length })
@@ -422,6 +424,8 @@ for (const gruppe of jeAdresse.values()) {
     ergänzt um Namen wie „Golden Kamuy 4". Lässt sich die Staffel nicht
     bestimmen, wird die Meldung nicht geschrieben und bleibt im Briefkasten.
   */
+  /* Die Staffelliste des Anbieters hat Titel und Bereiche bestimmt (`anbieterstaffeln-reihe.ts`). */
+  let ausReihe: ReiheUrteil | undefined
   {
     /*
       **Nur, wenn die ganze Gruppe eine Staffel meint** (18.09.2026). Eine Gruppe ist
@@ -473,38 +477,16 @@ for (const gruppe of jeAdresse.values()) {
         ids = ziel
         nachStaffelZugeordnet++
       } else if (!ziel.length && ids.some((id) => nummern.has(id))) {
-        /*
-          **Die Seite der Staffel kennt den Titel, auch wenn die Zählung ihn nicht kennt.**
-
-          Unsere Staffelnamen ergeben nicht immer eine Nummer: „KonoSuba 2" trägt die Zwei,
-          „KonoSuba: God's Blessing on This Wonderful World! 2" aber erst am Ende eines
-          langen Namens, und `staffelNummern()` findet sie dort nicht. Die Meldung lag
-          deshalb seit dem 19.09.2026 im Briefkasten, obwohl der Weg zur Staffel-2-Seite
-          von Hand eingetragen war. Steht `seiten_kennung` als Verweis an genau einem
-          Titel, ist die Frage beantwortet (20.09.2026).
-        */
-        const kennung = String(p.seiten_kennung ?? '').trim()
-        const ausSeite = /^[A-Z0-9]{10,26}$/.test(kennung)
-          ? (nachUrl.get(schluesselAdresse(amazonTitelAdresse(kennung))) ?? [])
-          : []
-        const seitenGti = ausSeite.length || !kennung ? KEIN_GTI_URTEIL : titelUeberGti({ url: amazonTitelAdresse(kennung), deutsch: false }, gtiLage)
-        const eindeutig = seitenGti.art === 'titel' ? [seitenGti.id] : [...new Set(ausSeite)]
-        /*
-          **Kennt die Adresse Netflix' eigene Staffelaufteilung, verteilt die weiter unten**
-          (22.09.2026). Haikyu!! TO THE TOP ist bei Netflix „Staffel 4" (E1–13, E14–25, OVA
-          E26–27); unsere Titel heißen „To the Top" ohne Zahl, `staffelNummern()` findet keine 4,
-          und 25 Meldungen blieben liegen — obwohl `anbieter-staffeln.json` die Aufteilung kennt
-          und `ordneMeldungZu()` genau damit am 10.09.2026 richtig zugeordnet hatte.
-        */
-        const bekannt = bekannteNetflixStaffeln(p.url, anbieterStruktur)
-        if (eindeutig.length === 1) {
-          log(`Staffel ${staffelNr} von ${p.url}: Seite ${kennung} gehört zu ${eindeutig[0]}`)
-          ids = eindeutig
+        const u = await ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste, archiv, nachUrl, gtiLage, anbieterStruktur, belege: handbelege })
+        if (u.art === 'titel' || u.art === 'reihe') {
+          ids = u.ids
+          if (u.art === 'reihe') ausReihe = u.urteil
           nachStaffelZugeordnet++
-        } else if (bekannt.some((st) => st.seq === staffelNr)) {
-          log(`Staffel ${staffelNr} von ${p.url}: über Netflix' Staffelaufteilung verteilt`)
-        } else {
-          liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Staffel ${staffelNr} in der Reihe nicht zu bestimmen`, ids, `Seite ${kennung || p.url} als Verweis an den Titel von Staffel ${staffelNr} eintragen`)
+        } else if (u.art === 'schon') {
+          for (const x of gruppe) erledigteIds.add(x.id)
+          continue
+        } else if (u.art === 'offen') {
+          liegenGeblieben(offenGeblieben, ohneZuordnung, p, u.grund, ids, u.zuTun)
           continue
         }
       }
@@ -625,7 +607,7 @@ for (const gruppe of jeAdresse.values()) {
   for (const x of gruppe) if (!riegelIds.has(x.id)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
   /* Ein Cartoon mit vielen Disney+-Staffeln: jede zählt für sich, statt alle übereinander (Die Simpsons, 27.12.2026). */
-  const { cartoon, nichtAngekommen } = ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
+  const { cartoon, nichtAngekommen } = ausReihe ? { cartoon: ausReihe, nichtAngekommen: [] } : ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
   const summenGrund = staffeln.length === 1 && !cartoon && !alleUeberFolgentitel ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
   if (summenGrund && gruppe.some((x) => x.folge_nr != null)) {
     liegenGeblieben(offenGeblieben, ohneZuordnung, p, summenGrund, ids, 'Folgenzählung klären')
@@ -701,6 +683,8 @@ for (const gruppe of jeAdresse.values()) {
     if (gekappt !== eigene) warn(`Titel ${id}: ${beschreibeBereiche(eigene)} über der Folgenzahl ${t?.episodes} — ${gekappt.length ? 'gekappt' : 'verworfen'}`)
     if ((cartoon || gekappt !== eigene) && !gekappt.length) continue
     eigene = gekappt
+    /* Der Beleg aus der Staffelliste gilt der Serie: Er steht an ihrer Adresse, beim Folgetitel an der gelesenen Seite. */
+    const belegP = ausReihe && !ausReihe.eigeneSeite ? { ...p, seiten_kennung: null } : p
 
     /**
      * **Ein Eintrag ohne Aussage darf gar nicht erst entstehen.**
@@ -745,7 +729,7 @@ for (const gruppe of jeAdresse.values()) {
       continue
     }
 
-    kopfZeilenDerGruppe({ zeilen, id, t, p, gruppe })
+    kopfZeilenDerGruppe({ zeilen, id, t, p: belegP, gruppe })
     urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, verteilbar, adnJeTitel, sprachen, widerspruch, notizJeStaffel, id, summe, staffelnGemessen: cartoon?.staffeln })
     uebernommen++
     geschrieben++

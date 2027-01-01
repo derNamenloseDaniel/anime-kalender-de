@@ -7129,5 +7129,48 @@
       "primevideo"
     ],
     "inhaltAm": "2026-12-30"
-  }
+  },
+  "auto-4898-adn": {
+    "tmdbId": 50712,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/tv/50712-hei-zhi-shi/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Crunchyroll Amazon Channel",
+        "kind": "flatrate"
+      }
+    ],
+    "providers": [
+      "crunchyroll"
+    ],
+    "inhaltAm": "2027-01-01"
+  },
+  "auto-6707-adn": {},
+  "auto-20606-adn": {},
+  "auto-20670-adn": {},
+  "auto-21425-adn": {
+    "tmdbId": 432131,
+    "fsk": 16,
+    "justwatchUrl": "https://www.themoviedb.org/movie/432131-book-of-the-atlantic/watch?locale=DE",
+    "offers": [
+      {
+        "name": "Crunchyroll",
+        "kind": "flatrate"
+      },
+      {
+        "name": "Amazon Video",
+        "kind": "rent"
+      }
+    ],
+    "providers": [
+      "crunchyroll",
+      "primevideo"
+    ],
+    "inhaltAm": "2027-01-01"
+  },
+  "adn-1311-s2-synchro-20270125": {}
 }

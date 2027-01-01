@@ -9,6 +9,12 @@ export function reiheJeTitel(reihen: Record<string, Reiheneintrag[]>): Map<numbe
   return reiheVon
 }
 
+/** Die Serien einer Reihe in Ausstrahlungsreihenfolge, ohne Beiwerk und Werbung. */
+export const hauptStaffeln = (reihe: Reiheneintrag[]): Reiheneintrag[] =>
+  reihe
+    .filter((m) => (m.format === 'TV' || m.format === 'ONA') && !m.beiwerk && !istWerbeEintrag(m))
+    .sort((a, b) => ausstrahlungsZeit(a).localeCompare(ausstrahlungsZeit(b)) || a.id - b.id)
+
 /**
  * Staffelnummer je Hauptstaffel einer Reihe — nur wenn die Reihe mehr als eine hat.
  *
@@ -27,9 +33,7 @@ export function reiheJeTitel(reihen: Record<string, Reiheneintrag[]>): Map<numbe
  * der Position oder dem Neuzählen nach einer Unterserien-Nummer meldet keine Prüfung, sie stehen hier.
  */
 export function staffelNummern(reihe: Reiheneintrag[]): Map<number, number> {
-  const haupt = reihe
-    .filter((m) => (m.format === 'TV' || m.format === 'ONA') && !m.beiwerk && !istWerbeEintrag(m))
-    .sort((a, b) => ausstrahlungsZeit(a).localeCompare(ausstrahlungsZeit(b)) || a.id - b.id)
+  const haupt = hauptStaffeln(reihe)
   const aus = new Map<number, number>()
   if (haupt.length < 2) return aus
   const kopf = haupt[0]!.name

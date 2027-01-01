@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2026-12-31 · 9 offen_
+_Stand 2027-01-01 · 14 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -17,6 +17,12 @@ hinter einem /dp/ kann eine DVD liegen.
 - aniSearch nennt: <https://www.amazon.de/dp/B0GYJGQQY5?tag=anisearch.de-21> — passt das?
 - **Antwort:** 
 
+## Appleseed XIII: Tartaros
+
+- Anbieter: **primevideo** · unser Titel 10689
+- war verlinkt als: <https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video>
+- **Antwort:** 
+
 ## Attack on Titan
 
 - Anbieter: **primevideo** · unser Titel 16498
@@ -24,11 +30,29 @@ hinter einem /dp/ kann eine DVD liegen.
 - aniSearch nennt: <https://www.amazon.de/gp/video/detail/0OBFWER39MSK6AW8LH870ZI3IY?ref_=atv_dl_rdr> — passt das?
 - **Antwort:** 
 
+## Basilisk: Chronik der Koga-Ninja
+
+- Anbieter: **primevideo** · unser Titel 67
+- war verlinkt als: <https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video>
+- **Antwort:** 
+
+## Bikini Warriors
+
+- Anbieter: **primevideo** · unser Titel 21192
+- war verlinkt als: <https://www.amazon.de/s?k=Bikini%20Warriors&i=instant-video>
+- **Antwort:** 
+
 ## Die Biene Maja
 
 - Anbieter: **primevideo** · unser Titel 2571
 - war verlinkt als: <https://www.amazon.de/s?k=Die%20Biene%20Maja&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/exec/obidos/ASIN/B013PQII9K/anisearch.de-21/> — passt das?
+- **Antwort:** 
+
+## Eureka Seven
+
+- Anbieter: **primevideo** · unser Titel 237
+- war verlinkt als: <https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video>
 - **Antwort:** 
 
 ## Hanasaku Iroha the Movie: Home Sweet Home
@@ -49,6 +73,12 @@ hinter einem /dp/ kann eine DVD liegen.
 - Anbieter: **primevideo** · unser Titel 9181
 - war verlinkt als: <https://www.amazon.de/s?k=Motto%20To%20Love-Ru%3A%20Trouble&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/dp/B0CBD6QYVQ?tag=anisearch.de-21> — passt das?
+- **Antwort:** 
+
+## Wanna Be the Strongest in the World!
+
+- Anbieter: **primevideo** · unser Titel 11763
+- war verlinkt als: <https://www.amazon.de/s?k=Wanna%20Be%20the%20Strongest%20in%20the%20World!&i=instant-video>
 - **Antwort:** 
 
 ## Wickie und die starken Männer

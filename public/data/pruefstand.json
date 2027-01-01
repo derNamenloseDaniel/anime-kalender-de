@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-31T23:10:23.942Z",
+ "erzeugtAm": "2027-01-01T15:26:06.466Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -7,8 +7,12 @@
    "gemeldet": 1583,
    "gesamt": 1613,
    "offen": 30,
-   "ohneSeite": 2,
+   "ohneSeite": 6,
    "suchAdressen": [
+    "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
+    "https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video",
+    "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
+    "https://www.amazon.de/s?k=Bikini%20Warriors&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
@@ -488,21 +492,12 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 971,
-   "gesamt": 1108,
-   "offen": 137,
+   "gemeldet": 1009,
+   "gesamt": 1111,
+   "offen": 102,
    "ohneSeite": 17,
-   "ziel": "https://www.netflix.com/title/81608820",
+   "ziel": "https://www.netflix.com/title/81272431",
    "ziele": [
-    {
-     "url": "https://www.netflix.com/title/81608820",
-     "titel": "Cosmo & Wanda – Ein neuer Wunsch",
-     "staffeln": [
-      1,
-      2
-     ],
-     "film": false
-    },
     {
      "url": "https://www.netflix.com/title/81272431",
      "titel": "Numberblocks",
@@ -616,126 +611,12 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/81306317",
-     "titel": "Splinter Cell: Deathwatch",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81936702",
-     "titel": "Die Abenteuer der Teenage Mutant Ninja Turtles",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81936142",
-     "titel": "Der unglaubliche digitale Zirkus",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80115119",
-     "titel": "Ollies Odyssee",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80993597",
-     "titel": "Action Pack",
-     "staffeln": [
-      1,
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81112503",
-     "titel": "Transformers: BotBots",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81593310",
-     "titel": "Teletubbies",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80222892",
-     "titel": "I Heart Arlo",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80240923",
-     "titel": "Worn Stories",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80994664",
-     "titel": "City of Ghosts",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81154899",
-     "titel": "Die Oktonauten auf dem Festland",
-     "staffeln": [
-      1,
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81035124",
-     "titel": "True: Terrific Tales",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81063145",
-     "titel": "Word Party Songs",
-     "staffeln": [
-      1
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/81397437",
      "titel": "Rainbow High",
      "seit": "2026-11-12",
      "staffeln": [
       2,
       3
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81056491",
-     "titel": "True Tunes",
-     "staffeln": [
-      1
      ],
      "film": false
     },
@@ -777,14 +658,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/70171947",
-     "titel": "Mission Scooby-Doo",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/70234440",
      "titel": "My Little Pony - Freundschaft ist Magie",
      "staffeln": [
@@ -799,19 +672,6 @@
      "titel": "Die fantastische Welt von Gumball",
      "staffeln": [
       2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/70252973",
-     "titel": "LEGO Ninjago: Meister des Spinjitzu",
-     "staffeln": [
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
      ],
      "film": false
     },
@@ -989,22 +849,11 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/80237347",
-     "titel": "Go! Go! Cory Carson",
-     "staffeln": [
-      3,
-      6
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/81033141",
      "titel": "Mighty Express",
      "staffeln": [
-      4,
       5,
-      6,
-      7
+      6
      ],
      "film": false
     },
@@ -1012,23 +861,13 @@
      "url": "https://www.netflix.com/title/81047300",
      "titel": "Ein Lustiges Hundeleben",
      "staffeln": [
-      2,
-      3,
-      4
+      3
      ],
      "film": false
     },
     {
      "url": "https://www.netflix.com/title/81050118",
      "titel": "LEGO Friends - Freundinnen auf Mission",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81092963",
-     "titel": "Human Resources",
      "staffeln": [
       2
      ],
@@ -1067,27 +906,11 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/81572564",
-     "titel": "Barbie Mysteries",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/81580433",
      "titel": "Emily Erdbeer",
      "staffeln": [
       1,
       2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81700960",
-     "titel": "LEGO Friends: Das nächste Kapitel",
-     "staffeln": [
-      3
      ],
      "film": false
     },
@@ -1099,17 +922,9 @@
       3
      ],
      "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81937398",
-     "titel": "Pantheon",
-     "staffeln": [
-      1
-     ],
-     "film": false
     }
    ],
-   "naechster": "Cosmo & Wanda – Ein neuer Wunsch",
+   "naechster": "Numberblocks",
    "bekannt": {
     "70205012": 26,
     "70297439": 52,
@@ -1212,6 +1027,37 @@
     "5ecc8b00-79fd-4c1a-81ed-f44260ef38d4": 13,
     "8220ebf4-997c-4874-816d-4fdaa82c4ebb": 26
    }
+  },
+  {
+   "name": "Suchadressen",
+   "plattform": "suchadressen",
+   "gemeldet": 0,
+   "gesamt": 4,
+   "offen": 4,
+   "titel": 0,
+   "ohneSeite": 4,
+   "ziel": "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
+   "ziele": [
+    {
+     "url": "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
+     "titel": "Appleseed XIII: Tartaros"
+    },
+    {
+     "url": "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
+     "titel": "Basilisk: Chronik der Koga-Ninja"
+    },
+    {
+     "url": "https://www.amazon.de/s?k=Bikini%20Warriors&i=instant-video",
+     "titel": "Bikini Warriors"
+    },
+    {
+     "url": "https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video",
+     "titel": "Eureka Seven"
+    }
+   ],
+   "naechster": "Appleseed XIII: Tartaros",
+   "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
+   "ungeklaert": 10
   }
  ]
 }

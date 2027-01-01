@@ -11,7 +11,8 @@ import { regeln } from '../tools/pruef-bestand.mjs'
 import { readJson } from './lib/util.ts'
 import { ordneBlockZu, folgenZuTitel, unsereFolgen, type CartoonFolge, type UnsereFolge } from './lib/episodentitel-block.ts'
 import { fremdeStellen } from './lib/folgentitel-fremd.ts'
-import { blockUrteile, folgenlisteVon, nummerUeberBlock, probelisten, type BlockEingang } from './lib/titel-bloecke.ts'
+import { istDoppelfolge, teileBlock, teileVon } from './lib/doppelfolgen.ts'
+import { blockUrteile, folgenlisteVon, nummernUeberBlock, probelisten, type BlockEingang } from './lib/titel-bloecke.ts'
 import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
 import { ordneMeldungZu, ordneNachStaffelliste, type AnbieterStaffel } from './lib/folgenbereiche.ts'
 
@@ -62,8 +63,8 @@ function pruefeBloecke(name: string, liste: UnsereFolge[] | null, groessen: numb
     pruefe(`Block ${st.seq}: sicher mit Versatz ${davor}`, urteil?.sicher === true && urteil.versatz === davor, urteil)
     const rand = blockUrteile(meldungen(liste, st.seq, st.erste, davor + 1, davor + st.folgen, true), a, liste).get(st.seq)
     pruefe(`Block ${st.seq}: auch nur Anfang und Ende (E1 + E${st.folgen}) genügen`, rand?.sicher === true && rand.versatz === davor, rand)
-    const nr = nummerUeberBlock(eingang[eingang.length - 1]!, a, blockUrteile(eingang, a, liste))
-    pruefe(`Block ${st.seq}: letzte Folge ist unsere Nr. ${davor + st.folgen}`, nr === davor + st.folgen, nr)
+    const nr = nummernUeberBlock(eingang[eingang.length - 1]!, a, blockUrteile(eingang, a, liste))
+    pruefe(`Block ${st.seq}: letzte Folge ist unsere Nr. ${davor + st.folgen}`, String(nr) === String(davor + st.folgen), nr)
     davor += st.folgen
   }
   const unser = [{ id: 1, titel: name, folgen: summe }]
@@ -201,6 +202,59 @@ const zuStaffel3 = (seqs: number[], von: number) => blockUrteile(
 pruefe('Staffelliste 1–3: Staffel 3 zählt ab Versatz 20, sicher', zuStaffel3([1, 2, 3], 21)?.sicher === true, zuStaffel3([1, 2, 3], 21))
 pruefe('Staffelliste ohne Staffel 1 (2, 3): keine Zählung, bleibt Widerspruch', streitig(zuStaffel3([2, 3], 11)!), zuStaffel3([2, 3], 11))
 
+/** Ada Twist, Peppa Wutz und Alvinnn!!! bei Netflix (01.01.2027): eine Folge des Anbieters sind zwei von uns, jede mit eigenem Titel. */
+console.log('\nDoppelfolgen in Teilen zählen')
+const KURZ = -999001
+probelisten.set(KURZ, lang)
+type Folge = { seq: number; nr: number; teile: number[]; befund?: string; ohneTitel?: boolean }
+const doppelt = (seq: number, paare: number[][]): Folge[] => paare.map((teile, i) => ({ seq, nr: i + 1, teile }))
+const verteilt = (folgen: Folge[], groessen: Array<[number, number]>) => {
+  const v = verteileMeldungen(
+    folgen.map((f) => ({ staffel: f.seq, folge_nr: f.nr, befund: f.befund ?? 'dub', plattform: 'netflix', notiz: f.ohneTitel ? 'Netflix' : `Folge ${f.nr}: ${f.teile.map((n) => lang[n - 1]?.de ?? `Fremd ${n} im Test`).join(' / ')} — Netflix: Staffel ${f.seq}` })),
+    groessen.map(([seq, folgenZahl]) => ({ seq, name: `Staffel ${seq}`, folgen: folgenZahl, erste: 1 })), [{ id: KURZ, titel: 'Kurzfolgen', folgen: 40 }])
+  return { nr: (v.jeStaffel.get(KURZ) ?? []).map((x) => x.folge).join(), nein: (v.jeStaffel.get(KURZ) ?? []).filter((x) => !x.dub).map((x) => x.folge).join(), alle: v.alleUeberFolgentitel, offen: v.zuPruefen.length }
+}
+pruefe('teileVon trennt an „ / “, ein Titel ohne bleibt ganz', teileVon('A / B / C').join() === 'A,B,C' && teileVon('Fate/Zero').join() === 'Fate/Zero')
+pruefe('istDoppelfolge: nur mit „ / “, fehlender Titel nie', istDoppelfolge('A / B') && !istDoppelfolge('Fate/Zero') && !istDoppelfolge(null))
+const geteilt = teileBlock(new Map([[1, 'A'], [2, 'B / C']]), 2)
+pruefe('teileBlock zählt die Teile durch, ohne „ / “ oder mit Lücke nichts', JSON.stringify(geteilt?.nummern) === '[[1],[2,3]]' && teileBlock(new Map([[1, 'A']]), 1) === null && teileBlock(new Map([[2, 'B / C']]), 2) === null, geteilt)
+const S1 = doppelt(1, [[1, 2], [3, 4], [5, 6]])
+const S2 = doppelt(2, [[7, 8], [9, 10], [11, 12]])
+const beide = verteilt([...S1, ...S2], [[1, 3], [2, 3]])
+pruefe('zwei Staffeln zu drei Doppelfolgen: unsere Folgen 1–12, alle über Titel', beide.nr === '1,2,3,4,5,6,7,8,9,10,11,12' && beide.alle, beide)
+const gemischtLang = verteilt(doppelt(1, [[1], [2, 3], [4]]), [[1, 3]])
+pruefe('Doppelfolge zwischen einzelnen: 1, 2+3, 4', gemischtLang.nr === '1,2,3,4', gemischtLang)
+const nein = verteilt([...S1.slice(0, 2), { ...S1[2]!, befund: 'kein_dub' }], [[1, 3]])
+pruefe('ohne deutschen Ton gilt für beide Teile', nein.nein === '5,6', nein)
+const spaet = verteilt(doppelt(5, [[21, 22], [23, 24]]), [[5, 2]])
+pruefe('nur Staffel 5 gemeldet: die Titel allein nennen die Folgen 21–24', spaet.nr === '21,22,23,24', spaet)
+const quer = verteilt([...S1, ...doppelt(2, [[9, 8], [7, 10], [12, 11]])], [[1, 3], [2, 3]])
+pruefe('Staffel anders sortiert: jeder Teil bekommt die Nummer seines Titels', quer.nr === '1,2,3,4,5,6,9,8,7,10,12,11', quer)
+const querLuecke = verteilt([...S1, ...doppelt(2, [[9, 8], [7, 10], [12, 99]])], [[1, 3], [2, 3]])
+pruefe('Teil ohne Treffer, seine Stelle ist belegt: keine Nummer statt einer falschen', querLuecke.nr === '1,2,3,4,5,6,9,8,7,10,12', querLuecke)
+const querDraussen = verteilt([...S1, ...doppelt(2, [[9, 8], [7, 10], [11, 31]])], [[1, 3], [2, 3]])
+pruefe('Teil gehört laut Titel in einen anderen Block: keine Nummer, auch wenn seine Stelle frei ist', querDraussen.nr === '1,2,3,4,5,6,9,8,7,10,11', querDraussen)
+const ohneTreffer = verteilt([...S1, ...doppelt(2, [[91, 92], [93, 94], [95, 96]])], [[1, 3], [2, 3]])
+pruefe('Doppelfolgen ohne Treffer: offen statt nach der Zahl', ohneTreffer.nr === '1,2,3,4,5,6' && ohneTreffer.offen === 1, ohneTreffer)
+const danach = verteilt([...S1, ...doppelt(2, [[91], [92], [93]])], [[1, 3], [2, 3]])
+pruefe('einfache Folgen ohne Treffer hinter Doppelfolgen: offen statt auf 4–6', danach.nr === '1,2,3,4,5,6' && danach.offen === 1, danach)
+const davorEinfach = verteilt([...doppelt(1, [[91], [92], [93]]), ...doppelt(2, [[7, 8], [9, 10], [11, 12]])], [[1, 3], [2, 3]])
+pruefe('einfache Folgen ohne Treffer vor Doppelfolgen: die Zahl gilt weiter', davorEinfach.nr === '1,2,3,7,8,9,10,11,12' && davorEinfach.offen === 0, davorEinfach)
+const gleich = verteilt(doppelt(1, Array.from({ length: lang.length }, (_, i) => (i === 3 || i === 5 ? [91 + i, 191 + i] : [91 + i]))), [[1, lang.length]])
+pruefe('so viele Folgen wie bei uns: die Zahl gilt trotz „/“', gleich.nr.startsWith('1,2,3,4,5,') && gleich.offen === 0, gleich)
+const einSchraeg = verteilt(doppelt(1, [[91], [92, 192], [93]]), [[1, 3]])
+pruefe('ein einzelnes „/“ ohne Treffer ist ein Titel, keine Doppelfolge: die Zahl gilt (Archer Staffel 5)', einSchraeg.nr === '1,2,3' && einSchraeg.offen === 0, einSchraeg)
+const ohne = verteilt([S1[0]!, S1[1]!, { ...S1[2]!, ohneTitel: true }], [[1, 3]])
+pruefe('ein Titel fehlt: nicht in Teilen gezählt', !ohne.alle && !ohne.nr.includes('4'), ohne)
+const daneben = verteilt([...S1, ...doppelt(2, [[7, 8], [31, 32], [35, 36]])], [[1, 3], [2, 3]])
+const teilFremd = verteilt(doppelt(1, [[1, 2], [3, 91], [92, 93], [7, 8]]), [[1, 4]])
+pruefe('ein fremder Teil bekommt keine Nummer, sein Nachbar in derselben Folge schon', teilFremd.nr === '1,2,3,7,8' && teilFremd.offen === 1 && !teilFremd.alle, teilFremd)
+const schraeg = blockUrteile(
+  [1, 2, 3, 4, 5, 6].map((n) => ({ staffel: 1, folge_nr: n, befund: 'dub', notiz: `Folge ${n}: ${n === 6 ? `${lang[5]!.de} / Zweitname im Test` : lang[n - 1]!.de} — Netflix: Staffel 1` })),
+  [{ seq: 1, name: 'Staffel 1', folgen: 6, erste: 1 }], lang).get(1)
+pruefe('ein „/“ im Titel macht keine Doppelfolge, wo die ganzen Folgen passen (Evangelion)', schraeg?.sicher === true && schraeg.teilung === undefined, schraeg)
+pruefe('Teile quer über unsere Liste: Staffel 2 bleibt offen', daneben.nr === '1,2,3,4,5,6' && daneben.offen === 1, daneben)
+
 /** Dieselbe Prüfung mit deutschen Titeln auf unserer Seite: Anders übersetzt gilt, eine fremde Folge bleibt offen (Wortlaute aus echten Meldungen). */
 console.log('\nTitel einer fremden Folge bleiben offen')
 const PAARE: Array<[gemeldet: string, de: string | null, en: string | null]> = [
@@ -234,7 +288,7 @@ probelisten.delete(-900001)
 const fixture = readJson<{ cartoons: Record<string, { folgen: CartoonFolge[] }>; anime: Record<string, UnsereFolge[]> }>('pipeline/fixtures/cartoon-folgen-probe.json', { cartoons: {}, anime: {} })
 for (const [id, c] of Object.entries(fixture.cartoons)) probelisten.set(Number(id), unsereFolgen(c.folgen))
 for (const [id, liste] of Object.entries(fixture.anime)) probelisten.set(Number(id), liste)
-pruefe('Fixture: Avatar (-246), Niko (-72898), Great Pretender und Carole & Tuesday liegen vor', probelisten.size === 4, [...probelisten.keys()])
+pruefe('Fixture: Avatar (-246), Niko (-72898), Great Pretender und Carole & Tuesday liegen vor', probelisten.size === 5, [...probelisten.keys()])
 
 pruefeBloecke('Avatar – Der Herr der Elemente (-246): Netflix Buch 1–3 = 20/20/21 bei 61 Folgen', folgenlisteVon(-246), [20, 20, 21], false)
 pruefeBloecke('Niko (-72898): Prime 13 + 10', folgenlisteVon(-72898), [13, 10], false)

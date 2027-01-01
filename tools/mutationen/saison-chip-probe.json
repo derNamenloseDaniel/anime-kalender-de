@@ -1,0 +1,32 @@
+[
+  {
+    "name": "saison-chip-probe: keine eigenen Titel",
+    "aenderungen": [{ "datei": "tools/saison-chip-urteil.mjs", "suche": "[...titles, ...PROBE_IDS.map((id) => probeTitel(id, heute))].map(", "ersetze": "titles.map(" }],
+    "tests": ["node tools/saison-chip-urteil.test.mjs"]
+  },
+  {
+    "name": "saison-chip-probe: beide Kennungen gerade",
+    "aenderungen": [{ "datei": "tools/saison-chip-urteil.mjs", "suche": "[990011, 990012]", "ersetze": "[990010, 990012]" }],
+    "tests": ["node tools/saison-chip-urteil.test.mjs"]
+  },
+  {
+    "name": "saison-chip-probe: Jahr der Saison fehlt",
+    "aenderungen": [{ "datei": "tools/saison-chip-urteil.mjs", "suche": "jpYear: jahr,", "ersetze": "jpYear: jahr - 1," }],
+    "tests": ["node tools/saison-chip-urteil.test.mjs"]
+  },
+  {
+    "name": "saison-chip-probe: feste Saison",
+    "aenderungen": [{ "datei": "tools/saison-chip-urteil.mjs", "suche": "jpSeason: saison,", "ersetze": "jpSeason: 'WINTER'," }],
+    "tests": ["node tools/saison-chip-urteil.test.mjs"]
+  },
+  {
+    "name": "saison-chip-probe: Film statt Serie",
+    "aenderungen": [{ "datei": "tools/saison-chip-urteil.mjs", "suche": "format: 'TV',", "ersetze": "format: 'MOVIE'," }],
+    "tests": ["node tools/saison-chip-urteil.test.mjs"]
+  },
+  {
+    "name": "saison-chip-probe: ohne deutschen Ton",
+    "aenderungen": [{ "datei": "tools/saison-chip-urteil.mjs", "suche": "title/${id}`, dub: true }", "ersetze": "title/${id}`, dub: false }" }],
+    "tests": ["node tools/saison-chip-urteil.test.mjs"]
+  }
+]

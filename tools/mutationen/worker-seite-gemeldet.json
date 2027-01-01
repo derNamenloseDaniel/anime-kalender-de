@@ -1,0 +1,14 @@
+[
+  {"name":"Seite gemeldet: Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: Seitenkennung nicht gesucht","aenderungen":[{"datei":"worker/src/pruefung-seite.ts","suche":"SELECT gemeldet_am AS am FROM pruefung WHERE seiten_kennung = ?1\n","ersetze":"SELECT gemeldet_am AS am FROM pruefung WHERE seiten_kennung = ?1 AND 0\n"}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: Rohfolgen nicht gesucht","aenderungen":[{"datei":"worker/src/pruefung-seite.ts","suche":"FROM prime_folge WHERE seiten_kennung = ?1","ersetze":"FROM prime_folge WHERE seiten_kennung = ?1 AND 0"}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: /dp/ nicht gesucht","aenderungen":[{"datei":"worker/src/pruefung-seite.ts","suche":"(?2, ?3)","ersetze":"(?3, ?3)"}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: /gp/video/detail/ nicht gesucht","aenderungen":[{"datei":"worker/src/pruefung-seite.ts","suche":"(?2, ?3)","ersetze":"(?2, ?2)"}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: ältestes Datum","aenderungen":[{"datei":"worker/src/pruefung-seite.ts","suche":"MAX(am)","ersetze":"MIN(am)"}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: jede Seite gemeldet","aenderungen":[{"datei":"worker/src/pruefung-seite.ts","suche":"gemeldet: am !== null","ersetze":"gemeldet: true"}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: jede Kennung angenommen","aenderungen":[{"datei":"worker/src/pruefung-seite.ts","suche":"if (!KENNUNG.test(kennung)) return null","ersetze":""}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: gti nicht angenommen","aenderungen":[{"datei":"worker/src/pruefung-seite.ts","suche":"|amzn1\\.dv\\.gti\\.[0-9a-f-]{36}","ersetze":""}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: Route fehlt","aenderungen":[{"datei":"worker/src/pruefung-lesen.ts","suche":"if (seite) return ausCache","ersetze":"if (false) return ausCache"}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: falsche Kennung ohne Fehler","aenderungen":[{"datei":"worker/src/pruefung-lesen.ts","suche":"antwort({ error: 'Keine Amazon-Kennung' }, 400)","ersetze":"antwort({})"}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]},
+  {"name":"Seite gemeldet: lange Cache-Frist","aenderungen":[{"datei":"worker/src/pruefung-lesen.ts","suche":"    }, SEITE_SEKUNDEN)","ersetze":"    })"}],"tests":["npx tsx tools/worker-seite-gemeldet.test.ts"]}
+]

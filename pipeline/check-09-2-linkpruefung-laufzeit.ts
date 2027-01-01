@@ -48,6 +48,11 @@ try {
       [dp('B0LAHM')]: { status: 'timeout', geprueftAm: '2026-09-20' },
       [dp('B0VERWEISGLEICH')]: { status: 404, geprueftAm: '2026-09-20' },
       [dp('B0REGIONNONE')]: { status: 'region', geprueftAm: '2026-09-20' },
+      /* Seite später von jemandem gesehen, der Beleg hängt an einem anderen Titel (01.01.2027). */
+      [dp('B0GESEHENJ')]: { status: 'region', geprueftAm: '2026-09-20' },
+      [dp('B0GESEHENALT')]: { status: 'region', geprueftAm: '2026-09-20' },
+      [dp('B0SPAETERWEG')]: { status: 'region', geprueftAm: '2026-09-20' },
+      [dp('B0TEILWEG')]: { status: 'region', geprueftAm: '2026-09-20' },
     }),
   )
   const { werteLinkpruefungAus } = await import('./bau/09-2-linkpruefung.ts')
@@ -64,6 +69,7 @@ try {
     [9, 'B0LAHM'],
     [10, 'B0REGIONNONE'],
     [11, 'B0VERWEISGLEICH'],
+    [12, 'B0GESEHENJ'],
   ]
   const hand = new Map<number, Title>(
     handFaelle.map(([id, asin]) => [id, { id, streams: [{ platform: 'primevideo', url: dp(asin) }] } as unknown as Title]),
@@ -76,11 +82,22 @@ try {
     5: beleg('B0HANDREGION', '2026-09-22'),
     6: beleg('B0HANDFREMD', '2026-09-22', dp('B0ANDERE')),
   }
-  const { linkBefunde } = werteLinkpruefungAus({
+  const gesehen = (asin: string, checkedAt: string, mehr = {}) => ({ anilistId: 99, platform: 'primevideo', url: video(asin), checkedAt, dub: true, ...mehr })
+  const { linkBefunde, lautPruefungTot } = werteLinkpruefungAus({
     ytKanal: {},
     ytKauf: new Set(),
     titles: hand,
-    checksJePlattform: new Map(),
+    checksJePlattform: new Map([
+      [
+        '99|primevideo',
+        [
+          gesehen('B0GESEHENJ', '2026-12-28'),
+          gesehen('B0GESEHENALT', '2026-09-19'),
+          gesehen('B0SPAETERWEG', '2026-12-28', { dub: undefined, available: false }),
+          gesehen('B0TEILWEG', '2026-12-28', { staffelseiteGesperrt: true }),
+        ],
+      ],
+    ]) as never,
     youtubeBefunde: {},
     belegFuer: (id) => belege[id] as never,
     vonHandBelegtAm: new Map([
@@ -102,6 +119,20 @@ try {
   erwarte('404, von Hand bestätigter Weg älter: der Weg fällt weg', bleibt(8), false)
   erwarte('Zeitüberschreitung ist kein Grund zu entfernen', bleibt(9), true)
   erwarte('region ohne Handprüfung: der Weg fällt weg', bleibt(10), false)
+  erwarte('region, Seite später an einem anderen Titel gesehen: der Weg bleibt', bleibt(12), true)
+  erwarte('… und keine spätere Runde hält sie für tot (beide Adressformen)', [dp('B0GESEHENJ'), video('B0GESEHENJ')].map(lautPruefungTot).join(), 'false,false')
+  erwarte('… auch nicht über den Befund selbst', linkBefunde[dp('B0GESEHENJ')]?.status, 'unklar')
+  erwarte('von Hand bestätigter Weg jünger: ebenfalls nicht tot', lautPruefungTot(dp('B0VERWEIS')), false)
+  erwarte('älter gesehen als gemessen: bleibt tot', lautPruefungTot(dp('B0GESEHENALT')), true)
+  erwarte('am selben Tag bestätigt: bleibt tot', lautPruefungTot(dp('B0VERWEISGLEICH')), true)
+  erwarte('später als weg gemeldet: bleibt tot', lautPruefungTot(dp('B0SPAETERWEG')), true)
+  erwarte('nur eine gesperrte Staffelseite gemeldet: bleibt tot', lautPruefungTot(dp('B0TEILWEG')), true)
+  erwarte('lebende Seite bleibt, wie sie gemessen wurde', linkBefunde['https://example.org/nur-eine-form']?.status, 200)
+  const { ohneWiderlegte } = await import('./lib/link-befund.ts')
+  const roh = new Map([['a', { status: 404, geprueftAm: '2026-09-20' }], ['b', { status: 404 }], ['c', { status: 200, geprueftAm: '2026-09-20' }]])
+  const ohne = ohneWiderlegte(roh, new Map(['a', 'b', 'c'].map((k) => [k, '2026-09-21'])))
+  erwarte('ohneWiderlegte: der Messtag bleibt, auch ein Befund ohne Tag gilt als widerlegt, eine lebende Seite bleibt 200', JSON.stringify([...ohne.values()]), JSON.stringify([{ status: 'unklar', geprueftAm: '2026-09-20' }, { status: 'unklar' }, { status: 200, geprueftAm: '2026-09-20' }]))
+  erwarte('ohneWiderlegte: die Eingabe bleibt unverändert', roh.get('a')?.status, 404)
   erwarte('404, von Hand bestätigter Weg am selben Tag: der Weg fällt weg', bleibt(11), false)
   erwarte('nur die Video-Adresse gemessen: die dp-Adresse findet den Befund', linkBefunde[dp('B0NURVIDEO')]?.status, 'region')
   erwarte('… und die Video-Adresse selbst ebenso', linkBefunde[video('B0NURVIDEO')]?.status, 'region')

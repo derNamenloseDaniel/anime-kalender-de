@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2027-01-01T20:26:39.988Z",
+ "erzeugtAm": "2027-01-01T20:47:04.550Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -499,9 +499,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 1031,
+   "gemeldet": 1032,
    "gesamt": 1111,
-   "offen": 80,
+   "offen": 79,
    "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81272431",
    "ziele": [
@@ -640,12 +640,6 @@
      "url": "https://www.netflix.com/title/81186971",
      "titel": "Willkommen bei den Louds",
      "hinweis": "Staffeln unklar: TMDB zählt 407 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80026226",
-     "titel": "Paw Patrol: Helfer auf vier Pfoten",
-     "hinweis": "Staffeln unklar: TMDB zählt 581 Folgen insgesamt, der Anbieter kann sie anders schneiden",
      "film": false
     },
     {

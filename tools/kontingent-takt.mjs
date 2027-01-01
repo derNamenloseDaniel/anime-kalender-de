@@ -60,7 +60,7 @@ function zeile(r, resetText) {
 function main(argv) {
   const json = argv.includes('--json')
   const i = argv.indexOf('--jetzt')
-  const rest = argv.filter((a, k) => a !== '--json' && a !== '--jetzt' && k !== i + 1)
+  const rest = argv.filter((a, k) => a !== '--json' && a !== '--jetzt' && (i < 0 || k !== i + 1))
   const prozent = Number(rest[0])
   const jetzt = i >= 0 ? new Date(argv[i + 1]) : new Date()
   if (rest.length !== 1 || !Number.isFinite(prozent) || prozent < 0 || prozent > 100 || Number.isNaN(jetzt.getTime())) {

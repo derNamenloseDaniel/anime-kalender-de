@@ -15,7 +15,7 @@ import { SAISON_KOPF_DATEI, type SaisonKopf } from '@shared/saison-kopf.ts'
 import type { SaisonTag } from '@shared/saison.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
-import type { DataMeta, FranchiseMember, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title, WatchLink } from '@shared/types.ts'
+import type { DataMeta, FranchiseMember, Franchises, NewsEintrag, Release, ReleaseEvent, Title, WatchLink } from '@shared/types.ts'
 
 export interface Dataset {
   titles: Title[]
@@ -412,23 +412,6 @@ export function bereiteNewsAuf(liste: NewsEintrag[]): NewsEintrag[] {
   for (const m of liste) if (m.cover && !m.cover.startsWith('http')) m.cover = ANILIST_COVER_BASIS + m.cover
   merkeSammelartikel(liste)
   return liste
-}
-
-
-/**
- * Fundstellen aus den Nachrichtenquellen, nach Titel gebündelt.
- *
- * Eigene Datei und erst beim Öffnen eines Panels geholt: Sie betrifft eine
- * Handvoll Titel, und für alle anderen wäre sie Ladelast ohne Gegenwert.
- */
-export function loadMeldungen(): Promise<Map<number, Meldung[]>> {
-  return gemerkt('meldungen', () => loadJson<Meldung[]>('meldungen.json')
-    .then((liste) => {
-      const nachTitel = new Map<number, Meldung[]>()
-      for (const m of liste) nachTitel.set(m.titleId, [...(nachTitel.get(m.titleId) ?? []), m])
-      return nachTitel
-    })
-    , () => new Map<number, Meldung[]>())
 }
 
 /** Die Angaben eines Titels in `synopses/`, wie `pipeline/lib/handlung-ausliefern.ts` sie ausliefert: unser Satz, nie der Text einer Quelle. */

@@ -1,6 +1,6 @@
 /* Dateien, die nur das Panel liest: nicht in `data.ts`, damit sie nicht im Start liegen. */
 import { gruppeVon } from '@shared/synopsis-gruppe.ts'
-import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
+import type { DiscAusgabe, GeschichteEintrag, Geschichten, Meldung } from '@shared/types.ts'
 import { loadJson } from './data.ts'
 import { gemerkt } from './lade-neuversuch.ts'
 
@@ -29,4 +29,20 @@ export async function loadDiscAusgaben(titleId: number): Promise<DiscAusgabe[]> 
     discGruppen.set(gruppe, geladen)
   }
   return (await geladen)[titleId] ?? []
+}
+
+/**
+ * Fundstellen aus den Nachrichtenquellen, nach Titel gebündelt.
+ *
+ * Eigene Datei und erst beim Öffnen eines Panels geholt: Sie betrifft eine
+ * Handvoll Titel, und für alle anderen wäre sie Ladelast ohne Gegenwert.
+ */
+export function loadMeldungen(): Promise<Map<number, Meldung[]>> {
+  return gemerkt('meldungen', () => loadJson<Meldung[]>('meldungen.json')
+    .then((liste) => {
+      const nachTitel = new Map<number, Meldung[]>()
+      for (const m of liste) nachTitel.set(m.titleId, [...(nachTitel.get(m.titleId) ?? []), m])
+      return nachTitel
+    })
+    , () => new Map<number, Meldung[]>())
 }

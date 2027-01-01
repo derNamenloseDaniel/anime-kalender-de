@@ -97,13 +97,43 @@
     /in dieser Region/.test(String(knopfText ?? '')) ? 'in dieser Region gesperrt' : 'keine Folge gelesen'
 
   /**
+   * **Die Seite ist geladen und führt keine Folgen** (01.01.2027, Kandagawa Jet Girls `B0B8RZ77M4`; Daniel: „‚nichts unter dieser Adresse‘
+   * sollte möglich sein“). „Nichts gelesen“ heißt sonst „unbekannt“; hier ist es belegt: Der Kopf dieser Adresse nennt Titel und Staffel,
+   * und weder Liste noch Abschnitt, Reiter oder Folgenzahl widersprechen. Nicht belegt ist es bei Film, Fehlerseite, Sperre, Suchtreffer
+   * (die Suche geht weiter) und bei zwei Staffeln unter einer Kennung: Die Folgen stehen dann in der anderen.
+   */
+  globalThis.akPrimeLeerBelegt = ({ gesehen, seitenLage, asin, eintrag }) => {
+    const s = gesehen?.seite
+    const hier = asin()
+    if (!s?.titel || !Number.isFinite(s.staffel) || !hier || eintrag?.ausSuche) return false
+    if (s.sorte === 'movie' || s.sorte === 'episode') return false
+    if (s.kennung !== hier && !String(gesehen.fuerAdresse ?? '').includes(hier)) return false
+    const gelesen = (gesehen.jeFolge?.size ?? 0) + (gesehen.gesperrt?.size ?? 0) + (gesehen.rohFolgen?.length ?? 0)
+    if (gelesen || gesehen.gesamt || gesehen.abschnitte?.gesamt) return false
+    const staffeln = s.staffeln ?? []
+    if (staffeln.filter((x) => x?.kennung === hier).length > 1 || (s.folgenGesamt && staffeln.length <= 1)) return false
+    const l = seitenLage()
+    return !(l.hatFolgenReiter || l.folgenLautSeite || l.fehlerseite || l.stoerung || l.regionWeg || l.nichtAbrufbar || l.hatLaufzeit)
+  }
+
+  /** Am Knopf, sobald das belegt ist; der Durchgang klickt erst, wenn der Text so lange steht (sonst nach `sonst`): Nachzügler kommen noch. */
+  const LEER_TEXT = '✕ keine Folgen für diese Staffel — melden'
+  globalThis.akPrimeLeerKnopf = (belegt) =>
+    belegt
+      ? { text: LEER_TEXT, title: 'Die Seite ist geladen und führt keine Folge. Die Meldung gilt nur dieser Adresse, nicht der Serie.' }
+      : { text: 'Diese Staffel führt bei Amazon keine Folgen', title: '' }
+  globalThis.akPrimeRuheMs = (text, sonst) => (text === LEER_TEXT ? 5000 : sonst)
+
+  /**
    * **„Gesperrt“ gilt nur dieser Staffelseite, nicht der Serie** (27.12.2026, Naruto Shippuden: 19 von 24 Staffeln gesperrt).
    * Wahr, wenn die Seite in der Region gesperrt ist, keine Folge lesbar war und die Seite nicht die der Prüfliste ist: Ein „weg“ über
-   * die Seite der Prüfliste selbst meint weiter den ganzen Weg. Die Meldung trägt dann `nur-staffelseite=1`, und der Bau wertet sie nur
+   * die Seite der Prüfliste selbst meint weiter den ganzen Weg. Eine belegt leere Seite (`akPrimeLeerBelegt`) gilt dagegen auch als
+   * Seite der Prüfliste nur für sich: Dieselbe Staffel kann unter einer anderen Adresse laufen. Die Meldung trägt dann `nur-staffelseite=1`, und der Bau wertet sie nur
    * für diese Adresse aus. `asin()` ist die Kennung, auf der gelesen wurde; ohne sie gibt es keine Adresse und keine Meldung.
    */
   globalThis.akPrimeNurStaffelseite = ({ nichtAbrufbar, geladen, eintrag, gesehen, seitenLage, asin, kennungAus }) => {
     if (!nichtAbrufbar || geladen) return false
+    if (globalThis.akPrimeLeerBelegt({ gesehen, seitenLage, asin, eintrag })) return true
     const lage = seitenLage()
     if (!globalThis.akPrimeStaffelRegionWeg(globalThis.akPrimeGesperrteZahl(gesehen.gesperrt, lage.regionFolgen), 0, lage.regionWeg)) return false
     const seite = asin()

@@ -2,8 +2,9 @@
  * Anbieter-Staffel ohne Nummer bei uns (`lib/staffel-nach-summe.ts`, `lib/staffel-zeichen.ts`, 01.01.2027): die Regeln mit den Größen
  * echter Fälle, je Regel ein Fall, der offen bleiben muss. Den echten Abholer prüft `check-anbieterstaffeln-reihe.ts`.
  */
-import type { ReiheMeldung } from './lib/anbieterstaffeln-reihe.ts'
+import { groesseDerStaffel, type ReiheMeldung } from './lib/anbieterstaffeln-reihe.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
+import { passtGrob } from './lib/folgenzahl-andere-staffel.ts'
 import { titelNachSumme, type SummenTitel } from './lib/staffel-nach-summe.ts'
 import { staffelNummern } from './lib/staffel-nummern.ts'
 import { ordneUeberZeichen, type ZeichenLage } from './lib/staffel-zeichen.ts'
@@ -121,6 +122,10 @@ const WIEDERGEBURT = [glied(101, 'Probewelt', '2020-04-05'), glied(102, 'Probewe
 gleich('„X“ ohne Neun davor ist keine Zehn', zeichen({ staffelNr: 2, reihe: WIEDERGEBURT, liste: [{ id: 101, episodes: 12 }, { id: 102, episodes: 40 }], gruppe: [meldung({ staffel: 2 })] }), 'titel 102')
 const ZEHN = ['', ' II', ' III', ' IV', ' V', ' VI', ' VII', ' VIII', ' IX', ' X', ': Ende'].map((n, i) => glied(101 + i, `Probewelt${n}`, `20${10 + i}-01-01`))
 gleich('„X“ nach „IX“ ist die Zehn', zeichen({ staffelNr: 11, reihe: ZEHN, liste: ZEHN.map((m) => ({ id: m.id, episodes: 40 })), gruppe: [meldung({ staffel: 11 })] }), 'titel 111')
+
+gleich('Grob passend: bis zur Hälfte mehr, bis zum Drittel weniger', [45, 46, 20, 19].map((n) => passtGrob(n, 30)), [true, false, true, false])
+gleich('Folgenzahl der Seite: die höchste Angabe', groesseDerStaffel([meldung({ folgen: 1, folge_nr: 7 }), meldung({ folgen: 12 })]), 12)
+gleich('Folgenzahl der Seite: zwei Seiten, zwei Zahlen', groesseDerStaffel([meldung(), meldung({ folgen: 12, notiz: 'Amazon-Seite B0ANDERE03: alle 12 Folgen geprüft' })]), null)
 
 /* Die gelesene Seite steht schon irgendwo. */
 const anSeite = { url: adresse(SEITE) }

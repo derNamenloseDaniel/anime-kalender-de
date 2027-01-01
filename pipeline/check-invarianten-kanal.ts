@@ -46,6 +46,7 @@ export function kanalProben(pruefe: Pruefe): void {
   pruefe('belegFuer: ohne Kanal-Zeile bleibt der Rückfall bei einem Weg', belegOhneGenaueAdresse([fremdesNein], 1, lader, 185262, andere) === fremdesNein)
   pruefe('belegFuer: ab zwei Wegen gibt der Rückfall nichts', belegOhneGenaueAdresse([fremdesNein], 2, lader, 185262, andere) === undefined)
   suchadresseProben(pruefe, lader)
+  regionsperreProben(pruefe, lader)
   const stumm = kanalAdressenOhneAussage([ohneKanalSprache(hellBeleg)])
   const entfernt = (url: string, plattform = 'primevideo') => [{ titleId: 185262, plattform, url, grund: 'belegtes Nein' }]
   pruefe('D-26: Kanal-Weg ohne eigene Aussage in verweise-entfernt wird gemeldet', kanalWegEntfernt(entfernt(hellUrl), stumm).length === 1)
@@ -177,4 +178,25 @@ function suchadresseProben(pruefe: Pruefe, lader: DubCheck[]): void {
   pruefe('Suchadresse: ein Nein (kein Deutsch) zu einer genannten Seite gilt nicht für sie', belegOhneGenaueAdresse([keinDeutsch], 1, lader, 146493, suche) === undefined)
   pruefe('Suchadresse: hinter dem Nein zählt das jüngste Ja als Korrektur', belegOhneGenaueAdresse([nein, ja], 1, lader, 146493, suche) === ja)
   pruefe('Suchadresse: ein Nein ohne Adresse gilt für die Plattform', belegOhneGenaueAdresse([plattformNein], 1, lader, 146493, suche) === plattformNein)
+}
+
+/** Fairy Tail (01.01.2027): „Diese Seite ist hier gesperrt“ entfernt den Weg an einer anderen Seite nicht; jedes andere Nein gilt beim einzigen Weg weiter. */
+function regionsperreProben(pruefe: Pruefe, lader: DubCheck[]): void {
+  const weg = 'https://www.amazon.de/gp/video/detail/B0CHQFTP1B'
+  const beleg = (extra: Partial<DubCheck>) => ({ anilistId: 6702, platform: 'primevideo', checkedAt: '2026-12-28', ...extra }) as DubCheck
+  const GESPERRT = 'Amazon-Seite B0BZZQ2HGZ: alle 24 Folgen geprüft, 24 in der Region gesperrt, regionsperre=laut Seite nicht mehr im Abo'
+  const sperre = beleg({ url: 'https://www.amazon.de/gp/video/detail/B0BZZQ2HGZ', dub: false, note: GESPERRT })
+  const sperreWeg = beleg({ url: 'https://www.amazon.de/gp/video/detail/B0BZZQ2HGZ', available: false, note: GESPERRT })
+  const keinTon = beleg({ url: 'https://www.amazon.de/gp/video/detail/B0BZZQ2HGY', dub: false, checkedAt: '2026-09-01' })
+  const jaMitSperre = beleg({ url: 'https://www.amazon.de/gp/video/detail/B0BZZQ2HGX', dub: true, note: GESPERRT })
+  const ohneAdresse = beleg({ dub: false, note: GESPERRT })
+  const zweiQuellen = beleg({ url: 'https://www.amazon.de/dp/B0DPLRJNLG', dub: false, available: false, zweiteQuelle: 'JustWatch: Ton ja, Deutsch nur als Untertitel', note: GESPERRT })
+  const gilt = (liste: DubCheck[]) => belegOhneGenaueAdresse(liste, 1, lader, 6702, weg)
+  pruefe('Regionssperre einer anderen Seite gilt nicht für den einzigen Weg (kein Deutsch)', gilt([sperre]) === undefined)
+  pruefe('Regionssperre einer anderen Seite gilt nicht für den einzigen Weg (nicht verfügbar)', gilt([sperreWeg]) === undefined)
+  pruefe('Hinter der Regionssperre zählt der nächste Beleg', gilt([sperre, keinTon]) === keinTon)
+  pruefe('Gemessenes „kein Deutsch“ gilt beim einzigen Weg weiter', gilt([keinTon, sperre]) === keinTon)
+  pruefe('Ein Ja mit Vermerk zur Sperre bleibt eine Berichtigung', gilt([jaMitSperre]) === jaMitSperre)
+  pruefe('„Kein Deutsch“ aus zweiter Quelle gilt trotz Sperre weiter', gilt([zweiQuellen]) === zweiQuellen)
+  pruefe('Ein Nein ohne Adresse gilt für den Anbieter, auch mit Vermerk', gilt([ohneAdresse]) === ohneAdresse)
 }

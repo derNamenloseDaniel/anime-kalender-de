@@ -12,7 +12,7 @@
  * Eine zweite, unabhängige Quelle hebt das auf: das Feld `zweiteQuelle` (dasselbe wie beim Nein).
  */
 import { amazonTitelAdresse } from './amazon-adresse.ts'
-import { adressKern, type DubCheck } from './dub-confirmed.ts'
+import { adressKern, urteilVon, type DubCheck } from './dub-confirmed.ts'
 import { hatDeutschenTon } from '../../shared/sprachen-ton.ts'
 
 /** Trägt der Beleg die Kanal-Warnung der Erweiterung? */
@@ -83,13 +83,22 @@ function kanalMenge(checks: DubCheck[]): Set<string> {
  * ab zwei Wegen keiner. Eine Kanal-Zeile ohne Aussage hält ihre Adresse: Das Nein einer fremden Adresse gilt für sie nicht
  * (Goblin Slayer II, JoJo Diamond is Unbreakable, 12.10.2026). Dasselbe gilt für eine Amazon-Suchadresse: Das Nein zu einer genannten
  * Seite sagt nichts über die Suche (Ragna Crimson, 12.11.2026: das Nein zu B0F1XK58VQ entfernte die Suche, B0D75XMMB1 ging mit verloren).
+ * Und für „diese Seite ist in der Region gesperrt“ bei jeder anderen Adresse (Fairy Tail, 01.01.2027: die Sperre von B0BZZQ2HGZ entfernte
+ * B0CHQFTP1B, wo es die Staffeln 2–9 zu kaufen gibt).
  */
 export function belegOhneGenaueAdresse(liste: DubCheck[], anzahlWege: number, alleChecks: DubCheck[], titelId: number, url: string | undefined): DubCheck | undefined {
   if (url && kanalMenge(alleChecks).has(kanalSchluessel(titelId, url))) return undefined
   if (anzahlWege > 1) return undefined
   const suche = !!url && /amazon\.[a-z.]+\/s\?/i.test(url)
-  return suche ? liste.find((c) => !(c.url && (c.available === false || c.dub === false))) : liste[0]
+  const uebertragbar = liste.filter((c) => !sperrtNurDieseSeite(c))
+  return suche ? uebertragbar.find((c) => !(c.url && (c.available === false || c.dub === false))) : uebertragbar[0]
 }
+
+/**
+ * Ein Nein, das nur die Sperre der gelesenen Seite misst (`regionsperre=` in der Notiz der Erweiterung), nicht den Ton und nicht den Anbieter.
+ * Sagt eine zweite Quelle „kein Deutsch“, gilt das Nein weiter für den Anbieter (Kakushite! Makina-san!!, JustWatch).
+ */
+const sperrtNurDieseSeite = (c: DubCheck): boolean => Boolean(c.url) && !c.zweiteQuelle && urteilVon(c) === 'nein' && (c.note ?? '').includes('regionsperre=')
 
 /** Die Seite, die die Notiz eines Belegs ausdrücklich nennt („Amazon-Seite <ASIN>“). */
 export const notizSeite = (c: Pick<DubCheck, 'note'>): string | undefined => /Amazon-Seite ([A-Za-z0-9]+)/.exec(c.note ?? '')?.[1]

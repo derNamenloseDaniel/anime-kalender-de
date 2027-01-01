@@ -1,0 +1,8 @@
+[
+{"name":"Kontrolle (unmutiert)","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[]},
+{"name":"Sperre: gilt für jede Adresse","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"liste.filter((c) => !sperrtNurDieseSeite(c))","ersetze":"liste"}]},
+{"name":"Sperre: auch ohne Adresse übergangen","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"Boolean(c.url) && !c.zweiteQuelle","ersetze":"!c.zweiteQuelle"}]},
+{"name":"Sperre: auch ein Ja wird übergangen","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"urteilVon(c) === 'nein' && (c.note","ersetze":"(c.note"}]},
+{"name":"Sperre: jedes Nein wird übergangen","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":" && (c.note ?? '').includes('regionsperre=')","ersetze":""}]},
+{"name":"Sperre: zweite Quelle zählt nicht","tests":["npx tsx pipeline/check-invarianten.ts"],"aenderungen":[{"datei":"pipeline/lib/kanal-titel.ts","suche":"!c.zweiteQuelle && ","ersetze":""}]}
+]

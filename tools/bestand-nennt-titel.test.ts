@@ -141,18 +141,19 @@ const CARTOONS: Fall[] = [
     pruefung: 'pipeline/check-cartoon-wege-bestand.ts',
     dateien: {
       'data/cartoons.json': {},
-      /* 7 ist belegt; sein Bereich reicht aber über die Staffel hinaus. */
-      'data/dub-confirmed.yaml': [{ anilistId: -900007, platform: 'disneyplus', url: 'https://disneyplus.example/serie', dub: true, checkedAt: '2026-11-01' }],
+      /* 3 und 7 sind belegt; 3 fehlt eine Staffel (Zählung nicht aus JustWatch), der Bereich von 7 reicht über die Staffel hinaus. */
+      'data/dub-confirmed.yaml': [-900003, -900007].map((anilistId) => ({ anilistId, platform: 'disneyplus', url: 'https://disneyplus.example/serie', dub: true, checkedAt: '2026-11-01' })),
       'data/cartoon-staffeln-pruefliste.json': [{ titleId: -900002 }],
       [`${D}cartoons.json`]: [
         titel(-900001, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, ...JUSTWATCH }), weg('disneyplus', { teilBereich: { von: 12, bis: 21 } })] }),
-        titel(-900002, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 21 }, ...JUSTWATCH })] }),
-        titel(-900003, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, ...JUSTWATCH })] }),
-        titel(-900004, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 21 } })] }),
+        titel(-900002, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, ...JUSTWATCH }), weg('disneyplus', { teilBereich: { von: 12, bis: 21 } })] }),
+        titel(-900003, { staffeln, streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, dub: true, dubRanges: [deutsch(1, 11)] })] }),
+        titel(-900004, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 } }), weg('disneyplus', { teilBereich: { von: 12, bis: 21 } })] }),
         titel(-900005, { streams: [weg('netflix', { dub: true })] }),
         titel(-900006, { streams: [weg('netflix', { dubQuelle: 'justwatch', dubStand: 'gestern', dubHintOnly: true })] }),
-        titel(-900007, { staffeln, streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 21 }, dub: true, dubRanges: [deutsch(1, 22)] })] }),
+        titel(-900007, { staffeln, streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, dub: true, dubRanges: [deutsch(1, 12)] }), weg('disneyplus', { teilBereich: { von: 12, bis: 21 } })] }),
         titel(-900008, { streams: [weg('netflix')] }),
+        titel(-900009, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, ...JUSTWATCH })] }),
       ],
     },
     marken: [-900002, -900003, -900004, -900005, -900006, -900007],

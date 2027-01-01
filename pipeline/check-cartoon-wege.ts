@@ -3,7 +3,7 @@
  * Anbieters ergeben genau die Staffelsumme, ein Häkchen gibt es nur aus einem Handbeleg mit Folgenbereichen, JustWatchs Ton
  * je Staffel bleibt Hinweis. Läuft in `check:logic`; der Bestandsteil steht in `check-cartoon-wege-bestand.ts`.
  */
-import { staffelBereiche, verteileWeg } from './lib/cartoon-wege.ts'
+import { nurGefuehrteStaffeln, staffelBereiche, verteileWeg } from './lib/cartoon-wege.ts'
 import { verteileWege } from './bau/cartoon-wege.ts'
 import type { StreamLink, Title } from '../shared/types.ts'
 
@@ -55,6 +55,15 @@ pruefe('JustWatch: Hinweis nur an der genannten Staffel', mitHinweis[0].dubQuell
 pruefe('JustWatch: schreibt nie dub', mitHinweis.every((w) => w.dub === undefined))
 pruefe('JustWatch: ein Handbeleg-Weg trägt keine Kennzeichnung', jack.every((w) => !w.dubQuelle))
 
+// Vampirina: Disney+ führt nur Staffel 1, der ganze Weg hieß verteilt „Staffel 2 bei Disney+, Sprache offen“ (01.01.2027).
+const nurErste = (nr: number) => nr > 1
+const gefuehrt = (weg: StreamLink, ...folgen: number[]) => nurGefuehrteStaffeln(verteileWeg(weg, bereiche(...folgen)), bereiche(...folgen), nurErste)
+const vampirina = gefuehrt({ platform: 'disneyplus', url: 'x', dub: true, dubRanges: [{ from: 1, to: 49, dub: true }] }, 49, 49, 49)
+pruefe('Staffel, die der Anbieter nicht führt: kein Weg', teile(vampirina) === '1-49', teile(vampirina))
+const gemessen = gefuehrt({ platform: 'netflix', url: 'x', dub: true, dubRanges: [{ from: 1, to: 10, dub: true }, { from: 11, to: 20, dub: false }] }, 10, 10, 10)
+pruefe('Eine gemessene Staffel bleibt (Ja wie Nein), auch wenn JustWatch sie auslässt', teile(gemessen) === '1-10,11-20' && gemessen[1].dub === false, teile(gemessen))
+pruefe('Ohne Haken und Hinweis bleibt der Weg ganz, auch wenn eine Staffel fehlt', nurGefuehrteStaffeln([ohneUrteil], bereiche(10, 10), () => true)[0] === ohneUrteil)
+
 // Der Bau: JustWatchs Staffelnummern gelten nur bei JustWatch-Staffeln; was auf der Prüfliste steht, bleibt ganz.
 const jwBefund = {
   geprueftAm: '2026-10-11',
@@ -70,6 +79,20 @@ verteileWege([vonJw, vonTmdb, geprueft], { '-1': jwBefund, '-2': jwBefund, '-3':
 pruefe('Bau: JustWatch-Staffeln tragen den Hinweis an der Staffel mit deutschem Ton', vonJw.streams[0].dubQuelle === 'justwatch' && !vonJw.streams[1].dubQuelle)
 pruefe('Bau: TMDB-Staffeln bekommen keinen Hinweis (Nummern können abweichen)', vonTmdb.streams.length === 1 && !vonTmdb.streams[0].dubQuelle)
 pruefe('Bau: Titel auf der Prüfliste behält den Weg ganz', geprueft.streams.length === 1)
+
+// Der Bau liest die fehlenden Staffeln aus JustWatch: nur bei JustWatch-Staffeln, und nur wenn JustWatch den Anbieter bei einer anderen Staffel nennt.
+const angebot = (...anbieter: string[]) => anbieter.map((a) => ({ anbieter: a, art: 'FLATRATE', audio: a === 'Netflix' ? [] : ['de'] }))
+const nurStaffel1 = (erste: string) => ({ geprueftAm: '2027-01-01', staffeln: [{ nr: 1, folgen: 13, angebote: angebot(erste) }, { nr: 2, folgen: 10, angebote: angebot('Amazon Video') }] })
+const disney = (quelle: 'justwatch' | 'tmdb'): Title => ({ ...titel(-9, quelle), streams: [{ platform: 'disneyplus', url: 'x', dub: true, dubRanges: [{ from: 1, to: 13, dub: true }] }] }) as unknown as Title
+const nachBau = (t: Title, befund: ReturnType<typeof nurStaffel1>) => (verteileWege([t], { '-9': befund }, new Set()), teile(t.streams))
+pruefe('Bau: JustWatch nennt Disney+ nur bei Staffel 1, Staffel 2 bekommt keinen Weg', nachBau(disney('justwatch'), nurStaffel1('Disney Plus')) === '1-13')
+pruefe('Bau: JustWatch kennt Disney+ bei keiner Staffel, das Schweigen nimmt nichts weg', nachBau(disney('justwatch'), nurStaffel1('Netflix')) === '1-13,14-23')
+const zweiStaffeln = (erste: string, zweite: string) => ({ geprueftAm: '2027-01-01', staffeln: [{ nr: 1, folgen: 13, angebote: angebot(erste) }, { nr: 2, folgen: 10, angebote: angebot(zweite) }] })
+const prime = (kanal?: string): Title => ({ ...titel(-9, 'justwatch'), streams: [{ platform: 'primevideo', url: 'x', dub: true, ...(kanal ? { kanal } : {}), dubRanges: [{ from: 1, to: 13, dub: true }] }] }) as unknown as Title
+pruefe('Bau: Die Amazon-Seite behält eine Staffel, die es dort nur über einen Kanal gibt', nachBau(prime(), zweiStaffeln('Amazon Prime Video', 'RTL+ Max Amazon Channel')) === '1-13,14-23')
+pruefe('Bau: Die Amazon-Seite verliert eine Staffel, die nur ein anderer Anbieter führt', nachBau(prime(), zweiStaffeln('Amazon Prime Video', 'Netflix')) === '1-13')
+pruefe('Bau: Ein Kanal-Weg zählt fremde Amazon-Angebote nicht mit', nachBau(prime('RTL+ Max'), zweiStaffeln('RTL+ Max Amazon Channel', 'Amazon Prime Video')) === '1-13')
+pruefe('Bau: bei TMDB-Staffeln gelten JustWatchs Nummern nicht, beide Wege bleiben', nachBau(disney('tmdb'), nurStaffel1('Disney Plus')) === '1-13,14-23')
 
 if (fehler) {
   console.error(`${fehler} Zusicherung(en) zu den Cartoon-Wegen verletzt`)

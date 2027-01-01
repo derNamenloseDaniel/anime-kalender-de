@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2027-01-01T15:26:06.466Z",
+ "erzeugtAm": "2027-01-01T18:52:32.480Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1583,
-   "gesamt": 1613,
-   "offen": 30,
+   "gemeldet": 1586,
+   "gesamt": 1617,
+   "offen": 31,
    "ohneSeite": 6,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
@@ -61,6 +61,12 @@
      "url": "https://www.amazon.de/gp/video/detail/B0CH86XWR9",
      "titel": "Kaguya-sama: Love Is War",
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
+    },
+    {
+     "url": "https://www.amazon.de/dp/B0FXJQFN8R",
+     "titel": "The Dragon Dentist",
+     "seit": "2027-01-01",
+     "erneut": "Wiedervorlage: Deutsch gemeldet am 25.08., danach galt die Seite als in der Region nicht verfügbar; seitdem nicht mehr angesehen — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0B6R47YQ3",
@@ -309,6 +315,7 @@
     "B0GXWRQ5TY": 16,
     "B0CVHGSMMX": 12,
     "B09C12DRYV": 12,
+    "B0CH5GN3JW": 12,
     "B0CGLZG87X": 12,
     "B0CK74YGLB": 12,
     "B0B6GW3NJY": 25,
@@ -999,7 +1006,7 @@
    "naechster": "Welpen Freunde",
    "bekannt": {
     "bc2dae95-23e6-45dc-8177-066425b10fa0": 57,
-    "6g48QKlgQdWK": 51,
+    "6g48QKlgQdWK": 366,
     "870b9187-690d-4a9e-8704-b48564b31322": 49,
     "ef04e263-4751-486c-9001-616f2adf09ba": 59,
     "ceb1fd76-acbe-4269-a1f3-532614807772": 131,

@@ -77,9 +77,9 @@ function findeLuecken({ kopf, jobs, ohneLog, versuch, grund }) {
 
 /**
  * Liest die verlinkten Läufe; wirft nie. `zugriff` = { holeKopf(id), holeJobs(id), holeArchiv(lauf, jobs) -> { logs, hinweis },
- * holeEinzelLog(job) -> Text, bereinigt(log) -> Zeilen }; jeder Zugriff darf werfen. `ketteId` (schon durchsucht) zählt nicht mit.
+ * holeEinzelLog(job) -> Text, bereinigt(log) -> Zeilen }; jeder Zugriff darf werfen. `ketteId` (schon durchsucht, ohne Kettenlauf undefined) zählt nicht mit.
  */
-export function leseLaeufe(adressen, zugriff, ketteId = 0) {
+export function leseLaeufe(adressen, zugriff, ketteId) {
   const gewollt = adressen.laeufe.filter((l) => l.id !== ketteId)
   const gelesen = gewollt.slice(0, LAEUFE_MAX).map((l) => {
     try {

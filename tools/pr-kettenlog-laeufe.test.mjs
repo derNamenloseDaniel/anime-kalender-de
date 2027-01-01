@@ -28,6 +28,8 @@ gleich('Markdown-Link, nackte Adresse mit Satzzeichen, Job- und Versuch-Form, An
 ].join('\n')), [900206, 900205, 900204, 900203, 900202, 900201])
 gleich('jüngste Nennung zuerst, jeder Lauf einmal', ids([900201, 900202, 900201, 900203].map((i) => adresse(i)).join(' ')), [900203, 900201, 900202])
 gleich('Versuch aus der Adresse, 0 ohne Angabe', laufAdressen(`${adresse(900201, '/attempts/3')} ${adresse(900202)}`, REPO).laeufe, [{ id: 900202, versuch: 0 }, { id: 900201, versuch: 3 }])
+gleich('zwei Versuche desselben Laufs: die jüngste Nennung gilt', laufAdressen(`${adresse(900201, '/attempts/1')} ${adresse(900201, '/attempts/2')}`, REPO).laeufe, [{ id: 900201, versuch: 2 }])
+gleich('überlange Adresse wird gekappt', laufAdressen(`https://github.com/fremd/projekt/actions/runs/1?${'x'.repeat(5000)}`, REPO).abgelehnt[0].adresse.length, 300)
 gleich('Groß- und Kleinschreibung des Repos egal', ids('https://github.com/Eigner/Projekt/actions/runs/900201'), [900201])
 gleich('kein Text, keine Adresse: leer', [laufAdressen(undefined, REPO), laufAdressen('Lauf 900201, #900202, github.com', REPO)], [{ laeufe: [], abgelehnt: [] }, { laeufe: [], abgelehnt: [] }])
 for (const [name, text, grund] of [
@@ -162,6 +164,8 @@ for (const [name, l, grund, rest = ''] of [
   pruefe('viele fremde Adressen: fünf genannt, Rest gezählt', flut.zitate.split('- Abgelehnt').length === 6 && flut.zitate.includes('- 4 weitere Adressen abgelehnt'), flut.zitate)
   const vieleLaeufe = await fahre({ laeufe: {}, text: nachtrag(`${Array.from({ length: LAEUFE_MAX + 7 }, (_, i) => adresse(900201 + i)).join(' ')} \`${ZITAT}\``) })
   pruefe('viele Läufe über der Grenze: fünf genannt, Rest gezählt', vieleLaeufe.zitate.split(': NICHT GELESEN').length === 6 && vieleLaeufe.zitate.includes('- 2 weitere Läufe NICHT GELESEN'), vieleLaeufe.zitate)
+  const lang = await fahre({ laeufe: {}, text: nachtrag(`https://github.com/fremd/repo/actions/runs/1?${'x'.repeat(500)} \`${ZITAT}\``) })
+  gleich('genannte Adresse höchstens 120 Zeichen', /nicht gelesen: (.*)$/m.exec(lang.zitate)[1].length, 120)
   const ohneZitat = await fahre({ laeufe: { 900202: lauf(zweiJobs(900202, 'x')) }, text: nachtrag(adresse(900202)) })
   pruefe('kein Zitat: kein Abruf der verlinkten Läufe', !ohneZitat.abrufe.some((a) => a.includes('900202')), ohneZitat.abrufe)
   const ohneLink = await fahre({ laeufe: {}, text: nachtrag(`\`${ZITAT}\``) })
@@ -174,7 +178,7 @@ for (const [name, l, grund, rest = ''] of [
     laeufe: { 900202: lauf([{ id: 1, name: `J\u2028${falsch}`, log: `${ZITAT}\r${falsch}\u2028${falsch}\u0085${falsch}` }, { id: 2, name: 'K', log: 'x' }], { zweig: `z\u2029${falsch}` }) },
     text: nachtrag(`${adresse(900202)} \`${ZITAT}\``),
   })
-  pruefe('Umbruchzeichen aus dem Lauf erzeugen keine eigene Zeile', r.zitate.includes(MARKE) && !r.zitate.split(/[\n\r\u0085\u2028\u2029]/).some((x) => x.startsWith('  Treffer in "Kette')), r.zitate)
+  pruefe('Umbruchzeichen aus dem Lauf erzeugen keine eigene Zeile', r.zitate.includes(MARKE) && !r.zitate.split(/[\n\r\u0085\u2028\u2029]/).some((x) => x.startsWith('  Treffer in "Kette')) && zeileZu(r.zitate, ZITAT).includes(`Job "J   Treffer in`) && !r.zitate.includes('undefined'), r.zitate)
 }
 
 if (fehler.length) {

@@ -4941,12 +4941,37 @@
       "vorschlaege": 0,
       "grund": "nur japanischer Termin, kein Simulcast bestätigt"
     },
+    "1090554": {
+      "am": "2027-01-01",
+      "vorschlaege": 1
+    },
+    "1090560": {
+      "am": "2027-01-01",
+      "vorschlaege": 1
+    },
+    "1090565": {
+      "am": "2027-01-01",
+      "vorschlaege": 0,
+      "grund": "MwSt.-Aktion ohne konkreten Anime-Titel"
+    },
     "1090699": {
       "am": "2027-01-01",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
     },
+    "1090710": {
+      "am": "2027-01-01",
+      "vorschlaege": 2
+    },
     "1090719": {
+      "am": "2027-01-01",
+      "vorschlaege": 3
+    },
+    "1090727": {
+      "am": "2027-01-01",
+      "vorschlaege": 2
+    },
+    "1090733": {
       "am": "2027-01-01",
       "vorschlaege": 3
     },
@@ -36038,6 +36063,147 @@
       "veroeffentlicht": "2027-01-01",
       "gelesenAm": "2027-01-01",
       "kauf": "https://akibapassshop.de/products/26cr181-to-be-hero-x-season-1-gesamtausgabe-bluray"
+    },
+    {
+      "titel": "Sword of the Demon Hunter",
+      "zitat": "»Sword of the Demon Hunter« Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090733",
+      "artikel": "Drei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+      "quelle": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/",
+      "veroeffentlicht": "2027-01-01",
+      "gelesenAm": "2027-01-01"
+    },
+    {
+      "titel": "The Devil is a Part-Timer! – Staffel 2",
+      "zitat": "»The Devil is a Part-Timer!« – Staffel 2 Episoden: 24 (komplett) Sprache: Deutsch, Japanisch (UT)",
+      "art": "start",
+      "sprache": "deutsch+omu",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "24",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090733",
+      "artikel": "Drei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+      "quelle": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/",
+      "veroeffentlicht": "2027-01-01",
+      "gelesenAm": "2027-01-01"
+    },
+    {
+      "titel": "The Ones Within",
+      "zitat": "»The Ones Within« Episoden: 12 (komplett) Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "primevideo",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Prime Video",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "12",
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Prime Video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „prime video“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090733",
+      "artikel": "Drei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+      "quelle": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/",
+      "veroeffentlicht": "2027-01-01",
+      "gelesenAm": "2027-01-01"
+    },
+    {
+      "titel": "Mushoku Tensei: Jobless Reincarnation",
+      "zitat": "Die ersten beiden Staffeln gibt es zudem auf DVD und Blu-ray, wobei die erste Staffel am 5. Februar 2027 eine neue Blu-ray-Gesamtausgabe erhält.",
+      "art": "disc",
+      "sprache": "unklar",
+      "plattform": "disc",
+      "datum": "2027-02-05",
+      "uhrzeit": null,
+      "anbieter": null,
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [],
+      "artikelId": "1090554",
+      "artikel": "Start des zweiten Teils der dritten »Mushoku Tensei«-Staffel + Visual",
+      "quelle": "https://www.anime2you.de/news/1090554/mushoku-tensei-staffel-3-teil-2-start/",
+      "veroeffentlicht": "2027-01-01",
+      "gelesenAm": "2027-01-01"
+    },
+    {
+      "titel": "Mary und die Blume der Hexen",
+      "zitat": "»Mary und die Blume der Hexen« Laufzeit: 103 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090727",
+      "artikel": "Zwei Anime-Filme ab sofort kostenlos bei Joyn verfügbar",
+      "quelle": "https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/",
+      "veroeffentlicht": "2027-01-01",
+      "gelesenAm": "2027-01-01"
+    },
+    {
+      "titel": "Dragon Ball Super: Super Hero",
+      "zitat": "»Dragon Ball Super: Super Hero« Laufzeit: 99 Minuten Sprache: Deutsch",
+      "art": "start",
+      "sprache": "deutsch",
+      "plattform": "joyn",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Joyn",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [
+        "anbieter „Joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen",
+        "plattform „joyn“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1090727",
+      "artikel": "Zwei Anime-Filme ab sofort kostenlos bei Joyn verfügbar",
+      "quelle": "https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/",
+      "veroeffentlicht": "2027-01-01",
+      "gelesenAm": "2027-01-01"
     }
   ]
 }

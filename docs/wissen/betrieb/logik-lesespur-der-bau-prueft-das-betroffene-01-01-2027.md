@@ -8,4 +8,4 @@ Der Schritt „Änderungen committen“ fuhr fast immer alle Prüfungen von `che
 - **Beleg:** Nach dem Teil-Lauf schreibt der Bau dieselbe Zeile „Logik-geprueft“; jede Prüfung lief jetzt oder in der Spur auf gleicher Eingabe. Zeitabhängiges fängt der „Nachlauf auf main“, der immer alles fährt.
 - **Neue bewegliche Orte:** Schreibt ein Bau-Schritt eine versionierte Datei außerhalb von `BEWEGLICH`, läuft wieder alles; das Log nennt sie.
 
-Messung (1445 Prüfungen, 50 Bau-Commits bis 01.01.2027): je Bau 442 statt 1445 Prüfungen, 835 statt 1880 Prüfsekunden; 36 Bauten Teil-Lauf, 11 voll, 3 ganz ohne. 984 Prüfungen fassen keine Datendatei an, 31 waren nicht zuzuordnen. Unter `strace` braucht der Lauf das 1,36-Fache.
+Nachrechnung (1445 Prüfungen, 50 Bau-Commits bis 01.01.2027, Spur 20 min vor dem Bau): je Bau 152 statt 1445 Prüfungen, 600 statt 1880 Prüfsekunden; 46 Bauten Teil-Lauf, 1 voll, 3 ganz ohne. Spur 40 min alt: 349 Prüfungen, 810 s, 40/7/3. Immer dabei sind 77 Prüfungen. Unter `strace` braucht der Lauf das 1,36-Fache.

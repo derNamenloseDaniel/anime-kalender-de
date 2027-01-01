@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { PLATFORMS, type GeschichteEintrag, type NewsEintrag, type Release, type Title } from '@shared/types.ts'
-import { loadGeschichte, loadNews, type Dataset } from '../../lib/data.ts'
+import { loadNews, type Dataset } from '../../lib/data.ts'
+import { loadGeschichte } from '../../lib/data-panel.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { artLabel, datumKurz, newsSatz } from '../../lib/news-text.ts'
 import { NEWS_FARBE, NEWS_PUNKT } from '../news-farben.ts'

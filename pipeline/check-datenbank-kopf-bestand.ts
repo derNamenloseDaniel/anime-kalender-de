@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import type { Release, Title } from '../shared/types.ts'
 import { DB_KOPF_DATEI, DB_SEITE, kopfSeite, pruefeDatenbankKopf, type DatenbankKopf } from '../shared/datenbank-kopf.ts'
 import { DB_KACHEL_DATEI } from '../shared/datenbank-kacheln.ts'
+import { fuelleAuf, type DuenneListe } from '../shared/titel-rest.ts'
 import { vorgabeListe } from '../web/src/lib/datenbank-vorgabe.ts'
 import { ladeAkVon, uebersetzeDatei } from './lib/ausgabe-kennung.ts'
 import { liesWestliche } from './bau/westliche.ts'
@@ -30,7 +31,8 @@ else {
   const urteil = bestandGleichstand('.')
   pruefe(urteil ? urteil.text : 'Bestand: Kopfdatei und meta.json stammen aus demselben Bau', urteil === null)
   const kopf = lies<DatenbankKopf>(name)
-  const [kacheln, cartoons, kern, releases] = [lies<Title[]>(`${DB_KACHEL_DATEI}.json`), liesWestliche(), lies<Title[]>('titles-core.json'), lies<Release[]>('releases.json')]
+  const [roh, cartoons, kern, releases] = [lies<DuenneListe>(`${DB_KACHEL_DATEI}.json`), liesWestliche(), lies<Title[]>('titles-core.json'), lies<Release[]>('releases.json')]
+  const kacheln = fuelleAuf(roh, kern) ?? []
   /* Mit dem Tag des Baus gerechnet, nicht mit heute: Die Datei darf einen Tag alt sein, solange die Dateien daneben von demselben Bau stammen. */
   const { liste, gesamt } = vorgabeListe(kacheln, cartoons, kern, releases, kopf.stand)
   /* Übergang (25.12.2026): Dateien aus Bauten davor tragen den Folgetag nicht und gelten nur am Bautag. Der Bau selbst verlangt ihn (`13-14-1-datenbank-kopf.ts`). */
@@ -42,7 +44,7 @@ else {
 
   const { akVon } = ladeAkVon('data/kennungen.json')
   const aus = uebersetzeDatei(name, kopf, akVon) as DatenbankKopf
-  const ausListe = uebersetzeDatei(`${DB_KACHEL_DATEI}.json`, kacheln, akVon) as Title[]
+  const ausListe = uebersetzeDatei(`${DB_KACHEL_DATEI}.json`, kacheln, akVon) as Title[] /* aufgefüllt: eine volle Liste */
   const sollIds = new Set(ausListe.map((t) => t.id))
   pruefe('Bestand: nach der Übersetzung in eigene Kennungen tragen Titel und Releases die Kennungen der Kachel-Datei', aus.titles.every((t) => t.westlich || sollIds.has(t.id)) && aus.releases.every((r) => aus.titles.some((t) => t.id === r.titleId)), aus.titles.slice(0, 2).map((t) => t.id))
 }

@@ -138,7 +138,7 @@ const dokument = {
 
 let gefragt: string[] = []
 /** Dateien, die unterwegs hängen bleiben: Die Kachel-Datei der Datenbank ist am Handy lange unterwegs. */
-const HAENGT = ['datenbank-kacheln.json', 'titles.json']
+const HAENGT = ['datenbank-kacheln.json', 'titles.json', 'titles-rest.json']
 const netz = async (url: string) => {
   const name = String(url).split('/').pop()!.split('?')[0]!
   gefragt.push(name)
@@ -276,7 +276,7 @@ console.log('\nStartdaten: Panel über der Datenbank, dann die Datenbank')
   const paketDa = !vorherDa && geladen.some((u) => u.includes('/components/DatenbankBereich.tsx'))
   pruefe('Handy: das Panel steht ohne eine der vollen Dateien, dahinter nur das Gerüst', zu.start.panel?.titleById.has(900003) === true && zu.start.ohneTermine && zu.start.voll === undefined && !VOLLE.some((d) => zu.vorab.includes(d)), [zu.vorab, zu.start.ohneTermine])
   pruefe('die erste Seite der Datenbank liegt schon bereit, gezeichnet ist sie nicht', hat(zu.vorab, 'datenbank-kopf.json') && paketDa && zu.start.dbStart === undefined, [zu.vorab, paketDa])
-  pruefe('hinter dem Panel lädt sonst nichts der Datenbank', !zu.vorab.some((d) => ['titles.json', 'cartoons.json', 'datenbank-kacheln.json', 'ohne-synchro.json'].includes(d)), zu.vorab)
+  pruefe('hinter dem Panel lädt sonst nichts der Datenbank', !zu.vorab.some((d) => ['titles.json', 'titles-rest.json', 'cartoons.json', 'datenbank-kacheln.json', 'ohne-synchro.json'].includes(d)), zu.vorab)
   pruefe('nach dem Schließen steht die Liste aus der Kopfdatei, die vollen Dateien folgen', zu.ende.dbStart !== undefined && zu.ende.liste.startTitel?.length === 2 && zu.ende.liste.teil?.ergebnisse === 2 && !zu.ende.ohneTermine && hat(zu.danach, ...VOLLE), [zu.danach, zu.ende.liste.teil])
   const tippen = await lauf(offen, undefined, true)
   pruefe('die erste Bedienung zeichnet die Datenbank hinter dem offenen Panel; das Panel behält seine Daten', tippen.ende.dbStart !== undefined && !tippen.ende.ohneTermine && tippen.ende.panel === tippen.start.panel, tippen.danach)

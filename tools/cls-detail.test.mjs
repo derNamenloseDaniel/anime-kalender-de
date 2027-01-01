@@ -20,6 +20,7 @@ assert.ok(LAEUFE >= 3, 'mindestens drei Läufe, sonst fällt das Flackern durch'
 // Nachlade-Reihenfolge: der Kern kommt zuerst, die volle Titeldatei zuletzt
 assert.equal(verzoegerungFuer('https://anime-kalender.de/data/titles.json'), VERZOEGERUNG.voll)
 assert.equal(verzoegerungFuer('https://anime-kalender.de/data/titles.json?v=abc'), VERZOEGERUNG.voll)
+assert.equal(verzoegerungFuer('https://anime-kalender.de/data/titles-rest.json'), VERZOEGERUNG.voll)
 assert.equal(verzoegerungFuer('https://anime-kalender.de/data/titles-core.json'), VERZOEGERUNG.kern)
 assert.equal(verzoegerungFuer('https://anime-kalender.de/data/news.json'), VERZOEGERUNG.sonst)
 assert.ok(VERZOEGERUNG.kern < VERZOEGERUNG.sonst && VERZOEGERUNG.sonst < VERZOEGERUNG.voll)

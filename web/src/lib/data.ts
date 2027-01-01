@@ -5,9 +5,8 @@ import { gibGrosseFrei, nachGrossen, nachKopfBild } from './kopf-bild-signal.ts'
 import { ecchiZeigen, istEcchi, ohneEcchi } from './ecchi.ts'
 import { merkeSammelartikel } from './sammel-belege.ts'
 import type { NewsErst } from '@shared/news-teil.ts'
-import type { DiscAusgabe, GeschichteEintrag, Geschichten } from '@shared/types.ts'
 import { istFilmKennung } from '@shared/film-kennung.ts'
-import { gruppeVon, synopsenDatei } from '@shared/synopsis-gruppe.ts'
+import { synopsenDatei } from '@shared/synopsis-gruppe.ts'
 import { NAECHSTE_WOCHE, WOCHE_REST, WOCHE_START, type WochenErst, type WochenTeil } from '@shared/wochen-teil.ts'
 import { DB_KACHEL_DATEI } from '@shared/datenbank-kacheln.ts'
 import { DB_KOPF_DATEI, kopfSeite, type DatenbankKopf, type KopfZahlen } from '@shared/datenbank-kopf.ts'
@@ -88,9 +87,18 @@ export function loadJson<T>(path: string, opt?: NeuversuchOptionen): Promise<T> 
 /** `meta.json` wird vom Wochen-Start und vom vollen Datensatz gebraucht — ein Abruf; ein Fehlschlag wird nicht gemerkt (`gemerkt`), damit „Erneut versuchen“ neu abruft. */
 export const loadMeta = () => gemerkt('meta', () => loadJson<DataMeta>('meta.json'))
 
+/* Der Kern wird einmal geholt, egal wer zuerst fragt: der volle Datensatz oder eine dünne Titelliste (`shared/titel-rest.ts`). `vorab`: Die Liste war zuerst, ihn nimmt der volle Datensatz. */
+let kern: Promise<Title[]> | undefined
+let vorab: Promise<Title[]> | undefined
+const holeKern = () => (kern = loadJson<Title[]>('titles-core.json'))
+const ladeKern = () => kern?.catch(holeKern) ?? (vorab = holeKern())
+const titelRest = () => import('./titel-rest-laden.ts')
+
 export async function loadDataset(): Promise<Dataset> {
+  const schonDa = vorab?.catch(holeKern)
+  vorab = undefined
   const [titles, releases, events, meta] = await Promise.all([
-    loadJson<Title[]>('titles-core.json'),
+    schonDa ?? holeKern(),
     loadJson<Release[]>('releases.json'),
     loadJson<ReleaseEvent[]>('events.json'),
     loadMeta(),
@@ -234,7 +242,8 @@ const nurNeue: Einfuehren = (roh, data) => {
  */
 export function loadAllTitles(data: Dataset): Promise<Title[]> {
   gibGrosseFrei() /* `franchises.json` wartete auf diese Anforderung (`kopf-bild-signal.ts`, N-640) */
-  return fuehreEin(data, gemerkt('allTitles', () => loadJson<Title[]>('titles.json')), (titles, ziel) => ohneEcchi(titles.map((t) => {
+  const liste = () => titelRest().then((m) => m.ladeTitelliste(loadJson, ladeKern, imBau('titles-rest.json', KENNUNGEN)))
+  return fuehreEin(data, gemerkt('allTitles', liste), (titles, ziel) => ohneEcchi(titles.map((t) => {
     const existing = ziel.titleById.get(t.id)
     // Kuratierte Ergänzungen aus dem Kern-Datensatz nicht überschreiben. Kopie statt `Object.assign(t, …)`: `t` gehört beiden Datensätzen (~800 Titel, rund 1 ms).
     const ganz = existing ? { ...t, ...existing } : t
@@ -244,15 +253,12 @@ export function loadAllTitles(data: Dataset): Promise<Title[]> {
 }
 
 /**
- * Der Start der Datenbank: die Kachel-Datei (`shared/datenbank-kacheln.ts`, rund 565 KB gzip statt 889 KB) trägt dieselben Titel in derselben
- * Reihenfolge wie `titles.json`, nur ohne die Felder, die Liste, Filter und Suche nie lesen. Der Kern geht vor (wie in `loadAllTitles`), Ecchi
+ * Der Start der Datenbank: die Kachel-Datei (`shared/datenbank-kacheln.ts`) trägt dieselben Titel in derselben Reihenfolge wie `titles.json`, ohne die
+ * Felder, die Liste, Filter und Suche nie lesen, die Kern-Titel dünn (`shared/titel-rest.ts`). Der Kern geht vor (wie in `loadAllTitles`), Ecchi
  * bleibt ausgeblendet. Der Index (`titleById`) bleibt unberührt: Die Kachel-Titel sind nicht vollständig, das Panel holt sich die vollen.
  */
 export function loadDatenbankStart(data: Dataset): Promise<Title[]> {
-  return gemerkt('dbStart', () => loadJson<Title[]>(`${DB_KACHEL_DATEI}.json`).then((kacheln) => ohneEcchi(kacheln.map((t) => {
-    const kern = data.titleById.get(t.id)
-    return kern ? { ...t, ...kern } : t
-  }))))
+  return gemerkt('dbStart', () => Promise.all([loadJson<Title[]>(`${DB_KACHEL_DATEI}.json`), titelRest()]).then(([roh, m]) => m.kachelTitel(roh, ladeKern, data.titleById)))
 }
 
 /**
@@ -546,31 +552,4 @@ export function loadSynonyme(): Promise<void> {
 
 export function synonymeFuer(id: number): string[] {
   return SYNONYME.get(id) ?? []
-}
-
-let kinoZuletztPromise: Promise<Record<number, string>> | undefined
-
-/** Monat (`JJJJ-MM`) des letzten deutschen Kinostarts eines Films — eine kleine Datei, erst geladen, wenn ein Film offen ist. */
-export function loadKinoZuletzt(titleId: number): Promise<string | undefined> {
-  kinoZuletztPromise ??= loadJson<Record<number, string>>('kino-zuletzt.json').catch(() => ({}))
-  return kinoZuletztPromise.then((monate) => monate[titleId])
-}
-
-/** Belegte Geschichte eines Titels (`geschichte.json`, Issue 7938): eine kleine Datei, erst geladen, wenn ein Panel offen ist. */
-export function loadGeschichte(titleId: number): Promise<GeschichteEintrag[]> {
-  return gemerkt('geschichte', () => loadJson<Geschichten>('geschichte.json'), (): Geschichten => ({})).then((alle) => alle[titleId] ?? [])
-}
-
-const discGruppen = new Map<number, Promise<Record<number, DiscAusgabe[]>>>()
-
-/** Die deutschen Disc-Ausgaben eines Titels — dieselben Gruppen wie die Handlung. */
-export async function loadDiscAusgaben(titleId: number): Promise<DiscAusgabe[]> {
-  const gruppe = gruppeVon(titleId)
-  if (gruppe === undefined) return []
-  let geladen = discGruppen.get(gruppe)
-  if (!geladen) {
-    geladen = loadJson<Record<number, DiscAusgabe[]>>(`disc/${gruppe}.json`).catch(() => ({}))
-    discGruppen.set(gruppe, geladen)
-  }
-  return (await geladen)[titleId] ?? []
 }

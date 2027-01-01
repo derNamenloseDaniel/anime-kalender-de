@@ -6,6 +6,7 @@
  * (`ausgabenOhneDe`) nennt die Ansicht als „nicht hier“, sie zählen nicht. Disc, Kino und TV sind Arten mit eigener Zählung (`check-filter-zaehlung-bestand.ts`).
  * Dazu: Jede Pille des Kalenderfilters (`meta.platforms`) hat einen Termin im Kalender. Liest `public/data`, deshalb `check:bestand`.
  */
+import { fuelleAuf, type DuenneListe } from '../shared/titel-rest.ts'
 import { readFileSync } from 'node:fs'
 import { fuerBesucher, istNurUntertitel } from '../shared/nur-deutsch.ts'
 import { toIsoDate } from '../shared/time.ts'
@@ -24,7 +25,8 @@ const meta = lies<DataMeta>('meta.json')
 const heute = toIsoDate(new Date(meta.generatedAt))
 const westlich = [...lies<Title[]>('cartoons.json'), ...lies<Title[]>('animationsfilme.json')]
 const voll = titelQuelle([], lies<Title[]>('titles.json'), undefined, false, westlich)
-const kacheln = titelQuelle([], lies<Title[]>('datenbank-kacheln.json'), undefined, false, westlich)
+const kachelZeilen = fuelleAuf(lies<DuenneListe>('datenbank-kacheln.json'), lies<Title[]>('titles-core.json')) ?? []
+const kacheln = titelQuelle([], kachelZeilen, undefined, false, westlich)
 
 const jeTitel = (liste: Release[]): Map<number, Release[]> => {
   const karte = new Map<number, Release[]>()

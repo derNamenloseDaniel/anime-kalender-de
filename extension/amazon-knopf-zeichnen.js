@@ -17,11 +17,12 @@ with (globalThis.AK_ZEICHNEN_WELT) {
     const { deutsch, geladen, fehlerseite, stoerung, nichtAbrufbar, gesperrteFolgen, regionWeg, wartet, zahlenStehen, freigabeReif, ladeFristReif } = lesestandBilden()
     if (knopfGrundzustand({ deutsch, geladen, wartet, zahlenStehen, freigabeReif, ladeFristReif })) return
 
+    if (!geladen && seiteErledigtZeigen({ deutsch, geladen, vollstaendig: false })) return
     if (!geladen) return zeichnenUngeladen({ stoerung, fehlerseite, regionWeg, nichtAbrufbar, wartet, ladeFristReif })
     knopf.dataset.tot = 'false'
     const { wegInRegion, vollstaendig, istFilm, umfang, kanalHinweis, zugang } = umfangBilden({ geladen, regionWeg, wartet })
 
-    if (gemeldetAnzeigen({ deutsch })) return
+    if (gemeldetAnzeigen({ deutsch }) || seiteErledigtZeigen({ deutsch, geladen, vollstaendig })) return
 
     /*
       Die Sperre steht auch beim Zeichnen, nicht nur im Melde-Pfad (Domestic Girlfriend, 28.08.2026): Ein Knopf, der etwas anbietet
@@ -578,6 +579,22 @@ with (globalThis.AK_ZEICHNEN_WELT) {
       return true
     }
     return false
+  }
+  /** Wahr, wenn eine Seite außerhalb der Prüfliste nichts Neues bringt (`prime-bekannt.js`): Knopf weg, die Marke sagt warum. */
+  const seiteErledigtZeigen = (lesung) => {
+    const urteil = globalThis.akPrimeSeiteEinordnen({
+      eintrag,
+      kennungen: [asinAusAdresse(), asinAusSeite(), gesehen.seite?.gti],
+      seiteGelesen: Boolean(gesehen.seite),
+      gemeldet: !seiteOffen(),
+      lesung,
+    })
+    if (urteil.melden) return false
+    globalThis.akPrimeKnopfAus(knopf, urteil.art === 'gemeldet' ? 'seite-gemeldet' : 'seite-bekannt')
+    knopf.disabled = true
+    durchFuerPfad = weiterTextPfad = location.pathname
+    weiterText = globalThis.akPrimeSeitenMarke(urteil)
+    return true
   }
   /** Vollständigkeit, Umfangstext, Kanalhinweis und Zugangsart des Knopfes aus dem, was gelesen wurde. */
   const umfangBilden = ({ geladen, regionWeg, wartet }) => {

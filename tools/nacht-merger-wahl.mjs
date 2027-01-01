@@ -284,14 +284,17 @@ export function fahrtWartetGrund(rollup) {
 }
 
 /**
- * Sammelzug (01.12.2026): Bei gelegtem Schalter (`pr.zugAktiv`) mergt der Merger nur PRs auf `zug` und Ausnahmen auf main (Label `ausnahme`);
+ * Sammelzug (01.12.2026): Bei gelegtem Schalter (`pr.zugAktiv`) mergt der Merger nur PRs auf `zug`, Ausnahmen auf main (Label `ausnahme`) und seit
+ * 28.12.2026 PRs auf main, die nur die Erweiterung ändern (`pr.nurErweiterung`, von `offene` in nacht-merger-welt.mjs gelesen; fehlt es: nein);
  * die Fahrt selbst (`zug-fahrt` auf main) mergt `zug-fahrt.yml`. Schalter aus: null (wie vorher). null = Basis in Ordnung.
  */
 export function basisGrund(pr) {
   if (pr.zugAktiv !== true) return null
   if (pr.basis === ZUG) return null
   if (pr.basis === 'main' && (pr.labels ?? []).includes(AUSNAHME_LABEL)) return null
-  return `Basis ${pr.basis || 'leer'}: bei gelegtem Sammelzug nur ${ZUG} oder main mit Label ${AUSNAHME_LABEL}`
+  if (pr.basis === 'main' && pr.fremd !== true && pr.nurErweiterung?.ja === true) return null
+  const warum = pr.nurErweiterung ? ` (nicht nur Erweiterung: ${pr.nurErweiterung.grund})` : ''
+  return `Basis ${pr.basis || 'leer'}: bei gelegtem Sammelzug nur ${ZUG} oder main mit Label ${AUSNAHME_LABEL}${warum}`
 }
 
 /** Abweisungen, die schon die Liste der offenen PRs zeigt (ohne weitere Abrufe); null = weiterlesen. */

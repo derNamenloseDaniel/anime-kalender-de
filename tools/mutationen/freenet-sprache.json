@@ -4570,13 +4570,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:34 Zahl 22 → 0",
+  "name": "shared/weckplan.ts:36 Zahl 22 → 0",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "22",
     "ersetze": "0",
-    "zeile": 34
+    "zeile": 36, "zeilentext": "{ workflow: 'freenet-sprache.yml', stunden: [22], wochentag: 6, abstandMin: 4320 },"
    }
   ],
   "tests": [
@@ -4598,13 +4598,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:34 Zahl 6 → 0",
+  "name": "shared/weckplan.ts:36 Zahl 6 → 0",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "6",
     "ersetze": "0",
-    "zeile": 34
+    "zeile": 36, "zeilentext": "{ workflow: 'freenet-sprache.yml', stunden: [22], wochentag: 6, abstandMin: 4320 },"
    }
   ],
   "tests": [
@@ -4612,13 +4612,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:34 Objekt-Eigenschaft entfernt abstandMin",
+  "name": "shared/weckplan.ts:36 Objekt-Eigenschaft entfernt abstandMin",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "abstandMin: 4320",
     "ersetze": "...{}",
-    "zeile": 34
+    "zeile": 36, "zeilentext": "{ workflow: 'freenet-sprache.yml', stunden: [22], wochentag: 6, abstandMin: 4320 },"
    }
   ],
   "tests": [
@@ -4626,13 +4626,13 @@
   ]
  },
  {
-  "name": "shared/weckplan.ts:34 Zahl 4320 → 0",
+  "name": "shared/weckplan.ts:36 Zahl 4320 → 0",
   "aenderungen": [
    {
     "datei": "shared/weckplan.ts",
     "suche": "4320",
     "ersetze": "0",
-    "zeile": 34
+    "zeile": 36, "zeilentext": "{ workflow: 'freenet-sprache.yml', stunden: [22], wochentag: 6, abstandMin: 4320 },"
    }
   ],
   "tests": [

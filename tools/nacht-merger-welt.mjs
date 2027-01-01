@@ -12,12 +12,14 @@ import { ankerRotAmTestMerge, ankerVorlader } from './nacht-merger-anker.mjs'
 import { mitZaehler, zaehlTeil } from './nacht-merger-ereignis.mjs'
 import { holen, tokenEnv, unionNachzug, vorgaengerKette } from './nacht-merger-union.mjs'
 import { pruefLaeufeLesen } from './pruefer-laeuft.mjs'
-import { warAbgenommen } from './nacht-merger-wahl.mjs'
+import { basisGrund, warAbgenommen } from './nacht-merger-wahl.mjs'
 import { main as nachrechnenMain, schlafe } from './pr-nachrechnen.mjs'
 import { aktualisiereZweig } from './pr-nachrechnen-zweig.mjs'
 import { gitLokal, zugStandAmKopf } from './pr-nachrechnen-zug.mjs'
+import { nurErweiterungPr } from './pr-nur-erweiterung.mjs'
 import { ZUG, leseZugAktiv } from './zug-aktiv.mjs'
 import { listenBeleg } from './zug-listen-stand.mjs'
+import { FAHRT_KOEPFE } from './zug-tor.mjs'
 import { zugTestsTor } from './zug-tests.mjs'
 
 const BAU = 'bestand-bauen.yml'
@@ -228,6 +230,15 @@ export function labelWelt(gh, repo) {
   }
 }
 
+/**
+ * Feld `nurErweiterung` eines PR der Liste (28.12.2026): nur gelesen (2 REST-Abrufe, dazu 2 je Mutantenliste), wenn es entscheidet: Basis main, sonst nicht
+ * erlaubt, kein Entwurf, kein Fork, weder Daten-PR noch Fahrt. Gilt nur für den Kopf der Liste; Lesefehler heißen nein mit Grund.
+ */
+export function nurErweiterungFeld(gh, repo, pr) {
+  if (pr.basis !== 'main' || pr.entwurf || pr.fremd || pr.zweig.startsWith('daten/') || FAHRT_KOEPFE.includes(pr.zweig) || basisGrund(pr) === null) return {}
+  return { nurErweiterung: nurErweiterungPr(gh, repo, pr.nummer, pr.kopf) }
+}
+
 export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REPOSITORY, zeileAus = (t) => console.log(t), zugAktiv = leseZugAktiv, gitToken = process.env.GH_TOKEN, git = gitLokal, zugTests = zugTestsTor({ gh, repoPfad: repo, git }), beleg = listenBeleg({ git }) } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo ?? '')) throw new Error('GITHUB_REPOSITORY fehlt oder ist ungültig')
   const stufeSkript = stufeAus ?? ((args) => mitLimit(args[0], args.slice(1), { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }, { limitMs: STUFE_LIMIT_MS }))
@@ -259,7 +270,7 @@ export function echteWelt({ gh = ghEcht, stufeAus, repo = process.env.GITHUB_REP
         labels: (p.labels ?? []).map((l) => l.name),
         zugAktiv: aktiv,
         fremd: p.isCrossRepository === true,
-      }))
+      })).map((pr) => ({ ...pr, ...nurErweiterungFeld(gh, repo, pr) }))
     },
     ...nachzugWelt(repo, gitToken),
     checksVon: (n) => JSON.parse(gh(['pr', 'view', String(n), '--json', 'statusCheckRollup', '--jq', '.statusCheckRollup'])), // alle Läufe am Kopf

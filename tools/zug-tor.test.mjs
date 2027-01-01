@@ -9,7 +9,7 @@ const REPO = 'eigner/repo'
 const nie = (was) => () => {
   throw new Error(`${was} darf nicht abgerufen werden`)
 }
-const pr = (x) => ({ basis: 'main', kopf: 'fix/x', kopfRepo: REPO, repo: REPO, autor: 'mensch', aktiv: () => true, labels: () => [], ...x })
+const pr = (x) => ({ basis: 'main', kopf: 'fix/x', kopfRepo: REPO, repo: REPO, autor: 'mensch', aktiv: () => true, labels: () => [], nurErweiterung: () => ({ ja: false, grund: 'web/src/x.ts gehört nicht zur Erweiterung' }), ...x })
 
 // Regel
 assert.deepEqual(torUrteil(pr({ basis: '' })), { frei: false, grund: 'Basis des PR unbekannt (GITHUB_BASE_REF fehlt)' })
@@ -35,6 +35,13 @@ const rot = torUrteil(pr({ labels: () => ['bug'] }))
 assert.equal(rot.frei, false)
 assert.match(rot.grund, /Ausfall, falsche Daten live, Sicherheit/)
 assert.equal(AUSNAHME_LABEL, 'ausnahme')
+// Nur Erweiterung (28.12.2026): frei ohne Label, aber nie aus einem Fork; gefragt wird erst, wenn sonst nichts frei gibt
+const ERW = () => ({ ja: true, grund: '3 Dateien' })
+assert.deepEqual(torUrteil(pr({ nurErweiterung: ERW })), { frei: true, grund: 'nur Erweiterung (3 Dateien)' })
+assert.deepEqual(torUrteil(pr({ nurErweiterung: ERW, kopfRepo: 'fremd/repo' })).frei, false, 'reine Erweiterung aus einem Fork: gesperrt')
+assert.match(torUrteil(pr({ nurErweiterung: nie('Dateiliste'), kopfRepo: undefined })).grund, /hier nicht: Kopf nicht aus diesem Repo/, 'gelöschter Fork: gesperrt, ohne Abruf')
+assert.match(rot.grund, /\(hier nicht: web\/src\/x\.ts gehört nicht zur Erweiterung\)$/)
+for (const x of [{ basis: 'zug' }, { aktiv: () => false }, { autor: DATEN_BOT }, { labels: () => ['ausnahme'] }]) assert.equal(torUrteil(pr({ ...x, nurErweiterung: nie('Dateiliste') })).frei, true)
 
 // Hilfe nennt beide Wege mit der PR-Nummer
 assert.deepEqual(torHilfe(900001), [
@@ -86,7 +93,7 @@ try {
   }
   const prEreignis = (x = {}) => ({ pull_request: { number: 900003, user: { login: 'mensch' }, head: { repo: { full_name: REPO } }, ...x } })
   const env = (x) => ({ GITHUB_BASE_REF: 'main', GITHUB_HEAD_REF: 'fix/x', GITHUB_REPOSITORY: REPO, GITHUB_EVENT_PATH: ereignis(prEreignis()), ...x })
-  const welt = (schalter, labels) => {
+  const welt = (schalter, labels, dateien = ['extension/amazon.js', 'web/src/x.ts']) => {
     const aufrufe = []
     const lesen = (args) => {
       aufrufe.push(args[1])
@@ -94,6 +101,8 @@ try {
         if (schalter instanceof Error) throw schalter
         return Buffer.from(JSON.stringify({ aktiv: schalter })).toString('base64')
       }
+      if (args[1].includes('/files?')) return dateien.map((d) => JSON.stringify(typeof d === 'string' ? { name: d, vorher: null, status: 'modified' } : d)).join('\n')
+      if (args[3].startsWith('{kopf')) return JSON.stringify({ kopf: 'a'.repeat(40), basis: 'main', zahl: dateien.length })
       if (labels instanceof Error) throw labels
       return JSON.stringify(labels)
     }
@@ -108,10 +117,18 @@ try {
   const ohneLabel = welt(true, ['bug'])
   const r1 = lauf(env(), ohneLabel)
   assert.equal(r1.code, 1)
-  assert.equal(r1.zeilen[0], 'zug-tor: rot – Basis main ist bei gelegtem Sammelzug nur für Ausnahmen offen (Ausfall, falsche Daten live, Sicherheit)')
+  assert.equal(r1.zeilen[0], 'zug-tor: rot – Basis main ist bei gelegtem Sammelzug nur für Ausnahmen offen (Ausfall, falsche Daten live, Sicherheit) und für PRs, die nur die Erweiterung ändern (hier nicht: web/src/x.ts gehört nicht zur Erweiterung)')
   assert.equal(r1.zeilen[1], '  Normaler PR: gh pr edit 900003 --base zug, dann einen Commit pushen.')
   assert.match(r1.zeilen[2], /--add-label ausnahme/)
-  assert.deepEqual(ohneLabel.aufrufe, ['repos/eigner/repo/contents/tools/zug-aktiv.json?ref=main', 'repos/eigner/repo/pulls/900003'])
+  assert.deepEqual(ohneLabel.aufrufe, ['repos/eigner/repo/contents/tools/zug-aktiv.json?ref=main', 'repos/eigner/repo/pulls/900003', 'repos/eigner/repo/pulls/900003', 'repos/eigner/repo/pulls/900003/files?per_page=100'])
+
+  // Nur Erweiterung: frei ohne Label; daneben eine Datei aus web/ oder pipeline/, ein umbenannter Pfad, ein Fork, eine leere Liste: gesperrt
+  const erw = ['extension/amazon.js', 'extension/box.js']
+  assert.deepEqual(lauf(env(), welt(true, [], erw)), { code: 0, zeilen: ['zug-tor: frei – nur Erweiterung (2 Dateien)'] })
+  for (const [name, dateien] of [['web', [...erw, 'web/src/x.ts']], ['pipeline', [...erw, 'pipeline/build.ts']], ['aus web/ umbenannt', [{ name: 'extension/x.js', vorher: 'web/src/x.js', status: 'renamed' }]], ['nach web/ umbenannt', [{ name: 'web/src/x.js', vorher: 'extension/x.js', status: 'renamed' }]], ['leer', []]]) {
+    assert.equal(lauf(env(), welt(true, [], dateien)).code, 1, `${name}: gesperrt`)
+  }
+  assert.equal(lauf(env({ GITHUB_EVENT_PATH: ereignis(prEreignis({ head: { repo: { full_name: 'fremd/repo' } } })) }), welt(true, [], erw)).code, 1, 'Fork: gesperrt')
 
   const r2 = lauf(env(), welt(true, ['ausnahme']))
   assert.deepEqual(r2, { code: 0, zeilen: ['zug-tor: frei – Label ausnahme'] })

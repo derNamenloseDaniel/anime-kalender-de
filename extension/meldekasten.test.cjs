@@ -34,6 +34,11 @@ const sperre = vm.createContext({ Date, String, Number, Boolean, Object, JSON, P
 sperre.globalThis = sperre
 vm.runInContext(lies('melde-sperre.js'), sperre)
 vm.runInContext(lies('prime-region.js'), sperre)
+sperre.window = { name: '' }
+sperre.AK_ZEICHNEN_WELT = {}
+/* Kein Bestand, kein Worker: Seiten außerhalb der Liste verhalten sich wie ohne `prime-bekannt.js`. Die Fälle mit Urteil setzen es unten. */
+sperre.fetch = async () => ({ ok: false })
+vm.runInContext(lies('prime-bekannt.js'), sperre)
 vm.runInContext(lies('prime-stand.js'), sperre)
 
 function knopfNeu() {
@@ -495,6 +500,7 @@ function pruefeUnbekannteSeite() {
     s.werte.set('liste', fremd)
     s.werte.set('eintrag', { titel: null, url: 'https://www.amazon.de/dp/A', unbekannt: true })
     s.werte.set('seiteGehtUnsAn', () => true)
+    s.werte.set('seiteOffen', () => true) // auf dieser Seite wurde nie gemeldet
     aendern?.(s)
     s.takt()
     return { s, z }
@@ -536,10 +542,53 @@ function pruefeUnbekannteSeite() {
   }
 }
 
+/**
+ * Ein Urteil aus `prime-bekannt.js` bis zum Kasten: Knopf weg und Marke, oder Knopf da. `urteil` ersetzt nur die Auskunft (sie prüft
+ * `prime-bekannt.test.cjs`); `gefragt` ist, was `zeichnenRoh()` über die Seite weitergibt.
+ */
+function pruefeUrteil() {
+  const echt = sperre.akPrimeSeiteEinordnen
+  let urteil = { art: 'deutsch', titel: 'Naruto', melden: false }
+  let gefragt = null
+  sperre.akPrimeSeiteEinordnen = (frage) => ((gefragt = frage), urteil)
+  const unbekannt = { titel: null, url: 'https://www.amazon.de/dp/A', unbekannt: true }
+  const seite = (aendern = {}, geladen = 12) => {
+    const z = zustandNeu({ aufListe: false, geladen })
+    const s = seiteNeu(z, {})
+    for (const [k, v] of Object.entries({ liste: { X: {} }, eintrag: unbekannt, seiteGehtUnsAn: () => true, seiteOffen: () => true, asinAusAdresse: () => 'A', asinAusSeite: () => 'A2', ...aendern })) s.werte.set(k, v)
+    s.werte.get('gesehen').seite = { gti: 'amzn1.dv.gti.a' }
+    s.takt()
+    return { z, s }
+  }
+  try {
+    const a = seite()
+    pruefe('schon bei uns: Knopf weg, gesperrt, Grund genannt', !sichtbar(a.s.knopf) && a.s.knopf.disabled && a.s.knopf.dataset.weg === 'seite-bekannt', a.s.knopf)
+    pruefe('… gefragt wird mit allen drei Kennungen und der Lesung',
+      JSON.stringify(gefragt) === JSON.stringify({ eintrag: unbekannt, kennungen: ['A', 'A2', 'amzn1.dv.gti.a'], seiteGelesen: true, gemeldet: false, lesung: { deutsch: true, geladen: 12, vollstaendig: true } }), gefragt)
+    a.s.takt()
+    pruefe('… im nächsten Takt steht die Marke mit dem Titel', a.z.marke === '✓ schon bei uns, deutsch: Naruto', a.z.marke)
+    urteil = { art: 'neu', melden: true }
+    a.s.takt()
+    a.s.takt()
+    pruefe('… wird die Seite meldbar, kommt der Knopf zurück und die Marke geht', sichtbar(a.s.knopf) && !a.s.knopf.disabled && a.z.marke === null, { marke: a.z.marke, display: a.s.knopf.style.display })
+    urteil = { art: 'gemeldet', melden: false }
+    const g = seite({ seiteOffen: () => false })
+    g.s.takt()
+    pruefe('schon gemeldet: eigener Grund und eigene Marke', gefragt.gemeldet === true && g.s.knopf.dataset.weg === 'seite-gemeldet' && g.z.marke === '✓ schon gemeldet, wird noch zugeordnet', { weg: g.s.knopf.dataset.weg, marke: g.z.marke })
+    urteil = { art: 'leer', titel: 'Kandagawa Jet Girls', melden: false }
+    const l = seite({}, 0)
+    l.s.takt()
+    pruefe('leere Seite, schon geprüft: kein Knopf „keine Folgen“', gefragt.lesung.geladen === 0 && !sichtbar(l.s.knopf) && l.z.marke === '✓ schon geprüft, hier läuft nichts: Kandagawa Jet Girls', l.z.marke)
+  } finally {
+    sperre.akPrimeSeiteEinordnen = echt
+  }
+}
+
 async function main() {
   pruefeVorher()
   pruefeZweige()
   pruefeUnbekannteSeite()
+  pruefeUrteil()
   await pruefeNeuladen()
   await pruefeAlter()
   await pruefeMehrere()

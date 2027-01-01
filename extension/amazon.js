@@ -5688,8 +5688,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
       })()
       const wasGemeldetWird = (() => {
         /*
-          **Keine Kopfzeile über einer leeren Meldezeile** (Daniel, 13.09.2026): Wo der Knopf wegbleibt,
-          wird auch nichts angekündigt — dieselbe Entscheidung wie beim Knopf.
+          **Keine Kopfzeile über einer leeren Meldezeile** (Daniel, 13.09.2026): dieselbe Entscheidung wie beim Knopf.
         */
         try {
           if (meldenVersteckt()) return ''
@@ -5711,7 +5710,7 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
           }
         })()
         const name = e?.titel ?? ausAuftrag ?? seitenTitel() ?? null
-        return globalThis.akPrimeMeldetZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)
+        return globalThis.akPrimeSeitenZeile(Boolean(eintrag?.unbekannt), name, kennungJetzt)
       })()
       let z = meldetZeile.querySelector('.ak-meldet')
       if (wasGemeldetWird) {
@@ -5720,9 +5719,10 @@ const speicherSchreiben = (werte) => globalThis.akKontext.schreiben(werte)
           z.className = 'ak-meldet'
           meldetZeile.appendChild(z)
         }
-        /* Nur bei echter Änderung schreiben — sonst flackert der Kasten. */
+        // Nur bei echter Änderung schreiben — sonst flackert der Kasten.
         if (z.textContent !== wasGemeldetWird) z.textContent = wasGemeldetWird
         if (z.dataset.kennung !== (kennungJetzt ?? '')) z.dataset.kennung = kennungJetzt ?? ''
+        if (z.dataset.art !== globalThis.akPrimeSeitenArt(kennungJetzt)) z.dataset.art = globalThis.akPrimeSeitenArt(kennungJetzt)
       } else if (z) {
         z.remove()
       }

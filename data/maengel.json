@@ -24,10 +24,10 @@
     "termin-trotz-nein": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0,"blockiert":0},
     "termin-geschaetzt-ohne-weg": {"wirkung":2,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":1,"blockiert":0},
     "folgenzahl-widerspruch": {"wirkung":2,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":9,"blockiert":0},
-    "adresse-mehrfach": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":464,"blockiert":0},
+    "adresse-mehrfach": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":466,"blockiert":0},
     "staffel-zuordnung": {"wirkung":2,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":38,"blockiert":0},
     "herkunft-fremder-titel": {"wirkung":3,"wer":"auto:bau","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0,"blockiert":0},
-    "weg-ohne-adresse": {"wirkung":3,"wer":"auto:anbieterkalender","offen":3,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":7,"blockiert":1},
+    "weg-ohne-adresse": {"wirkung":3,"wer":"auto:anbieterkalender","offen":3,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":7,"blockiert":0},
     "tv-sichtung-ohne-folge": {"wirkung":2,"wer":"auto:bau","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":1,"blockiert":0}
   },
   "zeilen": [
@@ -5217,7 +5217,7 @@
     {"t":3231,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-12-17","bis":"2026-12-21"},
     {"t":6547,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-28","bis":"2026-11-29"},
     {"t":6746,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-28","bis":"2026-11-29"},
-    {"t":8373,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"blockiert","quelle":"plus.rtl.de","grund":"Der Weg rtlplus hat keine Adresse; die Titelseite gibt es nur bei plus.rtl.de, die für uns gesperrt ist.","beleg":"2026-12-19 N-743: Abruf von plus.rtl.de per WebFetch gesperrt; data/rtlplus-katalog.json und data/rtlplus-adressen.yaml ohne Eintrag zu 8373","seit":"2026-12-15"},
+    {"t":8373,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-12-15","bis":"2027-01-01"},
     {"t":11499,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-16","bis":"2026-11-17"},
     {"t":14713,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-17","bis":"2026-11-18"},
     {"t":18679,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-18","bis":"2026-11-18"},

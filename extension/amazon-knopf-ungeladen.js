@@ -36,7 +36,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
      */
     const hatFolgenReiter = seitenLage().hatFolgenReiter
     if (ungeladenFilm()) return
-    if (ungeladenOhneReiter({ hatFolgenReiter, fehlerseite, regionWeg, nichtAbrufbar, wartet })) return
+    if (ungeladenOhneReiter({ hatFolgenReiter, fehlerseite, regionWeg, nichtAbrufbar })) return
     if (ungeladenLautSeite({ regionWeg, nichtAbrufbar, fehlerseite, wartet, ladeFristReif })) return
     knopf.dataset.tot = String(regionWeg || nichtAbrufbar || !wartet)
     knopf.disabled = false
@@ -180,7 +180,7 @@ with (globalThis.AK_ZEICHNEN_WELT) {
    * Der Unterschied: Bei JoJo **gibt** es die Seite, sie führt nur diese
    * eine Fassung ohne Folgen. Hier gibt es die Seite nicht.
    */
-  const ungeladenOhneReiter = ({ hatFolgenReiter, fehlerseite, regionWeg, nichtAbrufbar, wartet }) => {
+  const ungeladenOhneReiter = ({ hatFolgenReiter, fehlerseite, regionWeg, nichtAbrufbar }) => {
     /*
       Kein Reiter **und** keine Folgenzahl: Dann führt die Staffel bei Amazon
       nichts — anders als eine Seite, die nur noch lädt.
@@ -192,48 +192,26 @@ with (globalThis.AK_ZEICHNEN_WELT) {
       Adresse ließ sich nicht mehr melden. Auf einer Fehler-, Region- oder
       Nicht-verfügbar-Seite gilt deshalb der Melde-Knopf darunter.
     */
-    if (
-      !hatFolgenReiter &&
-      !fehlerseite &&
-      !nichtAbrufbar &&
-      !regionWeg &&
-      !seitenLage().folgenLautSeite &&
-      !istFilmSeite() &&
-      Date.now() - letzterFortschritt > 8000
-    ) {
-      notiere('staffel-ohne-folgen', { gelesen: gesehen?.jeFolge?.size ?? 0 })
+    if (hatFolgenReiter || fehlerseite || nichtAbrufbar || regionWeg || seitenLage().folgenLautSeite || istFilmSeite()) return false
+    if (Date.now() - letzterFortschritt <= 8000) {
+      knopf.dataset.tot = 'false'
       knopf.disabled = true
-      knopf.textContent = 'Diese Staffel führt bei Amazon keine Folgen'
+      knopf.textContent = 'Tonspuren noch nicht geladen'
       return true
     }
-    if (!hatFolgenReiter && !fehlerseite && !regionWeg && !nichtAbrufbar && !wartet && !istFilmSeite()) {
-      /**
-       * **Gesperrt war zu viel** (Daniel, 25.08.2026: „keine folgen für die
-       * staffel - melden nicht möglich", an „Space Dandy" Staffel 2).
-       *
-       * Die Regel entstand für JoJo, wo dieselbe Staffel zweimal im
-       * Auswahlfeld steht und nur die Kauffassung Folgen führt — dort ist
-       * eine Meldung falsch, die andere Fassung ist einen Klick entfernt.
-       * „Space Dandy" hat aber genau zwei Staffeln, eine davon ohne jede
-       * Folge, und keine Alternative dazu. Der Knopf schickte Daniel zu einer
-       * Fassung, die es nicht gibt.
-       *
-       * Welcher der beiden Fälle vorliegt, sieht der Mensch vor dem Bildschirm
-       * am Auswahlfeld — die Erweiterung sieht es nicht. Also entscheidet er:
-       * Der Knopf sagt, was er weiß, lässt melden und warnt im Tooltip.
-       *
-       * Gefährlich ist das nicht: Ein `weg` löscht nichts, es landet in der
-       * Arbeitsliste (`fetch-pruefungen.ts`) und wird dort vorgelegt.
-       */
-      knopf.dataset.tot = 'true'
-      knopf.disabled = false
-      knopf.textContent = '✕ keine Folgen für diese Staffel — melden'
-      knopf.title =
-        'Steht dieselbe Staffel noch einmal im Auswahlfeld (meist mit Kaufsymbol), ' +
-        'dort nachsehen statt melden — dann führt nur die andere Fassung die Folgen.'
-      return true
-    }
-    return false
+    /*
+      Zweimal war hier etwas falsch: Für JoJo (die andere Fassung führt die Folgen) durfte nie ein „weg“ für den ganzen Verweis raus, für
+      „Space Dandy“ Staffel 2 (keine andere Fassung) war die Sperre zu viel. Seit 01.01.2027 gilt die Meldung nur dieser Adresse und
+      verlangt den Beleg, dass die Seite geladen ist (`akPrimeLeerBelegt`); ob es eine andere gibt, sucht der Bau.
+    */
+    const belegt = globalThis.akPrimeLeerBelegt({ gesehen, seitenLage, asin, eintrag })
+    notiere('staffel-ohne-folgen', { gelesen: gesehen?.jeFolge?.size ?? 0, belegt })
+    knopf.dataset.tot = String(belegt)
+    knopf.disabled = !belegt
+    const { text, title } = globalThis.akPrimeLeerKnopf(belegt)
+    knopf.textContent = text
+    knopf.title = title
+    return true
   }
   /**
    * **Eine Seite, die "48 Folgen" schreibt, ist nicht "nicht abrufbar".**

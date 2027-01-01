@@ -142,7 +142,7 @@ function grundZeigen(knopf, gruende) {
 console.log('SPA-Wechsel: Klick')
 const handler = klickHandlerText(quelle)
 
-async function klicken({ eintragTitel, listenKey, seitenTitelWert, verlassen, seitenKennung = A, geladen = 2, wechselt = false, unbekannt = false, tot = false, knopfVorher = '', region = false, listenUrl = `https://www.amazon.de/dp/${A}` }) {
+async function klicken({ eintragTitel, listenKey, seitenTitelWert, verlassen, seitenKennung = A, geladen = 2, wechselt = false, unbekannt = false, tot = false, knopfVorher = '', region = false, seite = null, listenUrl = `https://www.amazon.de/dp/${A}` }) {
   const knopf = knopfNeu()
   if (knopfVorher) knopf.textContent = knopfVorher
   if (wechselt) knopf.dataset.wechselt = 'true'
@@ -165,10 +165,10 @@ async function klicken({ eintragTitel, listenKey, seitenTitelWert, verlassen, se
     deutschInFolgen: () => true,
     geladeneFolgen: () => geladen,
     sprachenAusFolgen: () => ['Deutsch'],
-    seitenLage: () => ({ folgenLautSeite: 2, regionWeg: region }),
+    seitenLage: () => ({ folgenLautSeite: seite ? null : 2, regionWeg: region }),
     asin: () => seitenKennung,
     kennungAus: (url) => /\/dp\/([A-Z0-9]{10})/.exec(url)?.[1] ?? null,
-    gesehen: { gesamt: 2, jeFolge: null },
+    gesehen: seite ? { gesamt: null, jeFolge: new Map(), fuerAdresse: `/dp/${A}|`, seite } : { gesamt: 2, jeFolge: null },
     eintrag: { url: listenUrl, titel: eintragTitel, ...(unbekannt ? { unbekannt: true } : {}) },
     quelltextVonFruehererSeite: () => false,
     asinAusAdresse: () => A,
@@ -238,6 +238,17 @@ async function haupt() {
   pruefe('Kontrolle: anderer toter Knopf behält „keine Folge gelesen“', unbekanntWeg.gesendet.length === 0 && unbekanntWeg.knopfText === '⚠ keine Folge gelesen', unbekanntWeg)
   const bekanntTot = await klicken({ eintragTitel: TITEL_A, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, geladen: 0, tot: true })
   pruefe('Kontrolle: Eintrag der Prüfliste, nicht abrufbar: „weg" geht weiter raus', bekanntTot.gesendet.length === 1 && bekanntTot.gesendet[0].includes('"nein"'), bekanntTot.gesendet[0]?.slice(0, 300))
+  /* Geladen und leer (Kandagawa Jet Girls, 30.12.2026): gilt nur dieser Adresse, auch wenn sie die der Prüfliste ist; der Bau sucht dann weiter. */
+  const OHNE = 'ohne-folgen=1'
+  const leereSeite = { eintragTitel: TITEL_A, listenKey: A, seitenTitelWert: TITEL_A, verlassen: null, geladen: 0, tot: true, seite: { kennung: A, titel: TITEL_A, staffel: 1, staffeln: [] }, knopfVorher: '✕ keine Folgen für diese Staffel — melden' }
+  const beide = (r) => r.gesendet.length === 1 && r.gesendet[0].includes('"vorhanden":"nein"') && r.gesendet[0].includes(NUR) && r.gesendet[0].includes(OHNE)
+  const leerListe = await klicken(leereSeite)
+  pruefe('leere Seite der Prüfliste: „weg“ nur für diese Adresse, mit „ohne-folgen“', beide(leerListe), leerListe)
+  pruefe('leere Staffel unter dem Eintrag einer anderen Seite: ebenso', beide(await klicken({ ...leereSeite, listenUrl: `https://www.amazon.de/dp/${B}` })))
+  pruefe('leere Seite außerhalb der Prüfliste: ebenso', beide(await klicken({ ...leereSeite, unbekannt: true, eintragTitel: null })))
+  const leerUnbelegt = await klicken({ ...leereSeite, seite: { ...leereSeite.seite, titel: null } })
+  pruefe('Kontrolle: ohne Beleg keines der beiden Zeichen', !leerUnbelegt.gesendet[0]?.includes(OHNE) && !leerUnbelegt.gesendet[0]?.includes(NUR), leerUnbelegt)
+  pruefe('Kontrolle: die Regionssperre trägt kein „ohne-folgen“', !unbekanntRegion.gesendet[0].includes(OHNE))
   if (fehler.length) {
     console.error(`\n${fehler.length} Fehler`)
     process.exit(1)

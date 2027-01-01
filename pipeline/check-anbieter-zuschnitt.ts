@@ -63,6 +63,16 @@ console.log('\nPosition für Position:')
   pruefe('Ohne Netflix-Staffelliste: nicht aufgegangen', typeof ohneListe === 'string', ohneListe)
 }
 
+console.log('\nFehlende Folgenzahl zählt nur bis zum letzten Glied (Sakamoto Days 2, 01.01.2027):')
+{
+  const spaeter = zuschneide(eintrag(2, [2, 3]), listen(25, 38), [...titelAn(26), titel(4, 0, '2027-01-01')])
+  pruefe('angekündigte spätere Staffel ohne Folgenzahl: geht auf', spaeter instanceof Map && spaeter.get(3)?.bis === 38, spaeter)
+  const letztes = zuschneide(eintrag(2, [2, 3]), listen(25, 38), titelAn(0))
+  pruefe('letztes Glied ohne Folgenzahl: nicht aufgegangen, Kennung genannt', letztes === 'Folgenzahl fehlt bei 3', letztes)
+  const davor = zuschneide(eintrag(2, [2, 3]), listen(25, 38), [titel(1, 0, '2012-01-01'), ...titelAn(26).slice(1)])
+  pruefe('Staffel davor ohne Folgenzahl: nicht aufgegangen', davor === 'Folgenzahl fehlt bei 1', davor)
+}
+
 console.log('\nSteel Ball Run (Netflix 1 + 1, wir 1 + 11) kippt nicht:')
 {
   const sbr = [titel(10, 1, '2026-03-01'), titel(11, 11, '2026-04-01')]

@@ -67,5 +67,6 @@
   {"name":"Teile einklappen: Titelseite: nie Folgen","datei":"pipeline/lib/titel-seite.ts","suche":"wege.some((w) => w !== s && w.platform === s.platform)","ersetze":"false","tests":["npx tsx pipeline/check-teile-einklappen.ts"]},
   {"name":"Teile einklappen: Terminseite: alle Folgen neben Teilen (alter Stand)","datei":"pipeline/lib/termin-seite.ts","suche":"title?.episodes && !nebenTeilen(s, title.streams, title.episodes) ?","ersetze":"title?.episodes ?","tests":["npx tsx pipeline/check-teile-einklappen.ts"]},
   {"name":"Teile einklappen: Terminseite: eine Folge heißt „alle“","datei":"pipeline/lib/termin-seite.ts","suche":"title.episodes === 1 ?","ersetze":"title.episodes === 0 ?","tests":["npx tsx pipeline/check-teile-einklappen.ts"]},
-  {"name":"Teile einklappen: Terminseite: belegte Folgen fehlen","datei":"pipeline/lib/termin-seite.ts","suche":"belegt.length ? folgenSpannen(belegt) : alle","ersetze":"alle","tests":["npx tsx pipeline/check-teile-einklappen.ts"]}
+  {"name":"Teile einklappen: Terminseite: belegte Folgen fehlen","datei":"pipeline/lib/termin-seite.ts","suche":"belegt.length ? folgenSpannen(belegt) : alle","ersetze":"alle","tests":["npx tsx pipeline/check-teile-einklappen.ts"]},
+  {"name":"Teile einklappen: Seiten: Klappe erst beim zweiten Teil","datei":"pipeline/lib/wege-liste.ts","suche":"klappe.set(teile[0]!","ersetze":"klappe.set(teile[1]!","tests":["npx tsx pipeline/check-teile-einklappen.ts"]}
 ]

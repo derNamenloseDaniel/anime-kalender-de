@@ -5433,6 +5433,7 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
   /*
     Der Handbeleg sagt, welche Sprache die Seite hatte — nicht, dass es sie noch gibt
     („Your Name.", 17.09.2026: gemeldet am 31.08., Seite seitdem gelöscht).
+    Läuft in check-bester-beleg-je-anbieter.ts („einzige Seite tot: kein Weg“).
   */
   /*
     Amazon führt viele Prime-Titel nur als Video-Seite; `/dp/` antwortet dort mit 404
@@ -5450,12 +5451,6 @@ console.log('\nPrime: ein Handbeleg gilt seiner Adresse:')
     pruefe('Staffelnummern: römische Ziffern im Namen zählen', n.get(2) === 2 && n.get(3) === 3, JSON.stringify([...n]))
   }
   /* Netflix-Staffeln unter einer Adresse (Quintuplets S1 ging am 18.09.2026 in S2 auf) und die Video-Gegenprobe nach einem /dp/-404 laufen in check-fetch-pruefungen-laufzeit.ts bzw. check-links-laufzeit.ts. */
-  pruefe(
-    'Handbeleg: eine als tot gemessene Adresse wird nicht wieder angelegt',
-    /if \(check\.available === false\) continue[\s\S]{0,900}?if \(lautPruefungTot\(check\.url\)\) continue/.test(
-      bauQuelltext(),
-    ),
-  )
   /*
     Gegenprobe vom 17.09.2026 (`tools/apple-tonspur-gegenprobe.mjs`): 59 von 59 geprüften
     Apple-TV-Belegen nennen auf der Anbieterseite selbst eine deutsche Tonspur, dazu zwei

@@ -53,8 +53,8 @@ try {
   }
   /* 09-2 legt den Weg aus dem Handbeleg an: zwei Titel ohne Stream, einer mit Stream aus der Quelle. */
   const lege = (...titles: Title[]) => {
-    const checks = new Map(titles.map((t) => [`${t.id}`, { anilistId: t.id, ...rtl, dub: true, checkedAt: '2026-12-26' }]))
-    werteLinkpruefungAus({ ytKanal: {}, ytKauf: new Set(), titles: new Map(titles.map((t) => [t.id, t])), checksJePlattform: new Map(), youtubeBefunde: {}, belegFuer: () => undefined, vonHandBelegtAm: new Map(), checks: checks as never, vorherTitles: [] })
+    const alleChecks = titles.map((t) => ({ anilistId: t.id, ...rtl, dub: true, checkedAt: '2026-12-26' }))
+    werteLinkpruefungAus({ ytKanal: {}, ytKauf: new Set(), titles: new Map(titles.map((t) => [t.id, t])), checksJePlattform: new Map(), youtubeBefunde: {}, belegFuer: () => undefined, vonHandBelegtAm: new Map(), alleChecks: alleChecks as never, vorherTitles: [] })
   }
 
   console.log('\nHandbeleg legt den ersten Stream an (09-2)')

@@ -15,3 +15,4 @@ Fortsetzung von [verzeichnis-5.md](verzeichnis-5.md). Einstieg: [datensatz.md](.
 - [Prime-Teile einer Staffel: je Seite ein Weg mit ihren Folgen (02.01.2027)](prime-teile-einer-staffel-je-ein-weg-02-01-2027.md)
 - [Aus mehreren Seiten eines Anbieters gewinnt die, die einen Weg trägt (02.01.2027)](bester-beleg-je-anbieter-02-01-2027.md)
 - [Die Staffelliste passt nicht, die einzelne Staffel schon (02.01.2027)](staffel-fuer-sich-abschnitt-02-01-2027.md)
+- [Netflix’ Folgennummer gilt nur mit belegtem Versatz (02.01.2027)](netflix-nummer-nur-mit-versatz-02-01-2027.md)

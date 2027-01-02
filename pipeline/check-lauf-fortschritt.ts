@@ -3,6 +3,8 @@
  * je Sekunde, zu frühe Meldungen werden gestapelt (nur der jüngste Stand geht nach), ein Fehler beim Senden bricht nichts ab.
  * Läuft in `check:logic`.
  */
+import { attrappeUhr } from '../tools/mini-dom.ts'
+
 let fehler = 0
 function pruefe(text: string, ist: unknown, soll: unknown) {
   const a = JSON.stringify(ist)
@@ -12,7 +14,18 @@ function pruefe(text: string, ist: unknown, soll: unknown) {
     console.error(`FEHLER ${text}:\n  ist  ${a}\n  soll ${b}`)
   }
 }
-const warte = (ms: number) => new Promise((r) => setTimeout(r, ms))
+/* Gestellte Uhr: Der Melder misst seine Sekunde mit `Date.now` und `setTimeout`; mit den echten war sie auf einer lahmen Maschine zwischen zwei Schritten schon um. */
+const uhr = attrappeUhr()
+let jetzt = 1_000_000
+Date.now = () => jetzt
+globalThis.setTimeout = uhr.setTimeout as unknown as typeof setTimeout
+async function warte(ms: number): Promise<void> {
+  for (let i = 0; i < ms; i++) {
+    jetzt++
+    await uhr.schiebe(1, async (f) => f())
+  }
+  await new Promise((r) => setImmediate(r))
+}
 
 type Gesendet = { url: string; token: string | null; body: Record<string, unknown> }
 const gesendet: Gesendet[] = []
@@ -86,6 +99,3 @@ pruefe('unzustellbar: Lauf geht weiter, nichts gesendet', gesendet.length, 5)
 
 if (fehler) process.exit(1)
 console.log('check-lauf-fortschritt: ok')
-
-// Ohne Import auf oberster Ebene wäre die Datei kein Modul (top-level await).
-export {}

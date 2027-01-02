@@ -68,6 +68,9 @@ Object.assign(globalThis, {
   },
 })
 const uhr = attrappeUhr()
+/* Auch `performance.now` steht: Der Sprung zu „heute“ misst damit seine 1,5 s. Mit der echten Uhr waren sie auf einer ausgelasteten Maschine vor der Zusicherung um. */
+let seit = 0
+Object.assign(performance, { now: () => seit })
 const hoerer = new Map<string, Set<() => void>>()
 /** Sprünge zu „heute“. */
 const gesprungen: string[] = []
@@ -194,6 +197,7 @@ console.log('\nNach dem ersten Bild')
 console.log('\nDie nächste Bedienung')
 {
   kaputt = []
+  seit = 1499
   await act(async () => tippe())
   await ruhe()
   pruefe('solange die Seite noch zu heute rollt, bleiben die Plätze stehen (sonst bräche das Rollen ab)', lage().some((x) => x.wartet) && gefragt.includes('woche-rest.json'))

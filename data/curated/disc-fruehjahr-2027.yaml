@@ -58,6 +58,18 @@
   buyUrl: https://shop.polyband.de/I-ve-Somehow-Gotten-Stronger-When-I-Improved-My-Farm-Related-Skills-Die-komplette-Serie-Blu-ray/7736893POY
   sources: [https://www.anime2you.de/news/1086234/farm-related-skills-blu-ray-komplettbox/]
 
+# N254: Anime2You 1086234: „ab dem 19. Februar 2027 im polyband-Shop und eine Woche später im regulären Handel“; aniSearch nennt den 26.02. Beide Tage wie bei Arte und Kill Blue.
+- slug: farm-related-skills-komplettbox-handel
+  anilistId: 145815
+  titleDe: "I’ve Somehow Gotten Stronger When I Improved My Farm-Related Skills – Komplettbox"
+  platform: disc
+  releaseType: disc
+  publisher: "polyband anime"
+  edition: "Komplettbox, DVD & Blu-ray"
+  schedule: { firstEpisodeDate: "2027-02-26" }
+  buyUrl: https://akibapassshop.de/products/i-ve-somehow-gotten-stronger-when-i-improved-my-farm-related-skills-die-komplette-serie-blu-ray
+  sources: [https://www.anime2you.de/news/1086234/farm-related-skills-blu-ray-komplettbox/, "https://www.anisearch.de/article/225710,ive-somehow-gotten-stronger-when-i-improved-my-farm-related-skills-gesamtausgabe-blu-ray"]
+
 - slug: pokemon-xy-staffel-17-19-dvd
   anilistId: 19291
   titleDe: "Pokémon: XY – Staffel 17 bis 19"
@@ -88,9 +100,10 @@
   releaseType: disc
   publisher: "Crunchyroll"
   edition: "Filmbox 3, DVD & Blu-ray"
+  hinweis: "Filme 9 bis 11 auf Deutsch, Filme 12 und 13 nur mit Untertiteln."
   schedule: { firstEpisodeDate: "2027-03-19" }
   buyUrl: https://akibapassshop.de/products/26cr205-dragonball-z-movies-box-vol-3-bluray
-  sources: [https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/]
+  sources: [https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/, https://www.anime2you.de/news/1085934/dragon-ball-z-dritte-filmbox-termin/]
 
 - slug: cyborg-009-call-of-justice-bluray
   anilistId: 87481

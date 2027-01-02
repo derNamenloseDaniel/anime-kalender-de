@@ -32,7 +32,8 @@ export function urteilsZeilenDerGruppe({ gruppe, eigene, p, weg, zeilen, t, vert
     und besser als ein Nein, das einen richtigen Weg löscht.
   */
   const ueberKanal = gruppe.some((x) => /Kanal-Titel/.test(x.notiz ?? ''))
-  const neinAusKanal = ueberKanal && !eigene.some((b) => b.dub) && p.befund !== 'dub'
+  /* Zwei Titel auf einer Seite: Die letzte Meldung (`p`) gehört nur einem davon, für den anderen zählen seine Bereiche (Captain Tsubasa, 02.01.2027). */
+  const neinAusKanal = ueberKanal && !eigene.some((b) => b.dub) && (eigene.length > 0 || p.befund !== 'dub')
 
   if (weg) {
     zeilen.push('  available: false')

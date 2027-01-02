@@ -1,11 +1,11 @@
 {
-  "scrapedAt": "2027-01-02T12:02:03.696Z",
+  "scrapedAt": "2027-01-02T16:02:39.501Z",
   "verworfen": {
-    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
-    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
+    "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 6,
+    "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 11,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
-    "schon in einem Rubrik-Feed gelesen": 10,
+    "schon in einem Rubrik-Feed gelesen": 12,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 11,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
@@ -26,6 +26,94 @@
         {
           "month": "2027-03",
           "context": "uf Blu-ray veröffentlichen wird. Das Design findet ihr unten. Release im März 2027 Die Steelbook-Komplettbox der ersten »Spy x Family«-Staff"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Prime Video nimmt »Blue Lock«-Realverfilmung ins Programm",
+      "articleUrl": "https://www.anime2you.de/news/1090785/blue-lock-live-action-film-auf-prime-video/",
+      "publishedAt": "2027-01-02",
+      "category": "streaming",
+      "platforms": [
+        "primevideo"
+      ],
+      "dates": [
+        {
+          "iso": "2027-02-10",
+          "context": "ebruar 2027 verfügbar Die Realverfilmung von »Blue Lock« steht ab dem 10. Februar 2027 in mehr als 240 Ländern und Regionen exklusiv für Pri"
+        },
+        {
+          "month": "2027-02",
+          "context": "Fußball-Manga »Blue Lock« in sein Programm auf. Wir fassen zusammen. Ab Februar 2027 verfügbar Die Realverfilmung von »Blue Lock« steht ab"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Zwei neue Anime-Serien bei Crunchyroll im Simulcast gestartet",
+      "articleUrl": "https://www.anime2you.de/news/1090782/crunchyroll-final-boss-prince-und-mehr/",
+      "publishedAt": "2027-01-02",
+      "category": "streaming",
+      "platforms": [
+        "crunchyroll"
+      ],
+      "dates": [],
+      "dub": "unklar",
+      "zeiten": [
+        {
+          "tag": "Freitag",
+          "zeit": "15:30",
+          "satz": "and the Dragon« – Staffel 2 »The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me« Episoden: 1 verfügbar Sprache: Japanisch (UT) Simulcast: Jeden Freitag um 15:30 Uhr Stream: Crunchyroll , Prime Video Handl"
+        },
+        {
+          "tag": "Samstag",
+          "zeit": "14:30",
+          "satz": "nzen: Ausgerechnet der Prinz entwickelt eine außergewöhnliche Zuneigung zu ihr. »The Cat and the Dragon« – Staffel 2 Episoden: 1 verfügbar Sprache: Japanisch (UT) Simulcast: Jeden Samstag um 14:30 Uhr Stream: Crunchyroll , Prime Video Handl"
+        }
+      ],
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Netflix enthüllt Termin von »City Hunter 2« und zeigt erstes Bild",
+      "articleUrl": "https://www.anime2you.de/news/1090783/netflix-city-hunter-2-termin/",
+      "publishedAt": "2027-01-02",
+      "category": "streaming",
+      "platforms": [
+        "netflix"
+      ],
+      "dates": [
+        {
+          "iso": "2027-04-10",
+          "context": "ction-Film zur Manga-Reihe von Tsukasa Houjou steht demzufolge ab dem 10. April 2027 weltweit exklusiv auf Netflix zur Verfügung. Für die Re"
+        },
+        {
+          "month": "2027-04",
+          "context": "ur Fortsetzung könnt ihr euch weiter unten in diesem Artikel ansehen. Ab April 2027 Der zweite Live-Action-Film zur Manga-Reihe von Tsukasa"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
+    {
+      "articleTitle": "Ex-Netflix-Anime »Cyborg 009: Call of Justice« erscheint auf Blu-ray",
+      "articleUrl": "https://www.anime2you.de/news/1082922/cyborg-009-call-of-justice-erscheint-auf-blu-ray/",
+      "publishedAt": "2027-01-02",
+      "category": "disc",
+      "platforms": [
+        "netflix",
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-25",
+          "context": "mmen. Release im März 2027 »Cyborg 009: Call of Justice« erscheint am 25. März 2027 zusammen mit dem Film »009 Re:Cyborg« in einer Komplette"
+        },
+        {
+          "month": "2027-03",
+          "context": "stmals auf Blu-ray veröffentlichen wird. Wir fassen zusammen. Release im März 2027 »Cyborg 009: Call of Justice« erscheint am 25. März 2027"
         }
       ],
       "dub": "unklar",

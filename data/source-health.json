@@ -5,9 +5,9 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2027-01-02T15:02:18.972Z",
-    "lastRun": "2027-01-02T15:02:18.972Z",
-    "lastCount": 43
+    "lastOk": "2027-01-02T16:02:39.479Z",
+    "lastRun": "2027-01-02T16:02:39.479Z",
+    "lastCount": 45
   },
   "anisearch": {
     "lastOk": "2027-01-02T06:18:44.726Z",
@@ -20,8 +20,8 @@
     "lastCount": 125
   },
   "crunchyroll-dub": {
-    "lastOk": "2027-01-02T15:02:00.659Z",
-    "lastRun": "2027-01-02T15:02:00.659Z",
+    "lastOk": "2027-01-02T16:02:15.078Z",
+    "lastRun": "2027-01-02T16:02:15.078Z",
     "lastCount": 1173
   },
   "anime-offline-database": {
@@ -117,8 +117,8 @@
     "lastCount": 1
   },
   "crunchyroll-neu": {
-    "lastOk": "2027-01-02T15:01:26.481Z",
-    "lastRun": "2027-01-02T15:01:26.481Z",
+    "lastOk": "2027-01-02T16:01:39.933Z",
+    "lastRun": "2027-01-02T16:01:39.933Z",
     "lastCount": 276
   },
   "cartoons": {
@@ -138,8 +138,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2027-01-02T15:02:23.741Z",
-    "lastRun": "2027-01-02T15:02:23.741Z",
+    "lastOk": "2027-01-02T16:02:44.234Z",
+    "lastRun": "2027-01-02T16:02:44.234Z",
     "lastCount": 258
   },
   "tv-de": {
@@ -175,7 +175,7 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2027-01-02T15:01:22.669Z",
+    "lastRun": "2027-01-02T16:01:37.287Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
@@ -185,8 +185,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2027-01-02T15:02:21.375Z",
-    "lastRun": "2027-01-02T15:02:21.375Z",
+    "lastOk": "2027-01-02T16:02:42.511Z",
+    "lastRun": "2027-01-02T16:02:42.511Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -257,8 +257,8 @@
     "lastCount": 31
   },
   "tv-guide": {
-    "lastOk": "2027-01-02T15:02:23.731Z",
-    "lastRun": "2027-01-02T15:02:23.731Z",
+    "lastOk": "2027-01-02T16:02:44.218Z",
+    "lastRun": "2027-01-02T16:02:44.218Z",
     "lastCount": 488
   }
 }

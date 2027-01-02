@@ -321,6 +321,8 @@ pipeline/check-disc-anisearch-datum.ts
 pipeline/check-disc-archiv.ts
 pipeline/check-disc-anisearch-kalender.ts
 pipeline/check-disc-anisearch-weiter.ts
+pipeline/check-disc-einzige-quelle.ts
+pipeline/check-termin-nur-ueberholt-bau.ts
 pipeline/check-disc-bereich.ts
 pipeline/check-disc-bonus-marke-weg.ts
 pipeline/check-disc-ean.ts

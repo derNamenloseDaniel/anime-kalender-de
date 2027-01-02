@@ -10,3 +10,4 @@ Teile von `docs/wissen/maengel.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [`handlung-satz`: Mangelart, Vorrat, Suchliste und tägliche Prüfung, 26.12.2026](handlung-satz-dauerhaft-26-12-2026.md)
 - [Handwege an Titeln nur bei aniSearch (28.12.2026, N206)](handwege-ab-zehn-millionen-28-12-2026.md)
 - [Disc mit deutscher Tonspur hebt `synchro-schwach` (28.12.2026, N203)](disc-ton-hebt-synchro-schwach-28-12-2026.md)
+- [Prime-Seite am falschen Titel: Folgenzahl und gti (01.01.2027, N240)](prime-seite-am-falschen-titel-folgenzahl-und-gti-01-01-2027.md)

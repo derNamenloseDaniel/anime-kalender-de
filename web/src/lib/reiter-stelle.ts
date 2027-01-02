@@ -18,6 +18,8 @@ import { BERUEHRUNG } from './lesestelle.ts'
 const FRIST_MS = 3_000
 /** So lange nach einem weichen Sprung zu „heute“ gilt sein Ziel als Stelle, nicht der Punkt mitten in der Bewegung. */
 const SPRUNG_MS = 1_500
+/** … und danach, solange die Seite noch rollt: erst nach so langer Ruhe ist er vorbei (lange Wege dauern über `SPRUNG_MS`). */
+const RUHE_MS = 200
 /** So viele Listen behalten ihre aufgeklappten Karten; die älteste fällt heraus. */
 const MERK_LISTEN = 20
 
@@ -48,7 +50,7 @@ const stellen = new Map<ViewId, Stelle>()
 const werte = new Map<string, number>()
 /** Der nächste Wechsel kommt von einem Klick in der Seite, nicht von Zurück/Vor. */
 let gewollt = false
-let sprung: { y: number; zeit: number } | undefined
+let sprung: { y: number; bis: number } | undefined
 let wocheSteht = false
 /** Bricht das Warten auf eine Stelle ab, für die die Seite noch zu kurz ist. */
 let warten: (() => void) | undefined
@@ -61,24 +63,39 @@ export function meldeWechsel(): void {
   gewollt = true
 }
 
-const sprungVorbei = () => void (sprung = undefined)
+/** Jeder Rollschritt eines noch laufenden Sprungs schiebt sein Ende hinaus; ein abgelaufener lebt nicht wieder auf. */
+function sprungRollt(): void {
+  const jetzt = performance.now()
+  if (sprung && jetzt < sprung.bis) sprung.bis = Math.max(sprung.bis, jetzt + RUHE_MS)
+}
+function sprungVorbei(): void {
+  sprung = undefined
+  window.removeEventListener('scroll', sprungRollt)
+}
+const sprungRest = (): number => (sprung ? sprung.bis - performance.now() : 0)
 
-/** Der Sprung zu „heute“ (`woche-sprung.ts`) nennt sein Ziel; es gilt, bis das Scrollen endet (ältere Safari ohne `scrollend`: `SPRUNG_MS`). */
+/** Der Sprung zu „heute“ (`woche-sprung.ts`) nennt sein Ziel; es gilt, bis das Scrollen endet (ältere Safari ohne `scrollend`: `SPRUNG_MS` und Ruhe). */
 export function meldeSprung(y: number): void {
-  sprung = { y, zeit: performance.now() }
+  sprung = { y, bis: performance.now() + SPRUNG_MS }
+  window.addEventListener('scroll', sprungRollt, { passive: true })
   window.addEventListener('scrollend', sprungVorbei, { once: true })
 }
 
 /** Ruft `f`, sobald kein weicher Sprung zu „heute“ mehr läuft: Rollte die Seite dazwischen von selbst (`StelleHalten`), bräche er mitten in der Woche ab. */
 export function nachSprung(f: () => void): void {
-  const noch = sprung ? SPRUNG_MS - (performance.now() - sprung.zeit) : 0
-  if (noch <= 0) return f()
+  if (sprungRest() <= 0) return f()
+  let frist = 0
   const los = () => {
     window.clearTimeout(frist)
     window.removeEventListener('scrollend', los)
     f()
   }
-  const frist = window.setTimeout(los, noch)
+  const warte = () => {
+    const noch = sprungRest()
+    if (noch <= 0) return los()
+    frist = window.setTimeout(warte, noch)
+  }
+  warte()
   window.addEventListener('scrollend', los)
 }
 
@@ -115,7 +132,7 @@ function listeVon(route: AppRoute, grouped: boolean, ohneSynchro: boolean): stri
 
 /** Vor dem Tausch gelesen: Im Dokument steht noch die alte Ansicht, das Lesen erzwingt kein Layout. */
 function leseStand(view: ViewId, verlaesst: boolean): Stand {
-  const springt = view === 'woche' && !!sprung && performance.now() - sprung.zeit < SPRUNG_MS
+  const springt = view === 'woche' && sprungRest() > 0
   const bereit = !document.querySelector('main [data-ladeplatz]') && (view !== 'woche' || !!document.querySelector('section[data-datum]'))
   return { y: springt ? sprung!.y : window.scrollY, bereit, springt, platz: verlaesst ? vermesse?.() : undefined }
 }

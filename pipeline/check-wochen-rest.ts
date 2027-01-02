@@ -250,15 +250,41 @@ console.log('\nNach dem Sprung')
 {
   const { meldeSprung, nachSprung } = await import('../web/src/lib/reiter-stelle.ts')
   let los = 0
+  /** Beide Uhren zusammen bis zum Stand `ms`. */
+  const bis = async (ms: number) => {
+    const weg = ms - seit
+    seit = ms
+    await uhr.schiebe(weg, async (f) => f())
+  }
   nachSprung(() => void los++)
   pruefe('ohne Sprung sofort', los === 1)
   meldeSprung(300)
   nachSprung(() => void los++)
   const vorher = los
-  await uhr.schiebe(1500, async (f) => f())
+  await bis(seit + 1500)
   pruefe('ohne `scrollend` (älteres Safari) nach höchstens 1,5 s, einmal', vorher === 1 && los === 2, [vorher, los])
   for (const f of [...(hoerer.get('scrollend') ?? [])]) f()
   pruefe('danach ist abgebaut', los === 2)
+
+  /* Ein langer Weg rollt länger als 1,5 s (gemessen in Chromium: 20 000 px in 1,54 s): Der Rest wartet, bis die Seite ruht. */
+  const rolle = () => [...(hoerer.get('scroll') ?? [])].forEach((f) => f())
+  seit = 10_000
+  meldeSprung(300)
+  nachSprung(() => void los++)
+  seit = 11_400
+  rolle()
+  seit = 10_000
+  await bis(11_500)
+  const rollend = los
+  nachSprung(() => void los++)
+  const zuSpaet = los
+  await bis(11_600)
+  pruefe('rollt die Seite nach 1,5 s noch, wartet er auf Ruhe, auch wer erst dann fragt', rollend === 2 && zuSpaet === 2 && los === 4, [rollend, zuSpaet, los])
+  seit = 13_000
+  rolle()
+  nachSprung(() => void los++)
+  pruefe('wer nach dem Ende selbst rollt, weckt den Sprung nicht', los === 5, los)
+  for (const f of [...(hoerer.get('scrollend') ?? [])]) f()
 }
 
 console.log('\nDas erste Bild')

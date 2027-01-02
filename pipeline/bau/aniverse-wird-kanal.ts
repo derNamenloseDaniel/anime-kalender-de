@@ -2,7 +2,9 @@ import type { Release, StreamLink, Title } from '../../shared/types.ts'
 import { PLATFORMS } from '../../shared/types.ts'
 import { hatKeineEigeneSeite } from '../../shared/kanal-anbieter.ts'
 import { log } from '../lib/util.ts'
+import type { DubCheck } from '../lib/dub-confirmed.ts'
 import { fuehrePrimeGleicheGtiZusammen, type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
+import { urteilStammtVonDerSeite } from '../lib/selbe-seite.ts'
 import { istKeineTitelseite } from './11-7-wege-aus-terminen.ts'
 
 /** Was der Schritt mit den Wegen der Anbieter ohne eigene Webseite getan hat; jeder Weg landet in genau einem Zähler. */
@@ -74,9 +76,9 @@ export function kanalUmhaengungZeile(z: KanalUmhaengung): string {
  * Die Prime-Seiten eines Titels im Abschluss: erst gleiche gti zusammenführen, dann die Kanäle anhängen — erst danach ist „die eine
  * Prime-Seite“ eindeutig. Ein Aufruf für beide, damit `schliesseWegeAb` (Funktionsgrenze) nicht wächst.
  */
-export function fuehrePrimeSeitenZusammen(titles: Iterable<Title>, releases: Release[], gtiBelegt: GtiBelegt): void {
+export function fuehrePrimeSeitenZusammen(titles: Iterable<Title>, releases: Release[], gtiBelegt: GtiBelegt, belege: readonly DubCheck[] = []): void {
   const liste = [...titles]
-  fuehrePrimeGleicheGtiZusammen(liste, gtiBelegt)
+  fuehrePrimeGleicheGtiZusammen(liste, gtiBelegt, urteilStammtVonDerSeite(belege))
   haengeWegeOhneEigeneSeiteAnPrime(liste, releases)
 }
 

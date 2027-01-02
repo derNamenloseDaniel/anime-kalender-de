@@ -1721,13 +1721,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:246 Parameter am Aufrufort entfernt existsSync (1. von 1)",
+    "name": "pipeline/lib/dub-confirmed.ts:250 Parameter am Aufrufort entfernt existsSync (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "existsSync(DATEI)",
         "ersetze": "existsSync()",
-        "zeile": 246
+        "zeile": 250, "zeilentext": "export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges' | 'note' | 'checkedAt' | 'nurArtikel'>[] {\nif (!existsSync(DATEI)) return []"
       }
     ],
     "tests": [
@@ -1736,13 +1736,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:247 Parameter am Aufrufort entfernt ladeYaml (1. von 1)",
+    "name": "pipeline/lib/dub-confirmed.ts:251 Parameter am Aufrufort entfernt ladeYaml (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "ladeYaml(readFileSync(DATEI, 'utf8'))",
         "ersetze": "ladeYaml()",
-        "zeile": 247
+        "zeile": 251, "zeilentext": "export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges' | 'note' | 'checkedAt' | 'nurArtikel'>[] {\nif (!existsSync(DATEI)) return []\nconst raw = ladeYaml(readFileSync(DATEI, 'utf8'))"
       }
     ],
     "tests": [
@@ -1751,13 +1751,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:247 Argumente getauscht readFileSync",
+    "name": "pipeline/lib/dub-confirmed.ts:251 Argumente getauscht readFileSync",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "readFileSync(DATEI, 'utf8')",
         "ersetze": "readFileSync('utf8', DATEI)",
-        "zeile": 247
+        "zeile": 251, "zeilentext": "export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges' | 'note' | 'checkedAt' | 'nurArtikel'>[] {\nif (!existsSync(DATEI)) return []\nconst raw = ladeYaml(readFileSync(DATEI, 'utf8'))"
       }
     ],
     "tests": [
@@ -1766,13 +1766,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:247 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
+    "name": "pipeline/lib/dub-confirmed.ts:251 Parameter am Aufrufort entfernt readFileSync (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "readFileSync(DATEI, 'utf8')",
         "ersetze": "readFileSync('utf8')",
-        "zeile": 247
+        "zeile": 251, "zeilentext": "export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges' | 'note' | 'checkedAt' | 'nurArtikel'>[] {\nif (!existsSync(DATEI)) return []\nconst raw = ladeYaml(readFileSync(DATEI, 'utf8'))"
       }
     ],
     "tests": [
@@ -1781,13 +1781,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:247 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
+    "name": "pipeline/lib/dub-confirmed.ts:251 Parameter am Aufrufort entfernt readFileSync (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "readFileSync(DATEI, 'utf8')",
         "ersetze": "readFileSync(DATEI)",
-        "zeile": 247
+        "zeile": 251, "zeilentext": "export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges' | 'note' | 'checkedAt' | 'nurArtikel'>[] {\nif (!existsSync(DATEI)) return []\nconst raw = ladeYaml(readFileSync(DATEI, 'utf8'))"
       }
     ],
     "tests": [
@@ -1827,13 +1827,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/dub-confirmed.ts:249 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
+    "name": "pipeline/lib/dub-confirmed.ts:253 Parameter am Aufrufort entfernt Array.isArray (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/dub-confirmed.ts",
         "suche": "Array.isArray(raw)",
         "ersetze": "Array.isArray()",
-        "zeile": 249
+        "zeile": 253, "zeilentext": "return Array.isArray(raw) ? (raw as DubCheck[]).filter((e) => !nurSprung(e)) : []"
       }
     ],
     "tests": [

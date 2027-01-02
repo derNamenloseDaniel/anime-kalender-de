@@ -26,9 +26,12 @@ function widerspruchsfrei(gruppe: StreamLink[]): boolean {
   return urteile.size < 2
 }
 
-/** Der Weg, der bleibt: einer mit Folgenbereichen (das feinere Urteil), dann einer mit Deutsch-Urteil, sonst der erste. */
-function waehleBleibenden(gruppe: StreamLink[]): StreamLink {
-  return gruppe.find((s) => s.dubRanges?.length) ?? gruppe.find((s) => s.dub !== undefined && !s.dubAbgeleitet) ?? gruppe.find((s) => s.dub !== undefined) ?? gruppe[0]!
+type VonDerSeite = (s: StreamLink) => boolean
+
+/** Der Weg, der bleibt: einer mit Folgenbereichen (das feinere Urteil), dann einer mit eigenem Deutsch-Urteil, dann einer, dessen Urteil von der Schwesteradresse stammt, sonst der erste. */
+function waehleBleibenden(gruppe: StreamLink[], vonDerSeite: VonDerSeite): StreamLink {
+  const belegt = gruppe.filter((s) => s.dub !== undefined && !s.dubAbgeleitet)
+  return gruppe.find((s) => s.dubRanges?.length) ?? belegt.find((s) => !vonDerSeite(s)) ?? belegt[0] ?? gruppe.find((s) => s.dub !== undefined) ?? gruppe[0]!
 }
 
 /** Felder, die der bleibende Weg von den anderen übernimmt, wenn er sie nicht selbst trägt (Urteil und Bereiche nicht: die trägt schon der gewählte Weg). */
@@ -58,11 +61,11 @@ export function primeGruppenGleicherGti(streams: StreamLink[], belegt: GtiBelegt
  * anderen fehlende Angaben übernimmt; widersprechen sich die Urteile (Ja gegen Nein), bleibt alles, wie es ist (der Wächter
  * `check-prime-gleiche-gti-bestand` meldet das). Gibt die Zahl der entfernten Wege zurück.
  */
-export function fuehrePrimeWegeGleicherGtiZusammen(streams: StreamLink[], belegt: GtiBelegt): number {
+export function fuehrePrimeWegeGleicherGtiZusammen(streams: StreamLink[], belegt: GtiBelegt, vonDerSeite: VonDerSeite = () => false): number {
   let entfernt = 0
   for (const gruppe of primeGruppenGleicherGti(streams, belegt)) {
     if (!widerspruchsfrei(gruppe)) continue
-    const bleibend = waehleBleibenden(gruppe)
+    const bleibend = waehleBleibenden(gruppe, vonDerSeite)
     const andere = gruppe.filter((s) => s !== bleibend)
     uebernimm(bleibend, andere)
     for (const a of andere) streams.splice(streams.indexOf(a), 1)
@@ -72,11 +75,11 @@ export function fuehrePrimeWegeGleicherGtiZusammen(streams: StreamLink[], belegt
 }
 
 /** Alle Titel; die entfernten Wege stehen mit Adresse im Protokoll. */
-export function fuehrePrimeGleicheGtiZusammen(titel: Iterable<Title>, belegt: GtiBelegt): number {
+export function fuehrePrimeGleicheGtiZusammen(titel: Iterable<Title>, belegt: GtiBelegt, vonDerSeite: (titelId: number, url: string) => boolean = () => false): number {
   let summe = 0
   for (const t of titel) {
     const vorher = new Set(t.streams)
-    const n = fuehrePrimeWegeGleicherGtiZusammen(t.streams, belegt)
+    const n = fuehrePrimeWegeGleicherGtiZusammen(t.streams, belegt, (s) => vonDerSeite(t.id, s.url))
     if (!n) continue
     summe += n
     const weg = [...vorher].filter((s) => !t.streams.includes(s)).map((s) => s.url)

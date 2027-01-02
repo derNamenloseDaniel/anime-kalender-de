@@ -26,7 +26,7 @@ import {
 } from './lib/folgenbereiche.ts'
 import { bereicheDerStaffel, bereicheJeAdnTitel } from './lib/meldungen-bereiche.ts'
 import { ladeAdnStaffelzuordnung } from './lib/adn-staffelzuordnung.ts'
-import { leseAnbieterStaffeln, summeFuerGruppe } from './lib/staffelsumme-gruppe.ts'
+import { leseAnbieterStaffeln, staffelnAusMeldungen, summeFuerGruppe } from './lib/staffelsumme-gruppe.ts'
 import { ergaenzeUmEntfernte, mitEntfernten, staffelnMitAdresse } from './lib/entfernte-verweise.ts'
 import { log, readJson, ROOT, warn } from './lib/util.ts'
 import { type ReiheUrteil } from './lib/anbieterstaffeln-reihe.ts'
@@ -61,7 +61,7 @@ import { nimmStaffelseiten } from './lib/pruefungen-staffelseite.ts'
 import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
 import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
 import { ueberAbschnitt } from './lib/pruefungen-abschnitt.ts'
-import { warumOffen } from './lib/pruefungen-offen.ts'
+import { eineStaffelAndersLang, warumOffen } from './lib/pruefungen-offen.ts'
 import { meldungsArchiv, ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
 import { merkeAnbieterStruktur } from './lib/anbieter-struktur-merken.ts'
 import { ergaenzeVorschlagsAdressen } from './lib/pruefungen-adressen-ergaenzen.ts'
@@ -591,7 +591,8 @@ for (const gruppe of jeAdresse.values()) {
    */
   /* Eine eigene Liste geht der geerbten vor (`erbtStaffelliste`). */
   const eigene = leseAnbieterStaffeln(gruppe.filter((x) => !geerbt.has(x.id)))
-  const anbieterStaffeln = eigene ?? leseAnbieterStaffeln(gruppe)
+  const gemeldet = eigene ?? leseAnbieterStaffeln(gruppe)
+  const anbieterStaffeln = gemeldet ?? staffelnAusMeldungen(gruppe, staffeln)
   staffeln = staffelnMitAdresse(anbieterStaffeln, staffeln, staffelnDerAdresse(liste, nachUrl.get(schluesselAdresse(p.url)) ?? []))
   /* Beginnt die Liste nicht bei Staffel 1, ordnet die Staffelsumme zu, wenn Folgentitel sie bestätigen (F100). */
   let summe = summeFuerGruppe(gruppe, anbieterStaffeln, staffeln)
@@ -602,7 +603,7 @@ for (const gruppe of jeAdresse.values()) {
    * Ohne die Aufteilung des Anbieters bleibt es beim alten Weg: Bereiche über
    * die ganze Reihe, danach über die Folgenzahlen verteilt.
    */
-  const { jeStaffel, notizJeStaffel, ueberFolgentitel: ueberTitel, alleUeberFolgentitel, zuPruefen } = verteileMeldungen(gruppe, anbieterStaffeln, staffeln, undefined, summe?.ok ? summe.versatz : undefined)
+  const { jeStaffel, notizJeStaffel, ueberFolgentitel: ueberTitel, alleUeberFolgentitel, ohneOrt, zuPruefen } = verteileMeldungen(gruppe, anbieterStaffeln, staffeln, undefined, summe?.ok ? summe.versatz : undefined)
   ueberFolgentitel += ueberTitel
 
   /**
@@ -614,7 +615,7 @@ for (const gruppe of jeAdresse.values()) {
    * auf eine Seite, die sie nicht enthält. Das ist Netflix' eigene Auskunft,
    * kein Rückschluss, und wird wie die Tonspuren behandelt.
    */
-  if (eigene || !anbieterStaffeln) merkeAnbieterStruktur({ p, anbieterStaffeln: eigene, anbieterStruktur, heute, gruppe })
+  if (eigene || !gemeldet) merkeAnbieterStruktur({ p, anbieterStaffeln: eigene, anbieterStruktur, heute, gruppe })
   /* Roh 1:1 festhalten, auch wenn die Zuordnung gleich scheitert: jede Meldung der Gruppe mit der Nummer des Anbieters. */
   for (const x of gruppe) if (!riegelIds.has(x.id)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
@@ -628,9 +629,12 @@ for (const gruppe of jeAdresse.values()) {
   const nichtGefuehrt: typeof geordnet.nichtGefuehrt = anbieterStaffeln && !eigene ? new Set() : geordnet.nichtGefuehrt
 
   const adnJeTitel = gewaehlt ?? (p.plattform === 'adn' ? bereicheJeAdnTitel(gruppe, staffeln, ladeAdnStaffelzuordnung()) : undefined)
-  const offen = jeEigener ? null : warumOffen({ gruppe, ids, anbieterStaffeln, jeStaffel, nichtGefuehrt, zuordnung, summenGrund, summeTraegt: Boolean(summe?.ok), zuPruefen })
+  const offen = jeEigener ? null : warumOffen({ gruppe, ids, anbieterStaffeln, jeStaffel, nichtGefuehrt, zuordnung, summenGrund, summeTraegt: Boolean(summe?.ok), titelTragen: staffeln.length === 1 && alleUeberFolgentitel, zuPruefen })
   /* Passt die Liste als Ganzes nicht, sucht jede Anbieter-Staffel für sich ihren Abschnitt bei uns (`staffel-abschnitt.ts`). */
-  const abschnitt = offen && ueberAbschnitt({ p, gruppe, ids, liste, reiheVon, anbieterStaffeln: anbieterStaffeln ?? [], belege: handbelege })
+  /* Fanden nur einige Folgen eines Titels über ihren Folgentitel hin, bleiben die übrigen im Briefkasten. */
+  const rest = staffeln.length === 1 && !jeEigener ? ohneOrt : []
+  const suche = offen || rest.length > 0 || (!jeEigener && !alleUeberFolgentitel && eineStaffelAndersLang(anbieterStaffeln, staffeln))
+  const abschnitt = suche ? ueberAbschnitt({ p, gruppe, ids, liste, reiheVon, anbieterStaffeln: anbieterStaffeln ?? [], ohneListe: !gemeldet, belege: handbelege }) : null
   if (abschnitt?.art === 'schon') {
     for (const x of gruppe) erledigteIds.add(x.id)
     continue
@@ -640,6 +644,7 @@ for (const gruppe of jeAdresse.values()) {
     continue
   }
   const imAbschnitt = abschnitt?.art === 'titel' ? abschnitt : undefined
+  const bleibtLiegen = imAbschnitt ? [] : [...nichtAngekommen, ...rest]
   for (const grund of imAbschnitt ? [] : zuPruefen) liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Folgentitel widersprechen sich — ${grund}`, ids, 'Meldung des Blocks prüfen')
   const cartoon = imAbschnitt?.cartoon ?? jeEigener
   if (imAbschnitt) {
@@ -738,7 +743,7 @@ for (const gruppe of jeAdresse.values()) {
   }
   /* Nichts geschrieben und nicht abgehakt (der Kanal-Zweig oben hakt selbst ab): sonst läge die Meldung unbemerkt im Briefkasten (Kengan Ashura, 11.10.2026). */
   geschrieben -= zieheFremdeBelegeZurueck(besitz, zeilen, von, gruppe, p, offenGeblieben, ohneZuordnung)
-  if (geschrieben) hakeAngekommeneAb({ gruppe, nichtAngekommen, erledigteIds, offenGeblieben, ohneZuordnung, ids })
+  if (geschrieben) hakeAngekommeneAb({ gruppe, nichtAngekommen: bleibtLiegen, erledigteIds, offenGeblieben, ohneZuordnung, ids })
   else if (!erledigteIds.has(gruppe[0]!.id) && !besitz.gruppen.has(gruppe[0]!.id)) liegenGeblieben(offenGeblieben, ohneZuordnung, p, 'keine Folge der Meldung fällt in die Zielstaffeln', ids, 'Staffelaufteilung der Seite prüfen')
 }
 

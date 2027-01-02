@@ -49,6 +49,18 @@ export function nummerUeberSumme(versatz: number, anbieter: AnbieterStaffel[], s
   return versatz + davor + (folge - st.erste + 1)
 }
 
+/**
+ * Ein Cartoon bei Netflix ohne Staffelliste: Die Meldungen selbst sagen, welche Staffel und bis zu welcher Folge. Ohne sie ginge die Nummer
+ * von Staffel 9 als unsere Folge 1 an die Serie (Bibi Blocksberg), und ein Folgentitel an anderer Stelle bliebe unbemerkt (Yakari: 1–13 statt
+ * 131–156). Ein Anime ist selbst eine Staffel, dort gilt die Nummer weiter.
+ */
+export function staffelnAusMeldungen(gruppe: readonly (GruppenMeldung & { plattform: string })[], staffeln: readonly Staffeleintrag[]): AnbieterStaffel[] | undefined {
+  if (staffeln.length !== 1 || staffeln[0]!.id > 0 || gruppe.some((m) => m.plattform !== 'netflix' || !m.staffel || !m.folge_nr)) return undefined
+  const bis = new Map<number, number>()
+  for (const m of gruppe) bis.set(m.staffel!, Math.max(bis.get(m.staffel!) ?? 0, m.folge_nr!))
+  return [...bis].map(([seq, folgen]) => ({ seq, name: '', folgen, erste: 1 }))
+}
+
 /** Was der Anbieter selbst über seine Staffeln meldet (jüngste Meldung der Gruppe mit Angabe); `undefined`, wo nichts oder Unlesbares steht. */
 export function leseAnbieterStaffeln(gruppe: { staffeln?: string | null }[]): AnbieterStaffel[] | undefined {
   const roh = [...gruppe].reverse().find((x) => x.staffeln)?.staffeln

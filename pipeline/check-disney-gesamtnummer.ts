@@ -68,11 +68,15 @@ pruefe(
   gesamtnummerDisney({ folge: 1, staffel: 2 }, [...SHIPPUDEN, { id: 8, titel: 'B', folgen: 20 }], sh) === undefined,
 )
 
-/* Andere Anbieter bleiben unberührt. */
-pruefe(
-  'Netflix: nicht betroffen',
-  ordneMeldungZuPlattform('netflix', { folge: 1, staffel: 2 }, SHIPPUDEN, sh)?.folgeInStaffel === 1,
-)
+/* Bei Netflix gilt die Gesamtnummer der Seite nicht, und ohne passende Summe ist der Versatz offen: keine Nummer statt der falschen 1 (02.01.2027). */
+const netflix = (staffel: number, folge: number) => ordneMeldungZuPlattform('netflix', { folge, staffel }, SHIPPUDEN, sh)?.folgeInStaffel ?? null
+pruefe('Netflix: Staffel 1 bleibt, Staffel 2 ohne Versatz bleibt offen', netflix(1, 7) === 7 && netflix(2, 1) === null, [netflix(1, 7), netflix(2, 1)])
+
+const ranma = [{ id: 1, titel: 'S1', folgen: 12 }, { id: 2, titel: 'S2', folgen: 12 }, { id: 3, titel: 'S3', folgen: 12 }]
+const laufend = staffeln([12, 12, 4])
+pruefe('Eine laufende Staffel (Ranma 1/2: 12, 12, 4): die ganze Adresse gilt', staffelnMitAdresse(laufend, [ranma[0]!], ranma) === ranma)
+const mitFilm = [...ranma, { id: 4, titel: 'Film', folgen: 1 }]
+pruefe('Bleibt dabei ein Titel übrig, gelten nur die benannten', staffelnMitAdresse(laufend, [ranma[0]!], mitFilm).length === 1)
 
 console.log('\nBleach TYBW: Staffel ohne deutschen Ton gehört zur Adresse')
 const BLEACH = 'https://www.disneyplus.com/de-de/series/bleach-thousand-year-blood-war/4Afet1Q421gy'

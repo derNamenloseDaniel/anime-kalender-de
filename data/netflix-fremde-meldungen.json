@@ -17,7 +17,21 @@
       "81636465",
       "81726970"
     ],
-    "beleg": "Mission Scooby-Doo statt Archer: Meldung des Vortitels, Sekunden nach dessen erster Meldung ein zweites Mal unter dieser Adresse (gleiche gti, gleiche Messung); Folgentitel „Archer Vice: A Debt of Honor“ gehört zu Archer (Titel 10283)"
+    "staffeln": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "bis": "2026-11-03",
+    "beleg": "Mission Scooby-Doo statt Archer: Meldung des Vortitels, Sekunden nach dessen erster Meldung ein zweites Mal unter dieser Adresse (gleiche gti, gleiche Messung); Folgentitel „Archer Vice: A Debt of Honor“ gehört zu Archer (Titel 10283). Die Seite führt selbst nur Staffel 1 und 2; Zahl der Folgen und Titel („Die Armflosser-List“, „Plaqueentfernung“) der Staffeln 3 und 5 bis 14 sind die von Archer"
   },
   {
     "url": "https://www.netflix.com/title/81091393",
@@ -74,6 +88,16 @@
     "beleg": "Kung Fu Panda: Der Drachenritter statt Dee und ihre Freunde in Oz: Film „Dee und ihre Freunde in Oz: Der Film“ (gti 81382725), 14 s nach der Meldung unter Dee noch einmal unter Kung Fu Panda"
   },
   {
+    "url": "https://www.netflix.com/title/81245457",
+    "richtig": "https://www.netflix.com/title/81227574",
+    "staffeln": [
+      2,
+      3
+    ],
+    "bis": "2026-11-03",
+    "beleg": "Bee and PuppyCat statt Kung Fu Panda: Der Drachenritter: Die Seite führt selbst nur Staffel 1. Staffel 2 (12 Folgen, „Ein episches Mond-Neujahr“) und 3 (19 Folgen, „Mr. Pings Prozess“, „Die Schlacht von Tianshang“) stehen mit denselben Titeln unter der richtigen Adresse"
+  },
+  {
     "url": "https://www.netflix.com/title/81259476",
     "richtig": "https://www.netflix.com/title/81246530",
     "kennungen": [
@@ -109,7 +133,24 @@
       "81613363",
       "81631469"
     ],
-    "beleg": "Unicorn Academy statt Cocomelon: Meldung des Vortitels, Sekunden nach dessen erster Meldung ein zweites Mal unter dieser Adresse (gleiche gti, gleiche Messung); Titel „CoComelon …“ der acht Staffelkennungen"
+    "staffeln": [
+      5,
+      9,
+      10,
+      12,
+      14
+    ],
+    "bis": "2026-11-03",
+    "beleg": "Unicorn Academy statt Cocomelon: Meldung des Vortitels, Sekunden nach dessen erster Meldung ein zweites Mal unter dieser Adresse (gleiche gti, gleiche Messung); Titel „CoComelon …“ der acht Staffelkennungen. Die Seite führt selbst nur Staffel 1 bis 4; Staffel 5, 9, 10, 12 und 14 mit je 3 Folgen („CoComelon Jeden Tag“) sind die von Cocomelon"
+  },
+  {
+    "url": "https://www.netflix.com/title/81280926",
+    "richtig": "https://www.netflix.com/title/81279322",
+    "staffeln": [
+      2
+    ],
+    "bis": "2026-11-03",
+    "beleg": "Headspace: Eine Meditationsanleitung statt Unicorn Academy: Die Seite führt selbst nur Staffel 1. Staffel 2 (10 Folgen, „Unter dem Feenmond“ bis „Grimorias Rückkehr“) sind die Folgen 10 bis 19 von Unicorn Academy"
   },
   {
     "url": "https://www.netflix.com/title/81499847",
@@ -118,6 +159,16 @@
       "80193313"
     ],
     "beleg": "Uncle from Another World statt Made in Abyss: Meldung des Vortitels, Sekunden nach dessen erster Meldung ein zweites Mal unter dieser Adresse (gleiche gti, gleiche Messung); Staffelkennung 80193313 liegt neben der Adresse von Made in Abyss, Folge „Aufbruch“"
+  },
+  {
+    "url": "https://www.netflix.com/title/81772673",
+    "richtig": "https://www.netflix.com/title/81728020",
+    "staffeln": [
+      2,
+      3
+    ],
+    "bis": "2026-11-03",
+    "beleg": "Mating Season statt Monster High: Die Seite führt selbst nur Staffel 1. Staffel 2 und 3 mit je 10 Folgen („Die geisterhafte Ghoul-ma/Kobalt Kid“, „Das Monsterfest“) sind die von Monster High"
   },
   {
     "url": "https://www.netflix.com/title/81788312",

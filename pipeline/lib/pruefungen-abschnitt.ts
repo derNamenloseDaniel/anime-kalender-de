@@ -7,6 +7,7 @@ import { passenderSchnitt, type JeStaffel } from './cartoon-je-staffel.ts'
 import { staffelBereiche } from './cartoon-wege.ts'
 import type { DisneyStaffel } from './disney-gesamtnummer.ts'
 import { adressKern, type DubCheck } from './dub-confirmed.ts'
+import type { Folgenbereich } from './folgenbereiche.ts'
 import { folgentitelAusNotiz } from './folgentitel-anker.ts'
 import type { ListenTitel, Pruefung } from './pruefungen-hilfen.ts'
 import { tmdbStaffeln } from './pruefungen-je-staffel.ts'
@@ -50,7 +51,7 @@ export function abschnitteDerTitel(
     const reihe = reiheVon.get(id) ?? []
     /* Ohne Reihe ist ein Titel nur dann Staffel 1, wenn er allein an der Adresse steht (Titipo und Titipo 2 führt AniList getrennt). */
     const allein = ids.length === 1 && hauptStaffeln(reihe).every((m) => m.id === id)
-    return [{ id, nr: allein ? 1 : staffelNummern(reihe).get(id), von: 1, bis: t.episodes }]
+    return [{ id, nr: allein ? 1 : staffelNummern(reihe).get(id), von: 1, bis: t.episodes, ganzerTitel: true }]
   })
 }
 
@@ -64,10 +65,12 @@ interface Lage {
   liste: readonly AbschnittTitel[]
   reiheVon: ReadonlyMap<number, Reiheneintrag[]>
   anbieterStaffeln: readonly DisneyStaffel[]
+  /** `anbieterStaffeln` stammt aus den Meldungen selbst (`staffelnAusMeldungen`). */
+  ohneListe?: boolean
   belege: readonly DubCheck[]
 }
 
-function fragen({ p, gruppe, ids, liste, anbieterStaffeln }: Lage): (StaffelFrage | number)[] {
+function fragen({ p, gruppe, ids, liste, anbieterStaffeln, ohneListe }: Lage): (StaffelFrage | number)[] {
   const name = titelSchluessel(p.serientitel ?? p.titel ?? '')
   const namen = ids.flatMap((id) => liste.find((t) => t.id === id) ?? []).flatMap((t) => [t.titleDe, t.titleEn, t.titleRomaji])
   const nameBekannt = !name || namen.some((n) => n && titelSchluessel(n) === name)
@@ -75,22 +78,19 @@ function fragen({ p, gruppe, ids, liste, anbieterStaffeln }: Lage): (StaffelFrag
     const st = anbieterStaffeln.find((s) => s.seq === nr)
     const folgen = st?.gesamt ?? st?.folgen
     if (!folgen) return nr
-    return { nr, folgen, erste: st!.erste ?? 1, nameBekannt, meldungen: gruppe.filter((m) => m.staffel === nr).map((m) => ({ befund: m.befund, folge_nr: m.folge_nr, titel: folgentitel(m) })) }
+    const davor = anbieterStaffeln.filter((s) => s.seq < nr).map((s) => ({ nr: s.seq, folgen: s.gesamt ?? s.folgen }))
+    return { nr, folgen, erste: st!.erste ?? 1, nameBekannt, davor, ohneListe, meldungen: gruppe.filter((m) => m.staffel === nr).map((m) => ({ befund: m.befund, folge_nr: m.folge_nr, titel: folgentitel(m) })) }
   })
 }
 
 /** Steht der Befund schon am Titel, oder widerspräche er einem Beleg desselben Anbieters? */
-function gegenBelege({ p, belege }: Lage, { id, von, bis }: Abschnitt, dub: boolean): 'neu' | 'schon' | 'offen' {
+function gegenBelege({ p, belege }: Lage, id: number, bereiche: readonly Folgenbereich[]): 'neu' | 'schon' | 'offen' {
   const eigene = belege.filter((c) => c.anilistId === id && c.platform === p.plattform)
-  if (eigene.some((c) => c.url && adressKern(c.url) === adressKern(p.url) && sagtSchon(c, dub, von, bis))) return 'schon'
-  const trifft = (c: DubCheck): boolean => (c.dubRanges?.length ? c.dubRanges.some((r) => r.dub !== dub && r.from <= bis && r.to >= von) : c.dub === !dub)
-  return eigene.some(trifft) ? 'offen' : 'neu'
-}
-
-function bereichVon(a: Abschnitt, dub: boolean, frage: StaffelFrage): JeStaffel<Pruefung>['bereiche'][number] {
-  /* Fehlt eine Folge in der Meldung, gilt der Bereich zwischen den Rändern; als geprüft steht dann keine einzelne. */
-  const alle = new Set(frage.meldungen.map((m) => m.folge_nr)).size >= frage.folgen
-  return { von: a.von, bis: a.bis, dub, belegt: alle ? Array.from({ length: a.bis - a.von + 1 }, (_, i) => a.von + i) : [] }
+  const steht = ({ von, bis, dub }: Folgenbereich) => eigene.some((c) => c.url && adressKern(c.url) === adressKern(p.url) && sagtSchon(c, dub, von, bis))
+  const neue = bereiche.filter((b) => !steht(b))
+  if (!neue.length) return 'schon'
+  const trifft = (c: DubCheck, { von, bis, dub }: Folgenbereich): boolean => (c.dubRanges?.length ? c.dubRanges.some((r) => r.dub !== dub && r.from <= bis && r.to >= von) : c.dub === !dub)
+  return neue.some((b) => eigene.some((c) => trifft(c, b))) ? 'offen' : 'neu'
 }
 
 /**
@@ -110,20 +110,21 @@ export function ueberAbschnitt(lage: Lage): AbschnittErgebnis | null {
   const aus: JeStaffel<Pruefung> = { bereiche: [], staffeln: [], widersprueche: [], offen: [] }
   const ziele = new Set<number>()
   const umgerechnet: string[] = []
+  let versatz: number | undefined
   for (const frage of fragen(lage)) {
     if (typeof frage === 'number') return offen(`Staffel ${frage}`, 'steht nicht in der Staffelliste des Anbieters')
     const wo = `Staffel ${frage.nr} (${frage.folgen} Folgen)`
     const u = findeAbschnitt(frage, abschnitte, folgenlisteVon)
     if (u.art === 'offen') return offen(wo, u.grund)
-    const stand = gegenBelege(lage, u.abschnitt, u.dub)
+    const stand = gegenBelege(lage, u.abschnitt.id, u.bereiche)
     if (stand === 'offen') return offen(wo, `widerspräche dem Beleg am Titel ${u.abschnitt.id}`)
     ziele.add(u.abschnitt.id)
     if (stand === 'schon') continue
-    const bereich = bereichVon(u.abschnitt, u.dub, frage)
-    aus.bereiche.push(bereich)
-    umgerechnet.push(`Staffel ${frage.nr} des Anbieters (${frage.folgen} Folgen) sind unsere Folgen ${bereich.von}–${bereich.bis}, bestimmt durch ${u.durch} und Folgenzahl`)
+    aus.bereiche.push(...u.bereiche)
+    versatz ??= u.abschnitt.von - 1
+    umgerechnet.push(`Staffel ${frage.nr} des Anbieters (${frage.folgen} Folgen) sind unsere Folgen ${u.abschnitt.von}–${u.abschnitt.bis}, bestimmt durch ${u.durch} und Folgenzahl`)
   }
   if (!umgerechnet.length) return { art: 'schon' }
-  const umrechnung = { ok: true as const, versatz: aus.bereiche[0]!.von - 1, vermerk: `${UMRECHNUNGS_VERMERK} ${umgerechnet.join('; ')}` }
+  const umrechnung = { ok: true as const, versatz: versatz!, vermerk: `${UMRECHNUNGS_VERMERK} ${umgerechnet.join('; ')}` }
   return ziele.size === 1 ? { art: 'titel', id: [...ziele][0]!, cartoon: aus, umrechnung } : offen('Mehrere Staffeln', 'sie gehören verschiedenen Titeln')
 }

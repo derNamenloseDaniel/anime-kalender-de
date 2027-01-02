@@ -33,8 +33,16 @@ const RAINBOW = -900007
 const PAW = -900008
 const GUMBALL = -900009
 const SCOOBY = -900010
+const BUGS = -900012
+const YAKARI = -900013
+const BIBI = -900014
+const MAUS = -900015
 const CARTOONS = [
   cartoon(SCOOBY, 'Mission Scooby-Doo', netflix(900811), 20, 6),
+  cartoon(BUGS, 'Beat Bugs', netflix(900812), 26, 26, 26),
+  cartoon(YAKARI, 'Yakari', netflix(900813), 52, 26, 26, 26, 26),
+  cartoon(BIBI, 'Bibi Blocksberg', netflix(900814), 16, 10, 13, 13, 8),
+  cartoon(MAUS, 'Danger Mouse', netflix(900815), 50, 50),
   cartoon(SPONGE, 'SpongeBob Schwammkopf', netflix(900801), 41, 36, 40, 40, 36, 47, 52, 52, 47, 20, 51),
   cartoon(SAM, 'Feuerwehrmann Sam', netflix(900802), 8, 8, 9, 8, 26, 51, 41, 26, 25, 25, 15, 13, 26, 26, 26),
   cartoon(STADT, 'Emily Erdbeer in der großen Stadt', netflix(900803), 20, 40, 40),
@@ -52,10 +60,15 @@ CARTOONS.at(-1)!.streams.push({ platform: 'netflix', url: netflix(900809) })
 const TITIPO = [
   { id: 900011, titleDe: 'Titipo: Der kleine Zug', format: 'TV', episodes: 26, jpYear: 2018, streams: [{ platform: 'netflix', url: netflix(900810) }] },
   { id: 900012, titleDe: 'Titipo Titipo 2', format: 'TV', episodes: 26, jpYear: 2019, streams: [{ platform: 'netflix', url: netflix(900810) }] },
+  { id: 900021, titleDe: 'Aggretsuko', format: 'ONA', episodes: 10, jpYear: 2018, streams: [{ platform: 'netflix', url: netflix(900820) }] },
+  { id: 900022, titleDe: 'Aggretsuko: Staffel 4', format: 'ONA', episodes: 10, jpYear: 2021, streams: [{ platform: 'netflix', url: netflix(900820) }] },
+  { id: 900023, titleDe: 'Langer Anime', format: 'TV', episodes: 100, jpYear: 2010, streams: [{ platform: 'netflix', url: netflix(900823) }] },
 ]
 /** Folgentitel einer Staffel; die Folgen `davor` führt unsere Liste nur englisch. */
 const FOLGEN: Record<number, { davor: number; de: string[] }> = {
   [STADT]: { davor: 20, de: ['Ein perfekter Beeren-Tag', 'Es gibt kein Freundschaftsrezept', 'Die Schwindel Allee', 'Der Wettstreit', 'Grusel-Karaoke', 'Frühjahrsputz'] },
+  [YAKARI]: { davor: 130, de: Array.from({ length: 26 }, (_, i) => `Abenteuer am Fluss${'abcdefghijklmnopqrstuvwxyz'[i]}`) },
+  [MAUS]: { davor: 24, de: Array.from({ length: 26 }, (_, i) => `Geheimauftrag${'abcdefghijklmnopqrstuvwxyz'[i]}`) },
   [PAW]: { davor: 332, de: ['Hühner auf Abwegen', 'Kuhrettung im Schneesturm', 'Die Schildkröteninsel', 'Die Lavafels-Insel', 'Doppelter Rubble', 'Ein Clown zu viel'] },
   [SCOOBY]: { davor: 20, de: ['Das Herz des Bösen', 'Das Theater der Verdammten', 'Außerirdische unter uns', 'Die fürchterliche Herde', 'Totentanz und Schatten', 'Das große Fressen'] },
 }
@@ -111,8 +124,8 @@ function lauf(offen: unknown[], belege = BELEGE, bekannt: Record<string, unknown
     schreibe(join('data', 'pruefliste-regeln.json'), { erweitert: true })
     schreibe('data/cartoon-folgen.json', Object.fromEntries(Object.entries(FOLGEN).map(([id, { davor, de }]) => [id, { folgen: [...Array.from({ length: davor }, (_, i) => ({ s: 1, e: i + 1, en: `Episode title ${i + 1}` })), ...de.map((t, i) => ({ s: 2, e: i + 1, de: t, en: `Second title ${i + 1}` }))] }])))
     schreibe('data/cartoons.json', { [PAW]: { staffeln: staffeln(47, 47, 50, 45, 49, 47, 47, 47) } })
-    schreibe('data/anisearch.json', { 900011: { anisearchId: 1 }, 900012: { anisearchId: 2 } })
-    schreibe('data/anisearch-folgen.json', { 1: { folgen: loks[0]!.map((de, i) => ({ nr: i + 1, de })) }, 2: { folgen: loks[1]!.map((de, i) => ({ nr: i + 1, de })) } })
+    schreibe('data/anisearch.json', { 900011: { anisearchId: 1 }, 900012: { anisearchId: 2 }, 900023: { anisearchId: 3 } })
+    schreibe('data/anisearch-folgen.json', { 1: { folgen: loks[0]!.map((de, i) => ({ nr: i + 1, de })) }, 2: { folgen: loks[1]!.map((de, i) => ({ nr: i + 1, de })) }, 3: { folgen: [{ nr: 15, de: 'Die lange Reise' }] } })
     schreibe('data/anbieter-staffeln.json', bekannt)
     schreibe('data/dub-confirmed.yaml', belege || '# leer\n')
     schreibe('meldungen.json', { offen, alle: [] })
@@ -167,6 +180,22 @@ const gemischt = lauf([...anders(sponge[0]!, (i) => ({ befund: i === 12 ? 'kein_
 gleich('Eine Folge anders oder nicht verfügbar: die Staffel bleibt offen', [gemischt.erledigt.size, gemischt.belege.length], [0, 0])
 const schon = lauf(paw, beleg(PAW, netflix(900808), '  dubRanges:\n    - from: 333\n      to: 379\n      dub: true\n'))
 gleich('PAW Patrol 8 steht schon: abgehakt ohne zweiten Beleg', [zahl(schon, paw), schon.belege.length], [26, 0])
+
+/* Passt die Folgensumme nicht, gilt die Nummer des Anbieters nur mit belegtem Versatz (Beat Bugs 3: 26 Folgen, unsere 53–78, nicht 1–26). */
+const BUGS_LISTE = liste([1, 13], [2, 13], [3, 26])
+const bugs = [2, 3].map((nr) => meldungen(netflix(900812), nr, nr === 3 ? 26 : 13, BUGS_LISTE))
+const buero = meldungen(netflix(900820), 4, 10, liste([1, 10], [2, 10], [3, 10], [4, 10], [5, 10]), undefined, { titel_id: 900021 })
+const yakari = meldungen(netflix(900813), 1, 13, '', (i) => `${FOLGEN[YAKARI]!.de[2 * i]}/${FOLGEN[YAKARI]!.de[2 * i + 1]}`)
+const bibi = meldungen(netflix(900814), 5, 8, '')
+const maus = meldungen(netflix(900815), 2, 26, liste([1, 24], [2, 26]), (i) => FOLGEN[MAUS]!.de[i]!)
+const lang = [1, 2].map((nr) => meldungen(netflix(900823), nr, 12, liste([1, 12], [2, 12]), (i) => (nr === 2 && i === 2 ? 'Die lange Reise' : null)))
+const ohneSumme = lauf([bugs, [buero, yakari, bibi, maus], lang].flat(2), '')
+gleich('Beat Bugs: Staffel 3 hat so viele Folgen wie unsere, Staffel 2 ohne Folgentitel bleibt offen', [belegt(ohneSumme, BUGS), zahl(ohneSumme, bugs[1]!), zahl(ohneSumme, bugs[0]!), grund(ohneSumme, bugs[0]![0]!)], [['true 53–78'], 26, 0, 'Staffel 2 (13 Folgen) von „Beat Bugs“: unsere Staffel 2 hat 26'])
+gleich('Aggretsuko: Staffel 4 geht nicht an den genannten Titel der ersten', [belegt(ohneSumme, 900021), belegt(ohneSumme, 900022), zahl(ohneSumme, buero)], [[], [], 0])
+gleich('Yakari ohne Staffelliste: Die Folgentitel nennen den Ort', [belegt(ohneSumme, YAKARI), zahl(ohneSumme, yakari)], [['true 131–156'], 13])
+gleich('Bibi Blocksberg ohne Staffelliste und Folgentitel: offen, auch bei gleicher Folgenzahl', [belegt(ohneSumme, BIBI), zahl(ohneSumme, bibi), grund(ohneSumme, bibi[0]!)], [[], 0, 'Staffel 5 (8 Folgen) von „Bibi Blocksberg“: der Anbieter nennt seine Staffeln nicht, und die Folgentitel reichen nicht'])
+gleich('Danger Mouse: Netflix teilt unsere Staffel 1, die Folgentitel tragen trotz anderer Summe', [belegt(ohneSumme, MAUS), zahl(ohneSumme, maus)], [['true 25–50'], 26])
+gleich('Langer Anime: Staffel 1 beginnt bei Folge 1; aus Staffel 2 kommt nur an, was ein Folgentitel nennt, der Rest bleibt liegen', [belegt(ohneSumme, 900023), zahl(ohneSumme, lang[0]!), zahl(ohneSumme, lang[1]!), grund(ohneSumme, lang[1]![0]!)], [['true 1–12', 'true 15–15'], 12, 1, 'Staffelaufteilung der Seite klären'])
 
 if (fehler.length) {
   console.error(fehler.join('\n'))

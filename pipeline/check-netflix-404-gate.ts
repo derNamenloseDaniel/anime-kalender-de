@@ -158,7 +158,7 @@ try {
       youtubeBefunde: {},
       belegFuer: () => undefined,
       vonHandBelegtAm: new Map(),
-      checks: new Map(),
+      alleChecks: [],
       vorherTitles: [vorher],
     })
     return { wege: titles.get(1735)?.streams.length, abgang: titles.get(1735)?.entfernteStreams?.length ?? 0 }

@@ -37,7 +37,7 @@ try {
   /* 1. Linkprüfung ohne `vorherTitles`. */
   const wegeNach404 = () => {
     const titles = new Map<number, Title>([[1735, { id: 1735, streams: [{ platform: 'netflix', url: nf(80000603) }], entfernteStreams: [] } as unknown as Title]])
-    werteLinkpruefungAus({ ytKanal: {}, ytKauf: new Set(), titles, checksJePlattform: new Map(), youtubeBefunde: {}, belegFuer: () => undefined, vonHandBelegtAm: new Map(), checks: new Map() })
+    werteLinkpruefungAus({ ytKanal: {}, ytKauf: new Set(), titles, checksJePlattform: new Map(), youtubeBefunde: {}, belegFuer: () => undefined, vonHandBelegtAm: new Map(), alleChecks: [] })
     return titles.get(1735)?.streams.length
   }
   schreibeBestand([{ id: 1735, streams: [{ platform: 'netflix', url: nf(80000603), dub: true }] }])

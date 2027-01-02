@@ -1,0 +1,5 @@
+kategorie: bugfix
+thema: deutsch
+titel: ['SpongeBob Schwammkopf', 'Emily Erdbeer in der großen Stadt', 'Titipo Titipo 2']
+wartetAuf: 'Nächster Lauf des Zuordners (fetch-pruefungen) plus Bestandsbau nach dem Merge. Probe: public/data/cartoons.json, SpongeBob Schwammkopf (-387) und Emily Erdbeer in der großen Stadt (-197322) haben bei Netflix dub: true, ebenso Titipo Titipo 2 (188067) in public/data/titles.json. Fehlt einer, steht der Grund in daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md.'
+seit: '2027-01-02'

@@ -10,9 +10,12 @@
  * **Eine spätere Verschiebung schlägt den unveränderten aniSearch-Tag** (28.12.2026, Virgin Road Vol. 2: aniSearch nennt seit dem 25.11.
  * „15.01.“, Anime2You verschob am 19.12. vom 17.12. auf den 08.01.; ein erneutes Lesen am 25.12. machte den alten Tag nicht neuer). Seit wann aniSearch den
  * Tag nennt, sagen die Belege des Termins oder der Artikel selbst (`tagSeit`, `anisearch-tag-seit.ts`), damit die Regel auch bei neuen Einträgen greift.
+ *
+ * **Außer aniSearch ist schon weiter** (02.01.2027): Hat die Seite unseren Tag selbst genannt und wieder verlassen, gilt ihr späterer Tag (`disc-anisearch-weiter.ts`).
  */
 import type { Quelle, Release } from '../../shared/types.ts'
 import { discNummer } from './disc-termin.ts'
+import { istUeberholt, ueberholteMeldungen, weitererTag, type WeitererTag } from './disc-anisearch-weiter.ts'
 import { buyUrlNachVerschiebung, discIndexLaden, type DiscIndex } from './disc-ean.ts'
 import { quellenName } from './meldungen.ts'
 import { readJson } from './util.ts'
@@ -91,31 +94,31 @@ export function verschiebungstage(artikel: VerschiebungsArtikel[]): Map<string, 
 }
 
 /** Nennt aniSearch seinen Tag schon länger, als eine Verschiebung dieser Disc alt ist, hat die Verschiebung recht. */
-function verschobenNachAniSearch(r: Release, termin: AniSearchTermin, verschoben: Map<string, string>, historie?: Record<string, Quelle[]>): boolean {
+function verschobenNachAniSearch(r: Release, termin: AniSearchTermin, verschoben: Map<string, string>, historie: Record<string, Quelle[]> | undefined, ueberholt: ReadonlySet<string>): boolean {
   const seit = [...(r.quellen ?? []), ...(historie?.[r.slug] ?? [])]
     .filter((q) => q.sagt === termin.datum && q.gesehenAm && /anisearch\.de/.test(q.url))
     .map((q) => q.gesehenAm)
     .concat(termin.seit ?? [])
     .sort()[0]
-  return Boolean(seit) && r.sources.some((u) => (verschoben.get(ohneSchraegstrich(u)) ?? '') > seit!)
+  return Boolean(seit) && r.sources.some((u) => !istUeberholt(ueberholt, r.titleId, u) && (verschoben.get(ohneSchraegstrich(u)) ?? '') > seit!)
 }
 
 /**
  * Gilt der aniSearch-Tag für dieses Release? Ohne bekannte Veröffentlichung nur als Verschiebung (aniSearch später als unser Tag) und
  * nur nach dem Lesetag unserer Quellen; ein früherer aniSearch-Tag ist dort nicht belegt (Amazon- gegen Verlagstermin, Format).
  */
-export function aniSearchGewinnt(r: Release, termin: AniSearchTermin, veroeffentlicht: Map<string, string>, heute: string, historie?: Record<string, Quelle[]>, verschoben: Map<string, string> = new Map()): boolean {
+export function aniSearchGewinnt(r: Release, termin: AniSearchTermin, veroeffentlicht: Map<string, string>, heute: string, historie?: Record<string, Quelle[]>, verschoben: Map<string, string> = new Map(), ueberholt: ReadonlySet<string> = new Set()): boolean {
   const unserer = r.schedule.firstEpisodeDate
   if (!unserer || termin.datum === unserer || termin.datum.endsWith('-12-31')) return false
   if (termin.datum <= heute && unserer > heute) return false
-  if (verschobenNachAniSearch(r, termin, verschoben, historie)) return false
+  if (verschobenNachAniSearch(r, termin, verschoben, historie, ueberholt)) return false
   const meldung = juengsteMeldung(r, veroeffentlicht)
   if (meldung) return termin.gelesen > meldung
   const lesung = gelesenAm(r, historie)
   return Boolean(lesung) && termin.datum > unserer && termin.gelesen > lesung!
 }
 
-function mitAniSearchBeleg(r: Release, termin: AniSearchTermin, heute: string): Quelle[] {
+function mitAniSearchBeleg(r: Release, termin: WeitererTag, heute: string): Quelle[] {
   const grund = `Termin laut aniSearch: ${termin.datum}`
   const bisher: Quelle[] = r.quellen ?? r.sources.map((url) => ({ url, name: quellenName(url), gesehenAm: heute, sagt: r.schedule.firstEpisodeDate }))
   const alt = bisher.filter((q) => q.url !== termin.url).map((q) => (q.sagt === termin.datum ? q : { ...q, stand: 'ueberholt' as const, grund }))
@@ -139,9 +142,12 @@ export function discTerminFehler(releases: Release[], heute: string, quellen?: D
   const discs = releases.filter((r) => r.releaseType === 'disc')
   if (!discs.length) return []
   const q = quellen ?? discPruefQuellenLaden()
+  const ueberholt = ueberholteMeldungen(discs, q.index)
   return discs.flatMap((r) => {
+    const weiter = weitererTag(r, q.index)
+    if (weiter) return [`Disc „${r.name}": angezeigt ${r.schedule.firstEpisodeDate}, aniSearch nannte diesen Tag früher selbst und jetzt ${weiter.datum} — der spätere Tag muss gelten (lib/disc-anisearch-weiter.ts)`]
     const termin = aniSearchTermin(r, q.index)
-    if (!termin || !aniSearchGewinnt(r, termin, q.veroeffentlicht, heute, undefined, q.verschoben)) return []
+    if (!termin || !aniSearchGewinnt(r, termin, q.veroeffentlicht, heute, undefined, q.verschoben, ueberholt)) return []
     return [`Disc „${r.name}": angezeigt ${r.schedule.firstEpisodeDate}, aniSearch nennt ${termin.datum} (gelesen ${termin.gelesen}, nach der jüngsten Meldung) — das neuere belegte Datum muss gelten (lib/disc-anisearch-datum.ts)`]
   })
 }
@@ -159,10 +165,14 @@ export function aniSearchDatumAnwenden(
   verschoben?: Map<string, string>,
 ): { name: string; von: string; nach: string }[] {
   const geaendert: { name: string; von: string; nach: string }[] = []
-  releases.forEach((r, i) => {
-    if (r.releaseType !== 'disc') return
+  const ueberholt = ueberholteMeldungen(releases, index)
+  const gueltig = (r: Release): WeitererTag | undefined => {
     const termin = aniSearchTermin(r, index)
-    if (!termin || !aniSearchGewinnt(r, termin, veroeffentlicht, heute, historie, verschoben)) return
+    return weitererTag(r, index) ?? (termin && aniSearchGewinnt(r, termin, veroeffentlicht, heute, historie, verschoben, ueberholt) ? termin : undefined)
+  }
+  releases.forEach((r, i) => {
+    const termin = r.releaseType === 'disc' ? gueltig(r) : undefined
+    if (!termin) return
     const buyUrl = buyUrlNachVerschiebung(r.buyUrl, r.titleId, termin.datum, index)
     const sources = [...new Set([...r.sources, termin.url])]
     const schedule = { ...r.schedule, firstEpisodeDate: termin.datum }

@@ -1,5 +1,0 @@
-kategorie: bugfix
-thema: deutsch
-titel: ['Trouble - Chaos auf vier Pfoten']
-wartetAuf: "Nächster Bestandsbau nach dem Merge (Abholer der Meldungen). Probe: public/data/animationsfilme.json, Film -100570480 hat bei primevideo dub: true, und Film -101549156 (Just Bruno) hat keinen Weg bei primevideo mehr. Bleibt der erste ohne dub, nennt daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md den Grund; dann wird der Eintrag gelöscht."
-seit: '2026-12-28'

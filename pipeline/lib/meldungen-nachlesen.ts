@@ -101,9 +101,9 @@ type ArchivZeile = Meldung & { plattform: string }
  * **Jede Meldung einer Adresse, auch die abgehakte** (`anbieterstaffeln-reihe.ts`): Die Staffelliste des Anbieters steht nur
  * über alle zusammen fest. Gelesen wird einmal je Lauf und erst bei Bedarf. Wie der offene Stapel liegt der Auszug für das
  * Eingrenzen daneben (`MELDUNGEN_SICHERN`/`MELDUNGEN_ANTWORT`, Endung `.alle`); Zurückgestelltes (`MELDUNGEN_OHNE`) zählt nicht.
- * `null`: Störung, dann wird nichts zugeordnet.
+ * `null`: Störung, dann wird nichts zugeordnet. Statt der Adresse geht eine Bedingung (Teile einer Serie auf eigenen Seiten, 02.01.2027).
  */
-export function meldungsArchiv(adresse: string, token: string): (plattform: string, url: string) => Promise<ArchivZeile[] | null> {
+export function meldungsArchiv(adresse: string, token: string): (plattform: string, welche: string | ((m: ArchivZeile) => boolean)) => Promise<ArchivZeile[] | null> {
   let stapel: Promise<ArchivZeile[] | null> | undefined
   const lies = async (): Promise<ArchivZeile[] | null> => {
     const nachspiel = process.env.MELDUNGEN_ANTWORT
@@ -121,8 +121,8 @@ export function meldungsArchiv(adresse: string, token: string): (plattform: stri
     const ohne = new Set(JSON.parse(readFileSync(ohneDatei, 'utf8')) as number[])
     return alle.filter((m) => !ohne.has(m.id))
   }
-  return async (plattform, url) => {
+  return async (plattform, welche) => {
     stapel ??= lies()
-    return (await stapel)?.filter((m) => m.plattform === plattform && m.url === url) ?? null
+    return (await stapel)?.filter((m) => m.plattform === plattform && (typeof welche === 'string' ? m.url === welche : welche(m))) ?? null
   }
 }

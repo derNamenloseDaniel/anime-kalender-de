@@ -1,0 +1,9 @@
+[
+  {"name":"Kontrolle","tests":["node tools/uhr-mitternacht.test.mjs"],"aenderungen":[]},
+  {"name":"Nacht: 65 statt 5 Minuten","tests":["node tools/uhr-mitternacht.test.mjs"],"aenderungen":[{"datei":"tools/uhr-mitternacht.mjs","suche":"FUENF_MINUTEN = 5 * 60_000","ersetze":"FUENF_MINUTEN = 65 * 60_000"}]},
+  {"name":"Nacht: genau 00:05 bleibt stehen","tests":["node tools/uhr-mitternacht.test.mjs"],"aenderungen":[{"datei":"tools/uhr-mitternacht.mjs","suche":"heute > jetzt.getTime()","ersetze":"heute >= jetzt.getTime()"}]},
+  {"name":"Nacht: Folgetag nur 12 h weiter","tests":["node tools/uhr-mitternacht.test.mjs"],"aenderungen":[{"datei":"tools/uhr-mitternacht.mjs","suche":"heute + 36 * 3600_000","ersetze":"heute + 12 * 3600_000"}]},
+  {"name":"Auswahl: nur heute-Vorgaben","tests":["node tools/uhr-mitternacht.test.mjs"],"aenderungen":[{"datei":"tools/uhr-mitternacht.mjs","suche":"(jetzt|heute)\\s*=","ersetze":"(heute)\\s*="}]},
+  {"name":"Auswahl: jeder Import zählt","tests":["node tools/uhr-mitternacht.test.mjs"],"aenderungen":[{"datei":"tools/uhr-mitternacht.mjs","suche":"existsSync(pfad) && VORGABE.test","ersetze":"existsSync(pfad) || VORGABE.test"}]},
+  {"name":"Lauf: Versatz gegen den gewählten Zeitpunkt","tests":["node tools/uhr-mitternacht.test.mjs"],"aenderungen":[{"datei":"tools/uhr-mitternacht.mjs","suche":"naechsteNacht(jetzt).getTime() - Date.now()","ersetze":"naechsteNacht(jetzt).getTime() - jetzt.getTime()"}]}
+]

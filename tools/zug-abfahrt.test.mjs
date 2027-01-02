@@ -176,13 +176,18 @@ console.log('Fracht nur Erweiterung: zählt nicht und wartet nicht auf die Grenz
 }
 {
   // Ein Squash-Merge auf main (Kennung GitHub) erhöht die Zahl nicht, eine echte Fahrt schon
+  // git stempelt die Commits dieser Welt fest: Mit der echten Uhr läge eine Fahrt kurz vor Mitternacht (Berlin) schon am Vortag.
+  process.env.GIT_AUTHOR_DATE = process.env.GIT_COMMITTER_DATE = '2026-12-01T10:00:00Z'
+  const mittag = new Date('2026-12-01T12:00:00Z')
   const w = welt()
   w.aufMain('extension/amazon.js', 'e\n', 'fix(erweiterung): x (#104)', 'Mensch')
-  pruefe('Erweiterungs-Merge direkt auf main: 0 Fahrten', JSON.stringify(fahrtenHeute(w.git, new Date())) === JSON.stringify({ gezaehlt: 0, nurErweiterung: 0 })) // uhr-echt: git stempelt Commits mit der echten Uhr
+  pruefe('Erweiterungs-Merge direkt auf main: 0 Fahrten', JSON.stringify(fahrtenHeute(w.git, mittag)) === JSON.stringify({ gezaehlt: 0, nurErweiterung: 0 }))
   const f = bereiteFahrt(w.git)
   w.git(['push', '-q', 'origin', `${f.kopf}:refs/heads/main`])
   w.git(['fetch', '-q', 'origin', 'main'])
-  const n = fahrtenHeute(w.git, new Date()) // uhr-echt: siehe oben
+  const n = fahrtenHeute(w.git, mittag)
+  delete process.env.GIT_AUTHOR_DATE
+  delete process.env.GIT_COMMITTER_DATE
   pruefe('danach die Fahrt mit web/: gezählt, obwohl main dazwischen die Erweiterung änderte', n.gezaehlt === 1 && n.nurErweiterung === 0, n)
 }
 console.log('Ausnahmen am Zug vorbei: Zählung je Berliner Tag')

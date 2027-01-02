@@ -2,7 +2,7 @@
  * Die Seite eines einzelnen Titels (`/t/<Adresse>/`): Kopf mit Vorschau-Angaben und sichtbarer Inhalt.
  * Aus `build-share-pages.ts` ausgelagert, damit die Datei unter ihrer Grenze bleibt.
  */
-import { PLATFORMS, type Release, type Title } from '../../shared/types.ts'
+import { PLATFORMS, type Release, type StreamLink, type Title } from '../../shared/types.ts'
 import { GENRE_DE } from '../../shared/mappings.ts'
 import { teilenPfad, titelAdresse, titelHash } from '../../shared/teilen.ts'
 import { synchroBelegt } from '../../shared/titles.ts'
@@ -12,6 +12,8 @@ import { standardBildAdresse } from './og-standard.ts'
 import { bildMeta, folgenText, vorschauBild, type PlakatMasse } from './titel-vorschau.ts'
 import type { Umfeld } from './titel-umfeld.ts'
 import { bannerVorladen } from './banner-vorladen.ts'
+import { folgenSpannen, wegeEintraege } from './wege-liste.ts'
+import { teilFolgen } from '../../web/src/components/detail/teile-falten.ts'
 
 export { seitenTitel }
 
@@ -133,6 +135,12 @@ export function synopsenAbsatz(synopsis: SynopsenText | undefined): string {
   return synopsis ? `<p style="margin:0 0 1.5rem;">${esc(synopsis.text)}</p>${synopsis.quelle}` : ''
 }
 
+/** Ein Weg der Liste; steht der Anbieter mehrmals da, nennt jeder seine Folgen, sonst wären die Links nicht zu unterscheiden. */
+function wegZeile(s: StreamLink, wege: readonly StreamLink[]): string {
+  const folgen = wege.some((w) => w !== s && w.platform === s.platform) ? teilFolgen(s) : undefined
+  return `<a href="${esc(s.url)}" rel="nofollow" style="color:#7dd3fc;">${esc(PLATFORMS[s.platform].name)}</a>${folgen ? ` — ${folgenSpannen(folgen)}` : ''}`
+}
+
 export function titelInhalt(t: Title, synopsis: SynopsenText | undefined, eigene: Release[], umfeld: Umfeld): string {
   const name = titelName(t)
   const wege = (t.streams ?? []).filter((s) => s.dub === true)
@@ -146,7 +154,7 @@ export function titelInhalt(t: Title, synopsis: SynopsenText | undefined, eigene
       ${
         wege.length
           ? `<h2 style="font-size:1.1rem;margin:0 0 .5rem;color:#fff;">Wo ${esc(name)} auf Deutsch läuft</h2>\n      ` +
-            liste(wege.map((s) => `<li><a href="${esc(s.url)}" rel="nofollow" style="color:#7dd3fc;">${esc(PLATFORMS[s.platform].name)}</a></li>`))
+            liste(wegeEintraege(wege, (s) => wegZeile(s, wege)))
           : ''
       }
       ${

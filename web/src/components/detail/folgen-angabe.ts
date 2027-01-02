@@ -8,6 +8,7 @@ import type { Translate } from '../../lib/i18n.tsx'
 import { abgeleiteteFolgen, reichtBis, ungefaehr, zaehleErschienen } from './antwort-regeln.ts'
 import { zaehlPlattform } from './prime-kanal.ts'
 import { erschieneneSpanne, ergaenzungGeschaetzt, planGeschaetzt } from './folgen-spanne.ts'
+import { nebenTeilen } from './teile-falten.ts'
 
 interface Eingabe {
   releases: Release[]
@@ -19,7 +20,7 @@ interface Eingabe {
   jetzt?: Date
 }
 
-type Weg = Partial<Pick<StreamLink, 'kanaele' | 'imPrimeAbo' | 'dubAbgeleitet'>> & { platform?: string; kanal?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; ergaenzteFolgen?: number[]; dub?: boolean; nachzumessen?: true; fenster?: StreamLink['fenster'] }
+type Weg = Partial<Pick<StreamLink, 'kanaele' | 'imPrimeAbo' | 'dubAbgeleitet' | 'zugang'>> & { platform?: string; kanal?: string; url?: string; nurFolge?: number; dubRanges?: StreamLink['dubRanges']; ergaenzteFolgen?: number[]; dub?: boolean; nachzumessen?: true; fenster?: StreamLink['fenster'] }
 
 type Bereiche = NonNullable<StreamLink['dubRanges']>
 
@@ -130,7 +131,7 @@ function folgenAngabe(e: Eingabe, s: Weg | undefined): string {
     Französisch und Japanisch, und beide zeigten „39 Fg." unter „Alle 39 Folgen auf
     Deutsch". Eine Zahl am Weg braucht einen Beleg an genau diesem Weg.
   */
-  if (s && s.dub !== true) return ''
+  if (s && (s.dub !== true || nebenTeilen(s, title.streams, title.episodes))) return ''
   const abgeleitet = abgeleiteteFolgen(title, releases, today)
   if (abgeleitet) return ungefaehr(t('detail.folgenKurz', { n: abgeleitet }), !anbieterReleases.some((r) => reichtBis(r, abgeleitet)))
   /*

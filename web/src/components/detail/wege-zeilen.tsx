@@ -24,6 +24,7 @@ import type { Translate } from '../../lib/i18n.tsx'
 import { pillenSchluessel, type sortiereNachZugang } from './wege-sortieren.ts'
 import { tvAngabe } from '../../lib/tv-angabe.ts'
 import { teilAngaben } from './wege-falten.ts'
+import { teilFolgen } from './teile-falten.ts'
 import { joynAblaufZeile } from './joyn-ablauf.ts'
 import { staffelAngabe } from './staffel-angabe.ts'
 import { pillenAngabenMitFolge } from './pille-naechste-folge.tsx'
@@ -184,6 +185,7 @@ function anbieterPillen({ sortiertNachZugang, title, t, today, folgenAngabeFuer,
           titel={anbieterHinweis({ title, s, t, releases, dubZeilen, folgenAngabe, ablaufTitel: ablauf?.titel, art, teil, beleg })}
           vollDeutsch={istVollDeutsch(art) && !ab && !teil}
           deutschTeil={nurLuecke}
+          folgen={teilFolgen(s)}
           status={ab ? <AbBlase ab={ab} /> : <DubStatus art={art} beleg={beleg} teilweise={teil} nurLuecke={nurLuecke} />}
           eckKnopf={merken && <MerkenKnopf release={merken} today={today} farbe={PLATFORMS[s.platform].color} anbieter={PLATFORMS[s.platform].name} />}
         />

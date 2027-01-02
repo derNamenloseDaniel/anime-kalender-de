@@ -48,10 +48,14 @@ const lebt = (e: CartoonEintrag | undefined): e is CartoonEintrag => !!e && (!!e
 /**
  * Dieselbe Serie steht bei TMDB zweimal unter verschiedenen Namen: Cartoon, der weicht → Cartoon, der bleibt (der mit dem ADN-Weg).
  * An der Quelle nachgesehen; `ohneDoppelteSerie` erkennt sie nicht, weil Name und Starttag abweichen. Die alte Kennung leitet `bau/cartoon-zu-anime.ts` um.
+ * Hier steht auch ein Paar, das `ohneDoppelteSerie` erkennt, dessen weichende Seite aber schon ausgeliefert war: nur die Liste leitet um.
+ *
+ * Geprüft am 02.01.2027 und zwei Werke (en.wikipedia): -3319/-336195 „Darkwing Duck“ und -10748/-325936 „Pippi Longstocking“ (angekündigte neue Serien).
  */
 export const SERIE_VON_HAND: Record<number, number> = {
   [-127736]: -103938, // „Les Aventures fantastiques du commandant Cousteau“ = „Jacques Cousteau's Ocean Tales“ (fr.wikipedia: Originaltitel, 26 Folgen)
   [-72119]: -197065, // „Petit Poilu“ = „Little Furry“ (ADN 1146 „Kleine Strubbel“): Staffel 1 hat in beiden Einträgen 78 Folgen
+  [-286277]: -214875, // „Rubble & Crew“ doppelt bei TMDB, beide Seiten bis 25.12.2026 ausgeliefert
 }
 
 /** Deutsche Beschreibung, die eine andere Serie erzählt: Cartoon → Anfang des falschen Textes. Berichtigt TMDB den Text, gilt der neue von selbst. */

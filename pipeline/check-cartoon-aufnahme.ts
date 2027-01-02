@@ -5,6 +5,8 @@
  */
 import { FALSCHE_BESCHREIBUNG, hatAufnahmeBeleg, mitHandkorrekturen, ohneTote, SERIE_VON_HAND } from './lib/cartoon-aufnahme.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
+import { alteAdressen } from './lib/seiten-umleitungen.ts'
+import { umzuegeDoppelter } from './bau/cartoon-zu-anime.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean): void {
@@ -63,6 +65,13 @@ console.log('\nHandkorrekturen:')
   pruefe('Cousteau und Petit Poilu (Little Furry) stehen je nur einmal da', gleich.every(Boolean) && gleich.length === 2)
   const lucky = ohneTote(datei(roh(59429, { titleEn: 'Lucky Fred', beschreibungDe: 'Der vom Pech verfolgte Kobold Happy McSweeney erlebt das Abenteuer seines Lebens.' })))['-59429']!
   pruefe('Lucky Fred verliert nur die Beschreibung, sonst nichts', lucky.beschreibungDe === undefined && lucky.titleEn === 'Lucky Fred' && lucky.tmdbId === 59429)
+  /* „Rubble & Crew“ stand bis 25.12.2026 unter beiden Kennungen mit eigener Seite; `ohneDoppelteSerie` nahm die zweite ohne Weiterleitung. */
+  const rubble = (tmdbId: number, anbieterDe: string[]) => roh(tmdbId, { titleEn: 'Rubble & Crew', start: '2023-02-03', studios: ['Spin Master'], anbieterDe })
+  const beide = datei(rubble(214875, ['WOW']), rubble(286277, ['Netflix']))
+  const bleibt = ohneTote(beide)
+  pruefe('Rubble & Crew: einmal, mit den Anbietern beider', Object.keys(bleibt).join() === '-214875' && bleibt['-214875']!.anbieterDe.join() === 'WOW,Netflix')
+  const alte = alteAdressen({ zusammengefuehrt: [], cartoonsMitTermin: [], cartoonUmzug: umzuegeDoppelter([{ id: -214875 }]), cartoons: beide, fruehere: [], akVon: (id) => id })
+  pruefe('… und die alte Seite der zweiten Kennung leitet auf die bleibende', alte.some((a) => a.von === 'rubble-crew-286277' && a.ak === -214875 && a.adresse === 'rubble-crew-214875'))
   pruefe('Die Paare der Handliste sind Cartoons, keiner steht auf beiden Seiten', Object.entries(SERIE_VON_HAND).every(([w, z]) => Number(w) < 0 && z < 0 && !(z in SERIE_VON_HAND)))
   pruefe('Jede falsche Beschreibung nennt genug Text, um nur sie zu treffen', Object.values(FALSCHE_BESCHREIBUNG).every((t) => t.length > 20))
 }

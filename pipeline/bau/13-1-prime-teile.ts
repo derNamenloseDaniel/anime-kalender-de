@@ -54,6 +54,9 @@ interface Seite extends GemesseneSeite {
 
 const merke = (z: TeileBilanz, grund: OhneGrund, zeile: string): unknown => z.ohne.set(grund, [...(z.ohne.get(grund) ?? []), zeile])
 const primeWege = (t: Title): StreamLink[] => t.streams.filter((s) => s.platform === 'primevideo' && !s.entferntAm)
+const bereicheVon = (teil: Teil): Bereiche => teil.spannen.map(({ von, bis }) => ({ from: von, to: bis, dub: true }))
+const alsText = (teil: Teil): string => teil.spannen.map(({ von, bis }) => (von === bis ? `${von}` : `${von}–${bis}`)).join(', ')
+
 /**
  * Die Folgen eines Teils am Weg. Ein Cartoon führt alle Staffeln in einem Titel, sein Weg nennt den Ausschnitt dort zusätzlich als `teilBereich`
  * (`cartoon-wege.ts`): Trifft er genau Staffeln, sagt das Panel „Staffel 2“.
@@ -62,10 +65,8 @@ function nenneFolgen(t: Title, s: StreamLink, teil: Teil): void {
   s.dubRanges = bereicheVon(teil)
   if (t.westlich && teil.spannen.length === 1) s.teilBereich = { ...teil.spannen[0]! }
 }
-const bereicheVon = (teil: Teil): Bereiche => teil.spannen.map(({ von, bis }) => ({ from: von, to: bis, dub: true }))
-const alsText = (teil: Teil): string => teil.spannen.map(({ von, bis }) => (von === bis ? `${von}` : `${von}–${bis}`)).join(', ')
 
-/** Die Folgen, die ein Handbeleg der Seite zuschreibt; nur, wenn es genau so viele sind, wie sie hat. */
+/** Die Folgen, die ein Handbeleg der Seite zuschreibt; nur, wenn es genau so viele sind, wie sie hat. Nicht für Cartoons: Dort zählen Meldungen je Seite ab 1 (Blaze, B0CD3129X6). */
 function handFolgenAus(belege: readonly PrimeBeleg[], folgen: number): number[] | undefined {
   const bereiche = belege.findLast((b) => b.dubRanges?.length)?.dubRanges
   if (!bereiche || bereiche.some((r) => !r.dub)) return undefined
@@ -79,14 +80,16 @@ function teilSeiten(t: Title, belege: readonly PrimeBeleg[], messungen: Readonly
   const seiten = [...gruppiereJeKennung(belege, seiteDesBelegs)].flatMap(([seite, liste]): Seite[] => {
     const m = messungen.get(seite)
     if (!m || m.folgen >= t.episodes!) return []
-    if (m.ton === 'ohne' || m.ton === 'gemischt') {
+    const nachTag = liste.toSorted((a, b) => String(a.checkedAt ?? '').localeCompare(String(b.checkedAt ?? '')))
+    const handFolgen = t.westlich ? undefined : handFolgenAus(nachTag, m.folgen)
+    /* Ein Handbeleg in eigenen Worten nennt keine Tonspuren und gälte sonst als „ohne“ (Captain Tsubasa). */
+    if (m.ton === 'gemischt' || (m.ton === 'ohne' && !handFolgen)) {
       ohneTon.push(seite)
       return []
     }
-    const nachTag = liste.toSorted((a, b) => String(a.checkedAt ?? '').localeCompare(String(b.checkedAt ?? '')))
     const note = nachTag.at(-1)!.note ?? ''
     const ausgabe = gtiAusNotiz(note) ?? primeGti({ url: amazonTitelAdresse(seite) }, gtiBelegt) ?? seite
-    return [{ seite, folgen: m.folgen, tage: new Set(liste.map((b) => String(b.checkedAt ?? ''))), handFolgen: handFolgenAus(nachTag, m.folgen), ausgabe, note, deutsch: liste.some((b) => b.dub === true && (!istKanalTitel(b) || Boolean(b.zweiteQuelle))) }] // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
+    return [{ seite, folgen: m.folgen, tage: new Set(liste.map((b) => String(b.checkedAt ?? ''))), handFolgen, ausgabe, note, deutsch: liste.some((b) => b.dub === true && (!istKanalTitel(b) || Boolean(b.zweiteQuelle))) }] // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
   })
   seiten.sort((a, b) => Number(gezeigt.has(b.seite)) - Number(gezeigt.has(a.seite)))
   const ausgaben = new Set<string>()
@@ -117,6 +120,7 @@ type Quellen = TeileQuellen & { checksJe: ReadonlyMap<string, DubCheck[]>; nein:
 
 interface Ergebnis {
   teil: Teil
+  seite: Seite
   da: StreamLink[]
   neu?: StreamLink
 }
@@ -134,14 +138,10 @@ function wegeDerTeile(t: Title, teile: readonly Teil[], seiten: readonly Seite[]
     const seite = seiten.find((s) => s.seite === teil.seite)!
     const url = amazonTitelAdresse(teil.seite)
     const da = primeWege(t).filter((s) => [s.url, s.seite].some((u) => u && adressKern(u) === adressKern(url)) || primeGti(s, q.gtiBelegt) === seite.ausgabe)
-    const eigene = q.checksJe.get(String(t.id)) ?? []
-    if (da.length) {
-      ergaenzeZugang(t, da, seite.note, eigene)
-      return [{ teil, da }]
-    }
+    if (da.length) return [{ teil, seite, da }]
     const tot = q.istTot(url) || wegVerneint(q.nein, t.id, 'primevideo', url) || adresseVerneint(q.checks, t.id, 'primevideo', url)
-    const neu = tot ? undefined : neuerWeg(t, teil, seite, eigene)
-    if (neu) return [{ teil, da, neu }]
+    const neu = tot ? undefined : neuerWeg(t, teil, seite, q.checksJe.get(String(t.id)) ?? [])
+    if (neu) return [{ teil, seite, da, neu }]
     merke(z, tot ? 'tot oder verneint' : 'Deutsch nicht belegt', `${t.id} ${teil.seite}`)
     return []
   })
@@ -152,9 +152,10 @@ const greiftUeber = (s: StreamLink, andere: readonly Ergebnis[]): boolean =>
   (s.dubRanges ?? []).some((r) => andere.some(({ teil }) => teil.spannen.some(({ von, bis }) => r.from <= bis && von <= r.to)))
 
 /** Ein vorhandener Weg nennt seine Folgen, für die übrigen Teile entsteht einer. Ein eigener Bereich bleibt, außer er greift auf einen anderen Teil über; ein vom Anbieter geerbter gilt der ganzen Serie. */
-function trageEin(t: Title, wege: readonly Ergebnis[], z: TeileBilanz): void {
+function trageEin(t: Title, wege: readonly Ergebnis[], eigene: readonly DubCheck[], z: TeileBilanz): void {
   for (const ergebnis of wege) {
-    const { teil, da, neu } = ergebnis
+    const { teil, seite, da, neu } = ergebnis
+    ergaenzeZugang(t, da, seite.note, eigene)
     const andere = wege.filter((w) => w !== ergebnis)
     const zeile = `${t.id} ${teil.seite} ${alsText(teil)}`
     if (neu) {
@@ -206,7 +207,7 @@ export function setzePrimeTeile(titles: Iterable<Title>, quellen: TeileQuellen):
     for (const o of ohne) merke(z, o.grund, `${t.id} ${o.seite}`)
     const wege = wegeDerTeile(t, teile, seiten, q, z)
     if (wege.length >= 2) {
-      trageEin(t, wege, z)
+      trageEin(t, wege, q.checksJe.get(String(t.id)) ?? [], z)
       ordneTeile(t, wege)
     } else for (const w of wege) merke(z, 'weniger als zwei Teile mit Weg', `${t.id} ${w.teil.seite}`)
   }

@@ -200,6 +200,8 @@ const TSUBASA = werk(52, ...['B0CVQW43HC', 'B0DJB5NGNK', 'B0CZTFL57B', 'B0D2M355
 const bereiche = [[1, 14], [15, 28], [29, 40], [41, 52]] as const
 const handBeleg = (mehr: (i: number) => Partial<DubCheck>): DubCheck[] => TSUBASA.seiten.map((s, i) => beleg(TSUBASA.id, s.seite, anzahl(s), { dubRanges: [{ from: bereiche[i]![0], to: bereiche[i]![1], dub: true }], ...mehr(i) }))
 assert.equal(baue(TSUBASA, [weg('B0CVQW43HC'), weg('B0DJB5NGNK')], { belege: handBeleg(() => ({})) }).wege, 'B0CVQW43HC 1–14 | B0DJB5NGNK 15–28 | B0CZTFL57B 29–40 | B0D2M355W6 41–52')
+const eigeneWorte = handBeleg((i) => ({ note: `Kaufausgabe Teil ${i + 1}: alle ${i < 2 ? 14 : 12} Folgen mit deutschem Ton — Amazon-Seite ${TSUBASA.seiten[i]!.seite}: alle ${i < 2 ? 14 : 12} Folgen geprüft` }))
+assert.equal(baue(TSUBASA, [weg('B0CVQW43HC')], { belege: eigeneWorte }).wege, 'B0CVQW43HC 1–14 | B0DJB5NGNK 15–28 | B0CZTFL57B 29–40 | B0D2M355W6 41–52', 'ohne Tonspuren in der Notiz')
 assert.equal(ohne(baue(TSUBASA, [weg('B0CVQW43HC')], { belege: handBeleg((i) => (i === 3 ? { dubRanges: [{ from: 41, to: 51, dub: true }] } : {})) }).z), 'keine Folge zugeordnet: 900001 B0D2M355W6')
 assert.equal(ohne(baue(TSUBASA, [weg('B0CVQW43HC')], { belege: handBeleg((i) => (i === 3 ? { dubRanges: [{ from: 41, to: 52, dub: false }] } : {})) }).z), 'Deutsch nicht belegt: 900001 B0D2M355W6')
 
@@ -214,6 +216,12 @@ assert.deepEqual(cartoon.streams.map((s) => [s.url.slice(P.length), s.zugang, s.
   ['B0HGXRNZFF', 'kauf', { von: 27, bis: 39 }, [{ from: 27, to: 39, dub: true }]],
   ['B0HHK1NNK6', 'kauf', { von: 40, bis: 52 }, [{ from: 40, to: 52, dub: true }]],
 ])
+/* Sein Beleg zählt je Seite ab 1: Er nennt nicht unsere Folgen (Blaze). Der erste hätte sonst zwei Seiten auf 1–13 gesetzt. */
+const mitZaehlung = cartoonBelege.map((b) => ({ ...b, dubRanges: [{ from: 1, to: 13, dub: true }] }))
+const zweiter = titel(TUMBLE_LEAF, { platform: 'primevideo', url: `${P}B0HHK1NNK6`, dub: true })
+zweiter.westlich = true
+setzePrimeTeile([zweiter], { ...alsDateien([TUMBLE_LEAF]), belege: mitZaehlung, checks: mitZaehlung, gtiBelegt: {}, istTot: () => false })
+assert.deepEqual(zweiter.streams.map((s) => s.dubRanges), cartoon.streams.map((s) => s.dubRanges))
 assert.equal(nana.t.streams.some((s) => s.teilBereich), false, 'bei Anime zählt `teilBereich` die Nummern der Seite, nicht unsere')
 
 /* Die Verdrahtung: je eine eigene Anweisung. Anime: nach Terminadressen und Kanal-Ton, vor den Belegen am Weg. Cartoons: nach der Verteilung auf Staffeln, vor dem Schreiben. */

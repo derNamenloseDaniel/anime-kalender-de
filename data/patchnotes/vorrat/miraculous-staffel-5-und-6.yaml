@@ -1,0 +1,5 @@
+kategorie: feature
+text: 'Miraculous: Staffel 5 und 6 sind dabei'
+untertitel: Beide auf Deutsch, Staffel 5 etwa bei Netflix
+wartetAuf: 'Nächster Bestandsbau nach dem Merge. Probe: public/data/titles.json führt 5000005 mit deutschem Weg zu Netflix 80164216 und 5000006 mit deutschem Weg zu Amazon.'
+seit: '2027-01-02'

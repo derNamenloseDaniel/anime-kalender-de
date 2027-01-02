@@ -13,6 +13,8 @@ export interface TagStand {
   tag?: string
   /** Erster Lauf, in dem dieser Tag dort stand; fehlt, wenn das nicht bekannt ist. */
   tagSeit?: string
+  /** Tage, die aniSearch vorher für die Ausgabe nannte, der jüngste zuletzt (`disc-anisearch-weiter.ts`). */
+  tageVorher?: string[]
 }
 
 /** So lange nach dem Tag bleibt er gemerkt: Eine Ausgabe wird oft erst kurz nach ihrem Termin verschoben. */
@@ -21,8 +23,10 @@ export const TAG_RUECKBLICK = 30
 /** Der fortgeschriebene Stand. Ein Artikel ohne gemerkten Tag (`alt` ohne `tag`) kann ihn schon länger nennen: dann bleibt offen, seit wann. */
 export function tagStand(alt: TagStand | undefined, datum: string | undefined, heute: string): TagStand {
   if (!datum || datum < addDays(heute, -TAG_RUECKBLICK)) return {}
-  if (alt?.tag === datum) return { tag: datum, ...(alt.tagSeit ? { tagSeit: alt.tagSeit } : {}) }
-  return !alt || alt.tag ? { tag: datum, tagSeit: heute } : { tag: datum }
+  const frueher = [...new Set([...(alt?.tageVorher ?? []), ...(alt?.tag ? [alt.tag] : [])])].filter((t) => t !== datum)
+  const tageVorher = frueher.length ? { tageVorher: frueher } : {}
+  if (alt?.tag === datum) return { tag: datum, ...(alt.tagSeit ? { tagSeit: alt.tagSeit } : {}), ...tageVorher }
+  return !alt || alt.tag ? { tag: datum, tagSeit: heute, ...tageVorher } : { tag: datum }
 }
 
 /** Schreibt den Stand aller Artikel fort. Der Tag steht vorn im Eintrag, getrennt von `fetchedAt`, das jeder Abruf ändert. */
@@ -32,7 +36,7 @@ export function tageFortschreiben<T extends TagStand>(vorher: Readonly<Record<st
     const alt = vorher[nr]
     const neu = tagStand(alt, tage.get(nr)?.datum, heute)
     if (alt?.tag && neu.tag && alt.tag !== neu.tag) gewechselt++
-    const { tag: _tag, tagSeit: _seit, ...rest } = eintrag
+    const { tag: _tag, tagSeit: _seit, tageVorher: _vorher, ...rest } = eintrag
     bestand[nr] = { ...neu, ...rest } as T
   }
   return gewechselt

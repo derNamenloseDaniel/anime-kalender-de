@@ -25,15 +25,20 @@ const HEUTE = '2026-12-28'
 console.log('Fortschreiben je Artikel')
 gleich('neuer Artikel: seit heute', tagStand(undefined, '2027-03-19', HEUTE), { tag: '2027-03-19', tagSeit: HEUTE })
 gleich('derselbe Tag: die Erstsichtung bleibt', tagStand({ tag: '2027-03-19', tagSeit: '2026-12-13' }, '2027-03-19', HEUTE), { tag: '2027-03-19', tagSeit: '2026-12-13' })
-gleich('anderer Tag: beginnt heute neu', tagStand({ tag: '2027-03-19', tagSeit: '2026-12-13' }, '2027-05-14', HEUTE), { tag: '2027-05-14', tagSeit: HEUTE })
+gleich('anderer Tag: beginnt heute neu, der alte bleibt gemerkt', tagStand({ tag: '2027-03-19', tagSeit: '2026-12-13' }, '2027-05-14', HEUTE), { tag: '2027-05-14', tagSeit: HEUTE, tageVorher: ['2027-03-19'] })
+const MIT = { tag: '2027-04-02', tagSeit: '2026-12-06', tageVorher: ['2027-02-19', '2027-03-19'] }
+gleich('unveränderter Tag: die früheren bleiben stehen', tagStand(MIT, '2027-04-02', HEUTE), MIT)
+gleich('weiterer Wechsel: der letzte kommt hinten dazu', tagStand(MIT, '2027-05-14', HEUTE).tageVorher, ['2027-02-19', '2027-03-19', '2027-04-02'])
+gleich('zurück auf einen früheren Tag: er zählt nicht mehr als früherer, keiner doppelt', [tagStand(MIT, '2027-03-19', HEUTE).tageVorher, tagStand({ ...MIT, tageVorher: ['2027-04-02'] }, '2027-05-14', HEUTE).tageVorher], [['2027-02-19', '2027-04-02'], ['2027-04-02']])
+gleich('nur unvollständig gemerkt: kein früherer Tag ohne bekannten Tag', tagStand({ tag: '2027-03-19', tageVorher: ['2027-02-19'] }, '2027-03-19', HEUTE), { tag: '2027-03-19', tageVorher: ['2027-02-19'] })
 gleich('Artikel ohne gemerkten Tag: seit wann, bleibt offen', tagStand({}, '2027-03-19', HEUTE), { tag: '2027-03-19' })
 gleich('… auch im nächsten Lauf', tagStand({ tag: '2027-03-19' }, '2027-03-19', '2026-12-29'), { tag: '2027-03-19' })
 gleich('30 Tage nach dem Tag noch gemerkt, am 31. nicht mehr', [tagStand(undefined, '2026-11-28', HEUTE), tagStand(undefined, '2026-11-27', HEUTE)], [{ tag: '2026-11-28', tagSeit: HEUTE }, {}])
 gleich('kein Tag: nichts', tagStand({ tag: '2027-03-19', tagSeit: '2026-12-13' }, undefined, HEUTE), {})
-const vorher: Record<string, TagStand & { ean?: string }> = { 1: { tag: '2027-01-15', tagSeit: '2026-12-01', ean: 'a' }, 2: { tag: '2026-01-15', tagSeit: '2025-12-01', ean: 'b' }, 3: { ean: 'c' }, 5: { tag: '2027-02-05', tagSeit: '2026-11-25' }, 7: { tag: '2027-02-12', tagSeit: '2026-11-25' } }
-const bestand: typeof vorher = { 1: { ean: 'a' }, 2: { ...vorher[2] }, 3: { ean: 'c' }, 4: { ean: 'd' }, 5: { ...vorher[5] }, 7: {} }
+const vorher: Record<string, TagStand & { ean?: string }> = { 1: { tag: '2027-01-15', tagSeit: '2026-12-01', tageVorher: ['2026-12-18'], ean: 'a' }, 2: { tag: '2026-01-15', tagSeit: '2025-12-01', ean: 'b' }, 3: { ean: 'c' }, 5: { tag: '2027-02-05', tagSeit: '2026-11-25' }, 7: { tag: '2027-02-12', tagSeit: '2026-11-25' } }
+const bestand: typeof vorher = { 1: { tageVorher: ['2020-01-01'], ean: 'a' }, 2: { ...vorher[2] }, 3: { ean: 'c' }, 4: { ean: 'd' }, 5: { ...vorher[5] }, 7: {} }
 const n = tageFortschreiben(vorher, bestand, new Map([['1', { datum: '2027-01-29' }], ['2', { datum: '2026-01-15' }], ['3', { datum: '2027-01-29' }], ['4', { datum: '2027-01-29' }], ['5', { datum: '2027-02-05' }], ['6', { datum: '2027-01-29' }], ['7', { datum: '2027-02-26' }]]), HEUTE)
-gleich('alle Artikel: Wechsel, vergangen, unbekannt, neu, unverändert; der Tag steht vorn, nichts kommt dazu', bestand, { 1: { tag: '2027-01-29', tagSeit: HEUTE, ean: 'a' }, 2: { ean: 'b' }, 3: { tag: '2027-01-29', ean: 'c' }, 4: { tag: '2027-01-29', tagSeit: HEUTE, ean: 'd' }, 5: { tag: '2027-02-05', tagSeit: '2026-11-25' }, 7: { tag: '2027-02-26', tagSeit: HEUTE } })
+gleich('alle Artikel: Wechsel, vergangen, unbekannt, neu, unverändert; der Tag steht vorn, nichts kommt dazu', bestand, { 1: { tag: '2027-01-29', tagSeit: HEUTE, tageVorher: ['2026-12-18', '2027-01-15'], ean: 'a' }, 2: { ean: 'b' }, 3: { tag: '2027-01-29', ean: 'c' }, 4: { tag: '2027-01-29', tagSeit: HEUTE, ean: 'd' }, 5: { tag: '2027-02-05', tagSeit: '2026-11-25' }, 7: { tag: '2027-02-26', tagSeit: HEUTE, tageVorher: ['2027-02-12'] } })
 gleich('gezählt werden nur Wechsel eines bekannten Tags', n, 2)
 
 console.log('Sammler')

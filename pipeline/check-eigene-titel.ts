@@ -29,6 +29,7 @@ const { offeneTitel } = await import('./fetch-anisearch-katalog-abgleich.ts')
 const { pruefeAufrufAnweisung, pruefeBindung } = await import('./lib/eigene-titel-verdrahtung.ts')
 const { kernOhneCover } = await import('./lib/kern-ohne-cover.ts')
 const { baueTitel } = await import('./bau/02-titel.ts')
+const { bildeReihen } = await import('./bau/03-1-reihen-bilden.ts')
 const { schreibeNeuMitSynchro } = await import('./bau/nebendateien.ts')
 const { releasesAus } = await import('./lib/meldungen.ts')
 const { vorschlaegeAusSammelartikel } = await import('./lib/sammelartikel.ts')
@@ -312,6 +313,16 @@ console.log('Kern-Titel ohne Cover (check-bild-bestand)')
   pruefe(pruefeBindung(bild.replace('kernOhneCover(kern)', 'kern.filter(() => true)'), 'ohneCover', 'kernOhneCover', 'kern').length === 1, 'Fixture: ein anderer Ausdruck wird gemeldet')
   pruefe(pruefeBindung(bild.replace('kernOhneCover(kern)', 'kernOhneCover(alle)'), 'ohneCover', 'kernOhneCover', 'kern').length === 1, 'Fixture: ein anderes Argument wird gemeldet')
   pruefe(pruefeBindung(bild.replace('const ohneCover', 'const andere'), 'ohneCover', 'kernOhneCover', 'kern').length === 1, 'Fixture: eine andere Bindung wird gemeldet')
+}
+
+console.log('Reihe: ein eigener Titel wird nie Kopf')
+{
+  writeFileSync(join(bauOrdner, 'data', 'reihen-von-hand.yaml'), '- ids: [10016892, 5000005, 5000006]\n- ids: [4711, 5000003]\n')
+  const reihe = (id: number) => [id, { id, titleDe: `Titel ${id}`, genres: [], keywords: [], studios: [], streams: [] } as unknown as Title] as const
+  const titles = new Map([5000003, 5000005, 5000006, 4711, 10016892].map(reihe))
+  bildeReihen({ byAniId: {}, byMal: {}, titles })
+  pruefe([5000005, 5000006, 10016892].every((id) => titles.get(id)!.franchiseId === 10016892), 'über der eigenen Kennung: der aniSearch-Titel bleibt Kopf')
+  pruefe([5000003, 4711].every((id) => titles.get(id)!.franchiseId === 4711), 'unter der eigenen Kennung: der AniList-Titel bleibt Kopf')
 }
 
 console.log('Verdrahtung im Bau (Syntaxbaum)')

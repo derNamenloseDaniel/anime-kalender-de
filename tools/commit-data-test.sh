@@ -32,6 +32,8 @@ cat > "$ATTRAPPE/npm" <<'SKRIPT'
 #!/usr/bin/env bash
 # Jeder Aufruf landet im Protokoll des Szenarios (Arbeitsordner ist <szenario>/lauf), samt Quarantäne-Liste des Baus.
 echo "$2 ${3:-} ${4:-} q=${BAU_QUARANTAENE:+ja}" >> ../npm.txt
+# Was check:logic auslassen soll (Lesespur), steht mit im Protokoll.
+[ "${4:-}" = --ohne ] && tr '\n' ' ' < "$5" >> ../ohne.txt
 case "$2" in
   data:build)
     [ "${FAKE_BAU:-ok}" = fail ] && { echo "✖ Titelschwund"; exit 1; }
@@ -137,7 +139,7 @@ szenario() {
   git init -q --bare -b main "$ORIGIN"
   git clone -q "$ORIGIN" "$d/start" 2>/dev/null
   mkdir -p "$d/start/tools" "$d/start/data"
-  for datei in commit-data.sh quellen-liste.sh quellen-aufsetzen.sh health-vereinen.mjs dub-belege-vereinen.mjs quarantaene.mjs bestand-warnung-melden.mjs neuversuch.sh neuversuch-art.mjs pr-nachrechnen.mjs pr-nachrechnen-bot-pfade.mjs pr-nachrechnen-bot-erzeugt.mjs pr-nachrechnen-pruefer.mjs pr-eigener-diff.mjs pr-nachrechnen-zweig.mjs nachrechnen-schleife.mjs pr-ersetzt.mjs logik-beleg.mjs kind-mit-limit.mjs zug-aktiv.mjs stempel-nur.mjs \
+  for datei in commit-data.sh quellen-liste.sh quellen-aufsetzen.sh health-vereinen.mjs dub-belege-vereinen.mjs quarantaene.mjs bestand-warnung-melden.mjs neuversuch.sh neuversuch-art.mjs pr-nachrechnen.mjs pr-nachrechnen-bot-pfade.mjs pr-nachrechnen-bot-erzeugt.mjs pr-nachrechnen-pruefer.mjs pr-eigener-diff.mjs pr-nachrechnen-zweig.mjs nachrechnen-schleife.mjs pr-ersetzt.mjs logik-beleg.mjs logik-spur.mjs kind-mit-limit.mjs zug-aktiv.mjs stempel-nur.mjs \
     pr-nachrechnen-zug.mjs pr-nur-erweiterung.mjs union-pfade.mjs zug-tor.mjs zug.mjs liegegut.mjs liegegut-nachpruefung.mjs liegegut-vorrat.mjs liegegut-warteschlange.mjs liegegut-wellen.mjs pruefer-urteil.cjs \
     abnahme-freigabe.mjs bestand-rot-alarm.mjs nacht-merger.mjs nacht-merger-wahl.mjs nacht-merger-welt.mjs \
     shared-ungetestet.mjs detektiv-ungetestet.mjs pr-basis.mjs ratsche-main.mjs text-vorfilter.mjs netz-exit.mjs pr-kettenlog-rot.mjs pr-datenbilanz-erklaeren.mjs umfang-basis.mjs skript-aufrufer-wache.mjs; do
@@ -160,6 +162,8 @@ szenario() {
   "${START_EXTRA:-:}" "$d/start"
   git -C "$d/start" add -A
   git -C "$d/start" -c user.name=t -c user.email=t@t commit -q -m start
+  # START_DANACH: Funktion, die nach dem Startstand weitere Commits anlegt (Argument: Ordner).
+  "${START_DANACH:-:}" "$d/start"
   git -C "$d/start" push -q origin HEAD:main
   git clone -q "$ORIGIN" "$d/lauf" 2>/dev/null
   git clone -q "$ORIGIN" "$d/anderer" 2>/dev/null

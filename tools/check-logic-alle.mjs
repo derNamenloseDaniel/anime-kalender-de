@@ -8,6 +8,9 @@
  *
  * Dieselbe Mechanik fährt `npm run check:bestand-liste` (tools/check-bestand-liste.txt): `node tools/check-logic-alle.mjs <liste> <name>`.
  *
+ * **Lesespur (01.01.2027, tools/logik-spur.mjs):** `--spur <ordner>` fährt jede Prüfung unter `strace`, legt dort ab, was sie anfasst, und endet mit Exit 0; `--ohne <datei>`
+ * lässt die dort genannten Prüfungen aus (der Bestandsbau, wenn sich nur Daten bewegt haben, die sie nicht lesen).
+ *
  * **Wächter (12.10.2026):** In `check:logic` darf keine Prüfung `public/data` lesen (`tools/bestand-sperre.cjs`, Zugriff auf die Sperre
  * gibt dieser Lauf per `NODE_OPTIONS` an jede Prüfung und deren Unterprozesse weiter). Der Bestand liegt oft hinter neueren Rohdaten
  * zurück; eine Prüfung, die ihn liest, macht PRs rot, die nichts dafür können. Altlasten stehen in
@@ -18,7 +21,7 @@
  * (`tools/check-logic-vollstaendig.mjs`, bewusste Ausnahmen in `tools/check-logic-liste-ausnahmen.txt`).
  */
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -26,7 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dauerZeilen, laufePool, NETZ_EXIT, NETZ_PAUSE_S, POOLGROESSE } from './arbeiterpool.mjs'
 import { mitCiAnmeldung, ohneBauVariablen, ohneCiToken, ohneGeheimnisse } from './bau-umgebung.mjs'
 import { historieErgebnis } from './check-logic-historie.mjs'
-import { NODE_SCHALTER, tempoUmgebung, waermeVor } from './lauf-tempo.mjs'
+import { NODE_SCHALTER, tempoUmgebung, unterSpur, waermeVor } from './lauf-tempo.mjs'
 import { pruefeVollstaendig } from './check-logic-vollstaendig.mjs'
 import { listenEintraege, listenFehler } from './liste-pruefen.mjs'
 import { vorladeBasis } from './pr-basis.mjs'
@@ -37,7 +40,7 @@ import { tempLauf } from './temp-lauf.mjs'
 import { dauernZeile, langsteZuerst, leseDauern, leseTeil, waehleTeil } from './tests-teil.mjs'
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
-  console.log('Aufruf: node tools/check-logic-alle.mjs [liste] [name] [--alle]\n  liste: Prüfliste (Standard tools/check-logic-liste.txt), name: Anzeigename (Standard check:logic), --alle: auch nach einem Fehler weiterlaufen.')
+  console.log('Aufruf: node tools/check-logic-alle.mjs [liste] [name] [--alle] [--spur <ordner>] [--ohne <datei>]\n  liste: Prüfliste (Standard tools/check-logic-liste.txt), name: Anzeigename (Standard check:logic), --alle: auch nach einem Fehler weiterlaufen.')
   process.exit(0)
 }
 
@@ -46,7 +49,10 @@ const wurzel = join(tools, '..')
 // Der Lader direkt statt `tsx/cli`: Das CLI startet je Prüfung einen zweiten Node-Prozess (gemessen 22.12.2026: rund 60 ms je Prüfung, bei 1210 Prüfungen gut 70 s).
 const tsx = pathToFileURL(createRequire(join(wurzel, 'package.json')).resolve('tsx')).href
 const teil = leseTeil(process.argv)
-const [listeArg = 'tools/check-logic-liste.txt', name = 'check:logic'] = process.argv.slice(2).filter((a, i, alle) => !a.startsWith('--') && alle[i - 1] !== '--teil')
+const wert = (schalter) => (process.argv.includes(schalter) ? process.argv[process.argv.indexOf(schalter) + 1] : null)
+const spurZiel = wert('--spur')
+const ohneDatei = wert('--ohne')
+const [listeArg = 'tools/check-logic-liste.txt', name = 'check:logic'] = process.argv.slice(2).filter((a, i, alle) => !a.startsWith('--') && !['--teil', '--spur', '--ohne'].includes(alle[i - 1]))
 const mitSperre = name === 'check:logic'
 const ausnahmenDatei = process.env.BESTAND_AUSNAHMEN ?? join(tools, 'check-logic-bestand-ausnahmen.json')
 
@@ -90,7 +96,9 @@ const beruehrt = mitSperre && modus === 'pr' ? beruehrteDateien(wurzel) : []
 const dateienOrt = mitSperre ? nachOrt(alleDateien, leseOrt(wurzel), 'logik', modus, (e) => e, beruehrt) : alleDateien
 // `--teil k/n` (tools/tests-teil.mjs): nach Messdauer ausgeglichen (tools/pruef-dauern.json, Art `logik`); die Teile sind disjunkt und ergeben zusammen alle (tools/check-logic-teil.test.mjs).
 const dauer = mitSperre ? leseDauern(wurzel, 'logik') : null
-const dateien = teil ? waehleTeil(dateienOrt, teil, [], dauer) : dateienOrt
+const ohne = new Set(ohneDatei ? readFileSync(ohneDatei, 'utf8').split('\n').filter(Boolean) : [])
+const dateienTeil = teil ? waehleTeil(dateienOrt, teil, [], dauer) : dateienOrt
+const dateien = dateienTeil.filter((d) => !ohne.has(d))
 if (mitSperre) console.log(`${name}: Ort ${modus}${teil ? `, Teil ${teil.k}/${teil.n}` : ''}, ${dateien.length} von ${alleDateien.length} Prüfungen der Liste.`)
 if (mitSperre && modus === 'pr') {
   const nachtsMit = dateien.filter((d) => leseOrt(wurzel).logik?.[d]?.ort === 'nachts')
@@ -125,18 +133,22 @@ const temp = tempLauf()
 const spurOrdner = mkdtempSync(join(tmpdir(), 'bestand-spur-'))
 
 // Nur check:logic: check:bestand läuft nach dem Bau und liest den echten Bestand.
-const tempo = mitSperre ? tempoUmgebung(temp.ordner) : {}
+// Unter der Spur kein geteilter Auszug (AK_LAUF_SPEICHER): Sonst läse nur die erste Prüfung die Rohdaten selbst.
+const tempo = mitSperre && !spurZiel ? tempoUmgebung(temp.ordner) : {}
+const spurName = (i) => `strace-${i}.txt`
+if (spurZiel) mkdirSync(spurZiel, { recursive: true })
 
 /** Ein Auftrag je Prüfung; die Spur-Datei ist je Prüfung eigen, weil Prüfungen gleichzeitig laufen. */
 const auftraege = dateien.map((datei, i) => {
   const spurDatei = join(spurOrdner, `spur-${i}.txt`)
-  return {
+  const auftrag = {
     befehl: process.execPath,
     args: [...NODE_SCHALTER, '--import', tsx, datei],
     cwd: wurzel,
     env: { ...temp.umgebung(umgebung(datei, ausnahmen.get(datei), spurDatei)), ...tempo },
     nachher: () => (ausnahmen.has(datei) ? pruefeAusnahmeGenutzt(ausnahmen.get(datei), spurDatei) : null),
   }
+  return spurZiel ? unterSpur(auftrag, join(spurZiel, spurName(i))) : auftrag
 })
 
 const gitInWurzel = (...args) => execFileSync('git', args, { cwd: wurzel, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -146,7 +158,7 @@ if (geladeneBasis) console.log(`${name}: PR-Basis ${geladeneBasis.slice(0, 7)} v
 if (vorladeMain((args) => gitInWurzel(...args), process.env)) console.log(`${name}: main für die Ratschen-Grenzen geladen (origin/main oder refs/ratsche/main).`)
 
 // Neben den ersten (langen) Prüfungen her, der Lauf wartet nicht darauf.
-const warm = mitSperre ? waermeVor(dateien, { wurzel, ordner: join(temp.ordner, 'vorwaermen'), lader: tsx, env: { ...temp.umgebung(umgebung('')), ...tempo } }) : null
+const warm = mitSperre && !spurZiel ? waermeVor(dateien, { wurzel, ordner: join(temp.ordner, 'vorwaermen'), lader: tsx, env: { ...temp.umgebung(umgebung('')), ...tempo } }) : null
 
 const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   wurzel,
@@ -163,7 +175,15 @@ const { rote, gelaufen, veraendert, sekunden } = await laufePool(auftraege, {
   stummZeile: (i) => `[${name} ${i + 1}/${dateien.length}] ${dateien[i]}: ok (Prüfung druckte keine eigene Ergebniszeile)`,
 })
 await warm
-rmSync(spurOrdner, { recursive: true, force: true })
+if (spurZiel) {
+  // Messung, kein Urteil: Rote Prüfungen stehen mit Exit-Code in der Spur (dort „läuft immer“) und werden vom eigentlichen Lauf gemeldet.
+  const status = new Map(rote.map((r) => [r.index, r.status]))
+  const gelaufene = dateien.map((datei, i) => ({ datei, status: status.get(i) ?? 0, spur: spurName(i) })).filter((e) => existsSync(join(spurZiel, e.spur)))
+  writeFileSync(join(spurZiel, 'ergebnisse.json'), JSON.stringify(gelaufene))
+  console.log(`${name}: Rohspuren für ${gelaufene.length} von ${dateien.length} Prüfungen in ${spurZiel}.`)
+  rmSync(spurOrdner, { recursive: true, force: true })
+  process.exit(0)
+}
 // Nur in der CI: Spitzenreiter der Laufzeit (Sammler-PRs brechen bei zu langer Prüfung ab, tools/quellen-pruefen.sh).
 if (process.env.CI === 'true') for (const z of dauerZeilen(dateien, sekunden)) console.log(`${name} Dauer: ${z}`)
 // Alle Dauern in einer Zeile: Quelle für tools/pruef-dauern.mjs (Teilung nach Messdauer).
@@ -177,6 +197,7 @@ function meldeRote() {
   }
 }
 
+rmSync(spurOrdner, { recursive: true, force: true })
 if (rote.length > 0 && !alle) {
   meldeRote()
   console.error(`${name}: ${dateien[rote[0].index]} ist ${rote[0].netz ? 'nicht prüfbar (Netz) und damit rot' : 'rot'} (${gelaufen - rote.length} von ${dateien.length} Prüfungen grün gelaufen).`)

@@ -170,7 +170,7 @@
     "name": "FEST: Commit-Schritt ohne BAU_LAUF",
     "datei": "tools/quittung-nach-commit-waechter.mjs",
     "zeile": 66,
-    "suche": "env: { BAU_LAUF: '1' }, ",
+    "suche": "env: { BAU_LAUF: '1', LOGIK_SPUR_DATEI: '/tmp/logik-spur.json' }, ",
     "ersetze": "",
     "tests": [
       "node tools/quittung-nach-commit-waechter.test.mjs"

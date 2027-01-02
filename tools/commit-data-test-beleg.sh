@@ -52,6 +52,65 @@ pruefe "leere Datei: check:logic einmal" 1 "$(aufrufe beleg-leer check:logic)"
 bau_szenario beleg-fehlt LOGIK_GRUEN_DATEI="$ARBEIT/beleg-fehlt/gibt-es-nicht.txt"
 pruefe "fehlende Datei: Exit 0, check:logic einmal" "0 1" "$CODE $(aufrufe beleg-fehlt check:logic)"
 
+# Ein früherer Bau-Commit im Verlauf: BELEG_ZEILE_ALT in seiner Nachricht, BELEG_AUTOR als Adresse.
+frueherer_bau() { git -C "$1" -c user.name=t -c "user.email=$BELEG_AUTOR" commit -q --allow-empty -m "chore(data): Bestand neu gebaut" -m "$BELEG_ZEILE_ALT"; }
+BOT_ADRESSE="41898282+github-actions[bot]@users.noreply.github.com"
+
+echo "Logik-Beleg: ein Bau-Commit im Verlauf belegt denselben Inhalt: check:logic entfällt, der neue Commit trägt den Beleg weiter"
+START_DANACH=frueherer_bau BELEG_AUTOR="$BOT_ADRESSE" BELEG_ZEILE_ALT="$BELEG_EIGEN" bau_szenario beleg-verlauf
+pruefe "Exit 0" 0 "$CODE"
+pruefe "check:logic nicht gefahren" 0 "$(aufrufe beleg-verlauf check:logic)"
+pruefe "check:bestand trotzdem gefahren" 1 "$(aufrufe beleg-verlauf check:bestand)"
+pruefe "Log nennt die Auslassung" ja "$(grep -q 'check:logic übersprungen: ein Bau-Commit der letzten 30' "$ARBEIT/beleg-verlauf/log.txt" && echo ja || echo nein)"
+pruefe "Commit trägt denselben Beleg" "$BELEG_EIGEN" "$(beleg_im_fernstand)"
+
+echo "Logik-Beleg: dieselbe Zeile von einem Menschen belegt nichts"
+START_DANACH=frueherer_bau BELEG_AUTOR="mensch@example.org" BELEG_ZEILE_ALT="$BELEG_EIGEN" bau_szenario beleg-verlauf-mensch
+pruefe "check:logic einmal" 1 "$(aufrufe beleg-verlauf-mensch check:logic)"
+
+echo "Logik-Beleg: der Bau-Commit im Verlauf belegt einen anderen Inhalt: check:logic läuft"
+START_DANACH=frueherer_bau BELEG_AUTOR="$BOT_ADRESSE" BELEG_ZEILE_ALT="Logik-geprueft: $(printf 'e%.0s' $(seq 1 64))" bau_szenario beleg-verlauf-fremd
+pruefe "check:logic einmal" 1 "$(aufrufe beleg-verlauf-fremd check:logic)"
+
+# Lesespur wie aus dem Nachlauf, über dem Startstand gebaut: „nie“ liest nichts, „quelle“ liest die Datei, die der Lauf ändert.
+# SPUR_CODE=alt: die Spur stammt von anderem Code.
+spur_vom_start() {
+  (cd "$1" && node --input-type=module -e '
+    import { writeFileSync } from "node:fs"
+    import { dateiStaende } from "./tools/logik-beleg.mjs"
+    const staende = Object.fromEntries(dateiStaende("."))
+    if (process.env.SPUR_CODE === "alt") staende["tools/logik-spur.mjs"] = "0".repeat(40)
+    const p = (liest) => ({ liest, ordner: [], immer: null })
+    const pruefungen = { nie: p([]), quelle: p(["data/anisearch.json"]) }
+    writeFileSync(process.env.SPUR_ZIEL, JSON.stringify({ zeit: new Date().toISOString(), dateien: staende, pruefungen }))
+  ' spur-vom-start)
+}
+mit_spur() { local name="$1"; shift; mkdir -p "$ARBEIT/$name"; UNBEWEGT=ja START_DANACH=spur_vom_start SPUR_ZIEL="$ARBEIT/$name/spur.json" bau_szenario "$name" LOGIK_SPUR_DATEI="$ARBEIT/$name/spur.json" "$@"; }
+ausgelassen() { if [ -f "$ARBEIT/$1/ohne.txt" ]; then cat "$ARBEIT/$1/ohne.txt"; fi; }
+
+echo "Lesespur: nur Daten geändert: check:logic läuft ohne die Prüfung, die nichts davon liest; der Beleg steht im Commit"
+mit_spur spur-teil
+pruefe "Exit 0" 0 "$CODE"
+pruefe "check:logic einmal" 1 "$(aufrufe spur-teil check:logic)"
+pruefe "ausgelassen ist genau die Prüfung ohne geänderte Datei" "nie " "$(ausgelassen spur-teil)"
+pruefe "Log nennt Zahl und Grund" ja "$(grep -q 'check:logic lässt 1 von 2 Prüfungen aus: Code gleich' "$ARBEIT/spur-teil/log.txt" && echo ja || echo nein)"
+pruefe "Commit trägt die Beleg-Zeile" ja "$([ -n "$(beleg_im_fernstand)" ] && echo ja || echo nein)"
+
+echo "Lesespur von anderem Code: alles läuft"
+SPUR_CODE=alt mit_spur spur-alt
+pruefe "check:logic einmal, nichts ausgelassen" "1 " "$(aufrufe spur-alt check:logic) $(ausgelassen spur-alt)"
+pruefe "check:logic ohne --ohne aufgerufen" 0 "$(aufrufe spur-alt --ohne)"
+pruefe "Log nennt den Grund" ja "$(grep -q 'check:logic voll: seit der Spur geändert: tools/logik-spur.mjs' "$ARBEIT/spur-alt/log.txt" && echo ja || echo nein)"
+
+echo "Lesespur fehlt: alles läuft"
+UNBEWEGT=ja bau_szenario spur-fehlt LOGIK_SPUR_DATEI="$ARBEIT/spur-fehlt/gibt-es-nicht.json"
+pruefe "Exit 0, check:logic einmal, nichts ausgelassen" "0 1 " "$CODE $(aufrufe spur-fehlt check:logic) $(ausgelassen spur-fehlt)"
+
+echo "Lesespur: die verkürzte check:logic ist rot: kein Beleg, Lauf rot"
+mit_spur spur-rot FAKE_LOGIK=fail
+pruefe "Exit ≠ 0" ja "$([ "$CODE" -ne 0 ] && echo ja || echo nein)"
+pruefe "kein Beleg im Commit" "" "$(beleg_im_fernstand)"
+
 echo "Logik-Beleg: check:logic rot: kein Beleg im Commit (nur die Quellen gehen hinaus)"
 bau_szenario beleg-rot FAKE_LOGIK=fail
 pruefe "Exit ≠ 0" ja "$([ "$CODE" -ne 0 ] && echo ja || echo nein)"

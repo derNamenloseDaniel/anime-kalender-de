@@ -63,7 +63,7 @@ export const QUITTUNGEN = [
 
 /** Die festgelegten Schritte in `bestand-bauen.yml`, in dieser Reihenfolge direkt hintereinander. */
 export const FEST = [
-  { name: 'Änderungen committen', env: { BAU_LAUF: '1' }, run: 'bash tools/commit-data.sh "chore(data): Bestand neu gebaut"\n' },
+  { name: 'Änderungen committen', env: { BAU_LAUF: '1', LOGIK_SPUR_DATEI: '/tmp/logik-spur.json' }, run: 'bash tools/commit-data.sh "chore(data): Bestand neu gebaut"\n' },
   ...QUITTUNGEN.map((q) => ({ name: q.name, env: TOKEN_ENV, run: q.quittiert })),
 ]
 

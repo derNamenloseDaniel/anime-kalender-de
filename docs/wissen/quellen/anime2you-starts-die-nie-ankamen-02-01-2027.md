@@ -6,6 +6,7 @@ Anlass: `check:bestand` nannte Twisted-Wonderland: Episode of Savanaclaw, Berser
 - **Namen:** „Reihe: Untertitel“ findet auch „Reihe: Die Serie - Untertitel“ (`gleicheReiheUndUntertitel`). Eine Zeile mit „Laufzeit:“ ist ein Film und findet ihn auch mit Beititel.
 - **Schreibweisen** (`pipeline/lib/sammel-zeile.ts`): „»X« + OVA“ war keine Kopfzeile, ihre Felder landeten beim Titel darüber. „Joyn (kostenlos, nach TV-Ausstrahlung)“ zerfiel am Komma, 13 Filme ohne Anbieter. „Neu bei Prime Video:“ gab keinen Tag, „jeden Mittwoch“ keinen Wochentag.
 - **Nie gelesen:** Der Stundenlauf legt Artikel ab, der Tageslauf liest sie. Trug bis dahin ein automatischer Beleg die Adresse, fielen sie ungelesen heraus (1086302). Überschriften ohne „Neuzugänge“ („13 Anime-Filme ab sofort …“) las niemand, sechs im Dezember.
+- **Handtermin am Artikel:** Er sperrte alle Lesungen desselben Artikels zum Titel. Der Joyn-Start von Hand nahm so der Sendung auf ProSieben MAXX den Platz (1088431). Jetzt sperrt er nur seine Art: Streaming, Fernsehen, Kino oder Disc.
 
 Die OVA hinter „+ OVA“ bekommt keinen Termin: Welcher Titel es ist, sagt die Zeile nicht. Sie steht auf `data/proposals/nicht-zugeordnet.json`.
 

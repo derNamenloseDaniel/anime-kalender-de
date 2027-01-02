@@ -45,7 +45,7 @@ import { reihenTeil, teilAusUeberschrift } from './reihen-teil.ts'
 import { shopZusatz } from './disc-shop-termin.ts'
 import { bandZusatz } from './anime2you-produktzusatz.ts'
 import { nameDerNeufassung } from './neufassung-name.ts'
-import { genannterTagStattMeldetag } from './meldetag.ts'
+import type { GenannterTag } from './meldetag.ts'
 
 /** Ein Fund, wie ihn `scrape-anime2you.ts` ablegt. */
 export interface Vorschlag {
@@ -438,9 +438,11 @@ export interface Verluste {
   nurStart: Vorschlag[]
   /** Kein Verlust, aber gezählt: Ein Termin des Titels beim Anbieter belegt die Meldung schon. */
   schonBelegt: Vorschlag[]
+  /** Kein Verlust: Starttage, die eine schon belegte Meldung nennt; ersetzen einen bloßen Meldetag (`uebernimmGenannteTage`). */
+  genannt: GenannterTag[]
 }
 
-export const leereVerluste = (): Verluste => ({ ohneTitel: [], mehrdeutig: [], ohneTeil: [], ohneAnbieter: [], nurStart: [], schonBelegt: [] })
+export const leereVerluste = (): Verluste => ({ ohneTitel: [], mehrdeutig: [], ohneTeil: [], ohneAnbieter: [], nurStart: [], schonBelegt: [], genannt: [] })
 
 /** Slug-Teil eines automatischen Releases; Cartoons (negative Kennung) als `c<Zahl>`, kein doppelter Strich. */
 export const autoKennung = (id: number): string => (id < 0 ? `c${-id}` : String(ALTE_AUTO_KENNUNG[id] ?? id))
@@ -583,7 +585,7 @@ export function releasesAus(
     }
     if (v.folgenBereich ? bereichBelegtVermerkt(v, treffer, platform, vorhanden, belegt, abgedeckt) : istBelegtVermerkt(belegt, treffer, platform, tag, v, abgedeckt)) {
       verluste?.schonBelegt.push(v)
-      genannterTagStattMeldetag(out, v, treffer.id, platform, tag, aktuelleQuelle(v.articleUrl, heute, tag))
+      if (!v.dates?.some((d) => d.iso === tag && d.geschaetzt)) verluste?.genannt.push({ titleId: treffer.id, platform, tag, quelle: aktuelleQuelle(v.articleUrl, heute, tag) })
       continue
     }
     if (!v.folgenBereich) belegeTermin(belegt, treffer.id, platform, tag)

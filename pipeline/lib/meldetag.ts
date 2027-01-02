@@ -5,7 +5,6 @@
  */
 import { addDays } from '../../shared/time.ts'
 import type { Quelle, Release } from '../../shared/types.ts'
-import type { Vorschlag } from './meldungen.ts'
 
 /** Älter ist der belegte Tag höchstens so weit, sonst kann es ein zweiter Zugang sein. */
 export const DOPPELSTART_TAGE = 14
@@ -15,17 +14,29 @@ export function startVorMeldetag(start: string | undefined, meldetag: string): b
   return start !== undefined && start <= meldetag && start >= addDays(meldetag, -DOPPELSTART_TAGE)
 }
 
+/** Ein Starttag, den eine Meldung nennt, deren Titel beim Anbieter schon einen Termin hat (`Verluste.genannt`). */
+export interface GenannterTag {
+  titleId: number
+  platform: string
+  tag: string
+  quelle: Quelle
+}
+
 /**
- * Hat `releasesAus` aus „ab sofort“ schon einen Termin am Meldetag gemacht und nennt `v` für denselben Titel und Anbieter den Starttag davor, gilt dieser
- * Tag: Die Meldung mit Sprachzusage wird zuerst gelesen und hätte ihn sonst verdrängt. Der Artikel kommt als Quelle dazu.
+ * **Der genannte Starttag ersetzt den Meldetag.** Meldungen mit Sprachzusage werden zuerst gelesen; „ab sofort“ nahm der Ankündigung mit dem Starttag so den Platz.
+ * Läuft im Bau nach den Doppelstarts: Führt ein anderer Termin den belegten Tag, entfällt der geschätzte dort schon. Eine Disc bleibt aus, ihre Bände sind eigene Termine.
  */
-export function genannterTagStattMeldetag(out: Release[], v: Pick<Vorschlag, 'dates' | 'articleUrl'>, titleId: number, platform: string, tag: string, quelle: Quelle): void {
-  if (v.dates?.some((d) => d.iso === tag && d.geschaetzt)) return
-  const r = out.find((x) => x.titleId === titleId && x.platform === platform && x.schedule.estimated)
-  if (!r || !startVorMeldetag(tag, r.schedule.firstEpisodeDate)) return
-  const { estimated: _geschaetzt, ...plan } = r.schedule
-  r.schedule = { ...plan, firstEpisodeDate: tag }
-  r.year = Number(tag.slice(0, 4))
-  r.sources = [...new Set([...r.sources, v.articleUrl])]
-  r.quellen = [...(r.quellen ?? []), quelle]
+export function uebernimmGenannteTage(releases: Release[], genannt: GenannterTag[]): Release[] {
+  const geaendert: Release[] = []
+  for (const g of genannt) {
+    const r = releases.find((x) => x.titleId === g.titleId && x.platform === g.platform && x.automatisch && x.schedule.estimated && startVorMeldetag(g.tag, x.schedule.firstEpisodeDate))
+    if (!r || r.platform === 'disc') continue
+    const { estimated: _geschaetzt, ...plan } = r.schedule
+    r.schedule = { ...plan, firstEpisodeDate: g.tag }
+    r.year = Number(g.tag.slice(0, 4))
+    r.sources = [...new Set([...r.sources, g.quelle.url])]
+    r.quellen = [...(r.quellen ?? []), g.quelle]
+    geaendert.push(r)
+  }
+  return geaendert
 }

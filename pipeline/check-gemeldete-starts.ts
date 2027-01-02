@@ -8,6 +8,7 @@
 import type { Release, Title } from '../shared/types.ts'
 import { waehleVorrat, type VorratEintrag } from './lib/anime2you-bleibt.ts'
 import type { GespeicherterVorschlag } from './lib/anime2you-bestand.ts'
+import * as meldetag from './lib/meldetag.ts'
 import { kalenderTermine, ueberfaelligOhneRelease } from './lib/meldungen-ohne-release.ts'
 import { leereVerluste, releasesAus, type Vorschlag } from './lib/meldungen.ts'
 import { staffelUnklarVerworfen, unzugeordnet } from './lib/sammel-unzugeordnet.ts'
@@ -33,7 +34,9 @@ const kurz = (r: Release): string => `${r.titleId} ${r.platform} ${r.schedule.fi
 function lauf(meldungen: Vorschlag[], katalog: Title[], bestand: Release[] = [], heute = '2027-01-02') {
   const sammel = vorschlaegeAusAllenSammelartikeln(meldungen)
   const abgedeckt: Vorschlag[] = []
-  const neu = releasesAus([...meldungen, ...sammel], katalog, bestand, heute, [], abgedeckt, [], leereVerluste())
+  const verluste = leereVerluste()
+  const neu = releasesAus([...meldungen, ...sammel], katalog, bestand, heute, [], abgedeckt, [], verluste)
+  meldetag.uebernimmGenannteTage(neu, verluste.genannt)
   const offen = [...unzugeordnet(sammel, neu, abgedeckt), ...staffelUnklarVerworfen(meldungen)]
   const kalender = kalenderTermine([...bestand, ...neu], katalog)
   const befunde = ueberfaelligOhneRelease(offen, new Map(meldungen.map((m) => [m.articleUrl, m.publishedAt])), heute, kalender)

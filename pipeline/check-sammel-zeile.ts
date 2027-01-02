@@ -6,7 +6,7 @@
  */
 import assert from 'node:assert/strict'
 import type { Quelle, Release } from '../shared/types.ts'
-import { genannterTagStattMeldetag, startVorMeldetag } from './lib/meldetag.ts'
+import { startVorMeldetag, uebernimmGenannteTage } from './lib/meldetag.ts'
 import { gleicheReiheUndUntertitel } from './lib/sammel-titel.ts'
 import { anbieterDerZeile, istBeigabe, kompletteFolgen, mitZusatz, ohneBeigabe } from './lib/sammel-zeile.ts'
 
@@ -32,15 +32,15 @@ gleich('gleicheReiheUndUntertitel: nur die Werkart dazwischen', ['Disney Twisted
 gleich('gleicheReiheUndUntertitel: ohne Untertitel nie', [gleicheReiheUndUntertitel('Berserk', 'Berserk: Die Serie'), gleicheReiheUndUntertitel('Berserk: ', 'Berserk: Die Serie')], [false, false])
 
 const quelle = { url: 'https://a2y/start', name: 'anime2you.de', gesehenAm: '2027-01-02', stand: 'aktuell' } as Quelle
-const termin = (): Release => ({ titleId: 900001, platform: 'disneyplus', year: 2026, schedule: { firstEpisodeDate: '2026-12-26', episodeCount: 8, estimated: true }, sources: ['https://a2y/ab-sofort'] }) as unknown as Release
-const nach = (dates: { iso?: string; context: string; geschaetzt?: boolean }[], platform = 'disneyplus') => {
-  const liste = [termin()]
-  genannterTagStattMeldetag(liste, { dates, articleUrl: quelle.url }, 900001, platform, '2026-12-23', quelle)
-  return liste[0]!
-}
-const genannt = nach([{ iso: '2026-12-23', context: 'x' }])
-gleich('genannterTagStattMeldetag: Tag, Quelle, kein „≈“', [genannt.schedule, genannt.sources, genannt.quellen], [{ firstEpisodeDate: '2026-12-23', episodeCount: 8 }, ['https://a2y/ab-sofort', 'https://a2y/start'], [quelle]])
-gleich('genannterTagStattMeldetag: nicht für einen zweiten Meldetag, nicht beim anderen Anbieter', [nach([{ iso: '2026-12-23', context: 'x', geschaetzt: true }]), nach([{ iso: '2026-12-23', context: 'x' }], 'netflix')], [termin(), termin()])
+const termin = (o: object = {}): Release => ({ titleId: 900001, platform: 'disneyplus', automatisch: true, year: 2026, schedule: { firstEpisodeDate: '2026-12-26', episodeCount: 8, estimated: true }, sources: ['https://a2y/ab-sofort'], ...o }) as unknown as Release
+const nach = (t: Release, tag = '2026-12-23', platform = 'disneyplus', titleId = 900001): Release => (uebernimmGenannteTage([termin({ titleId: 900002 }), t, termin({ titleId: 900003 })], [{ titleId, platform, tag, quelle }]), t)
+const genannt = nach(termin())
+gleich('uebernimmGenannteTage: Tag, Quelle, kein „≈“', [genannt.schedule, genannt.sources, genannt.quellen], [{ firstEpisodeDate: '2026-12-23', episodeCount: 8 }, ['https://a2y/ab-sofort', 'https://a2y/start'], [quelle]])
+gleich('uebernimmGenannteTage: anderer Anbieter, anderer Titel, 15 Tage davor, Tag danach: nichts', [nach(termin(), '2026-12-23', 'netflix'), nach(termin(), '2026-12-23', 'disneyplus', 900009), nach(termin(), '2026-12-11'), nach(termin(), '2026-12-27')], Array.from({ length: 4 }, () => termin()))
+gleich('uebernimmGenannteTage: Handtermin, belegter Tag und Disc bleiben', [nach(termin({ automatisch: undefined })), nach(termin({ schedule: { firstEpisodeDate: '2026-12-26' } })), nach(termin({ platform: 'disc' }), '2026-12-23', 'disc')], [termin({ automatisch: undefined }), termin({ schedule: { firstEpisodeDate: '2026-12-26' } }), termin({ platform: 'disc' })])
+const zweimal = [termin()]
+uebernimmGenannteTage(zweimal, [{ titleId: 900001, platform: 'disneyplus', tag: '2026-12-23', quelle }, { titleId: 900001, platform: 'disneyplus', tag: '2026-12-20', quelle }])
+gleich('uebernimmGenannteTage: der erste genannte Tag gilt', zweimal[0]!.schedule.firstEpisodeDate, '2026-12-23')
 
 console.log(fehler ? `VERSTÖSSE: ${fehler}` : 'Sammelzeile: alle Zusicherungen erfüllt')
 process.exit(fehler ? 1 : 0)

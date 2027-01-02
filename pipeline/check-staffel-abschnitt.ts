@@ -123,6 +123,8 @@ gleich('Nur einzelne Folgen gemeldet', [folgen(10).slice(1), folgen(10).slice(0,
 gleich('Netflix zählt durch: Staffel 2 beginnt bei 11', [antwort(frage(2, 10, { erste: 11, meldungen: folgen(10, () => null, 'dub', 11) }), ZWEIMAL), antwort(frage(2, 10, { erste: 11 }), ZWEIMAL)], ['-7 S2 11–20', 'keine Folge liegt in dieser Staffel'])
 gleich('Nummern vor und hinter der Staffel gehören nicht dazu', antwort(frage(2, 10, { erste: 11, meldungen: folgen(12, () => null, 'dub', 10) }), ZWEIMAL), '-7 S2 11–20')
 
+gleich('Zwei Titel an der Adresse: Die Staffel davor muss nur zu einem passen', antwort(frage(2, 10, { davor: [{ nr: 1, folgen: 10 }] }), [...schnitt(-8, 1, 5), ...ZWEIMAL]), '-7 S2 11–20')
+
 /* KonoSuba: Netflix zählt die OVA zur Staffel (11, 11, 13), AniList nicht (10, 10, 11). */
 const ganz = (id: number, nr: number, n: number): Abschnitt => ({ id, nr, von: 1, bis: n, ganzerTitel: true })
 gleich('Ganzer Anime mit OVA: bis drei Folgen mehr', [11, 13, 14, 9].map((n) => antwort(frage(2, n), [ganz(21699, 2, 10)])), ['21699 S2 1–10', '21699 S2 1–10', 'unsere Staffel 2 hat 10', 'unsere Staffel 2 hat 10'])
@@ -170,6 +172,7 @@ gleich('Ohne Staffel oder Folge, ohne Liste, bei Prime: bisheriger Grund', [naht
 gleich('Staffel fehlt in der Liste des Anbieters', text(naht({ gruppe: gruppe(10, 14) })), 'Staffel 14 von „Testserie“: steht nicht in der Staffelliste des Anbieters')
 gleich('Die Naht reicht weiter, dass die Liste nur aus den Meldungen stammt', text(naht({ ohneListe: true })), 'Staffel 2 (10 Folgen) von „Testserie“: der Anbieter nennt seine Staffeln nicht, und die Folgentitel reichen nicht')
 gleich('Die Staffeln davor kommen aus der Liste des Anbieters, bei Disney+ mit der Größe der Seite', [[{ seq: 1, folgen: 1, erste: 1 }, zwei[1]], [{ seq: 1, folgen: 1, gesamt: 10 }, zwei[1]], [zwei[1], { seq: 3, folgen: 1, erste: 1 }]].map((anbieterStaffeln) => text(naht({ anbieterStaffeln }))), ['Staffel 2 (10 Folgen) von „Testserie“: seine Staffel 1 (1 Folgen) passt nicht zu unserer, die Nummern sind verschoben', '-7 11–20 true 10', '-7 11–20 true 10'])
+gleich('Eine laufende Staffel dahinter verschiebt nichts', text(naht({ liste: [serie(-7, 'Testserie', 30, { staffeln: st(10, 10, 10), staffelnQuelle: 'handbeleg' })], anbieterStaffeln: [...zwei, { seq: 3, folgen: 1, erste: 1 }] })), '-7 11–20 true 10')
 gleich('Der Grund nennt Staffel, Folgen und Serie', [naht({ anbieterStaffeln: [{ seq: 2, folgen: 9, erste: 1 }], gruppe: gruppe(9, 2) })].map((e) => [text(e), e?.art === 'offen' ? e.grund : null])[0], ['Staffel 2 (9 Folgen) von „Testserie“: unsere Staffel 2 hat 10', 'Staffel 2 (9 Folgen): unsere Staffel 2 hat 10'])
 gleich('Disney+ nennt die Größe der Seite extra', text(naht({ anbieterStaffeln: [{ seq: 2, folgen: 4, gesamt: 10 }], gruppe: gruppe(10, 2, { plattform: 'disneyplus' }) })), '-7 11–20 true 10')
 gleich('Serienname: deutsch, englisch, fremd', ['Testserie', 'TEST SHOW', 'Testserie zum Mitsingen'].map((serientitel) => text(naht({ gruppe: gruppe(10, 2, { serientitel }) }))), ['-7 11–20 true 10', '-7 11–20 true 10', 'Staffel 2 (10 Folgen) von „Testserie“: der Serienname der Seite ist ein anderer'])
@@ -182,6 +185,7 @@ const nein = gruppe(10, 2, { befund: 'kein_dub' })
 const gegen = 'Staffel 2 (10 Folgen) von „Testserie“: widerspräche dem Beleg am Titel -7'
 gleich('Ein Nein gegen ein Ja desselben Anbieters: offen', [beleg({}), beleg(ja(20, 20)), beleg(ja(11, 11)), beleg({ url: undefined })].map((belege) => text(naht({ belege, gruppe: nein }))), [gegen, gegen, gegen, gegen])
 const teils = gruppe(10, 2).map((m, i) => ({ ...m, befund: i < 4 ? 'kein_dub' : 'dub' }))
+gleich('Ja und Nein: Widerspricht nur ein Bereich, bleibt alles offen', text(naht({ belege: beleg(ja(11, 14)), gruppe: teils })), gegen)
 gleich('Ja und Nein: erst beide Bereiche zusammen stehen schon, ein einzelner genügt nicht', [[], beleg(ja(15, 20)), beleg({ dubRanges: [{ from: 11, to: 14, dub: false }, { from: 15, to: 20, dub: true }] }), beleg(ja(14, 20))].map((belege) => text(naht({ belege, gruppe: teils }))), ['-7 11–14 false 4, 15–20 true 6', '-7 11–14 false 4, 15–20 true 6', 'schon', gegen])
 gleich('Ein Nein neben einem Ja für andere Folgen', [beleg(ja(1, 10)), beleg(ja(21, 30)), beleg({ anilistId: -6 })].map((belege) => text(naht({ belege, gruppe: nein }))), ['-7 11–20 false 10', '-7 11–20 false 10', '-7 11–20 false 10'])
 gleich('Eine Staffel steht schon, die andere nicht: nur die neue', text(naht({ gruppe: [...gruppe(10, 1), ...gruppe(10, 2)], belege: beleg(ja(1, 10)) })), '-7 11–20 true 10')

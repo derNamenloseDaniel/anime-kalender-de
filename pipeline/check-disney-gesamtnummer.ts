@@ -77,6 +77,7 @@ const laufend = staffeln([12, 12, 4])
 pruefe('Eine laufende Staffel (Ranma 1/2: 12, 12, 4): die ganze Adresse gilt', staffelnMitAdresse(laufend, [ranma[0]!], ranma) === ranma)
 const mitFilm = [...ranma, { id: 4, titel: 'Film', folgen: 1 }]
 pruefe('Bleibt dabei ein Titel übrig, gelten nur die benannten', staffelnMitAdresse(laufend, [ranma[0]!], mitFilm).length === 1)
+pruefe('Führt der Anbieter mehr Staffeln als wir, gelten nur die benannten', staffelnMitAdresse(staffeln([12, 12, 12, 12]), [ranma[0]!], ranma).length === 1)
 
 console.log('\nBleach TYBW: Staffel ohne deutschen Ton gehört zur Adresse')
 const BLEACH = 'https://www.disneyplus.com/de-de/series/bleach-thousand-year-blood-war/4Afet1Q421gy'

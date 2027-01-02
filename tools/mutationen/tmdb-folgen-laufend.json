@@ -1,0 +1,10 @@
+[
+  { "name": "Kontrolle (unmutiert)", "aenderungen": [], "tests": ["npx tsx tools/tmdb-folgen-laufend.test.ts"] },
+  { "name": "Laufend: Termin heute zählt nicht", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-auswahl.ts", "suche": "e.date >= heute", "ersetze": "e.date > heute" }], "tests": ["npx tsx tools/tmdb-folgen-laufend.test.ts"] },
+  { "name": "Laufend: Disc zählt als Folge", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-auswahl.ts", "suche": " && r.releaseType !== 'disc'", "ersetze": "" }], "tests": ["npx tsx tools/tmdb-folgen-laufend.test.ts"] },
+  { "name": "Laufend: auch frisch geholte", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-auswahl.ts", "suche": "diffDays(stand(k), heute) >= FRISCH_TAGE))", "ersetze": "diffDays(stand(k), heute) >= 0))" }], "tests": ["npx tsx tools/tmdb-folgen-laufend.test.ts"] },
+  { "name": "Laufend: ältester Stand nicht zuerst", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-auswahl.ts", "suche": "stand(a).localeCompare(stand(b))", "ersetze": "stand(b).localeCompare(stand(a))" }], "tests": ["npx tsx tools/tmdb-folgen-laufend.test.ts"] },
+  { "name": "Laufend: nicht vor den Übrigen", "aenderungen": [{ "datei": "pipeline/lib/tmdb-folgen-luecke.ts", "suche": "return [...laufend, ...luecke, ...waehleFaellige(faellig, w.bestand, w.heute, w.alterTage, w.limit)]", "ersetze": "return [...luecke, ...waehleFaellige(faellig, w.bestand, w.heute, w.alterTage, w.limit), ...laufend]" }], "tests": ["npx tsx tools/tmdb-folgen-laufend.test.ts"] },
+  { "name": "Laufend: Tageslauf holt alles", "aenderungen": [{ "datei": "pipeline/fetch-tmdb-folgen.ts", "suche": "nurLaufende: NUR_LAUFENDE", "ersetze": "nurLaufende: false" }], "tests": ["npx tsx tools/tmdb-folgen-laufend.test.ts"] },
+  { "name": "Laufend: Tageslauf nicht angehängt", "aenderungen": [{ "datei": "package.json", "suche": " && tsx pipeline/fetch-tmdb-folgen.ts --nur-laufende", "ersetze": "" }], "tests": ["npx tsx tools/tmdb-folgen-laufend.test.ts"] }
+]

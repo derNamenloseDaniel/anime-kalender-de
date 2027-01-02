@@ -18,3 +18,4 @@ Teile von `docs/wissen/folgentitel-quellen.md` in der Reihenfolge der Quelle (un
 - [Cloud-Lauf ohne Wikipedia und TMDB: 27 Mangeltitel geprüft, am 10.12. nichts belegbar (10.12.2026,…](cloud-lauf-ohne-wikipedia-und-tmdb-27-mangeltitel-geprueft.md)
 - [Wikipedia-Titel im Bau (25.12.2026): nur Pokémon Horizonte, 51 Folgen](wikipedia-liste-im-bau.md)
 - [Weitere Wikipedia-Episodenlisten geprüft (25.12.2026): keine bringt neue Titel](wikipedia-seiten-geprueft-25-12-2026.md)
+- [Laufend ist, was bei uns künftige Folgentermine hat (02.01.2027)](laufend-nach-eigenem-kalender-02-01-2027.md)

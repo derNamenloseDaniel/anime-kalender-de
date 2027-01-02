@@ -10,7 +10,7 @@ const wurzel = mkdtempSync(join(tmpdir(), 'adressen-'))
 const daten = join(wurzel, 'daten')
 mkdirSync(join(daten, 'voices'), { recursive: true })
 mkdirSync(join(daten, 'cartoon-seiten'))
-for (const name of ['events.json', 'releases.json', 'titles-core.json', 'woche-start.json', 'woche-start-naechste.json', 'news-kopf.json', 'entdecken-kopf.json', 'cartoon-seiten/0.json', 'meta.json', 'patchnotes.json']) writeFileSync(join(daten, name), JSON.stringify(name))
+for (const name of ['events.json', 'events-duenn.json', 'releases.json', 'titles-core.json', 'woche-start.json', 'woche-start-naechste.json', 'news-kopf.json', 'entdecken-kopf.json', 'cartoon-seiten/0.json', 'meta.json', 'patchnotes.json']) writeFileSync(join(daten, name), JSON.stringify(name))
 /* „Entdecken“ mit acht Titeln (die Bilder sind das siebte und achte), „News“ mit zwei Kinostarts für die große Kachel: Der beliebtere startet am Tag der Daten (nicht der Uhr), am Tag danach steht dort der andere. Ein Cover trägt ein `<`. */
 const cover = (id: number | string) => ({ id, genres: [], coverImage: `https://image.tmdb.org/t/p/w500/${id}.jpg` })
 writeFileSync(join(daten, 'entdecken-kopf.json'), JSON.stringify({ titles: [1, 2, 3, 4, 5, 6, 7, 8].map(cover), releases: [] }))
@@ -29,7 +29,7 @@ const WECHSEL = `if (heute >= '2026-11-16') { W = {"von":"2026-11-16","bis":"202
 
 const echt = dateiKennungen(daten, NACH_DEM_BAU_UMGESCHRIEBEN)
 const vorlade = (v: Record<string, string>) =>
-  `<script>var A = {"meta":"/data/meta.json?v=${v.meta}","titles-core":"/data/titles-core.json?v=${v.core}","releases":"/data/releases.json?v=${v.releases}","events":"/data/events.json?v=${v.events}","cartoon-seiten/0":"/data/cartoon-seiten/0.json?v=${v.cartoons ?? echt['cartoon-seiten/']}","woche-start":"/data/woche-start.json?v=${echt['woche-start.json']}","woche-rest":"/data/woche-rest.json?v=${echt['woche-rest.json']}","woche-start-naechste":"/data/woche-start-naechste.json?v=${echt['woche-start-naechste.json']}","woche-rest-naechste":"/data/woche-rest-naechste.json?v=${echt['woche-rest-naechste.json']}","news-kopf":"/data/news-kopf.json?v=${echt['news-kopf.json']}","entdecken-kopf":"/data/entdecken-kopf.json?v=${echt['entdecken-kopf.json']}"}, kopfBilder = ${BILDER}, pakete = [[["","woche","monat"],["/assets/KalenderBereich-k.js","/assets/Werkzeug-w.js"]],[["news"],["/assets/index-x.js","/assets/news.css"]],[["abo"],["/assets/index-x.js"]]], nimm = voll; ${WECHSEL} if (fremd) ["/assets/DetailPanel-a.js","/assets/titel-start-laden-b.js"].forEach(paket)</script>`
+  `<script>var A = {"meta":"/data/meta.json?v=${v.meta}","titles-core":"/data/titles-core.json?v=${v.core}","releases":"/data/releases.json?v=${v.releases}","events-duenn":"/data/events-duenn.json?v=${v.events}","cartoon-seiten/0":"/data/cartoon-seiten/0.json?v=${v.cartoons ?? echt['cartoon-seiten/']}","woche-start":"/data/woche-start.json?v=${echt['woche-start.json']}","woche-rest":"/data/woche-rest.json?v=${echt['woche-rest.json']}","woche-start-naechste":"/data/woche-start-naechste.json?v=${echt['woche-start-naechste.json']}","woche-rest-naechste":"/data/woche-rest-naechste.json?v=${echt['woche-rest-naechste.json']}","news-kopf":"/data/news-kopf.json?v=${echt['news-kopf.json']}","entdecken-kopf":"/data/entdecken-kopf.json?v=${echt['entdecken-kopf.json']}"}, kopfBilder = ${BILDER}, pakete = [[["","woche","monat"],["/assets/KalenderBereich-k.js","/assets/Werkzeug-w.js"]],[["news"],["/assets/index-x.js","/assets/news.css"]],[["abo"],["/assets/index-x.js"]]], nimm = voll; ${WECHSEL} if (fremd) ["/assets/DetailPanel-a.js","/assets/titel-start-laden-b.js"].forEach(paket)</script>`
 
 interface Stand {
   dateien: Record<string, string>
@@ -40,7 +40,7 @@ interface Stand {
 }
 const gut = (): Stand => ({
   dateien: { ...echt },
-  html: vorlade({ meta: 'v1', core: echt['titles-core.json']!, releases: echt['releases.json']!, events: echt['events.json']! }),
+  html: vorlade({ meta: 'v1', core: echt['titles-core.json']!, releases: echt['releases.json']!, events: echt['events-duenn.json']! }),
   buendel: `${JSON.stringify({ ...echt, 'meta.json': 'v1', 'patchnotes.json': 'v1' })};t>="2026-11-16"`,
 })
 
@@ -106,15 +106,15 @@ delete fehlt.dateien['voices/']
 erwarte('Ordnerkennung fehlt', fehlt, 1, 'dateien["voices/"] = undefined')
 
 const falschVorgeladen = gut()
-falschVorgeladen.html = vorlade({ meta: 'v1', core: echt['titles-core.json']!, releases: 'deadbeef', events: echt['events.json']! })
+falschVorgeladen.html = vorlade({ meta: 'v1', core: echt['titles-core.json']!, releases: 'deadbeef', events: echt['events-duenn.json']! })
 erwarte('Vorladen mit falscher Kennung (Mitte der Liste)', falschVorgeladen, 1, `Vorladen releases.json: ?v=deadbeef, erwartet ${echt['releases.json']}`)
 
 const ordnerFalsch = gut()
-ordnerFalsch.html = vorlade({ meta: 'v1', core: echt['titles-core.json']!, releases: echt['releases.json']!, events: echt['events.json']!, cartoons: 'v1' })
+ordnerFalsch.html = vorlade({ meta: 'v1', core: echt['titles-core.json']!, releases: echt['releases.json']!, events: echt['events-duenn.json']!, cartoons: 'v1' })
 erwarte('Datei im Ordner trägt die Kennung des Ordners', ordnerFalsch, 1, `Vorladen cartoon-seiten/0.json: ?v=v1, erwartet ${echt['cartoon-seiten/']}`)
 
 const metaFalsch = gut()
-metaFalsch.html = vorlade({ meta: 'v0', core: echt['titles-core.json']!, releases: echt['releases.json']!, events: echt['events.json']! })
+metaFalsch.html = vorlade({ meta: 'v0', core: echt['titles-core.json']!, releases: echt['releases.json']!, events: echt['events-duenn.json']! })
 erwarte('meta.json im Vorladen nimmt die Code-Version', metaFalsch, 1, 'Vorladen meta.json: ?v=v0, erwartet v1')
 
 const keinVorladen = gut()
@@ -122,7 +122,7 @@ keinVorladen.html = '<html></html>'
 erwarte('kein Vorladen', keinVorladen, 1, 'lädt keine Startdaten vor')
 
 /* Jede der elf Startdateien einzeln: eine Auswahl, die eine davon verliert, bliebe sonst unbemerkt. */
-for (const [schluessel, datei] of [['meta', 'meta.json'], ['titles-core', 'titles-core.json'], ['releases', 'releases.json'], ['events', 'events.json'], ['news-kopf', 'news-kopf.json'], ['entdecken-kopf', 'entdecken-kopf.json'], ['cartoon-seiten/0', 'cartoon-seiten/0.json'], ['woche-start', 'woche-start.json'], ['woche-rest', 'woche-rest.json'], ['woche-start-naechste', 'woche-start-naechste.json'], ['woche-rest-naechste', 'woche-rest-naechste.json']] as const) {
+for (const [schluessel, datei] of [['meta', 'meta.json'], ['titles-core', 'titles-core.json'], ['releases', 'releases.json'], ['events-duenn', 'events-duenn.json'], ['news-kopf', 'news-kopf.json'], ['entdecken-kopf', 'entdecken-kopf.json'], ['cartoon-seiten/0', 'cartoon-seiten/0.json'], ['woche-start', 'woche-start.json'], ['woche-rest', 'woche-rest.json'], ['woche-start-naechste', 'woche-start-naechste.json'], ['woche-rest-naechste', 'woche-rest-naechste.json']] as const) {
   const unvollstaendig = gut()
   unvollstaendig.html = unvollstaendig.html.replace(new RegExp(`"${schluessel}":"[^"]*",?`), '').replace(',}', '}')
   erwarte(`Vorladen ohne ${datei}`, unvollstaendig, 1, `Vorladen: ${datei} fehlt`)

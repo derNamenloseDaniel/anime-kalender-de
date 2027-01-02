@@ -33,6 +33,8 @@ export const VERZOEGERUNG = { kern: 150, voll: 1800, sonst: 400 }
 export const LETZTE_DATEIEN = ['titles.json', 'franchises.json']
 /** Welche große Titeldatei die Seite aus diesem Bau holt: `titles-rest.json`, sobald der Bestandsbau sie geschrieben hat (`web/src/lib/titel-rest-laden.ts`), bis dahin `titles.json`. */
 export const titelDatei = (dist) => (existsSync(path.join(dist, 'data/titles-rest.json')) ? 'titles-rest.json' : 'titles.json')
+/** Welche Termindatei die Seite aus diesem Bau holt: die dünne des Seitenbaus (`shared/termin-duenn.ts`), ohne sie `events.json`. */
+export const terminDatei = (dist) => (existsSync(path.join(dist, 'data/events-duenn.json')) ? 'events-duenn.json' : 'events.json')
 /** Ruhezeit nach dem Eintreffen der letzten Datei, bis der Nachlade-Umbau durch ist. */
 export const RUHE_MS = 2000
 

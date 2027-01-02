@@ -16,7 +16,7 @@ import { distPruefen } from './dist-frisch.mjs'
 import { browserDa } from './browser-weiche.mjs'
 import { GRENZE, clsSumme, shiftHaken } from './cls-wechsel.mjs'
 import { bestandGleichstand } from './bestand-gleichstand.mjs'
-import { GRENZE_DETAIL, dateiZaehler, detailAusgeben, detailMessen, titelDatei } from './cls-detail.mjs'
+import { GRENZE_DETAIL, dateiZaehler, detailAusgeben, detailMessen, terminDatei, titelDatei } from './cls-detail.mjs'
 
 /** Routen mit nachladendem Inhalt; die Kalender-Ansichten stehen mit drin, damit eine Regression dort auffällt. Sortierung und Suche gehen an der Kopfdatei vorbei (PR 8001: 0,65 und 0,34). */
 export const ROUTEN = ['#/woche', '#/monat', '#/datenbank', '#/datenbank?sort=titel', '#/datenbank?q=wolf', '#/news', '#/saison', '#/verpasst', '#/entdecken', '#/abo', '#/newsletter', '#/quellen']
@@ -53,11 +53,12 @@ function wochenPaarAm(dist, tag) {
   return existsSync(naechste) && tag >= JSON.parse(readFileSync(naechste, 'utf8')).von ? NAECHSTE_WOCHE : { start: WOCHE_START, rest: WOCHE_REST }
 }
 
-/** Den Rest der Woche gibt es nur, wenn sie nicht ganz in ihre Startdatei passt (`shared/wochen-teil.ts`); dann baut die Woche nach ihm noch einmal um. `uhr`: Zeitpunkt der Browser-Uhr in ms. Statt `titles.json` zählt die Titeldatei, die dieser Bau führt (`titelDatei`). */
+/** Den Rest der Woche gibt es nur, wenn sie nicht ganz in ihre Startdatei passt (`shared/wochen-teil.ts`); dann baut die Woche nach ihm noch einmal um. `uhr`: Zeitpunkt der Browser-Uhr in ms. Statt `titles.json` und `events.json` zählt die Fassung, die die Seite aus diesem Bau holt (`titelDatei`, `terminDatei`). */
 export function dateienFuer(route, dist, uhr = Date.now()) {
-  if (route !== '#/woche') return DATEIEN_JE_ROUTE[route]?.map((n) => (n === 'titles.json' ? titelDatei(dist) : n))
+  const dateien = DATEIEN_JE_ROUTE[route]?.map((n) => (n === 'titles.json' ? titelDatei(dist) : n === 'events.json' ? terminDatei(dist) : n))
+  if (route !== '#/woche') return dateien
   const rest = `${wochenPaarAm(dist, toIsoDate(new Date(uhr))).rest}.json`
-  return existsSync(path.join(dist, 'data', rest)) ? [...DATEIEN_JE_ROUTE[route], rest] : DATEIEN_JE_ROUTE[route]
+  return existsSync(path.join(dist, 'data', rest)) ? [...dateien, rest] : dateien
 }
 
 /**

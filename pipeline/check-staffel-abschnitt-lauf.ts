@@ -53,6 +53,8 @@ const TITIPO = [
   { id: 900011, titleDe: 'Titipo: Der kleine Zug', format: 'TV', episodes: 26, jpYear: 2018, streams: [{ platform: 'netflix', url: netflix(900810) }] },
   { id: 900012, titleDe: 'Titipo Titipo 2', format: 'TV', episodes: 26, jpYear: 2019, streams: [{ platform: 'netflix', url: netflix(900810) }] },
 ]
+/* Zwei Titel an einer Adresse, der erste trägt dort zwei Verweise: Seine Folgenzahl allein ist nicht die der Seite. */
+const PAAR = [12, 13].map((episodes, i) => ({ id: 900013 + i, titleDe: `Paarprobe ${i + 1}`, format: 'TV', episodes, jpYear: 2018 + i, streams: Array.from({ length: 2 - i }, () => ({ platform: 'netflix', url: netflix(900812) })) }))
 /** Folgentitel einer Staffel; die Folgen `davor` führt unsere Liste nur englisch. */
 const FOLGEN: Record<number, { davor: number; de: string[] }> = {
   [STADT]: { davor: 20, de: ['Ein perfekter Beeren-Tag', 'Es gibt kein Freundschaftsrezept', 'Die Schwindel Allee', 'Der Wettstreit', 'Grusel-Karaoke', 'Frühjahrsputz'] },
@@ -104,7 +106,7 @@ function lauf(offen: unknown[], belege = BELEGE, bekannt: Record<string, unknown
   try {
     for (const ordner of ['data/curated', 'public/data', 'extension', 'daniel-zum-abarbeiten/listen']) mkdirSync(join(tmp, ordner), { recursive: true })
     const schreibe = (datei: string, inhalt: unknown) => writeFileSync(join(tmp, datei), typeof inhalt === 'string' ? inhalt : JSON.stringify(inhalt))
-    schreibe('public/data/titles.json', TITIPO)
+    schreibe('public/data/titles.json', [...TITIPO, ...PAAR])
     schreibe('public/data/cartoons.json', CARTOONS)
     schreibe('public/data/franchises.json', {})
     for (const datei of ['ohne-synchro', 'ohne-synchro-namen']) schreibe(`public/data/${datei}.json`, [])
@@ -143,12 +145,14 @@ const belegt = (erg: Lauf, id: number) =>
   erg.belege.filter((b) => b.startsWith(`anilistId: ${id}\n`)).map((b) => `${/\n {2}dub: (\w+)/.exec(b)?.[1]} ${[...b.matchAll(/from: (\d+)\s+to: (\d+)/g)].map((m) => `${m[1]}–${m[2]}`).join(', ') || 'ganz'}`)
 const grund = (erg: Lauf, m: { id: number }) => Object.entries(erg.liegt).find(([, ids]) => ids.includes(m.id))?.[0]
 
-const erg = lauf([sponge, sam, emily, welpen, rainbow, [paw], gumball, titipo, [scooby]].flat(2))
+const paar = [12, 13].map((n, i) => meldungen(netflix(900812), i + 1, n, liste([1, 12], [2, 13])))
+const erg = lauf([paar, sponge, sam, emily, welpen, rainbow, [paw], gumball, titipo, [scooby]].flat(2))
 gleich('SpongeBob: Netflix beginnt bei Staffel 8', [zahl(erg, sponge.flat()), belegt(erg, SPONGE)], [78, ['true 293–344', 'true 345–391', 'true 412–462']])
 gleich('Feuerwehrmann Sam: steht schon am Titel, nur abgehakt', [zahl(erg, sam.flat()), belegt(erg, SAM)], [52, []])
 gleich('Emily Erdbeer: die Serie von 2021, nicht die von 2003', [zahl(erg, emily.flat()), belegt(erg, STADT), belegt(erg, EMILY)], [40, ['true 1–20', 'true 21–60'], []])
 gleich('Welpen-Freunde: 8 und 8 sind der Spielspaß, sein Beleg steht schon', [zahl(erg, welpen.flat()), belegt(erg, WELPENSPASS), belegt(erg, WELPENSERIE)], [16, [], []])
 gleich('Titipo: beide Titel in Doppelfolgen ganz deutsch', [zahl(erg, titipo.flat()), belegt(erg, 900011), belegt(erg, 900012)], [26, ['true ganz'], ['true ganz']])
+gleich('Zwei Titel an einer Adresse: Die Staffelliste ordnet zu, die Folgensumme nur eines Titels hält sie nicht auf', [zahl(erg, paar.flat()), belegt(erg, 900013), belegt(erg, 900014)], [25, ['true ganz'], ['true ganz']])
 gleich('Gumball: 18 und 20 Doppelfolgen sind 36 und 40', [zahl(erg, gumball.flat()), belegt(erg, GUMBALL)], [38, ['true 1–36', 'true 37–76']])
 gleich('PAW Patrol 8: gezählt wird wie bei TMDB, nicht wie bei JustWatch', [zahl(erg, paw), belegt(erg, PAW)], [26, ['true 333–379']])
 gleich('Der Beleg vermerkt die Umrechnung, sonst hielte ihn die Prüfung für Netflix-Nummern', [SPONGE, STADT].map((id) => erg.belege.filter((b) => b.startsWith(`anilistId: ${id}\n`)).at(-1)?.split('Umrechnung: ')[1]?.replace(/"[^]*$/, '')), ['Staffel 11 des Anbieters (26 Folgen) sind unsere Folgen 412–462, bestimmt durch Staffelnummer und Folgenzahl', 'Staffel 2 des Anbieters (20 Folgen) sind unsere Folgen 21–60, bestimmt durch Folgentitel und Folgenzahl'])

@@ -1,0 +1,5 @@
+kategorie: bugfix
+thema: deutsch
+titel: ['Das wandelnde Schloss', 'Kikis kleiner Lieferservice', 'Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc']
+wartetAuf: "Nächster Bestandsbau nach dem Merge. Probe: public/data/titles.json, der Weg bei primevideo von 431 (Seite B0CXXG53QX), 512 (Seite B0CVN15ZH5) und 145139 (B0G58HZ8PY) hat dub: true. Laufen die ProSieben-FUN-Wege vorher aus, entfallen 431 und 512 als Beispiel."
+seit: '2027-01-02'

@@ -27,7 +27,7 @@ Ein nur älterer Gewinner: 0.
 
 **Offen, andere Ursache:** Bei 9 Titeln steht ein Prime-Weg auf „Sprache offen“, obwohl eine andere Zeile Ja sagt.
 
-- Acht Ghibli-Filme (431, 512, 513, 572, 1030, 7711, 10029, 16662): Das Ja vom August nennt die Adresse des Weges als zweite Adresse derselben Seite („Seitenadresse: …“, Feld `auchUnter`). `belegFuer` liest das Feld nur für Sperren, nicht für ein Ja.
+- Acht Ghibli-Filme (431, 512, 513, 572, 1030, 7711, 10029, 16662): Das Ja vom August nennt die Adresse des Weges als zweite Adresse derselben Seite („Seitenadresse: …“, Feld `auchUnter`). `belegFuer` las das Feld nur für Sperren, nicht für ein Ja. Erledigt am 02.01.2027 ([Abschnitt](urteil-gilt-der-ganzen-seite-02-01-2027.md)).
 - Demon Slayer: Hashira Training Arc (166240): zwei Seiten, das Ja hängt an B0DVL9GK6H, der Weg an B0DTQDMQSS. Das gehört zur Frage, ob ein Titel mehrere Seiten zeigt.
 
 Probe: `pipeline/check-bester-beleg-je-anbieter.ts`. Ein Test aus dem Dezember (`check-staffelseite-gesperrt`) verlangte das Gegenteil: „nicht verfügbar“ an Seite C nahm auch den belegten Weg an Seite A. Er folgt jetzt der neuen Regel.

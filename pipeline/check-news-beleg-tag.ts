@@ -238,6 +238,11 @@ console.log('\nTag der Meldung und Quelle wie bisher')
 fall('ein vergangener Termin steht am Termin-Tag', () => alle(bauen(memories)).map((m) => m.am), ['2026-11-18'])
 fall('ein rückwirkender Nachtrag steht am Tag des Baus', () => alle(bauen({ ...memories, nachtrag: { kurz: 'x' } } as Release)).map((m) => [m.art, m.am]), [['nachgetragen', '2027-01-02']])
 fall('nur eine API-Adresse in `sources`: sie ist die Quelle', () => geltend(release('adn-1318', '2027-01-07', [], { platform: 'adn', releaseType: 'weekly', sources: [ADN] })).quelle, ADN)
+fall('eine lesbare Seite geht der API-Adresse vor, auch hinter ihr', () => {
+  const o: Partial<Release> = { platform: 'adn', releaseType: 'weekly' }
+  const beide = [q(ADN, '2026-10-01', { stand: 'vermutlich-ueberholt' }), q(OFFEN_ALT, '2026-10-01', { stand: 'vermutlich-ueberholt' })]
+  return [geltend(release('adn-1318', '2027-01-07', beide, o)).quelle, geltend(release('adn-1318', '2027-01-07', beide, { ...o, sources: [] })).quelle]
+}, [OFFEN_ALT, OFFEN_ALT])
 fall('Schätzung und weiterer Anbieter stehen weiter an der Meldung, sonst nicht', () => {
   const wo = (r: Release, t: Title) => alle(baueNews([t], [r], [], [], { zuerst: {} }, [], [], new Set(), [], [])).filter((m) => m.release === r.slug).map((m) => [m.art, m.geschaetzt, m.weiterer])
   const anderswo = { ...titel, streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true }] } as unknown as Title

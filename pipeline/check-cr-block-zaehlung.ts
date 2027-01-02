@@ -77,6 +77,7 @@ function wochenRelease(slug: string, url: string, beobachtet: Record<number, str
     platform: 'crunchyroll',
     platformUrl: url,
     releaseType: 'weekly',
+    sources: [url],
     schedule: { firstEpisodeDate: erster, time: '17:00', episodeCount: 12, observed: beobachtet, ...mehr },
   } as unknown as Release
 }
@@ -111,12 +112,22 @@ pruefe('Phase Aristocrat Staffel 3 (frischer Eintrag zuerst): Folge 2 und 3 nach
 const ariB = phase([ariAlt, ariFrisch], ARI, { 1: '2026-10-18' }, '2026-10-18')
 pruefe('Phase Aristocrat Staffel 3 (älterer Eintrag zuerst): dasselbe Ergebnis', ariB?.[2] === '2026-10-25' && ariB?.[3] === '2026-11-01', ariB)
 
+/* Kurzadresse ohne Kennung (Aoashi Staffel 2, 27.12.2026): Die Serie findet sich über dieselbe Adresse im Abruf. */
+const AO = 'https://www.crunchyroll.com/de/aoashi'
+const aoashi = { url: AO, seriesId: 'G4PH0WX5J', katalog: 'de', staffeln: [block('Staffel 2', folge(1, 1, '2026-10-25T09:00:00Z'), folge(2, 2, '2026-11-01T10:00:00Z'), folge(3, 3, '2026-11-08T10:00:00Z'))] } as unknown as Serie
+const ao = phase([apothekerin, aoashi], AO, { 1: '2026-10-25' }, '2026-10-25')
+pruefe('Phase Aoashi Staffel 2 (Kurzadresse): Folge 2 und 3 nachgetragen', ao?.[2] === '2026-11-01' && ao?.[3] === '2026-11-08', ao)
+const fremd = phase([apothekerin, { ...aoashi, url: 'https://www.crunchyroll.com/de/blue-lock' } as Serie], AO, { 1: '2026-10-25' }, '2026-10-25')
+pruefe('Kurzadresse, die der Abruf nicht führt: nichts nachgetragen', JSON.stringify(fremd) === JSON.stringify({ 1: '2026-10-25' }), fremd)
+
 /* Die Bestandswache: dieselbe Lage als Befund, unabhängig von der Paarung über den Starttag des Blocks. */
 const { schaetzungTrotzKatalog } = await import('./lib/cr-katalog-schaetzung.ts')
 const JETZT = new Date('2026-11-08T12:00:00Z')
 const apoRelease = (beobachtet: Record<number, string>, erster = '2026-10-23', mehr: Record<string, unknown> = {}) =>
   wochenRelease('apothecary-diaries-s3-cour1', APO, beobachtet, erster, mehr)
 const offen = (r: Release, serien: Serie[] = [apothekerin], jetzt = JETZT) => schaetzungTrotzKatalog([r], serien, jetzt).map((o) => o.folge).sort()
+const aoOffen = offen(wochenRelease('aoashi-staffel-2', AO, { 1: '2026-10-25' }, '2026-10-25'), [apothekerin, aoashi])
+pruefe('Wache: auch hinter der Kurzadresse meldet sie Folge 2', aoOffen.join() === '2', aoOffen)
 pruefe('Wache: der Datensatz vom 08.11. (nur Folge 2 beobachtet) meldet Folge 1 und 3', offen(apoRelease({ 2: '2026-10-30' })).join() === '1,3', offen(apoRelease({ 2: '2026-10-30' })))
 pruefe('Wache: mit allen drei Tagen ist nichts offen', offen(apoRelease({ 1: '2026-10-23', 2: '2026-10-30', 3: '2026-11-06' })).length === 0)
 pruefe('Wache: ohne Beobachtung ist es eine Ankündigung, nichts offen', offen(apoRelease({})).length === 0)

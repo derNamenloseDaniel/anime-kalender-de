@@ -88,7 +88,9 @@ export function waehleAbrufe<T extends AbrufKandidat>(w: AbrufWahl<T>): T[] {
   const luecke = waehleLuecke(serien, w.bestand, w.luecke, grenze)
   if (w.nurLuecke) return luecke
   // Ein Eintrag ohne `en` trägt dem Bau nichts; ohne Anbieter käme er sonst nie wieder dran (Messung 02.12.2026: 5 offene Fälle).
-  const faellig = frei.filter((k) => ((k.t.streams ?? []).length > 0 || englischFehlt(w.bestand[k.id])) && (k.t.episodes ?? 0) > 1 && !luecke.includes(k))
+  // Läuft eine Serie ohne bekannte Folgenzahl, hält nur der erneute Abruf ihre Sendetage aktuell (Magic Knight Rayearth 2026: seit 04.11. nicht mehr gelesen, die Pause im Dezember fehlte).
+  const istSerie = (k: T): boolean => (k.t.episodes ?? (w.bestand[k.id] ? 2 : 0)) > 1
+  const faellig = frei.filter((k) => ((k.t.streams ?? []).length > 0 || englischFehlt(w.bestand[k.id])) && istSerie(k) && !luecke.includes(k))
   return [...luecke, ...waehleFaellige(faellig, w.bestand, w.heute, w.alterTage, w.limit)].slice(0, w.limit)
 }
 

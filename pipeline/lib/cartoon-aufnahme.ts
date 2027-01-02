@@ -89,16 +89,23 @@ export function mitHandkorrekturen(roh: Record<string, CartoonEintrag>, doppelt 
   return raus
 }
 
+/** Bekommt je weggelassenem Doppel die beiden Kennungen; `bau/umzug.ts` macht daraus die Weiterleitung. */
+export type Aufgegangen = (weicht: number, bleibt: number) => void
+
 /**
  * TMDB führt manche Ankündigung zweimal („Clash of Clans“, Netflix: 291977 und 292014). Von gleichnamigen ohne Datum und Anbieter beim
  * selben Sender bleibt die mit den meisten Folgen, bei Gleichstand die ältere Kennung.
  */
-export function ohneDoppelteAnkuendigung<T extends Pick<CartoonEintrag, 'tmdbId' | 'titleEn' | 'netzwerk' | 'start' | 'anbieterDe' | 'episodes'>>(eintraege: T[]): T[] {
+export function ohneDoppelteAnkuendigung<T extends Pick<CartoonEintrag, 'tmdbId' | 'titleEn' | 'netzwerk' | 'start' | 'anbieterDe' | 'episodes'>>(eintraege: T[], aufgegangen?: Aufgegangen): T[] {
   const schluessel = (e: T) => (!e.start && !e.anbieterDe.length && e.netzwerk ? `${e.titleEn}|${e.netzwerk}` : undefined)
   const beste = new Map<string, T>()
   for (const e of [...eintraege].sort((a, b) => (b.episodes ?? 0) - (a.episodes ?? 0) || a.tmdbId - b.tmdbId)) {
     const k = schluessel(e)
     if (k && !beste.has(k)) beste.set(k, e)
+  }
+  for (const e of eintraege) {
+    const bleibt = beste.get(schluessel(e) ?? '')
+    if (bleibt && bleibt !== e) aufgegangen?.(-e.tmdbId, -bleibt.tmdbId)
   }
   return eintraege.filter((e) => !schluessel(e) || beste.get(schluessel(e)!) === e)
 }
@@ -108,7 +115,7 @@ export function ohneDoppelteAnkuendigung<T extends Pick<CartoonEintrag, 'tmdbId'
  * gleiches Startdatum (auf den Tag) und gemeinsames Studio heißt dasselbe Werk. Es bleibt der Eintrag mit ADN-Kennung, sonst mit mehr
  * Stimmen, mehr Folgen, älterer Kennung; die Anbieter beider stehen an ihm (kein Weg geht verloren).
  */
-export function ohneDoppelteSerie<T extends Pick<CartoonEintrag, 'tmdbId' | 'titleEn' | 'start' | 'studios' | 'anbieterDe' | 'adnId' | 'stimmen' | 'episodes'>>(eintraege: T[]): T[] {
+export function ohneDoppelteSerie<T extends Pick<CartoonEintrag, 'tmdbId' | 'titleEn' | 'start' | 'studios' | 'anbieterDe' | 'adnId' | 'stimmen' | 'episodes'>>(eintraege: T[], aufgegangen?: Aufgegangen): T[] {
   const rang = (a: T, b: T) =>
     Number(!!b.adnId) - Number(!!a.adnId) || (b.stimmen ?? 0) - (a.stimmen ?? 0) || (b.episodes ?? 0) - (a.episodes ?? 0) || a.tmdbId - b.tmdbId
   const behalten = new Map<string, T[]>()
@@ -125,6 +132,7 @@ export function ohneDoppelteSerie<T extends Pick<CartoonEintrag, 'tmdbId' | 'tit
     const jetzt = ersatz.get(erste) ?? erste
     ersatz.set(erste, { ...jetzt, anbieterDe: [...new Set([...jetzt.anbieterDe, ...e.anbieterDe])] })
     ersatz.set(e, undefined)
+    aufgegangen?.(-e.tmdbId, -erste.tmdbId)
   }
   return eintraege.flatMap((e) => (ersatz.has(e) ? (ersatz.get(e) ?? []) : [e]))
 }

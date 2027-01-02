@@ -10916,20 +10916,20 @@
     },
     {
       "am": "2027-01-02",
-      "leser": 566,
-      "verglichen": 330,
-      "gleich": 318,
+      "leser": 576,
+      "verglichen": 338,
+      "gleich": 326,
       "abweichend": 12,
-      "nurLeser": 236,
-      "nurClaude": 96,
-      "quote": 0.0364,
-      "belastbar": 201,
+      "nurLeser": 238,
+      "nurClaude": 97,
+      "quote": 0.0355,
+      "belastbar": 205,
       "widerspruch": 2,
-      "deutschJa": 256,
+      "deutschJa": 263,
       "ausgelassen": {
-        "Anbieter nicht eindeutig": 54,
-        "Tag nicht genannt (tag-der-meldung)": 141,
-        "kein genauer Tag": 58,
+        "Tag nicht genannt (tag-der-meldung)": 145,
+        "kein genauer Tag": 61,
+        "Anbieter nicht eindeutig": 53,
         "Tag nicht genannt (abgeleitet-kw)": 51,
         "Art omu-start ist kein Termin": 34,
         "Art synchro-angekuendigt ist kein Termin": 5,
@@ -11300,7 +11300,7 @@
           "tag": "2026-12-10"
         }
       ],
-      "faelleGekappt": 284
+      "faelleGekappt": 287
     }
   ]
 }

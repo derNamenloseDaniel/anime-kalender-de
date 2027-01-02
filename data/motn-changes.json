@@ -5,7 +5,7 @@
     "2026-10": 99,
     "2026-11": 102,
     "2026-12": 48,
-    "2027-01": 2
+    "2027-01": 5
   },
   "gesehen": {
     "26341901:netflix": {
@@ -1593,7 +1593,7 @@
       "imdbId": "tt0348913",
       "tmdbId": "tv/2566",
       "dienst": "prime",
-      "am": "2026-12-11",
+      "am": "2027-01-01",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -3816,7 +3816,7 @@
       "dienst": "prime",
       "am": "2026-12-31",
       "deutsch": true,
-      "deutschBeiDienst": true
+      "deutschBeiDienst": false
     },
     "removed:10286:prime": {
       "art": "removed",
@@ -4992,7 +4992,7 @@
       "imdbId": "tt2261391",
       "tmdbId": "tv/44006",
       "dienst": "prime",
-      "am": "2026-12-11",
+      "am": "2027-01-01",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -11135,7 +11135,7 @@
       "imdbId": "tt14979456",
       "tmdbId": "tv/116168",
       "dienst": "prime",
-      "am": "2026-12-06",
+      "am": "2027-01-02",
       "deutsch": false,
       "deutschBeiDienst": false
     },
@@ -13401,7 +13401,7 @@
       "imdbId": "",
       "tmdbId": "tv/99583",
       "dienst": "prime",
-      "am": "2026-12-06",
+      "am": "2027-01-01",
       "deutsch": true,
       "deutschBeiDienst": true
     },
@@ -21038,7 +21038,392 @@
       "am": "2026-12-30",
       "deutsch": true,
       "deutschBeiDienst": false
+    },
+    "new:16245748:netflix": {
+      "art": "new",
+      "titel": "YAIBA: Samurai Legend",
+      "originalTitel": "真・侍伝 YAIBA",
+      "imdbId": "tt33332400",
+      "tmdbId": "tv/254017",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:29125683:netflix": {
+      "art": "new",
+      "titel": "Matsuko Unfiltered",
+      "originalTitel": "生マツコ",
+      "imdbId": "tt39400613",
+      "tmdbId": "tv/347112",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:23354878:netflix": {
+      "art": "new",
+      "titel": "Love in the Clouds",
+      "originalTitel": "入青云",
+      "imdbId": "tt32750951",
+      "tmdbId": "tv/262928",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:28723335:netflix": {
+      "art": "new",
+      "titel": "The Good Boss",
+      "originalTitel": "Il capo perfetto",
+      "imdbId": "tt38811120",
+      "tmdbId": "tv/341091",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "new:24862345:netflix": {
+      "art": "new",
+      "titel": "Pursuit of Jade",
+      "originalTitel": "逐玉",
+      "imdbId": "tt35316225",
+      "tmdbId": "tv/279388",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:28673674:netflix": {
+      "art": "new",
+      "titel": "Mark Rober's SCHOOLED!",
+      "originalTitel": "Mark Rober's SCHOOLED!",
+      "imdbId": "tt37961042",
+      "tmdbId": "tv/344580",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:27319504:netflix": {
+      "art": "new",
+      "titel": "The Twin",
+      "originalTitel": "The Twin",
+      "imdbId": "tt30495117",
+      "tmdbId": "tv/249037",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:28673659:netflix": {
+      "art": "new",
+      "titel": "How To Lose It All",
+      "originalTitel": "Cómo perderlo todo",
+      "imdbId": "tt43595443",
+      "tmdbId": "tv/345598",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "new:20260:disney": {
+      "art": "new",
+      "titel": "Cocomelon",
+      "originalTitel": "Cocomelon",
+      "imdbId": "tt12427840",
+      "tmdbId": "tv/114718",
+      "dienst": "disney",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:24811784:prime": {
+      "art": "removed",
+      "titel": "MrBeast: Insane Competitions!",
+      "originalTitel": "MrBeast: Insane Competitions!",
+      "imdbId": "tt39366539",
+      "tmdbId": "tv/311376",
+      "dienst": "prime",
+      "am": "2027-01-02",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24811745:prime": {
+      "art": "removed",
+      "titel": "MrBeast: Extreme Survival!",
+      "originalTitel": "MrBeast: Extreme Survival!",
+      "imdbId": "tt39373808",
+      "tmdbId": "tv/309959",
+      "dienst": "prime",
+      "am": "2027-01-02",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24597836:prime": {
+      "art": "removed",
+      "titel": "Surely Tomorrow",
+      "originalTitel": "경도를 기다리며",
+      "imdbId": "tt38221085",
+      "tmdbId": "tv/281005",
+      "dienst": "prime",
+      "am": "2027-01-02",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:27519278:netflix": {
+      "art": "removed",
+      "titel": "Win the Mall",
+      "originalTitel": "Win the Mall",
+      "imdbId": "tt38885478",
+      "tmdbId": "tv/336592",
+      "dienst": "netflix",
+      "am": "2027-01-02",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:26341914:netflix": {
+      "art": "removed",
+      "titel": "Mom Knows Best?",
+      "originalTitel": "Sua Mãe Te Conhece?",
+      "imdbId": "tt39161228",
+      "tmdbId": "tv/331796",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24862574:netflix": {
+      "art": "removed",
+      "titel": "The TikTok Killer",
+      "originalTitel": "El asesino de TikTok",
+      "imdbId": "tt39509488",
+      "tmdbId": "tv/313338",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:30823:disney": {
+      "art": "removed",
+      "titel": "Ice Road Rescue",
+      "originalTitel": "Ice Road Rescue",
+      "imdbId": "tt5270356",
+      "tmdbId": "tv/72482",
+      "dienst": "disney",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:26119924:disney": {
+      "art": "removed",
+      "titel": "Somebody Knows Something",
+      "originalTitel": "Somebody Knows Something",
+      "imdbId": "tt43739197",
+      "tmdbId": "tv/330654",
+      "dienst": "disney",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24973524:disney": {
+      "art": "removed",
+      "titel": "Travis Japan Summer Vacation!! in the USA",
+      "originalTitel": "Travis Japan Summer Vacation!! ―7人のアメリカ旅―",
+      "imdbId": "tt38937921",
+      "tmdbId": "tv/319338",
+      "dienst": "disney",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24974125:prime": {
+      "art": "removed",
+      "titel": "ANIMAL LOVE",
+      "originalTitel": "Amor animal",
+      "imdbId": "tt40358752",
+      "tmdbId": "tv/299172",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:13380:prime": {
+      "art": "removed",
+      "titel": "Kanon",
+      "originalTitel": "カノン",
+      "imdbId": "tt0928093",
+      "tmdbId": "tv/34124",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": true
+    },
+    "removed:25369543:prime": {
+      "art": "removed",
+      "titel": "What Would You Rather?: Decide to Survive",
+      "originalTitel": "What Would You Rather?: Decide to Survive",
+      "imdbId": "tt39230035",
+      "tmdbId": "tv/325913",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:37221:disney": {
+      "art": "removed",
+      "titel": "Inga Lindström",
+      "originalTitel": "Inga Lindström",
+      "imdbId": "tt0920505",
+      "tmdbId": "tv/61385",
+      "dienst": "disney",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:25426:netflix": {
+      "art": "removed",
+      "titel": "Wilder",
+      "originalTitel": "Wilder",
+      "imdbId": "tt6276768",
+      "tmdbId": "tv/75816",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:30369:netflix": {
+      "art": "removed",
+      "titel": "Yanxi Palace: Princess Adventures",
+      "originalTitel": "金枝玉叶",
+      "imdbId": "tt11399844",
+      "tmdbId": "tv/96997",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:57504:netflix": {
+      "art": "removed",
+      "titel": "The Shadowers",
+      "originalTitel": "Die Beschatter",
+      "imdbId": "tt22875000",
+      "tmdbId": "tv/213341",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:384:netflix": {
+      "art": "removed",
+      "titel": "Naruto Shippūden",
+      "originalTitel": "ナルト 疾風伝",
+      "imdbId": "tt0988824",
+      "tmdbId": "tv/31910",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:26635526:prime": {
+      "art": "removed",
+      "titel": "I Would Rather Die",
+      "originalTitel": "Prefiero la muerte",
+      "imdbId": "tt31841438",
+      "tmdbId": "tv/335227",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24734219:prime": {
+      "art": "removed",
+      "titel": "Spring Fever",
+      "originalTitel": "스프링 피버",
+      "imdbId": "tt39137681",
+      "tmdbId": "tv/280948",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:25245192:prime": {
+      "art": "removed",
+      "titel": "Made in India: A Titan Story",
+      "originalTitel": "Made in India: A Titan Story",
+      "imdbId": "tt35674465",
+      "tmdbId": "tv/297171",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:26119603:disney": {
+      "art": "removed",
+      "titel": "Lion",
+      "originalTitel": "Lion",
+      "imdbId": "tt43661815",
+      "tmdbId": "tv/323557",
+      "dienst": "disney",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:58770:netflix": {
+      "art": "removed",
+      "titel": "Riesending - Jede Stunde zählt",
+      "originalTitel": "Riesending - Jede Stunde zählt",
+      "imdbId": "tt21038578",
+      "tmdbId": "tv/206381",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:541:netflix": {
+      "art": "removed",
+      "titel": "SpongeBob SquarePants",
+      "originalTitel": "SpongeBob SquarePants",
+      "imdbId": "tt0206512",
+      "tmdbId": "tv/387",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": true,
+      "deutschBeiDienst": false
+    },
+    "removed:37499:netflix": {
+      "art": "removed",
+      "titel": "LEGO Bionicle: The Journey to One",
+      "originalTitel": "LEGO Bionicle: The Journey to One",
+      "imdbId": "tt5075942",
+      "tmdbId": "tv/74153",
+      "dienst": "netflix",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:24811871:prime": {
+      "art": "removed",
+      "titel": "MrBeast: Epic Adventures!",
+      "originalTitel": "MrBeast: Epic Adventures!",
+      "imdbId": "tt39373991",
+      "tmdbId": "tv/311375",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
+    },
+    "removed:46854:prime": {
+      "art": "removed",
+      "titel": "The Pride of the Temp",
+      "originalTitel": "ハケンの品格",
+      "imdbId": "tt0997022",
+      "tmdbId": "tv/37425",
+      "dienst": "prime",
+      "am": "2027-01-01",
+      "deutsch": false,
+      "deutschBeiDienst": false
     }
   },
-  "fetchedAt": "2027-01-01T04:08:58.402Z"
+  "fetchedAt": "2027-01-02T04:08:21.050Z"
 }

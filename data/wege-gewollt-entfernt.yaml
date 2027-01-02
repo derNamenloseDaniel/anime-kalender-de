@@ -213,3 +213,18 @@
   grund: 'Die Seite führt „Kleinreimstadt zum Mitsingen“ mit 10 Folgen (-115085), nicht Rhyme Time Town; Deutsch steht jetzt dort'
   beleg: 'https://www.netflix.com/title/81221345'
   entferntAm: '2027-01-02'
+- anilistId: 114099
+  url: https://www.amazon.de/gp/video/detail/B0C94H534K
+  grund: 'Die Seite führt sechs Folgen von Miraculous Staffel 5, nicht Dragon Quest; die Synchro von Dai gibt es nur auf Disc'
+  beleg: 'https://www.amazon.de/gp/video/detail/B0C94H534K'
+  entferntAm: '2027-01-02'
+- anilistId: 114099
+  url: https://www.amazon.de/gp/video/detail/B0D8YVX1WP
+  grund: 'Die Seite führt das Miraculous-Special „Action“, nicht Dragon Quest; die Synchro von Dai gibt es nur auf Disc'
+  beleg: 'https://www.amazon.de/gp/video/detail/B0D8YVX1WP'
+  entferntAm: '2027-01-02'
+- anilistId: 237
+  url: https://www.amazon.de/gp/video/detail/B0F27TQK68
+  grund: 'Die Seite führt Sword of the Demon Hunter: Kijin Gentosho (143598), nicht Eureka Seven'
+  beleg: 'https://www.amazon.de/gp/video/detail/B0F27TQK68'
+  entferntAm: '2027-01-02'

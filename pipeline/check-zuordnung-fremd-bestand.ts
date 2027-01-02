@@ -15,10 +15,12 @@ import { beschreibeGeteilte } from './lib/zuordnung-geteilt.ts'
 import { findeFalscheAusgabe, UNGEKLAERT, type Zugeordnet } from './lib/prime-ausgabe-falscher-titel.ts'
 import type { GtiBelegt } from './lib/prime-gleiche-gti.ts'
 import { ohneGesperrteSeiten } from './lib/prime-meldung-riegel.ts'
+import { findeFremdeFolgen, warnungFremdeFolgen, type FolgenHerkunft } from './lib/prime-seite-fremde-folgen.ts'
 import { findeFalscheStaffel, warnungFalscheStaffel, type SeitenBeleg, type SeitenTitel } from './lib/prime-seite-andere-staffel.ts'
 
 /* Geschärft am 25.12.2026: auch die Seite einer anderen Staffel derselben Reihe, erkannt an der Folgenzahl (nur Hinweis, vorab, damit er immer im Log steht);
-   am 01.01.2027 dazu Seiten, die nur ein Beleg oder eine Meldung am Titel führt, und der Vergleich über die Ausgabe (gti). Fehlt eine Datei (Wegwerf-Ordner), zählt sie leer. */
+   am 01.01.2027 dazu Seiten, die nur ein Beleg oder eine Meldung am Titel führt, und der Vergleich über die Ausgabe (gti);
+   am 02.01.2027 die Seite, deren erste Folge nach ihrem Folgentitel einer anderen Reihe gehört. Fehlt eine Datei (Wegwerf-Ordner), zählt sie leer. */
 const lies = <T>(datei: string, leer: T): T => (existsSync(datei) ? (JSON.parse(readFileSync(datei, 'utf8')) as T) : leer)
 const seitenTitel = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as SeitenTitel[]
 const seitenBelege = (yaml.load(readFileSync('data/dub-confirmed.yaml', 'utf8')) as SeitenBeleg[] | null) ?? []
@@ -28,6 +30,8 @@ const staffelHinweis = warnungFalscheStaffel(funde.filter((f) => !UNGEKLAERT[`${
 if (staffelHinweis) console.log(staffelHinweis)
 const ungeklaert = new Set(funde.map((f) => `${f.id} ${f.seite}`).filter((p) => UNGEKLAERT[p]))
 if (ungeklaert.size) console.log(`  Prime-Seiten ungeklärt, bleiben stehen: ${[...ungeklaert].join(', ')}`)
+const folgenHinweis = warnungFremdeFolgen(findeFremdeFolgen([...seitenTitel, ...lies<SeitenTitel[]>('public/data/cartoons.json', [])], zugeordnet, lies<FolgenHerkunft>('data/folgen-zuordnung.json', {})))
+if (folgenHinweis) console.log(folgenHinweis)
 
 const treffer = fremdZugeordneteImBestand('.')
 const bekannt = JSON.parse(readFileSync('data/zuordnung-fremd-bekannt.json', 'utf8')) as string[]

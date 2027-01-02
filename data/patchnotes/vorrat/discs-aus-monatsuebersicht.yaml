@@ -1,5 +1,0 @@
-kategorie: bugfix
-text: 'Bikini Warriors und Peter Pan mit Blu-ray-Termin'
-untertitel: 'Beide als Gesamtausgabe zum 10. Dezember 2026'
-wartetAuf: "Nächster Tageslauf des Anime2You-Sammlers (liest die Produktseiten der Übersicht nach) plus Bestandsbau nach dem Merge. Probe: public/data/releases.json enthält auto-uebersicht-21192 und auto-uebersicht-1638. Fehlen beide, nennt data/proposals/nicht-zugeordnet.json (Quelle Disc-Liste) den Grund."
-seit: '2026-12-28'

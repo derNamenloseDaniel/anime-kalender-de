@@ -27,3 +27,11 @@
   am: '2027-01-02'
   ergebnis: regel
   notiz: 'Zweig fix/zuordner-staffelaufteilung, dieselbe Regel. Die fantastische Welt von Gumball, 18 und 20 Doppelfolgen sind unsere 36 und 40: nachgespielt 30 → 0 Meldungen.'
+- ursache: 'Seite X als Verweis an den Titel von Staffel N eintragen'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-netflix-versatz. Meldet Netflix für einen Cartoon die Staffelliste mit, entscheidet staffel-abschnitt.ts: Willkommen bei den Louds Staffel 3 (26 Doppelfolgen) sind unsere Folgen 102–149, 26 → 0 Meldungen.'
+- ursache: 'Staffel N von „…“: steht nicht in der Staffelliste des Anbieters'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-netflix-versatz. Folgen einer anderen Serie, die die Erweiterung bis zum 03.11.2026 unter der nächsten Adresse meldete: 193 Meldungen unter sechs Adressen stehen mit Staffelnummer und Stichtag in data/netflix-fremde-meldungen.json und fallen aus der Zuordnung.'

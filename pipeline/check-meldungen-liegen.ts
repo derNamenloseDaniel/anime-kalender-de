@@ -113,7 +113,7 @@ pruefe(erg.abhaken.includes(11) && erg.liegen?.verworfen.some((v) => v.id === 11
 pruefe(!erg.liste.includes('9999-zzz'), 'steht nicht in der Arbeitsliste')
 pruefe(grundVon(4) === 'Kein Titel passt zu „Zzz Unbekannt“: Titel suchen, sonst anlegen', `Grund ohne Treffer: ${grundVon(4)}`)
 pruefe(grundVon(12) === 'Nur ein ähnlicher Name zu „Liegeprobe“: Folgen vergleichen', `Grund bei ähnlichem Namen: ${grundVon(12)}`)
-pruefe(grundVon(14) === 'Staffel 8 (10 Folgen) von „Staffelprobe“: erste oder letzte Folge fehlt' && grundVon(15) === grundVon(14), `Grund bei nicht aufgehenden Staffeln: ${grundVon(14)}`)
+pruefe(grundVon(14) === 'Staffel 8 (10 Folgen) von „Staffelprobe“: diese Staffel führen wir nicht' && grundVon(15) === grundVon(14), `Grund bei nicht aufgehenden Staffeln: ${grundVon(14)}`)
 for (const id of [2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15]) {
   pruefe(!erg.abhaken.includes(id), `Meldung ${id} bleibt offen`)
   pruefe(Boolean(grundVon(id)), `Meldung ${id} hat einen Grund`)

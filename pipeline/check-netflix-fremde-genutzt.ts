@@ -83,6 +83,8 @@ try {
     'findeGenutzteFremde: dieselbe Adresse zweimal in der Sperrliste ergibt einen Fund',
     findeGenutzteFremde([fremde[1]!, fremde[1]!], [A], []).length === 1,
   )
+  const mitStaffeln = (dazu: object) => findeGenutzteFremde([{ url: N(A), richtig: N(B), staffeln: [3], ...dazu }], [A], []).length
+  pruefe('nur Staffelnummern, die es auf der Seite nicht gibt: kein Fund; mit Kennung oder gti schon', [mitStaffeln({}), mitStaffeln({ kennungen: ['1'] }), mitStaffeln({ gti: ['1'] })].join() === '0,1,1')
 
   // Bekannt-Liste: neu = nicht in BEKANNT, veraltet = in BEKANNT ohne Fund
   const bekannt = { [A]: 'Grund', [D]: 'Grund' }

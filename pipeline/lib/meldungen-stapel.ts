@@ -13,18 +13,19 @@ import { istFehlUmleitung, UMLEITUNG_GILT_AB, zeitUnlesbar } from './netflix-uml
 import { mitNachgelesenen } from './meldungen-nachlesen.ts'
 import { log, ROOT } from './util.ts'
 
-type Meldung = { id: number; url: string; plattform: string; folge?: string | null; befund?: string; notiz?: string | null; gemeldet_am?: string }
+type Meldung = { id: number; url: string; plattform: string; folge?: string | null; befund?: string; notiz?: string | null; gemeldet_am?: string; staffel?: number | null }
 
 /**
  * Die Netflix-Sperrliste gilt auch für Prüfungen (06.11.2026). Ihre Zeilen tragen die Folgenkennung im Feld `folge`
- * (Sicht `pruefung_titel`), die Staffelkennung kennt die Prüfung nicht: gesperrt wird über die `gti`-Liste des Eintrags.
+ * (Sicht `pruefung_titel`), die Staffelkennung kennt die Prüfung nicht: gesperrt wird über die `gti`-Liste des Eintrags oder über seine
+ * Staffelnummern bis zu einem Tag (`staffeln`, `bis`).
  * Gesperrte Zeilen kommen weder in die Zuordnung noch in die Auffälligkeitsliste; sie werden abgehakt.
  */
 export function ohneGesperrtePruefungen<T extends Meldung>(
   pruefungen: T[],
   sperre: FremdeMeldung[],
 ): { pruefungen: T[]; gesperrt: number[]; zurueckgestellt: number[]; jeAdresse: Map<string, number> } {
-  const gesperrt = pruefungen.filter((p) => p.plattform === 'netflix' && istFremd({ id: p.id, url: p.url, gti: p.folge }, sperre))
+  const gesperrt = pruefungen.filter((p) => p.plattform === 'netflix' && istFremd({ id: p.id, url: p.url, gti: p.folge, staffel: p.staffel, gemeldet_am: p.gemeldet_am }, sperre))
   const jeAdresse = new Map<string, number>()
   for (const p of gesperrt) jeAdresse.set(p.url, (jeAdresse.get(p.url) ?? 0) + 1)
   const weg = new Set(gesperrt.map((p) => p.id))

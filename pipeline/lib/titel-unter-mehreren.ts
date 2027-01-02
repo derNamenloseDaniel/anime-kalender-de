@@ -17,7 +17,7 @@ import { bildeBereiche, type Folgenbereich } from './folgenbereiche.ts'
 import type { AdnTitelBereiche } from './meldungen-bereiche.ts'
 import { staffelnDerAdresse, type ListenTitel, type Pruefung } from './pruefungen-hilfen.ts'
 import { lageDesTeils, type TeilTitel } from './staffel-nach-teilen.ts'
-import { hauptStaffeln, staffelNummern, type Reiheneintrag } from './staffel-nummern.ts'
+import { hauptStaffeln, nachStart, staffelNummern, type Reiheneintrag } from './staffel-nummern.ts'
 import { leseAnbieterStaffeln } from './staffelsumme-gruppe.ts'
 import { gemischteTeilladung, zeilenBeiTeilladung } from './teilladung.ts'
 import { log } from './util.ts'
@@ -142,7 +142,7 @@ function teilKette({ gruppe, vorschlag, liste }: WahlLage, reihe: Reiheneintrag[
   const tag = gruppe.at(-1)!.gemeldet_am
   return reihe
     .filter((m) => (haupt.has(m.id) || vorschlag.includes(m.id)) && ausstrahlungsZeit(m) <= tag)
-    .sort((a, b) => ausstrahlungsZeit(a).localeCompare(ausstrahlungsZeit(b)) || a.id - b.id)
+    .sort(nachStart)
     .map((m) => ({ id: m.id, folgen: folgenVon(liste, m.id) ?? m.episodes ?? undefined, darfFehlen: !haupt.has(m.id) }))
 }
 

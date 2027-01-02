@@ -19,8 +19,8 @@ export const UNGEKLAERT: Readonly<Record<string, string>> = {
   '136829 B0CJS1WJHC': '12 Folgen und die gti von B0CJRYSM4P, aniSearch führt die Seite aber an der OVA',
 }
 
-/** Einträge aus `data/prime-zugeordnet.json`; `seite` ist die gelesene Seite, die Adresse im Schlüssel nur der Einstieg. */
-export type Zugeordnet = Record<string, { titleId: number; plattform?: string; seite?: string | null }>
+/** Einträge aus `data/prime-zugeordnet.json`; `seite` ist die gelesene Seite, `asin` ihre erste Folge, die Adresse im Schlüssel nur der Einstieg. */
+export type Zugeordnet = Record<string, { titleId: number; plattform?: string; seite?: string | null; asin?: string | null }>
 
 const jeSchluessel = <K, V>(m: Map<K, Set<V>>, k: K, v: V): unknown => m.set(k, (m.get(k) ?? new Set<V>()).add(v))
 

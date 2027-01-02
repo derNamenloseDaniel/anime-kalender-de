@@ -11,6 +11,9 @@ import { istUnbekannteSeite } from './unbekannte-seite.ts'
 type Zeile = Parameters<typeof liegenGeblieben>[2] & { folgen?: unknown; notiz?: string | null }
 type Titel = { id: number; episodes?: number }
 
+/** Passt die gemeldete Folgenzahl grob zur Staffel? Amazon und wir schneiden oft um wenige Folgen verschieden, nie um mehr als die Hälfte (19.09.2026, JoJo). */
+export const passtGrob = (gemeldet: number, unsere: number): boolean => gemeldet <= unsere * 1.5 && gemeldet >= unsere / 1.5
+
 export function andereStaffel(gemeldet: number, ids: readonly number[], titel: readonly Titel[], reihe: readonly { id: number }[]): number | null {
   const folgen = (id: number): number => titel.find((t) => t.id === id)?.episodes ?? 0
   const ziel = ids.map(folgen)

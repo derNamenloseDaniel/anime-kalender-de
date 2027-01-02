@@ -8,6 +8,7 @@
  * (auch nicht als Teil seiner Seiten) und eine andere Staffel sie erklärt:
  * - die Seite steht auch an einem Titel der Reihe, dessen Folgenzahl sie allein oder mit seinen übrigen Seiten trifft, oder
  * - die Seite hat mehr Folgen als der Titel, und ein Titel der Reihe hat genau so viele.
+ * Seiten, die nur ein Beleg oder eine Meldung am Titel führt, und den Vergleich über die Ausgabe (gti) liest `prime-ausgabe-falscher-titel.ts`.
  * Eine Sammelseite (Folgen = Summe ihrer Titel) ist kein Fund.
  */
 import { bestandWarnzeile } from './bestand-warnzeile.ts'
@@ -118,6 +119,8 @@ function fund(t: SeitenTitel, seite: string, lage: Lage): number | undefined {
   const reihe = (lage.reihen.get(t.franchiseId ?? -1) ?? []).filter((u) => u.id !== t.id)
   const geteilt = reihe.find((u) => lage.halter.get(seite)!.includes(u) && (u.episodes === n || teilVon(u, seite, lage)))
   if (geteilt) return geteilt.id
+  /* Ergibt ein zweiter Titel der Reihe mit diesem zusammen genau die Folgenzahl, deckt die Seite beide ab (Haikyu!! To the Top: 25 = 13 + 12). */
+  if (reihe.some((u) => t.episodes! + (u.episodes ?? 0) === n)) return undefined
   return n > t.episodes! + SPIEL ? reihe.find((u) => u.episodes === n)?.id : undefined
 }
 
@@ -141,11 +144,11 @@ export function geteilteMitWiderspruch(titles: readonly SeitenTitel[], belege: r
   })
 }
 
-/** Die Hinweiszeile für den Bestandsbau. Nur Warnung: Die Folgenzahl ist ein Verdacht, kein Beweis, und ein Fund soll nichts anhalten. */
-export function warnungFalscheStaffel(titles: readonly SeitenTitel[], belege: readonly SeitenBeleg[]): string | undefined {
-  const funde = findeFalscheStaffel(titles, belege)
+/** Die Hinweiszeile für den Bestandsbau, jedes Paar einmal. Nur Warnung: Die Folgenzahl ist ein Verdacht, kein Beweis, und ein Fund soll nichts anhalten. */
+export function warnungFalscheStaffel(alle: readonly FalscheStaffel[]): string | undefined {
+  const funde = [...new Map(alle.map((f) => [`${f.id} ${f.seite}`, f])).values()]
   if (!funde.length) return undefined
   const seiten = funde.map((f) => `${f.id} ${f.seite} (${f.folgen} Folgen, Titel ${f.titelFolgen}, eher ${f.gehoertEher})`).join('; ')
   const ids = [...new Set(funde.map((f) => f.id))]
-  return bestandWarnzeile('Prime-Seiten', `Titel zeigen vermutlich die Seite einer anderen Staffel [${seiten}]`, ids)
+  return bestandWarnzeile('Prime-Seiten', `Titel führen vermutlich die Seite eines anderen Titels [${seiten}]`, ids)
 }

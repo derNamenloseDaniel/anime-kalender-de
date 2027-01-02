@@ -74,6 +74,14 @@ async function pruefeSerien(): Promise<void> {
   pruefe('… mit den Anbietern beider', lies<Title[]>('public/data/cartoons.json', []).find((t) => t.id === -914875)?.streams.map((s) => s.platform), ['wow', 'netflix'])
   pruefe('ein Doppel, das nie ausgeliefert war, kommt nicht in den Umzug', umzug().length, 2)
 
+  /* „Clash of Clans“ (Netflix), zweimal angekündigt: beide waren mit eigener Seite draußen. */
+  const clash = (tmdbId: number) => ({ id: -tmdbId, tmdbId, titleEn: 'Clash of Clans', genres: ['Animation'], anbieterDe: [], land: ['FI'], netzwerk: 'Netflix', geholtAm: '2026-12-25' })
+  schreibe('public/data/cartoons.json', [clash(292014), clash(291977)].map((e) => alsTitel(e as never)))
+  schreibe('data/cartoons.json', datei(clash(292014), clash(291977)))
+  const davor = umzug().length
+  schreibeCartoons()
+  pruefe('doppelte Ankündigung: die weggelassene zieht um', umzug().slice(davor), [[-292014, -291977]])
+
   schreibe('data/cartoons.json', datei(RUBBLE_WEG, SIDESHOW(345849)))
   schreibeCartoons()
   pruefe('der bleibende fehlt bei TMDB: der andere steht wieder da, das Paar dreht sich um', [ids(), umzug()[0]], [[-345849, -986277], [-914875, -986277]])
@@ -115,6 +123,10 @@ async function pruefeFilme(): Promise<void> {
   schreibeAnimationsfilme(anime)
   pruefe('ein Film, der als Anime geführt wird, zieht dorthin um; AniList vor aniSearch', umzug().slice(davor), [[-100055931, 1303], [-100013851, 4094]])
   pruefe('der Film ohne Seite bleibt im Bestand, seine Adresse im Gedächtnis', [lies<Title[]>('public/data/animationsfilme.json', []).map((t) => [t.id, t.slug]), alteSeiten().filter(([id]) => id === -100778810)], [[[-100778810, '']], [[-100778810, 'fireheart-100778810']]])
+  /* Der Film fiel schon in einem früheren Bau weg: Das Gedächtnis der Adressen belegt, dass es ihn gab. */
+  schreibe('data/cartoon-umzug.json', [])
+  schreibeAnimationsfilme(anime)
+  pruefe('früher weggefallen, nur noch im Gedächtnis der Adressen: zieht nachträglich um', umzug(), [[-100055931, 1303], [-100013851, 4094]])
   /* Der Anime-Eintrag ändert seine Laufzeit: der Film kommt deshalb nicht zurück. */
   schreibeAnimationsfilme(anime.map((t) => ({ ...t, runtimeMin: 90 })))
   pruefe('einmal Anime bleibt Anime', lies<Title[]>('public/data/animationsfilme.json', []).map((t) => t.id), [-100778810])

@@ -46,8 +46,8 @@ try {
   schreibe('public/data/synopses/5.json', { 101: { de: 'Langtext der Quelle.', en: 'Langtext auf Englisch.', satz: 'Satz des Anime.' } })
   /* Titel 102 % 32 = 6: der Satz beschreibt nur die Reihe */
   schreibe('public/data/synopses/6.json', { 102: { de: 'Langtext der Reihe.', satz: 'Satz der Reihe.', satzReihe: true } })
-  /* Verlassene Seiten: umbenannt, Anime jetzt ohne Synchro, Film ohne Seite; gelöscht (kein Ziel); eine Adresse, die heute wieder eine Seite ist. */
-  schreibe('data/alte-seiten.json', [[-900010, 'frueher-900010'], [105, '5'], [-100900001, 'film-100900001'], [-900099, 'geloescht-900099'], [102, '2'], [-900001, 'dritter-name-900001']])
+  /* Verlassene Seiten: umbenannt, Anime jetzt ohne Synchro, Film ohne Seite; gelöscht (kein Ziel); eine Adresse, die heute wieder eine Seite ist, und eine, die schon weiterleitet. */
+  schreibe('data/alte-seiten.json', [[-900010, 'frueher-900010'], [105, '5'], [-100900001, 'film-100900001'], [-900099, 'geloescht-900099'], [102, '2'], [-900001, 'dritter-name-900001'], [-900001, 'alter-name-900001']])
   schreibe('public/data/ohne-synchro-namen.json', [{ id: 105 }])
   schreibe('public/data/animationsfilme.json', [{ id: -100900001, slug: '', titleEn: 'Film', genres: [], streams: [] }])
   schreibe('public/data/releases.json', [release])

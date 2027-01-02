@@ -43,6 +43,8 @@ const CARTOONS = [
   cartoon(LOUDS, 'Willkommen bei den Louds', netflix(900808), 52, 49, 48),
   cartoon(GUMBALL, 'Die fantastische Welt von Gumball', netflix(900809), 36, 40, 40),
 ]
+/* JustWatch zählt Louds anders als TMDB (`data/cartoons.json`); die Belege zählen wie TMDB. */
+Object.assign(CARTOONS.find((c) => c.id === LOUDS)!, { staffeln: staffeln(52, 49, 60), staffelnQuelle: 'justwatch' })
 /* Der Bau hat den Weg schon auf Staffeln verteilt: zwei Verweise an derselben Adresse. */
 CARTOONS.at(-1)!.streams.push({ platform: 'netflix', url: netflix(900809) })
 const TITIPO = [
@@ -96,11 +98,12 @@ function lauf(offen: unknown[], belege = BELEGE, bekannt: Record<string, unknown
     const schreibe = (datei: string, inhalt: unknown) => writeFileSync(join(tmp, datei), typeof inhalt === 'string' ? inhalt : JSON.stringify(inhalt))
     schreibe('public/data/titles.json', TITIPO)
     schreibe('public/data/cartoons.json', CARTOONS)
-    /* Cartoons stehen als Reihe aus sich selbst darin; so sucht der Lauf ihre Staffel ab Nummer 2 zuerst in der Reihe. */
-    schreibe('public/data/franchises.json', Object.fromEntries(CARTOONS.map((c) => [c.id, [{ id: c.id, name: c.titleDe, format: 'TV' }, { id: c.id - 100, name: `${c.titleDe} 2`, format: 'TV' }]])))
+    /* Louds steht in einer Reihe: Der Lauf sucht Staffel 3 zuerst dort, und Netflix’ Aufteilung kennt er noch nicht. */
+    schreibe('public/data/franchises.json', { [LOUDS]: [{ id: LOUDS, name: 'Willkommen bei den Louds', format: 'TV', jpStart: '2016-05-02' }, { id: 900099, name: 'Willkommen bei den Louds 2', format: 'TV', jpStart: '2019-09-11' }] })
     for (const datei of ['ohne-synchro', 'ohne-synchro-namen']) schreibe(`public/data/${datei}.json`, [])
     schreibe('data/pruefliste-regeln.json', { erweitert: true })
     schreibe('data/cartoon-folgen.json', Object.fromEntries(Object.entries(FOLGEN).map(([id, { s, de }]) => [id, { folgen: [...Array.from({ length: 20 }, (_, i) => ({ s: 1, e: i + 1, en: `Episode title ${i + 1}` })), ...de.map((t, i) => ({ s, e: i + 1, de: t, en: `Second title ${i + 1}` }))] }])))
+    schreibe('data/cartoons.json', { [LOUDS]: { staffeln: staffeln(52, 49, 48) } })
     schreibe('data/anisearch.json', { 900011: { anisearchId: 1 }, 900012: { anisearchId: 2 } })
     schreibe('data/anisearch-folgen.json', { 1: { folgen: loks[0]!.map((de, i) => ({ nr: i + 1, de })) }, 2: { folgen: loks[1]!.map((de, i) => ({ nr: i + 1, de })) } })
     schreibe('data/anbieter-staffeln.json', bekannt)
@@ -153,7 +156,7 @@ const nein = lauf([...anders(sam[0]!, { befund: 'kein_dub' }), ...anders(welpen[
 gleich('Kein Deutsch gegen ein Ja: offen, kein Beleg', [nein.erledigt.size, nein.belege.length, [sam[0]!, welpen[0]!, louds].map((m) => grund(nein, m[0]!)?.split('“: ')[1])], [0, 0, [`widerspräche dem Beleg am Titel ${SAM}`, `widerspräche dem Beleg am Titel ${WELPENSPASS}`, `widerspräche dem Beleg am Titel ${LOUDS}`]])
 const gemischt = lauf([...anders(sponge[0]!, (i) => ({ befund: i === 12 ? 'kein_dub' : 'dub' })), ...anders(gumball[1]!, (i) => ({ befund: i ? 'dub' : 'weg' }))])
 gleich('Eine Folge anders oder nicht verfügbar: die Staffel bleibt offen', [gemischt.erledigt.size, gemischt.belege.length], [0, 0])
-const loudsSchon = lauf(louds, beleg(LOUDS, netflix(900808), ''))
+const loudsSchon = lauf(louds, beleg(LOUDS, netflix(900808), '  dubRanges:\n    - from: 102\n      to: 149\n      dub: true\n'))
 gleich('Louds steht schon: abgehakt ohne zweiten Beleg', [zahl(loudsSchon, louds), loudsSchon.belege.length], [26, 0])
 
 if (fehler.length) {

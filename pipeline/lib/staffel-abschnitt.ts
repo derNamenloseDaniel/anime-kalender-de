@@ -61,7 +61,7 @@ export function teileDerFolge(titel: string): string[] {
 function spanneInTeilen({ folgen, meldungen }: StaffelFrage): { von: number; bis: number } {
   const teile = meldungen.flatMap((m) => (m.titel ? [teileDerFolge(m.titel).length] : []))
   const doppelt = teile.filter((n) => n > 1).length * 2 > teile.length
-  const von = Math.max(folgen, teile.reduce((n, x) => n + x, 0) + folgen - teile.length)
+  const von = teile.reduce((n, x) => n + x, 0) + folgen - teile.length
   return { von, bis: doppelt ? Math.max(von, 2 * folgen) : von }
 }
 

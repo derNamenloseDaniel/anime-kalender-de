@@ -44,6 +44,9 @@ const halb = (n: number) => folgen(8, (i) => (i < n ? `Hier ${i}x/Dort ${i}x` : 
 gleich('Erst die Mehrheit der Folgen macht eine Staffel zu Doppelfolgen', [antwort(frage(1, 8, { meldungen: halb(5) }), schnitt(-1, 16)), antwort(frage(1, 8, { meldungen: halb(4) }), schnitt(-1, 16))], ['-1 S1 1–16', 'unsere Staffel 1 hat 16'])
 gleich('Spielraum: drei Folgen ja, vier nein', [antwort(frage(1, 10, { meldungen: folgen(10, doppelt([])) }), schnitt(-1, 23)), antwort(frage(1, 10, { meldungen: folgen(10, doppelt([])) }), schnitt(-1, 24)), antwort(frage(1, 10, { meldungen: folgen(10, doppelt([])) }), schnitt(-1, 17)), antwort(frage(1, 10, { meldungen: folgen(10, doppelt([])) }), schnitt(-1, 16))], ['-1 S1 1–23', 'unsere Staffel 1 hat 24', '-1 S1 1–17', 'unsere Staffel 1 hat 16'])
 
+gleich('Folgen ohne Titel zählen als mindestens eine: 6 doppelte und 4 offene sind nicht 11', [antwort(frage(1, 10, { meldungen: folgen(10, (i) => (i < 6 ? `Hier ${i}x/Dort ${i}x` : null)) }), schnitt(-1, 11)), antwort(frage(1, 10, { meldungen: folgen(10, (i) => (i < 6 ? `Hier ${i}x/Dort ${i}x` : null)) }), schnitt(-1, 13))], ['unsere Staffel 1 hat 11', '-1 S1 1–13'])
+gleich('TMDB zählt die Staffel wie Netflix (Luna Petunia 3: 6 Doppelfolgen, wir führen 6)', antwort(frage(1, 12, { meldungen: folgen(12, doppelt([])) }), schnitt(-1, 12)), '-1 S1 1–12')
+
 /* Feuerwehrmann Sam: gleich viele Folgen. Rainbow High: 5 gegen 15 und 18. */
 const SAM = schnitt(-5200, 8, 8, 9, 8, 26, 51, 41, 26, 25, 25, 15, 13, 26, 26, 26, 26)
 gleich('Feuerwehrmann Sam 14 und 15', [antwort(frage(14, 26), SAM), antwort(frage(15, 26), SAM)], ['-5200 S14 282–307', '-5200 S15 308–333'])
@@ -81,6 +84,8 @@ const fremd = folgen(10, (i) => `Die Armflosser-List ${i}x`)
 gleich('Fremde Folgen unter der Adresse (Mission Scooby-Doo): kein Titel kommt vor', antwort(frage(1, 10, { meldungen: fremd }), ZWEIMAL, { [-7]: ZEHN }), 'kein Folgentitel kommt bei uns vor')
 const englisch = ZEHN.map((f, i) => (i < 5 ? f : { ...f, de: f.en }))
 gleich('Führen wir die Hälfte nur englisch, sagt das nichts', antwort(frage(1, 10, { meldungen: fremd }), ZWEIMAL, { [-7]: englisch }), '-7 S1 1–10')
+gleich('Nur die Folgen der eigenen Staffel zählen dafür', antwort(frage(1, 10, { meldungen: fremd }), ZWEIMAL, { [-7]: ZEHN.map((f, i) => (i < 10 ? { ...f, de: f.en } : f)) }), '-7 S1 1–10')
+gleich('Ein Titel mit Schrägstrich, den wir so führen, ist ein Treffer (Emily Erdbeer 1)', antwort(frage(5, 10, { meldungen: folgen(10, (i) => ['Der Ofen / Die Legende', 'Gemeine Beeren / Gruselball'][i] ?? null) }), ZWEIMAL, { [-7]: titelListe('Der Ofen / Die Legende', 'Gemeine Beeren / Gruselball') }), '-7 S1 1–10')
 gleich('Platzhalter sind keine Folgentitel', [antwort(frage(1, 10, { meldungen: folgen(10, (i) => `Folge ${i + 1}`) }), ZWEIMAL, { [-7]: ZEHN }), antwort(frage(1, 10, { meldungen: fremd }), ZWEIMAL, { [-7]: titelListe(...Array.from({ length: 20 }, (_, i) => `Folge ${i + 1}`)) })], ['-7 S1 1–10', '-7 S1 1–10'])
 gleich('Anderer Serienname (Kleinreimstadt zum Mitsingen): offen, mit Treffern egal', [antwort(frage(1, 10, { nameBekannt: false }), ZWEIMAL), antwort(frage(2, 10, { nameBekannt: false, meldungen: aus(15) }), ZWEIMAL, { [-7]: ZEHN })], ['der Serienname der Seite ist ein anderer', '-7 S2 11–20'])
 

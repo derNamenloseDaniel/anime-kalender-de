@@ -102,8 +102,8 @@ export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste,
     return { art: 'titel', ids: eindeutig }
   }
   /* Ein Cartoon hat eigene Staffeln, seine Reihe sind andere Serien (Die Louds und die Casagrandes): Nennt die Meldung die Staffelliste mit, gilt die. */
-  const gemeldet = p.plattform === 'netflix' && ids.length === 1 && ids[0]! < 0 ? (leseAnbieterStaffeln(gruppe) ?? []) : []
-  if ([...bekannt, ...gemeldet].some((st) => st.seq === staffelNr)) {
+  const mitgemeldet = p.plattform === 'netflix' && ids.length === 1 && ids[0]! < 0 && leseAnbieterStaffeln(gruppe)?.some((st) => st.seq === staffelNr)
+  if (mitgemeldet || bekannt.some((st) => st.seq === staffelNr)) {
     log(`Staffel ${staffelNr} von ${p.url}: über Netflix' Staffelaufteilung verteilt`)
     return { art: 'netflix' }
   }

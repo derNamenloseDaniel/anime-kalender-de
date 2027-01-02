@@ -130,8 +130,8 @@ try {
   starte('pipeline/fetch-pruefungen.ts', '2026-12-26')
   assert.deepEqual(beleg(-456).dubRanges.map(spanne), [[1, GEMESSEN, true]], 'voller Durchgang: jede Staffel zählt für sich')
   assert.deepEqual(beleg(-900002).dubRanges.map(spanne), [[1, 25, true], [51, 74, true]], 'auch mit einem Weg je Staffel und fremder Folgensumme')
-  assert.deepEqual(beleg(-900004).dubRanges.map(spanne), [[1, 9, true]], 'ohne passenden Schnitt gilt nur Staffel 1')
-  assert.equal(abgehakt().length, ABGEHAKT.length + HALB.length + 9, 'was angekommen ist, ist abgehakt; Staffel 2 ohne Schnitt nicht')
+  assert.equal(beleg(-900004), undefined, '29 Folgen gegen unsere 44 und kein passender Schnitt: kein Beleg ohne Versatz')
+  assert.equal(abgehakt().length, ABGEHAKT.length + HALB.length, 'was angekommen ist, ist abgehakt; ohne Schnitt bleibt die Seite offen')
   schreibe(join('data', 'cartoons.json'), { '-900004': { staffeln: [9, 20, 15].map((folgen, i) => ({ nr: i + 1, folgen })) } })
   schreibe('data/dub-confirmed.yaml', FALSCH)
 

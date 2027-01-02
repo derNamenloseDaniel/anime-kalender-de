@@ -620,7 +620,7 @@ for (const gruppe of jeAdresse.values()) {
   for (const x of gruppe) if (!riegelIds.has(x.id)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
   /* Ein Cartoon mit vielen Disney+-Staffeln: jede zählt für sich, statt alle übereinander (Die Simpsons, 27.12.2026). */
-  const { cartoon: jeEigener, nichtAngekommen } = ausReihe ? { cartoon: ausReihe, nichtAngekommen: [] } : ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
+  const { cartoon: jeEigener, nichtAngekommen: ohneStaffel } = ausReihe ? { cartoon: ausReihe, nichtAngekommen: [] } : ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
   const summenGrund = staffeln.length === 1 && !jeEigener && !alleUeberFolgentitel ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
 
   const geordnet = ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })
@@ -629,10 +629,10 @@ for (const gruppe of jeAdresse.values()) {
   const nichtGefuehrt: typeof geordnet.nichtGefuehrt = anbieterStaffeln && !eigene ? new Set() : geordnet.nichtGefuehrt
 
   const adnJeTitel = gewaehlt ?? (p.plattform === 'adn' ? bereicheJeAdnTitel(gruppe, staffeln, ladeAdnStaffelzuordnung()) : undefined)
-  const offen = jeEigener ? null : warumOffen({ gruppe, ids, anbieterStaffeln, jeStaffel, nichtGefuehrt, zuordnung, summenGrund, summeTraegt: Boolean(summe?.ok), titelTragen: staffeln.length === 1 && alleUeberFolgentitel, zuPruefen })
-  /* Passt die Liste als Ganzes nicht, sucht jede Anbieter-Staffel für sich ihren Abschnitt bei uns (`staffel-abschnitt.ts`). */
+  const offen = jeEigener ? null : warumOffen({ gruppe, ids, anbieterStaffeln, jeStaffel, nichtGefuehrt, zuordnung, summenGrund, summeTraegt: Boolean(summe?.ok), titelTragen: staffeln.length < 2 && alleUeberFolgentitel, zuPruefen })
   /* Fanden nur einige Folgen eines Titels über ihren Folgentitel hin, bleiben die übrigen im Briefkasten. */
-  const rest = staffeln.length === 1 && !jeEigener ? ohneOrt : []
+  const rest = jeEigener || staffeln.length > 1 ? [] : ohneOrt
+  /* Passt die Liste als Ganzes nicht, sucht jede Anbieter-Staffel für sich ihren Abschnitt bei uns (`staffel-abschnitt.ts`). */
   const suche = offen || rest.length > 0 || (!jeEigener && !alleUeberFolgentitel && eineStaffelAndersLang(anbieterStaffeln, staffeln))
   const abschnitt = suche ? ueberAbschnitt({ p, gruppe, ids, liste, reiheVon, anbieterStaffeln: anbieterStaffeln ?? [], ohneListe: !gemeldet, belege: handbelege }) : null
   if (abschnitt?.art === 'schon') {
@@ -644,7 +644,7 @@ for (const gruppe of jeAdresse.values()) {
     continue
   }
   const imAbschnitt = abschnitt?.art === 'titel' ? abschnitt : undefined
-  const bleibtLiegen = imAbschnitt ? [] : [...nichtAngekommen, ...rest]
+  const nichtAngekommen = imAbschnitt ? [] : [...ohneStaffel, ...rest]
   for (const grund of imAbschnitt ? [] : zuPruefen) liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Folgentitel widersprechen sich — ${grund}`, ids, 'Meldung des Blocks prüfen')
   const cartoon = imAbschnitt?.cartoon ?? jeEigener
   if (imAbschnitt) {
@@ -743,7 +743,7 @@ for (const gruppe of jeAdresse.values()) {
   }
   /* Nichts geschrieben und nicht abgehakt (der Kanal-Zweig oben hakt selbst ab): sonst läge die Meldung unbemerkt im Briefkasten (Kengan Ashura, 11.10.2026). */
   geschrieben -= zieheFremdeBelegeZurueck(besitz, zeilen, von, gruppe, p, offenGeblieben, ohneZuordnung)
-  if (geschrieben) hakeAngekommeneAb({ gruppe, nichtAngekommen: bleibtLiegen, erledigteIds, offenGeblieben, ohneZuordnung, ids })
+  if (geschrieben) hakeAngekommeneAb({ gruppe, nichtAngekommen, erledigteIds, offenGeblieben, ohneZuordnung, ids })
   else if (!erledigteIds.has(gruppe[0]!.id) && !besitz.gruppen.has(gruppe[0]!.id)) liegenGeblieben(offenGeblieben, ohneZuordnung, p, 'keine Folge der Meldung fällt in die Zielstaffeln', ids, 'Staffelaufteilung der Seite prüfen')
 }
 

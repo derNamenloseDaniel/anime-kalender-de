@@ -43,7 +43,7 @@ export function warumOffen(o: OffenLage): { grund: string; zuTun: string } | nul
   const jeFolge = o.gruppe.some((m) => m.folge_nr != null)
   if (o.summenGrund && jeFolge) return offen(o.summenGrund, 'Folgenzählung klären')
   /* Ein Problemtext neben gültigen Paaren ist nur eine Anmerkung. */
-  if (o.zuordnung?.problem && !o.zuordnung.paare.length && !o.summeTraegt && !titelTragen && jeFolge) return offen(o.zuordnung.problem, 'Staffelaufteilung des Anbieters klären')
+  if (!titelTragen && o.zuordnung?.problem && !o.zuordnung.paare.length && !o.summeTraegt && jeFolge) return offen(o.zuordnung.problem, 'Staffelaufteilung des Anbieters klären')
   const kommtAn = o.ids.some((id) => o.nichtGefuehrt.has(id) || o.jeStaffel.get(id)?.length)
   if (!o.anbieterStaffeln || kommtAn) return null
   return offen('keine Folge der Meldung fällt in die Zielstaffeln', 'Staffelaufteilung der Seite prüfen')

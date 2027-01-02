@@ -1469,5 +1469,6 @@ pipeline/check-titel-unter-mehreren.ts
 pipeline/check-titel-unter-mehreren-lauf.ts
 pipeline/check-staffel-abschnitt.ts
 pipeline/check-staffel-abschnitt-lauf.ts
+pipeline/check-netflix-versatz.ts
 pipeline/check-zuordner-gegenprobe.ts
 pipeline/check-dub-seitenadresse.ts

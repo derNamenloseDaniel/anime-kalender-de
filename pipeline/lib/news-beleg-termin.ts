@@ -56,11 +56,11 @@ function stammtVonVorher(q: Quelle, lage: TagLage | undefined): boolean {
  * als die Verschiebung. Eine API-Adresse zeigt ihre eigene Messung, im Fernsehen gibt es keinen Gegenbeweis (`tagAussage`).
  */
 export function ohneTagbeleg(r: Release, lage?: TagLage): (url: string) => boolean {
-  const tag = r.schedule?.firstEpisodeDate
+  const tag = r.schedule.firstEpisodeDate
   const je = new Map((r.quellen ?? []).map((q) => [q.url, q]))
   return (url) => {
     const q = je.get(url)
-    if (!tag || !q || r.platform === 'tv' || istApiAdresse(url)) return false
+    if (!q || r.platform === 'tv' || istApiAdresse(url)) return false
     const aussage = tagAussage(r.platform, q, tag)
     return aussage === 'anderer' || (aussage === 'offen' && stammtVonVorher(q, lage))
   }
@@ -75,16 +75,19 @@ export function belegeZumTag(belege: NewsBeleg[] | undefined, ohneTag: (url: str
 /** Arten, deren `datum` der Tag des Termins ist. */
 const TERMIN_ARTEN: ReadonlySet<NewsArt> = new Set<NewsArt>(['angekuendigt', 'nachgetragen', 'disc', 'kino'])
 
+/** Nannte die Quelle diesen Tag je, heute oder zuerst? */
+const nannteJe = (q: Quelle, tag: string): boolean => [q.sagt, q.ausgabeAm].includes(tag)
+
 /** Die jüngste Seite, die diesen Tag genannt hat, auch eine heute überholte. */
 function nannteDamals(r: Release, tag: string): string | undefined {
-  const nennt = (r.quellen ?? []).filter((q) => istLink(q.url) && tagAussage(r.platform, q, tag) === 'nennt')
+  const nennt = (r.quellen ?? []).filter((q) => istLink(q.url) && nannteJe(q, tag))
   return nennt.sort((a, b) => b.gesehenAm.localeCompare(a.gesehenAm))[0]?.url
 }
 
-/** Nennt die Quelle einen anderen Tag als `tag`? */
+/** Nennt die Quelle einen anderen Tag als `tag`, und nannte sie ihn auch früher nicht? */
 function nenntAnderen(r: Release | undefined, url: string | undefined, tag: string | undefined): r is Release {
   const q = url ? r?.quellen?.find((x) => x.url === url) : undefined
-  return Boolean(r && q && tag && tagAussage(r.platform, q, tag) === 'anderer')
+  return Boolean(r && q && tag && !nannteJe(q, tag) && tagAussage(r.platform, q, tag) === 'anderer')
 }
 
 /**

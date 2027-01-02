@@ -14,7 +14,7 @@ import { festeUhr } from '../tools/feste-uhr.ts'
 import { ignoriereCss } from '../tools/mini-dom.ts'
 import { newsText } from '../worker/src/mail-abschnitte.ts'
 import { baueNews, type NewsHistorie } from './lib/news.ts'
-import { belegZumStand } from './lib/news-beleg-termin.ts'
+import { belegeZumTag, belegZumStand, ohneTagbeleg } from './lib/news-beleg-termin.ts'
 import { meldungsKennung } from './lib/news-felder-fest.ts'
 import { newsRss } from './lib/news-rss.ts'
 
@@ -77,6 +77,9 @@ const T = '2027-02-12'
 fall('sagt den Tag', () => tagAussage('disc', { sagt: T }, T), 'nennt')
 fall('heutige Messung der Produktseite schlägt das alte `sagt` (Sakamoto Days Vol. 3)', () => tagAussage('disc', { sagt: '2027-01-29', ausgabeAm: T }, T), 'nennt')
 fall('letzter Kalender-Abruf schlägt das alte `sagt` (ADN)', () => tagAussage('adn', { sagt: '2027-01-29', bestaetigt: T }, T), 'nennt')
+fall('… auch wenn `sagt` unser alter Termin ist und die Messung heute abweicht (Memories)', () => tagAussage('disc', { sagt: T, ausgabeAm: '2027-02-13' }, T), 'anderer')
+fall('der Kalender-Abruf geht der Produktmessung vor', () => tagAussage('adn', { ausgabeAm: '2027-02-13', bestaetigt: T }, T), 'nennt')
+fall('ein Monat verdeckt den Tag nicht', () => tagAussage('disc', { ausgabeAm: '2027-02', sagt: T }, T), 'nennt')
 fall('ein anderer Tag in `sagt`', () => tagAussage('disc', { sagt: '2027-01-29' }, T), 'anderer')
 fall('ein anderer Tag in `ausgabeAm` (Memories)', () => tagAussage('disc', { ausgabeAm: '2027-02-13' }, T), 'anderer')
 fall('kein Tag bekannt', () => tagAussage('disc', {}, T), 'offen')
@@ -107,6 +110,7 @@ const apothekerin = release('apothecary-diaries-s3-cour1', '2026-10-23', [
 fall('Streaming folgt derselben Regel (Apothekerin Staffel 3)', () => bild(geltend(apothekerin)), { quelle: `${CR}/series/G3KHEVDJ7/the-apothecary-diaries`, belege: [`${CR}/series/G3KHEVDJ7/the-apothecary-diaries`], offen: 0 })
 const TV = `${A2Y}/1088255/tv-guide-52-2026/`
 fall('Fernsehen: der Programmartikel bleibt trotz anderem Sichtungstag', () => bild(geltend(release('auto-572-tv', '2027-01-07', [q(TV, '2026-12-27', { sagt: '2026-12-30' })], { platform: 'tv', releaseType: 'movie' }))), { quelle: TV, belege: [TV], offen: 0 })
+const VR_NEU_ADRESSE = `${A2Y}/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/`
 const ADN = 'https://gw.api.animationdigitalnetwork.com/video/calendar'
 fall('ADN-Kalender: die Messung bleibt, auch mit altem `sagt`', () => geltend(release('adn-1318', '2027-01-07', [q(ADN, '2026-10-01', { sagt: '2026-12-30', gelesenAm: '2027-01-02' })], { platform: 'adn', releaseType: 'weekly', platformUrl: 'https://animationdigitalnetwork.com/de/video/1318-x/1-y' })).belege?.map((b) => [b.url, Boolean(b.messung), b.tagOffen]), [[ADN, true, undefined]])
 
@@ -132,6 +136,7 @@ fall('eine Meldung anderer Art ist keine Verschiebung', () => bild(geltend(koeni
 fall('nach der Verschiebung geändert: er kann den Tag nennen', () => bild(geltend(koenigin({ aktualisiertAm: '2026-12-12' }), verschoben())), beide)
 fall('am Tag vor der neuen Meldung geändert: noch der alte', () => bild(geltend(koenigin({ aktualisiertAm: '2026-12-11' }), verschoben())), nurNeu)
 fall('mit der neuen Meldung dazugekommen: er gilt', () => bild(geltend(koenigin({ gesehenAm: '2026-12-12', aktualisiertAm: undefined }), verschoben())), beide)
+fall('ohne Änderungstag zählt nur, wann er dazukam: noch der alte', () => bild(geltend(koenigin({ aktualisiertAm: undefined }), verschoben())), nurNeu)
 fall('der andere Tag stand erst später da: er gilt', () => bild(geltend(koenigin(), verschoben('2026-12-12'))), beide)
 fall('er nennt den Tag ausdrücklich: er gilt', () => bild(geltend(koenigin({ sagt: KTAG }), verschoben())), beide)
 const SHOP = 'https://shop.example.de/koenigin'
@@ -139,7 +144,15 @@ fall('eine Produktseite zieht mit, sie gilt', () => bild(geltend(koenigin({}, SH
 
 console.log('\nKeine Quelle nennt den Tag (Memories)')
 const MEMORIES = `${ASE}/216207,memories-blu-ray`
-const memories = release('memories-2026-11-18', '2026-11-18', [q(MEMORIES, '2026-10-02', { ausgabeAm: '2026-11-19', veroeffentlichtAm: '2026-09-12' })])
+/* Wie im Bestand: zwei frühere Fassungen der Adresse tragen unseren alten Termin als `sagt`. */
+const memories: Release = {
+  ...release('memories-2026-11-18', '2026-11-18', [q(MEMORIES, '2026-10-02', { ausgabeAm: '2026-11-19', veroeffentlichtAm: '2026-09-12' })]),
+  quellen: [
+    q(MEMORIES, '2026-10-02', { ausgabeAm: '2026-11-19', veroeffentlichtAm: '2026-09-12' }),
+    q(`${ASE}/216207`, '2026-10-01', { stand: 'vermutlich-ueberholt', sagt: '2026-11-18', ausgabeAm: '2026-11-19' }),
+    { url: 'memories-blu-ray', name: 'anisearch.de', gesehenAm: '2026-10-01', stand: 'vermutlich-ueberholt', sagt: '2026-11-18' },
+  ],
+}
 fall('die Meldung bleibt, der Beleg ist als offen markiert, kein Quellenlink', () => bild(geltend(memories)), { quelle: undefined, belege: [MEMORIES], offen: 1 })
 fall('der Satz behauptet keine Quelle', () => newsSatz(geltend(memories), '2026-11-18'), 'Erscheint am 18.11.2026 auf Disc')
 fall('auch die Mail nicht', () => newsText(bauen(memories), 'https://x.test').includes('Quelle:'), false)
@@ -148,6 +161,13 @@ fall('das Gedächtnis merkt sich die Adresse, sonst fiele die überholte Meldung
   bauen(memories, h1)
   return h1.termine?.[memories.slug]?.map((v) => v.quelle)
 }, [MEMORIES])
+
+fall('ohne `sources` gilt weiter, was dasteht, auch überholt', () => geltend({ ...memories, sources: [], quellen: [{ ...memories.quellen![1]!, ausgabeAm: undefined }] }).quelle, `${ASE}/216207`)
+fall('je Adresse: unbekannte und die Messung einer API bleiben, die abweichende nicht', () => {
+  const ohne = ohneTagbeleg(release('x', T, [q(MEMORIES, '2026-10-02', { sagt: '2027-01-29' }), q(ADN, '2026-10-02', { sagt: '2027-01-29' })]))
+  return [MEMORIES, ADN, VR_NEU_ADRESSE].map(ohne)
+}, [true, false, false])
+fall('ohne Belege bleibt es dabei', () => belegeZumTag(undefined, () => true), undefined)
 
 console.log('\n„Neu auf Deutsch“: die überholte Quelle belegt die Fassung weiter')
 fall('alle Dokumente bleiben, keines als offen', () => {
@@ -174,6 +194,10 @@ fall('… zum 17.12.: die richtige bleibt', () => zeige(alt({ datum: '2026-12-17
 fall('der Hinweis auf den neuen Tag führt zu dessen Quelle', () => zeige(alt({ datum: '2026-12-17', ersetzt: { datum: '2027-01-15', release: virgin.slug, quelle: VR_ALT } })).ersetzt, VR_ASE)
 fall('… und ohne Link, wenn keine ihn nannte', () => zeige(alt({ datum: '2026-12-17', ersetzt: { datum: '2026-12-18', release: virgin.slug, quelle: VR_ALT } })).ersetzt, undefined)
 fall('unbekannter Termin und unbekannte Quelle: unverändert', () => [zeige(alt({ release: 'weg', ersetzt: undefined })).quelle, zeige(alt({ quelle: KOENIGIN_ALT })).quelle], [VR_ALT, KOENIGIN_ALT])
+fall('die Produktseite nannte den Tag zuerst und zeigt heute einen anderen: sie bleibt', () => {
+  const r = { ...virgin, quellen: [q(VR_ASE, '2026-11-25', { sagt: '2027-01-15', ausgabeAm: '2027-01-22' })] }
+  return belegZumStand(alt({ quelle: VR_ASE, ersetzt: undefined }), new Map([[virgin.slug, r]])).quelle
+}, VR_ASE)
 fall('ein Rhythmus-Ende ist kein Termin-Tag: unverändert', () => zeige(alt({ art: 'rhythmus' })).quelle, VR_ALT)
 fall('von zwei Quellen zum alten Tag die jüngste, nie eine Kennung ohne Adresse', () => {
   const zwei = { ...virgin, quellen: [...virgin.quellen!, { ...q(KOENIGIN_ALT, '2026-11-20'), sagt: '2027-01-15' }, { url: 'virgin-road-vol-2', name: 'x', gesehenAm: '2026-12-30', sagt: '2027-01-15' }] }

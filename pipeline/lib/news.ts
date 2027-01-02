@@ -135,13 +135,15 @@ function quelleVonRelease(r: Release, ohneTag: (url: string) => boolean = () => 
   const sources = (r.sources ?? []).filter((u) => !ohneTag(u))
   const quellen = (r.quellen ?? []).filter((q) => !ohneTag(q.url))
   const aktuelle = quellen.filter((q) => q.stand === 'aktuell')
+  /* Überholte nur ohne eigene `sources`: Dort steht auch unser früherer Termin als `sagt`, teils an einer Kennung ohne Adresse (Memories). */
+  const rest = r.sources?.length ? aktuelle : quellen
   return (
     belegZumTermin(r) ??
     sources.find((u) => !u.includes('//gw.api.')) ??
     aktuelle.find((q) => !q.url.includes('//gw.api.'))?.url ??
     sources[0] ??
-    quellen.find((q) => !q.url.includes('//gw.api.'))?.url ??
-    quellen[0]?.url
+    rest.find((q) => !q.url.includes('//gw.api.'))?.url ??
+    rest[0]?.url
   )
 }
 

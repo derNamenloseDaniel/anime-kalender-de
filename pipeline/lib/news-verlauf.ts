@@ -185,7 +185,7 @@ export function pflegeTerminverlauf({
   for (const [release, kette] of Object.entries(vergangen)) vergangen[release] = ohneWiederholung(kette)
   const jeSlug = new Map((releases ?? []).map((r) => [r.slug, r]))
   const nurOmu = new Set((releases ?? []).filter(istNurUntertitel).map((r) => r.slug))
-  return verlaufsKette({ zugesagt: synchroBleibtAngekuendigt(datiert, vergangen), vergangen, verlauf, jetztProRelease, nachId, grenze, heute, nurOriginalton, nurOmu, kennungen: new Set(jeSlug.keys()), verschoben: verschobeneDiscs(releases ?? []) }).map((m) => belegZumStand(traegtFestgehaltenesWeiterer(historie.weiterer, m), jeSlug))
+  return verlaufsKette({ zugesagt: synchroBleibtAngekuendigt(datiert, vergangen), vergangen, verlauf, jetztProRelease, nachId, grenze, heute, nurOriginalton, nurOmu, kennungen: new Set((releases ?? []).map((r) => r.slug)), verschoben: verschobeneDiscs(releases ?? []) }).map((m) => belegZumStand(traegtFestgehaltenesWeiterer(historie.weiterer, m), jeSlug))
 }
 
 /**

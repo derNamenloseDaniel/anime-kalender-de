@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { findeFalscheAusgabe, type Zugeordnet } from './lib/prime-ausgabe-falscher-titel.ts'
+import { findeFalscheAusgabe, UNGEKLAERT, type Zugeordnet } from './lib/prime-ausgabe-falscher-titel.ts'
 import { findeFalscheStaffel, type SeitenBeleg, type SeitenTitel } from './lib/prime-seite-andere-staffel.ts'
 
 const P = 'https://www.amazon.de/gp/video/detail/'
@@ -45,9 +45,13 @@ fall('ein belegtes Nein an der falschen Seite zählt ebenso', slayer, [schmied, 
 fall('ohne Sprachurteil trägt der Beleg nichts Falsches', slayer, [schmied, beleg(900104, 'B0SCHMIED2', 11, 1, { dub: undefined })], [])
 fall('„nicht das Werk“ ist schon entschieden', slayer, [schmied, beleg(900104, 'B0SCHMIED2', 11, 1), beleg(900104, 'B0SCHMIED2', 11, 1, { dub: undefined, available: false })], [])
 fall('die gti der zweiten Seite steht nur in amazon-gti-belegt.json', slayer, [beleg(900103, 'B0SCHMIED1', 11), beleg(900104, 'B0SCHMIED2', 11, 1)], ['900104 B0SCHMIED2 11/8 eher 900103'], {}, { 'amazon:b0schmied1': gti(1) })
+fall('die gti beider Seiten steht nur in amazon-gti-belegt.json', slayer, [beleg(900103, 'B0SCHMIED1', 11), beleg(900104, 'B0SCHMIED2', 11)], ['900104 B0SCHMIED2 11/8 eher 900103'], {}, { 'amazon:b0schmied1': gti(1), 'amazon:b0schmied2': gti(1) })
+fall('ohne Seite in der Notiz zählt die Adresse', slayer, [beleg(900104, 'B0SLAYER26', 26, undefined, { note: 'Tonspuren: alle 26 Folgen geprüft' })], ['900104 B0SLAYER26 26/8 eher 900101'])
 fall('zwei Folgen mehr sind OVAs', [titel(900103, 900101, 10), titel(900104, 900101, 8)], [beleg(900103, 'B0SCHMIED1', 10, 1), beleg(900104, 'B0SCHMIED2', 10, 1)], [])
 fall('ein Titel ohne Folgenzahl ist nicht messbar', [titel(900103, 900101, 11), titel(900104, 900101, undefined)], [schmied, beleg(900104, 'B0SCHMIED2', 11, 1)], [])
 fall('ein Besitzer ohne Folgenzahl erklärt nichts', [titel(900102, 900101, 11), titel(900103, 900101, undefined), titel(900104, 900101, 8), titel(900105, 900101, 11)], [schmied, beleg(900104, 'B0SCHMIED2', 11, 1)], [])
+
+fall('eine unbekannte Folgenzahl ergänzt nichts', [titel(900103, 900101, 10), titel(900104, 900101, 7), titel(900105, 900101, undefined)], [beleg(900103, 'B0SCHMIED1', 11, 1), beleg(900104, 'B0SCHMIED2', 11, 1)], [])
 
 /* JoJo: 48 Folgen sind 24 + 24, die zwei Titel mit 39 tragen die Seite zu Unrecht. */
 const jojo = [titel(900110, 900110, 26), titel(900111, 900110, 24, 'B0STARDUST'), titel(900112, 900110, 24, 'B0STARDUST'), titel(900113, 900110, 39), titel(900114, 900110, 39)]
@@ -74,6 +78,9 @@ fall('zwei halbe Staffeln', braut, brautBelege, [])
 assert.deepEqual(findeFalscheStaffel(braut, brautBelege), [], 'zwei halbe Staffeln auch in der Prüfung der gezeigten Wege')
 assert.deepEqual(findeFalscheStaffel([braut[0]!, titel(900151, 900150, 11, 'B0BRAUT024'), braut[2]!], brautBelege).map((f) => f.gehoertEher), [900150, 900150], 'Gegenfall: 11 + 12 ergibt nicht 24')
 fall('Sammelseite aus drei Titeln', [titel(900160, 900160, 13), titel(900161, 900160, 11, 'B0SAMMEL24'), titel(900162, 900160, 12, 'B0SAMMEL24'), titel(900163, 900160, 1, 'B0SAMMEL24')], [beleg(900161, 'B0SAMMEL24', 24)], [])
+fall('ein Träger außerhalb des Bestands zählt für die Sammelseite nichts', [titel(900160, 900160, 24), titel(900161, 900160, 11, 'B0SAMMEL24'), titel(900162, 900160, 12, 'B0SAMMEL24')], [beleg(900161, 'B0SAMMEL24', 24), beleg(900199, 'B0SAMMEL24', 24)], ['900161 B0SAMMEL24 24/11 eher 900160', '900162 B0SAMMEL24 24/12 eher 900160'])
+/* Die Liste der ungeklärten Paare soll nur kürzer werden; ein neues Paar braucht einen Grund und eine Zeile hier. */
+assert.deepEqual(Object.keys(UNGEKLAERT), ['20458 B0CN3Q9DH8', '136829 B0CJRYSM4P', '136829 B0CJS1WJHC'])
 
 /* Der echte Aufrufer als Prozess: Die Bestandswache liest Meldungen, gti-Liste und Sperrliste, warnt und nennt die ungeklärten Paare getrennt. */
 const waechter = fileURLToPath(new URL('./check-zuordnung-fremd-bestand.ts', import.meta.url))

@@ -60,7 +60,7 @@ function lageVon(titles: readonly SeitenTitel[], belege: readonly SeitenBeleg[],
 const reiheOhne = (t: SeitenTitel, lage: Lage): SeitenTitel[] => (lage.reihen.get(t.franchiseId ?? -1) ?? []).filter((u) => u.id !== t.id)
 
 /** Hat der Titel genau `n` Folgen, allein oder zusammen mit einem zweiten Titel seiner Reihe? */
-const erklaert = (t: SeitenTitel, n: number, lage: Lage): boolean => t.episodes === n || reiheOhne(t, lage).some((u) => (t.episodes ?? 0) + (u.episodes ?? 0) === n)
+const erklaert = (t: SeitenTitel, n: number, lage: Lage): boolean => t.episodes === n || reiheOhne(t, lage).some((u) => t.episodes! + (u.episodes ?? 0) === n)
 
 /** Alle Titel, an denen die Seite oder eine andere Seite derselben Ausgabe steht. */
 function titelDerAusgabe(seite: string, lage: Lage): SeitenTitel[] {
@@ -83,7 +83,7 @@ function besitzer(t: SeitenTitel, seite: string, n: number, lage: Lage): number 
   return genau.length === 1 ? genau[0]!.id : undefined
 }
 
-export function findeFalscheAusgabe(titles: readonly SeitenTitel[], belege: readonly SeitenBeleg[], zugeordnet: Zugeordnet = {}, belegt: GtiBelegt = {}): FalscheStaffel[] {
+export function findeFalscheAusgabe(titles: readonly SeitenTitel[], belege: readonly SeitenBeleg[], zugeordnet: Zugeordnet, belegt: GtiBelegt): FalscheStaffel[] {
   const lage = lageVon(titles, belege, zugeordnet, belegt)
   const folgen = folgenJeSeite(belege)
   const verneint = new Set(belege.filter((b) => b.available === false).map((b) => `${b.anilistId} ${seiteDesBelegs(b)}`))

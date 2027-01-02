@@ -6,10 +6,11 @@ import { alsTitel, type CartoonEintrag } from '../lib/cartoons.ts'
 import { ohneTote } from '../lib/cartoon-aufnahme.ts'
 import { verschiebungenAnwenden } from '../lib/disc-verschiebungen.ts'
 import { verschiebungsArtikelVonHand, mitHandartikeln } from '../lib/disc-verschiebungen-hand.ts'
-import { discIndexLaden } from '../lib/disc-ean.ts'
+import { discIndexLaden, type DiscIndex } from '../lib/disc-ean.ts'
 import { discAufGeschwisterUmhaengen } from '../lib/disc-geschwister.ts'
 import type { DiscAusgabe } from '../lib/disc-termin.ts'
 import { discsAusListenImBau } from '../lib/disc-aus-uebersicht.ts'
+import { auslandsausgabenEntfernen } from '../lib/disc-auslandsausgabe.ts'
 import { aniSearchDatumAnwenden, veroeffentlichungstage, verschiebungstage } from '../lib/disc-anisearch-datum.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { meldungenFuerBau } from '../lib/deutsch-termin-offen.ts'
@@ -84,6 +85,7 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (verschoben.length) log(`${verschoben.length} Disc-Termine laut Anime2You verschoben: ${verschoben.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   /* Erst nach den Verschiebungen (die vorhandenen Discs tragen ihren Tag) und vor dem aniSearch-Tag: der gilt auch für die neuen Ausgaben. */
   const listenOffen = discsAusListenImBau(releases, titles, verschiebungsArtikel, quellenHistorieLaden())
+  auslandsausgabenMelden(releases, discIndex)
   const neuerBeiAniSearch = aniSearchDatumAnwenden(releases, discIndex, veroeffentlichungstage(rohVorschlaege.proposals ?? []), todayIso(), quellenHistorieLaden(), verschiebungstage(verschiebungsArtikel))
   if (neuerBeiAniSearch.length) log(`${neuerBeiAniSearch.length} Disc-Termine laut aniSearch (später gelesen als die Anime2You-Meldung): ${neuerBeiAniSearch.map((v) => `${v.name} (${v.von} → ${v.nach})`).join(', ')}`)
   juengereMeldungImBau(releases, rohVorschlaege.proposals ?? [])
@@ -118,6 +120,11 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (ausTv.length) log(`${ausTv.length} TV-Termine aus Programmseiten und TV-Guides: ${ausTv.map((r) => `${r.name} (${r.sender})`).join(', ')}`)
 
   quellenPflegen(releases)
+}
+
+function auslandsausgabenMelden(releases: Release[], discIndex: DiscIndex): void {
+  const weg = auslandsausgabenEntfernen(releases, discIndex)
+  if (weg.length) warn(`${weg.length} Disc-Termine entfallen, ihre einzige Quelle ist eine ausländische Ausgabe: ${weg.join(', ')}`)
 }
 
 function meldeUebernommene(neu: Release[]): void {

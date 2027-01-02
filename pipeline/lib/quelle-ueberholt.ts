@@ -42,3 +42,12 @@ export function sagtFolgtAusgabe(r: Pick<Release, 'platform'>, quellen: Quelle[]
   if (r.platform !== 'disc') return quellen
   return quellen.map((q) => ((q.stand ?? 'aktuell') === 'aktuell' && ISO_TAG.test(q.ausgabeAm ?? '') && ISO_TAG.test(q.sagt ?? '') && q.sagt !== q.ausgabeAm ? { ...q, sagt: q.ausgabeAm } : q))
 }
+
+/**
+ * **Die Titelseite schlägt eine ältere Lesung der Artikelseite** (02.01.2027, I Parry Everything!: Titelseite 08.02.2027, Artikel zuletzt im Oktober gelesen mit 14.12.2026).
+ * Hat dieser Bau den Tag einer aniSearch-Ausgabe gesetzt (`sagt` an der frischen Quelle), zieht `ausgabeAm` mit; sonst stellte `sagtFolgtAusgabe` den alten Tag wieder her.
+ */
+export function ausgabeFolgtTitelseite(frisch: readonly Quelle[], quellen: Quelle[]): Quelle[] {
+  const je = new Map(frisch.flatMap((q) => (q.sagt && /anisearch\.de\/article\//.test(q.url) ? [[q.url, q.sagt] as const] : [])))
+  return quellen.map((q) => (q.ausgabeAm && je.has(q.url) ? { ...q, ausgabeAm: je.get(q.url) } : q))
+}

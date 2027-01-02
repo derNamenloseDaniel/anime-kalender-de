@@ -20,7 +20,7 @@ const artikelZu = (a: DiscAusgabeRoh, index: DiscIndex): DiscIndex['artikel'][st
 const nurMagazin = (r: Pick<Release, 'sources'>): boolean => r.sources.every((u) => /^https:\/\/(?:www\.)?(?:anime2you|anisearch)\.de\//.test(u))
 
 /** 31.12. und „März 2027“ (Tag 00) sind Platzhalter, keine Tage. */
-const echterTag = (t: string): boolean => !/-(?:12-31|00)$/.test(t)
+export const echterTag = (t: string): boolean => !/-(?:12-31|00)$/.test(t)
 
 /** Ein Band im Namen muss derselbe sein; ohne Nummer genügt der gemeinsame frühere Tag. */
 function gleicherBand(r: Pick<Release, 'name'>, a: DiscAusgabeRoh): boolean {

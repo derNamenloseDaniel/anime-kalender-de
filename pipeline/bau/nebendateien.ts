@@ -31,7 +31,8 @@ import { quellenName, quellenZusammenfuehren, type Vorschlag, meldungenAus } fro
 import { mehrdeutigeMeldungenZeile, reihenZuordnungZeile } from '../lib/meldungen-ohne-release-zeilen.ts'
 import { reihenFuerKatalog } from './titel-hilfen.ts'
 import { mitArtikeldaten, type BelegGedaechtnis } from '../lib/beleg-lesung.ts'
-import { mitUeberholtDurchTermin, sagtFolgtAusgabe } from '../lib/quelle-ueberholt.ts'
+import { ausgabeFolgtTitelseite, mitUeberholtDurchTermin, sagtFolgtAusgabe } from '../lib/quelle-ueberholt.ts'
+import { nurUeberholteKennzeichnen } from '../lib/termin-nur-ueberholt.ts'
 import { behalteLesetag, ladeAdnLesetage, mitLesetag, ohneFehlzuordnung } from './adn-lesetag.ts'
 import { keinAnimeFehler, keinAnimeVonHand } from './ohne-beleg.ts'
 import { adressenAusJustwatch, kanalStattAnbieter } from './westlich-adressen.ts'
@@ -469,8 +470,11 @@ export function quellenPflegen(releases: Release[]): void {
     const zusammen = mitUeberholtDurchTermin(release, quellenZusammenfuehren(alt, neu, release.platform === 'disc'))
     historie[release.slug] = zusammen
     /* Erst nach den Artikeldaten: `ausgabeAm` ist die heutige Messung der Seite; folgt `sagt` ihr, greift die Stütze des Termins erneut. */
-    release.quellen = mitUeberholtDurchTermin(release, sagtFolgtAusgabe(release, mitArtikeldaten(zusammen, lesungen, release.titleId)))
+    release.quellen = mitUeberholtDurchTermin(release, sagtFolgtAusgabe(release, ausgabeFolgtTitelseite(roh, mitArtikeldaten(zusammen, lesungen, release.titleId))))
   }
+
+  const nurUeberholte = nurUeberholteKennzeichnen(releases)
+  if (nurUeberholte.length) warn(`${nurUeberholte.length} Termine tragen „≈“, weil jede ihrer Quellen einen anderen Tag nennt: ${nurUeberholte.join(', ')}`)
 
   writeJson(QUELLEN_HISTORIE, historie, true)
   const ueberholt = Object.values(historie)

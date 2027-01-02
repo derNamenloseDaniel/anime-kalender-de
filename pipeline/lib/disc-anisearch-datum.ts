@@ -12,10 +12,12 @@
  * Tag nennt, sagen die Belege des Termins oder der Artikel selbst (`tagSeit`, `anisearch-tag-seit.ts`), damit die Regel auch bei neuen Einträgen greift.
  *
  * **Außer aniSearch ist schon weiter** (02.01.2027): Hat die Seite unseren Tag selbst genannt und wieder verlassen, gilt ihr späterer Tag (`disc-anisearch-weiter.ts`).
+ * **Ist sie die einzige Quelle**, gilt immer, was sie heute nennt (`disc-einzige-quelle.ts`).
  */
 import type { Quelle, Release } from '../../shared/types.ts'
 import { discNummer } from './disc-termin.ts'
 import { istUeberholt, ueberholteMeldungen, weitererTag, type WeitererTag } from './disc-anisearch-weiter.ts'
+import { tagDerEinzigenQuelle, tagJeArtikel } from './disc-einzige-quelle.ts'
 import { buyUrlNachVerschiebung, discIndexLaden, type DiscIndex } from './disc-ean.ts'
 import { quellenName } from './meldungen.ts'
 import { readJson } from './util.ts'
@@ -166,9 +168,10 @@ export function aniSearchDatumAnwenden(
 ): { name: string; von: string; nach: string }[] {
   const geaendert: { name: string; von: string; nach: string }[] = []
   const ueberholt = ueberholteMeldungen(releases, index)
+  const tage = tagJeArtikel(index)
   const gueltig = (r: Release): WeitererTag | undefined => {
     const termin = aniSearchTermin(r, index)
-    return weitererTag(r, index) ?? (termin && aniSearchGewinnt(r, termin, veroeffentlicht, heute, historie, verschoben, ueberholt) ? termin : undefined)
+    return weitererTag(r, index) ?? tagDerEinzigenQuelle(r, tage) ?? (termin && aniSearchGewinnt(r, termin, veroeffentlicht, heute, historie, verschoben, ueberholt) ? termin : undefined)
   }
   releases.forEach((r, i) => {
     const termin = r.releaseType === 'disc' ? gueltig(r) : undefined

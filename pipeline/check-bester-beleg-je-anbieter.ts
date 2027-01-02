@@ -89,12 +89,14 @@ try {
   console.log('\nMehrere gute Seiten')
   const datum = [ja(A, 'B0AELTER01', '2026-09-01'), ja(A, 'B0JUENGST1', '2026-12-01'), ja(A, 'B0AELTER02', '2026-10-01')]
   pruefe('gleich gut: die jüngste', einer(datum), 'B0JUENGST1:true')
-  pruefe('deutscher Beleg vor einer jüngeren Kanal-Seite', einer([ja(A, 'B0DEUTSCH1', '2026-08-24'), kanal(A, 'B0KANAL001', '2026-12-26')]), 'B0DEUTSCH1:true')
-  pruefe('… auch in umgekehrter Reihenfolge', einer([kanal(A, 'B0KANAL001', '2026-12-26'), ja(A, 'B0DEUTSCH1', '2026-08-24')]), 'B0DEUTSCH1:true')
+  pruefe('Kanal-Seite jünger als ein deutscher Beleg: die jüngere (die andere bringt die Meldung mit)', einer([kanal(A, 'B0KANAL001', '2026-12-26'), ja(A, 'B0DEUTSCH1', '2026-08-24')]), 'B0KANAL001:undefined')
+  pruefe('deutscher Beleg jünger als die Kanal-Seite: der deutsche', einer([ja(A, 'B0DEUTSCH1', '2026-12-27'), kanal(A, 'B0KANAL001', '2026-12-26')]), 'B0DEUTSCH1:true')
   const nein = zeile(A, 'B0OHNEDEUT', '2026-12-26', { dub: false })
   pruefe('deutscher Beleg vor einem jüngeren Nein an anderer Seite', einer([ja(A, 'B0DEUTSCH1', '2026-08-24'), nein]), 'B0DEUTSCH1:true')
-  pruefe('Kanal-Seite gegen jüngeres Nein an anderer Seite: das jüngere', einer([nein, kanal(A, 'B0KANAL001', '2026-12-25')]), 'B0OHNEDEUT:false')
-  pruefe('Kanal-Seite gegen älteres Nein an anderer Seite: das jüngere', einer([kanal(A, 'B0KANAL001', '2026-12-27'), nein]), 'B0KANAL001:undefined')
+  pruefe('… auch am selben Tag, das Nein zuletzt in der Datei (Eureka Seven)', einer([ja(A, 'B0DEUTSCH1', '2026-12-26'), nein]), 'B0DEUTSCH1:true')
+  pruefe('Kanal-Seite vor einem jüngeren Nein an anderer Seite', einer([nein, kanal(A, 'B0KANAL001', '2026-12-25')]), 'B0KANAL001:undefined')
+  pruefe('… in umgekehrter Reihenfolge', einer([kanal(A, 'B0KANAL001', '2026-12-25'), nein]), 'B0KANAL001:undefined')
+  pruefe('nur Seiten ohne deutschen Ton: die jüngere', einer([nein, zeile(A, 'B0OHNEDEU2', '2026-12-25', { dub: false })]), 'B0OHNEDEUT:false')
   pruefe('steht schon ein Weg, kommt keiner dazu', einer([kanal(A, 'B0KANAL001', '2026-12-26'), kanal(A, 'B0KANAL002', '2026-12-26')], ['B0KANAL002']), 'B0KANAL002:undefined')
 
   console.log('\nEin Nein zum ganzen Anbieter gilt weiter')

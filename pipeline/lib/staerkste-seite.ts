@@ -69,16 +69,17 @@ function giltGegen(nein: DubCheck, c: SeitenBeleg): boolean {
 /**
  * Der Handbeleg, dessen Seite der Weg wird: aus allen Belegen eines Titels bei einem Anbieter der beste, der einen Weg trägt (02.01.2027).
  * Eine gesperrte, nicht verfügbare oder tote Seite scheidet aus und verdrängt keine andere (Super Wings Staffel 2: B0H43XDZTD gesperrt,
- * B0FR6LJJH8 mit 49 Folgen, beide am 26.11.2026 gelesen). Danach steht ein deutscher Beleg vor einer Seite ohne Urteil (Kanal) oder mit Nein,
- * sonst gilt `ersetztBeleg`: der jüngere. Ein Nein zum ganzen Anbieter sperrt alles, was nicht jünger ist (`giltGegen`).
+ * B0FR6LJJH8 mit 49 Folgen, beide am 26.11.2026 gelesen). Eine Seite ohne deutschen Ton steht hinter jeder anderen, sonst gilt `ersetztBeleg`:
+ * der jüngere. Ein Ja geht einer jüngeren Kanal-Seite nicht vor: Deren Weg käme sonst nirgends her, die Ja-Seite bringt die Meldung mit
+ * (Yu-Gi-Oh! GX, Plus-Sized Elf). Ein Nein zum ganzen Anbieter sperrt alles, was nicht jünger ist (`giltGegen`).
  */
 export function besterWegBeleg(belege: DubCheck[], istTot: (url: string) => boolean): SeitenBeleg | undefined {
   const anbieterNein = belege.filter((c) => !nenntSeite(c) && urteilVon(c) === 'nein')
   let bester: SeitenBeleg | undefined
   for (const c of belege) {
     if (c.available === false || !nenntSeite(c) || istTot(c.url) || anbieterNein.some((n) => giltGegen(n, c))) continue
-    const andererTon = bester !== undefined && (bester.dub === true) !== (c.dub === true)
-    if (andererTon ? c.dub === true : ersetztBeleg(bester, c)) bester = c
+    const nurEinNein = bester !== undefined && (bester.dub === false) !== (c.dub === false)
+    if (nurEinNein ? c.dub !== false : ersetztBeleg(bester, c)) bester = c
   }
   return bester
 }

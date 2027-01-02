@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2027-01-01T20:47:04.550Z",
+ "erzeugtAm": "2027-01-01T23:12:43.861Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1588,
-   "gesamt": 1619,
-   "offen": 31,
+   "gemeldet": 1580,
+   "gesamt": 1605,
+   "offen": 25,
    "ohneSeite": 6,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
@@ -16,8 +16,14 @@
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/B0HKLZZ54Y",
+   "ziel": "https://www.amazon.de/gp/video/detail/B0HG69RT1Y",
    "ziele": [
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0HG69RT1Y",
+     "titel": "Die sieben Ritter des Königreichs der Marronniers",
+     "seit": "2027-01-02",
+     "erneut": "Fällig seit 02.01.: Folge 13 mit deutschem Ton da? Bitte melden"
+    },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HKLZZ54Y",
      "titel": "Devils' Crest",
@@ -37,14 +43,14 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …K2XKR3",
-     "seit": "2026-12-11",
-     "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
+     "seit": "2027-01-02",
+     "erneut": "Synchro läuft noch: am 2026-12-26 deutsch bis Folge 11 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/0OPTCDPN7UYNAUNUCD1KACDL6P",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …ACDL6P",
-     "seit": "2026-12-11",
-     "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
+     "seit": "2027-01-02",
+     "erneut": "Synchro läuft noch: am 2026-12-26 deutsch bis Folge 11 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/dp/B0F27TQK68",
@@ -124,7 +130,7 @@
      "titel": "Blade Runner 2022 - Blackout (ブレードランナー ブラックアウト 2022)"
     }
    ],
-   "naechster": "Devils' Crest",
+   "naechster": "Die sieben Ritter des Königreichs der Marronniers",
    "bekannt": {
     "B0FC7GPC31": 13,
     "B0DGGZSKRM": 13,
@@ -215,6 +221,7 @@
     "B0DMDWHYBC": 24,
     "B0GZ5Q2Z5F": 12,
     "B0DHCNTKCR": 12,
+    "B0CJCL64CK": 12,
     "B0CH5Y7YDV": 12,
     "B0CH4WG3W1": 13,
     "B0883CSMBB": 13,
@@ -251,6 +258,7 @@
     "B0D19WGZ6Z": 12,
     "B08HSHY3QF": 13,
     "B0DJBMLXCY": 8,
+    "B0DNGCWNTR": 12,
     "B0CH8Y33YD": 12,
     "B0CH9DBWF7": 12,
     "B0CHG2BMHJ": 12,
@@ -262,6 +270,7 @@
     "B0B8T48JNZ": 13,
     "B0FV2DT45Q": 12,
     "B0DFH48ZSP": 12,
+    "B0HLSJNZNQ": 12,
     "B0CH3V1LLS": 24,
     "B0CH889WXL": 12,
     "B0FY44LDNK": 1,
@@ -280,6 +289,7 @@
     "B0F2JH4Y5M": 13,
     "B0CHN38LC1": 13,
     "B0B5M7HJ1K": 24,
+    "B0CX8P2X35": 12,
     "B0CFK9Z37P": 13,
     "B0CW36HBFY": 12,
     "0JGAZGWGB8P5U7ATA79IKTYIF8": 12,
@@ -290,6 +300,7 @@
     "B0D2D9Z3NR": 13,
     "B0CJHHPC2F": 12,
     "B0C7NSMB25": 12,
+    "B0CHN2GW12": 10,
     "B07XYDCVFK": 12,
     "B0G29XKNY3": 1,
     "B0CJN3VCHV": 12,
@@ -340,6 +351,7 @@
     "B0CH3B7PZG": 12,
     "B0CGW75JRG": 12,
     "B0CB214NHF": 12,
+    "B0CHQ4LRQ3": 24,
     "B0CH7KYKTZ": 12,
     "B0CK5QPP1M": 2,
     "B0B8SLRX6J": 12,
@@ -354,6 +366,7 @@
     "B0B6SVRZSS": 12,
     "B0CWF24FSQ": 12,
     "B0CGZWVSN5": 24,
+    "B0DXV8Q1CP": 13,
     "B0CHMFRBLB": 12,
     "B0C9THMX4D": 12,
     "B0B6GH3ZK4": 20,
@@ -397,6 +410,7 @@
     "B0CJP8Z668": 12,
     "B0DHKSQW3Z": 25,
     "B0CK2PTL73": 25,
+    "B0HCDFWTJB": 12,
     "B0CGTHDMWV": 12,
     "B0CGPJ4GTS": 12,
     "B0H4C7LCXK": 24,
@@ -417,6 +431,7 @@
     "B0CG88BR31": 12,
     "B0CXF97V2H": 12,
     "B0CKC2M8TX": 13,
+    "B0CJ5P7PRX": 12,
     "B0CJG3W6R5": 12,
     "B0CWVNK2GG": 12,
     "B0CM966R9V": 24,
@@ -499,9 +514,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 1032,
-   "gesamt": 1111,
-   "offen": 79,
+   "gemeldet": 992,
+   "gesamt": 1061,
+   "offen": 69,
    "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81272431",
    "ziele": [
@@ -676,14 +691,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/70254353",
-     "titel": "Kleine Prinzessin",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/80044965",
      "titel": "Oonas und Babas Insel",
      "staffeln": [
@@ -724,14 +731,6 @@
      "staffeln": [
       2,
       3
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80108159",
-     "titel": "Fragestunde mit den StoryBots",
-     "staffeln": [
-      2
      ],
      "film": false
     },
@@ -804,14 +803,6 @@
     {
      "url": "https://www.netflix.com/title/80227705",
      "titel": "Pettersson und Findus",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81050118",
-     "titel": "LEGO Friends - Freundinnen auf Mission",
      "staffeln": [
       2
      ],
@@ -928,8 +919,8 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 351,
-   "gesamt": 352,
+   "gemeldet": 336,
+   "gesamt": 337,
    "offen": 1,
    "ohneSeite": 15,
    "ziel": "https://www.disneyplus.com/browse/entity-b4164759-c6f0-4a75-a66b-ea37ab71ab6a",

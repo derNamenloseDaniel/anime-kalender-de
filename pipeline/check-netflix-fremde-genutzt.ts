@@ -10,7 +10,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { BEKANNT, findeGenutzteFremde, ladeGenutzteFremde, netflixAdresse, teileFunde } from './lib/netflix-fremde-genutzt.ts'
+import { BEKANNT, EIGENE, findeGenutzteFremde, ladeGenutzteFremde, netflixAdresse, teileFunde } from './lib/netflix-fremde-genutzt.ts'
 
 let fehler = 0
 let faelle = 0
@@ -93,6 +93,18 @@ try {
   pruefe('teileFunde: D steht in BEKANNT ohne Fund, A nicht veraltet', teil.veraltet.join() === D, teil.veraltet)
   pruefe('teileFunde: alles bekannt, nichts neu', teileFunde(funde, { [A]: 'g', [B]: 'g', [C]: 'g' }).neu.length === 0)
   pruefe('BEKANNT: höchstens neun Altfälle (darf nur sinken), jeder mit Grund', Object.keys(BEKANNT).length <= 9 && Object.values(BEKANNT).every((g) => g.length > 30), Object.keys(BEKANNT).length)
+
+  // Eigene Seite: frei ist nur der Besitzer
+  const mitBesitzer = (titel: number) => teileFunde(funde, {}, { [B]: { titel, grund: 'g' } }).neu.map((f) => f.adresse).join()
+  pruefe('eigene Seite: der Beleg des Besitzers ist kein Fund, andere Adressen bleiben', mitBesitzer(900001) === [A, C].join(), mitBesitzer(900001))
+  pruefe('eigene Seite: der Beleg eines anderen Titels bleibt ein Fund', mitBesitzer(900002) === [A, B, C].join(), mitBesitzer(900002))
+  const geteilt = teileFunde(funde, {}, { [C]: { titel: 99, grund: 'g' } }).neu.map((f) => f.adresse).join()
+  pruefe('eigene Seite: Besitzer und ein zweiter Titel: bleibt ein Fund', geteilt === [A, B, C].join(), geteilt)
+  const nurListe = teileFunde(funde, {}, { [A]: { titel: 1, grund: 'g' } }).neu.map((f) => f.adresse).join()
+  pruefe('eigene Seite: nur die Staffelliste nutzt sie: kein Fund', nurListe === [B, C].join(), nurListe)
+  const louds = (belege: number[]) => teileFunde([{ adresse: '81186971', richtig: N('81184735'), staffelliste: true, belege }]).neu.length
+  pruefe('Louds 81186971: eigener Beleg frei, Barbie dort weiter rot', [louds([-68073]), louds([-211638]), louds([-211638, -68073])].join() === '0,1,1')
+  pruefe('EIGENE: jede Seite mit Besitzer und Messung, keine zugleich in BEKANNT', Object.entries(EIGENE).every(([a, e]) => e.titel !== 0 && e.grund.length > 60 && !(a in BEKANNT)))
 
   // Prozess: die Bestandsprüfung gegen die Kulisse (cwd = Kulisse, AK_ROOT = Kulisse)
   const tsx = createRequire(join(dirname(fileURLToPath(import.meta.url)), '..', 'package.json')).resolve('tsx/cli')

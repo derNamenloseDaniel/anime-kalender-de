@@ -51,9 +51,16 @@ const beide = funde(ALT, NEU, liste(['p', '  dep\n', 2]), liste(['p', '  dep\n',
 pruefe('unklar, welcher Mutant welcher war: ohne Vorschlag, Kandidaten genannt', gleich(kurz(beide), [['p', 6, null], ['p', 6, null]]) && gleich(beide[0].kandidaten, [4]), JSON.stringify(beide))
 pruefe('Zeile an der Basis gelöscht: keine Vermutung', gleich(funde(ALT, quelle('a', 'b', '  dep', 'c', '  dep'), L_ALT, liste(['erster', '  dep\n', 5])), []))
 
+// Eine Liste über zwei Dateien, nur q.ts hat sich geändert: q wird verglichen, der in r.ts umgesetzte Anker ist eine gewollte Berichtigung.
+const einGeaendert = listeAbweichungen(liste(['q', '  dep\n', 6], ['r', '  dep\n', 4, 'r.ts']), stand({ 'q.ts': ALT, 'r.ts': ALT }, { 'q.ts': NEU, 'r.ts': ALT }, liste(['q', '  dep\n', 2], ['r', '  dep\n', 2, 'r.ts'])))
+pruefe('zwei Dateien, eine unverändert: nur die geänderte wird verglichen', gleich(kurz(einGeaendert), [['q', 6, 4]]), JSON.stringify(einGeaendert))
+pruefe('eine von zwei Zeilen der Gruppe gelöscht: keine Vermutung über die andere', gleich(funde(ALT, quelle('  dep', 'a', '  dep', 'b', 'c'), PAAR, liste(['p', '  dep\n', 1], ['p', '  dep\n', 1])), []))
+const ohneZiel = setzeAbweichungen(liste(['p', '  dep\n', 6], ['p', '  dep\n', 6]), beide, () => NEU)
+pruefe('ohne eindeutiges Ziel bleibt die Liste, wie sie ist', ohneZiel.geaendert === 0 && ohneZiel.text === liste(['p', '  dep\n', 6], ['p', '  dep\n', 6]), ohneZiel.text)
+
 const vorher = liste(['q.ts:2 erster', '  dep\n', 6], ['bleibt', 'b', 3])
 const gesetzt = setzeAbweichungen(vorher, funde(ALT, NEU, liste(['q.ts:2 erster', '  dep\n', 2], ['bleibt', 'b', 3]), vorher), () => NEU)
-pruefe('Setzen ändert nur den falschen Anker (Zeile und zeilentext)', gesetzt.geaendert === 1 && JSON.parse(gesetzt.text)[0].zeile === 4 && gesetzt.text.split('\n')[2] === vorher.split('\n')[2], gesetzt.text)
+pruefe('Setzen ändert nur den falschen Anker (Zeile und zeilentext)', gesetzt.geaendert === 1 && JSON.parse(gesetzt.text)[0].zeile === 4 && JSON.parse(gesetzt.text)[0].zeilentext === 'a\ndep' && gesetzt.text.split('\n')[2] === vorher.split('\n')[2], gesetzt.text)
 
 // ---- Wahl der Basis
 const fragen = (antworten) => (args) => antworten[args.slice(1).join(' ')] ?? null

@@ -11,6 +11,7 @@ import ts from 'typescript'
 import { setzePrimeTeile, type TeileBilanz } from './bau/13-1-prime-teile.ts'
 import { alsDateien, BAKUGAN, HYOUKA, LAYTON, NANA, PERRINE, POKEMON_XY, TUMBLE_LEAF, ZEXAL, type EchterTitel } from './fixtures/prime-teile.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
+import { merkeGesperrte } from './lib/staffelseite-gesperrt.ts'
 import { folgenLeser } from './lib/prime-teile-folgen.ts'
 import { teileDesTitels } from './lib/prime-teile.ts'
 import type { StreamLink, Title } from '../shared/types.ts'
@@ -59,6 +60,7 @@ assert.equal(teile(werk(20, A, B)), 'SEITEA 1–6 | SEITEB 7–12')
 assert.equal(teile(werk(20, A, seite('SEITEB', '- - - - - -'))), 'SEITEA 1–6 | SEITEB: keine Folge zugeordnet')
 assert.equal(teile(werk(20, A, seite('SEITEB', 'F F F F F F'))), 'SEITEA 1–6 | SEITEB: Folgen eines anderen Titels')
 assert.equal(teile(werk(20, A, seite('SEITEB', '- - 9 - - -'))), 'SEITEA 1–6 | SEITEB: zu wenige Folgen zugeordnet', 'ein Treffer belegt keine Reihenfolge')
+assert.equal(teile(werk(20, A, seite('SEITEB', '7 -'))), 'SEITEA 1–6 | SEITEB: zu wenige Folgen zugeordnet', 'auch nicht auf einer Seite mit zwei Folgen')
 assert.equal(teile(werk(20, A, seite('SEITEB', '- - 9 10 - -'))), 'SEITEA 1–6 | SEITEB: zu wenige Folgen zugeordnet', 'zwei von sechs')
 assert.equal(teile(werk(20, A, seite('SEITEB', '- - 9 10 11 -'))), 'SEITEA 1–6 | SEITEB 7–11', 'die Hälfte genügt; vorn schließt die Seite an, hinten steht nichts')
 assert.equal(teile(werk(40, A, seite('SEITEB', '8 10 12 14 16 18'))), 'SEITEA 1–6 | SEITEB: zu wenige Folgen zugeordnet', 'sechs Spannen sind Folgentitel, die nicht passen')
@@ -68,6 +70,12 @@ assert.equal(teile(werk(20, A, seite('SEITEB', '1 2 3 4 5 6'))), 'SEITEA 1–6 |
 assert.equal(teile(werk(20, A, seite('SEITEB', '6 7 8 9 10 11'))), 'SEITEA 1–6 | SEITEB: dieselben Folgen wie eine andere Seite', 'auch bei einer gemeinsamen Folge')
 assert.equal(teile(werk(20, A, seite('SEITEB', '7 8', { gemeldet: '7 8 9 10 11', anzahl: 4 }))), 'SEITEA 1–6 | SEITEB: mehr Folgen zugeordnet, als die Seite hat')
 assert.equal(teile(werk(9, A, seite('SEITEB', '7 8 9 10 11 12'))), 'SEITEA 1–6 | SEITEB 7–9', 'Nummern über der Folgenzahl zählen nicht')
+
+/* Die Meldung nennt die Seite an einem anderen Titel (Pokémon XY und XYZ): Seine Nummern sind nicht unsere. */
+const ZWEI = [werk(40, A), { ...werk(40, seite('SEITEB', '7 8 9 10 11 12')), id: 900002 }]
+const zweiTitel = alsDateien(ZWEI)
+const beide = [A, ZWEI[1]!.seiten[0]!].map((s) => ({ seite: s.seite, folgen: 6, tage: new Set([s.tag]) }))
+assert.deepEqual(teileDesTitels(900001, 40, beide, folgenLeser(zweiTitel.folgen, zweiTitel.zugeordnet, beide)).ohne, [{ seite: 'SEITEB', grund: 'Folgen eines anderen Titels' }])
 
 /* Dazwischen: nur, wo die Folgen gleich weit auseinanderliegen wie ihre Stellen. */
 assert.equal(teile(werk(40, A, seite('SEITEB', '20 - - 23 24 25'))), 'SEITEA 1–6 | SEITEB 20–25')
@@ -91,29 +99,35 @@ const C = seite('SEITEC', '13 14 15 16 17 18')
 assert.equal(teile(werk(18, A, seite('SEITEB', '8 9 10 11 12 13'), seite('SEITEC', '14 15 16 17 18 -'))), 'SEITEA 1–6 | SEITEB 7–12 | SEITEC 13–18', 'um eine Folge verrutscht')
 assert.equal(teile(werk(18, A, seite('SEITEB', '9 10 11 12 13 14'), C)), 'SEITEA 1–6 | SEITEB 9–14 | SEITEC: dieselben Folgen wie eine andere Seite', 'um zwei Folgen: keine Verschiebung mehr')
 assert.equal(teile(werk(19, A, seite('SEITEB', '8 9 10 11 12 13'), C)), 'SEITEA 1–6 | SEITEB 8–13 | SEITEC: dieselben Folgen wie eine andere Seite', 'die Summe geht nicht auf')
+assert.equal(teile(werk(9, seite('SEITEA', '1 2 3 4 5 6 7 8'), seite('SEITEB', '-'))), 'SEITEA 1–8 | SEITEB: keine Folge zugeordnet', 'eine einzelne Folge passt davor wie dahinter')
 assert.equal(teile(werk(18, A, seite('SEITEB', '- - - - - -'), C)), 'SEITEA 1–6 | SEITEB 7–12 | SEITEC 13–18', 'eine stumme Seite in der Mitte')
 assert.equal(teile(werk(18, A, seite('SEITEB', '- - - - - -'), seite('SEITEC', '- - - - - -'))), 'SEITEA 1–6 | SEITEB: keine Folge zugeordnet | SEITEC: keine Folge zugeordnet', 'zwei stumme Seiten: Die Reihenfolge wäre geraten')
 assert.equal(teile(werk(18, A, seite('SEITEB', '- - 9 - - -'), seite('SEITEC', '- - 15 - - -'))), 'SEITEA 1–6 | SEITEB: zu wenige Folgen zugeordnet | SEITEC: zu wenige Folgen zugeordnet', 'zwei Seiten mit je einem Treffer')
 assert.equal(teile(werk(18, A, seite('SEITEB', '7 8 9 10 11 F'), C)), 'SEITEA 1–6 | SEITEB 7–11 | SEITEC 13–18', 'fremde Folgen: Die Summe ist Zufall')
 
 /* Der herrenlose Lauf: am selben Berliner Tag, gleich lang, genau einer, mindestens zwei Treffer. */
-const stumm = seite('SEITEB', '7 8 9 10 11 12', { gemeldet: undefined })
-const nochEine = seite('SEITEX', '20 21 22 23 24 25', { gemeldet: undefined })
-const mitLauf = (mehr: Partial<EchterTitel['seiten'][number]> = {}): string => {
-  const { folgen, zugeordnet } = alsDateien([werk(40, A, { ...stumm, ...mehr }, ...(mehr.anzahl === 2 ? [nochEine] : []))])
-  const seiten = [A, { ...stumm, anzahl: mehr.anzahl === 7 ? 7 : undefined }].map((s) => ({ seite: s.seite, folgen: anzahl(s), tage: new Set([s.tag]) }))
-  const u = teileDesTitels(900001, 40, seiten, folgenLeser(folgen, zugeordnet, seiten))
-  return u.teile.map((x) => `${x.seite} ${spannen(x.spannen)}`).join(' | ')
+const frei = (name: string, folgen: string, mehr: Partial<EchterTitel['seiten'][number]> = {}): EchterTitel['seiten'][number] => seite(name, folgen, { gemeldet: undefined, ...mehr })
+const LAUF = frei('SEITEB', '7 8 9 10 11 12')
+/** Gemessen sind Seite A und Seite B mit `n` Folgen; `laeufe` ist der Inhalt der Datei in ihrer Reihenfolge. */
+function mitLaeufen(laeufe: EchterTitel['seiten'], n = 6): string {
+  const { folgen, zugeordnet } = alsDateien([werk(40, ...laeufe)])
+  const seiten = [A, LAUF].map((s) => ({ seite: s.seite, folgen: s === A ? 6 : n, tage: new Set([s.tag]) }))
+  return teileDesTitels(900001, 40, seiten, folgenLeser(folgen, zugeordnet, seiten)).teile.map((x) => `${x.seite} ${spannen(x.spannen)}`).join(' | ')
 }
-assert.equal(mitLauf(), 'SEITEA 1–6 | SEITEB 7–12')
-assert.equal(mitLauf({ gesehen: '2026-09-27T22:10:00Z' }), 'SEITEA 1–6 | SEITEB 7–12', 'in Berlin ist es schon der 28.')
-assert.equal(mitLauf({ gesehen: '2026-09-27T21:10:00Z' }), 'SEITEA 1–6', 'am Tag davor gemeldet')
-assert.equal(mitLauf({ anzahl: 7 }), 'SEITEA 1–6', 'eine Folge mehr gemessen')
-assert.equal(mitLauf({ anzahl: 2 }), 'SEITEA 1–6', 'zwei Läufe kommen in Frage')
+const GEFUNDEN = 'SEITEA 1–6 | SEITEB 7–12'
+assert.equal(mitLaeufen([A, LAUF]), GEFUNDEN)
+assert.equal(mitLaeufen([A, { ...LAUF, gesehen: '2026-09-27T22:10:00Z' }]), GEFUNDEN, 'in Berlin ist es schon der 28.')
+assert.equal(mitLaeufen([A, { ...LAUF, gesehen: '2026-09-27T21:10:00Z' }]), 'SEITEA 1–6', 'am Tag davor gemeldet')
+assert.equal(mitLaeufen([A, LAUF], 7), 'SEITEA 1–6', 'eine Folge mehr gemessen')
+assert.equal(mitLaeufen([A, LAUF, frei('SEITEX', '20 21 22 23 24 25')]), 'SEITEA 1–6', 'zwei Läufe kommen in Frage')
+assert.equal(mitLaeufen([A, LAUF, frei('SEITEX', '- - 22 - - -')]), GEFUNDEN, 'mit einem Treffer kommt ein Lauf nicht in Frage')
+/* Wo ein Lauf endet: nach der gemessenen Folgenzahl, vor einer bekannten ersten Folge, mit dem Zeitpunkt. */
+assert.equal(mitLaeufen([A, { ...LAUF, gesehen: A.gesehen }]), GEFUNDEN, 'in derselben Sekunde nach einer bekannten Seite')
+assert.equal(mitLaeufen([LAUF, { ...A, gesehen: LAUF.gesehen }]), GEFUNDEN, 'in derselben Sekunde vor ihr')
+assert.equal(mitLaeufen([A, LAUF, frei('SEITEX', '20 21 22')]), GEFUNDEN, 'der nächste Lauf beginnt mit dem neuen Zeitpunkt')
 
 /* Zwei Seiten, auf die derselbe Lauf passt (Monster, B0B649YPX3 und B0BZX9QNZP): keine bekommt ihn. */
-const ohneMeldung = { gemeldet: undefined }
-const streit = werk(40, A, seite('SEITEB', '7 8 9 10 11 12', ohneMeldung), seite('SEITEC', '', { ...ohneMeldung, anzahl: 6, gesehen: '' }))
+const streit = werk(40, A, LAUF, frei('SEITEC', '', { anzahl: 6, gesehen: '' }))
 assert.equal(teile(streit), 'SEITEA 1–6 | SEITEB: keine Folge zugeordnet | SEITEC: keine Folge zugeordnet')
 
 /* ---------- Der Bau ---------- */
@@ -181,12 +195,31 @@ const anders = (m: Partial<DubCheck>): DubCheck[] => NANA.seiten.map((s, i) => b
 assert.equal(ohne(baue(NANA, [weg('B0B6793P3C'), cr(true)], { belege: anders({ dub: false }), checks: anders({ dub: true }) }).z), 'Deutsch nicht belegt: 900877 B0BYSQTVKG')
 assert.equal(ohne(baue(NANA, [weg('B0B6793P3C')], { belege: anders({}), checks: anders({ dub: false }) }).z), 'tot oder verneint: 900877 B0BYSQTVKG')
 assert.equal(ohne(baue(NANA, [weg('B0B6793P3C')], { tot: 'B0BYSQTVKG' }).z), 'tot oder verneint: 900877 B0BYSQTVKG')
+/* Ein Nein zum ganzen Anbieter sperrt auch, was ein Kanal-Teil erben würde; eine gesperrte Staffelseite nur sich selbst. */
+const nurKanal = (m: Partial<DubCheck>): DubCheck[] => NANA.seiten.map((s) => ({ ...beleg(NANA.id, s.seite, anzahl(s), m, KANAL), note: beleg(NANA.id, s.seite, anzahl(s), {}, KANAL).note!.replace('Prime, aniversede', 'crunchyrollde') }))
+const stumme = { dub: undefined, kanalOhneBeleg: true }
+const nein: DubCheck = { anilistId: NANA.id, platform: 'primevideo', dub: false, checkedAt: '2026-10-01' }
+assert.equal(baue(NANA, [weg('B0B6793P3C'), cr(true)], { belege: nurKanal({}), checks: nurKanal(stumme) }).z.neu.length, 3)
+assert.match(ohne(baue(NANA, [weg('B0B6793P3C'), cr(true)], { belege: nurKanal({}), checks: [...nurKanal(stumme), nein] }).z), /^tot oder verneint: 900877 B0BZZHN931, 900877 B0BYSQTVKG, 900877 B0CHK4DQCW/)
+const gesperrt = merkeGesperrte(anders({}), [{ ...anders({})[1]!, dub: undefined, available: false }])
+assert.equal(ohne(baue(NANA, [weg('B0B6793P3C')], { belege: anders({}), checks: gesperrt }).z), 'tot oder verneint: 900877 B0BYSQTVKG')
+/* Eine Seite ohne Deutsch gehört nicht zur Reihe: Mit ihr ginge die Summe nicht auf (Hazbin Hotel, B0FSGXRPSZ). */
+const mitNein = [...NANA.seiten.map((s) => beleg(NANA.id, s.seite, anzahl(s))), beleg(NANA.id, 'B0OHNETON1', 12, { dub: false })]
+const fuenf = baue(NANA, [weg('B0BYSQTVKG')], { belege: mitNein })
+assert.deepEqual([fuenf.wege, ohne(fuenf.z)], [nana.wege, 'Deutsch nicht belegt: 900877 B0OHNETON1'])
+/* Zwei Ausgaben derselben Folgen: Es bleibt die, die schon ein Weg ist. */
+const DOPPELT = { ...NANA, seiten: [NANA.seiten[2]!, { ...NANA.seiten[2]!, seite: 'B0AUSGABE2', gesehen: '2026-09-28T11:00:00Z' }, NANA.seiten[1]!] }
+assert.equal(baue(DOPPELT, [weg('B0AUSGABE2')]).wege, 'B0AUSGABE2 13–24 | B0BYSQTVKG 25–36')
+assert.equal(baue(HYOUKA, [weg('B0B5JVJKCD', { dubRanges: [{ from: 1, to: 3, dub: true }, { from: 5, to: 22, dub: true }] })]).wege, 'B0B5JVJKCD 1–12 | B0DC75L8BJ 13–22', 'zwei Teile genügen')
 /* Ohne zwei Teile mit Weg bleibt der Titel, wie er war. */
 const zweiSeiten = { ...NANA, folgenzahl: 24, seiten: [NANA.seiten[0]!, NANA.seiten[2]!] }
 const allein = baue(zweiSeiten, [weg('B0B6793P3C')], { tot: 'B0BZZHN931' })
-assert.deepEqual([allein.wege, ohne(allein.z)], ['B0B6793P3C ohne', 'tot oder verneint: 900877 B0BZZHN931 | weniger als zwei Teile mit Weg: 900877 B0B6793P3C'])
+assert.deepEqual([allein.wege, ohne(allein.z)], ['B0B6793P3C ohne', 'tot oder verneint: 900877 B0BZZHN931 | weniger als zwei Teile mit deutschem Weg: 900877 B0B6793P3C'])
+assert.equal(baue(zweiSeiten, [weg('B0BZZHN931'), weg('B0B6793P3C', { dub: undefined })]).wege, 'B0BZZHN931 ohne | B0B6793P3C ohne', 'an einem der beiden ist die Sprache offen (Pokémon Sonne & Mond)')
 /* Eine Seite mit allen Folgen ist kein Teil. */
 assert.equal(baue({ ...NANA, folgenzahl: 12 }, [weg('B0B6793P3C')]).wege, 'B0B6793P3C ohne')
+const GANZ = werk(12, seite('B0GANZE012', '1 2 3 4 5 6 7 8 9 10 11 12'), seite('B0HAELFTE1', '1 2 3 4 5 6'), seite('B0HAELFTE2', '7 8 9 10 11 12'))
+assert.equal(baue(GANZ, []).wege, 'B0HAELFTE1 1–6 | B0HAELFTE2 7–12')
 
 /* Vorhandene Bereiche: Der eigene bleibt, ein geerbter und einer, der auf einen anderen Teil übergreift, nicht. Ohne Urteil kommt keins dazu. */
 const da = (m: Partial<StreamLink>): Lauf => baue(NANA, [weg('B0B6793P3C', m)])
@@ -216,6 +249,9 @@ assert.deepEqual(cartoon.streams.map((s) => [s.url.slice(P.length), s.zugang, s.
   ['B0HGXRNZFF', 'kauf', { von: 27, bis: 39 }, [{ from: 27, to: 39, dub: true }]],
   ['B0HHK1NNK6', 'kauf', { von: 40, bis: 52 }, [{ from: 40, to: 52, dub: true }]],
 ])
+const imAbo = titel(TUMBLE_LEAF, { platform: 'primevideo', url: `${P}B0HCJS9PZM`, dub: true, zugang: 'abo' })
+setzePrimeTeile([imAbo], { ...alsDateien([TUMBLE_LEAF]), belege: cartoonBelege, checks: cartoonBelege, gtiBelegt: {}, istTot: () => false })
+assert.equal(imAbo.streams[0]!.zugang, 'abo', 'ein vorhandener Zugang bleibt')
 /* Sein Beleg zählt je Seite ab 1: Er nennt nicht unsere Folgen (Blaze). Der erste hätte sonst zwei Seiten auf 1–13 gesetzt. */
 const mitZaehlung = cartoonBelege.map((b) => ({ ...b, dubRanges: [{ from: 1, to: 13, dub: true }] }))
 const zweiter = titel(TUMBLE_LEAF, { platform: 'primevideo', url: `${P}B0HHK1NNK6`, dub: true })

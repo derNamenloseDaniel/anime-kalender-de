@@ -30,7 +30,7 @@ export interface TeileQuellen {
 }
 
 /** Warum eine Seite keinen Weg bekommt: kein belegter Folgenbereich, oder einer der Gründe des Baus. */
-type OhneGrund = Grund | 'Deutsch nicht belegt' | 'tot oder verneint' | 'weniger als zwei Teile mit Weg'
+type OhneGrund = Grund | 'Deutsch nicht belegt' | 'tot oder verneint' | 'weniger als zwei Teile mit deutschem Weg'
 
 /** Was eine Runde getan hat; jede Seite eines Titels mit mehreren Seiten landet in genau einem Zähler. */
 export interface TeileBilanz {
@@ -66,11 +66,10 @@ function nenneFolgen(t: Title, s: StreamLink, teil: Teil): void {
   if (t.westlich && teil.spannen.length === 1) s.teilBereich = { ...teil.spannen[0]! }
 }
 
-/** Die Folgen, die ein Handbeleg der Seite zuschreibt; nur, wenn es genau so viele sind, wie sie hat. Nicht für Cartoons: Dort zählen Meldungen je Seite ab 1 (Blaze, B0CD3129X6). */
+/** Die Folgen, die ein Handbeleg der Seite zuschreibt; nur, wenn es genau so viele sind, wie sie hat (ein Nein darunter macht die Seite schon „gemischt“). Nicht für Cartoons: Dort zählen Meldungen je Seite ab 1 (Blaze, B0CD3129X6). */
 function handFolgenAus(belege: readonly PrimeBeleg[], folgen: number): number[] | undefined {
   const bereiche = belege.findLast((b) => b.dubRanges?.length)?.dubRanges
-  if (!bereiche || bereiche.some((r) => !r.dub)) return undefined
-  const nummern = bereiche.flatMap((r) => Array.from({ length: r.to - r.from + 1 }, (_, i) => r.from + i))
+  const nummern = (bereiche ?? []).flatMap((r) => Array.from({ length: r.to - r.from + 1 }, (_, i) => r.from + i))
   return nummern.length === folgen ? nummern : undefined
 }
 
@@ -183,7 +182,7 @@ function ordneTeile(t: Title, wege: readonly Ergebnis[]): void {
 /**
  * **Jeder Teil, den Amazon einzeln verkauft, ist ein eigener Weg mit seinen Folgen** (02.01.2027, Nana: 12 von 47 Folgen gezeigt).
  *
- * Nur Titel mit mindestens zwei Teilen, deren Folgen belegt sind (`prime-teile.ts`) und die einen Weg haben oder bekommen; die Folgen stehen als
+ * Nur Titel mit mindestens zwei Teilen, deren Folgen belegt sind (`prime-teile.ts`) und die einen deutschen Weg haben oder bekommen; die Folgen stehen als
  * `dubRanges` am Weg, in unserer Zählung, wie bei einem Handbeleg (Captain Tsubasa). Läuft nach den Terminen und dem Ton der Kanal-Wege: Ein Termin
  * ohne Adresse bekommt sie vom einzigen Prime-Weg (`adresseDesWegs`), und ein Kanal-Teil ist so deutsch wie sein Anbieter. Für die Cartoons läuft
  * derselbe Schritt beim Schreiben ihrer Datei (`nebendateien.ts`), nach der Verteilung auf Staffeln.
@@ -206,10 +205,10 @@ export function setzePrimeTeile(titles: Iterable<Title>, quellen: TeileQuellen):
     const { teile, ohne } = teileDesTitels(t.id, t.episodes!, seiten, lies)
     for (const o of ohne) merke(z, o.grund, `${t.id} ${o.seite}`)
     const wege = wegeDerTeile(t, teile, seiten, q, z)
-    if (wege.length >= 2) {
+    if (wege.filter((w) => w.neu || w.da.some((s) => s.dub === true)).length >= 2) { // dub-lesart: irgendwie – jeder Weg mit Ja zählt (Menge/Weiche), auch ein abgeleiteter
       trageEin(t, wege, q.checksJe.get(String(t.id)) ?? [], z)
       ordneTeile(t, wege)
-    } else for (const w of wege) merke(z, 'weniger als zwei Teile mit Weg', `${t.id} ${w.teil.seite}`)
+    } else for (const w of wege) merke(z, 'weniger als zwei Teile mit deutschem Weg', `${t.id} ${w.teil.seite}`)
   }
   return z
 }

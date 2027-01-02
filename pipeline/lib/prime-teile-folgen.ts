@@ -12,7 +12,7 @@
 import { toIsoDate } from '../../shared/time.ts'
 import { gruppiereJeKennung } from './je-kennung.ts'
 
-/** Ein Eintrag aus `data/folgen-zuordnung.json`; nur `titel` und `datum` sind ein Treffer, alle anderen Gründe sind geraten. */
+/** Ein Eintrag aus `data/folgen-zuordnung.json`; `folge` steht nur dort, wo Folgentitel oder Sendetag sie belegen, jeder andere `grund` ist geraten. */
 export interface FolgenEintrag {
   titel?: number
   folge?: number
@@ -60,7 +60,7 @@ interface Zeile extends FolgenEintrag {
 }
 
 const PRIME = 'primevideo:'
-const istTreffer = (z: Zeile): boolean => (z.grund === 'titel' || z.grund === 'datum') && z.titel !== undefined && z.folge !== undefined
+const istTreffer = (z: Zeile): boolean => z.titel !== undefined && z.folge !== undefined
 
 /**
  * Schneidet die Zeilen in Läufe, einen je Seite: an jedem neuen Zeitpunkt, an jeder bekannten ersten Folge und nach der gemessenen Folgenzahl
@@ -100,8 +100,9 @@ function ausMeldungen(meldungen: readonly SeitenEintrag[], titelId: number): Fol
 }
 
 /**
- * Baut den Leser über beide Dateien. `seiten`: alle gemessenen, auch die anderer Titel, sonst gälte ihr Lauf als herrenlos. Der Lauf einer Seite kommt über ihre erste Folge; nennt keine Meldung die Seite, ist es der einzige
- * herrenlose Lauf desselben Tages mit genau so vielen Folgen und mindestens zwei Treffern für den Titel (die erste Seite von Nana). Ein Lauf mit
+ * Baut den Leser über beide Dateien. `seiten`: alle gemessenen, auch die anderer Titel, sonst gälte ihr Lauf als herrenlos.
+ *
+ * Der Lauf einer Seite kommt über ihre erste Folge; nennt keine Meldung die Seite, ist es der einzige herrenlose Lauf desselben Tages mit genau so vielen Folgen und mindestens zwei Treffern für den Titel (die erste Seite von Nana). Ein Lauf mit
  * weniger Folgen als gemessen zählt nicht: Der Rest steht an einer früheren Meldung, die Stellen wären falsch. Nennt die Meldung der Seite zu
  * jeder Folge unsere Nummer, braucht es keine Stelle; sie kennt auch die Zählung von TMDB (Hyouka, Folge 13).
  */

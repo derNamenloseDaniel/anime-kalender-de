@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2027-01-02T12:24:17.334Z",
+ "erzeugtAm": "2027-01-02T12:45:22.462Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -538,9 +538,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 998,
+   "gemeldet": 1005,
    "gesamt": 1061,
-   "offen": 63,
+   "offen": 56,
    "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81272431",
    "ziele": [
@@ -677,16 +677,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/70155547",
-     "titel": "SpongeBob Schwammkopf",
-     "staffeln": [
-      8,
-      9,
-      11
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/70177040",
      "titel": "Danger Mouse · …177040",
      "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden",
@@ -698,14 +688,6 @@
      "staffeln": [
       3,
       4
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/70243420",
-     "titel": "Die fantastische Welt von Gumball",
-     "staffeln": [
-      2
      ],
      "film": false
     },
@@ -739,8 +721,7 @@
      "url": "https://www.netflix.com/title/80057171",
      "titel": "Luna Petunia",
      "staffeln": [
-      2,
-      3
+      2
      ],
      "film": false
     },
@@ -828,14 +809,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/81099976",
-     "titel": "Titipo: Der kleine Zug",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/81297404",
      "titel": "Bogdan Boner: Exorzist",
      "staffeln": [
@@ -863,8 +836,7 @@
      "url": "https://www.netflix.com/title/81580433",
      "titel": "Emily Erdbeer",
      "staffeln": [
-      1,
-      2
+      1
      ],
      "film": false
     },

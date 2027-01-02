@@ -346,7 +346,7 @@ export function verschmelze(a0: DubCheck, b0: DubCheck): DubCheck {
   const folgen = mischeFolgen(alt, neu)
   if (folgen) Object.assign(verschmolzen, folgen)
   delete verschmolzen.juengstesUrteil
-  const urteil = juengeresUrteil(alt, folgen && typeof folgen.dub === 'boolean' ? { ...neu, dub: folgen.dub, juengstesUrteil: undefined } : neu)
+  const urteil = juengeresUrteil(alt, folgen?.dub === undefined ? neu : { ...neu, dub: folgen.dub, juengstesUrteil: undefined })
   if (urteil) verschmolzen.juengstesUrteil = urteil
   // Ein jüngeres Ja hebt das ältere „nicht verfügbar“ auf (Spy × Family, Disney+: sonst fiel der Weg live weg).
   if (urteil === 'ja' && verschmolzen.available === false) delete verschmolzen.available
@@ -369,8 +369,7 @@ function mischeFolgen(alt: DubCheck, neu: DubCheck): Pick<DubCheck, 'dub' | 'dub
   const neuBereiche = gemesseneBereiche(neu) ?? (gleichAlt ? undefined : ganzeSeiteDeutsch(neu, altBereiche))
   if (!altBereiche || !neuBereiche || !(alt.dubRanges?.length || neu.dubRanges?.length)) return undefined
   const dubRanges = (gleichAlt ? vereinigeGleichzeitige : vereinigeBereiche)(altBereiche, neuBereiche)
-  const hatUrteil = typeof (neu.dub ?? alt.dub) === 'boolean'
-  return hatUrteil ? { dub: dubRanges.some((r) => r.dub), dubRanges } : { dubRanges }
+  return { dub: dubRanges.some((r) => r.dub), dubRanges }
 }
 
 /**

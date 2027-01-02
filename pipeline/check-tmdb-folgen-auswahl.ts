@@ -3,7 +3,8 @@
  * Aufruf: `npm run check:logic`.
  */
 import { addDays, diffDays } from '../shared/time.ts'
-import { frischFaellig, grundFaellig, terminFaellig, versatzTage, waehleFaellige, type BestandKurz, type FolgeKurz } from './lib/tmdb-folgen-auswahl.ts'
+import { frischFaellig, grundFaellig, mitKuenftigenFolgen, terminFaellig, versatzTage, waehleFaellige, waehleLaufende, type BestandKurz, type FolgeKurz } from './lib/tmdb-folgen-auswahl.ts'
+import type { Release } from '../shared/types.ts'
 
 let verletzt = 0
 function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
@@ -100,6 +101,16 @@ pruefe('kein Titel kommt öfter als alle 30 Tage', lauf.kuerzester >= 30, lauf.k
 pruefe('Versatz je Gruppe 0/7/14/21 Tage, nicht numerische Kennung 0', [1, 2, 3, 4].map((n) => versatzTage(String(n))).join() === '7,14,21,0' && versatzTage('alt1') === 0 && versatzTage(undefined) === 0)
 pruefe('Limit bleibt Obergrenze der Welle', welle(kennungen776, 1, 50).je[0] === 50)
 pruefe('frischer Titel kommt trotz Versatz nach 6 Tagen', ids(waehleFaellige([k('3')], { 3: bestand('2026-10-18', folge(2, 'Folge 2', '2026-10-15')) }, heute, 30, 5)) === '3')
+
+console.log('\nTMDB-Folgen: laufend nach eigenem Kalender')
+const release = (titleId: number, datum: string, releaseType: Release['releaseType'] = 'weekly'): Release =>
+  ({ slug: `k-${titleId}`, titleId, name: 'Kulisse', releaseType, platform: 'tv', year: 2026, schedule: { firstEpisodeDate: datum, episodeCount: 1 }, sources: ['https://example.org'] }) as Release
+const kalender = [release(1, heute), release(2, '2026-10-23'), release(3, '2026-11-01', 'movie'), release(4, '2026-11-01', 'disc'), release(5, '2026-11-01', 'batch')]
+const laufend = [...mitKuenftigenFolgen(kalender, heute)].join(',')
+pruefe('Termin ab heute zählt, Vergangenes, Film und Disc nicht', laufend === '1,5', laufend)
+const staende = { a: bestand('2026-10-18', echt), b: bestand('2026-10-19', echt), c: bestand('2026-09-01', echt) }
+const reihe = ids(waehleLaufende(['a', 'b', 'c', 'd', 'e'].map(k), new Set(['a', 'b', 'c', 'd']), staende, heute))
+pruefe('nie geholt, dann ältester Stand; 5 Tage alt und nicht laufend fehlen', reihe === 'd,c,a', reihe)
 
 if (verletzt > 0) {
   console.error(`\n${verletzt} Zusicherung(en) verletzt.`)

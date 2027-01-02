@@ -219,7 +219,7 @@
     "data:trailer": "tsx pipeline/fetch-trailer.ts",
     "data:cartoons": "tsx pipeline/fetch-cartoons.ts",
     "data:animationsfilme": "tsx pipeline/fetch-animationsfilme.ts",
-    "data:cartoon-reihen": "tsx pipeline/fetch-cartoon-reihen.ts",
+    "data:cartoon-reihen": "tsx pipeline/fetch-cartoon-reihen.ts && tsx pipeline/fetch-tmdb-folgen.ts --nur-laufende",
     "data:cr-offene": "tsx pipeline/fetch-crunchyroll-offene.ts",
     "data:kanal-gegenprobe": "tsx pipeline/kanal-gegenprobe.ts",
     "check:stichprobe": "node tools/panel-stichprobe.mjs"

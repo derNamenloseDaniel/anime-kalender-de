@@ -4,7 +4,7 @@
  * 19.12.: 15.01., 19.02., 19.03.; aniSearch: 05.02., 19.03., 14.05.), Café Terrace und Virgin Road; Kennungen erfunden. Läuft in `check:logic`.
  */
 import type { Release } from '../shared/types.ts'
-import { aniSearchDatumAnwenden, discTerminFehler, veroeffentlichungstage, verschiebungstage } from './lib/disc-anisearch-datum.ts'
+import { aniSearchDatumAnwenden, aniSearchGewinnt, aniSearchTermin, discTerminFehler, veroeffentlichungstage, verschiebungstage } from './lib/disc-anisearch-datum.ts'
 import { istUeberholt, ueberholteMeldungen, weitererTag } from './lib/disc-anisearch-weiter.ts'
 import type { DiscAusgabeRoh, DiscIndex } from './lib/disc-ean.ts'
 
@@ -64,6 +64,9 @@ gleich('die Reihenfolge im Bestand ändert nichts', nachher(drei().reverse(), BA
 const nur3 = { 3: { kurz: 'Vol. 3/3', datum: '2027-05-14', vorher: ['2027-02-19', '2027-04-02'] } }
 gleich('Virgin Road: kein Band ist weiter als die Tabelle, sie gilt', nachher(drei(), nur3), ['2027-01-15', '2027-02-19', '2027-03-19'])
 gleich('eine andere Tabelle desselben Titels bleibt gültig', nachher([...drei().slice(0, 2), disc('Takane – Vol. 3', '2027-03-19', [ALT])], BAENDE), ['2027-02-05', '2027-03-19', '2027-03-19'])
+const vol3 = disc('Takane – Vol. 3', '2027-03-19')
+const termin3 = aniSearchTermin(vol3, index(nur3))!
+gleich('ohne Angabe überholter Meldungen gilt jede Tabelle, ohne Tabellen gilt aniSearch', [aniSearchGewinnt(vol3, termin3, new Map(), HEUTE, undefined, verschiebungstage(meldungen)), aniSearchGewinnt(vol3, termin3, veroeffentlichungstage(meldungen), HEUTE)], [false, true])
 gleich('nur Discs', nachher([disc('Takane', '2027-02-05', [TABELLE], { releaseType: 'batch', platform: 'netflix' })], BOX), ['2027-02-05'])
 
 console.log('Belege und Wächter')

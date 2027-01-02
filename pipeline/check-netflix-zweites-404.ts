@@ -72,7 +72,7 @@ try {
       youtubeBefunde: {},
       belegFuer: () => undefined,
       vonHandBelegtAm: hand,
-      checks: new Map(),
+      alleChecks: [],
       vorherTitles: vorher,
     }).netflix404Gehalten
     return titles.get(1735)

@@ -1,6 +1,6 @@
 [
   { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
-  { "name": "N111: 09-2 merkt den angelegten Weg nicht", "datei": "pipeline/bau/09-2-linkpruefung.ts", "suche": "      merkeHandWeg(title, check.platform)", "ersetze": "", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
+  { "name": "N111: 09-2 merkt den angelegten Weg nicht", "datei": "pipeline/bau/09-2-linkpruefung.ts", "suche": "    merkeHandWeg(title, check.platform)", "ersetze": "", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
   { "name": "N111: Cartoon-Beleg merkt den angelegten Weg nicht", "datei": "pipeline/bau/cartoon-belege.ts", "suche": "      merkeHandWeg(t, s.platform)", "ersetze": "", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
   { "name": "N111: Cartoon-Beleg merkt auch den vorhandenen Weg", "datei": "pipeline/bau/cartoon-belege.ts", "suche": "    if (b.url && (b.dub === true || !jaAdresse.has(s))) s.url = b.url", "ersetze": "    merkeHandWeg(t, s.platform)\n    if (b.url && (b.dub === true || !jaAdresse.has(s))) s.url = b.url", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },
   { "name": "N111: herkunft handbeleg zählt als eigener Weg", "datei": "pipeline/lib/handbeleg-weg.ts", "suche": "s.herkunft === 'handbeleg' || (handAngelegt", "ersetze": "false || (handAngelegt", "tests": ["npx tsx pipeline/check-handbeleg-verdraengt-wege.ts"] },

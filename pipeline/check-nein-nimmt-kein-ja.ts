@@ -145,8 +145,9 @@ try {
   pruefe('Cartoon: zwei Kanal-Seiten: die jüngere', cartoon([{ ...kanal(-900004), url: A, checkedAt: '2026-10-12' }, kanal(-900004), { ...kanal(-900004), url: `${AMAZON}B0SEITE003`, checkedAt: '2026-10-13' }]), 'B0SEITE002 offen')
   const weg = { ...voll(-900004, A, 7), available: false }
   pruefe('Cartoon: „nicht verfügbar“ zählt nicht als Weg mit Ja', String(wendeCartoonBelegeAn([titel(-900004, [])], [weg])), '0')
-  const suche = (k: string) => ({ ...ganz(-900004, `https://www.amazon.de/s?k=${k}`, '2026-12-26', { dub: true }), platform: 'primevideo' as const })
-  pruefe('Cartoon: Ja nur an der Suche behält ihre Adresse, die letzte', cartoon([suche('x'), suche('y')]), 'https://www.amazon.de/s?k=y ja')
+  const suche = { ...ganz(-900004, 'https://www.amazon.de/s?k=x', '2026-12-26', { dub: true }), platform: 'primevideo' as const }
+  const ohneAdresse = { ...suche, url: undefined } as unknown as Zeile
+  pruefe('Cartoon: Ja ohne Adresse, dann Ja an der Suche: deren Adresse bleibt', cartoon([ohneAdresse, suche]), 'https://www.amazon.de/s?k=x ja')
   const [eins, zwei] = [titel(-900005, []), titel(-900006, [])]
   const zahl = wendeCartoonBelegeAn([eins, zwei], [voll(-900005, A, 7), meldung(-900005, X, '2026-10-12', [[1, 2, true]]), voll(-900006, B, 7), kanal(-900006)])
   pruefe('Cartoons: je Titel und Anbieter ein Weg, gezählt werden die mit Ja', `${zeig(eins)} / ${zeig(zwei)} / ${zahl}`, 'B0SEITE001 ja | 1 ja +1–2 / B0SEITE002 ja / 3')

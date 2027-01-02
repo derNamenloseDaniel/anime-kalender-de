@@ -3,4 +3,7 @@
 #   am: '2027-01-02'
 #   ergebnis: regel (Automatik verbessert) oder nicht-automatisch (erst dann von Hand eintragen)
 #   notiz: PR und was übrig bleibt, oder warum keine Regel es sicher kann
-[]
+- ursache: 'Seite X als Verweis an den Titel von Staffel N eintragen'
+  am: '2027-01-01'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-staffel-ueber-folgensumme, pipeline/lib/staffel-zeichen.ts. Nachgespielt 178 → 110 Meldungen, 83 → 41 Fälle. Rest: Super Wings Staffel 7 bis 10 (40 Meldungen, diese Staffeln führen wir nicht), Willkommen bei den Louds bei Netflix (26, Doppelfolgen), Netflix 81221345 (10, der Name meint eine andere Serie), 6 „nicht verfügbar“, sonst Seiten ohne passende oder ohne bekannte Folgenzahl.'

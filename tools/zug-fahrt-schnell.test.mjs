@@ -145,8 +145,9 @@ console.log('schneller Weg: (a) und (b) erfüllt')
   const w = welt()
   const aus = []
   const { gh, schreib } = fakeGh(w)
-  const exit = main(['start', '--auto'], { gh, git: w.git, melde: (z) => aus.push(z) })
-  pruefe('Wecker-Start (start --auto, Schalter an) fährt den schnellen Weg scharf', exit === 0 && aus.some((z) => z.startsWith('Weg: schnell')) && schreib.includes('workflow run deploy.yml --ref main') && w.ref('refs/heads/zug') === w.ref('refs/heads/main'), { aus, schreib })
+  // Uhr fest und gleich nach Mitternacht (Berlin): Dort stehen alle zwölf geplanten Fahrten aus, ein Start ohne `--takt` ist abgewiesen (01.01.2027, 23:05 UTC: Kette von #8826 daran rot).
+  const exit = main(['start', '--auto', '--takt'], { gh, git: w.git, melde: (z) => aus.push(z), jetzt: new Date('2026-12-07T23:05:00Z') })
+  pruefe('Wecker-Start (start --auto --takt, Schalter an) fährt den schnellen Weg scharf', exit === 0 && aus.some((z) => z.startsWith('Weg: schnell')) && schreib.includes('workflow run deploy.yml --ref main') && w.ref('refs/heads/zug') === w.ref('refs/heads/main'), { aus, schreib })
 }
 
 console.log('Kettenweg: je Bedingung ein Fall, in dem nur sie fehlt')

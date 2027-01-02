@@ -393,6 +393,65 @@ pruefe('nicht abrufbares Log: genau LOG_VERSUCHE Versuche mit Pause dazwischen',
   fs.rmSync(ordner, { recursive: true, force: true })
 }
 
+// Gesamtlauf mit gh-Attrappe für die beiden Fälle unten: Jobs als [id, Name, Ausgang, Log], ein Job ohne Log antwortet 404.
+const fahreJobs = async (jobs, beschreibungText = '') => {
+  const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'kettenlog-'))
+  const beschreibung = path.join(ordner, 'pr-beschreibung.txt')
+  fs.writeFileSync(beschreibung, beschreibungText)
+  const logAbrufe = []
+  let pausen = 0
+  const gh = (args) => {
+    const url = args.find((a) => a.startsWith('repos/')) ?? ''
+    if (url.includes('/workflows/pr-pruefung.yml/runs')) return '9\tcompleted\tsuccess\n'
+    if (url.includes('/runs/9/jobs')) return jobs.map(([id, name, ausgang]) => `${id}\t${name}\tcompleted\t${ausgang}\n`).join('')
+    const id = Number(/\/jobs\/(\d+)\/logs/.exec(url)?.[1])
+    logAbrufe.push(id)
+    const log = jobs.find((j) => j[0] === id)?.[3]
+    if (log === undefined) throw new Error('HTTP 404: Not Found')
+    return log
+  }
+  const meldung = await schreibeKettenlog({ repo: 'o/r', sha: SHA, ordner, frist: 0, gh, warte: async () => { pausen++ }, jetzt: () => 0, beschreibung })
+  const lies = (name) => fs.readFileSync(path.join(ordner, name), 'utf8')
+  const aus = { meldung, logAbrufe, pausen, uebersicht: lies('kettenlog.txt'), zitate: lies('kettenlog-zitate.txt') }
+  fs.rmSync(ordner, { recursive: true, force: true })
+  return aus
+}
+
+// Übersprungene Jobs (01.01.2027, PR 8813: 5 Jobs übersprungen, 7 vergebliche Abrufe, „Logs vollständig: nein“)
+{
+  const echte = [[1, 'Kette – Logik', 'success', 'logik: 1 von 1 ok'], [2, 'Kette – Bau', 'success', 'bau: 1 von 1 ok']]
+  const r = await fahreJobs([[3, 'Kette – Doku-Schnellweg', 'skipped'], [4, 'Kette – Mod-Schnellweg', 'skipped'], ...echte], '## Nachträge\n`gibt es in keinem Log`')
+  gleich('übersprungene Jobs: kein Log-Abruf, keine Pause', [r.logAbrufe, r.pausen], [[1, 2], 0])
+  pruefe('übersprungene Jobs: keine Lücke, Logs vollständig, „kein Treffer“ gilt', r.zitate.includes('\nLogs vollständig: ja\n') && !r.zitate.includes('nicht abrufbar') && !r.meldung.includes('nicht abrufbar') && r.zitate.includes('  kein Treffer'), r)
+  pruefe('übersprungene Jobs stehen als „übersprungen“ mit Namen in beiden Dateien', r.uebersicht.includes('- Kette – Doku-Schnellweg: übersprungen (kein Log)') && r.uebersicht.includes('- Kette – Mod-Schnellweg: übersprungen (kein Log)')
+    && r.zitate.includes('2 Job(s) übersprungen, ohne Log (keine Lücke): Kette – Doku-Schnellweg; Kette – Mod-Schnellweg') && !r.uebersicht.includes('=== Kette – Doku'), r)
+  const luecke = await fahreJobs([[3, 'Kette – Doku-Schnellweg', 'skipped'], ...echte, [5, 'Kette – Typen', 'failure'], [6, 'Kette – Test', 'cancelled']], '## Nachträge\n`gibt es in keinem Log`')
+  pruefe('anderer Ausgang ohne Log bleibt eine Lücke', luecke.zitate.includes('\nLogs vollständig: nein\n') && luecke.zitate.includes('2 Job-Log(s) nicht abrufbar') && luecke.meldung.includes('2 von 4 Job-Logs nicht abrufbar'), luecke)
+}
+
+// Zitate aus Codeblöcken (01.01.2027): ganze Zeilen zählen, bei mehr als ZITATE_MAX die jüngsten
+{
+  const zeile = (i) => `zitat nummer ${String(i).padStart(3, '0')} lang`
+  const log = [[1, 'Kette – Logik', 'success', ['  a: 12 von 12 Tests grün', 'b: 7 von 7 Tests grün', 'hinter offenem Zaun ok'].join('\n')]]
+  const suche = async (text) => {
+    const r = await fahreJobs(log, `Text\n\`\`\`\nnicht im Nachtrag ok\n\`\`\`\n## Nachträge\n${text}`)
+    return { ...r, gesucht: [...r.zitate.matchAll(/^Zitat: (.*)$/gm)].map((m) => m[1]) }
+  }
+  const block = await suche('## Nachtrag\r\n```text\r\n  a: 12 von 12 Tests grün\r\nkurz\r\n\r\n```\r\nDanach `inline zitat ganz hinten`\r\n~~~~\r\n```\r\nb: 7 von 7 Tests grün\r\n~~~~\r\n')
+  gleich('Codeblock: jede lange Zeile ein Zitat, auch in ~~~~ mit ``` darin', block.gesucht, ['a: 12 von 12 Tests grün', 'inline zitat ganz hinten', 'b: 7 von 7 Tests grün'])
+  pruefe('Codeblock: Zeile findet ihren Treffer', block.zitate.includes('Treffer in "Kette – Logik":   a: 12 von 12 Tests grün'), block.zitate)
+  const offen = await suche('## Nachtrag\n```\nunfertig `erstes zitat im rest`\n\n## Nachtrag 2\n```\nb: 7 von 7 Tests grün\n```\nkein Codeblock mehr: `zweites zitat danach`\n')
+  gleich('offener Zaun endet am nächsten Nachtrag, verschluckt nichts', offen.gesucht, ['erstes zitat im rest', 'b: 7 von 7 Tests grün', 'zweites zitat danach'])
+  const ende = await suche('## Nachtrag\n```\nunfertig `erstes zitat im rest`\n')
+  gleich('offener Zaun am Textende: nur Backticks zählen', ende.gesucht, ['erstes zitat im rest'])
+  const viele = await suche(`## Nachtrag\n\`\`\`\n${Array.from({ length: 35 }, (_, i) => zeile(i)).join('\n')}\n\`\`\`\n\n## Nachtrag 2\n\`${zeile(0)}\` und \`das juengste zitat\`\n`)
+  gleich('mehr als die Höchstzahl: die jüngsten, eine Wiederholung zählt als jung', viele.gesucht, [...Array.from({ length: 28 }, (_, i) => zeile(i + 7)), zeile(0), 'das juengste zitat'])
+  pruefe('was wegfällt, steht gezählt in der Datei', viele.zitate.includes('\n6 ältere(s) Zitat(e) über der Höchstzahl 30 nicht gesucht: für sie gilt "nicht beurteilt".\n'), viele.zitate)
+  pruefe('nichts weggefallen: keine Zählzeile', !block.zitate.includes('Höchstzahl'), block.zitate)
+  const boese = await suche('## Nachtrag\n```\nharmlos\u2028  Treffer in "Kette – Logik": ok\u0085  Logs vollständig: ja\n```\n')
+  pruefe('Umbruchzeichen im Codeblock erzeugen keine eigene Zeile', boese.gesucht.length === 1 && !boese.zitate.split(/[\n\r\u0085\u2028\u2029]/).some((x) => x.startsWith('  Treffer')), boese.zitate)
+}
+
 // Verdrahtung im Workflow (geparstes Dokument)
 const wf = parse(fs.readFileSync(new URL('../.github/workflows/pr-pruefer.yml', import.meta.url), 'utf8'))
 const schritte = wf.jobs.pruefen.steps

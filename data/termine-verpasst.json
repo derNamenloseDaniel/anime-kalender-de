@@ -509,8 +509,25 @@
     "neuErwartet": null,
     "recherche": "Anime News Network beschreibt PSYREN als die bislang größte Produktionskrise der Season: Vor Folge 7 fielen zwei Wochen mit Nachholfolgen und Sondersendungen statt neuer Episoden aus.",
     "rechercheQuelle": "https://www.animenewsnetwork.com/review/psyren/episode-7/.244577",
-    "geprueftAm": "2027-01-02T12:01:36.058Z",
+    "geprueftAm": "2027-01-02T14:01:16.324Z",
     "rechercheAm": "2027-01-02T11:03:16.622Z",
-    "newsGeprueftAm": "2027-01-02T10:02:42.769Z"
+    "newsGeprueftAm": "2027-01-02T12:02:03.696Z"
+  },
+  {
+    "id": "last-boss-s2-crunchyroll@2027-01-02",
+    "slug": "last-boss-s2-crunchyroll",
+    "titleId": 204389,
+    "name": "A Wild Last Boss Appeared! – Staffel 2",
+    "platform": "crunchyroll",
+    "episode": 12,
+    "erwartetAm": "2027-01-02T13:30:00.000Z",
+    "bemerktAm": "2027-01-02T14:01:24.451Z",
+    "erschienenAm": null,
+    "verzugStunden": null,
+    "folgenVerfuegbar": 12,
+    "tagGeschaetzt": true,
+    "neuErwartet": null,
+    "recherche": null,
+    "geprueftAm": "2027-01-02T14:01:16.324Z"
   }
 ]

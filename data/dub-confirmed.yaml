@@ -8951,18 +8951,6 @@
       checked: [1]
   checkedAt: '2026-08-26'
   note: "Folge 1 mit deutschem Ton — Tonspuren: en|Englisch [Original], de|Deutsch, uk|Ukrainisch, tr|Türkisch, it|Italienisch, fr|Französisch, fil|Filipino, hi|Hindi, id|Indonesisch, ja|Japanisch, ko|Koreanisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), ta|Tamil, te|Telugu, th|Thailändisch, cs|Tschechisch, hu|Ungarisch — Durchlauf: Folge 1 — Knie nie nieder"
-- anilistId: 21804
-  title: "The Disastrous Life of Saiki K."
-  platform: netflix
-  url: https://www.netflix.com/title/80117781
-  dub: true
-  dubRanges:
-    - from: 1
-      to: 1
-      dub: true
-      checked: [1]
-  checkedAt: '2026-08-26'
-  note: "Folge 1 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch, id|Indonesisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), es|Spanisch (Lateinamerika), th|Thailändisch, hu|Ungarisch — Durchlauf: Folge 1 — Neuauflage der spielsüchtigen Mädchen"
 - anilistId: 186497
   title: "The Ramparts of Ice"
   platform: netflix
@@ -24783,20 +24771,7 @@
       dub: true
       checked: [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
   checkedAt: '2026-10-12'
-  note: "Folgen 1–7 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, nl|Niederländisch, fr|Französisch, es-ES|Spanisch (Spanien), ar|Arabisch, da|Dänisch, fi|Finnisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika) — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 7, dazwischen nicht geprüft — Folge 7: Techno Monty / Hässliche Früchte / Spaß-Fabrik"
   note: "Folgen 22–42 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, nl|Niederländisch, fr|Französisch, es-ES|Spanisch (Spanien), ar|Arabisch, da|Dänisch, fi|Finnisch, ja|Japanisch, ko|Koreanisch, zh|Mandarin, nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), sv|Schwedisch, es|Spanisch (Lateinamerika) — ANGENOMMEN aus Randprobe — gemessen: Folge 1 und 7, dazwischen nicht geprüft — Folge 7: Techno Monty / Hässliche Früchte / Spaß-Fabrik — Umrechnung: Staffel 2 (7 Folgen) bei Netflix: unsere Folgen 22–42, belegt durch Folgentitel (02.01.2027)"
-- anilistId: -72350
-  title: "DuckTales - Neues aus Entenhausen"
-  platform: disneyplus
-  url: https://www.disneyplus.com/browse/entity-8603eb8d-b163-4473-a7fa-bb3d772eb152
-  dub: true
-  dubRanges:
-    - from: 1
-      to: 15
-      dub: true
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
-  checkedAt: '2026-10-12'
-  note: "Folgen 1–15 mit deutschem Ton — Tonspuren: ar, cmn-TW, cs, da, de, el, en, es-419, es-ES, fr-FR, he, hu, id, it, ja, ko, ms, nl, no, pl, pt-BR, pt-PT, ro, sv, th, tr, yue"
 - anilistId: -71819
   title: "Baahubali: The Lost Legends"
   platform: primevideo
@@ -55223,3 +55198,9 @@
   dub: true
   checkedAt: '2026-10-31'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0HDZW826S: alle 6 Folgen geprüft, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, laut Adresse Staffel 24, zugang=kauf, gti=amzn1.dv.gti.d347ee21-e2c1-4d74-b542-a9053e9de0c9"
+- anilistId: -105034
+  title: "Rhyme Time Town"
+  platform: netflix
+  url: https://www.netflix.com/title/80226787
+  checkedAt: '2027-01-02'
+  note: "Nur die Adresse, kein Urteil zur Sprache: JustWatch nennt 80226787 für die Serie (Staffel 2, 15 Folgen). Die bisher verlinkte Seite 81221345 ist Kleinreimstadt zum Mitsingen (-115085)."

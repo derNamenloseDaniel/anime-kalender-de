@@ -233,3 +233,8 @@
   grund: 'Die Seite zeigt Musikvideos, nicht die Serie; der Link führt jetzt zu 81021116, Sprache dort noch nicht gelesen'
   beleg: 'https://www.netflix.com/title/81021116'
   entferntAm: '2027-01-02'
+- anilistId: 21804
+  url: https://www.netflix.com/title/80117781
+  grund: 'Die einzige deutsche Folge war eine Meldung von Kakegurui ×× unter dieser Adresse; die Seite selbst ist ohne deutschen Ton gemessen (22.08.2026)'
+  beleg: 'https://www.netflix.com/title/80117781'
+  entferntAm: '2027-01-02'

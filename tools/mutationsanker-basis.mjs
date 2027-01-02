@@ -7,7 +7,7 @@
  * Absichtlich auf eine andere Fundstelle gesetzt: dem Mutanten einen neuen Namen geben (im PR auch „Anker: absichtlich – Grund“ im Text).
  * Aufrufer: tools/mutationsanker.mjs (--alle, --diff, Listen, --ankern), tools/mutationsanker-alle.test.mjs (Kette). Test: tools/mutationsanker-basis.test.mjs.
  */
-import { execFileSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { istAnker, namensTraeger, ziehNamenNach } from './mutationsanker-ankern.mjs'
 import { fundzeile, hunksZwischen, zielZeile } from './mutationsanker-bezug.mjs'
@@ -26,7 +26,8 @@ function ankerDerListe(text) {
   try {
     spannen = objektSpannen(text)
     objekte = spannen.map(([von, bis]) => JSON.parse(text.slice(von, bis)))
-  } catch {
+  } catch (e) {
+    console.warn(`mutationsanker: Liste ohne Basisvergleich (${e.message.split('\n')[0]}), den Fehler meldet die Ankerprüfung`)
     return []
   }
   return objekte.flatMap((a, i) => {
@@ -104,12 +105,10 @@ export function setzeAbweichungen(text, abweichungen, lies) {
   return { text: ziehNamenNach(text, ergebnis + text.slice(ende)).text, geaendert }
 }
 
+/** Getrimmte Ausgabe oder null (Ref fehlt, kein Repo, „ist kein Vorfahre“): eine fehlende Basis nennt der Aufrufer. */
 const gitAus = (cwd) => (args) => {
-  try {
-    return execFileSync('git', args, { cwd, encoding: 'utf8', timeout: 60_000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }).trim()
-  } catch {
-    return null // Ref fehlt, kein Repo oder „ist kein Vorfahre“: der Aufrufer nennt eine fehlende Basis
-  }
+  const r = spawnSync('git', args, { cwd, encoding: 'utf8', timeout: 60_000, windowsHide: true })
+  return r.error || r.status !== 0 ? null : r.stdout.trim()
 }
 
 /** Basis-Ref des Zweigs: ANKER_BASIS, sonst die jüngere Merge-Basis von HEAD mit origin/zug und origin/main; null ohne beide. */

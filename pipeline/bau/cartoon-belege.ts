@@ -4,10 +4,20 @@ import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
 import { mitGesperrten } from '../lib/staffelseite-gesperrt.ts'
 import { loadWatchLinks, type CuratedWatch } from '../lib/curated.ts'
 import { handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from '../lib/erstausgabe-von-hand.ts'
+import { gruppiereJeKennung } from '../lib/je-kennung.ts'
 import { istFilmKennung } from '../../shared/film-kennung.ts'
-import type { PlatformId, Title } from '../../shared/types.ts'
+import type { PlatformId, StreamLink, Title } from '../../shared/types.ts'
 
 export type CartoonBeleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges'>
+
+/** Adresse, Urteil und Bereiche, die die Belege eines Titels bei einem Anbieter dem Weg geben: die letzte Ja-Zeile, ohne Ja die letzte Adresse. */
+function wegAngaben(zeilen: CartoonBeleg[]): Partial<StreamLink> {
+  const ja = zeilen.filter((b) => b.dub === true) // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
+  const davor = ja.length ? zeilen.slice(0, zeilen.indexOf(ja[0]!)) : zeilen
+  const url = [...davor, ...ja].findLast((b) => b.url)?.url
+  const dubRanges = ja.findLast((b) => b.dubRanges?.length)?.dubRanges
+  return { ...(url ? { url } : {}), ...(ja.length ? { dub: true } : {}), ...(dubRanges ? { dubRanges } : {}) }
+}
 
 /**
  * Handbelege (negative Kennung) tragen Adresse und Sprache an die Wege der Cartoons nach oder nehmen den Weg heraus.
@@ -20,25 +30,20 @@ export type CartoonBeleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'du
 export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[], gesperrt: readonly CartoonBeleg[] = []): number {
   const nachId = new Map(titel.map((t) => [t.id, t]))
   let belegt = 0
-  const jaAdresse = new Set<Title['streams'][number]>()
-  for (const b of belege) {
-    const t = nachId.get(b.anilistId)
-    if (!t || b.available === false || b.dub === false) continue
-    if (b.dub !== true && !b.url) continue
+  const tragende = belege.filter((b) => b.available !== false && b.dub !== false && (b.dub === true || b.url))
+  for (const zeilen of gruppiereJeKennung(tragende, (b) => dubKey(b.anilistId, b.platform)).values()) {
+    const { anilistId, platform } = zeilen[0]!
+    const t = nachId.get(anilistId)
+    if (!t) continue
     /* Ein Kanal ist ein eigener Weg: Der Beleg zu Prime selbst gilt ihm nicht (`westlich-adressen.ts`). */
-    let s = t.streams.find((x) => x.platform === b.platform && !x.kanal)
+    let s = t.streams.find((x) => x.platform === platform && !x.kanal)
     if (!s) {
-      s = { platform: b.platform as PlatformId, url: '' }
+      s = { platform: platform as PlatformId, url: '' }
       t.streams.push(s)
       merkeHandWeg(t, s.platform)
     }
-    if (b.url && (b.dub === true || !jaAdresse.has(s))) s.url = b.url // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
-    if (b.dub === true) { // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
-      jaAdresse.add(s)
-      s.dub = true
-      if (b.dubRanges?.length) s.dubRanges = b.dubRanges
-      belegt++
-    }
+    Object.assign(s, wegAngaben(zeilen))
+    belegt += zeilen.filter((b) => b.dub === true).length // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
   }
   const nein = neinHandbelege(belege)
   const seiteGesperrt = (t: Title, s: Title['streams'][number]) => gesperrt.some((g) => g.anilistId === t.id && g.platform === s.platform && adressGleich(g.url, s.url))

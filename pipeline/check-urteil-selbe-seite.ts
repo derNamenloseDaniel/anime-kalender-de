@@ -182,6 +182,8 @@ try {
   schreibe([jaFilm, serie(A, 'B0WEGSEITE', '2026-08-23', { dub: false }, 'regionsperre=weg')], {})
   const ueberholt = ladeHandbelege()[1]
   pruefe('eine überholte Zeile nimmt die Notiz des jüngeren Urteils', [ueberholt?.dub, ueberholt?.note], [true, jaFilm.note])
+  schreibe([kanal(A, 'B0WEGSEITE', '2026-10-01'), gesperrt], {})
+  pruefe('eine Sperre bringt ihre Notiz mit', ladeHandbelege().map((c) => c.note), [gesperrt.note, gesperrt.note])
   schreibe([jaFilm, { ...staffelSperre, anilistId: 900002 }, stumm], {})
   pruefe('eine Sperre bei einem anderen Titel ändert nichts', ladeHandbelege().map((c) => c.dub), [true, true])
   pruefe('keine Zeile kommt dazu, das Ja bleibt an seiner Adresse', [geladen.length, geladen[0]?.url, geladen[0]?.checkedAt], [3, jaFilm.url, '2026-08-24'])

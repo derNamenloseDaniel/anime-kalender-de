@@ -1459,4 +1459,5 @@ tools/handkennungen-takt.test.ts
 pipeline/check-anbieter-filter.ts
 tools/saison-dateien-schreiben.test.ts
 pipeline/check-anbieterstaffeln-reihe.ts
+pipeline/check-staffel-zeichen.ts
 pipeline/check-dub-seitenadresse.ts

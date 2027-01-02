@@ -1,6 +1,23 @@
-# Zum Ende kommen (Daniel, 18.10.2026) — Danach, bis alles still ist; geplantes Ende
+# Zum Ende kommen (Daniel, 18.10.2026) — Bericht beim sanften Ende; danach, bis alles still ist; geplantes Ende
 
 Teil 4 von 4 des Skills `zum-ende-kommen`; Einstieg: [SKILL.md](SKILL.md).
+
+## Bericht beim sanften Ende
+
+Daniel entscheidet damit, ob er den PC anlässt. Zuerst ein Satz: „Der PC kann jetzt aus“ oder „Der PC sollte bis etwa HH:MM anbleiben“. Dann je laufender Sache eine Zeile, höchstens sechs, die längste zuerst:
+
+- **was** läuft, in Alltagsworten, mit Link, falls es einen PR gibt;
+- **wo:** auf dem PC (endet beim Ausschalten) oder in der Cloud (läuft weiter);
+- **fertig etwa um HH:MM**, mit Grundlage;
+- **was danach geschieht**, und beim PC auch, was beim Ausschalten verloren geht.
+
+**Dauer messen, nicht raten:**
+- GitHub-Lauf: Median der letzten erfolgreichen Läufe desselben Workflows minus bisherige Laufzeit, `gh run list --workflow <datei> --status success --limit 7 --json startedAt,updatedAt`. Wartet der Lauf noch auf einen Platz, das dazusagen.
+- Lokaler Test, Merge-Reihe: Dauer des letzten gleichen Laufs, sonst Fortschritt (erledigt von gesamt).
+- Agent: offene Schritte aus seinem letzten Stand und die Dauer ähnlicher Aufträge, als „geschätzt“ gekennzeichnet.
+- Ohne Grundlage: „Dauer offen“ und warum. Nie eine Zahl erfinden.
+
+Was auf dem PC läuft, steht in der Übergabe ans Nacht-Orchester als „läuft lokal, nicht anfassen“, damit niemand doppelt daran arbeitet. Läuft nichts mehr, steht genau das da, ohne Liste.
 
 ## Danach, bis alles still ist
 

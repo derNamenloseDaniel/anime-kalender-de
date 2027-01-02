@@ -87,7 +87,7 @@ function lauf(offen: unknown[], alle: unknown[]) {
       ausgabe,
       belege: lies('data/dub-confirmed.yaml').split('\n- ').slice(1),
       erledigt: new Set(JSON.parse(lies('data/cache/quittung-offen/pruefungen-abhaken.json') || '[]') as number[]),
-      liegen: JSON.parse(lies('data/meldungen-liegen.json') || '{"liegt":{},"verworfen":[]}') as { liegt: Record<string, number[]>; verworfen: { id: number; grund: string }[] },
+      liegen: JSON.parse(lies('data/meldungen-liegen.json') || '{"liegt":{},"verworfen":[]}') as { liegt: Record<string, number[]>; verworfen: { id: number; url: string; plattform: string; grund: string; am: string }[] },
       liste: lies(LISTE),
     }
   } finally {
@@ -109,6 +109,7 @@ gleich('Oshi no Ko: alle 24 abgehakt', zahl(oshi), 24)
 gleich('Oshi no Ko: Staffel 1 deutsch, 2 nicht, 3 führt Netflix nicht', [900101, 900102, 900103].map(belegt), [['900100 true'], ['900100 false'], []])
 gleich('Demon Slave: beide Staffeln ohne Deutsch', [zahl(sklave), belegt(900111), belegt(900112)], [24, ['1125-demon-slave false'], ['1125-demon-slave false']])
 gleich('Rilakkuma: meint das Werk ohne Synchro, mit Grund abgehakt', [zahl(rilakkuma), belegt(900121), belegt(900122), erg.liegen.verworfen.length, erg.liegen.verworfen[0]?.grund], [31, [], [], 31, '„kein Deutsch“ zu einer Adresse, die bei uns nirgends steht'])
+gleich('Rilakkuma: der Vermerk nennt Seite, Anbieter und Tag', [erg.liegen.verworfen[0]?.url, erg.liegen.verworfen[0]?.plattform, /^\d{4}-\d\d-\d\d$/.test(erg.liegen.verworfen[0]?.am ?? '')], [`${ADN}1381-rilakkuma`, 'adn', true])
 gleich('Captain Tsubasa: 53–91 sind Staffel 2, das Nein einer Kanal-Seite ist kein Urteil', [zahl(tsubasa), belegt(900131), belegt(900132), belegt(900133)], [40, [], ['B0GC9MPBHQ offen'], ['B0GC9MPBHQ true']])
 gleich('Fairy Tail: unberührt', [zahl(fairy), belegt(900141), belegt(900142), grund(fairy[0]!)], [0, [], [], 'Mehrere Titel passen zu „Fairy Tail“: Folgen vergleichen'])
 gleich('Miraculous: 17 Teile zugeordnet', zahl(offeneTeile), 17)

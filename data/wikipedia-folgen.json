@@ -1,5 +1,5 @@
 {
-  "geholtAm": "2027-01-01T04:09:58.182Z",
+  "geholtAm": "2027-01-02T04:09:22.258Z",
   "titel": {
     "21": {
       "seite": "One Piece (Anime)/Episodenliste",
@@ -17006,12 +17006,14 @@
         {
           "nr": 1375,
           "st": 5,
-          "dt": "Unite-Kampf"
+          "dt": "Unite-Kampf",
+          "ead": "2027-01-01"
         },
         {
           "nr": 1376,
           "st": 6,
-          "dt": "Eine neue Begegnung in Illumina City"
+          "dt": "Eine neue Begegnung in Illumina City",
+          "ead": "2027-01-01"
         },
         {
           "nr": 1377,
@@ -17021,7 +17023,7 @@
         {
           "nr": 1378,
           "st": 8,
-          "dt": "—"
+          "dt": "Nannis kleines Riesenabenteuer"
         },
         {
           "nr": 1379,

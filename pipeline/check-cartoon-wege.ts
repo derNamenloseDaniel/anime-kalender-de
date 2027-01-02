@@ -91,7 +91,7 @@ const zweiStaffeln = (erste: string, zweite: string) => ({ geprueftAm: '2027-01-
 const prime = (kanal?: string): Title => ({ ...titel(-9, 'justwatch'), streams: [{ platform: 'primevideo', url: 'x', dub: true, ...(kanal ? { kanal } : {}), dubRanges: [{ from: 1, to: 13, dub: true }] }] }) as unknown as Title
 pruefe('Bau: Die Amazon-Seite behält eine Staffel, die es dort nur über einen Kanal gibt', nachBau(prime(), zweiStaffeln('Amazon Prime Video', 'RTL+ Max Amazon Channel')) === '1-13,14-23')
 pruefe('Bau: Die Amazon-Seite verliert eine Staffel, die nur ein anderer Anbieter führt', nachBau(prime(), zweiStaffeln('Amazon Prime Video', 'Netflix')) === '1-13')
-pruefe('Bau: Ein Kanal-Weg zählt fremde Amazon-Angebote nicht mit', nachBau(prime('RTL+ Max'), zweiStaffeln('RTL+ Max Amazon Channel', 'Amazon Prime Video')) === '1-13')
+pruefe('Bau: Ein Kanal-Weg zählt fremde Amazon-Angebote nicht mit', nachBau(prime('RTL+'), zweiStaffeln('RTL+ Max Amazon Channel', 'Amazon Prime Video')) === '1-13')
 pruefe('Bau: bei TMDB-Staffeln gelten JustWatchs Nummern nicht, beide Wege bleiben', nachBau(disney('tmdb'), nurStaffel1('Disney Plus')) === '1-13,14-23')
 
 if (fehler) {

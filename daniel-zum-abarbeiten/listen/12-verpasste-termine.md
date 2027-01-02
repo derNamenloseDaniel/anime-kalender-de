@@ -10,8 +10,8 @@ einmal täglich im Netz (Anbieter-News, Social Media, Anime2You) und schreibt `r
 `rechercheQuelle`, `rechercheAm` und — nur mit Quelle, die den Tag nennt — `neuErwartet`.
 Nach zwei Wochen wöchentlich, nach zwei Monaten nicht mehr. Von Hand eintragen geht weiterhin.
 
-Stand: 2027-01-02 04:01 · 1 offen, 17 nachgeholt
+Stand: 2027-01-02 06:01 · 1 offen, 17 nachgeholt
 
 | Titel | Folge | erwartet | beim Anbieter | Kalender gelesen | Anime2You | Recherche | fällig |
 |---|---|---|---|---|---|---|---|
-| PSYREN | 8 | 2026-12-21 14:30 | 7 Folgen | 2027-01-02 04:01 | keine Meldung | Anime News Network beschreibt PSYREN als die bislang größte Produktionskrise der Season: Vor Folge 7 fielen zwei Wochen mit Nachholfolgen und Sondersendungen statt neuer Episoden aus. ([Quelle](https://www.animenewsnetwork.com/review/psyren/episode-7/.244577)) | nein |
+| PSYREN | 8 | 2026-12-21 14:30 | 7 Folgen | 2027-01-02 06:01 | keine Meldung | Anime News Network beschreibt PSYREN als die bislang größte Produktionskrise der Season: Vor Folge 7 fielen zwei Wochen mit Nachholfolgen und Sondersendungen statt neuer Episoden aus. ([Quelle](https://www.animenewsnetwork.com/review/psyren/episode-7/.244577)) | nein |

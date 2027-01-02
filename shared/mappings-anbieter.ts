@@ -189,6 +189,8 @@ const PROVIDER_NAMES: Record<string, string> = {
   'primevideo-channel-pokemon': 'Amazon Prime (Pokémon TV)',
   'primevideo-channel-prosiebenfun': 'Amazon Prime (ProSieben Fun)',
   'primevideo-channel-sevenentertainment': 'Amazon Prime (Seven Entertainment)',
+  /* JustWatchs Name für den Amazon-Kanal „RTL+“ (Amazons Kennung `rtlde`), auf 31 Seiten an derselben gti gemessen (02.01.2027). */
+  'rtl+-max': 'RTL+',
   // Leer heißt: nicht anzeigen. „Default" ist ein Datenfehler von TMDB,
   // „Amazon UK" führt in den britischen Shop.
   youtube: 'YouTube',

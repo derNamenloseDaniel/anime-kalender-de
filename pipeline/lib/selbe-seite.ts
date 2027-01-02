@@ -22,7 +22,7 @@ function seiteVon(beleg: DubCheck, gti: GtiBelegt): Seite {
 
 /**
  * Meinen zwei Belege nachweislich dieselbe Seite? Amazons gti entscheidet, wo sie für beide Adressen belegt ist. Sonst zählt die zweite
- * Adresse aus der Notiz, aber nur bei Filmen: Bei Serien steht dort oft die Adresse einer anderen Staffel (25 von 45 prüfbaren Fällen, 02.01.2027).
+ * Adresse aus der Notiz, aber nur bei Filmen: Bei Serien steht dort oft die Adresse einer anderen Staffel (26 von 46 prüfbaren Fällen, 02.01.2027).
  */
 const selbeSeite = (a: Seite, b: Seite): boolean => (a.gti && b.gti ? a.gti === b.gti : a.auch === b.kern || b.auch === a.kern)
 

@@ -14,7 +14,7 @@ import { bestandWarnzeile } from './bestand-warnzeile.ts'
 import { notizSeiteVon } from './handbeleg-notizseite.ts'
 
 /** Abweichung bis hierhin sind OVAs und Specials, die Amazon mit in die Staffel legt. */
-const SPIEL = 2
+export const SPIEL = 2
 
 export interface SeitenTitel {
   id: number
@@ -29,6 +29,8 @@ export interface SeitenBeleg {
   url?: string
   note?: string
   checkedAt?: string
+  dub?: boolean
+  available?: boolean
 }
 
 export interface FalscheStaffel {
@@ -49,13 +51,13 @@ export interface GeteilteSeite {
 const asinAus = (u: string | undefined): string | undefined =>
   /^[A-Z0-9]{10}$/.test(u ?? '') ? u : /\/(?:dp|detail)\/([A-Z0-9]{10,26})(?![A-Z0-9])/.exec(u ?? '')?.[1]
 
-const seiteVon = (b: SeitenBeleg): string | undefined => notizSeiteVon(b.note) ?? asinAus(b.url)
+export const seiteDesBelegs = (b: SeitenBeleg): string | undefined => notizSeiteVon(b.note) ?? asinAus(b.url)
 
 /** Gemessene Folgenzahl je Amazon-Seite; die jüngste Messung zählt. */
 export function folgenJeSeite(belege: readonly SeitenBeleg[]): Map<string, number> {
   const je = new Map<string, { am: string; n: number }>()
   for (const b of belege) {
-    const seite = seiteVon(b)
+    const seite = seiteDesBelegs(b)
     const n = Number(/: alle (\d+) Folgen? geprüft/.exec(b.note ?? '')?.[1])
     const am = String(b.checkedAt ?? '')
     if (seite && n && am >= (je.get(seite)?.am ?? '')) je.set(seite, { am, n })
@@ -64,7 +66,7 @@ export function folgenJeSeite(belege: readonly SeitenBeleg[]): Map<string, numbe
 }
 
 /** Die Seiten, die ein Titel als Prime-Weg zeigt. */
-const gezeigt = (t: SeitenTitel): string[] => [
+export const gezeigteSeiten = (t: SeitenTitel): string[] => [
   ...new Set((t.streams ?? []).filter((s) => s.platform === 'primevideo').flatMap((s) => asinAus(s.seite) ?? asinAus(s.url) ?? [])),
 ]
 
@@ -82,12 +84,12 @@ function lageVon(titles: readonly SeitenTitel[], belege: readonly SeitenBeleg[])
   const seiten = new Map<number, Set<string>>()
   const merke = (id: number, s: string): unknown => seiten.set(id, (seiten.get(id) ?? new Set()).add(s))
   for (const b of belege) {
-    const seite = seiteVon(b)
+    const seite = seiteDesBelegs(b)
     if (b.anilistId && seite) merke(b.anilistId, seite)
   }
   for (const t of titles) {
     if (t.franchiseId) reihen.set(t.franchiseId, [...(reihen.get(t.franchiseId) ?? []), t])
-    for (const s of gezeigt(t)) {
+    for (const s of gezeigteSeiten(t)) {
       halter.set(s, [...(halter.get(s) ?? []), t])
       merke(t.id, s)
     }
@@ -122,7 +124,7 @@ function fund(t: SeitenTitel, seite: string, lage: Lage): number | undefined {
 export function findeFalscheStaffel(titles: readonly SeitenTitel[], belege: readonly SeitenBeleg[]): FalscheStaffel[] {
   const lage = lageVon(titles, belege)
   return titles.flatMap((t) =>
-    gezeigt(t).flatMap((seite) => {
+    gezeigteSeiten(t).flatMap((seite) => {
       const gehoertEher = fund(t, seite, lage)
       return gehoertEher === undefined ? [] : [{ id: t.id, seite, folgen: lage.folgen.get(seite)!, titelFolgen: t.episodes!, gehoertEher }]
     }),

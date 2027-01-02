@@ -23,9 +23,12 @@ export function netflixAdresse(url: string | null | undefined): string | null {
   return /netflix\.com\/(?:[^/]+\/)?title\/(\d+)/.exec(url ?? '')?.[1] ?? null
 }
 
+/** Nennt ein Eintrag nur Staffelnummern, die es auf der Seite nicht gibt, kann keine davon in Staffelliste oder Beleg stecken. */
+const nurFremdeStaffeln = (e: { kennungen?: string[]; gti?: string[]; staffeln?: number[] }): boolean => Boolean(e.staffeln?.length) && !e.kennungen?.length && !e.gti?.length
+
 /** Die Sperrlisten-Adressen, die `staffelAdressen` (Schlüssel der Staffelliste) oder `belege` (Handbelege) nutzen; je Adresse eine Zeile, nach Adresse sortiert. */
 export function findeGenutzteFremde(
-  fremde: { url: string; richtig: string }[],
+  fremde: { url: string; richtig: string; kennungen?: string[]; gti?: string[]; staffeln?: number[] }[],
   staffelAdressen: Iterable<string>,
   belege: Beleg[],
 ): GenutzteFremde[] {
@@ -38,7 +41,7 @@ export function findeGenutzteFremde(
   const funde = new Map<string, GenutzteFremde>()
   for (const e of fremde) {
     const adresse = netflixAdresse(e.url)
-    if (!adresse) continue
+    if (!adresse || nurFremdeStaffeln(e)) continue
     const staffelliste = inStaffeln.has(adresse)
     const ids = [...(belegeJe.get(adresse) ?? [])].sort((x, y) => x - y)
     if (staffelliste || ids.length) funde.set(adresse, { adresse, richtig: e.richtig, staffelliste, belege: ids })
@@ -64,13 +67,13 @@ export function ladeGenutzteFremde(wurzel: string = ROOT): GenutzteFremde[] {
  * Adresse erst an einer Messung zu belegen. Die Liste darf nur sinken (Test); ein Eintrag ohne Fund fällt als Warnung auf.
  */
 export const BEKANNT: Record<string, string> = {
-  '70171947': 'Handbeleg eines Cartoons; ohne Staffelliste. Fremd ist die Meldung des Vortitels, nicht der Beleg: Adresse gegen die richtige messen.',
+  '70171947': 'Handbeleg eines Cartoons; am 02.01.2027 an den Folgentiteln geprüft: „Folgen 1–10“ waren Archer und sind entfernt, 40–52 sind eigene.',
   '81091393': 'Staffelliste und Belege mehrerer Titel; die Sperrliste nennt nur eine Staffelkennung und gti. Ob die Staffelzahlen sie einschließen, ist ungemessen.',
   '81183924': 'Staffelliste und Cartoon-Beleg; gti-Liste der Sperrliste gegen die Staffelzahlen ungemessen.',
   '81227574': 'Staffelliste und Cartoon-Beleg; Staffelzahlen gegen die fremde Meldung ungemessen.',
   '81259476': 'Staffelliste und Cartoon-Beleg; Staffelzahlen gegen die fremde Meldung ungemessen.',
-  '81279322': 'Staffelliste und Cartoon-Beleg; Staffelzahlen gegen die fremde Meldung ungemessen.',
-  '81499847': 'Staffelliste und Beleg; Staffelzahlen gegen die fremde Meldung ungemessen.',
+  '81279322': 'Staffelliste und Cartoon-Beleg; am 02.01.2027 an den Folgentiteln geprüft: zwei Belege waren CoComelon und sind entfernt.',
+  '81499847': 'Die Staffelliste 13 + 12 ist die von Made in Abyss, am 02.01.2027 an den Folgentiteln geprüft; die Belege daraus sind entfernt.',
   '81788312': 'Staffelliste und Belege; Staffelzahlen gegen die fremde Meldung ungemessen.',
   '81969861': 'Tougen Anki (177474): Staffelliste und Beleg vom 28.09.; Entfernung steht in PR 6739 (offen). Eintrag nach dessen Merge streichen.',
 }

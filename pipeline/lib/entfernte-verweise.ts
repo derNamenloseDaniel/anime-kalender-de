@@ -62,7 +62,9 @@ function ladeEntfernteVerweise(datei: string): EntfernterVerweis[] {
 /**
  * Hat die Meldung weniger Titel benannt, als die Adresse hat, und die Zuordnung scheitert daran,
  * gilt die ganze Adresse — wenn sie aufgeht (Kengan Ashura: Netflix 12 + 12 + 28, Bestand
- * 12/12/12/16; benannt waren nur die zwei offenen, 08.10.2026). Sonst bleibt es bei den benannten.
+ * 12/12/12/16; benannt waren nur die zwei offenen, 08.10.2026). Sonst bleibt es bei den benannten. Eine laufende Staffel
+ * (Ranma 1/2: Netflix 12 + 12 + 4, Bestand 12/12/12) ist eine Anmerkung, solange jeder unserer Titel sein Paar hat. Bleibt einer übrig
+ * (Kuroko’s Basketball mit Film), stimmt die Reihenfolge nicht.
  */
 export function staffelnMitAdresse(
   anbieter: AnbieterStaffel[] | undefined,
@@ -71,5 +73,6 @@ export function staffelnMitAdresse(
 ): Staffeleintrag[] {
   if (!anbieter || !benannt.length || !ordneNachStaffelliste(anbieter, benannt).problem) return benannt
   const ganz = ordneNachStaffelliste(anbieter, ganzeAdresse)
-  return ganzeAdresse.length > benannt.length && !ganz.problem ? ganzeAdresse : benannt
+  const jederHatPaar = ganz.paare.length > 0 && !ganz.ohneEntsprechung.length
+  return ganzeAdresse.length > benannt.length && (!ganz.problem || jederHatPaar) ? ganzeAdresse : benannt
 }

@@ -1379,6 +1379,10 @@
       "am": "2026-11-11",
       "vorschlaege": 1
     },
+    "1068303": {
+      "am": "2027-01-02",
+      "vorschlaege": 1
+    },
     "1068320": {
       "am": "2026-11-06",
       "vorschlaege": 0,
@@ -36239,6 +36243,27 @@
       "artikelId": "1085683",
       "artikel": "Erste »Spy x Family«-Staffel erscheint im limitierten Steelbook + Design",
       "quelle": "https://www.anime2you.de/news/1085683/spy-x-family-staffel-1-steelbook-edition/",
+      "veroeffentlicht": "2027-01-02",
+      "gelesenAm": "2027-01-02"
+    },
+    {
+      "titel": "Botan Kamiina Fully Blossoms When Drunk",
+      "zitat": "Die Yuri-Serie »Botan Kamiina Fully Blossoms When Drunk« war von April bis Juni 2026 im japanischen Fernsehen zu sehen und ist hierzulande in der Originalfassung mit deutschen Untertiteln bei Crunchyroll auf Abruf verfügbar.",
+      "art": "sprachfassung",
+      "sprache": "omu",
+      "plattform": "crunchyroll",
+      "datum": null,
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": null,
+      "unsicher": null,
+      "wochentag": null,
+      "warnungen": [],
+      "artikelId": "1068303",
+      "artikel": "Neue Figur der »Botan Kamiina«-Protagonistin vorgestellt",
+      "quelle": "https://www.anime2you.de/news/1068303/neue-botan-kamiina-protagonistin-figur/",
       "veroeffentlicht": "2027-01-02",
       "gelesenAm": "2027-01-02"
     }

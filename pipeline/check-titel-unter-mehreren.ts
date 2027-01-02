@@ -3,6 +3,7 @@
  * Fälle, je Bedingung ein Fall, der offen bleiben muss. Den echten Abholer prüft `check-titel-unter-mehreren-lauf.ts`.
  */
 import { lageDesTeils, type TeilTitel } from './lib/staffel-nach-teilen.ts'
+import { nachStart } from './lib/staffel-nummern.ts'
 import { waehleTitel, type WahlLage } from './lib/titel-unter-mehreren.ts'
 import { schluesselAdresse, titelSchluessel } from './lib/zuordnung.ts'
 
@@ -39,7 +40,7 @@ gleich('Zwei Verteilungen, eine davon belegt die Zählung nicht', lage([[12], [1
 gleich('Ein Titel ohne Folgenzahl: dahinter ist nichts bestimmt', [1, 3].map((nr) => lage([[12], [undefined], [12]], [6, 6, 12], nr)), ['1+0/6', null])
 
 /* --- Die Auswahl. Kennung 100, 101 … in Reihenfolge; `teil`: eine Meldung mit den Feldern, auf die es ankommt. --- */
-type Titel = { name: string; folgen?: number; en?: string; start?: string; format?: string; reihe?: number; seite?: string; nurReihe?: boolean; /** Folgenzahl in `franchises.json`, wo sie abweicht. */ inReihe?: number | null }
+type Titel = { name: string; folgen?: number; en?: string; start?: string; /** Nur das Jahr ist bekannt. */ jahr?: number; format?: string; reihe?: number; seite?: string; nurReihe?: boolean; /** Folgenzahl in `franchises.json`, wo sie abweicht. */ inReihe?: number | null }
 type Zeile = { b?: string; nr?: number; st?: number | null; folgen?: number | null; notiz?: string; seite?: string | null; name?: string; am?: string; staffeln?: [number, number][] }
 interface Fall {
   plattform?: string
@@ -56,7 +57,7 @@ interface Fall {
 const prime = (kennung: string) => `https://www.amazon.de/dp/${kennung}`
 
 function baue({ plattform = 'primevideo', name, titel, zeilen, vorschlag, adn = {}, katalog = [], archiv = [], umgekehrt = false }: Fall): WahlLage {
-  const mit = titel.map((t, i) => ({ id: 100 + i, titleDe: t.name, titleEn: t.en, format: t.format ?? 'TV', episodes: t.folgen, jpYear: 2001 + i, franchiseId: t.reihe ?? 100, seite: t.seite, nurReihe: t.nurReihe, inReihe: t.inReihe, start: t.start ?? `${2001 + i}-01-01` }))
+  const mit = titel.map((t, i) => ({ id: 100 + i, titleDe: t.name, titleEn: t.en, format: t.format ?? 'TV', episodes: t.folgen, jpYear: 2001 + i, franchiseId: t.reihe ?? 100, seite: t.seite, nurReihe: t.nurReihe, inReihe: t.inReihe, jahr: t.jahr, start: t.jahr ? undefined : (t.start ?? `${2001 + i}-01-01`) }))
   const liste = mit.filter((t) => !t.nurReihe)
   const nachTitel = new Map<string, number[]>()
   for (const t of liste) for (const n of [t.titleDe, t.titleEn]) if (n) nachTitel.set(titelSchluessel(n), [...new Set([...(nachTitel.get(titelSchluessel(n)) ?? []), t.id])])
@@ -82,7 +83,7 @@ function baue({ plattform = 'primevideo', name, titel, zeilen, vorschlag, adn = 
     nachTitel,
     nachUrl: new Map(liste.flatMap((t) => (t.seite ? [[schluesselAdresse(prime(t.seite)), [t.id]] as const] : []))),
     liste: liste as never,
-    reiheVon: new Map(mit.map((t) => [t.id, (umgekehrt ? [...mit].reverse() : mit).filter((x) => x.franchiseId === t.franchiseId).map((x) => ({ id: x.id, name: x.titleDe, format: x.format, jpStart: x.start, episodes: x.inReihe === undefined ? x.episodes : x.inReihe }))])),
+    reiheVon: new Map(mit.map((t) => [t.id, (umgekehrt ? [...mit].reverse() : mit).filter((x) => x.franchiseId === t.franchiseId).map((x) => ({ id: x.id, name: x.titleDe, format: x.format, jpStart: x.start, jpYear: x.jahr, episodes: x.inReihe === undefined ? x.episodes : x.inReihe }))])),
     adnStaffeln: () => adn,
     katalog: () => katalog,
     archiv: async (passt) => archiv && (archiv.map(alsZeile) as never as Parameters<typeof passt>[0][]).filter(passt),
@@ -185,6 +186,11 @@ gleich('Teile: auch eine Webserie', await mira([ARCHIV[1]!], { titel: [{ ...SERI
 gleich('Teile: die Folgenzahl des Titels geht der in der Reihe vor', await mira([ARCHIV[1]!], { titel: [{ ...SERIE[0]!, inReihe: 20 }, ...SERIE.slice(1)] }), 'titel 100 | 100: 15-26 ja')
 gleich('Teile: am Tag der Meldung gestartet', await mira([ARCHIV[3]!], { titel: [...SERIE.slice(0, 2), { ...SERIE[2]!, start: '2026-11-01' }] }), 'titel 102 | 102: 1-6 ja')
 gleich('Teile: nach der letzten Staffel', await mira([ARCHIV[5]!]), 'offen: Teil einer Staffel, die wir nicht führen: Staffel anlegen')
+/* Miraculous Staffel 5 nennt nur ihr Jahr, Staffel 4 steht mit einem Tag im Dezember desselben Jahrs: Beide haben gleich viele Folgen. */
+const NUR_JAHR: Titel[] = [SERIE[0]!, { name: 'Mira: Die Serie Staffel 2', folgen: 12, start: '2022-12-26' }, { name: 'Mira: Die Serie Staffel 3', folgen: 12, jahr: 2022 }]
+const NUR_JAHR_ARCHIV = [ARCHIV[0]!, ARCHIV[1]!, teil(3, 12), teil(4, 12)]
+gleich('Teile: Staffel ohne Starttag kommt nach der datierten desselben Jahrs', [await mira([teil(3, 12)], { titel: NUR_JAHR, archiv: NUR_JAHR_ARCHIV }), await mira([teil(4, 12)], { titel: NUR_JAHR, archiv: NUR_JAHR_ARCHIV })], ['titel 101 | 101: 1-12 ja', 'titel 102 | 102: 1-12 ja'])
+gleich('nachStart: Tag vor Jahr, sonst die Kennung', [nachStart({ id: 2, name: 'b', jpStart: '2022-12-26' }, { id: 1, name: 'a', jpYear: 2022 }) < 0, nachStart({ id: 1, name: 'a', jpYear: 2022 }, { id: 2, name: 'b', jpStart: '2023-01-01' }) < 0, nachStart({ id: 1, name: 'a', jpYear: 2022 }, { id: 2, name: 'b', jpYear: 2022 }) < 0, nachStart({ id: 1, name: 'a' }, { id: 2, name: 'b', jpYear: 2022 }) > 0], [true, true, true, true])
 gleich('Teile: Archiv nicht lesbar', await mira([ARCHIV[1]!], { archiv: null }), null)
 gleich('Teile: Teil 1 steht an keinem Titel', await mira([ARCHIV[1]!], { titel: [{ ...SERIE[0]!, seite: undefined }, ...SERIE.slice(1)] }), null)
 gleich('Teile: Teil 1 steht an Staffel 2', await mira([ARCHIV[1]!], { titel: [{ ...SERIE[0]!, seite: undefined }, SERIE[1]!, { ...SERIE[2]!, seite: 'B0TEIL0001' }] }), null)

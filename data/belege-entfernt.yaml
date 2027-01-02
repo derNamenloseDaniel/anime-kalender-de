@@ -1214,3 +1214,26 @@
   url: https://www.amazon.de/gp/video/detail/B0DJBMLXCY
   grund: 'Die Seite führt 10 Folgen und hat dieselbe gti wie B0CH6H53HP: Strike the Blood II (21815, 8) mit der OVA Königreich der Valkyre (21098, 2), nicht Staffel 1 (24, Seite B0GKYJFFWQ) (Folgenzahl, 01.01.2027)'
   entferntAm: '2027-01-01'
+- anilistId: 114099
+  url: https://www.amazon.de/gp/video/detail/B0C94H534K
+  grund: 'Die Seite heißt bei Amazon „Miraculous“ und führt sechs Folgen der fünften Staffel, „Illusion“ bis „Auswanderung“; gemeldet unter dem Auftrag Dragon Quest (pipeline/fixtures/miraculous-teile.ts)'
+  entferntAm: '2027-01-02'
+  wegEntfaellt: true
+- anilistId: 114099
+  url: https://www.amazon.de/gp/video/detail/B0CKBMLDTL
+  grund: 'Die Seite heißt bei Amazon „Miraculous“ und führt sieben Folgen der fünften Staffel, „Verhöhnung“ bis „Enthüllung“; gemeldet unter dem Auftrag Dragon Quest (pipeline/fixtures/miraculous-teile.ts)'
+  entferntAm: '2027-01-02'
+- anilistId: 114099
+  url: https://www.amazon.de/gp/video/detail/B09HL8QKXR
+  grund: 'Die Seite heißt bei Amazon „Miraculous“ und führt das Special „Miraculous Tagebuch“; gemeldet unter dem Auftrag Dragon Quest (pipeline/fixtures/miraculous-teile.ts)'
+  entferntAm: '2027-01-02'
+- anilistId: 114099
+  url: https://www.amazon.de/gp/video/detail/B0D8YVX1WP
+  grund: 'Die Seite heißt bei Amazon „Miraculous“ und führt das Special „Action“; gemeldet unter dem Auftrag Dragon Quest (pipeline/fixtures/miraculous-teile.ts)'
+  entferntAm: '2027-01-02'
+  wegEntfaellt: true
+- anilistId: 237
+  url: https://www.amazon.de/gp/video/detail/B0F27TQK68
+  grund: 'Die Seite führt die 24 Folgen von Sword of the Demon Hunter: Kijin Gentosho (143598) und hat dieselbe gti wie B0DWHB7J5J; gemeldet unter dem Auftrag Eureka Seven (50 Folgen)'
+  entferntAm: '2027-01-02'
+  wegEntfaellt: true

@@ -215,6 +215,7 @@
 {"datei":"pipeline/check-trailer-bestand.ts","liest":"data/trailer.json","grund":"Bestandsprüfung (Z.15): Standardwert des Arguments, Trailerliste als Ganzes auf Nicht-Trailer und fremde Werke, kein fester Schlüssel"}
 {"datei":"pipeline/check-wochen-datei-bestand.ts","liest":"data/kennungen.json","grund":"Bestandsprüfung (Z.30): ladeAkVon liest die Kennungsdatei als Ganzes, kein fester Schlüssel"}
 {"datei":"pipeline/check-zuordnung-fremd-bestand.ts","liest":"data/amazon-gti-belegt.json","grund":"Bestandsprüfung: gti je Seite, nur Nachschlagen einer vorhandenen Seite; fehlt sie, zählt jede Seite für sich, kein fester Schlüssel"}
+{"datei":"pipeline/check-zuordnung-fremd-bestand.ts","liest":"data/folgen-zuordnung.json","grund":"Bestandsprüfung: Titel zur ersten Folge einer gemeldeten Seite, nur Nachschlagen; fehlt die Folge oder die Datei, gibt es keinen Fund, kein fester Schlüssel"}
 {"datei":"pipeline/check-zuordnung-fremd-bestand.ts","liest":"data/prime-zugeordnet.json","grund":"Bestandsprüfung: alle Meldungen ohne die gesperrten als Ganzes gegen die Folgenzahlen, kein fester Schlüssel; fehlt die Datei, zählt sie leer"}
 {"datei":"pipeline/check-zuordnung-fremd-bestand.ts","liest":"data/zuordnung-fremd-bekannt.json","grund":"Bestandsprüfung (Z.17): Handliste bekannter Altfälle (4 Strings), als Ganzes gegen die Treffer, Ratsche, kein fester Schlüssel"}
 {"datei":"pipeline/check-rtlplus-gezielt-lauf.ts","liest":"data/rtlplus-katalog.json","grund":"Kulisse im Temp-Ordner: der Test legt die Datei selbst an und liest nur die eigene Fassung zurück, kein Lesen des echten Bestands"}
@@ -243,6 +244,7 @@
 {"datei":"pipeline/check-rohfolgen-nummern.ts","liest":"data/prime-unzugeordnet.json","grund":"Kulisse: lese() liest den Wegwerf-Ordner des Tests, nicht das Repo"}
 {"datei":"pipeline/check-meldungen-liegen.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
 {"datei":"pipeline/check-titel-unter-mehreren-lauf.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
+{"datei":"pipeline/check-staffel-abschnitt-lauf.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
 {"datei":"pipeline/check-animationsfilm-bestand.ts","liest":"data/cartoons.json","grund":"Bestandsprüfung: keine Kennung zugleich Serie und Film, alle Schlüssel, kein fester Schlüssel"}
 {"datei":"pipeline/check-animationsfilm-bestand.ts","liest":"data/tmdb-titles.json","grund":"Bestandsprüfung: Anime-Zwilling je TMDB-Filmkennung, alle Einträge, kein fester Schlüssel"}
 {"datei":"pipeline/check-abgegangene-seiten.ts","liest":"data/cartoon-umzug.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test liest zurück, was der Bau dort geschrieben hat"}

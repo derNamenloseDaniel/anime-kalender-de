@@ -444,7 +444,7 @@
   edition: "Blu-ray, Standard und Limited Edition mit Sammelschuber"
   hinweis: "Folgen 25–30, deutsche Tonspur."
   schedule: { firstEpisodeDate: "2027-04-16" }
-  sources: [https://www.anime2you.de/news/1037042/oshi-no-ko-staffel-3-disc-termin/]
+  sources: [https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/, https://www.anime2you.de/news/1037042/oshi-no-ko-staffel-3-disc-termin/]
 
 - slug: oshi-no-ko-s3-vol2
   anilistId: 182587
@@ -456,7 +456,7 @@
   edition: "Blu-ray, Standard und Limited Edition"
   hinweis: "Folgen 31–35, deutsche Tonspur."
   schedule: { firstEpisodeDate: "2027-06-18" }
-  sources: [https://www.anime2you.de/news/1037042/oshi-no-ko-staffel-3-disc-termin/]
+  sources: [https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/, https://www.anime2you.de/news/1037042/oshi-no-ko-staffel-3-disc-termin/]
 
 # Nachgetragen am 25.08.2026: Der Kinostart kam über TMDB in den Blick
 # (`data/tmdb-kino.json`), der Disc-Termin stand im selben Anime2You-Artikel.

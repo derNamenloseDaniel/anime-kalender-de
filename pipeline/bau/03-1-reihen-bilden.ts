@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { log, ROOT } from '../lib/util.ts'
 import { type AniListMedia } from '../lib/anilist.ts'
+import { istKopfVor } from '../lib/reihenkopf.ts'
 import { type Title } from '../../shared/types.ts'
 import { FRANCHISE_RELATIONS, otherZaehlt } from '../../shared/mappings.ts'
 import { NAMENSGEBUNDENE_RELATIONEN, namensanfangMindestens } from '../../shared/namensgebunden.ts'
@@ -192,8 +193,7 @@ export function bildeReihen({ byAniId, byMal, titles }: {
     const ra = find(a)
     const rb = find(b)
     if (ra === rb) return
-    // Die kleinere ID gewinnt — das ist in aller Regel die erste Staffel.
-    if (ra < rb) parent.set(rb, ra)
+    if (istKopfVor(ra, rb)) parent.set(rb, ra)
     else parent.set(ra, rb)
   }
 

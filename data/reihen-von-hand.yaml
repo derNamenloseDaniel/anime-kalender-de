@@ -355,3 +355,7 @@
 # AniList (Katalogabruf im Repo-Cache) nennt 182157 (Piece of Secret, 2024) als Nachbar, wie bei 198921 (Wonder Days, 2025).
 - ids: [182157, 218942]
   grund: 'Sylvanian Families: Freya no Colorful Everyday ist die Fortsetzung von Piece of Secret und Wonder Days (AniList-Beziehung zu 182157); die aniSearch-Seite 22016 nennt noch keine Beziehung'
+
+# Staffel 5 und 6 sind eigene Titel (data/eigene-titel.yaml), weder AniList noch aniSearch führen sie (02.01.2027).
+- ids: [10016892, 5000005, 5000006]
+  grund: 'Miraculous: Staffel 5 und 6 setzen Staffel 4 fort; TMDB führt alle Staffeln als eine Serie (tv/65334)'

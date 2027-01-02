@@ -18,7 +18,7 @@ Der Datensatz folgt der **deutschen Staffelreihenfolge wie bei fernsehserien.de 
 | 4 | 26 von 26 Nummern gleich, Titel 25/26 anders | **andere Zählung**: nur 6 von 26 Nummern gleich (Produktionsreihenfolge) | gleich bis 24, 25/26 anders benannt |
 
 - Staffel 4, Folge 25/26: TMDB „Risiko (Der letzte Angriff der Schattenmotte - Teil 1)“ gegen „Shadow Moths Falle (1)“ bei fernsehserien.de und Wikipedia. Nummer belegt, Titel **unsicher**; der Bau behält den TMDB-Titel.
-- Staffel 5 (27 Folgen) und 6 (26) stehen nicht im Datensatz. Vor dem Anlegen beachten: bei Staffel 6 zählt TMDB anders als fernsehserien.de (TMDB 1 „Illustrhater“, dort 6.01 „Climatiqueen“); dort Reihenfolge erst gegen fernsehserien.de prüfen.
+- Staffel 5 und 6 sind seit dem 02.01.2027 eigene Titel (5000005 und 5000006, `data/eigene-titel.yaml`), weil aniSearch sie nicht führt. Staffel 5 zählt 26 Folgen wie TMDB, Netflix (13 + 13) und Amazon (7 + 6 + 7 + 6, gleiche Reihenfolge wie TMDB); die 27. ist das Special „Aktion“. Bei Staffel 6 zählt TMDB anders als fernsehserien.de und de.wikipedia (TMDB 1 „Illustrhater“, dort „Climatiqueen“), Amazon wieder anders. Der Datensatz folgt TMDB wie bei den übrigen Staffeln; die Nummern sind damit **unsicher**, die Titel belegt.
 - Staffel 2 „Zombiezou“ (TMDB, fernsehserien.de) gegen „Zombizou“ (Wikipedia): zwei gegen eine Quelle, Schreibweise bleibt.
 
 ## Lehre

@@ -8,8 +8,16 @@ type SeitenBeleg = DubCheck & { url: string }
 const nenntSeite = (c: DubCheck): c is SeitenBeleg => Boolean(c.url) && !istSammelKern(adressKern(c.url))
 
 /**
+ * Der Knopf „Prime führt diesen Titel nicht“ (`nichtBeiPrimeMelden` in `extension/amazon.js`) meldet unter der Adresse, die in unserer Liste stand.
+ * Steht dort eine Seite statt der Suche, meint das Nein trotzdem den Anbieter (Captain Tsubasa Staffel 2, 163024: B0CM3H8VQS, 15.11.2026).
+ */
+const TITEL_FEHLT_BEIM_ANBIETER = /den Titel gibt es bei Prime Video nicht|^Suche auf Prime Video: kein/
+
+const neinZumAnbieter = (c: DubCheck): boolean => urteilVon(c) === 'nein' && (!nenntSeite(c) || TITEL_FEHLT_BEIM_ANBIETER.test(c.note ?? ''))
+
+/**
  * Nimmt ein Nein zum ganzen Anbieter dem Beleg seinen Weg? Nur, wenn der Beleg nicht jünger ist; gegen ein Ja an echter Seite zählt das Nein
- * an einer Suchadresse nicht (dieselbe Regel wie `neinHandbelege`).
+ * an einer Adresse nicht (für Suchen dieselbe Regel wie `neinHandbelege`).
  */
 function giltGegen(nein: DubCheck, c: SeitenBeleg): boolean {
   if ((nein.checkedAt ?? '') < (c.checkedAt ?? '')) return false
@@ -24,7 +32,7 @@ function giltGegen(nein: DubCheck, c: SeitenBeleg): boolean {
  * (Yu-Gi-Oh! GX, Plus-Sized Elf). Ein Nein zum ganzen Anbieter sperrt alles, was nicht jünger ist (`giltGegen`).
  */
 export function besterWegBeleg(belege: DubCheck[], istTot: (url: string) => boolean): SeitenBeleg | undefined {
-  const anbieterNein = belege.filter((c) => !nenntSeite(c) && urteilVon(c) === 'nein')
+  const anbieterNein = belege.filter(neinZumAnbieter)
   let bester: SeitenBeleg | undefined
   for (const c of belege) {
     if (c.available === false || !nenntSeite(c) || istTot(c.url) || anbieterNein.some((n) => giltGegen(n, c))) continue

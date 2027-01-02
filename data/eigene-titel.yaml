@@ -9,7 +9,7 @@
 #   nr         laufende Nummer, nie wiederverwendet (Kennung = 5.000.000 + nr)
 #   name       Name so, wie die Meldung ihn nennt (deutsch)
 #   format     TV | MOVIE | OVA | ONA | SPECIAL
-#   anbieter   Plattformkennungen (`PLATFORMS`), die die Quelle für Deutsch nennt
+#   anbieter   Plattformkennungen (`PLATFORMS`), die die Quelle für Deutsch nennt; `[]` bei einem Titel, der schon lief: kein Termin, die Wege stehen in `dub-confirmed.yaml`
 #   tag        Starttag laut Quelle (JJJJ-MM-TT)
 #   sources    Adressen der Quelle (https)
 #   zitat      der belegende Satz, wörtlich
@@ -80,3 +80,39 @@
   datenQuelle: https://www.anime2you.de/news/1088208/streaming-guide-52-2026/ # „Laufzeit: 93 Minuten“, abgelesen 25.12.2026; Jahr 1982: TMDB movie/10150
   sources: [https://www.anime2you.de/news/1088208/streaming-guide-52-2026/]
   zitat: "24. Dezember: »Das letzte Einhorn« Laufzeit: 93 Minuten Sprache: Deutsch Stream: RTL+ (nach der TV-Ausstrahlung auf RTL ZWEI)"
+
+# Miraculous, Staffel 5 und 6 (02.01.2027): aniSearch führt je Staffel einen Eintrag, hört aber nach der vierten auf (10011124, 10013153, 10014481, 10016892); TMDB führt alle
+# Staffeln als eine Serie (65334), deren Cartoon-Eintrag im Anime aufgeht. Beide Staffeln liefen schon, darum `anbieter: []`: kein Termin, die Wege kommen aus den Handbelegen.
+# Folgenzahl: Staffel 5 laut TMDB 26, Netflix 13 + 13 (Abzug 31.12.2026) und Amazon 7 + 6 + 7 + 6; de.wikipedia zählt das Special „Aktion“ als 27. Folge mit. Staffel 6 laut TMDB
+# und de.wikipedia 26. jpYear und jpEnd sind die Erstausstrahlung (Spalte EA, ohne das Special „Aktion“), Abruf 02.01.2027.
+- nr: 5
+  name: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  format: TV
+  anbieter: []
+  tag: 2022-11-12
+  tmdb: tv/65334 # TMDB „Miraculous - Geschichten von Ladybug und Cat Noir“ (2015), Staffel 5 mit 26 Folgen (data/tmdb-folgen.json)
+  studios: [Zagtoon, Method Animation, Toei Animation, SAMG Animation]
+  genres: [Action, Romance, Fantasy]
+  runtimeMin: 22
+  jpYear: 2022
+  jpEnd: "2023-07-01"
+  episodes: 26
+  datenQuelle: https://de.wikipedia.org/wiki/Miraculous_%E2%80%93_Geschichten_von_Ladybug_und_Cat_Noir # Infobox: Produktion, „Action, Romantik, Fantasy“, Länge 22
+  sources: [https://de.wikipedia.org/wiki/Miraculous_%E2%80%93_Geschichten_von_Ladybug_und_Cat_Noir/Episodenliste]
+  zitat: "Staffel 5, Nr. 105 „Evolution“, deutschsprachige Erstausstrahlung 12. Nov. 2022; die letzte Folge „Neugestaltung“ lief am 13. Jan. 2024"
+
+- nr: 6
+  name: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 6"
+  format: TV
+  anbieter: []
+  tag: 2025-02-24
+  tmdb: tv/65334 # wie Staffel 5; TMDB-Staffel 6 mit 26 Folgen
+  studios: [Zagtoon, Method Animation, Toei Animation, SAMG Animation]
+  genres: [Action, Romance, Fantasy]
+  runtimeMin: 22
+  jpYear: 2025
+  jpEnd: "2026-08-08"
+  episodes: 26
+  datenQuelle: https://de.wikipedia.org/wiki/Miraculous_%E2%80%93_Geschichten_von_Ladybug_und_Cat_Noir # Infobox wie bei Staffel 5
+  sources: [https://de.wikipedia.org/wiki/Miraculous_%E2%80%93_Geschichten_von_Ladybug_und_Cat_Noir/Episodenliste]
+  zitat: "Staffel 6, Nr. 133 „Illustrhater“, deutschsprachige Erstausstrahlung 24. Feb. 2025; alle 26 Folgen mit deutschem Sendetag, zuletzt „Nemesis“ am 13. Nov. 2026"

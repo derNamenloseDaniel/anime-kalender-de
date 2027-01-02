@@ -60,6 +60,7 @@ import { staffelEinsFremdeSeite } from './lib/pruefungen-staffel-eins.ts'
 import { nimmStaffelseiten } from './lib/pruefungen-staffelseite.ts'
 import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
 import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
+import { warumOffen } from './lib/pruefungen-offen.ts'
 import { meldungsArchiv, ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
 import { merkeAnbieterStruktur } from './lib/anbieter-struktur-merken.ts'
 import { ergaenzeVorschlagsAdressen } from './lib/pruefungen-adressen-ergaenzen.ts'
@@ -619,38 +620,16 @@ for (const gruppe of jeAdresse.values()) {
   /* Ein Cartoon mit vielen Disney+-Staffeln: jede zählt für sich, statt alle übereinander (Die Simpsons, 27.12.2026). */
   const { cartoon, nichtAngekommen } = ausReihe ? { cartoon: ausReihe, nichtAngekommen: [] } : ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
   const summenGrund = staffeln.length === 1 && !cartoon && !alleUeberFolgentitel ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
-  if (summenGrund && gruppe.some((x) => x.folge_nr != null)) {
-    liegenGeblieben(offenGeblieben, ohneZuordnung, p, summenGrund, ids, 'Folgenzählung klären')
-    continue
-  }
 
   const geordnet = ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })
   const { zuordnung } = geordnet
   /* Aus einer geerbten Liste folgt kein „führt er nicht" (`erbtStaffelliste`). */
   const nichtGefuehrt: typeof geordnet.nichtGefuehrt = anbieterStaffeln && !eigene ? new Set() : geordnet.nichtGefuehrt
 
-  /**
-   * Eine Meldung, die niemand zuordnen kann, ist trotzdem Arbeit gewesen.
-   *
-   * Bei „My Hero Academia" führt Netflix sieben Staffeln, an unserer Adresse
-   * hängen zwei Einträge — die Paarung verweigert sich zu Recht. Ohne diesen
-   * Zweig wäre Daniels Befund („Staffel 7, Folge 170, kein deutscher Ton")
-   * lautlos verfallen, obwohl er die eigentliche Auskunft enthält: Uns fehlen
-   * fünf Verweise, und die Serie läuft dort weiter, als wir wissen.
-   */
-  // Ein Problemtext neben gültigen Paaren ist nur eine Anmerkung — abgebrochen
-  // wird erst, wenn gar keine Zuordnung zustande kam.
-  if (!cartoon && zuordnung?.problem && !zuordnung.paare.length && !summe?.ok && gruppe.some((x) => x.folge_nr != null)) {
-    const name = p.serientitel ?? p.titel ?? ''
-    ohneZuordnung.push({
-      url: p.url,
-      name: name ? `${name} — ${zuordnung.problem}` : zuordnung.problem,
-      plattform: p.plattform,
-      befund: gruppe.map((x) => `St.${x.staffel ?? '?'}/Flg.${x.folge_nr ?? '?'} ${x.befund}`).join(', '),
-      vorschlag: ids,
-      zuTun: 'Staffelaufteilung des Anbieters klären',
-    })
-    offenGeblieben.push(`${p.url} — ${zuordnung.problem}`)
+  const offen = cartoon ? null : warumOffen({ gruppe, ids, anbieterStaffeln, jeStaffel, nichtGefuehrt, zuordnung, summenGrund, summeTraegt: Boolean(summe?.ok) })
+  if (offen) {
+    const je = gruppe.map((x) => `St.${x.staffel ?? '?'}/Flg.${x.folge_nr ?? '?'} ${x.befund}`).join(', ')
+    liegenGeblieben(offenGeblieben, ohneZuordnung, offen.jeFolge ? { ...p, befund: je } : p, offen.grund, ids, offen.zuTun)
     continue
   }
 

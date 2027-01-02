@@ -30,7 +30,7 @@ interface Seite {
 }
 
 /** TMDBs Staffeln eines Cartoons; sie stehen nur in `data/cartoons.json`. */
-const tmdbStaffeln = (id: number): CartoonStaffel[] | undefined => ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))[id]?.staffeln
+export const tmdbStaffeln = (id: number): CartoonStaffel[] | undefined => ohneTote(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}))[id]?.staffeln
 
 /** Die eigenen Staffelgrößen eines Cartoons, wo ihre Summe zu seiner Folgenzahl passt. */
 export const eigenerSchnitt = (titel: ListenCartoon): number[] | undefined => (titel.id < 0 ? passenderSchnitt(titel, () => tmdbStaffeln(titel.id))?.map((s) => s.folgen) : undefined)

@@ -3,7 +3,7 @@
  * Nachtprobe: fährt die Werkzeugtests, die eine Quelle mit Uhr-Vorgabe importieren (`jetzt = new Date()`), mit der Uhr auf 00:05 Berlin der nächsten Nacht.
  * Anlass: Am 01.01.2027 war jede PR-Kette von 00:00 bis 01:10 Uhr rot, weil zwei Tests der Zug-Fahrt ohne `jetzt` riefen (PR 8831). `uhr-in-tests.mjs`
  * sieht so etwas nicht (Uhr-Vorgabe im Optionen-Objekt, dazu über `main` weitergereicht); die Zeitprobe fährt Tests nur mit `--mit-logik` und läuft nirgends von selbst.
- * Läuft in der Kette über `tools/uhr-mitternacht.test.mjs`. Grenze: nur direkte Importe aus `tools/`; `pipeline/check-*` fährt sie nicht.
+ * Läuft in der Kette über `tools/nachtprobe.test.mjs`. Grenze: nur direkte Importe aus `tools/`; `pipeline/check-*` fährt sie nicht.
  *
  *   node tools/uhr-mitternacht.mjs            alle ausgewählten Tests (Exit 1 bei rotem)
  *   node tools/uhr-mitternacht.mjs --liste    nur die Auswahl zeigen
@@ -20,7 +20,7 @@ const VORLADER = join(TOOLS, 'uhr-versatz.cjs')
 const VORGABE = /\b(jetzt|heute)\s*=\s*(new Date\(|todayIso\(\))/
 const IMPORT = /(?:from\s*|import\s*\(?\s*)['"](\.\.?\/[^'"]+)['"]/g
 /** Die eigene Prüfung; `zeitprobe.test` stellt die Uhr selbst und verlöre die gestellte in seinen Kindern. */
-const AUSGENOMMEN = new Set(['uhr-mitternacht.test.mjs', 'zeitprobe.test.mjs'])
+const AUSGENOMMEN = new Set(['nachtprobe.test.mjs', 'uhr-mitternacht.test.mjs', 'zeitprobe.test.mjs'])
 const FUENF_MINUTEN = 5 * 60_000
 // Läuft innerhalb von tests-alle: mehr Arbeiter nähmen den Nachbartests die Kerne.
 const ARBEITER = 2

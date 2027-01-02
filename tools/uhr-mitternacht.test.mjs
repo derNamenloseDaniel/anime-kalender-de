@@ -1,5 +1,5 @@
 /**
- * Prüft `tools/uhr-mitternacht.mjs` und fährt damit die Nachtprobe: jeder Werkzeugtest mit Uhr-Vorgabe muss auch um 00:05 Berlin grün sein.
+ * Prüft `tools/uhr-mitternacht.mjs` an Kulissen; die Probe am echten Bestand der Tests fährt `tools/nachtprobe.test.mjs`.
  */
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -32,7 +32,4 @@ try {
   rmSync(kulisse, { recursive: true, force: true })
 }
 
-const echte = auswahl()
-for (const anlass of ['zug-fahrt.test.mjs', 'zug-fahrt-schnell.test.mjs']) assert.ok(echte.includes(anlass), `${anlass} fehlt in der Auswahl`)
-assert.deepEqual(await fahre(echte), [], 'um 00:05 Berlin rote Tests (Ausgabe oben): feste Zeit an den Aufruf geben')
-console.log(`uhr-mitternacht.test: ok, ${echte.length} Tests auch um 00:05 Berlin grün`)
+console.log('uhr-mitternacht.test: ok')

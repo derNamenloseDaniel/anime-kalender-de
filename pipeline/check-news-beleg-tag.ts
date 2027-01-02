@@ -198,6 +198,10 @@ fall('die Produktseite nannte den Tag zuerst und zeigt heute einen anderen: sie 
   const r = { ...virgin, quellen: [q(VR_ASE, '2026-11-25', { sagt: '2027-01-15', ausgabeAm: '2027-01-22' })] }
   return belegZumStand(alt({ quelle: VR_ASE, ersetzt: undefined }), new Map([[virgin.slug, r]])).quelle
 }, VR_ASE)
+fall('auch eine Produktseite, deren Tag wir nur gemessen haben, zählt', () => {
+  const r = { ...virgin, quellen: [q(VR_ALT, '2026-11-18', { sagt: '2026-12-17' }), q(VR_ASE, '2026-11-25', { ausgabeAm: '2027-01-15' })] }
+  return belegZumStand(alt({ ersetzt: undefined }), new Map([[virgin.slug, r]])).quelle
+}, VR_ASE)
 fall('ein Rhythmus-Ende ist kein Termin-Tag: unverändert', () => zeige(alt({ art: 'rhythmus' })).quelle, VR_ALT)
 fall('von zwei Quellen zum alten Tag die jüngste, nie eine Kennung ohne Adresse', () => {
   const zwei = { ...virgin, quellen: [...virgin.quellen!, { ...q(KOENIGIN_ALT, '2026-11-20'), sagt: '2027-01-15' }, { url: 'virgin-road-vol-2', name: 'x', gesehenAm: '2026-12-30', sagt: '2027-01-15' }] }
@@ -224,6 +228,12 @@ console.log('\nKennungen kippen nicht, keine Meldung geht erneut hinaus')
   const ohne: NewsHistorie = { zuerst: { [`disc:${memories.slug}:2026-11-18`]: '2026-10-02' }, termine: { [memories.slug]: [stand('2026-11-18', '2026-10-02', MEMORIES)] } }
   fall('ebenso, wenn kein Quellenlink bleibt', () => alle(bauen(memories, ohne)).map((x) => [x.am, x.datum, x.ersetzt, x.zurueckgezogen]), [['2026-10-02', '2026-11-18', undefined, undefined]])
 }
+
+console.log('\nTag der Meldung und Quelle wie bisher')
+fall('ein vergangener Termin steht am Termin-Tag', () => alle(bauen(memories)).map((m) => m.am), ['2026-11-18'])
+fall('ein rückwirkender Nachtrag steht am Tag des Baus', () => alle(bauen({ ...memories, nachtrag: { kurz: 'x' } } as Release)).map((m) => [m.art, m.am]), [['nachgetragen', '2027-01-02']])
+fall('nur eine API-Adresse und keine `sources`: sie ist die Quelle', () => geltend(release('adn-1318', '2027-01-07', [q(ADN, '2026-10-01')], { platform: 'adn', releaseType: 'weekly', sources: [] })).quelle, ADN)
+fall('am Tag des Eintrags erschienen: kein „laut …“', () => newsSatz(geltend(ohneAngabe), '2026-11-22'), 'Erscheint am 05.02.2027 auf Disc')
 
 console.log('\nBeleg-Fenster, Verlauf, Panel')
 const offen: NewsBeleg = { url: MEMORIES, name: 'anisearch.de', ausgabeAm: '2026-11-19', tagOffen: true }

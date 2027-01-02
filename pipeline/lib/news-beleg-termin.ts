@@ -84,10 +84,10 @@ function nannteDamals(r: Release, tag: string): string | undefined {
   return nennt.sort((a, b) => b.gesehenAm.localeCompare(a.gesehenAm))[0]?.url
 }
 
-/** Nennt die Quelle einen anderen Tag als `tag`, und nannte sie ihn auch früher nicht? */
+/** Nennt die Quelle heute einen anderen Tag als `tag`? */
 function nenntAnderen(r: Release | undefined, url: string | undefined, tag: string | undefined): r is Release {
   const q = url ? r?.quellen?.find((x) => x.url === url) : undefined
-  return Boolean(r && q && tag && !nannteJe(q, tag) && tagAussage(r.platform, q, tag) === 'anderer')
+  return Boolean(r && q && tag && tagAussage(r.platform, q, tag) === 'anderer')
 }
 
 /**

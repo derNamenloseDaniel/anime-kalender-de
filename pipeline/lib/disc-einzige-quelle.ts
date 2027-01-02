@@ -11,16 +11,16 @@ import type { Release } from '../../shared/types.ts'
 import type { DiscIndex } from './disc-ean.ts'
 import { echterTag, type WeitererTag } from './disc-anisearch-weiter.ts'
 
-const artikelNr = (url = ''): string | undefined => /^https:\/\/(?:www\.)?anisearch\.de\/article\/(\d+)/.exec(url)?.[1]
+const artikelNr = (url: string): string | undefined => /^https:\/\/(?:www\.)?anisearch\.de\/article\/(\d+)/.exec(url)?.[1]
 
 /** Die Artikelnummer, wenn die aniSearch-Seite die einzige Quelle ist. */
-export const einzigerArtikel = (r: Pick<Release, 'sources'>): string | undefined => (r.sources.length === 1 ? artikelNr(r.sources[0]) : undefined)
+export const einzigerArtikel = (r: Pick<Release, 'sources'>): string | undefined => (r.sources.length === 1 ? artikelNr(r.sources[0]!) : undefined)
 
 /** Artikelnummer → Tag, den die Titelseite bei aniSearch nennt. */
 export function tagJeArtikel(index: Pick<DiscIndex, 'ausgaben'>): Map<string, string> {
   const tage = new Map<string, string>()
   for (const a of Object.values(index.ausgaben).flat()) {
-    const nr = artikelNr(a.url)
+    const nr = a.url && artikelNr(a.url)
     if (nr) tage.set(nr, a.datum)
   }
   return tage

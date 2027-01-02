@@ -97,7 +97,7 @@ gleich('der Zeitplan wird ersetzt, nicht verändert', vorher, { firstEpisodeDate
 
 console.log('Titelseite gegen ältere Lesung der Artikelseite')
 const gelesen = [q(SEITE, { sagt: '2027-02-08', ausgabeAm: '2026-12-14' }), q(MELDUNG, { sagt: '2026-09-28', ausgabeAm: '2026-12-14' })]
-gleich('I Parry: die Titelseite nennt den 08.02.2027, die Lesung vom Oktober zieht mit, andere Quellen nicht', ausgabeFolgtTitelseite([q(SEITE, { sagt: '2027-02-08' }), q(MELDUNG, { sagt: '2027-02-08' })], gelesen).map((x) => x.ausgabeAm), ['2027-02-08', '2026-12-14'])
+gleich('I Parry: die Titelseite nennt den 08.02.2027, die Lesung vom Oktober zieht mit, andere Quellen nicht', ausgabeFolgtTitelseite([q(SEITE, { sagt: '2027-02-08' }), q(MELDUNG, { sagt: '2027-02-08' })], gelesen).map((x) => [x.url, x.sagt, x.ausgabeAm]), [[SEITE, '2027-02-08', '2027-02-08'], [MELDUNG, '2026-09-28', '2026-12-14']])
 gleich('ohne frische Aussage bleibt die Lesung; ohne Lesung entsteht keine', [ausgabeFolgtTitelseite([q(SEITE, {})], gelesen)[0]!.ausgabeAm, ausgabeFolgtTitelseite([q(SEITE, { sagt: '2027-02-08' })], [q(SEITE, { sagt: '2027-02-08' })])[0]!.ausgabeAm], ['2026-12-14', undefined])
 
 console.log('Was eine Quelle heute zum Tag sagt')

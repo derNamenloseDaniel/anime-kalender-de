@@ -13,7 +13,7 @@ import type { DiscIndex } from './disc-ean.ts'
 type Artikel = DiscIndex['artikel'][string]
 
 /** GS1: 00–13 USA und Kanada, 45 und 49 Japan, 50 Großbritannien, 93 Australien. Zwölf Stellen sind eine UPC ohne führende Null. */
-const auslandsEan = (ean = ''): boolean => /^(?:0\d|1[0-3]|45|49|50|93)\d{11}$/.test(ean.length === 12 ? `0${ean}` : ean)
+const auslandsEan = (ean: string | undefined): boolean => ean !== undefined && /^(?:0\d|1[0-3]|45|49|50|93)\d{11}$/.test(ean.length === 12 ? `0${ean}` : ean)
 
 const nenntDeutsch = (a: Artikel): boolean => Boolean(a.audio?.some((s) => s.startsWith('Deutsch')))
 

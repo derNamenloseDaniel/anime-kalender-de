@@ -13,6 +13,7 @@ import { discsAusListenImBau } from '../lib/disc-aus-uebersicht.ts'
 import { aniSearchDatumAnwenden, veroeffentlichungstage, verschiebungstage } from '../lib/disc-anisearch-datum.ts'
 import { vorschlaegeAusAllenSammelartikeln } from '../lib/sammelartikel.ts'
 import { meldungenFuerBau } from '../lib/deutsch-termin-offen.ts'
+import { uebernimmGenannteTage } from '../lib/meldetag.ts'
 import { schreibeUnzugeordnet, staffelUnklarMelden } from '../lib/sammel-unzugeordnet.ts'
 import { synonymeJeTitel } from '../lib/sammel-titel.ts'
 import { schreibeNurOriginalton } from '../lib/nur-originalton-liste.ts'
@@ -91,6 +92,8 @@ export function ergaenzeTermineAusNewsUndTv({ titles, releases }: {
   if (claudeDoppelt.length) log(`${claudeDoppelt.length} Disc-Termine aus Claude-Lesungen entfallen, weil ein anderer Eintrag desselben Titels den Tag führt: ${claudeDoppelt.map((r) => `${r.name} (${r.schedule.firstEpisodeDate})`).join(', ')}`)
   schreibeUnzugeordnet(sammelV, ausMeldungen, abgedeckt, verluste, [...ausClaude.nichtZugeordnet, ...discsAbschliessen(releases, titles, undefined, undefined, claudeDoppelt), ...listenOffen, ...staffelUnklarMelden(rohVorschlaege.proposals ?? [])])
   stelleGeschaetzteDoppelstartsEin(releases)
+  const genannt = uebernimmGenannteTage(releases, verluste.genannt)
+  log(`${genannt.length} Termine standen am Meldetag („ab sofort“), eine andere Meldung nennt den Starttag${genannt.length ? `: ${genannt.map((r) => `${r.slug} (${r.schedule.firstEpisodeDate})`).join(', ')}` : ''}`)
   meldeUebernommene(ausMeldungen)
 
   // --- Termine aus dem TV-Programm (RTL+) -------------------------------------

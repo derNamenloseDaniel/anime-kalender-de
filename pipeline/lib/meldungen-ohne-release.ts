@@ -1,7 +1,10 @@
 import { addDays } from '../../shared/time.ts'
 import { hatKeineEigeneSeite } from '../../shared/kanal-anbieter.ts'
 import type { PlatformId, Release, Title } from '../../shared/types.ts'
+import { startVorMeldetag } from './meldetag.ts'
+import { gleicheReiheUndUntertitel } from './sammel-titel.ts'
 import type { NichtZugeordnet } from './sammel-unzugeordnet.ts'
+import { ohneBeigabe } from './sammel-zeile.ts'
 
 /** Ab wie vielen Tagen nach der Meldung ein Termin mit deutschem Ton im Kalender stehen muss. */
 export const FRIST_TAGE = 2
@@ -41,7 +44,10 @@ export function kalenderTermine(releases: Release[], titel: Title[]): KalenderTe
 }
 const glatt = (s: string): string => s.toLowerCase().replace(/[^\p{L}\d]+/gu, '')
 /** Kern des gemeldeten Namens ohne Staffel- oder Teilzusatz hinter einem Gedankenstrich („Berserk – Part 2“ → „berserk“). */
-const kernName = (titel: string): string => glatt(titel.split(/\s[–-]\s/)[0]!)
+const kernName = (titel: string): string => glatt(ohneBeigabe(titel.split(/\s[–-]\s/)[0]!))
+
+/** Startet der Termin am gemeldeten Tag? Ist der nur der Meldetag („ab sofort“), zählt auch ein Start kurz davor (Berserk Part 2: 24.12., gemeldet am 26.12.2026). */
+const gleicherStart = (e: NichtZugeordnet, t: KalenderTermin): boolean => (e.tagGeschaetzt ? startVorMeldetag(t.tag, e.tag) : t.tag === e.tag)
 
 /**
  * **Steht die Meldung schon als Termin im Kalender?** Die Claude-Lesung zählt eine Meldung als Verlust, wenn sie den Staffelzusatz keinem Titel
@@ -55,7 +61,8 @@ export function belegtDurchTermin(e: NichtZugeordnet, termine: KalenderTermin[])
   if (e.quelle === 'Einzelartikel' && termine.some((t) => t.sources.includes(e.artikel))) return true
   const kern = kernName(e.titel)
   if (kern.length < 3) return false
-  return termine.some((t) => t.namen.some((n) => glatt(n).startsWith(kern)) && (t.sources.includes(e.artikel) || (t.tag === e.tag && e.anbieter.some((a) => gleicherAnbieter(a, t)))))
+  const gleicherName = (n: string): boolean => glatt(n).startsWith(kern) || gleicheReiheUndUntertitel(e.titel, n)
+  return termine.some((t) => t.namen.some(gleicherName) && (t.sources.includes(e.artikel) || (gleicherStart(e, t) && e.anbieter.some((a) => gleicherAnbieter(a, t)))))
 }
 
 /**

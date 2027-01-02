@@ -9,11 +9,9 @@
 import { PLATFORMS, type Release } from '../../shared/types.ts'
 import { hatKeineEigeneSeite } from '../../shared/kanal-anbieter.ts'
 import { KEIN_STREAMING_FILM } from '../../shared/logic.ts'
+import { startVorMeldetag } from '../lib/meldetag.ts'
 import { zusammengelegteTermine } from '../lib/news-verlauf.ts'
 import { log } from '../lib/util.ts'
-
-/** Älter ist der belegte Tag höchstens so weit, sonst kann es ein zweiter Zugang sein. */
-export const DOPPELSTART_TAGE = 14
 
 /* Aniverse ohne Adresse heißt hier noch `platform: aniverse`, erst der Abschluss macht daraus den Prime-Kanal (`aniverse-wird-kanal.ts`, gleiche Bedingung). */
 const zugang = (r: Release): string => (hatKeineEigeneSeite(r.platform) && !r.platformUrl ? `primevideo|${PLATFORMS[r.platform].name}` : `${r.platform}|${r.kanal ?? ''}`)
@@ -24,12 +22,7 @@ const einmaligImStream = (r: Release): boolean => (r.releaseType === 'batch' || 
 
 /** Der belegte Termin, der den geschätzten `r` ersetzt. */
 function belegterZwilling(r: Release, releases: Release[]): Release | undefined {
-  const tag = Date.parse(r.schedule.firstEpisodeDate)
-  return releases.find((o) => {
-    if (o === r || o.schedule.estimated || !einmaligImStream(o) || schluessel(o) !== schluessel(r)) return false
-    const abstand = (tag - Date.parse(o.schedule.firstEpisodeDate)) / 864e5
-    return abstand >= 0 && abstand <= DOPPELSTART_TAGE
-  })
+  return releases.find((o) => o !== r && !o.schedule.estimated && einmaligImStream(o) && schluessel(o) === schluessel(r) && startVorMeldetag(o.schedule.firstEpisodeDate, r.schedule.firstEpisodeDate))
 }
 
 /** Derselbe Start am selben Tag unter dem anderen Namen des Zugangs („Prime Video“ mit Kanal gegen „Aniverse“), genauer benannt als `r`. */

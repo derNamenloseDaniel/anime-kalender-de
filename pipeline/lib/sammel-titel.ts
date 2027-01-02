@@ -88,29 +88,53 @@ function gleichnamige(name: string, zusatz: string, titel: Title[], synonyme: Ma
  * („K: Seven Stories Movie 1 - R:B - Blaze“). Mindestens zwei Wörter: „Mask“ soll nicht an „Mask Danshi“ hängen;
  * eine Zahl, ein Staffel- oder Teilwort dahinter ist ein anderer Teil, kein Beititel. „Eindeutig“ zählt auch die Titel
  * mit Teilwort dahinter: „Steel Ball Run … Phase 1“ neben „… Phase 2-3“ ist nicht eindeutig. Ein Zusatz hinter dem Namen
- * („2nd-3rd STAGE“) nennt einen bestimmten Teil und schließt den Namensanfang aus, außer er meint den ersten.
+ * („2nd-3rd STAGE“) nennt einen bestimmten Teil und schließt den Namensanfang aus, außer er meint den ersten. Nennt die Zeile eine Laufzeit (`film`), ist ein Film
+ * gemeint, auch ohne das Wort im Namen („Stimme des Herzens“ → „Stimme des Herzens: Whisper of the Heart“).
  */
-function eindeutigerAnfang(name: string, zusatz: string, titel: Title[], synonyme: Map<number, string[]>): Title | undefined {
+function eindeutigerAnfang(name: string, zusatz: string, titel: Title[], synonyme: Map<number, string[]>, film?: true): Title | undefined {
   const frage = namensWoerter(name)
   if (frage.length < 2 || !ZUSATZ_ERSTER_TEIL.test(zusatz)) return undefined
   const rest = (n: string) => {
     const w = namensWoerter(n)
     return w.length > frage.length && frage.every((x, i) => w[i] === x) ? w.slice(frage.length) : undefined
   }
-  const treffer = titel.filter((t) => formatPasst(name, t) && namenVon(t, synonyme).some((n) => rest(n)))
+  const treffer = titel.filter((t) => (film ? t.format === 'MOVIE' : formatPasst(name, t)) && namenVon(t, synonyme).some((n) => rest(n)))
   const nurBeititel = (t: Title) => namenVon(t, synonyme).some((n) => rest(n) && !rest(n)!.some((x) => TEIL_WORT.test(x)) && !TEIL_PHRASE.test(rest(n)!.join(' ')))
   return treffer.length === 1 && nurBeititel(treffer[0]!) ? treffer[0] : undefined
 }
 
+/** Was zwischen Reihe und Untertitel nur das Werk bezeichnet; jedes andere Wort kann eine Staffel oder ein anderes Werk sein. */
+const WERKART = new Set(['die serie', 'der anime', 'die anime serie', 'the animation', 'the anime', 'the series'])
+
+/**
+ * Nennen beide dieselbe Reihe und denselben Untertitel? Anime2You schreibt „Disney Twisted-Wonderland: Episode of Savanaclaw“, der Bestand
+ * „Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw“ (Disney+, 26.12.2026: die Meldung stand eine Woche als „ohne Release“ in der Prüfung).
+ */
+export function gleicheReiheUndUntertitel(gemeldet: string, name: string): boolean {
+  const trenner = gemeldet.lastIndexOf(': ')
+  const reihe = namensWoerter(gemeldet.slice(0, Math.max(trenner, 0))).join(' ')
+  const untertitel = namensWoerter(gemeldet.slice(trenner)).join(' ')
+  const ganz = namensWoerter(name).join(' ')
+  if (!reihe || !untertitel || !ganz.startsWith(`${reihe} `) || !ganz.endsWith(` ${untertitel}`)) return false
+  return WERKART.has(ganz.slice(reihe.length + 1, -untertitel.length - 1))
+}
+
+/** Der einzige Titel gleicher Reihe mit gleichem Untertitel; der Untertitel nennt das Werk, ein Zusatz dahinter darf deshalb keinen weiteren Teil meinen. */
+function gleicherUntertitel(name: string, zusatz: string, titel: Title[], synonyme: Map<number, string[]>): Title | undefined {
+  if (!ZUSATZ_ERSTER_TEIL.test(zusatz)) return undefined
+  const treffer = titel.filter((t) => formatPasst(name, t) && namenVon(t, synonyme).some((n) => gleicheReiheUndUntertitel(name, n)))
+  return treffer.length === 1 ? treffer[0] : undefined
+}
+
 /**
  * Der Titel der Sammelzeile: der einzige mit gleichem Namen (auch Synonym); gibt es mehrere gleichnamige, keiner — der
- * Namensanfang springt dann nicht ein. Ohne gleichnamigen: der eindeutige Namensanfang; sonst `undefined`.
+ * Namensanfang springt dann nicht ein. Ohne gleichnamigen: der eindeutige Namensanfang, dann Reihe und Untertitel; sonst `undefined`.
  */
-export function sammelTitel(articleTitle: string, titel: Title[], synonyme: Map<number, string[]>): Title | undefined {
+export function sammelTitel(articleTitle: string, titel: Title[], synonyme: Map<number, string[]>, film?: true): Title | undefined {
   const name = sammelName(articleTitle)
   if (!name) return undefined
   const zusatz = ohneSammelName(articleTitle)
   const gleich = gleichnamige(name, zusatz, titel, synonyme)
   if (gleich.length) return gleich.length === 1 ? gleich[0] : undefined
-  return eindeutigerAnfang(name, zusatz, titel, synonyme)
+  return eindeutigerAnfang(name, zusatz, titel, synonyme, film) ?? gleicherUntertitel(name, zusatz, titel, synonyme)
 }

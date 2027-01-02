@@ -5,9 +5,9 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2027-01-02T04:12:27.935Z",
-    "lastRun": "2027-01-02T04:12:27.935Z",
-    "lastCount": 89
+    "lastOk": "2027-01-02T05:02:02.221Z",
+    "lastRun": "2027-01-02T05:02:02.221Z",
+    "lastCount": 43
   },
   "anisearch": {
     "lastOk": "2027-01-02T04:23:48.696Z",
@@ -118,8 +118,8 @@
     "leerSeit": "2027-01-02T04:39:51.556Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2027-01-02T04:03:32.940Z",
-    "lastRun": "2027-01-02T04:03:32.940Z",
+    "lastOk": "2027-01-02T05:01:33.567Z",
+    "lastRun": "2027-01-02T05:01:33.567Z",
     "lastCount": 274
   },
   "cartoons": {
@@ -139,8 +139,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2027-01-02T04:01:58.982Z",
-    "lastRun": "2027-01-02T04:01:58.982Z",
+    "lastOk": "2027-01-02T05:02:06.896Z",
+    "lastRun": "2027-01-02T05:02:06.896Z",
     "lastCount": 283
   },
   "tv-de": {
@@ -176,7 +176,7 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2027-01-02T04:01:22.645Z",
+    "lastRun": "2027-01-02T05:01:30.986Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
@@ -186,8 +186,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2027-01-02T04:01:57.466Z",
-    "lastRun": "2027-01-02T04:01:57.466Z",
+    "lastOk": "2027-01-02T05:02:04.971Z",
+    "lastRun": "2027-01-02T05:02:04.971Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -258,8 +258,8 @@
     "lastCount": 31
   },
   "tv-guide": {
-    "lastOk": "2027-01-02T04:01:58.969Z",
-    "lastRun": "2027-01-02T04:01:58.969Z",
+    "lastOk": "2027-01-02T05:02:06.882Z",
+    "lastRun": "2027-01-02T05:02:06.882Z",
     "lastCount": 488
   }
 }

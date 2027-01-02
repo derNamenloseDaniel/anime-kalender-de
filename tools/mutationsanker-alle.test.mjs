@@ -3,11 +3,12 @@
  * Läuft über tests-alle in jedem PR auf dem Merge-Ref, sieht also Rennen paralleler PRs (#2817/#2822, 05.11.2026).
  */
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listenAufPlatte, pruefeListen } from './mutationsanker.mjs'
+import { gemerkt, listenAufPlatte, pruefeListen } from './mutationsanker.mjs'
+import { abweichungText, basisVergleich } from './mutationsanker-basis.mjs'
 
 const fehler = []
 const pruefe = (name, ok) => {
@@ -49,6 +50,15 @@ pruefe('Listenordner gefunden (mehr als 0 Listen)', listen.length > 0)
 const echt = pruefeListen(listen)
 for (const f of echt.fehler) console.error(`  ✖ ${f}`)
 pruefe(`alle ${listen.length} Listen, ${echt.anzahl} Mutanten: kein toter Anker`, echt.fehler.length === 0)
+
+// Mehrdeutige Anker gegen die PR-Basis (#8813: „auffindbar“ auf der falschen Fundstelle). Ohne lesbare Basis wird das genannt; die Zeilen-Ratsche ist dann rot.
+const vergleich = basisVergleich(gemerkt((p) => (existsSync(p) ? readFileSync(p, 'utf8') : null)))
+if (!vergleich) console.log('  ⚠ keine lesbare Basis, Fundstellen nicht verglichen')
+else {
+  const versetzt = listen.flatMap((l) => vergleich.von(l).filter((e) => e.ist !== null).map((e) => abweichungText(l, e)))
+  for (const z of versetzt) console.error(`  ✖ ${z}`)
+  pruefe(`Basis ${vergleich.ref}: kein mehrdeutiger Anker auf anderer Fundstelle (beheben: node tools/mutationsanker.mjs --ankern <datei>)`, versetzt.length === 0)
+}
 
 if (fehler.length) {
   console.error(`✗ mutationsanker-alle: ${fehler.length} Fälle rot`)

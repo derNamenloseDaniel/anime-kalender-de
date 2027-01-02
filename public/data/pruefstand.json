@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2027-01-02T08:21:01.746Z",
+ "erzeugtAm": "2027-01-02T10:25:09.363Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1590,
-   "gesamt": 1617,
-   "offen": 27,
+   "gemeldet": 1593,
+   "gesamt": 1621,
+   "offen": 28,
    "ohneSeite": 4,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
@@ -72,6 +72,12 @@
      "titel": "Peter Grill and the Philosopher’s Time (Peter Grill and the Philosopher's Time)",
      "seit": "2027-01-02",
      "erneut": "Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-10-23 deutschen Ton und tut es seit 2027-01-02 nicht mehr — bitte gegenprüfen"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CGQ64WRN",
+     "titel": "Dragon Quest: The Adventure of Dai",
+     "seit": "2026-10-25",
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-16 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CH86XWR9",
@@ -519,14 +525,20 @@
     "B0GKC61P6D": 12,
     "B0HC399JMG": 12,
     "B0GKYCLCZQ": 12,
-    "B0HKCYH1C6": 1
+    "B0HKCYH1C6": 1,
+    "B0CB1VTN1K": 7,
+    "B0C94H534K": 13,
+    "B0CKBMLDTL": 20,
+    "B0CPNYBKD5": 26,
+    "B0H1Z6HM7X": 10,
+    "B0HDZW826S": 13
    }
   },
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 997,
-   "gesamt": 1060,
+   "gemeldet": 998,
+   "gesamt": 1061,
    "offen": 63,
    "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81272431",
@@ -990,7 +1002,7 @@
    ],
    "naechster": "Appleseed XIII: Tartaros",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 11
+   "ungeklaert": 12
   }
  ]
 }

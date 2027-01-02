@@ -12,6 +12,7 @@ import { ergaenzeFeeds } from '../pipeline/lib/abo-feeds.ts'
 import { ergaenzeNaechsteWoche } from '../pipeline/lib/naechste-woche.ts'
 import { ergaenzeNewsGesicht } from '../pipeline/lib/news-gesicht.ts'
 import { ergaenzeCartoonSeiten, ergaenzeStartKoepfe } from '../pipeline/lib/start-koepfe.ts'
+import { ergaenzeDuenneTermine } from '../pipeline/lib/termine-ausduennen.ts'
 import { ergaenzeWochenTeile, teilungZeile } from '../pipeline/lib/wochen-teilen.ts'
 import { NAECHSTE_WOCHE } from '../shared/wochen-teil.ts'
 
@@ -28,6 +29,7 @@ export function uebersetzteKopie(wurzel = process.cwd()): string {
   ergaenzeNewsGesicht(kopie)
   ergaenzeStartKoepfe(kopie)
   ergaenzeCartoonSeiten(kopie)
+  ergaenzeDuenneTermine(kopie)
   const teilung = ergaenzeWochenTeile(kopie)
   if (teilung) console.log(teilungZeile(teilung))
   const naechste = ergaenzeNaechsteWoche(kopie)
@@ -54,6 +56,7 @@ export function eigeneKennungen(kopie: string): Plugin {
       ergaenzeNewsGesicht(ziel)
       ergaenzeStartKoepfe(ziel)
       ergaenzeCartoonSeiten(ziel)
+      ergaenzeDuenneTermine(ziel)
       ergaenzeWochenTeile(ziel)
       ergaenzeNaechsteWoche(ziel)
       writeFileSync(join(ziel, MARKE), '')

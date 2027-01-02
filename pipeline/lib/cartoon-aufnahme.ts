@@ -6,6 +6,7 @@
  * Produzenten ist: ein Netzwerk, das kein Webkanal ist, oder ein Produktionsstudio. Der Eintrag bleibt in `data/cartoons.json` und
  * erscheint von selbst, sobald TMDB Anbieter, Sender oder Studio nachträgt (verschoben, nicht gelöscht).
  */
+import { SERIE_IM_FILM } from './serie-als-film.ts'
 import type { CartoonEintrag } from './cartoons.ts'
 import { titelSchluessel } from './zuordnung.ts'
 
@@ -51,6 +52,7 @@ const lebt = (e: CartoonEintrag | undefined): e is CartoonEintrag => !!e && (!!e
  * Hier steht auch ein Paar, das `ohneDoppelteSerie` erkennt, dessen weichende Seite aber schon ausgeliefert war: nur die Liste leitet um.
  *
  * Geprüft am 02.01.2027 und zwei Werke (en.wikipedia): -3319/-336195 „Darkwing Duck“ und -10748/-325936 „Pippi Longstocking“ (angekündigte neue Serien).
+ * Namenszusatz heißt eigene Reihe (Shorts, Specials, zweite Miniserie), etwa „Camp Lazlo: Shorts“ oder „LEGO Star Wars: … Pieces of the Past“.
  */
 export const SERIE_VON_HAND: Record<number, number> = {
   [-127736]: -103938, // „Les Aventures fantastiques du commandant Cousteau“ = „Jacques Cousteau's Ocean Tales“ (fr.wikipedia: Originaltitel, 26 Folgen)
@@ -70,9 +72,10 @@ function vereint(bleibt: CartoonEintrag, weicht: CartoonEintrag): CartoonEintrag
   return { ...weicht, ...eigene, anbieterDe: [...new Set([...bleibt.anbieterDe, ...weicht.anbieterDe])] } as CartoonEintrag
 }
 
-/** Die Rohdatei nach den beiden Handlisten oben. Ein Paar bleibt getrennt, wenn der bleibende Eintrag fehlt oder tot ist; ein toter weicht ohne seine Angaben. */
+/** Die Rohdatei nach den Handlisten oben, ohne die Serien, die als Film geführt werden (`SERIE_IM_FILM`). Ein Paar bleibt getrennt, wenn der bleibende Eintrag fehlt oder tot ist; ein toter weicht ohne seine Angaben. */
 export function mitHandkorrekturen(roh: Record<string, CartoonEintrag>, doppelt = SERIE_VON_HAND, falsch = FALSCHE_BESCHREIBUNG): Record<string, CartoonEintrag> {
   const raus = { ...roh }
+  for (const id of Object.keys(SERIE_IM_FILM)) delete raus[id]
   for (const [weicht, bleibt] of Object.entries(doppelt)) {
     const [alt, neu] = [raus[weicht], raus[bleibt]]
     if (!lebt(neu)) continue

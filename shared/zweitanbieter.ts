@@ -36,7 +36,7 @@ const tage = (von: string, bis: string): number => (Date.parse(bis) - Date.parse
 const folgeKey = (e: ReleaseEvent): string => `${e.titleId}|${e.episode ?? 1}`
 
 /**
- * Titel, deren Prime-Weg ein Kanal mit eigenem Anbieter ist (Crunchyroll, ADN): Der Kanal ist derselbe Anbieter, kein
+ * Titel, deren Prime-Weg ein Kanal mit eigenem Anbieter ist (Crunchyroll, ADN, RTL+): Der Kanal ist derselbe Anbieter, kein
  * zweiter Erster — der echte Anbieter gilt (Daniel, 25.10.2026). Kanäle ohne eigene Domain (Aniverse) bleiben Prime.
  */
 export function primeKanalAnbieter(titles: Iterable<Title>): Map<number, PlatformId> {

@@ -24,7 +24,7 @@ export function jwNeinAus(befunde: Record<string, JwBefund>, heute: string): (t:
 
 /**
  * **Ein Prime-Kanal ist so deutsch wie sein Anbieter** (Daniel, 13.10.2026: „Prime Video (Crunchyroll)“ wie Crunchyroll,
- * Reborn as a Space Mercenary). Hat der Anbieter-Weg (Crunchyroll, ADN) ein belegtes Ja und der Kanal-Weg kein eigenes
+ * Reborn as a Space Mercenary). Hat der Anbieter-Weg (Crunchyroll, ADN, RTL+) ein belegtes Ja und der Kanal-Weg kein eigenes
  * Urteil, übernimmt der Kanal `dub` und `dubRanges`. Ein Nein oder ein offenes Urteil des Anbieters (Golden Wind, Hell Mode),
  * ein fehlender Anbieter-Weg, ein eigenes Urteil des Kanals (Ja oder Nein) und JustWatchs Ton an der Kanal-Seite (Flagge, `jwNein`)
  * bleiben unberührt: JustWatch zur selben Seite schlägt die Annahme. Nennt die Seite mehrere Kanäle (`kanaele`), genügt einer, dessen

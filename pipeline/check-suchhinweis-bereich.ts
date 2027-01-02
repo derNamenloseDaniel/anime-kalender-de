@@ -30,7 +30,8 @@ const attrappeFetch = async (adresse: string) => {
   const inhalt = dateien[name]
   return { ok: inhalt !== undefined, status: inhalt === undefined ? 404 : 200, json: async () => inhalt }
 }
-Object.assign(globalThis, { fetch: attrappeFetch })
+/* Die Prüfung der ersten Bilder (`beobachteFruehBilder`, alle 200 ms nach echter Uhr) fragt ein Raster, das der Mini-DOM nicht kann: Auf einem ausgelasteten Rechner lief sie mitten im Test an. */
+Object.assign(globalThis, { fetch: attrappeFetch, setInterval: () => 0, clearInterval: () => undefined })
 
 const uhr = attrappeUhr()
 const dom = installiereMiniDom({ ...uhr, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) }, () => ({}))

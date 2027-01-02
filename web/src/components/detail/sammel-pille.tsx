@@ -11,9 +11,11 @@ import { kanaeleVon, zugangTitel } from './kanal-zeile.ts'
 import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { farbeZuAnbieter } from './pillen.tsx'
 import { terminZiel, wegZiel } from './pillen-ziel.ts'
-import { pilleIstVollDeutsch } from './pille-schild.ts'
+import { istVollDeutsch, pilleIstVollDeutsch } from './pille-schild.ts'
 import { hatZugang, PrimeZugaenge, type PillenAnbieter } from './prime-zugaenge.tsx'
 import type { Gruppe } from './stream-pillen.ts'
+import { falteTeile, type Folgen, type TeilAngabe } from '@shared/teile-falten.ts'
+import { TeileKlappe, type Schild } from './teile-klappe.tsx'
 
 /** Innerhalb einer Sammel-Pille zeichnet sich jede Pille als Zeile (`PillenOption`) im Knopf ihrer Seite. */
 export const AlsOption = createContext<{ gruppe: Gruppe | 'sonst' } | null>(null)
@@ -24,6 +26,7 @@ interface Angaben {
   /** Der nächste Teil eines Wegs (`NaechsterTeil`): er steht auf dessen Seite. */
   s?: StreamLink
   deutschTeil?: boolean
+  folgen?: Folgen
   ziel?: PillenZiel
   unten?: ReactNode
   status?: ReactNode
@@ -48,6 +51,9 @@ function adresseVon(p: ReactNode): string | undefined {
   return (release ? terminZiel(release) : s ? wegZiel(s.platform, s.url) : ziel)?.url
 }
 
+/** Trägt der Weg etwas, das nur an ihm stehen kann (eigener Knopf, Fußzeile, Termin, gestalteter Text oder Hinweis)? */
+const hatEigenes = (a: Angaben): boolean => Boolean(a.release || a.s || a.eckKnopf || a.aktion || a.fuss || a.titelKopf || (a.unten && typeof a.unten !== 'string'))
+
 /**
  * Woran zwei Wege derselben Seite als dieselbe Auskunft zu erkennen sind: gleiche Folgen, gleiches Schild. Mit eigenem Knopf, eigener Fußzeile oder
  * gestaltetem Text oder Hinweis bleibt ein Weg für sich (`undefined`).
@@ -55,7 +61,7 @@ function adresseVon(p: ReactNode): string | undefined {
 function auskunft(p: ReactNode): string | undefined {
   const a = angaben(p)
   const seite = adresseVon(p)
-  if (!seite || a.release || a.s || a.eckKnopf || a.aktion || a.fuss || a.titelKopf || (a.unten && typeof a.unten !== 'string')) return undefined
+  if (!seite || hatEigenes(a)) return undefined
   return JSON.stringify([seitenKern(seite), a.unten, isValidElement(a.status) ? a.status.props : null, Boolean(a.anbieter?.kauf)])
 }
 
@@ -121,6 +127,38 @@ function jeSeite(wege: ReactNode[]): ReactNode[][] {
   return [...je.values()].sort((a, b) => rang(a) - rang(b))
 }
 
+/** Das Schild einer Pille; die Blase „ab …“ (`AbBlase`) hat keine `art`. */
+const schildVon = (a: Angaben): Schild | undefined => (isValidElement(a.status) ? (a.status as Schild) : undefined)
+
+/** Was ein Weg zur Zeile über den eingeklappten Teilen beiträgt; `undefined` bei einer Seite, die sichtbar bleibt (ohne belegte Folgen, geschätzt, mit etwas Eigenem). */
+function teilAngabe(p: ReactNode): TeilAngabe | undefined {
+  const a = angaben(p)
+  const art = schildVon(a)?.props.art
+  if (!a.folgen || !art || !adresseVon(p) || hatEigenes(a) || String(a.unten ?? '').startsWith('≈')) return undefined
+  const { imPrimeAbo, kauf } = a.anbieter ?? {}
+  return { folgen: a.folgen, gruppe: JSON.stringify([imPrimeAbo, kanaeleVon(a.anbieter).sort(), kauf, istVollDeutsch(art) ? 'deutsch' : art]) }
+}
+
+const SEITEN_RASTER = 'grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-1.5'
+
+/** Die Knöpfe einer Sammel-Pille, je Seite einer; viele Teile klappen unter eine Zeile ein (`falteTeile`). */
+function Seiten({ wege, mitKauf }: { wege: ReactNode[]; mitKauf: boolean }) {
+  const seiten = jeSeite(wege)
+  const gefaltet = falteTeile(seiten, teilAngabe)
+  const knoepfe = (liste: ReactNode[][]): ReactNode[] => liste.map((s, i) => <SeitenKnopf key={i} wege={s} />)
+  if (!gefaltet) return <div className={SEITEN_RASTER}>{knoepfe(seiten)}</div>
+  const { teile, rest, zeilen } = gefaltet
+  return (
+    <>
+      {/* Mit dem Schlüssel klappt der nächste Titel im selben Panel wieder zu. */}
+      <TeileKlappe key={adresseVon(teile[0]![0])} mitKauf={mitKauf} raster={SEITEN_RASTER} zeilen={zeilen.map(({ weg, folgen, anzahl }) => ({ anbieter: anbieterVon(weg), schild: schildVon(angaben(weg))!, folgen, anzahl }))}>
+        {knoepfe(teile)}
+      </TeileKlappe>
+      {rest.length > 0 && <div className={SEITEN_RASTER}>{knoepfe(rest)}</div>}
+    </>
+  )
+}
+
 function SammelPille({ id, gruppe, children }: { id: PillenAnbieter['id']; gruppe: Gruppe | 'sonst'; children: ReactNode }) {
   const plattform = Object.hasOwn(PLATFORMS, id) ? PLATFORMS[id as keyof typeof PLATFORMS] : undefined
   const color = plattform?.color ?? farbeZuAnbieter(id)
@@ -138,13 +176,9 @@ function SammelPille({ id, gruppe, children }: { id: PillenAnbieter['id']; grupp
         </span>
         <span className="text-t4 font-semibold">{plattform?.name ?? id}</span>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-1.5">
-        <AlsOption.Provider value={{ gruppe }}>
-          {jeSeite(Children.toArray(children)).map((wege, i) => (
-            <SeitenKnopf key={i} wege={wege} />
-          ))}
-        </AlsOption.Provider>
-      </div>
+      <AlsOption.Provider value={{ gruppe }}>
+        <Seiten wege={Children.toArray(children)} mitKauf={gruppe !== 'kauf'} />
+      </AlsOption.Provider>
     </div>
   )
 }

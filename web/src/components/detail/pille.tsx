@@ -3,6 +3,7 @@ import { Tooltip } from '../ui.tsx'
 import { useLang, type Translate } from '../../lib/i18n.tsx'
 import { primeUebersicht } from '@shared/prime-uebersicht.ts'
 import type { PillenZiel } from '@shared/pillen-ziel.ts'
+import type { Folgen } from '@shared/teile-falten.ts'
 import { hinweisMitKopf } from './nummernluecke-hinweis.tsx'
 import { belegArt, belegText, type BelegAngabe } from './beleg-text.ts'
 import { AlsOption, PillenOption } from './sammel-pille.tsx'
@@ -60,6 +61,8 @@ export function Pille({ name, anbieter, farbe, ziel, url, unten, titel, titelKop
   vollDeutsch?: boolean
   /** Deutsch, dem Weg fehlen nur Folgen (keine ohne deutschen Ton); gelesen von `alleDeutsch` (`sammel-pille.tsx`). */
   deutschTeil?: boolean
+  /** Die Folgen dieses Wegs, wenn er ein Teil ist; gelesen von `falteTeile` (`sammel-pille.tsx`). */
+  folgen?: Folgen
 }) {
   const { t } = useLang()
   const raster = useContext(PillenRaster)
@@ -176,7 +179,7 @@ export const KopfSagtOffen = createContext(false)
  * („Deutsche Synchro“, Vorlesen) und `data-beleg` bleiben, der Beleg-Hinweis steht im Tooltip der Pille (`wege-zeilen.tsx`).
  * `teilweise` ist der Bereich der deutschen Folgen („1–155“) einer nur zum Teil deutschen Pille.
  */
-export function DubStatus({ art, beleg, teilweise, nurLuecke }: { art: DubStatusArt | 'nurOmu'; beleg?: BelegAngabe; teilweise?: string; /** Die übrigen Folgen fehlen dort nur, keine liegt ohne deutschen Ton. */ nurLuecke?: boolean }) {
+export function DubStatus({ art, beleg, teilweise, nurLuecke, ohneHinweis }: { art: DubStatusArt | 'nurOmu'; beleg?: BelegAngabe; teilweise?: string; /** Die übrigen Folgen fehlen dort nur, keine liegt ohne deutschen Ton. */ nurLuecke?: boolean; /** In einem Knopf: Der Hinweis wäre ein zweites Bedienelement darin. */ ohneHinweis?: boolean }) {
   const { t } = useLang()
   const alsOption = useContext(AlsOption)
   const kopfOffen = useContext(KopfSagtOffen)
@@ -192,7 +195,7 @@ export function DubStatus({ art, beleg, teilweise, nurLuecke }: { art: DubStatus
   const text = schild === 'teilweise' ? t('detail.statusTeilweise', { bereiche: teilweise! }) : schild === 'nurOmu' ? t('detail.statusNurOmu') : t(STATUS_TEXT[schild as Exclude<DubStatusArt, 'omu'>])
   const klasse = schild === 'teilweise' || schild === 'nurOmu' ? SCHILD_KLASSE[schild] : STATUS_KLASSE[schild as Exclude<DubStatusArt, 'omu'>]
   /* Das Schild „Deutsch Fg. …“ trägt den Beleg-Hinweis (Hover, Tastatur, Antippen: `Tooltip`); die anderen Schilder erklärt die Legende darunter. */
-  const sichtbar = schild === 'teilweise' && belegAttr ? <Tooltip text={belegText(art as 'belegt' | 'jwDeutsch', beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
+  const sichtbar = schild === 'teilweise' && belegAttr && !ohneHinweis ? <Tooltip text={belegText(art as 'belegt' | 'jwDeutsch', beleg, t)} seite="oben" bleibtOffen>{text}</Tooltip> : text
   return (
     <span data-schild={schild} data-beleg={belegAttr} className={`${BLASE} ${klasse}`}>
       {sichtbar}

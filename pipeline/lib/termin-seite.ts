@@ -14,6 +14,8 @@ import { teilenPfad, titelAdresse, titelHash } from '../../shared/teilen.ts'
 import { zeitMitMarke } from '../../shared/zeit-text.ts'
 import { ogBildAdresse } from './og-kennung.ts'
 import { staffelUndFolge, type StaffelZeile } from '../../shared/staffel-folge.ts'
+import { nebenTeilen } from '../../shared/teile-falten.ts'
+import { folgenSpannen, wegeEintraege } from './wege-liste.ts'
 
 /** „Staffel 4 Folge 1“ bei Sammeltiteln mit deutschen Staffelgrenzen (Horizonte), sonst „Folge 137“ — wie die Kalenderkarte (`staffelFolge`). */
 export function folgeImTitel(nr: number, staffeln: StaffelZeile[] | undefined): string {
@@ -147,19 +149,12 @@ function wegeAufDeutsch(release: Release, title: Title | undefined): string {
         title ? titelName(title) : release.name,
       )} auf Deutsch läuft</h2>
       <ul style="margin:0 0 1.5rem;padding-left:1.2rem;">
-        ${wege
-          .map((s) => {
-            const belegt = (s.dubRanges ?? []).filter((r) => r.dub)
-            const spanne = belegt.length
-              ? belegt.map((r) => (r.from === r.to ? `Folge ${r.from}` : `Folgen ${r.from}–${r.to}`)).join(', ')
-              : title?.episodes
-                ? title.episodes === 1 ? 'die Folge' : `alle ${title.episodes} Folgen`
-                : 'auf Deutsch'
-            return `<li><a href="${esc(s.url)}" rel="nofollow" style="color:#7dd3fc;">${esc(
-              PLATFORMS[s.platform].name,
-            )}</a> — ${esc(spanne)} auf Deutsch</li>`
-          })
-          .join('\n        ')}
+        ${wegeEintraege(wege, (s) => {
+          const belegt = (s.dubRanges ?? []).filter((r) => r.dub)
+          const alle = title?.episodes && !nebenTeilen(s, title.streams, title.episodes) ? (title.episodes === 1 ? 'die Folge' : `alle ${title.episodes} Folgen`) : ''
+          const spanne = belegt.length ? folgenSpannen(belegt) : alle
+          return `<a href="${esc(s.url)}" rel="nofollow" style="color:#7dd3fc;">${esc(PLATFORMS[s.platform].name)}</a> — ${spanne && `${esc(spanne)} `}auf Deutsch`
+        }).join('\n        ')}
       </ul>`
     : ''
   return wegeBlock

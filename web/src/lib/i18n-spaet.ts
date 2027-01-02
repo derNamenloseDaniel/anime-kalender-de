@@ -81,6 +81,7 @@ export const TEXTE_SPAET = {
   'detail.tvNurVorbei': 'Lief zuletzt im Fernsehen — kein Termin in der Zukunft bekannt.',
   'detail.teilBereich': 'Flg. {von}–{bis}',
   'detail.teilBereichTitel': 'Dieser Eintrag umfasst dort die Folgen {von} bis {bis}',
+  'detail.inTeilen': 'in {n} Teilen',
   'detail.teilFolge': 'Flg. {nr}',
   'detail.teilFolgeTitel': 'Dieser Eintrag umfasst dort die Folge {nr}',
   'detail.teilStaffel': 'Staffel {von}–{bis}',

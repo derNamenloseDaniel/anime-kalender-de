@@ -2270,7 +2270,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "synchroBelegt(t!)",
-    "zeile": 64
+    "zeile": 66, "zeilentext": "return t && synchroBelegt(t) ? 'Alle Termine mit deutscher Synchronisation' : 'Alle Termine'"
    }
   ]
  },
@@ -2284,7 +2284,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "!(t && synchroBelegt(t))",
-    "zeile": 64
+    "zeile": 66, "zeilentext": "return t && synchroBelegt(t) ? 'Alle Termine mit deutscher Synchronisation' : 'Alle Termine'"
    }
   ]
  },
@@ -2298,7 +2298,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "true",
-    "zeile": 64
+    "zeile": 66, "zeilentext": "return t && synchroBelegt(t) ? 'Alle Termine mit deutscher Synchronisation' : 'Alle Termine'"
    }
   ]
  },
@@ -2312,7 +2312,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "synchroBelegt(t!)",
-    "zeile": 69
+    "zeile": 71, "zeilentext": "return t && synchroBelegt(t) ? { inLanguage: 'de' } : {}"
    }
   ]
  },
@@ -2326,7 +2326,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "!(t && synchroBelegt(t))",
-    "zeile": 69
+    "zeile": 71, "zeilentext": "return t && synchroBelegt(t) ? { inLanguage: 'de' } : {}"
    }
   ]
  },
@@ -2340,7 +2340,7 @@
     "datei": "pipeline/lib/titel-seite.ts",
     "suche": "t && synchroBelegt(t)",
     "ersetze": "true",
-    "zeile": 69
+    "zeile": 71, "zeilentext": "return t && synchroBelegt(t) ? { inLanguage: 'de' } : {}"
    }
   ]
  },

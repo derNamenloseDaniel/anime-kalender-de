@@ -180,6 +180,17 @@ export function bereicheGekuerzt(
   }
 }
 
+/** Überlappende und aneinanderstoßende Bereiche zu einem: 1–5 und 6–12 sind „1–12“. */
+export function zusammengefasst(bereiche: { from: number; to: number }[]): { from: number; to: number }[] {
+  const raus: { from: number; to: number }[] = []
+  for (const b of [...bereiche].sort((x, y) => x.from - y.from)) {
+    const letzter = raus[raus.length - 1]
+    if (letzter && b.from <= letzter.to + 1) letzter.to = Math.max(letzter.to, b.to)
+    else raus.push({ from: b.from, to: b.to })
+  }
+  return raus
+}
+
 /** „1–75", „3, 5–7" — die Kurzform, in der Bereiche angezeigt werden. */
 export function bereicheKurz(ranges: { from: number; to: number }[]): string {
   return [...ranges]

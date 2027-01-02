@@ -7,6 +7,7 @@ Acht Ghibli-Filme (431, 512, 513, 572, 1030, 7711, 10029, 16662) standen bei Pri
 1. **Dieselbe Seite** heißt: gleiche gti laut Adresse oder `data/amazon-gti-belegt.json`. Fehlt eine der beiden, zählt die zweite Adresse aus der Notiz, aber nur bei „Film geprüft“ (`filmAuchUnter`). Verschiedene gti heißt verschiedene Seite.
 2. Das jüngste Urteil der Seite gilt für ihre übrigen Zeilen beim selben Titel, Ja wie Nein. Keine Zeile kommt dazu, jede behält ihre Adresse.
 3. Offen bleibt es, wenn eine gleich alte oder jüngere Kanal-Messung das Gegenteil las, wenn Ja und Nein am selben Tag stehen oder wenn eine gesperrte Staffelseite jünger ist.
+4. Die übertragene Zeile trägt die Marke `urteilDerSeite`. Sie wählt keinen Weg: Ein Probebau ohne die Marke wechselte bei fünf Titeln die Adresse (Kokoro Connect, 11887, vom Kauf ins Kanal-Abo).
 
 **Warum die zweite Adresse bei Serien nicht zählt:** Dort steht oft die Adresse einer anderen Staffel. Gemessen an 339 Notizen mit zweiter Adresse:
 

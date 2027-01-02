@@ -140,6 +140,11 @@ fall('ohne Änderungstag zählt nur, wann er dazukam: noch der alte', () => bild
 fall('der andere Tag stand erst später da: er gilt', () => bild(geltend(koenigin(), verschoben('2026-12-12'))), beide)
 fall('er nennt den Tag ausdrücklich: er gilt', () => bild(geltend(koenigin({ sagt: KTAG }), verschoben())), beide)
 const SHOP = 'https://shop.example.de/koenigin'
+fall('im Fernsehen bleibt auch der ältere Programmartikel', () => {
+  const r = { ...koenigin(), platform: 'tv', releaseType: 'movie' } as Release
+  const h1 = verschoben()
+  return geltend(r, { zuerst: { [`angekuendigt:${KSLUG}:${KTAG}`]: '2026-12-12' }, vergangen: { [KSLUG]: h1.vergangen![KSLUG]!.map((v) => ({ ...v, art: 'angekuendigt' as const, platform: 'tv' as const })) } }).belege?.length
+}, 2)
 fall('eine Produktseite zieht mit, sie gilt', () => bild(geltend(koenigin({}, SHOP), verschoben())), { quelle: SHOP, belege: [SHOP, KOENIGIN_NEU], offen: 0 })
 
 console.log('\nKeine Quelle nennt den Tag (Memories)')
@@ -232,6 +237,14 @@ console.log('\nKennungen kippen nicht, keine Meldung geht erneut hinaus')
 console.log('\nTag der Meldung und Quelle wie bisher')
 fall('ein vergangener Termin steht am Termin-Tag', () => alle(bauen(memories)).map((m) => m.am), ['2026-11-18'])
 fall('ein rückwirkender Nachtrag steht am Tag des Baus', () => alle(bauen({ ...memories, nachtrag: { kurz: 'x' } } as Release)).map((m) => [m.art, m.am]), [['nachgetragen', '2027-01-02']])
+fall('nur eine API-Adresse in `sources`: sie ist die Quelle', () => geltend(release('adn-1318', '2027-01-07', [], { platform: 'adn', releaseType: 'weekly', sources: [ADN] })).quelle, ADN)
+fall('Schätzung und weiterer Anbieter stehen weiter an der Meldung, sonst nicht', () => {
+  const wo = (r: Release, t: Title) => alle(baueNews([t], [r], [], [], { zuerst: {} }, [], [], new Set(), [], [])).filter((m) => m.release === r.slug).map((m) => [m.art, m.geschaetzt, m.weiterer])
+  const anderswo = { ...titel, streams: [{ platform: 'netflix', url: 'https://www.netflix.com/title/1', dub: true }] } as unknown as Title
+  const stream = release('x', '2027-01-07', [q(OFFEN_ALT, '2026-12-27')], { platform: 'crunchyroll', releaseType: 'weekly' })
+  const geschaetzt = { ...stream, schedule: { ...stream.schedule, estimated: true } } as Release
+  return [wo(stream, titel), wo(geschaetzt, titel), wo(stream, anderswo), wo(ohneAngabe, anderswo)]
+}, [[['angekuendigt', undefined, undefined]], [['angekuendigt', true, undefined]], [['angekuendigt', undefined, true]], [['disc', undefined, undefined]]])
 fall('nur eine API-Adresse und keine `sources`: sie ist die Quelle', () => geltend(release('adn-1318', '2027-01-07', [q(ADN, '2026-10-01')], { platform: 'adn', releaseType: 'weekly', sources: [] })).quelle, ADN)
 fall('am Tag des Eintrags erschienen: kein „laut …“', () => newsSatz(geltend(ohneAngabe), '2026-11-22'), 'Erscheint am 05.02.2027 auf Disc')
 

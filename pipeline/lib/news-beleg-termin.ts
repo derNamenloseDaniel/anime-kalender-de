@@ -60,9 +60,9 @@ export function ohneTagbeleg(r: Release, lage?: TagLage): (url: string) => boole
   const je = new Map((r.quellen ?? []).map((q) => [q.url, q]))
   return (url) => {
     const q = je.get(url)
-    if (!q || r.platform === 'tv' || istApiAdresse(url)) return false
+    if (!q || istApiAdresse(url)) return false
     const aussage = tagAussage(r.platform, q, tag)
-    return aussage === 'anderer' || (aussage === 'offen' && stammtVonVorher(q, lage))
+    return aussage === 'anderer' || (aussage === 'offen' && r.platform !== 'tv' && stammtVonVorher(q, lage))
   }
 }
 

@@ -32,7 +32,9 @@ const WELPENSERIE = -900006
 const RAINBOW = -900007
 const LOUDS = -900008
 const GUMBALL = -900009
+const SCOOBY = -900010
 const CARTOONS = [
+  cartoon(SCOOBY, 'Mission Scooby-Doo', netflix(900811), 20, 6),
   cartoon(SPONGE, 'SpongeBob Schwammkopf', netflix(900801), 41, 36, 40, 40, 36, 47, 52, 52, 47, 20, 51),
   cartoon(SAM, 'Feuerwehrmann Sam', netflix(900802), 8, 8, 9, 8, 26, 51, 41, 26, 25, 25, 15, 13, 26, 26, 26),
   cartoon(STADT, 'Emily Erdbeer in der großen Stadt', netflix(900803), 20, 40, 40),
@@ -53,6 +55,7 @@ const TITIPO = [
 ]
 const FOLGEN: Record<number, { s: number; de: string[] }> = {
   [STADT]: { s: 2, de: ['Ein perfekter Beeren-Tag', 'Es gibt kein Freundschaftsrezept', 'Die Schwindel Allee', 'Der Wettstreit', 'Grusel-Karaoke', 'Frühjahrsputz'] },
+  [SCOOBY]: { s: 2, de: ['Das Herz des Bösen', 'Das Theater der Verdammten', 'Außerirdische unter uns', 'Die fürchterliche Herde', 'Totentanz und Schatten', 'Das große Fressen'] },
 }
 
 let naechste = 960000
@@ -86,6 +89,8 @@ const rainbow = [2, 3].map((nr) => meldungen(netflix(900807), nr, 5, liste([2, 5
 /* Zu dieser Adresse kennen wir Netflix' Aufteilung noch nicht: Die Meldung bringt sie mit. */
 const louds = meldungen(netflix(900808), 3, 26, liste([2, 26], [3, 26]), doppelt(2, 7, 12, 20))
 const gumball = [meldungen(netflix(900809), 1, 18, liste([1, 18], [2, 20]), doppelt()), meldungen(netflix(900809), 2, 20, liste([1, 18], [2, 20]), doppelt())]
+/* Die ersten zwei Folgen stammen aus einer anderen Serie, der Rest liegt in Staffel 2. */
+const scooby = meldungen(netflix(900811), 2, 6, liste([1, 20], [2, 6]), (i) => (i < 2 ? ['Die Armflosser-List', 'Plaqueentfernung'][i]! : FOLGEN[SCOOBY]!.de[i]!))
 const titipo = loks.map((titel, i) => meldungen(netflix(900810), i + 1, 13, liste([1, 13], [2, 13]), ausListe(titel), { serientitel: 'Titipo: Der kleine Zug' }))
 
 const beleg = (id: number, url: string, dazu: string) => `- anilistId: ${id}\n  platform: ${url === WELPEN ? 'disneyplus' : 'netflix'}\n  url: ${url}\n  dub: true\n${dazu}  checkedAt: '2026-12-01'\n`
@@ -136,7 +141,7 @@ const belegt = (erg: Lauf, id: number) =>
   erg.belege.filter((b) => b.startsWith(`anilistId: ${id}\n`)).map((b) => `${/\n {2}dub: (\w+)/.exec(b)?.[1]} ${[...b.matchAll(/from: (\d+)\s+to: (\d+)/g)].map((m) => `${m[1]}–${m[2]}`).join(', ') || 'ganz'}`)
 const grund = (erg: Lauf, m: { id: number }) => Object.entries(erg.liegt).find(([, ids]) => ids.includes(m.id))?.[0]
 
-const erg = lauf([sponge, sam, emily, welpen, rainbow, [louds], gumball, titipo].flat(2))
+const erg = lauf([sponge, sam, emily, welpen, rainbow, [louds], gumball, titipo, [scooby]].flat(2))
 gleich('SpongeBob: Netflix beginnt bei Staffel 8', [zahl(erg, sponge.flat()), belegt(erg, SPONGE)], [78, ['true 293–344', 'true 345–391', 'true 412–462']])
 gleich('Feuerwehrmann Sam: steht schon am Titel, nur abgehakt', [zahl(erg, sam.flat()), belegt(erg, SAM)], [52, []])
 gleich('Emily Erdbeer: die Serie von 2021, nicht die von 2003', [zahl(erg, emily.flat()), belegt(erg, STADT), belegt(erg, EMILY)], [40, ['true 1–20', 'true 21–60'], []])
@@ -146,6 +151,7 @@ gleich('Gumball: 18 und 20 Doppelfolgen sind 36 und 40', [zahl(erg, gumball.flat
 gleich('Louds: die Aufteilung kommt aus der Meldung selbst', [zahl(erg, louds), belegt(erg, LOUDS)], [26, ['true 102–149']])
 gleich('Rainbow High: bleibt offen, der Grund nennt Staffel und Zahlen', [zahl(erg, rainbow.flat()), ...rainbow.map((m) => grund(erg, m[0]!))], [0, 'Staffel 2 (5 Folgen) von „Rainbow High“: unsere Staffel 2 hat 15', 'Staffel 3 (5 Folgen) von „Rainbow High“: unsere Staffel 3 hat 18'])
 gleich('Die Arbeitsliste nennt beides: woran die Liste scheiterte und die Staffel', erg.liste.split('\n').filter((z) => z.includes('beginnt bei Staffel 2: die Folgen davor sind unbekannt — Staffel') && z.includes('unsere Staffel')).length, 2)
+gleich('Mission Scooby-Doo: die passenden Folgen kommen an, die fremden stehen zur Prüfung in der Liste', [belegt(erg, SCOOBY), erg.liste.split('\n').filter((z) => z.includes('Folgentitel widersprechen sich — Staffel 2') && z.includes('Folge 1, 2') && z.endsWith('| Meldung des Blocks prüfen |')).length], [['true 23–26'], 1])
 gleich('Der Beleg nennt jede geprüfte Folge in unserer Zählung', erg.belege.filter((b) => b.includes(`${SPONGE}\n`) && b.includes('checked: [293, 294,')).length, 1)
 
 /* Gegenproben mit denselben Meldungen: Je Lauf fehlt das Merkmal, das oben entschieden hat. */

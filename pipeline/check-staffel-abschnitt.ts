@@ -45,6 +45,7 @@ gleich('Erst die Mehrheit der Folgen macht eine Staffel zu Doppelfolgen', [antwo
 gleich('Spielraum: drei Folgen ja, vier nein', [antwort(frage(1, 10, { meldungen: folgen(10, doppelt([])) }), schnitt(-1, 23)), antwort(frage(1, 10, { meldungen: folgen(10, doppelt([])) }), schnitt(-1, 24)), antwort(frage(1, 10, { meldungen: folgen(10, doppelt([])) }), schnitt(-1, 17)), antwort(frage(1, 10, { meldungen: folgen(10, doppelt([])) }), schnitt(-1, 16))], ['-1 S1 1–23', 'unsere Staffel 1 hat 24', '-1 S1 1–17', 'unsere Staffel 1 hat 16'])
 
 gleich('Folgen ohne Titel zählen als mindestens eine: 6 doppelte und 4 offene sind nicht 11', [antwort(frage(1, 10, { meldungen: folgen(10, (i) => (i < 6 ? `Hier ${i}x/Dort ${i}x` : null)) }), schnitt(-1, 11)), antwort(frage(1, 10, { meldungen: folgen(10, (i) => (i < 6 ? `Hier ${i}x/Dort ${i}x` : null)) }), schnitt(-1, 13))], ['unsere Staffel 1 hat 11', '-1 S1 1–13'])
+gleich('Drei Teile je Folge (Lucas, die Spinne: 26 Folgen, 77 Teile)', antwort(frage(1, 8, { meldungen: folgen(8, (i) => `Eins ${i}x / Zwei ${i}x / Drei ${i}x`) }), schnitt(-1, 24)), '-1 S1 1–24')
 gleich('TMDB zählt die Staffel wie Netflix (Luna Petunia 3: 6 Doppelfolgen, wir führen 6)', antwort(frage(1, 12, { meldungen: folgen(12, doppelt([])) }), schnitt(-1, 12)), '-1 S1 1–12')
 
 /* Feuerwehrmann Sam: gleich viele Folgen. Rainbow High: 5 gegen 15 und 18. */
@@ -84,6 +85,8 @@ const fremd = folgen(10, (i) => `Die Armflosser-List ${i}x`)
 gleich('Fremde Folgen unter der Adresse (Mission Scooby-Doo): kein Titel kommt vor', antwort(frage(1, 10, { meldungen: fremd }), ZWEIMAL, { [-7]: ZEHN }), 'kein Folgentitel kommt bei uns vor')
 const englisch = ZEHN.map((f, i) => (i < 5 ? f : { ...f, de: f.en }))
 gleich('Führen wir die Hälfte nur englisch, sagt das nichts', antwort(frage(1, 10, { meldungen: fremd }), ZWEIMAL, { [-7]: englisch }), '-7 S1 1–10')
+const nurDeutsch = (von: number, bis: number) => ZEHN.map((f) => (f.nr >= von && f.nr <= bis ? f : { ...f, de: f.en }))
+gleich('Sechs von zehn deutsch genügen, am Anfang wie am Ende der Staffel', [nurDeutsch(1, 6), nurDeutsch(5, 10), nurDeutsch(6, 10)].map((liste) => antwort(frage(1, 10, { meldungen: fremd }), ZWEIMAL, { [-7]: liste })), ['kein Folgentitel kommt bei uns vor', 'kein Folgentitel kommt bei uns vor', '-7 S1 1–10'])
 gleich('Nur die Folgen der eigenen Staffel zählen dafür', antwort(frage(1, 10, { meldungen: fremd }), ZWEIMAL, { [-7]: ZEHN.map((f, i) => (i < 10 ? { ...f, de: f.en } : f)) }), '-7 S1 1–10')
 gleich('Ein Titel mit Schrägstrich, den wir so führen, ist ein Treffer (Emily Erdbeer 1)', antwort(frage(5, 10, { meldungen: folgen(10, (i) => ['Der Ofen / Die Legende', 'Gemeine Beeren / Gruselball'][i] ?? null) }), ZWEIMAL, { [-7]: titelListe('Der Ofen / Die Legende', 'Gemeine Beeren / Gruselball') }), '-7 S1 1–10')
 gleich('Platzhalter sind keine Folgentitel', [antwort(frage(1, 10, { meldungen: folgen(10, (i) => `Folge ${i + 1}`) }), ZWEIMAL, { [-7]: ZEHN }), antwort(frage(1, 10, { meldungen: fremd }), ZWEIMAL, { [-7]: titelListe(...Array.from({ length: 20 }, (_, i) => `Folge ${i + 1}`)) })], ['-7 S1 1–10', '-7 S1 1–10'])
@@ -107,6 +110,8 @@ const TMDB: Record<number, { nr: number; folgen: number }[]> = { [-8]: st(47, 47
 const kurz = (ids: number[]) => abschnitteDerTitel(ids, LISTE, reihen, (id) => TMDB[id]).map((a) => `${a.id}/${a.nr ?? '?'} ${a.von}–${a.bis}`)
 gleich('Anime: Nummer aus der Reihe, ohne Film', kurz([2, 1, 3, 1]), ['2/2 1–13', '1/1 1–12'])
 gleich('Allein an der Adresse ist Staffel 1, zu zweit ohne Nummer', [kurz([4]), kurz([4, 1])], [['4/1 1–24'], ['4/? 1–24', '1/1 1–12']])
+const mitFilm = new Map([[4, [{ id: 4, name: 'Allein', format: 'TV', jpStart: '2001-01-01' }, { id: 3, name: 'Der Film', format: 'MOVIE', jpStart: '2002-01-01' }]]])
+gleich('Ein Film in der Reihe ändert daran nichts', abschnitteDerTitel([4], LISTE, mitFilm, () => undefined).map((a) => a.nr), [1])
 gleich('Eine Folgestaffel allein an der Adresse bleibt Staffel 2', kurz([2]), ['2/2 1–13'])
 gleich('Ohne Folgenzahl oder unbekannt: nichts', kurz([5, 99]), [])
 gleich('Cartoon: TMDB zählt wie die Folgentitel, JustWatch nur ersatzweise, von Hand gezählt geht vor', [kurz([-8]), kurz([-10]), kurz([-9])], [['-8/1 1–47', '-8/2 48–94'], ['-10/1 1–10', '-10/2 11–30'], ['-9/1 1–1', '-9/2 2–11', '-9/3 12–21']])
@@ -126,6 +131,7 @@ const text = (e: ReturnType<typeof naht>) => (e?.art === 'titel' ? `${e.id} ${e.
 gleich('Staffel 2 liegt auf 11–20, alle geprüft', text(naht()), '-7 11–20 true 10')
 gleich('Nur die Ränder gemeldet: der Bereich gilt, geprüft steht keine', text(naht({ gruppe: [zeile(1, 2), zeile(10, 2)] })), '-7 11–20 true 0')
 gleich('Zwei Staffeln in einer Gruppe', text(naht({ gruppe: [...gruppe(10, 2), ...gruppe(10, 1)] })), '-7 1–10 true 10, 11–20 true 10')
+gleich('Anime: die Nummer kommt aus der Reihe', text(naht({ ids: [2], liste: LISTE, reiheVon: reihen, anbieterStaffeln: [{ seq: 2, folgen: 13, erste: 1 }], gruppe: gruppe(13, 2) })), '2 1–13 true 13')
 gleich('Ohne Staffel oder Folge, ohne Liste, bei Prime: bisheriger Grund', [naht({ gruppe: gruppe(10, null) }), naht({ gruppe: [zeile(1, 2, { folge_nr: null })] }), naht({ anbieterStaffeln: [] }), naht({ gruppe: gruppe(10, 2, { plattform: 'primevideo' }) })].map(text), [null, null, null, null])
 gleich('Staffel fehlt in der Liste des Anbieters', text(naht({ gruppe: gruppe(10, 14) })), 'Staffel 14 von „Testserie“: steht nicht in der Staffelliste des Anbieters')
 gleich('Der Grund nennt Staffel, Folgen und Serie', [naht({ anbieterStaffeln: [{ seq: 2, folgen: 9, erste: 1 }], gruppe: gruppe(9, 2) })].map((e) => [text(e), e?.art === 'offen' ? e.grund : null])[0], ['Staffel 2 (9 Folgen) von „Testserie“: unsere Staffel 2 hat 10', 'Staffel 2 (9 Folgen): unsere Staffel 2 hat 10'])
@@ -135,7 +141,7 @@ gleich('Fehlt der Serienname, zählt der Titel der Seite', text(naht({ gruppe: g
 const beleg = (dazu: object) => [{ anilistId: -7, platform: 'netflix', url: URL7, dub: true, checkedAt: '2026-12-01', ...dazu }]
 const ja = (from: number, to: number) => ({ dubRanges: [{ from, to, dub: true }] })
 gleich('Der Beleg sagt es schon: ganz, im Bereich', [beleg({}), beleg(ja(5, 20))].map((belege) => text(naht({ belege }))), ['schon', 'schon'])
-gleich('Nicht schon: anderer Bereich, andere Adresse, anderer Anbieter', [beleg(ja(1, 19)), beleg({ url: 'https://www.netflix.com/title/900701' }), beleg({ platform: 'disneyplus' })].map((belege) => text(naht({ belege }))), ['-7 11–20 true 10', '-7 11–20 true 10', '-7 11–20 true 10'])
+gleich('Nicht schon: anderer Bereich, andere Adresse, anderer Anbieter', [beleg(ja(1, 19)), beleg(ja(12, 20)), beleg(ja(11, 15)), beleg({ url: 'https://www.netflix.com/title/900701' }), beleg({ platform: 'disneyplus' })].map((belege) => text(naht({ belege }))), Array(5).fill('-7 11–20 true 10'))
 const nein = gruppe(10, 2, { befund: 'kein_dub' })
 const gegen = 'Staffel 2 (10 Folgen) von „Testserie“: widerspräche dem Beleg am Titel -7'
 gleich('Ein Nein gegen ein Ja desselben Anbieters: offen', [beleg({}), beleg(ja(20, 20)), beleg(ja(11, 11)), beleg({ url: undefined })].map((belege) => text(naht({ belege, gruppe: nein }))), [gegen, gegen, gegen, gegen])

@@ -77,7 +77,7 @@ function sammelseite(seite: string, n: number, lage: Lage): boolean {
 
 function besitzer(t: SeitenTitel, seite: string, n: number, lage: Lage): number | undefined {
   if (!t.episodes || Math.abs(n - t.episodes) <= SPIEL || erklaert(t, n, lage) || sammelseite(seite, n, lage)) return undefined
-  const ausgabe = titelDerAusgabe(seite, lage).find((u) => u.id !== t.id && u.episodes && erklaert(u, n, lage))
+  const ausgabe = titelDerAusgabe(seite, lage).find((u) => u.id !== t.id && erklaert(u, n, lage))
   if (ausgabe) return ausgabe.id
   const genau = n > t.episodes ? reiheOhne(t, lage).filter((u) => u.episodes === n) : []
   return genau.length === 1 ? genau[0]!.id : undefined

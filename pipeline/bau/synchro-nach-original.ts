@@ -13,13 +13,12 @@ export function originalTage(eintrag: TmdbEintrag | undefined): Record<number, s
 
 /**
  * Nennt eine Meldung einen neuen Tag nach einer Pause (`data/original-termine.yaml`), gilt er, solange TMDB vor ihr gelesen wurde oder für die Folge
- * keinen Tag führt. TMDBs Tage ab dieser Folge stammen dann aus der Zeit vor der Pause und fallen weg; dahinter geht es wöchentlich weiter.
+ * keinen Tag führt. TMDBs Tage dahinter liegen dann vor diesem Tag; `termineNachOriginal` endet an ihnen, und es geht wöchentlich weiter.
  */
 function mitPause(tage: Record<number, string>, eintrag: TmdbEintrag | undefined, pause: OriginalTermin | undefined): { tage: Record<number, string>; quelle?: string } {
   const geholtAm = eintrag?.geholtAm ?? ''
   if (pause && Object.keys(tage).length && (geholtAm <= pause.stand || !tage[pause.folge])) {
-    const davor = Object.entries(tage).filter(([folge]) => Number(folge) < pause.folge)
-    return { tage: { ...Object.fromEntries(davor), [pause.folge]: pause.tag }, quelle: pause.quelle }
+    return { tage: { ...tage, [pause.folge]: pause.tag }, quelle: pause.quelle }
   }
   return { tage, ...(eintrag?.tmdbId ? { quelle: `https://www.themoviedb.org/tv/${eintrag.tmdbId}` } : {}) }
 }

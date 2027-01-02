@@ -7,6 +7,7 @@
  * (08.11.2026: 25 Joyn-Termine aus Artikel 1066831, neun davon mit Automatik-Beleg).
  */
 import { addDays } from '../../shared/time.ts'
+import { ANBIETER_SAMMELARTIKEL } from './sammelartikel.ts'
 
 /** So lange nach dem Tag einer Übersichtszeile bleibt ihr Termin im Bau, und so lange bleibt der Artikel dafür im Vorrat. */
 export const ZEILEN_TAGE = 90
@@ -17,10 +18,19 @@ export interface VorratKandidat {
   verschiebungen?: unknown[]
   sammel?: unknown[]
   discZeilen?: { datum: string }[]
+  articleTitle?: string
+  category?: string
+  sammelGelesen?: string
 }
 
+/**
+ * Ein Sammelartikel, dessen Liste noch niemand gelesen hat. Der Stundenlauf legt ihn nur ab, gelesen wird er im Tageslauf; trug bis dahin ein automatischer Beleg
+ * die Adresse, galt er als eingearbeitet und fiel ungelesen heraus (1086302, Prime Video: abgelegt am 16.12., Beleg am 19.12.2026, beide Starts verloren).
+ */
+const wartetAufLesen = (p: VorratKandidat): boolean => p.category === 'streaming' && !p.sammelGelesen && ANBIETER_SAMMELARTIKEL.test(p.articleTitle ?? '')
+
 export function bleibtImVorrat(p: VorratKandidat, heute: string): boolean {
-  if (!p.alreadyCurated) return true
+  if (!p.alreadyCurated || wartetAufLesen(p)) return true
   if (p.dates.some((d) => (d.iso ?? `${d.month}-31`) >= heute)) return true
   if (p.verschiebungen?.length) return true
   /* Eine Monatsübersicht trägt Termine von Ausgaben, die sonst nirgends stehen (`disc-aus-uebersicht.ts`): Ein Handeintrag mit ihrer Adresse darf sie nicht verdrängen. */

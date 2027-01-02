@@ -1,7 +1,7 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"Rückkehr-Zeile wird nicht gelesen","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"RUECKKEHR.test(f[2]!)","ersetze":"false"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
-  {"name":"zweite Form „entfernt … wieder verfügbar“ fehlt","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"/^Rückkehr ins Programm|\\bentfernt\\b.*\\bwieder verfügbar\\b/i","ersetze":"/^Rückkehr ins Programm/i"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
+  {"name":"zweite Form „entfernt … wieder verfügbar“ fehlt","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"/^Rückkehr ins Programm|\\bentfernt\\b.*\\bwieder verfügbar\\b|^Die (?:Serie","ersetze":"/^Rückkehr ins Programm|^Die (?:Serie"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"„wieder verfügbar“ allein genügt","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"\\bentfernt\\b.*\\bwieder verfügbar\\b","ersetze":"\\bwieder verfügbar\\b"}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"Vorschlag verliert die Rückkehr","aenderungen":[{"datei":"pipeline/lib/sammelartikel.ts","suche":"...(e.rueckkehr ? { rueckkehr: true as const } : {}),","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},
   {"name":"Release verliert die Rückkehr","aenderungen":[{"datei":"pipeline/lib/meldungen.ts","suche":"...(v.rueckkehr ? { rueckkehr: true as const } : {}),","ersetze":""}],"tests":["npx tsx pipeline/check-wieder-bei.ts"]},

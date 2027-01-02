@@ -45,6 +45,7 @@ import { reihenTeil, teilAusUeberschrift } from './reihen-teil.ts'
 import { shopZusatz } from './disc-shop-termin.ts'
 import { bandZusatz } from './anime2you-produktzusatz.ts'
 import { nameDerNeufassung } from './neufassung-name.ts'
+import { genannterTagStattMeldetag } from './meldetag.ts'
 
 /** Ein Fund, wie ihn `scrape-anime2you.ts` ablegt. */
 export interface Vorschlag {
@@ -72,6 +73,8 @@ export interface Vorschlag {
   kanal?: string
   /** Der Artikel nennt die „Rückkehr ins Programm“ (`SammelEintrag.rueckkehr`). */
   rueckkehr?: true
+  /** Die Sammelzeile nennt eine Laufzeit statt Folgen (`SammelEintrag.film`). */
+  film?: true
   /** Die im Sammelartikel verlinkte Amazon-Seite dieses Titels (`Release.meldungSeite`). */
   seite?: string
   /** Die gelesenen Einträge, wenn der Vorschlag selbst ein Sammelartikel ist. */
@@ -466,7 +469,7 @@ function basisDerMeldung(v: Vorschlag, titel: Title[], cartoons: Title[], tag: s
   if (treffer && 'mehrdeutig' in treffer) return { mehrdeutig: true }
   if (treffer?.genau) return { titel: treffer.titel, ...(treffer.reihe && { reihe: true as const }) }
   if (neufassung) return undefined // der eigene Name fehlt im Bestand: kein Termin am alten Werk
-  const sammel = istSammelMeldung(v) ? sammelTitel(v.articleTitle, titel, synonyme) : undefined
+  const sammel = istSammelMeldung(v) ? sammelTitel(v.articleTitle, titel, synonyme, v.film) : undefined
   if (sammel) return { titel: sammel }
   const befund = praefixTitel(v, titel, teilAusUeberschrift(ohneSammelName(v.articleTitle))?.nummer !== undefined)
   if (befund) return 'titel' in befund ? { titel: befund.titel, praefix: true } : befund
@@ -580,6 +583,7 @@ export function releasesAus(
     }
     if (v.folgenBereich ? bereichBelegtVermerkt(v, treffer, platform, vorhanden, belegt, abgedeckt) : istBelegtVermerkt(belegt, treffer, platform, tag, v, abgedeckt)) {
       verluste?.schonBelegt.push(v)
+      genannterTagStattMeldetag(out, v, treffer.id, platform, tag, aktuelleQuelle(v.articleUrl, heute, tag))
       continue
     }
     if (!v.folgenBereich) belegeTermin(belegt, treffer.id, platform, tag)

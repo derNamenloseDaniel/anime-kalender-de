@@ -468,6 +468,7 @@ pipeline/check-fsk-termin.ts
 pipeline/check-fsk-stufe.ts
 pipeline/check-fsk-von-hand.ts
 pipeline/check-geheimnis-testlauf.ts
+pipeline/check-gemeldete-starts.ts
 pipeline/check-genre-aus-tmdb.ts
 pipeline/check-geschaetzt-ungefaehr.ts
 pipeline/check-geteilte-adressen.ts
@@ -898,6 +899,7 @@ pipeline/check-deutsch-termin-offen.ts
 pipeline/check-deutsch-termin-offen-bau.ts
 pipeline/check-sammel-titel.ts
 pipeline/check-sammel-unzugeordnet.ts
+pipeline/check-sammel-zeile.ts
 pipeline/check-sammelartikel-bestandsabgleich.ts
 pipeline/check-sammelartikel-erledigt.ts
 pipeline/check-sammelartikel-poc-ausschluss.ts

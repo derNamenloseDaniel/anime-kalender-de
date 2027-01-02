@@ -49,7 +49,7 @@ export interface ZeichenLage {
 }
 
 /** Sagt der Beleg für die Folgen `von` bis `bis` schon `deutsch`? Ohne Bereiche gilt er für alle; ein Ja aus einem Artikel ist keine Messung. */
-function sagtSchon(c: DubCheck, deutsch: boolean, von: number, bis: number): boolean {
+export function sagtSchon(c: DubCheck, deutsch: boolean, von: number, bis: number): boolean {
   if (c.available === false || c.nurArtikel) return false
   return c.dubRanges?.length ? c.dubRanges.some((r) => r.dub === deutsch && r.from <= von && r.to >= bis) : c.dub === deutsch
 }

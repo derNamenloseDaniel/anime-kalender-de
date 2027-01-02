@@ -244,6 +244,7 @@
 {"datei":"pipeline/check-rohfolgen-nummern.ts","liest":"data/prime-unzugeordnet.json","grund":"Kulisse: lese() liest den Wegwerf-Ordner des Tests, nicht das Repo"}
 {"datei":"pipeline/check-meldungen-liegen.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
 {"datei":"pipeline/check-titel-unter-mehreren-lauf.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
+{"datei":"pipeline/check-staffel-abschnitt-lauf.ts","liest":"data/meldungen-liegen.json","grund":"liest die vom Abholer in der Wegwerf-Wurzel (AK_ROOT) geschriebene Datei, nie die echte"}
 {"datei":"pipeline/check-animationsfilm-bestand.ts","liest":"data/cartoons.json","grund":"Bestandsprüfung: keine Kennung zugleich Serie und Film, alle Schlüssel, kein fester Schlüssel"}
 {"datei":"pipeline/check-animationsfilm-bestand.ts","liest":"data/tmdb-titles.json","grund":"Bestandsprüfung: Anime-Zwilling je TMDB-Filmkennung, alle Einträge, kein fester Schlüssel"}
 {"datei":"pipeline/check-abgegangene-seiten.ts","liest":"data/cartoon-umzug.json","grund":"Kulisse im Temp-Ordner (AK_ROOT): der Test liest zurück, was der Bau dort geschrieben hat"}

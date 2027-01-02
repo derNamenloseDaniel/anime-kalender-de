@@ -75,6 +75,8 @@ export interface NewsBeleg {
   messung?: { am: string; quelle: string; zeilen: string[] }
   /** Öffentliche Seite zum Beleg, wenn `url` eine API-Adresse ist (ADN: Serienseite); „Originalseite“ führt hierhin. */
   seite?: string
+  /** Die Quelle nennt den Tag der Meldung nicht (einen anderen, oder sie ist älter als die Verschiebung): kein „laut …“ daraus. */
+  tagOffen?: true
 }
 
 export interface NewsMeldung {

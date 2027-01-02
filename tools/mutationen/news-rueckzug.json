@@ -1,7 +1,7 @@
 [
   {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-news-rueckzug.ts"]},
-  {"name":"Alte Fehlerzeile: jedes Verschwinden ist ein Rückzug","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":" continue","ersetze":" void 0","zeile":253}],"tests":["npx tsx pipeline/check-news-rueckzug.ts"]},
-  {"name":"Auch Verschobene werden unterdrückt","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":"!nachfolger && ","ersetze":"","zeile":253}],"tests":["npx tsx pipeline/check-news-rueckzug.ts"]},
+  {"name":"Alte Fehlerzeile: jedes Verschwinden ist ein Rückzug","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":" continue","ersetze":" void 0","zeile":255, "zeilentext": "if (!nachfolger && geltend.has(terminAussage(alt.titelId, alt.platform, art, alt.datum))) continue"}],"tests":["npx tsx pipeline/check-news-rueckzug.ts"]},
+  {"name":"Auch Verschobene werden unterdrückt","aenderungen":[{"datei":"pipeline/lib/news-verlauf.ts","suche":"!nachfolger && ","ersetze":"","zeile":255, "zeilentext": "if (!nachfolger && geltend.has(terminAussage(alt.titelId, alt.platform, art, alt.datum))) continue"}],"tests":["npx tsx pipeline/check-news-rueckzug.ts"]},
   {"name":"angekuendigt zählt nicht","aenderungen":[{"datei":"pipeline/lib/news-rueckzug.ts","suche":"art === 'angekuendigt' || ","ersetze":"","zeile":12}],"tests":["npx tsx pipeline/check-news-rueckzug.ts"]},
   {"name":"nachgetragen zählt nicht","aenderungen":[{"datei":"pipeline/lib/news-rueckzug.ts","suche":" || art === 'nachgetragen'","ersetze":"","zeile":12}],"tests":["npx tsx pipeline/check-news-rueckzug.ts"]},
   {"name":"disc zählt nicht","aenderungen":[{"datei":"pipeline/lib/news-rueckzug.ts","suche":" || art === 'disc'","ersetze":"","zeile":12}],"tests":["npx tsx pipeline/check-news-rueckzug.ts"]},

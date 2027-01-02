@@ -7,7 +7,7 @@
  *
  * Titel: -456 (Staffelgrößen wie im Bestand, 36 der 38 Staffeln bei Disney+, Beleg der falschen Übernahme, Meldungen schon abgehakt),
  * -900004 (wie Futurama: unsere Staffeln passen nicht zur Folgenzahl, TMDBs schon), -900002 (Halbfolgen, offene Meldungen), -900003 (Halbfolgen mit Ja und Nein in Staffel 1), -900005 (nur Ja und Nein bei fremder Zählung), -900006 und -900007 (Netflix, je Staffel ein
- * Weg: 20 von 20 und 20 von 40 Folgen), 900010 (Anime mit einer Kennung, drei Staffeln), 900011 und 900012 (Anime, noch nichts zu prüfen).
+ * Weg: 20 von 20 Folgen, und eine einzige Netflix-Staffel mit 20 von 40), 900010 (Anime mit einer Kennung, drei Staffeln), 900011 und 900012 (Anime, noch nichts zu prüfen).
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -50,7 +50,7 @@ const HALB = seite(url(2), [[1, 25], [2, 24]])
 const GEMISCHT = seite(url(3), [[1, 25], [3, 20]], (staffel, nr) => (staffel === 1 && nr > 10 ? { befund: 'kein_dub' } : {}))
 const QUELLEN = seite(url(4), [[1, 9], [2, 20]])
 const NUR_GEMISCHT = seite(url(5), [[1, 25]], (_, nr) => (nr > 10 ? { befund: 'kein_dub' } : {}))
-const AM_NETFLIX = [6, 7].flatMap((nr) => seite(netflix(nr).url, [[1, 10], [2, 10]], () => ({ plattform: 'netflix' })))
+const AM_NETFLIX = [[6, [[1, 10], [2, 10]]], [7, [[1, 20]]]].flatMap(([nr, staffeln]) => seite(netflix(nr).url, staffeln, () => ({ plattform: 'netflix' })))
 const REIHE = seite(url(1), [[1, 53], [2, 59], [3, 54]])
 const FALSCH = `- anilistId: -456\n  title: "Die Simpsons"\n  platform: disneyplus\n  url: ${SIMPSONS_URL}\n  dub: true\n  dubRanges:\n    - from: 1\n      to: 25\n      dub: true\n  checkedAt: '2026-12-26'\n  note: "Folgen 1–25 mit deutschem Ton"\n`
 

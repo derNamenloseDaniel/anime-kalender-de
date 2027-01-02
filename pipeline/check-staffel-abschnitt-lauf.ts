@@ -20,9 +20,10 @@ const gleich = (was: string, ist: unknown, soll: unknown): void => {
 }
 
 const netflix = (n: number) => `https://www.netflix.com/title/${n}`
-const WELPEN = 'https://www.disneyplus.com/browse/entity-00900500'
+const DISNEY = 'https://www.disneyplus.com/browse/entity-'
+const WELPEN = `${DISNEY}00900500`
 const staffeln = (...folgen: number[]) => folgen.map((n, i) => ({ nr: i + 1, folgen: n }))
-const cartoon = (id: number, titleDe: string, url: string, ...folgen: number[]) => ({ id, titleDe, format: 'TV', jpYear: 2000, episodes: folgen.reduce((a, b) => a + b, 0), staffeln: staffeln(...folgen), staffelnQuelle: 'handbeleg', streams: [{ platform: url === WELPEN ? 'disneyplus' : 'netflix', url }] })
+const cartoon = (id: number, titleDe: string, url: string, ...folgen: number[]) => ({ id, titleDe, format: 'TV', jpYear: 2000, episodes: folgen.reduce((a, b) => a + b, 0), staffeln: staffeln(...folgen), staffelnQuelle: 'handbeleg', streams: [{ platform: url.startsWith(DISNEY) ? 'disneyplus' : 'netflix', url }] })
 const SPONGE = -900001
 const SAM = -900002
 const STADT = -900003
@@ -38,8 +39,10 @@ const YAKARI = -900013
 const BIBI = -900014
 const MAUS = -900015
 const LOUDS = -900016
+const SCHNITT = -900018
 const CARTOONS = [
   cartoon(SCOOBY, 'Mission Scooby-Doo', netflix(900811), 20, 6),
+  cartoon(SCHNITT, 'Anders geschnitten', `${DISNEY}00900831`, 10, 30),
   cartoon(BUGS, 'Beat Bugs', netflix(900830), 26, 26, 26),
   cartoon(YAKARI, 'Yakari', netflix(900813), 52, 26, 26, 26, 26),
   cartoon(BIBI, 'Bibi Blocksberg', netflix(900814), 16, 10, 13, 13, 8),
@@ -86,7 +89,7 @@ const meldungen = (url: string, staffel: number, n: number, staffelliste: string
   Array.from({ length: n }, (_, i) => ({
     ...LEER,
     id: ++naechste,
-    plattform: url === WELPEN ? 'disneyplus' : 'netflix',
+    plattform: url.startsWith(DISNEY) ? 'disneyplus' : 'netflix',
     url,
     folge_nr: i + 1,
     staffel,
@@ -113,7 +116,7 @@ const gumball = [meldungen(netflix(900809), 1, 18, liste([1, 18], [2, 20]), dopp
 const scooby = meldungen(netflix(900811), 2, 6, liste([1, 20], [2, 6]), (i) => (i < 2 ? ['Die Armflosser-List', 'Plaqueentfernung'][i]! : FOLGEN[SCOOBY]!.de[i]!))
 const titipo = loks.map((titel, i) => meldungen(netflix(900810), i + 1, 13, liste([1, 13], [2, 13]), ausListe(titel), { serientitel: 'Titipo: Der kleine Zug' }))
 
-const beleg = (id: number, url: string, dazu: string) => `- anilistId: ${id}\n  platform: ${url === WELPEN ? 'disneyplus' : 'netflix'}\n  url: ${url}\n  dub: true\n${dazu}  checkedAt: '2026-12-01'\n`
+const beleg = (id: number, url: string, dazu: string) => `- anilistId: ${id}\n  platform: ${url.startsWith(DISNEY) ? 'disneyplus' : 'netflix'}\n  url: ${url}\n  dub: true\n${dazu}  checkedAt: '2026-12-01'\n`
 const BELEGE = beleg(SAM, netflix(900802), '  dubRanges:\n    - from: 282\n      to: 333\n      dub: true\n') + beleg(WELPENSPASS, WELPEN, '')
 
 function lauf(offen: unknown[], belege = BELEGE, bekannt: Record<string, unknown> = { 900801: { staffeln: JSON.parse(SPONGE_LISTE) } }) {
@@ -196,7 +199,9 @@ const bibi = meldungen(netflix(900814), 5, 8, '')
 const maus = meldungen(netflix(900815), 2, 26, liste([1, 24], [2, 26]), (i) => FOLGEN[MAUS]!.de[i]!)
 const louds = meldungen(netflix(900816), 3, 26, liste([2, 26], [3, 26]), doppelt(6, 19, 20, 23))
 const lang = [1, 2].map((nr) => meldungen(netflix(900823), nr, 12, liste([1, 12], [2, 12]), (i) => (nr === 2 && i === 2 ? 'Die lange Reise' : null)))
-const ohneSumme = lauf([bugs, [buero, yakari, bibi, maus, louds], lang].flat(2), '')
+const schnitt = [1, 2].map((nr) => meldungen(`${DISNEY}00900831`, nr, 20, liste([1, 20], [2, 20])))
+const ohneSumme = lauf([bugs, schnitt, [buero, yakari, bibi, maus, louds], lang].flat(2), '')
+gleich('Disney+ schneidet 20 + 20, wir 10 + 30: Die Summe passt, also folgen die Staffeln aufeinander', [belegt(ohneSumme, SCHNITT), zahl(ohneSumme, schnitt.flat())], [['true ganz'], 40])
 gleich('Beat Bugs: Staffel 3 hat so viele Folgen wie unsere, Staffel 2 ohne Folgentitel bleibt offen', [belegt(ohneSumme, BUGS), zahl(ohneSumme, bugs[1]!), zahl(ohneSumme, bugs[0]!), grund(ohneSumme, bugs[0]![0]!)], [['true 53–78'], 26, 0, 'Staffel 2 (13 Folgen) von „Beat Bugs“: unsere Staffel 2 hat 26'])
 gleich('Aggretsuko: Staffel 4 geht nicht an den genannten Titel der ersten', [belegt(ohneSumme, 900021), belegt(ohneSumme, 900022), zahl(ohneSumme, buero)], [[], [], 0])
 gleich('Yakari ohne Staffelliste: Die Folgentitel nennen den Ort', [belegt(ohneSumme, YAKARI), zahl(ohneSumme, yakari)], [['true 131–156'], 13])

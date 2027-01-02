@@ -1,6 +1,6 @@
 # Wache — Bestand und Briefkasten
 
-**⚠ Auffälligkeit** · letzter Befund vom 01.01.2027 um 16:51 Uhr
+**⚠ Auffälligkeit** · letzter Befund vom 02.01.2027 um 15:30 Uhr
 
 Diese Zeile nennt den letzten **Befund**, nicht den letzten Lauf: Seit dem 26.09.2026 wird nur noch
 ein Befund committet (Daniel: „Behalten, still bei Ruhe"). Ob die Wache täglich läuft, steht in
@@ -20,58 +20,79 @@ komisch vorkam. Das soll ihm keiner mehr abverlangen.
 ## Was aufgefallen ist
 
 - Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
-- 4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
+- primevideo: 2 Synchro-Belege verloren (4 weitere erklärt)
+- 5 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
 
 ## Bestand — die letzten 24 Stunden
 
 ```
 ⚠  Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben
 
-30 Läufe in den letzten 1 Tagen (3728 insgesamt)
+37 Läufe in den letzten 1 Tagen (3763 insgesamt)
 
-31.12., 16:34  --ersetzen               verweise -1, mitUrteil -1, titelMitSynchro -1, releases -1, termine -1
-            ℹ  erklärt, nicht rot: 1 Titel ohne Synchro-Beleg, jeder Weg erklärt; 1 Synchro-Wege: Handbeleg Nein – primevideo Hell Mode: Unterforderter Hardcore-Gamer findet die ultimative Challenge in einer anderen Welt (185262): https://www.amazon.de/gp/video/detail/B0FTW7GP47 (Handbeleg 2026-12-30: kein Deutsch)
-31.12., 20:42  Bestand — zusammenführ   titel +1, verweise +8, mitUrteil +11, ohneUrteil -3, titelMitSynchro +5, releases +6, termine +6
-31.12., 23:09  Bestand — zusammenführ   verweise +1, ohneUrteil +1
-01.01., 04:49  Bestand — zusammenführ   nichts
-            ℹ  erklärt, nicht rot: 2 Synchro-Wege: Adresse getauscht – adn Angel Beats! (6547): https://animationdigitalnetwork.com/de/video/1304-angel-beats (neu https://animationdigitalnetwork.com/de/video/1304); adn Kill La Kill (18679): https://animationdigitalnetwork.com/de/video/1218-kill-la-kill (neu https://animationdigitalnetwork.com/de/video/1218)
 01.01., 14:57  Bestand — zusammenführ   verweise +1, mitUrteil +3, ohneUrteil -2, releases +3, termine +3
+01.01., 16:12  Bestand — zusammenführ   verweise +1, ohneUrteil +1, releases +1, termine +1
+01.01., 18:15  Bestand — zusammenführ   mitUrteil +1, ohneUrteil -1
+01.01., 18:51  Bestand — zusammenführ   verweise +4, mitUrteil +2, ohneUrteil +2, releases +1, termine +1
+01.01., 20:45  Bestand — zusammenführ   verweise +2, mitUrteil +2
+01.01., 22:38  Bestand — zusammenführ   mitUrteil +20, ohneUrteil -20
+02.01., 02:43  Bestand — zusammenführ   verweise +5, mitUrteil +8, ohneUrteil -3, titelMitSynchro +2
+            ℹ  erklärt, nicht rot: 1 Synchro-Wege: an einen anderen Titel verschoben – primevideo My Next Life as a Villainess: Wie überlebe ich in einem Dating-Game? X (120209): https://www.amazon.de/gp/video/detail/B0CJRYSM4P (jetzt bei My Next Life as a Villainess: All Routes Lead to Doom! Ich habe die mir vorbestimmte Person getroffen (136829), führte ihn schon vorher); 1 Synchro-Wege: Handbeleg Nein – netflix One Piece (21): https://www.netflix.com/title/80107103 (Handbeleg 2027-01-02: kein Deutsch)
+02.01., 04:12  Bestand — zusammenführ   releases +21, termine +21
+02.01., 04:41  Bestand — zusammenführ   verweise -2, mitUrteil -3, ohneUrteil +1
+            ℹ  erklärt, nicht rot: 3 Synchro-Wege: gewollt entfernt – primevideo My Hero Academia (21459): https://www.amazon.de/gp/video/detail/B0CWKZ91KX (Die Seite führt 21 Folgen und hat dieselbe gti wie B0CWLDY8GW: Staffel 7 (163139, 21), nicht Staffel 1 (13, Seite B0CH24VZJS) (Folgenzahl, 01.01.2027)); primevideo Haikyu!! Karasuno vs. Shiratorizawa (21698): https://www.amazon.de/gp/video/detail/B0CGLYLYFZ (Die Seite führt 25 Folgen und hat dieselbe gti wie B0CGM219R1: To the Top (106625 und 113538, 13 + 12), nicht Karasuno vs. Shiratorizawa (10, Seite B0CJJHX83T) (Folgenzahl, 01.01.2027)); primevideo My Hero Academia Staffel 6 (139630): https://www.amazon.de/gp/video/detail/B0CWKZ91KX (Die Seite führt 21 Folgen und hat dieselbe gti wie B0CWLDY8GW: Staffel 7 (163139, 21), nicht Staffel 6 (25, Seite B0CJLB4CMP) (Folgenzahl, 01.01.2027)); 1 Synchro-Wege: Kanal-Titel herabgestuft – primevideo Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc (145139): https://www.amazon.de/gp/video/detail/B0FD7YTKWK (Ja war nur Amazons Sprachangabe)
+            ⚠  primevideo: 2 Synchro-Belege verloren (4 weitere erklärt)
+               • Food Wars! Shokugeki no Soma (20923) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0CGHWFC5C (link-check: 200 am 2026-09-28)
+               • My Hero Academia Staffel 6 (139630) · primevideo · Synchro-Beleg weg: https://www.amazon.de/gp/video/detail/B0CJLB4CMP (link-check: 200 am 2026-10-26)
+               • My Hero Academia (21459) · primevideo · erklärt (entzogen): https://www.amazon.de/gp/video/detail/B0CWKZ91KX (Die Seite führt 21 Folgen und hat dieselbe gti wie B0CWLDY8GW: Staffel 7 (163139, 21), nicht Staffel 1 (13, Seite B0CH24VZJS) (Folgenzahl, 01.01.2027))
+               • Haikyu!! Karasuno vs. Shiratorizawa (21698) · primevideo · erklärt (entzogen): https://www.amazon.de/gp/video/detail/B0CGLYLYFZ (Die Seite führt 25 Folgen und hat dieselbe gti wie B0CGM219R1: To the Top (106625 und 113538, 13 + 12), nicht Karasuno vs. Shiratorizawa (10, Seite B0CJJHX83T) (Folgenzahl, 01.01.2027))
+               • My Hero Academia Staffel 6 (139630) · primevideo · erklärt (entzogen): https://www.amazon.de/gp/video/detail/B0CWKZ91KX (Die Seite führt 21 Folgen und hat dieselbe gti wie B0CWLDY8GW: Staffel 7 (163139, 21), nicht Staffel 6 (25, Seite B0CJLB4CMP) (Folgenzahl, 01.01.2027))
+               • Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc (145139) · primevideo · erklärt (kanal): https://www.amazon.de/gp/video/detail/B0FD7YTKWK (Ja war nur Amazons Sprachangabe)
+02.01., 04:59  Bestand — zusammenführ   releases -1, termine -1
+02.01., 06:37  Bestand — zusammenführ   verweise +2, mitUrteil +1, ohneUrteil +1
+02.01., 08:34  Bestand — zusammenführ   verweise +4, mitUrteil +3, ohneUrteil +1, titelMitSynchro +1, releases +1, termine +122
+02.01., 10:41  Bestand — zusammenführ   titel +2, verweise +4, mitUrteil +4, releases +4, termine +4
+            ℹ  erklärt, nicht rot: 2 Titel ohne Synchro-Beleg, jeder Weg erklärt; 1 Synchro-Wege: an einen anderen Titel verschoben – primevideo Dragon Quest: The Adventure of Dai (114099): https://www.amazon.de/gp/video/detail/B0C94H534K (jetzt bei Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5 (5000005)); 2 Synchro-Wege: gewollt entfernt – primevideo Eureka Seven (237): https://www.amazon.de/gp/video/detail/B0F27TQK68 (Die Seite führt die 24 Folgen von Sword of the Demon Hunter: Kijin Gentosho (143598) und hat dieselbe gti wie B0DWHB7J5J; gemeldet unter dem Auftrag Eureka Seven (50 Folgen)); primevideo Dragon Quest: The Adventure of Dai (114099): https://www.amazon.de/gp/video/detail/B0D8YVX1WP (Die Seite heißt bei Amazon „Miraculous“ und führt das Special „Action“; gemeldet unter dem Auftrag Dragon Quest (pipeline/fixtures/miraculous-teile.ts))
+02.01., 12:44  Bestand — zusammenführ   verweise +4, mitUrteil +3, ohneUrteil +1, titelMitSynchro +2
 
-Stand jetzt: 2948 Titel, 2711 Urteile, 127 offen
-Über den Zeitraum: Titel +1, Urteile +14, offen -4
+Stand jetzt: 2950 Titel, 2752 Urteile, 110 offen
+Über den Zeitraum: Titel +2, Urteile +41, offen -17
+
+⚠  1 Lauf/Läufe mit Auffälligkeiten — siehe oben.
 ```
 
 ## Briefkasten
 
 ```
-Briefkasten: 1603 Meldungen auf 242 Adressen (primevideo 716, adn 133, disneyplus 32, netflix 722)
-Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 436 Adressen
+Briefkasten: 841 Meldungen auf 192 Adressen (primevideo 522, disneyplus 8, netflix 311)
+Liste daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md: 348 Adressen
 Zurückgestellt (data/meldungen-zurueckgestellt.json): 0 Adressen im Briefkasten
 Alle Adressen sind gelistet.
-Übernahme: zuletzt 2027-01-01T14:51:01.650Z (data/meldungen-uebernahme.json)
+Übernahme: zuletzt 2027-01-02T12:35:47.467Z (data/meldungen-uebernahme.json)
 Ohne Übernahme und ohne Grund seit mehr als 7 Tagen: 0 Adressen
-Prüflisten: 24 erneut vorgelegte Titel, 2 ohne Antworttag
-⚠  4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
+Prüflisten: 29 erneut vorgelegte Titel, 2 ohne Antworttag
+⚠  5 Titel sind gemeldet und stehen trotzdem auf der Prüfliste:
    My Hero Academia (gemeldet 2026-12-25, zählt ab 2026-11-18): https://www.netflix.com/title/80135674 — Wiedervorlage: Das „nein“ vom 2026-08-22 stammt aus der Zeit vor Version 4.32.151, bitte einmal nachmessen
    Cyberpunk: Edgerunners (gemeldet 2026-12-25, zählt ab 2026-11-07): https://www.netflix.com/title/81054853 — Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-08-31 deutschen Ton und tut es seit 2026-11-07 nicht mehr — bitte gegenprüfen
    Rainbow High (gemeldet 2026-12-26, zählt ab 2026-11-12): https://www.netflix.com/title/81397437 — Wiedervorlage: Folgen ohne Beschreibung, Staffelzuordnung braucht contextualSynopsis (12.11.2026) — bitte erneut melden
-   A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) (gemeldet 2026-12-26, zählt ab 2026-12-11): https://www.amazon.de/gp/video/detail/B0HJK2XKR3 — Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden
+   Uncle from Another World (gemeldet 2026-09-21, zählt ab 2026-09-21): https://www.netflix.com/title/81499847 — Wiedervorlage: Beleg nennt nur Folge 1, MOTN alle 13 deutsch — bitte erneut melden
+   Oshi no Ko: Mein Star (gemeldet 2026-10-15, zählt ab 2026-01-01): https://www.netflix.com/title/81684733 — Folgenzahl fehlt: bitte alle Folgen melden, damit die Pille „N Fg.“ zeigt
 Das heißt: Die Meldung kam an, schließt den Eintrag aber nicht. Nicht noch einmal melden lassen, die Regel dahinter ist falsch.
 Vorfälle der Erweiterung: 0 Häufungen seit gestern
-✓ refresh-hourly.yml: letzter Erfolg vor 1 h (Frist 3 h)
-✓ refresh-data.yml: letzter Erfolg vor 12 h (Frist 36 h)
-✓ refresh-weekly.yml: letzter Erfolg vor 107 h (Frist 336 h)
-✓ daten-auf-abruf.yml: letzter Erfolg vor 7 h (Frist 36 h)
-✓ anisearch-katalog.yml: letzter Erfolg vor 10 h (Frist 36 h)
-✓ tonspuren-monatlich.yml: letzter Erfolg vor 468 h (Frist 1008 h)
-✓ bestand-bauen.yml: letzter Erfolg vor 1 h (Frist 18 h)
-✓ d1-verbrauch.yml: letzter Erfolg vor 24 h (Frist 48 h)
+✓ refresh-hourly.yml: letzter Erfolg vor 0 h (Frist 3 h)
+✓ refresh-data.yml: letzter Erfolg vor 10 h (Frist 36 h)
+✓ refresh-weekly.yml: letzter Erfolg vor 129 h (Frist 336 h)
+✓ daten-auf-abruf.yml: letzter Erfolg vor 6 h (Frist 36 h)
+✓ anisearch-katalog.yml: letzter Erfolg vor 8 h (Frist 36 h)
+✓ tonspuren-monatlich.yml: letzter Erfolg vor 10 h (Frist 1008 h)
+✓ bestand-bauen.yml: letzter Erfolg vor 0 h (Frist 18 h)
+✓ d1-verbrauch.yml: letzter Erfolg vor 22 h (Frist 48 h)
 ✓ claude-anime2you-extraktion.yml: letzter Erfolg vor 1 h (Frist 8 h)
-✓ claude-wache-urteil.yml: letzter Erfolg vor 7 h (Frist 36 h)
-✓ claude-verpasst-recherche.yml: letzter Erfolg vor 5 h (Frist 36 h)
-✓ claude-daten-merge.yml: letzter Erfolg vor 1 h (Frist 48 h)
-✓ freenet-sprache.yml: letzter Erfolg vor 138 h (Frist 252 h)
-✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 1 h
+✓ claude-wache-urteil.yml: letzter Erfolg vor 5 h (Frist 36 h)
+✓ claude-verpasst-recherche.yml: letzter Erfolg vor 3 h (Frist 36 h)
+✓ claude-daten-merge.yml: letzter Erfolg vor 0 h (Frist 48 h)
+✓ freenet-sprache.yml: letzter Erfolg vor 160 h (Frist 252 h)
+✓ GITHUB_WECKER_TOKEN: letzter Start durch den Wecker vor 0 h
 ℹ Ablaufdatum unbekannt (gueltigBis leer): CLAUDE_CODE_OAUTH_TOKEN, LAUF_TOKEN, CR_ZUGANG, PRIVAT_MUSTER, ANISEARCH_TOKEN, TMDB_API_KEY, YOUTUBE_API_KEY, STREAMING_API_KEY, SERPER_API_KEY, DATEN_APP_KEY, DISCORD_WEBHOOK, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ANALYTICS_TOKEN, NACHT_MERGER_TOKEN, GITHUB_WECKER_TOKEN, MAIL_API_KEY, WEICHE_TOKEN — Daniel liest es einmal im Konto ab und trägt es ins Register ein.
 
 Zugänge unauffällig.
@@ -90,7 +111,7 @@ Serien, für die keine Termine entstanden — je Grund, mit der Veränderung sei
    2  Datum für „kein Termin“, gemerkter Tag ist der des Originals (±0)
    1  Datum für „kein Termin“, kein früherer Tag gemerkt (±0)
    1  deutscher Termin vor der japanischen Ausstrahlung (±0)
-(Vergleich mit dem Stand vom 2026-12-31)
+(Vergleich mit dem Stand vom 2027-01-01)
 ```
 
 ## Tagebuch
@@ -99,6 +120,7 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 
 | Zeitpunkt | Titel / Urteile / offen | Veränderung | Befund |
 |---|---|---|---|
+| 02.01.2027 15:30 | 2950 / 2752 / 110 | Titel +2, Urteile +41, offen -17 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; primevideo: 2 Synchro-Belege verloren (4 weitere erklärt) |
 | 01.01.2027 16:51 | 2948 / 2711 / 127 | Titel +1, Urteile +14, offen -4 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste: |
 | 31.12.2026 16:18 | 2947 / 2698 / 131 | Titel +1, Urteile +1, offen +2 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; 4 Titel sind gemeldet und stehen trotzdem auf der Prüfliste: |
 | 30.12.2026 16:13 | 2946 / 2697 / 129 | Titel 0, Urteile +10, offen +5 | Patch Notes: wikipedia-sprecher-seven-bleach-strike liegt seit 2026-12-16 im Vorrat (wartet auf: Nächster Tageslauf mit Bau der Wikipedia-Sprecher nach diesem PR. Probe: public/data/voices, Titel 20789 (The Seven Deadly Sins) hat Rollen mit Patrick Bach und Daniela Reidies; Titel 116674, 3667 und 162291 tragen den Vermerk wikipedia.unsicher, sofern ihre deutsche Fassung anderweitig belegt ist. Ändert sich nichts, wird der Eintrag gelöscht.) – prüfen, ob die Wirkung live ist, dann freigeben; joyn: 1 Synchro-Belege verloren |
@@ -158,4 +180,3 @@ Die letzten 60 Läufe. Älteres hat seinen Zweck erfüllt.
 | 25.09.2026 14:46 | 2776 / 2154 / 5 | Titel 0, Urteile 0, offen 0 | unauffällig |
 | 24.09.2026 14:43 | 2776 / 2154 / 5 | Titel +1, Urteile +24, offen +2 | unauffällig |
 | 23.09.2026 14:45 | 2775 / 2130 / 3 | Titel 0, Urteile +38, offen 0 | unauffällig |
-| 22.09.2026 14:37 | 2775 / 2092 / 3 | Titel 0, Urteile +8, offen -4 | unauffällig |

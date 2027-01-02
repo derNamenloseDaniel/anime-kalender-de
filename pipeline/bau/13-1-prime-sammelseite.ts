@@ -2,7 +2,7 @@ import type { FranchiseMember } from '../../shared/franchise-typ.ts'
 import type { StreamLink, Title, WatchLink } from '../../shared/types.ts'
 import { SUCHADRESSE } from '../lib/amazon-adresse.ts'
 import type { IstTot } from '../lib/adresse-tot.ts'
-import { adressGleich, adressKern, loadDubChecks, neinHandbelege, roheHandbelege, wegVerneint, type DubCheck } from '../lib/dub-confirmed.ts'
+import { adressGleich, adressKern, ladeHandbelege, neinHandbelege, roheHandbelege, wegVerneint, type DubCheck } from '../lib/dub-confirmed.ts'
 import { adresseVerneint } from '../lib/prime-meldung-riegel.ts'
 import { primeGti, type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
 import { messungJeSeite, titelDerSammelseite, type Abschnitt, type SammelBeleg, type SeitenTon } from '../lib/prime-sammelseite.ts'
@@ -153,7 +153,7 @@ export function belegteSammelseiten(titles: readonly Title[], belege: readonly S
 export function gibPrimeSammelseitenImBauWeiter(titles: readonly Title[], istTot: IstTot): void {
   const reihen = Object.values(readJson<Record<string, FranchiseMember[]>>('public/data/franchises.json', {}))
   const gtiBelegt = readJson<GtiBelegt>('data/amazon-gti-belegt.json', {})
-  const z = gibPrimeSammelseitenWeiter(titles, { reihen, belege: roheHandbelege(), checks: loadDubChecks(), gtiBelegt, istTot })
+  const z = gibPrimeSammelseitenWeiter(titles, { reihen, belege: roheHandbelege(), checks: ladeHandbelege(), gtiBelegt, istTot })
   log(
     `Prime-Sammelseiten: ${z.neu.length} Titel bekommen den Weg ihrer Geschwisterstaffel (${z.neu.join(', ') || 'keiner'}); ` +
       `nicht weitergegeben: ${z.schonGezeigt} mit demselben Angebot, ${z.ohneDeutsch} von einer Seite nicht ganz auf Deutsch, ${z.voll} mit zwei Prime-Wegen, ${z.verneint} verneint oder tot`,

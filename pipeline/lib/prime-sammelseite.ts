@@ -6,7 +6,7 @@
  *
  * Die Folgensumme gilt nur, wo nichts zu raten ist: Hauptstaffeln der Reihe, die ohne Lücke aufeinanderfolgen und deren Starttag in Japan
  * feststeht. Passt eine zweite Erklärung (eine Staffel hat allein so viele Folgen, ein Special oder Ableger ergänzt den Träger genau so, eine
- * zweite Kette geht auf), bleibt es offen. Specials, OVAs, Filme und Ableger bekommen nie einen Weg aus der Summe.
+ * zweite Kette geht auf, auch mit ein oder zwei Bonusfolgen), bleibt es offen. Specials, OVAs, Filme und Ableger bekommen nie einen Weg aus der Summe.
  */
 import type { FranchiseMember } from '../../shared/franchise-typ.ts'
 import { hatDeutschenTon } from '../../shared/sprachen-ton.ts'
@@ -24,25 +24,29 @@ export interface Abschnitt {
 /** Der Starttag steht genau fest („2023-07-13“); mit „2023“ oder „2023-07“ ist die Stelle in der Reihe offen. */
 const mitStarttag = (t: FranchiseMember): boolean => t.jpStart?.length === 10
 
-/** Zusammenhängende Stücke der Kette mit mindestens zwei Titeln und genau `folgen` Folgen, in denen der Träger steckt. */
+/** Trifft die Zahl die Seite, oder bliebe nur ein Rest, den Amazon als Bonusfolgen mit in die Staffel legt? */
+const trifftEtwa = (summe: number, folgen: number): boolean => summe <= folgen && summe >= folgen - SPIEL
+
+/** Zusammenhängende Stücke der Kette mit mindestens zwei Titeln, die `folgen` genau oder bis auf Bonusfolgen treffen und den Träger enthalten. */
 function stuecke(kette: readonly FranchiseMember[], traeger: number, folgen: number): FranchiseMember[][] {
   return kette.flatMap((_, von) => {
     let summe = 0
+    const gefunden: FranchiseMember[][] = []
     for (let bis = von; bis < kette.length && summe < folgen; bis++) {
       const n = kette[bis]!.episodes
-      if (!n) return []
+      if (!n) break
       summe += n
       const stueck = kette.slice(von, bis + 1)
-      if (summe === folgen && von < bis && stueck.some((t) => t.id === traeger)) return [stueck]
+      if (trifftEtwa(summe, folgen) && von < bis && stueck.some((t) => t.id === traeger)) gefunden.push(stueck)
     }
-    return []
+    return gefunden
   })
 }
 
 /** Erklärt etwas anderes als die Kette die Folgenzahl: eine Ausgabe der Reihe allein, oder eine außerhalb der Kette zusammen mit dem Träger? */
 function andersErklaert(traeger: FranchiseMember, folgen: number, reihe: readonly FranchiseMember[], kette: readonly FranchiseMember[]): boolean {
   const neben = folgen - (traeger.episodes ?? 0)
-  return reihe.some((t) => (t.episodes === folgen && !t.beiwerk) || (!kette.includes(t) && neben > SPIEL && t.episodes === neben))
+  return reihe.some((t) => (t.id !== traeger.id && trifftEtwa(t.episodes ?? 0, folgen) && !t.beiwerk) || (!kette.includes(t) && neben > SPIEL && t.episodes === neben))
 }
 
 /**
@@ -71,6 +75,7 @@ export function titelDerSammelseite(traegerId: number, folgen: number, gemessenA
   const traeger = kette.find((t) => t.id === traegerId)
   if (!traeger || treffer.length !== 1 || andersErklaert(traeger, folgen, reihe, kette)) return null
   const stueck = treffer[0]!
+  if (stueck.reduce((n, t) => n + t.episodes!, 0) !== folgen) return null
   /* Ein Titel mit ein oder zwei Folgen geht mit jeder Bonusfolge der Seite auf: Die Summe belegt ihn nicht. */
   if (stueck.some((t) => t.episodes! <= SPIEL || t.jpStart! > gemessenAm) || !reihenfolgeBelegt(stueck, staffeln)) return null
   let bis = 0

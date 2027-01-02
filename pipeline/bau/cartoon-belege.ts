@@ -92,7 +92,8 @@ export function ergaenzeCartoonHandWege(titel: Title[], eintraege: CuratedWatch[
   return neu
 }
 
-function totLautHandbeleg(): IstTot {
+/** Tot ist im Cartoon-Bau nur, was ein Handbeleg „nicht verfügbar“ nennt. */
+export function totLautHandbeleg(): IstTot {
   return baueIstTot(new Set(mitGesperrten(loadDubChecks()).flatMap((c) => (c.available === false && c.url ? [c.url] : []))), () => false)
 }
 

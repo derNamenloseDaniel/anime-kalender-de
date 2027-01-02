@@ -61,7 +61,7 @@ export function fuelleAuf(liste: DuenneListe | Title[], kern: Title[]): Title[] 
 const gleich = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b)
 
 /** Gleiche Felder mit gleichen Werten, die Reihenfolge der Felder ist frei. */
-const gleicheFelder = (a: object, b: object): boolean =>
+export const gleicheFelder = (a: object, b: object): boolean =>
   Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([name, wert]) => name in b && gleich(wert, (b as Record<string, unknown>)[name]))
 
 /**

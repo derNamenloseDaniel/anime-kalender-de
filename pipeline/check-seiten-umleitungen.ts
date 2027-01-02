@@ -66,6 +66,22 @@ pruefe('doppelter Cartoon: seine alte Seite führt zur Seite des bleibenden', zu
 pruefe('doppelter Cartoon, bleibender ohne Rohdaten: Panel mit dessen Kennung', zumPanel('doppelt-ohne-ziel-900011', -900012), seite('doppelt-ohne-ziel-900011'))
 pruefe('Zählung: 6 zur Seite, 7 zum Panel', zahl.seite === 6 && zahl.panel === 7, zahl)
 
+/* Umbenannt und zugleich als Doppelter weggefallen: Ohne Ziel behält die Adresse den Namen aus den Rohdaten. */
+const weggefallen = alteAdressen({
+  zusammengefuehrt: [],
+  cartoonsMitTermin: [],
+  cartoonUmzug: [],
+  cartoons: {
+    '-127736': roh(-127736, 'Commandant'),
+    '-103938': roh(-103938, 'Cousteau'),
+    '-72119': roh(-72119, 'Petit Poilu'),
+    '-197065': roh(-197065, 'Little Furry'),
+  },
+  fruehere: [[-127736, 'alt-eins'], [-72119, 'alt-zwei']],
+  akVon: (id) => id,
+})
+pruefe('jede Umbenennung nennt eine Seitenadresse', weggefallen.map((a) => a.adresse).join() === 'commandant-127736,petit-poilu-72119', weggefallen)
+
 /* Titel in Quarantäne (26.12.2026, Miraculous): weder Seite noch Panel, das Panel eines anderen Titels bleibt. Mit Seite geht die Seite vor. */
 const zurueck = mkdtempSync(join(tmpdir(), 'umleitungen-zurueck-'))
 const zurueckZahl = schreibeUmleitungen(zurueck, [{ von: 'a', ak: 31, adresse: '31' }, { von: 'b', ak: 32, adresse: '32' }, { von: 'c', ak: 33, adresse: '33' }], new Set(['33']), new Set([31, 33]))

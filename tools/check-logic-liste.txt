@@ -206,6 +206,7 @@ pipeline/check-westlich-adressen.ts
 pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
 pipeline/check-film-wege.ts
+pipeline/check-serie-als-film.ts
 pipeline/check-quellen-westlich.ts
 pipeline/check-jahrzehnte-filter.ts
 pipeline/check-cartoon-aufnahme-bau.ts
@@ -1330,6 +1331,7 @@ pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts
 pipeline/check-titel-rest.ts
+pipeline/check-termin-duenn.ts
 pipeline/check-datenbank-erste-liste.ts
 pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts

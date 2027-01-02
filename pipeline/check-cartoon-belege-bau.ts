@@ -147,7 +147,7 @@ try {
   erwarte('Ohne Folgenzahl wird keine gesetzt', zahl(-26) === undefined, String(zahl(-26)))
   erwarte('Folgen ohne deutschen Ton zählen nicht', zahl(-27) === 11, String(zahl(-27)))
   const titel = [{ id: -1, streams: [] }, { id: -2, streams: [] }] as unknown as Title[]
-  const ja = (anilistId: number, kennung: string) => ({ anilistId, platform: 'primevideo' as const, url: prime(kennung), dub: true })
+  const ja = (anilistId: number, kennung: string) => ({ anilistId, platform: 'primevideo' as const, url: prime(kennung), dub: true, checkedAt: '2026-10-12' })
   erwarte('Rückgabe zählt die Wege mit Ja', wendeCartoonBelegeAn(titel, [ja(-1, 'B0X1'), ja(-2, 'B0X2'), ja(-3, 'B0X3')]) === 2, '')
 } finally {
   if (!process.argv[2]) rmSync(wurzel, { recursive: true, force: true })

@@ -77,7 +77,7 @@ try {
   pruefe('Kontrolle: ohne jeden Stream alle vier', wege(titel(900406)), ALLE)
   const cartoon = titel(-401)
   const cartoonAlt = titel(-402, [{ platform: 'rtlplus', url: '' }])
-  wendeCartoonBelegeAn([cartoon, cartoonAlt], [-401, -402].map((anilistId) => ({ anilistId, ...rtl, dub: true })))
+  wendeCartoonBelegeAn([cartoon, cartoonAlt], [-401, -402].map((anilistId) => ({ anilistId, ...rtl, dub: true, checkedAt: '2026-10-12' })))
   pruefe('Cartoon, Weg erst aus dem Beleg', wege(cartoon), OHNE_RTL)
   pruefe('Cartoon, Weg war schon da: nur der andere Anbieter', wege(cartoonAlt), ['Netflix'])
 

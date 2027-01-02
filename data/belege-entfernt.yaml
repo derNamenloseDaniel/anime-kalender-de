@@ -1237,6 +1237,14 @@
   grund: 'Die Seite führt die 24 Folgen von Sword of the Demon Hunter: Kijin Gentosho (143598) und hat dieselbe gti wie B0DWHB7J5J; gemeldet unter dem Auftrag Eureka Seven (50 Folgen)'
   entferntAm: '2027-01-02'
   wegEntfaellt: true
+- anilistId: -133620
+  url: https://www.netflix.com/title/81516765
+  grund: 'Die Seite zeigt zweimal fünf Musikvideos („Öffne dein Herz (Musikvideo)“, „Das Tanzvideo“), keine der 40 Folgen von Karmas Welt; die Serie steht laut JustWatch unter 81021116'
+  entferntAm: '2027-01-02'
+- anilistId: -72350
+  url: https://www.disneyplus.com/browse/entity-8603eb8d-b163-4473-a7fa-bb3d772eb152
+  grund: 'JustWatch führt alle drei Staffeln unter entity-4da7fce0, dort sind 50 Folgen gemessen; diese Seite kennt JustWatch nicht, gemeldet waren 15 Folgen (unsere Staffeln: 23, 25 und 22)'
+  entferntAm: '2027-01-02'
 - anilistId: -105034
   url: https://www.netflix.com/title/81221345
   grund: 'Die Seite führt „Kleinreimstadt zum Mitsingen“ mit 10 Folgen (-115085), nicht Rhyme Time Town (39 Folgen)'

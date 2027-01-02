@@ -5,10 +5,9 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2027-01-02T02:01:50.044Z",
-    "lastRun": "2027-01-02T03:01:49.284Z",
-    "lastCount": 0,
-    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
+    "lastOk": "2027-01-02T04:01:54.611Z",
+    "lastRun": "2027-01-02T04:01:54.611Z",
+    "lastCount": 43
   },
   "anisearch": {
     "lastOk": "2027-01-01T06:11:54.029Z",
@@ -63,9 +62,9 @@
     "lastCount": 18
   },
   "motn": {
-    "lastOk": "2026-12-13T04:01:38.004Z",
-    "lastRun": "2026-12-13T04:01:38.004Z",
-    "lastCount": 2218
+    "lastOk": "2027-01-02T04:04:03.193Z",
+    "lastRun": "2027-01-02T04:04:03.193Z",
+    "lastCount": 2244
   },
   "tmdb-kino": {
     "lastOk": "2026-12-22T19:12:59.784Z",
@@ -118,8 +117,8 @@
     "lastCount": 1
   },
   "crunchyroll-neu": {
-    "lastOk": "2027-01-02T03:01:38.381Z",
-    "lastRun": "2027-01-02T03:01:38.381Z",
+    "lastOk": "2027-01-02T04:01:25.422Z",
+    "lastRun": "2027-01-02T04:01:25.422Z",
     "lastCount": 274
   },
   "cartoons": {
@@ -138,8 +137,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2027-01-02T03:01:52.988Z",
-    "lastRun": "2027-01-02T03:01:52.988Z",
+    "lastOk": "2027-01-02T04:01:58.982Z",
+    "lastRun": "2027-01-02T04:01:58.982Z",
     "lastCount": 283
   },
   "tv-de": {
@@ -175,7 +174,7 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2027-01-02T03:01:36.313Z",
+    "lastRun": "2027-01-02T04:01:22.645Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
@@ -185,8 +184,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2027-01-02T03:01:51.459Z",
-    "lastRun": "2027-01-02T03:01:51.459Z",
+    "lastOk": "2027-01-02T04:01:57.466Z",
+    "lastRun": "2027-01-02T04:01:57.466Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -256,9 +255,8 @@
     "lastCount": 15
   },
   "tv-guide": {
-    "lastOk": "2027-01-02T02:01:53.769Z",
-    "lastRun": "2027-01-02T03:01:52.979Z",
-    "lastCount": 0,
-    "lastError": "Guide-Liste: HTTP 403"
+    "lastOk": "2027-01-02T04:01:58.969Z",
+    "lastRun": "2027-01-02T04:01:58.969Z",
+    "lastCount": 488
   }
 }

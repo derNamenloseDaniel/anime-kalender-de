@@ -11,6 +11,8 @@ import { netflixAdresseTaugt } from '../../shared/netflix-adresse-pruefung.ts'
 import { todayIso } from '../../shared/time.ts'
 import { ersetztSucheUndMeldetWeg, urteilAmWeg } from '../lib/weg-aus-beleg.ts'
 import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
+import { besterWegBeleg } from '../lib/staerkste-seite.ts'
+import { gruppiereJeKennung } from '../lib/je-kennung.ts'
 import { dubAusDeutschemKanal, ladeDeutscheKanaele } from '../lib/youtube-kanal-deutsch.ts'
 
 /** Anbieter mit „DE ✓" je Titel im vorigen Bestand — auch die geführten Abgänge, sonst verschwände einer beim Bau nach seinem Entstehen. */
@@ -452,23 +454,23 @@ function entferneCrunchyrollUeberPrime(title: Title, abgaenge: Stream[], zaehler
  * Deploy blieb zwei Läufe lang hängen.
  *
  * Die Zusicherung hat den Widerspruch gefunden, nicht der Vorsatz.
+ *
+ * **Und eine tote Adresse legt der Beleg genauso wenig an** (17.09.2026). Der
+ * Handbeleg sagt, welche Sprache die Seite hatte — nicht, dass es sie noch gibt.
+ * Bei „Your Name." hat Daniel am 31.08. auf `B0FLLFC2L6` deutschen Ton gemeldet;
+ * Amazon hat die Ausgabe seitdem gelöscht (HTTP 404, gemessen 17.09.), der Block
+ * darüber entfernte den Verweis, und dieser legte ihn unmittelbar wieder an —
+ * derselbe Widerspruch wie beim `available: false` am 26.08.2026.
+ *
+ * Beides gilt der einen Seite, nicht dem Anbieter: Aus mehreren Belegen wählt
+ * `besterWegBeleg` den, der einen Weg trägt (02.01.2027, Super Wings Staffel 2 und 4).
  */
-function ergaenzeHandAdressen(titles: Map<number, Title>, checks: Map<string, DubCheck>, lautPruefungTot: (url: string) => boolean): number {
+function ergaenzeHandAdressen(titles: Map<number, Title>, alleChecks: DubCheck[], lautPruefungTot: (url: string) => boolean): number {
   let ergaenzt = 0
-  for (const check of checks.values()) {
-    const title = titles.get(check.anilistId)
-    if (!title || !check.url) continue
-    if (check.available === false) continue
-    /*
-      **Und eine tote Adresse legt der Beleg genauso wenig an** (17.09.2026). Der
-      Handbeleg sagt, welche Sprache die Seite hatte — nicht, dass es sie noch gibt.
-      Bei „Your Name." hat Daniel am 31.08. auf `B0FLLFC2L6` deutschen Ton gemeldet;
-      Amazon hat die Ausgabe seitdem gelöscht (HTTP 404, gemessen 17.09.), der Block
-      darüber entfernte den Verweis, und dieser legte ihn unmittelbar wieder an —
-      derselbe Widerspruch wie beim `available: false` am 26.08.2026.
-    */
-    if (lautPruefungTot(check.url)) continue
-    if (ersetztSucheUndMeldetWeg(title.streams, check)) continue
+  for (const belege of gruppiereJeKennung(alleChecks, (c) => dubKey(c.anilistId, c.platform)).values()) {
+    const title = titles.get(belege[0]!.anilistId)
+    const check = title && besterWegBeleg(belege, lautPruefungTot)
+    if (!check || ersetztSucheUndMeldetWeg(title.streams, check)) continue
     title.streams.push({ platform: check.platform, url: check.url, ...urteilAmWeg(check) })
     merkeHandWeg(title, check.platform)
     ergaenzt++
@@ -484,7 +486,7 @@ export function werteLinkpruefungAus({
   youtubeBefunde,
   belegFuer,
   vonHandBelegtAm,
-  checks,
+  alleChecks,
   vorherTitles,
 }: {
   ytKanal: Record<string, string>
@@ -494,7 +496,7 @@ export function werteLinkpruefungAus({
   youtubeBefunde: YoutubeBefunde
   belegFuer: BelegFuer
   vonHandBelegtAm: Map<string, string>
-  checks: Map<string, DubCheck>
+  alleChecks: DubCheck[]
   /** Der vorige Bestand; ohne Angabe liest die Funktion `public/data/titles.json`. */
   vorherTitles?: Title[]
 }) {
@@ -541,7 +543,7 @@ export function werteLinkpruefungAus({
   if (zaehler.kanalMitEntfernt) {
     log(`${zaehler.kanalMitEntfernt} Kanal-Verweise „Crunchyroll über Prime Video" entfernt — Crunchyroll selbst ist dort belegt weg`)
   }
-  const ergaenzt = ergaenzeHandAdressen(titles, checks, lautPruefungTot)
+  const ergaenzt = ergaenzeHandAdressen(titles, alleChecks, lautPruefungTot)
   if (ergaenzt) log(`${ergaenzt} Verweise aus geprüften Adressen ergänzt`)
   if (netflix404Gehalten.length) log(`${netflix404Gehalten.length} Netflix-Wege mit 404 bleiben (deutscher Ton belegt; Entfernen nur per available: false): ${netflix404Gehalten.join(', ')}`)
   const { geprueft, ytUrteileAusTonOderKanal, entfernt, ytEntfernt, totEntfernt, adressen } = zaehler

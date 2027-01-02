@@ -5,7 +5,7 @@ import type { Release, Title } from '../../shared/types.ts'
 import { ausreisserAusArchiv, videoIdAusAdresse } from '../lib/adn-ausreisser.ts'
 import { beurteileAdnVerweis, ladeAdnArchiv } from '../lib/adn-sprachen.ts'
 import { ladeAdnStaffelzuordnung } from '../lib/adn-staffelzuordnung.ts'
-import { loadDubChecks, type DubCheck } from '../lib/dub-confirmed.ts'
+import { loadDubChecks, roheHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
 import { rohDeutsch } from '../lib/kanal-titel.ts'
 import { kanalWissen } from '../lib/kanal-wissen.ts'
 import { log, readJson, ROOT, warn } from '../lib/util.ts'
@@ -15,6 +15,7 @@ import type { GtiBelegt } from '../lib/prime-gleiche-gti.ts'
 import { netflixOriginalMitSynchro } from '../lib/deutsch-belegt.ts'
 import { ladeRoh } from '../lib/anbieter-roh-datei.ts'
 import { anderswoQuelle, artikelQuelle, handQuelle, katalogQuelle, kennzeichneBelege, meldungQuelle, netflixMessungQuelle, rohStaffelDeutschAm, videoQuelle, youtubeAudioQuelle, type CrRohserie, type SeitenMeldung } from './beleg-art.ts'
+import { belegteSammelseiten } from './13-1-prime-sammelseite.ts'
 import { urteilJaJeWeg } from './urteil-schliesst-luecken.ts'
 
 /** Der Abruftag, an dem die gespeicherte Rohantwort zur Crunchyroll-Serie eine deutsche Staffel führt; ohne lesbare Datei keiner. */
@@ -60,7 +61,7 @@ export function kennzeichneBelegeAusDateien(titel: Title[], motnTon: ReadonlySet
   const jeTitel = new Map(titel.map((t) => [t.id, t]))
   const netflixEigen = new Set(releases.filter((r) => jeTitel.has(r.titleId) && netflixOriginalMitSynchro(r, jeTitel.get(r.titleId)!)).map((r) => r.titleId))
   const n = kennzeichneBelege(titel, {
-    hand: handQuelle(checks),
+    hand: new Map([...belegteSammelseiten(titel, roheHandbelege()), ...handQuelle(checks)]),
     artikel: artikelQuelle(checks),
     katalog: katalogQuelle(readJson<{ serien?: never[] }>('data/crunchyroll-dub.json', {}).serien ?? [], rohSerieDeutschAm),
     video: videoQuelle(titel, readJson('data/crunchyroll-offene.json', {})),

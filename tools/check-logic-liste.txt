@@ -812,6 +812,7 @@ pipeline/check-prime-gti-lauf.ts
 pipeline/check-prime-gti-titel.ts
 pipeline/check-prime-ausgabe-falscher-titel.ts
 pipeline/check-prime-seite-andere-staffel.ts
+pipeline/check-prime-sammelseite.ts
 pipeline/check-prime-kanal.ts
 pipeline/check-prime-kanalseite-ohne-aussage.ts
 pipeline/check-prime-kaufweg-ablauf.ts
@@ -1011,6 +1012,7 @@ pipeline/check-synchro-ohne-tag-leser.ts
 pipeline/check-synchro-ohne-tag-news.ts
 pipeline/check-synchro-ohne-tag.ts
 pipeline/check-synchro-original.ts
+pipeline/check-pausierte-staffel.ts
 pipeline/check-synchro-termin-offen.ts
 pipeline/check-synchro-widerspruch.ts
 pipeline/check-tab-titel-quelle-lauf.ts

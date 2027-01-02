@@ -93,6 +93,14 @@ pruefe('ohne Anbieter, Eintrag mit en und frisch: bleibt draußen', nachholen({ 
 pruefe('ohne Anbieter, Eintrag ohne en, aber eine Folge: bleibt draußen', ids(waehleAbrufe({ alle: [ke('x1', 1), ke('x2', 1)], bestand: { x1: ohneEn, x2: ohneEn }, heute: '2026-10-24', alterTage: 30, limit: 10, nurLuecke: false, luecke: l })) === '')
 pruefe('ohne Anbieter, ohne Eintrag und ohne Lücke: bleibt draußen', nachholen({}) === '')
 
+console.log('\nTMDB-Lücke: laufende Serie ohne bekannte Folgenzahl')
+/* Magic Knight Rayearth (2026): angekündigte Folgen, Abruf vom 04.11., keine Folgenzahl. */
+const laufend = { geholtAm: '2026-10-04', folgen: [{ s: 1, e: 12, titel: 'Folge 12', en: 'Ep 12', datum: '2026-12-23' }] }
+const ohneZahl = (bestand: Record<string, typeof laufend>, alle: ReturnType<typeof ke>[]): string => ids(waehleAbrufe({ alle, bestand, heute: '2026-10-24', alterTage: 30, limit: 10, nurLuecke: false, luecke: () => 0 }))
+pruefe('mit Eintrag: wird wieder gelesen (zwei Fälle)', ohneZahl({ s1: laufend, s2: laufend }, [ke('s1', null), ke('s2', null), k('s3')]) === 's1,s2,s3', ohneZahl({ s1: laufend, s2: laufend }, [ke('s1', null), ke('s2', null), k('s3')]))
+pruefe('ohne Eintrag (Langläufer wie One Piece): bleibt draußen', ohneZahl({}, [ke('s1', null), ke('s2', null)]) === '')
+pruefe('eine Folge, mit Eintrag: bleibt draußen', ohneZahl({ s1: laufend }, [ke('s1', 1)]) === '')
+
 console.log('\nTMDB-Lücke: überholte Kennung')
 const folgenBestand: Record<string, { tmdbId?: number }> = { 1: { tmdbId: 10 }, 2: { tmdbId: 20 }, 3: { tmdbId: 30 } }
 const gestrichen = streicheFremdeKennungen(folgenBestand, { 1: { tmdbId: 10 }, 2: { tmdbId: 21 } })

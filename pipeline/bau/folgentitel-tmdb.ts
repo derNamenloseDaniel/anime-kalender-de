@@ -18,6 +18,7 @@ export interface TmdbEintrag {
   nameDe?: string
   folgen?: TmdbFolge[]
   tmdbId?: number
+  geholtAm?: string
 }
 
 export const PLATZHALTER = /^(episode|folge|episod|special|ova)\s*\d*$/i

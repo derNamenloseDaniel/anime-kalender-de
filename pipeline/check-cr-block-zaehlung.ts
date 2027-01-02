@@ -23,7 +23,7 @@ function pruefe(name: string, ok: boolean, gefunden?: unknown): void {
 const wurzel = mkdtempSync(join(tmpdir(), 'cr-block-zaehlung-'))
 mkdirSync(join(wurzel, 'data', 'curated'), { recursive: true })
 process.env.AK_ROOT = wurzel
-const { beobachtungenAusBlock, reichsteSerieJeKennung } = await import('./lib/crunchyroll-termine.ts')
+const { beobachtungenAusBlock, reichsteSerieJeKennung, serieZurAdresse } = await import('./lib/crunchyroll-termine.ts')
 const { legeCrVerweiseUndTermineAn } = await import('./bau/09-4-4-termine.ts')
 type Serie = import('./lib/crunchyroll-dub.ts').CrSerie
 type Release = import('../shared/types.ts').Release
@@ -117,6 +117,10 @@ const AO = 'https://www.crunchyroll.com/de/aoashi'
 const aoashi = { url: AO, seriesId: 'G4PH0WX5J', katalog: 'de', staffeln: [block('Staffel 2', folge(1, 1, '2026-10-25T09:00:00Z'), folge(2, 2, '2026-11-01T10:00:00Z'), folge(3, 3, '2026-11-08T10:00:00Z'))] } as unknown as Serie
 const ao = phase([apothekerin, aoashi], AO, { 1: '2026-10-25' }, '2026-10-25')
 pruefe('Phase Aoashi Staffel 2 (Kurzadresse): Folge 2 und 3 nachgetragen', ao?.[2] === '2026-11-01' && ao?.[3] === '2026-11-08', ao)
+const jeKennung = reichsteSerieJeKennung([apothekerin, aoashi])
+const jeAdresse = new Map<string, string | undefined>([[APO, 'G3KHEVDJ7'], [AO, 'G4PH0WX5J'], ['https://www.crunchyroll.com/de/ohne', undefined]])
+const serienAdresse = (url: string | undefined) => serieZurAdresse(url, jeKennung, jeAdresse)?.url
+pruefe('Adresse mit Kennung, Kurzadresse, ohne Kennung, unbekannt, keine Adresse', JSON.stringify([`${APO}/x`, AO, 'https://www.crunchyroll.com/de/ohne', 'https://www.crunchyroll.com/de/blue-lock', undefined].map(serienAdresse)) === JSON.stringify([APO, AO, null, null, null]), serienAdresse(AO))
 const fremd = phase([apothekerin, { ...aoashi, url: 'https://www.crunchyroll.com/de/blue-lock' } as Serie], AO, { 1: '2026-10-25' }, '2026-10-25')
 pruefe('Kurzadresse, die der Abruf nicht führt: nichts nachgetragen', JSON.stringify(fremd) === JSON.stringify({ 1: '2026-10-25' }), fremd)
 

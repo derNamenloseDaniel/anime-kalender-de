@@ -632,6 +632,15 @@ export function reichsteSerieJeKennung(serien: CrSerie[]): Map<string, CrSerie> 
   return raus
 }
 
+/**
+ * Die Serie hinter der Adresse eines Termins. Eine Kurzadresse ohne Kennung (`/de/aoashi`) findet sie über dieselbe Adresse im Abruf: Aoashi Staffel 2
+ * blieb bis zum 02.01.2027 auf ihren von Hand eingetragenen Folgen stehen, Folge 10 (27.12.) galt als nie gesehen.
+ */
+export function serieZurAdresse(url: string | undefined, jeKennung: ReadonlyMap<string, CrSerie>, kennungJeAdresse: ReadonlyMap<string, string | undefined>): CrSerie | undefined {
+  const kennung = /series\/([A-Z0-9]+)/.exec(url ?? '')?.[1] ?? kennungJeAdresse.get(url ?? '')
+  return kennung ? jeKennung.get(kennung) : undefined
+}
+
 /** Der eine deutsche Block samt Zählung, dessen beobachtete Folgen am selben Tag stehen (Regel bei `beobachtungenAusBlock`). */
 export function blockZumTermin(
   serie: CrSerie,

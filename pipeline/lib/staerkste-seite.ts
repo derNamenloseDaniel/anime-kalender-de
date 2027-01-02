@@ -1,14 +1,8 @@
 import { adressGleich, type DubCheck } from './dub-confirmed.ts'
+import { gepruefteFolgen } from './gepruefte-folgen.ts'
 import { istKanalTitel } from './kanal-titel.ts'
 
-/**
- * Wie viele Folgen ein Ja-Beleg geprüft hat („alle 14 Folgen geprüft" in der Notiz der Erweiterung); Neins und Belege ohne Zahl zählen 0.
- * Maßstab für gleich alte Belege verschiedener Seiten desselben Titels: Die Seite mit den meisten geprüften Folgen steht vorn.
- */
-export function gepruefteFolgen(c: DubCheck): number {
-  if (c.dub !== true) return 0
-  return Number(/alle (\d+) Folgen geprüft/.exec(c.note ?? '')?.[1] ?? 0)
-}
+export { gepruefteFolgen }
 
 /**
  * Sortierfolge der Belege einer Plattform: jüngster zuerst, bei gleichem Datum die Abo-Ausgabe vor der Kanal-Ausgabe, innerhalb einer Ausgabe die Seite

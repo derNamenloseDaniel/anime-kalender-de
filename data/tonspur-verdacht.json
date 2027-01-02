@@ -31,5 +31,81 @@
     "vorherSeit": "2026-08-31",
     "seit": "2026-11-07",
     "zuletzt": "2026-11-07"
+  },
+  {
+    "titleId": 103119,
+    "name": "Strike Witches: Road to Berlin",
+    "platform": "primevideo",
+    "url": "https://www.amazon.de/gp/video/detail/B0DVB75FLS",
+    "von": 25,
+    "bis": 36,
+    "vorherSeit": "2026-11-29",
+    "seit": "2027-01-02",
+    "zuletzt": "2027-01-02"
+  },
+  {
+    "titleId": 101348,
+    "name": "Vinland Saga",
+    "platform": "netflix",
+    "url": "https://www.netflix.com/title/81249833",
+    "von": 1,
+    "bis": 24,
+    "vorherSeit": "2026-08-31",
+    "seit": "2027-01-02",
+    "zuletzt": "2027-01-02"
+  },
+  {
+    "titleId": 136430,
+    "name": "Vinland Saga: Staffel 2",
+    "platform": "netflix",
+    "url": "https://www.netflix.com/title/81249833",
+    "von": 25,
+    "bis": 48,
+    "vorherSeit": "2026-08-31",
+    "seit": "2027-01-02",
+    "zuletzt": "2027-01-02"
+  },
+  {
+    "titleId": 111965,
+    "name": "Peter Grill and the Philosopher’s Time",
+    "platform": "primevideo",
+    "url": "https://www.amazon.de/gp/video/detail/B0CXYFJM2C",
+    "von": 1,
+    "bis": 12,
+    "vorherSeit": "2026-10-23",
+    "seit": "2027-01-02",
+    "zuletzt": "2027-01-02"
+  },
+  {
+    "titleId": 141400,
+    "name": "Peter Grill and the Philosopher’s Time: Super Extra",
+    "platform": "primevideo",
+    "von": 13,
+    "bis": 24,
+    "vorherSeit": "2026-10-23",
+    "seit": "2027-01-02",
+    "zuletzt": "2027-01-02"
+  },
+  {
+    "titleId": 175914,
+    "name": "Call of the Night: Season 2",
+    "platform": "primevideo",
+    "url": "https://www.amazon.de/gp/video/detail/B0FDRD62BF",
+    "von": 14,
+    "bis": 25,
+    "vorherSeit": "2026-08-31",
+    "seit": "2027-01-02",
+    "zuletzt": "2027-01-02"
+  },
+  {
+    "titleId": 146493,
+    "name": "Ragna Crimson",
+    "platform": "primevideo",
+    "url": "https://www.amazon.de/gp/video/detail/B0CK4HJ1LT",
+    "von": 1,
+    "bis": 24,
+    "vorherSeit": "2026-08-31",
+    "seit": "2027-01-02",
+    "zuletzt": "2027-01-02"
   }
 ]

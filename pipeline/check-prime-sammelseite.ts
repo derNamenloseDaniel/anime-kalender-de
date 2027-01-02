@@ -186,6 +186,7 @@ assert.deepEqual(versuch([], bezugsweg('Amazon Prime (Crunchyroll)', 'B0ANDERE02
 assert.deepEqual(versuch([], bezugsweg('Amazon Prime (Crunchyroll)', 'B0ANDERE03')), neu, 'zwei unbekannte Ausgaben sind nicht dieselbe')
 assert.deepEqual(versuch([], bezugsweg('Amazon Prime (Aniverse)', 'B0ANDERE02')), schon, 'derselbe Kanal')
 assert.deepEqual(versuch([], bezugsweg('Amazon Prime (Aniverse)', 'B0ANDERE02', { kind: 'buy' })), neu, 'ein Kaufweg ist kein Kanal')
+assert.deepEqual(versuch([], bezugsweg('Amazon Prime (Aniverse)', 'B0ANDERE02', { zugang: 'kauf' })), neu, 'im Kanal nur zu kaufen')
 assert.deepEqual(versuch([prime('B0ANDERE02', { kanal: 'Aniverse' })]), schon)
 assert.deepEqual(versuch([prime('B0ANDERE02', { kanaele: ['ADN', 'aniverse'] })]), schon)
 assert.deepEqual(versuch([prime('B0ANDERE02', { kanal: 'ADN' })]), neu)

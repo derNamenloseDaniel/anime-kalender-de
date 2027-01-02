@@ -99,5 +99,10 @@
   { "name": "jpEnd: Titel übernimmt das Ende nicht", "aenderungen": [{ "datei": "pipeline/bau/eigene-titel.ts", "suche": "...(e.jpEnd ? { jpEnd: e.jpEnd } : {}),", "ersetze": "" }], "tests": ["npx tsx pipeline/check-eigene-titel.ts"] },
   { "name": "jpEnd: Format nicht geprüft", "aenderungen": [{ "datei": "pipeline/bau/eigene-titel.ts", "suche": "e.jpEnd !== undefined && !/", "ersetze": "false && !/" }], "tests": ["npx tsx pipeline/check-eigene-titel.ts"] },
   { "name": "jpEnd: braucht keine datenQuelle", "aenderungen": [{ "datei": "pipeline/bau/eigene-titel.ts", "suche": " || e.jpEnd !== undefined", "ersetze": "" }], "tests": ["npx tsx pipeline/check-eigene-titel.ts"] },
-  {"name":"Titel ohne Anbieter warnt wegen Termin","datei":"pipeline/bau/eigene-titel-bestand.ts","suche":"e.anbieter.length && ","ersetze":"","tests":["npx tsx pipeline/check-eigene-titel-bestand-lauf.ts"]}
+  {"name":"Titel ohne Anbieter warnt wegen Termin","datei":"pipeline/bau/eigene-titel-bestand.ts","suche":"e.anbieter.length && ","ersetze":"","tests":["npx tsx pipeline/check-eigene-titel-bestand-lauf.ts"]},
+  {"name":"Reihenkopf: immer die kleinere Kennung","datei":"pipeline/lib/reihenkopf.ts","suche":"istEigenerTitel(a) === istEigenerTitel(b) ? a < b : istEigenerTitel(b)","ersetze":"a < b","tests":["npx tsx pipeline/check-eigene-titel.ts","npx tsx pipeline/check-anisearch-reihen-rein.ts"]},
+  {"name":"Reihenkopf: eigener Titel gewinnt","datei":"pipeline/lib/reihenkopf.ts","suche":": istEigenerTitel(b)","ersetze":": istEigenerTitel(a)","tests":["npx tsx pipeline/check-eigene-titel.ts","npx tsx pipeline/check-anisearch-reihen-rein.ts"]},
+  {"name":"Reihenkopf: groessere Kennung gewinnt","datei":"pipeline/lib/reihenkopf.ts","suche":"? a < b","ersetze":"? a > b","tests":["npx tsx pipeline/check-eigene-titel.ts","npx tsx pipeline/check-anisearch-reihen-rein.ts"]},
+  {"name":"Reihenkopf im AniList-Weg nur nach Kennung","datei":"pipeline/bau/03-1-reihen-bilden.ts","suche":"istKopfVor(ra, rb)","ersetze":"ra < rb","tests":["npx tsx pipeline/check-eigene-titel.ts"]},
+  {"name":"Reihenkopf im aniSearch-Weg nur nach Kennung","datei":"pipeline/bau/anisearch-reihen-rein.ts","suche":"istKopfVor(ra, rb)","ersetze":"ra < rb","tests":["npx tsx pipeline/check-anisearch-reihen-rein.ts"]}
 ]

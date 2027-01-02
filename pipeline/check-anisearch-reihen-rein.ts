@@ -41,6 +41,9 @@ pruefe('Rang: Kernarten 0, „?" 1, Sammelarten 2 (auch „Gemeinsames Universum
 
 const kern = reineOhne(titel(3, 1, 2, 9), [k(1, 2, 'Sequel'), k(2, 3, 'Prequel')])
 pruefe('Kernart: verbindet, die kleinste Titel-Kennung ist die Reihe, Unverbundene stehen allein', reihe(kern, 3) === 1 && reihe(kern, 2) === 1 && reihe(kern, 9) === 9 && kern.reihen === 1 && kern.inReihen === 3)
+const eigener = reineOhne(titel(5_000_005, 5_000_006, 10_011_124, 10_016_892), [k(10_011_124, 10_016_892, 'Sequel')], new Map(), { verbinden: [[10_016_892, 5_000_005, 5_000_006]], trennen: [] })
+pruefe('Eigener Titel wird nie Reihenkopf, auch mit der kleineren Kennung (Miraculous Staffel 5 und 6)', [5_000_005, 5_000_006, 10_011_124, 10_016_892].every((id) => reihe(eigener, id) === 10_011_124), JSON.stringify([...eigener.reihe]))
+pruefe('Zwei eigene Titel unter sich: die kleinere Kennung', reihe(reineOhne(titel(5_000_006, 5_000_005), [], new Map(), { verbinden: [[5_000_006, 5_000_005]], trennen: [] }), 5_000_006) === 5_000_005)
 const umgekehrt = reineOhne(titel(9, 2, 1, 3), [k(2, 3, 'Prequel'), k(1, 2, 'Sequel')])
 pruefe('Ergebnis hängt nicht von der Reihenfolge der Eingabe ab', JSON.stringify([...kern.reihe].sort()) === JSON.stringify([...umgekehrt.reihe].sort()))
 pruefe('Art ohne Regel (Originalwerk) bindet nichts', reihe(reineOhne(titel(1, 2), [k(1, 2, 'Originalwerk')]), 2) === 2)

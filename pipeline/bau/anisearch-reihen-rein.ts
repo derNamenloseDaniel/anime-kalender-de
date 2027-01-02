@@ -1,4 +1,5 @@
 import { otherZaehlt } from '../../shared/mappings.ts'
+import { istKopfVor } from '../lib/reihenkopf.ts'
 import { type Kante, type Namen, malKanten, zaehlt } from './anisearch-reihen.ts'
 import type { Pruefzeile, ReiheRef } from './anisearch-reihen-uebernahme.ts'
 import { WANDERREGEL } from './anisearch-reihen-uebernahme.ts'
@@ -49,7 +50,7 @@ export const rangDerArt = (art: string): 0 | 1 | 2 => (art === UNSICHER ? 1 : SA
 
 type Sperre = { x: number; y: number; art: string }
 
-/** Union-Find über Knoten (kleinste Kennung gewinnt, Titel vor Seiten ohne Titel) mit Größe und fester Reihe je Wurzel; Knoten entstehen beim ersten Zugriff. */
+/** Union-Find über Knoten (`istKopfVor`: kleinste Kennung gewinnt, Titel vor Seiten ohne Titel) mit Größe und fester Reihe je Wurzel; Knoten entstehen beim ersten Zugriff. */
 function bildner(fest: Map<number, number>) {
   const eltern = new Map<number, number>()
   const groesse = new Map<number, number>()
@@ -66,7 +67,7 @@ function bildner(fest: Map<number, number>) {
   const vereine = (a: number, b: number): void => {
     const [ra, rb] = [find(a), find(b)]
     if (ra === rb) return
-    const [klein, gross] = ra < rb ? [ra, rb] : [rb, ra]
+    const [klein, gross] = istKopfVor(ra, rb) ? [ra, rb] : [rb, ra]
     eltern.set(gross, klein)
     groesse.set(klein, groesse.get(klein)! + groesse.get(gross)!)
     if (!feste.has(klein) && feste.has(gross)) feste.set(klein, feste.get(gross)!)

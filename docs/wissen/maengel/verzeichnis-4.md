@@ -12,3 +12,4 @@ Teile von `docs/wissen/maengel.md` in der Reihenfolge der Quelle (ungefähr alt 
 - [Disc mit deutscher Tonspur hebt `synchro-schwach` (28.12.2026, N203)](disc-ton-hebt-synchro-schwach-28-12-2026.md)
 - [Prime-Seite am falschen Titel: Folgenzahl und gti (01.01.2027, N240)](prime-seite-am-falschen-titel-folgenzahl-und-gti-01-01-2027.md)
 - [Prime-Seite aus dem vorigen Auftrag: Dragon Quest an Miraculous (02.01.2027, N250)](prime-seite-aus-dem-vorigen-auftrag-02-01-2027.md)
+- [Mehrere Prime-Seiten je Titel, gezeigt wird meist eine (02.01.2027, N250)](mehrere-prime-seiten-je-titel-02-01-2027.md)

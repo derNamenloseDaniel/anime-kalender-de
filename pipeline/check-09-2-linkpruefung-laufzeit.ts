@@ -105,7 +105,7 @@ try {
       [adressKern(dp('B0VERWEISALT')), '2026-09-18'],
       [adressKern(dp('B0VERWEISGLEICH')), '2026-09-20'],
     ]),
-    checks: new Map(),
+    alleChecks: [],
     vorherTitles: [],
   })
   const bleibt = (id: number) => (hand.get(id)?.streams.length ?? 0) === 1

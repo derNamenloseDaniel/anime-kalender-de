@@ -109,7 +109,7 @@ function bauweg(): void {
 
   console.log('\nBauweg: ein echtes „weg“ streicht weiter')
   const echt = baue([ja(A), weg(C, '2026-12-27')], ['B07Q6VL4QC'])
-  pruefe('jüngstes „nicht verfügbar“ am einzigen Weg: der Weg fällt', gleich(echt), echt)
+  pruefe('jüngstes „nicht verfügbar“ am einzigen Weg: der Weg fällt, die belegte andere Seite tritt an seine Stelle', gleich(echt, `${A}:true`), echt)
   const echtNachSperre = baue([ja(C), sperre(C, '2026-12-20'), weg(C, '2026-12-27')], ['B07Q6VL4QC'])
   pruefe('ein echtes „weg“ nach der Sperre gilt wie ohne sie', gleich(echtNachSperre), echtNachSperre)
 

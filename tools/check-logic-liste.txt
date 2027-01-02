@@ -1461,4 +1461,6 @@ pipeline/check-anbieter-filter.ts
 tools/saison-dateien-schreiben.test.ts
 pipeline/check-anbieterstaffeln-reihe.ts
 pipeline/check-staffel-zeichen.ts
+pipeline/check-titel-unter-mehreren.ts
+pipeline/check-titel-unter-mehreren-lauf.ts
 pipeline/check-dub-seitenadresse.ts

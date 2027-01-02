@@ -6,7 +6,7 @@
  * - ADN nennt die Staffel, `data/adn-staffelzuordnung.yaml` kennt ihren Titel, und die Folgenzahl stimmt (Demon Slave: 12 und 12).
  * - Der Name steht wörtlich an einem einzigen Titel, und nur ab ihm ergibt die Reihe die Folgenzahl der Seite
  *   (Captain Tsubasa (2018): 91 = 52 + 39).
- * - Die Serie liegt in nummerierten Teilen auf eigenen Seiten (`staffel-nach-teilen.ts`, Miraculous).
+ * - Die Serie liegt in nummerierten, ganz geladenen Teilen auf eigenen Seiten (`staffel-nach-teilen.ts`, Miraculous).
  * - Genau so heißt ein Werk ohne deutsche Fassung, und die ähnlich benannten Titel haben auch zusammen weniger Folgen (Rilakkuma).
  * Alles andere bleibt offen, auch jede Gruppe mit einem „nicht verfügbar“ (Fairy Tail: 24 von 175 Folgen belegen nichts).
  */
@@ -130,8 +130,8 @@ function nachFolgensumme({ gruppe, name, nachTitel, liste, reiheVon }: WahlLage)
   const glieder = kette as { id: number; folgen: number }[]
   const laeufe = glieder.flatMap((_, von) => glieder.slice(von).map((_, n) => glieder.slice(von, von + n + 1))).filter((l) => summe(l.map((t) => t.folgen)) === folgen)
   const lauf = laeufe.length === 1 ? laeufe[0]! : undefined
-  if (lauf?.[0]!.id !== id || !lauf.every((t) => liste.some((x) => x.id === t.id))) return null
-  if (lauf.length === 1) return { art: 'titel', ids: [id] }
+  /* Ein einzelner Titel bleibt offen: Anbieter nennen spätere Staffeln oft wie die erste, und 12 oder 13 Folgen haben viele. */
+  if (!lauf || lauf.length < 2 || lauf[0]!.id !== id || !lauf.every((t) => liste.some((x) => x.id === t.id))) return null
   const jeTitel = jeTitelDerSeite(gruppe, lauf)
   return jeTitel && { art: 'titel', ids: lauf.map((t) => t.id), jeTitel }
 }
@@ -151,7 +151,7 @@ async function nachTeilen(lage: WahlLage): Promise<TitelWahl | null> {
   const [nr, ...weitere] = nummern(gruppe.map((m) => m.staffel))
   const schluessel = titelSchluessel(name)
   /* Heißt ein Titel wörtlich so, kann die Seite ihn meinen statt der Reihe (Fairy Tail: zwei Serien dieses Namens). */
-  if (nr === undefined || weitere.length || nachTitel.has(schluessel)) return null
+  if (nr === undefined || weitere.length || nachTitel.has(schluessel) || gruppe.some((m) => zeilenBeiTeilladung(m.notiz) !== null)) return null
   const serien = new Set(liste.filter((t) => vorschlag.includes(t.id) && (t.format === 'TV' || t.format === 'ONA')).map((t) => t.id))
   const titelDerSeite = (m: { seiten_kennung?: string | null }): number[] => (m.seiten_kennung ? (nachUrl.get(schluesselAdresse(amazonTitelAdresse(m.seiten_kennung))) ?? []) : []).filter((id) => serien.has(id))
   const teile = await archiv((m) => m.befund !== 'weg' && m.staffel != null && (titelSchluessel(m.serientitel ?? m.titel ?? '') === schluessel || titelDerSeite(m).length > 0))
@@ -161,8 +161,10 @@ async function nachTeilen(lage: WahlLage): Promise<TitelWahl | null> {
   if (!teile || !reihe || hauptStaffeln(reihe)[0]?.id !== anker[0]) return null
   const groessen = new Map<number, number>()
   for (const teil of nummern(teile.map((m) => m.staffel))) {
-    const groesse = groesseDerStaffel(teile.filter((m) => m.staffel === teil))
-    if (groesse) groessen.set(teil, groesse)
+    const zeilen = teile.filter((m) => m.staffel === teil)
+    const groesse = groesseDerStaffel(zeilen)
+    /* Zwei Seiten mit derselben Nummer: Eine davon zählt anders (Shakugan no Shana, zwei Staffeln zu 24 Folgen). */
+    if (groesse && new Set(zeilen.map((m) => m.seiten_kennung)).size === 1) groessen.set(teil, groesse)
   }
   const urteil = lageDesTeils(groessen, teilKette(lage, reihe), nr)
   if (urteil === 'dahinter') return { art: 'offen', zuTun: 'Teil einer Staffel, die wir nicht führen: Staffel anlegen' }

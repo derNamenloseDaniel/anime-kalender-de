@@ -80,7 +80,7 @@ function ausListe(zeilen: readonly ReiheMeldung[]): number[] | null | undefined 
 }
 
 /** Größe einer Staffel: höchste Angabe je Seite (Prime meldet teils je Folge `folgen: 1`); zwei Seiten müssen dasselbe sagen. */
-function groesseDerStaffel(zeilen: readonly ReiheMeldung[]): number | null {
+export function groesseDerStaffel(zeilen: readonly ReiheMeldung[]): number | null {
   const jeSeite = new Map<string, number>()
   for (const m of zeilen) {
     if (m.befund === 'weg') continue

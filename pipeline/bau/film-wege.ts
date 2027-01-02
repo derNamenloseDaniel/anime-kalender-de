@@ -7,6 +7,7 @@
  * holt das Panel beim Öffnen ohnehin.
  */
 import { FILM_DATEI, type FilmRoh } from '../lib/animationsfilm-roh.ts'
+import { mitSerienAngeboten } from '../lib/serie-als-film.ts'
 import { log, readJson } from '../lib/util.ts'
 import { adressePasst } from '../../shared/adresse-passt.ts'
 import { providerName } from '../../shared/mappings-anbieter.ts'
@@ -44,7 +45,7 @@ export function filmWege(titel: Title[], roh: Record<string, FilmRoh>): Map<numb
 
 /** Hängt die Wege an die Einträge der Synopsen-Gruppen. */
 export function ergaenzeFilmWege(eintraege: Record<number, SynopsisEintrag>, titel: Title[]): void {
-  const wege = filmWege(titel, readJson<Record<string, FilmRoh>>(FILM_DATEI, {}))
+  const wege = filmWege(titel, mitSerienAngeboten(readJson<Record<string, FilmRoh>>(FILM_DATEI, {}), readJson('data/justwatch-audio.json', {})))
   for (const [id, w] of wege) (eintraege[id] ??= {}).wege = w
   if (wege.size) log(`${wege.size} Filme mit Kauf-, Leih- und Abo-Adressen für das Panel`)
 }

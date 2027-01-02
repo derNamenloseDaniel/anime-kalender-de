@@ -6,7 +6,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import '../web/src/lib/i18n-spaet.ts'
-import { loadVoices, type Voices } from '../web/src/lib/data.ts'
+import { loadVoices, type Voices } from '../web/src/lib/data-panel.ts'
 import { VoiceQuellen, VoiceVermutet } from '../web/src/components/detail/weitere.tsx'
 
 let verletzt = 0

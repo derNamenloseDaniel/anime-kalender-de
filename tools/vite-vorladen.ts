@@ -4,6 +4,7 @@ import { REISE_SCHLUESSEL } from '../shared/entdecken-mosaik.ts'
 import { SAISON_KOPF_DATEI } from '../shared/saison-kopf.ts'
 import { NEWS_REST } from '../shared/news-teil.ts'
 import { START_KOEPFE, type KopfAnsicht } from '../shared/start-koepfe.ts'
+import { TERMIN_DUENN_DATEI } from '../shared/termin-duenn.ts'
 import { NAECHSTE_WOCHE, WOCHE_REST, WOCHE_START } from '../shared/wochen-teil.ts'
 import { datenAdresse } from '../web/src/lib/daten-adresse.ts'
 import { NUR_META } from '../web/src/lib/routen-daten.ts'
@@ -50,13 +51,15 @@ type VorladeOptionen = { base: string; kennungen: Record<string, string>; ersatz
 
 export function vorladeSkript(opt: VorladeOptionen): string {
   const { base, kennungen, ersatz, woche, datenbank, saison, bilder = [], bilderMorgen = [], pakete = [], kopfBilder = {}, panel = [], newsErst, wocheErst, wocheNaechste } = opt
+  /* Die Termine dünn, sobald der Bau sie so führt: dieselbe Bedingung wie `ladeTermine` in `web/src/lib/data.ts`. */
+  const voll = `${TERMIN_DUENN_DATEI}.json` in kennungen ? VOLL.map((n) => (n === 'events' ? TERMIN_DUENN_DATEI : n)) : VOLL
   /* Nur Kopfdateien, die der Bau geschrieben hat: ohne Kennung kein Link (wie bei der Saison). */
   const koepfe = Object.fromEntries(Object.entries(KOEPFE).filter(([a]) => kennungen[`${START_KOEPFE[a as KopfAnsicht]}.json`]))
-  const adressen = Object.fromEntries([...VOLL, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), ...(newsErst ? [NEWS_REST] : []), ...(wocheErst ? [WOCHE_REST] : []), ...(wocheNaechste ? [NAECHSTE_WOCHE.start] : []), ...(wocheNaechste?.erst ? [NAECHSTE_WOCHE.rest] : []), CARTOON_SEITEN_MUSTER, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
+  const adressen = Object.fromEntries([...voll, ...WOCHE, ...DATENBANK, ...SAISON, ...SAISON_DAZU, ...Object.values(koepfe).flat(), ...(newsErst ? [NEWS_REST] : []), ...(wocheErst ? [WOCHE_REST] : []), ...(wocheNaechste ? [NAECHSTE_WOCHE.start] : []), ...(wocheNaechste?.erst ? [NAECHSTE_WOCHE.rest] : []), CARTOON_SEITEN_MUSTER, UMLEITUNG].map((n) => [n, datenAdresse(base, `${n}.json`, kennungen, ersatz)]))
   if (saison === undefined) delete adressen[SAISON_KOPF_DATEI] // nicht eingecheckt, ohne `schreibeSaisonKopf` keine Kennung: der Ersatz-Stempel fiele in `daten-adressen-pruefen` auf (PR 7442)
   return `<script>
       (function () {
-        var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(VOLL)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, sa = ${JSON.stringify([...SAISON, ...SAISON_DAZU])}, koepfe = ${JSON.stringify(koepfe)}, kopfBilder = ${JSON.stringify(kopfBilder).replace(/</g, '\\u003c')}, pakete = ${JSON.stringify(pakete)}, nimm = voll, dazu = [], kopf = '', fremd = '';
+        var A = ${JSON.stringify(adressen)}, voll = ${JSON.stringify(voll)}, teil = ${JSON.stringify(WOCHE)}, db = ${JSON.stringify(DATENBANK)}, sa = ${JSON.stringify([...SAISON, ...SAISON_DAZU])}, koepfe = ${JSON.stringify(koepfe)}, kopfBilder = ${JSON.stringify(kopfBilder).replace(/</g, '\\u003c')}, pakete = ${JSON.stringify(pakete)}, nimm = voll, dazu = [], kopf = '', fremd = '';
         function paket(p) {
           var l = document.createElement('link');
           if (/\\.css$/.test(p)) { l.rel = 'preload'; l.as = 'style'; } else l.rel = 'modulepreload';

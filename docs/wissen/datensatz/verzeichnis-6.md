@@ -15,3 +15,4 @@ Fortsetzung von [verzeichnis-5.md](verzeichnis-5.md). Einstieg: [datensatz.md](.
 - [Aus mehreren Seiten eines Anbieters gewinnt die, die einen Weg trägt (02.01.2027)](bester-beleg-je-anbieter-02-01-2027.md)
 - [Die Staffelliste passt nicht, die einzelne Staffel schon (02.01.2027)](staffel-fuer-sich-abschnitt-02-01-2027.md)
 - [Netflix’ Folgennummer gilt nur mit belegtem Versatz (02.01.2027)](netflix-nummer-nur-mit-versatz-02-01-2027.md)
+- [Ein Nein zu einzelnen Folgen nimmt kein Ja für andere weg (02.01.2027)](nein-nimmt-kein-ja-02-01-2027.md)

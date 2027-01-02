@@ -35,7 +35,7 @@ function wegAngaben(zeilen: CartoonBeleg[]): Partial<StreamLink> {
 export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[], gesperrt: readonly CartoonBeleg[] = []): number {
   const nachId = new Map(titel.map((t) => [t.id, t]))
   let belegt = 0
-  const tragende = belege.filter((b) => b.available !== false && b.dub !== false && (b.dub === true || b.url))
+  const tragende = belege.filter((b) => b.available !== false && b.dub !== false && (b.dub || b.url))
   for (const zeilen of gruppiereJeKennung(tragende, (b) => dubKey(b.anilistId, b.platform)).values()) {
     const b = zeilen[0]!
     const t = nachId.get(b.anilistId)

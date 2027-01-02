@@ -3079,3 +3079,18 @@
   zeitraum: '1976'
   sources:
     - https://de.wikipedia.org/wiki/Asterix_erobert_Rom
+
+# Miraculous, Staffel 5 (Abruf 02.01.2027) — de.wikipedia, Episodenliste, Spalte deutschsprachige Erstausstrahlung: Nr. 105 „Evolution“ 12. Nov. 2022. Amazon nennt für die Folge denselben Tag
+# (pipeline/fixtures/miraculous-teile.ts). Eigener Titel (data/eigene-titel.yaml, nr 5), aniSearch führt ihn nicht.
+- anilistId: 5000005
+  title: 'Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5'
+  von: '2022-11-12'
+  sources:
+    - https://de.wikipedia.org/wiki/Miraculous_%E2%80%93_Geschichten_von_Ladybug_und_Cat_Noir/Episodenliste
+
+# Miraculous, Staffel 6 (Abruf 02.01.2027) — ebenda: Nr. 133 „Illustrhater“ 24. Feb. 2025, die erste ausgestrahlte Folge (Nr. 132 „Climatiqueen“ kam am 17. Nov. 2025). Amazon nennt denselben Tag.
+- anilistId: 5000006
+  title: 'Miraculous: Geschichten von Ladybug und Cat Noir Staffel 6'
+  von: '2025-02-24'
+  sources:
+    - https://de.wikipedia.org/wiki/Miraculous_%E2%80%93_Geschichten_von_Ladybug_und_Cat_Noir/Episodenliste

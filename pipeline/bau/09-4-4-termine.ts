@@ -1,6 +1,6 @@
 import { readJson, log, discSlug } from '../lib/util.ts'
 import { writeJsonStand } from '../lib/stand-halten.ts'
-import { alleTermine, ausgelassen as termineAusgelassen, beobachtungenAusBlock, reichsteSerieJeKennung, type CrTermin } from '../lib/crunchyroll-termine.ts'
+import { alleTermine, ausgelassen as termineAusgelassen, beobachtungenAusBlock, reichsteSerieJeKennung, serieZurAdresse, type CrTermin } from '../lib/crunchyroll-termine.ts'
 import { beobachtungenZusammenfuehren } from '../lib/crunchyroll.ts'
 import { crHerkunft } from '../lib/cr-batch-wache.ts'
 import { zahlFelder } from '../lib/offene-folgenzahl.ts'
@@ -194,13 +194,13 @@ function trageFolgenTageNach(
   zeitBelege: ReturnType<typeof ladeZeitBelege>,
 ): { folgenDatiert: number; zeitenKorrigiert: number; handZeiten: string[] } {
   const crNachKennung = reichsteSerieJeKennung(crDub.serien)
+  const kennungJeAdresse = new Map(crDub.serien.map((s) => [s.url, s.seriesId]))
   let folgenDatiert = 0
   let zeitenKorrigiert = 0
   const handZeiten: string[] = []
   for (const r of releases) {
     if (r.platform !== 'crunchyroll' || r.releaseType !== 'weekly') continue
-    const kennung = /series\/([A-Z0-9]+)/.exec(r.platformUrl ?? '')?.[1]
-    const serie = kennung ? crNachKennung.get(kennung) : undefined
+    const serie = serieZurAdresse(r.platformUrl, crNachKennung, kennungJeAdresse)
     if (!serie) continue
     /* Ein Handtermin ohne Beobachtung hat keine Tage nachzutragen, seine Uhrzeit paart sich über die geplanten Tage (`cr-zeit-hand.ts`). */
     if (r.schedule.observed) {

@@ -207,6 +207,7 @@ pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
 pipeline/check-film-wege.ts
 pipeline/check-serie-als-film.ts
+pipeline/check-abgegangene-seiten.ts
 pipeline/check-quellen-westlich.ts
 pipeline/check-jahrzehnte-filter.ts
 pipeline/check-cartoon-aufnahme-bau.ts
@@ -1011,6 +1012,7 @@ pipeline/check-synchro-ohne-tag-leser.ts
 pipeline/check-synchro-ohne-tag-news.ts
 pipeline/check-synchro-ohne-tag.ts
 pipeline/check-synchro-original.ts
+pipeline/check-pausierte-staffel.ts
 pipeline/check-synchro-termin-offen.ts
 pipeline/check-synchro-widerspruch.ts
 pipeline/check-tab-titel-quelle-lauf.ts

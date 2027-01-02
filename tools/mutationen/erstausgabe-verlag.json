@@ -79,13 +79,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt alle",
+    "name": "pipeline/bau/10-komplettabwurf.ts:71 Objekt-Eigenschaft entfernt alle",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "alle: args.releases",
         "ersetze": "...{}",
-        "zeile": 68
+        "zeile": 71, "zeilentext": "markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })"
       }
     ],
     "tests": [
@@ -93,13 +93,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt pruefen",
+    "name": "pipeline/bau/10-komplettabwurf.ts:71 Objekt-Eigenschaft entfernt pruefen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "pruefen: args.releases",
         "ersetze": "...{}",
-        "zeile": 68
+        "zeile": 71, "zeilentext": "markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })"
       }
     ],
     "tests": [
@@ -107,13 +107,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt titles",
+    "name": "pipeline/bau/10-komplettabwurf.ts:71 Objekt-Eigenschaft entfernt titles",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "titles: args.titles",
         "ersetze": "...{}",
-        "zeile": 68
+        "zeile": 71, "zeilentext": "markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })"
       }
     ],
     "tests": [
@@ -121,13 +121,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt handNein",
+    "name": "pipeline/bau/10-komplettabwurf.ts:71 Objekt-Eigenschaft entfernt handNein",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "handNein",
         "ersetze": "...{}",
-        "zeile": 68
+        "zeile": 71, "zeilentext": "markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })"
       }
     ],
     "tests": [
@@ -135,13 +135,13 @@
     ]
   },
   {
-    "name": "pipeline/bau/10-komplettabwurf.ts:68 Objekt-Eigenschaft entfernt pruefungen",
+    "name": "pipeline/bau/10-komplettabwurf.ts:71 Objekt-Eigenschaft entfernt pruefungen",
     "aenderungen": [
       {
         "datei": "pipeline/bau/10-komplettabwurf.ts",
         "suche": "pruefungen",
         "ersetze": "...{}",
-        "zeile": 68
+        "zeile": 71, "zeilentext": "markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })"
       }
     ],
     "tests": [

@@ -40,3 +40,9 @@ export function istAnimeZwilling(film: FilmRoh, anime: AnimeFilme): boolean {
   if (anime.tmdbIds.has(film.tmdbId)) return true
   return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))
 }
+
+/** Die Anime-Titel, an denen `istAnimeZwilling` den Film über Name, Jahr und Laufzeit erkennt, je einmal. */
+export function animeZwillingeNachName(film: FilmRoh, anime: AnimeFilme): Title[] {
+  const gleichnamig = schluessel([film.titleOrig, film.titleDe]).flatMap((s) => anime.nachName.get(s) ?? [])
+  return [...new Set(gleichnamig)].filter((t) => passt(film, t))
+}

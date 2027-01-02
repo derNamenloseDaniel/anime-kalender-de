@@ -1,0 +1,6 @@
+[
+  { "name": "Kontrolle unmutiert", "aenderungen": [], "tests": ["npx tsx pipeline/check-kanal-anbieter-eigen.ts"] },
+  { "name": "amazonKanal: RTL+ Max behält den Namen", "datei": "pipeline/lib/amazon-kanal-name.ts", "suche": "return 'RTL+'", "ersetze": "return name", "tests": ["npx tsx pipeline/check-kanal-anbieter-eigen.ts"] },
+  { "name": "amazonKanal: jeder RTL-Kanal heißt RTL+", "datei": "pipeline/lib/amazon-kanal-name.ts", "suche": "/^RTL\\+ Max$/i.test(name)", "ersetze": "/^RTL/i.test(name)", "tests": ["npx tsx pipeline/check-kanal-anbieter-eigen.ts"] },
+  { "name": "providerName: RTL+ Max ohne Eintrag", "datei": "shared/mappings-anbieter.ts", "suche": "'rtl+-max': 'RTL+',", "ersetze": "", "tests": ["npx tsx pipeline/check-kanal-anbieter-eigen.ts"] }
+]

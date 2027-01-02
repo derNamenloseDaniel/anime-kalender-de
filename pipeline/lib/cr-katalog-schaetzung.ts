@@ -1,7 +1,7 @@
 import type { Release } from '../../shared/types.ts'
 import { expandEvents, istErschienen } from '../../shared/logic.ts'
 import { abstandSeitTermin } from '../../shared/termin-zustand.ts'
-import { nachBerlin, reichsteSerieJeKennung } from './crunchyroll-termine.ts'
+import { nachBerlin, reichsteSerieJeKennung, serieZurAdresse } from './crunchyroll-termine.ts'
 import type { CrSerie } from './crunchyroll-dub.ts'
 
 /** Ein Tag früher oder später: Der Katalog stempelt in UTC, der Termin zählt in Berlin. */
@@ -39,11 +39,12 @@ export function ohneSichtungWarnzeile(liste: { slug: string; folge: number; tage
  */
 export function schaetzungTrotzKatalog(releases: Release[], serien: CrSerie[], jetzt: Date): { slug: string; folge: number }[] {
   const jeKennung = reichsteSerieJeKennung(serien)
+  const kennungJeAdresse = new Map(serien.map((s) => [s.url, s.seriesId]))
   const raus: { slug: string; folge: number }[] = []
   for (const r of releases) {
     if (r.platform !== 'crunchyroll' || r.releaseType !== 'weekly' || r.schedule.lastEpisodeDate || !r.schedule.firstEpisodeDate) continue
     if (!Object.keys(r.schedule.observed ?? {}).length) continue
-    const serie = jeKennung.get(/series\/([A-Z0-9]+)/.exec(r.platformUrl ?? '')?.[1] ?? '')
+    const serie = serieZurAdresse(r.platformUrl, jeKennung, kennungJeAdresse)
     if (!serie) continue
     const start = r.schedule.firstEpisodeDate
     const bloecke = (serie.staffeln ?? []).filter((st) => {

@@ -1,59 +1,14 @@
 {
   "format": 2,
-  "stand": "2027-01-01",
+  "stand": "2027-01-02",
   "hinweis": "Vorschlagsmodus: nur gelesen, nie übernommen — docs/wissen/sammelartikel-poc.md (Abschnitt „Vorschlagslauf\"). Schreiber: pipeline/fetch-sammelartikel.ts",
   "verworfen": {
-    "block-ohne-felder-und-tag": 41,
-    "artikel-mit-einer-aussage-verworfen": 2,
-    "stream-noch-nicht-verfuegbar": 13,
-    "artikel-abgang-uebersprungen": 1,
-    "block-feld-nicht-gelesen": 1,
-    "stream-anbieter-ohne-plattform": 4,
-    "tv-zeile-unlesbar": 1
+    "block-ohne-felder-und-tag": 15,
+    "artikel-mit-einer-aussage-verworfen": 1,
+    "stream-noch-nicht-verfuegbar": 7,
+    "artikel-abgang-uebersprungen": 1
   },
   "aussagen": [
-    {
-      "id": "https://www.anime2you.de/news/1064806/adn-neuzugaenge-im-november-2026/|I Parry Everything!||start|adn+primevideo",
-      "erstGesehen": "2026-10-28",
-      "fingerabdruck": "0c516fbd8580",
-      "offenOderUnklar": false,
-      "ergebnis": {
-        "quelle": {
-          "url": "https://www.anime2you.de/news/1064806/adn-neuzugaenge-im-november-2026/",
-          "veroeffentlicht": "2026-10-27",
-          "leser": "anime2you-sammel"
-        },
-        "titel": "I Parry Everything!",
-        "art": "start",
-        "plattformen": [
-          "adn",
-          "primevideo"
-        ],
-        "datum": "2026-11-02",
-        "datumBedeutung": "genannt",
-        "deutsch": "ja",
-        "folgen": 12,
-        "konfidenz": 0.95,
-        "gruende": [],
-        "zitat": "2. November: »I Parry Everything!« (Dub)\n2. November: »I Parry Everything!« (Synchro)\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Der Originalton ist bereits verfügbar\nStream: ADN, Prime Video",
-        "zuordnung": {
-          "anilistId": 170695,
-          "name": "I Parry Everything!",
-          "wie": "name-genau",
-          "abstandTage": 850
-        },
-        "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "auto-170695-adn",
-            "firstEpisodeDate": "2026-11-02"
-          },
-          "hatSynchroBelege": true
-        },
-        "inhaltZeichen": 341
-      },
-      "geaendert": "2026-10-29"
-    },
     {
       "id": "https://www.anime2you.de/news/1064806/adn-neuzugaenge-im-november-2026/|Pretty Cure||start|adn",
       "erstGesehen": "2026-10-28",
@@ -15570,7 +15525,7 @@
       "id": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/|Bitte zieh dich an, Takamine!|Vol. 1 (Limited Edition mit Sammelschuber)|disc-verschoben|disc",
       "erstGesehen": "2026-12-24",
       "fingerabdruck": "191d91ff5648",
-      "offenOderUnklar": false,
+      "offenOderUnklar": true,
       "ergebnis": {
         "quelle": {
           "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
@@ -15601,11 +15556,7 @@
           "vorbehalt": "Zusatz „Vol. 1 (Limited Edition mit Sammelschuber)\" nicht aufgelöst"
         },
         "bestand": {
-          "status": "bekannt",
-          "release": {
-            "slug": "please-put-them-on-takamine-vol1",
-            "firstEpisodeDate": "2027-01-15"
-          }
+          "status": "nicht-abgeglichen"
         }
       }
     },
@@ -22348,6 +22299,459 @@
           "hatSynchroBelege": true
         },
         "inhaltZeichen": 257
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/|YAIBA: Samurai Legend|Staffel 1|start|netflix",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "dd5df57376a7",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
+          "veroeffentlicht": "2027-01-01",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "YAIBA: Samurai Legend",
+        "zusatz": "Staffel 1",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-01",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "Ab sofort: »YAIBA: Samurai Legend« – Staffel 1",
+        "zuordnung": {
+          "anilistId": 177476,
+          "name": "Yaiba: Samurai Legend",
+          "wie": "name-genau",
+          "abstandTage": 636
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-177476-netflix",
+            "firstEpisodeDate": "2027-01-01"
+          },
+          "hatSynchroBelege": true
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/|Call of the Night|Staffel 2|start|netflix",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "8b80a6848214",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
+          "veroeffentlicht": "2027-01-01",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Call of the Night",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-25",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "25. Januar: »Call of the Night« – Staffel 2",
+        "zuordnung": {
+          "anilistId": 175914,
+          "name": "Call of the Night: Season 2",
+          "wie": "name-genau",
+          "abstandTage": 570
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-175914-netflix",
+            "firstEpisodeDate": "2027-01-25"
+          },
+          "hatSynchroBelege": true
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/|YAIBA: Samurai Legend|Staffel 1|start|netflix",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "5e6137b8f5a4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
+          "veroeffentlicht": "2027-01-01",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "YAIBA: Samurai Legend",
+        "zusatz": "Staffel 1",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-01",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "Ab sofort: »YAIBA: Samurai Legend« – Staffel 1\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 177476,
+          "name": "Yaiba: Samurai Legend",
+          "wie": "name-genau",
+          "abstandTage": 636
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-177476-netflix",
+            "firstEpisodeDate": "2027-01-01"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 400
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/|Call of the Night|Staffel 2|start|netflix",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "6533b6a8f710",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
+          "veroeffentlicht": "2027-01-01",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Call of the Night",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-25",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 12,
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "25. Januar: »Call of the Night« – Staffel 2\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 175914,
+          "name": "Call of the Night: Season 2",
+          "wie": "name-genau",
+          "abstandTage": 570
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-175914-netflix",
+            "firstEpisodeDate": "2027-01-25"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 338
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/|Sword of the Demon Hunter||start|primevideo",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "5dc586a0f986",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/",
+          "veroeffentlicht": "2027-01-01",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Sword of the Demon Hunter",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»Sword of the Demon Hunter«\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 143598,
+          "name": "Sword of the Demon Hunter: Kijin Gentôshô",
+          "wie": "name-teil"
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-143598-primevideo",
+            "firstEpisodeDate": "2027-01-01"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 384
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/|The Devil is a Part-Timer!|Staffel 2|start|primevideo",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "e5df70d5d9c4",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/",
+          "veroeffentlicht": "2027-01-01",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Devil is a Part-Timer!",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "deutsch": "ja",
+        "folgen": 24,
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)",
+          "kein Tag genannt"
+        ],
+        "zitat": "»The Devil is a Part-Timer!« – Staffel 2\nEpisoden: 24 (komplett)\nSprache: Deutsch, Japanisch (UT)\nHinweis: Die Staffel war zuvor schon einmal verfügbar\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 130592,
+          "name": "The Devil Is a Part-Timer! II",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 388
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/|The Ones Within||start|primevideo",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "f8125c08c286",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/",
+          "veroeffentlicht": "2027-01-01",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "The Ones Within",
+        "art": "start",
+        "plattformen": [
+          "primevideo"
+        ],
+        "deutsch": "ja",
+        "folgen": 12,
+        "konfidenz": 0.6,
+        "gruende": [
+          "Sprache: Deutsch",
+          "kein Tag genannt"
+        ],
+        "zitat": "»The Ones Within«\nEpisoden: 12 (komplett)\nSprache: Deutsch\nHinweis: Die Serie war zuvor schon einmal verfügbar\nStream: Prime Video",
+        "zuordnung": {
+          "anilistId": 102926,
+          "name": "The Ones Within",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "neu",
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 392
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/|Mary und die Blume der Hexen||start|joyn",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "15961dbff535",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/",
+          "veroeffentlicht": "2027-01-01",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Mary und die Blume der Hexen",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2027-01-01",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Mary und die Blume der Hexen«\nLaufzeit: 103 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 97981,
+          "name": "Mary und die Blume der Hexen",
+          "wie": "name-genau"
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "auto-97981-joyn",
+            "firstEpisodeDate": "2026-12-31"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 367
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/|Dragon Ball Super: Super Hero||start|joyn",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "de520c47f665",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/",
+          "veroeffentlicht": "2027-01-01",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Dragon Ball Super: Super Hero",
+        "art": "start",
+        "plattformen": [
+          "joyn"
+        ],
+        "datum": "2027-01-01",
+        "datumBedeutung": "tag-der-meldung",
+        "deutsch": "ja",
+        "konfidenz": 0.8,
+        "gruende": [
+          "Sprache: Deutsch",
+          "„ab sofort\" = Tag der Meldung"
+        ],
+        "zitat": "»Dragon Ball Super: Super Hero«\nLaufzeit: 99 Minuten\nSprache: Deutsch\nStream: Joyn",
+        "zuordnung": {
+          "anilistId": 133898,
+          "name": "Dragon Ball Super: Super Hero",
+          "wie": "name-genau",
+          "abstandTage": 1665
+        },
+        "bestand": {
+          "status": "abweichend",
+          "release": {
+            "slug": "auto-133898-joyn",
+            "firstEpisodeDate": "2026-12-31"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 375
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/|Call of the Night|Staffel 2|start|netflix",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "c6ebe0c6e9cd",
+      "offenOderUnklar": true,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+          "veroeffentlicht": "2026-12-21",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Call of the Night",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-25",
+        "datumBedeutung": "genannt",
+        "deutsch": "unklar",
+        "konfidenz": 0.5,
+        "gruende": [
+          "keine Sprachangabe",
+          "Sprache nicht genannt"
+        ],
+        "zitat": "25. Januar: »Call of the Night« – Staffel 2",
+        "zuordnung": {
+          "anilistId": 175914,
+          "name": "Call of the Night: Season 2",
+          "wie": "name-genau",
+          "abstandTage": 570
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-175914-netflix",
+            "firstEpisodeDate": "2027-01-25"
+          },
+          "hatSynchroBelege": true
+        }
+      }
+    },
+    {
+      "id": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/|Call of the Night|Staffel 2|start|netflix",
+      "erstGesehen": "2027-01-02",
+      "fingerabdruck": "6b0da264bef9",
+      "offenOderUnklar": false,
+      "ergebnis": {
+        "quelle": {
+          "url": "https://www.anime2you.de/news/1088383/netflix-anime-neu-im-januar-2027/",
+          "veroeffentlicht": "2026-12-21",
+          "leser": "anime2you-sammel"
+        },
+        "titel": "Call of the Night",
+        "zusatz": "Staffel 2",
+        "art": "start",
+        "plattformen": [
+          "netflix"
+        ],
+        "datum": "2027-01-25",
+        "datumBedeutung": "genannt",
+        "deutsch": "ja",
+        "folgen": 12,
+        "konfidenz": 0.95,
+        "gruende": [
+          "Sprache: Deutsch, Japanisch (UT)"
+        ],
+        "zitat": "25. Januar: »Call of the Night« – Staffel 2\nEpisoden: 12 (komplett)\nSprache: Deutsch, Japanisch (UT)\nStream: Netflix",
+        "zuordnung": {
+          "anilistId": 175914,
+          "name": "Call of the Night: Season 2",
+          "wie": "name-genau",
+          "abstandTage": 570
+        },
+        "bestand": {
+          "status": "bekannt",
+          "release": {
+            "slug": "auto-a2y-175914-netflix",
+            "firstEpisodeDate": "2027-01-25"
+          },
+          "hatSynchroBelege": true
+        },
+        "inhaltZeichen": 522
       }
     }
   ]

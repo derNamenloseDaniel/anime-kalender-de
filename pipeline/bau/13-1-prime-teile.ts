@@ -1,10 +1,11 @@
 import type { StreamLink, Title } from '../../shared/types.ts'
+import { hatDeutschenStream } from '../../shared/erste-disc.ts'
 import { anbieterWegMitJa, geerbteWege } from '../../shared/kanal-anbieter.ts'
 import type { IstTot } from '../lib/adresse-tot.ts'
 import { amazonTitelAdresse, kanalAusNotiz, zugangAusNotiz } from '../lib/amazon-adresse.ts'
 import { gtiAusNotiz } from '../lib/amazon-gti.ts'
 import { staffelBereiche } from '../lib/cartoon-wege.ts'
-import { adressKern, ladeHandbelege, neinHandbelege, roheHandbelege, wegVerneint, type DubCheck } from '../lib/dub-confirmed.ts'
+import { adressKern, ladeHandbelege, neinHandbelege, roheHandbelege, urteilVon, wegVerneint, type DubCheck } from '../lib/dub-confirmed.ts'
 import { gruppiereJeKennung } from '../lib/je-kennung.ts'
 import { istKanalTitel } from '../lib/kanal-titel.ts'
 import { primeGti, type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
@@ -92,7 +93,7 @@ function teilSeiten(t: Title, belege: readonly PrimeBeleg[], messungen: Readonly
     }
     const note = nachTag.at(-1)!.note ?? ''
     const ausgabe = gtiAusNotiz(note) ?? primeGti({ url: amazonTitelAdresse(seite) }, gtiBelegt) ?? seite
-    return [{ seite, folgen: m.folgen, tage: new Set(liste.map((b) => String(b.checkedAt ?? ''))), handFolgen, ausgabe, note, deutsch: liste.some((b) => b.dub === true && (!istKanalTitel(b) || Boolean(b.zweiteQuelle))) }] // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
+    return [{ seite, folgen: m.folgen, tage: new Set(liste.map((b) => String(b.checkedAt ?? ''))), handFolgen, ausgabe, note, deutsch: liste.some((b) => urteilVon(b) === 'ja' && (!istKanalTitel(b) || Boolean(b.zweiteQuelle))) }]
   })
   seiten.sort((a, b) => Number(gezeigt.has(b.seite)) - Number(gezeigt.has(a.seite)))
   const ausgaben = new Set<string>()
@@ -209,7 +210,7 @@ export function setzePrimeTeile(titles: Iterable<Title>, quellen: TeileQuellen):
     const { teile, ohne } = teileDesTitels(t.id, t.episodes!, seiten, lies)
     for (const o of ohne) merke(z, o.grund, `${t.id} ${o.seite}`)
     const wege = wegeDerTeile(t, teile, seiten, q, z)
-    if (wege.filter((w) => w.neu || w.da.some((s) => s.dub === true)).length >= 2) { // dub-lesart: irgendwie – jeder Weg mit Ja zählt (Menge/Weiche), auch ein abgeleiteter
+    if (wege.filter((w) => w.neu || hatDeutschenStream({ streams: w.da })).length >= 2) { // auch ein vom Anbieter geerbtes Ja zählt
       trageEin(t, wege, q.checksJe.get(String(t.id)) ?? [], z)
       ordneTeile(t, wege)
       if (t.westlich && !quellen.staffelnOffen?.has(t.id)) nenneStaffeln(t, wege.flatMap(({ da, neu }) => neu ?? da))

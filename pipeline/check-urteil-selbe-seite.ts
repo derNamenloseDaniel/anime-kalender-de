@@ -187,6 +187,16 @@ try {
   schreibe([jaFilm, { ...staffelSperre, anilistId: 900002 }, stumm], {})
   pruefe('eine Sperre bei einem anderen Titel ändert nichts', ladeHandbelege().map((c) => c.dub), [true, true])
   pruefe('keine Zeile kommt dazu, das Ja bleibt an seiner Adresse', [geladen.length, geladen[0]?.url, geladen[0]?.checkedAt], [3, jaFilm.url, '2026-08-24'])
+
+  console.log('\nBausteine')
+  const { uebertrageUrteile, urteilStammtVonDerSeite } = await import('./lib/selbe-seite.ts')
+  const [eigen, leer] = [{ anilistId: A, platform: 'primevideo', url: AMAZON + 'B0URTEIL01', dub: true, checkedAt: '2026-08-24' } as const, { anilistId: A, platform: 'primevideo', url: AMAZON + 'B0WEGSEITE', checkedAt: '2026-12-26' } as const]
+  const gleicheGti = { 'amazon:b0urteil01': gti(1), 'amazon:b0wegseite': gti(1) }
+  const ergebnis = uebertrageUrteile([leer, eigen], [], gleicheGti)
+  pruefe('nur die Zeile ohne Urteil ist ersetzt, die Reihenfolge bleibt', [ergebnis[0]?.dub, ergebnis[0]?.urteilDerSeite, ergebnis[1] === eigen], [true, true, true])
+  pruefe('ohne belegte gti bleibt alles, wie es war', uebertrageUrteile([leer, eigen], [], {}).map((c, i) => c === [leer, eigen][i]), [true, true])
+  const stammt = urteilStammtVonDerSeite(ergebnis)
+  pruefe('die Marke gilt je Titel und Adresse, in jeder Schreibweise', [stammt(A, 'https://www.amazon.de/dp/B0WEGSEITE'), stammt(A, eigen.url), stammt(900002, leer.url)], [true, false, false])
 } finally {
   rmSync(kulisse, { recursive: true, force: true })
 }

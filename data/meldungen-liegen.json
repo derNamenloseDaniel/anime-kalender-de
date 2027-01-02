@@ -111,6 +111,7 @@
    27436,
    27706,
    28089,
+   29177,
    29372,
    29373,
    29387,
@@ -593,12 +594,6 @@
   "Nicht zugeordnet: gleiche gti wie Titel 13663, aber gelesen wurde Seite B0C7M44MTM, eine andere Ausgabe": [
    27867
   ],
-  "Seite B0G58HZ8PY als Verweis an den Titel von Staffel 3 eintragen": [
-   28008
-  ],
-  "Seite https://www.amazon.de/dp/B0GJ5H3GVC gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
-   28100
-  ],
   "Nicht zugeordnet: gleiche gti wie Titel 21518, aber gelesen wurde Seite B0CJPKQQNL, eine andere Ausgabe": [
    28101
   ],
@@ -627,9 +622,6 @@
   ],
   "Nicht zugeordnet: gleiche gti wie Titel 20958, aber der Name „Attack on Titan“ meint einen anderen Titel": [
    29009
-  ],
-  "Nicht zugeordnet: 2 Titel teilen diese Ausgabe (gleiche gti): 145139, 166240": [
-   29022
   ],
   "Name stimmt, aber der Titel gehört zu einer Reihe mit 5 Einträgen, die Staffel der Seite ist nicht bestimmt: den richtigen Titel wählen, die Seite als Verweis eintragen": [
    29027
@@ -715,14 +707,8 @@
   "Nicht zugeordnet: gleiche gti wie Titel 107717, aber gelesen wurde Seite B0CHLBMN7R, eine andere Ausgabe": [
    29173
   ],
-  "Nicht zugeordnet: gleiche gti wie Titel 139630, aber gelesen wurde Seite B0BYTCRC1M, eine andere Ausgabe": [
+  "Seite B0BYTCRC1M als Verweis an ihren Staffel-Titel eintragen": [
    29175
-  ],
-  "Nicht zugeordnet: gleiche gti wie Titel 139630, aber gelesen wurde Seite B0B66YZH28, eine andere Ausgabe": [
-   29177
-  ],
-  "Nicht zugeordnet: gleiche gti wie Titel 139630, aber gelesen wurde Seite B0HC53WXQQ, eine andere Ausgabe": [
-   29182
   ],
   "Seite https://www.amazon.de/gp/video/detail/B0CL9LZSN1 gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
    29212
@@ -885,9 +871,6 @@
    29506,
    29508
   ],
-  "Seite https://www.amazon.de/gp/video/detail/B0GJ5H3GVC gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
-   29536
-  ],
   "Seite https://www.amazon.de/gp/video/detail/B0CGW73DPG gehört schon einem anderen Titel: Zuordnung klären (Beleg wird nicht geschrieben)": [
    29546
   ],
@@ -959,7 +942,7 @@
   "Seite B0F11M729N als Verweis an ihren Staffel-Titel eintragen": [
    30087
   ],
-  "Nicht zugeordnet: 2 Titel teilen diese Ausgabe (gleiche gti): 21815, 18277": [
+  "Nicht zugeordnet: gleiche gti wie Titel 21815, aber gelesen wurde Seite B0GKYJFFWQ, eine andere Ausgabe": [
    30109
   ],
   "Seite B0CHL9FXH9 als Verweis an ihren Staffel-Titel eintragen": [
@@ -2252,17 +2235,11 @@
   "primevideo 21679": [
    27787
   ],
-  "primevideo 101922": [
-   28008,
-   29314
-  ],
   "primevideo 142343": [
    28060
   ],
   "primevideo 20923": [
-   28100,
-   28102,
-   29536
+   28102
   ],
   "primevideo 182205": [
    28112
@@ -2286,9 +2263,6 @@
   ],
   "primevideo 16498": [
    29009
-  ],
-  "primevideo 101922,112151,129874,142329,145139,166240,178788,10014215,10016194,10016195": [
-   29022
   ],
   "primevideo 161645": [
    29027,
@@ -2379,6 +2353,10 @@
   "primevideo 156822": [
    29166
   ],
+  "primevideo 139630": [
+   29175,
+   29177
+  ],
   "primevideo 153452": [
    29212
   ],
@@ -2391,6 +2369,9 @@
   ],
   "primevideo 146066": [
    29307
+  ],
+  "primevideo 101922": [
+   29314
   ],
   "primevideo 116741": [
    29372,

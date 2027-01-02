@@ -27,7 +27,7 @@
     "adresse-mehrfach": {"wirkung":3,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":468,"blockiert":0},
     "staffel-zuordnung": {"wirkung":2,"wer":"hand:synchro-belegen","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":38,"blockiert":0},
     "herkunft-fremder-titel": {"wirkung":3,"wer":"auto:bau","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":0,"blockiert":0},
-    "weg-ohne-adresse": {"wirkung":3,"wer":"auto:anbieterkalender","offen":3,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":3,"blockiert":0},
+    "weg-ohne-adresse": {"wirkung":3,"wer":"auto:anbieterkalender","offen":1,"neu":0,"behoben":2,"rueckfall":0,"ausnahme":3,"blockiert":0},
     "tv-sichtung-ohne-folge": {"wirkung":2,"wer":"auto:bau","offen":0,"neu":0,"behoben":0,"rueckfall":0,"ausnahme":1,"blockiert":0}
   },
   "zeilen": [
@@ -5231,12 +5231,12 @@
     {"t":18679,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-18","bis":"2026-11-18"},
     {"t":20701,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-12-06","bis":"2026-12-14"},
     {"t":21685,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-28","bis":"2026-11-29"},
-    {"t":97981,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"offen","seit":"2026-12-31"},
+    {"t":97981,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-12-31","bis":"2027-01-02"},
     {"t":101291,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-28","bis":"2026-11-29"},
     {"t":108553,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-12-18","bis":"2026-12-20"},
     {"t":129874,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-16","bis":"2026-11-22"},
     {"t":133845,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-12-06","bis":"2026-12-17"},
-    {"t":133898,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"offen","seit":"2026-12-31"},
+    {"t":133898,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-12-31","bis":"2027-01-02"},
     {"t":142329,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-11-16","bis":"2026-11-23"},
     {"t":150672,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-12-26","bis":"2026-12-30"},
     {"t":152677,"art":"weg-ohne-adresse","wirkung":3,"wer":"auto:anbieterkalender","status":"behoben","seit":"2026-12-07","bis":"2026-12-14"},

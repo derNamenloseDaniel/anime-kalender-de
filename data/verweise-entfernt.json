@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-02T02:42:58.422Z",
+  "stand": "2027-01-02T04:46:09.408Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -197,7 +197,7 @@
       "grund": "deutscher Katalog führt unter dieser Kennung keine einzige Staffel",
       "geprueftAm": "2026-12-22",
       "entferntAm": "2027-01-02",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 97815,

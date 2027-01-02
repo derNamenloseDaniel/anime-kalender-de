@@ -320,7 +320,8 @@
   publisher: "peppermint anime GmbH"
   edition: "Staffel 1 - Vol. 2/2: Limited Edition Blu-ray · Staffel 1 - Vol. 2/2 Blu-ray"
   schedule: { firstEpisodeDate: "2027-02-19" }
-  sources: ["https://www.anisearch.de/article/214951,yaiba-samurai-legend-staffel-1-vol-2-2-limited-edition-blu-ray"]
+  buyUrl: https://akibapassshop.de/products/yaiba-samurai-legend-vol-2-limited-edition-mit-exklusiven-extras-blu-ray-early-bird-phase
+  sources: ["https://www.anisearch.de/article/214951,yaiba-samurai-legend-staffel-1-vol-2-2-limited-edition-blu-ray", https://www.anime2you.de/news/1068751/yaiba-samurai-legend-limited-edition-design/]
 
 - slug: sakamoto-days-teil-2-vol-3-2026-11-13
   anilistId: 184237

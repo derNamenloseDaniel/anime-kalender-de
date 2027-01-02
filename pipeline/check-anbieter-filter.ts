@@ -10,8 +10,10 @@ import { anbieterMitTermin } from './bau/12-meta.ts'
 import { FilterZaehlungContext } from '../web/src/lib/filter-zaehlung-kontext.ts'
 import type { FilterZaehlung } from '../web/src/lib/filter-zaehlung.ts'
 import { EMPTY_FILTERS, emptyLists, filterTitles, type FilterState } from '../web/src/lib/filters.ts'
-import { ignoriereCss, installiereMiniDom } from '../tools/mini-dom.ts'
+import { ignoriereCss, installiereMiniDom, zeitscheibeSofort } from '../tools/mini-dom.ts'
 ignoriereCss()
+/* Die Zählung gibt den Faden nach einer Zeitscheibe ab; mit echtem `setTimeout` war sie auf einer lahmen Maschine bei der Zusicherung noch nicht fertig. */
+zeitscheibeSofort()
 const umgebung = () => installiereMiniDom({ setTimeout, clearTimeout, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) } as never, () => ({}))
 const vorlauf = umgebung()
 const dokument = (globalThis as unknown as { document: Record<string, unknown> }).document

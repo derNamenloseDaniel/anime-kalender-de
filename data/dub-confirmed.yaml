@@ -55647,3 +55647,83 @@
   dub: true
   checkedAt: '2027-01-02'
   note: "Folgen 1–24 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], fr|Französisch, es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 24, dazwischen nicht geprüft — Folge 24: Invasion vom Mond"
+# Miraculous, Staffel 5 und 6 (02.01.2027, eigene Titel 5000005 und 5000006). Amazon teilt die Serie in Teile und zählt sie als „Staffel 19“ bis „24“; die Folgentitel jeder Seite stehen in
+# pipeline/fixtures/miraculous-teile.ts (Meldungen vom 31.10.2026, Befund deutsch). Teil 19 bis 22 sind in dieser Reihenfolge die Folgen 1–26 der fünften Staffel wie bei TMDB. Bei Staffel 6 zählen
+# Amazon, TMDB und de.wikipedia verschieden: Die Bereiche folgen Amazon (Teil 23 und 24, die ersten 13 Folgen); die zweite Hälfte ist dort nicht gemessen.
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: netflix
+  url: https://www.netflix.com/title/80164216
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 26
+      dub: true
+  checkedAt: '2026-12-31'
+  note: "Folgen 1–26 mit deutschem Ton — Netflix-Abzug vom 31.12.2026 (data/netflix-abzug.json): „Staffel 5 Part 1  (13 Folgen)“ und „Staffel 5 Part 2  (13 Folgen)“ mit „de|Deutsch“ an jeder Folge, gemessen an Folge 1 und 13 jedes Teils, dazwischen angenommen"
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CB1VTN1K
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 7
+      dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0CB1VTN1K: alle 7 Folgen geprüft, laut Adresse Staffel 19, zugang=kauf, gti=amzn1.dv.gti.8e584857-ab5b-4d18-97da-924693814948 — „Evolution“ bis „Wiedersehen“"
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0C94H534K
+  dub: true
+  dubRanges:
+    - from: 8
+      to: 13
+      dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0C94H534K: alle 6 Folgen geprüft, laut Adresse Staffel 20, zugang=kauf, gti=amzn1.dv.gti.f40f9be2-41d4-41af-87e4-8b71a5f88e3f — „Illusion“ bis „Auswanderung“"
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CKBMLDTL
+  dub: true
+  dubRanges:
+    - from: 14
+      to: 20
+      dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0CKBMLDTL: alle 7 Folgen geprüft, laut Adresse Staffel 21, zugang=kauf, gti=amzn1.dv.gti.d7350b18-083e-4abb-885d-58f581c15df7 — „Verhöhnung“ bis „Enthüllung“"
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CPNYBKD5
+  dub: true
+  dubRanges:
+    - from: 21
+      to: 26
+      dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0CPNYBKD5: alle 6 Folgen geprüft, laut Adresse Staffel 22, zugang=kauf, gti=amzn1.dv.gti.39a90680-1763-4d94-aac1-1d09653d5da0 — „Konfrontation“ bis „Neugestaltung“"
+- anilistId: 5000006
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 6"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0H1Z6HM7X
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 7
+      dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0H1Z6HM7X: alle 7 Folgen geprüft, laut Adresse Staffel 23, zugang=kauf, gti=amzn1.dv.gti.9c300393-8765-4624-b921-701efdf47afd — „Illustrhater“ bis „Die schlafende Meerjungfrau“"
+- anilistId: 5000006
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 6"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HDZW826S
+  dub: true
+  dubRanges:
+    - from: 8
+      to: 13
+      dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch — Amazon-Seite B0HDZW826S: alle 6 Folgen geprüft, laut Adresse Staffel 24, zugang=kauf, gti=amzn1.dv.gti.d347ee21-e2c1-4d74-b542-a9053e9de0c9 — „Der Stier aus Stein“ bis „Yaksi Gozen“"

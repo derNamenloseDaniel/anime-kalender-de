@@ -98,5 +98,6 @@
   { "name": "episodes: braucht keine datenQuelle", "aenderungen": [{ "datei": "pipeline/bau/eigene-titel.ts", "suche": " || e.episodes !== undefined\n", "ersetze": "\n" }], "tests": ["npx tsx pipeline/check-eigene-titel.ts"] },
   { "name": "jpEnd: Titel übernimmt das Ende nicht", "aenderungen": [{ "datei": "pipeline/bau/eigene-titel.ts", "suche": "...(e.jpEnd ? { jpEnd: e.jpEnd } : {}),", "ersetze": "" }], "tests": ["npx tsx pipeline/check-eigene-titel.ts"] },
   { "name": "jpEnd: Format nicht geprüft", "aenderungen": [{ "datei": "pipeline/bau/eigene-titel.ts", "suche": "e.jpEnd !== undefined && !/", "ersetze": "false && !/" }], "tests": ["npx tsx pipeline/check-eigene-titel.ts"] },
-  { "name": "jpEnd: braucht keine datenQuelle", "aenderungen": [{ "datei": "pipeline/bau/eigene-titel.ts", "suche": " || e.jpEnd !== undefined", "ersetze": "" }], "tests": ["npx tsx pipeline/check-eigene-titel.ts"] }
+  { "name": "jpEnd: braucht keine datenQuelle", "aenderungen": [{ "datei": "pipeline/bau/eigene-titel.ts", "suche": " || e.jpEnd !== undefined", "ersetze": "" }], "tests": ["npx tsx pipeline/check-eigene-titel.ts"] },
+  {"name":"Titel ohne Anbieter warnt wegen Termin","datei":"pipeline/bau/eigene-titel-bestand.ts","suche":"e.anbieter.length && ","ersetze":"","tests":["npx tsx pipeline/check-eigene-titel-bestand-lauf.ts"]}
 ]

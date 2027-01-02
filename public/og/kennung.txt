@@ -183,7 +183,7 @@ aoashi-staffel-2-crunchyroll-de-2026-10-25 a7773d686f
 apothecary-diaries-s1-steelbook f6bfe611ed
 apothecary-diaries-s2-vol1 db4578c1e4
 apothecary-diaries-s2-vol2 32a2bb3f2e
-apothecary-diaries-s3-cour1 7f756886d4
+apothecary-diaries-s3-cour1 a1e1a902ea
 apothekerin-film-schatz-kino 9533602e78
 appraisal-aristocrat-s3-crunchyroll ffa30a4c43
 armed-girl-s-machiavellism-crunchyroll-de-2020-11-24 f42ab78e4f
@@ -241,7 +241,7 @@ auto-14175-primevideo f97b4c8b27
 auto-142770-disc 9b99990ba9
 auto-142770-disneyplus cb66924095
 auto-143103-kino 95823d23f1
-auto-143598-primevideo 5a7e1ea78d
+auto-143598-primevideo f55075b4ec
 auto-14713-primevideo f83a31c6d6
 auto-148969-disc 2528934b11
 auto-15-tv-prosieben-maxx 3c899861e3
@@ -260,7 +260,7 @@ auto-161964-tv-prosieben-maxx ba4ccab439
 auto-164-disc 58b8133651
 auto-164-tv-prosieben-maxx a000cf4f88
 auto-16498-primevideo 2100e29805
-auto-165159-rtlplus-staffel-3 ce255ee952
+auto-165159-rtlplus-staffel-3 f26a17b24f
 auto-165159-tv-toggo-plus 0e12f9f919
 auto-16592-primevideo 2e30c98b10
 auto-166216-netflix 9d3cbf00cb
@@ -280,7 +280,7 @@ auto-175914-primevideo 9a6396883f
 auto-176276-disc fb80fade7d
 auto-176496-tv-prosieben-maxx 6f134961a0
 auto-177132-disc 54b6b0758d
-auto-177476-netflix 8b9e10dab7
+auto-177476-netflix 8f6c30b4d7
 auto-177686-disc fc23354de0
 auto-178025-tv-prosieben-maxx 049a32ac9e
 auto-178869-disc 4431167e24
@@ -315,7 +315,7 @@ auto-21192-primevideo 872b593e69
 auto-21220-tv-prosieben-maxx b62bbfebb5
 auto-213805-netflix 60a055eabf
 auto-21425-adn 2d96f09684
-auto-21596-tv-prosieben-maxx 796aede974
+auto-21596-tv-prosieben-maxx d248aafd4c
 auto-21685-adn 7e33809161
 auto-2225-rtlplus e1766cad44
 auto-223-tv-prosieben-maxx 20a21b61dc
@@ -430,7 +430,7 @@ beelzebub-netflix 0f2e7859f4
 berserk-1997-part1-primevideo adffffb701
 berserk-1997-part2-primevideo a7207ef677
 beyblade-x-s2-teil-2-disneyplus 630219a2d8
-beyblade-x-toggo-plus-2027-01-02 2c792b7e2b
+beyblade-x-toggo-plus-2027-01-02 fc6484d637
 black-butler-emerald-witch-arc-crunchyroll-de-2025-04-26 934c8ff2e2
 black-butler-emerald-witch-vol1 2fab7de1cd
 black-butler-public-school-arc-crunchyroll-de-2024-05-05 4596704e55
@@ -513,7 +513,7 @@ cr-GT00371869 24754feb8f
 cr-GT00371893 98cdd13d6e
 cr-GT00378078 687fc44e8e
 cr-GT00383994 2e777f2c3d
-cr-GT00383999 216455cffa
+cr-GT00383999 bea756dcd9
 cr-GT00384004 b639ae049a
 cr-GT00384006 bde393b33c
 cr-GT00384015 f73f10325e
@@ -569,7 +569,7 @@ detektiv-conan-film-28-disc bfa7537ed2
 detektiv-conan-folge-484-486-crunchyroll aacb28a678
 detektiv-conan-movie-29-kino 6079f6ea93
 devil-may-cry-s2-netflix 093d57577f
-devils-crest-primevideo 05037398be
+devils-crest-primevideo 4337c512b7
 die-biene-maja-staffel-1-rtlplus 662f2f98a8
 die-legende-der-prinzessin-kaguya-prosieben-maxx-2026-12-31 f26b9afd69
 die-parallelwelt-chroniken-des-aristokraten-crunchyroll-de-2023-04-30 a7eba59b20
@@ -585,8 +585,8 @@ dr-stone-science-future-part1 9ba24772e0
 dr-stone-science-future-part2 d0bcd5d9ea
 dragon-ball-daima-rtlplus b090bd6506
 dragon-ball-daima-toggo-plus ab828dc1c3
-dragon-ball-daima-toggo-plus-2026-12 db074886db
-dragon-ball-daima-toggo-plus-2027-01 0ea3f90854
+dragon-ball-daima-toggo-plus-2026-12 0f890bb1e2
+dragon-ball-daima-toggo-plus-2027-01 78d0d7a9b6
 dragon-ball-super-broly-crunchyroll-de-2023-07-07 1ac91bdfe8
 dragon-ball-super-super-hero-crunchyroll-de-2023-07-13 066bd87710
 dragon-ball-super-super-hero-prosieben-maxx-2026-12-31 b0e7b0db4a
@@ -728,7 +728,7 @@ kino-film-1555734 377b394b7e
 kino-film-1571521 0388e938f2
 kino-film-1600399 d0002e50a5
 kino-film-1615938 8d57ba24bc
-kino-film-1619903 76820345bd
+kino-film-1619903 9edf82af58
 kino-film-1625365 18ed2fef4b
 kino-film-1634572 43a3889ae7
 kino-film-1647603 73c649d795
@@ -975,8 +975,8 @@ pokemon-die-anfaenge-staffel-1-2-dvd 0a1bfa9edf
 pokemon-die-macht-in-uns-rtlplus e8d2b3f668
 pokemon-du-bist-dran-rtlplus 15c2c833e0
 pokemon-horizonte-s4-rtlplus 3251d246cb
-pokemon-horizonte-super-rtl-2027-01-02 8d6d059a26
-pokemon-horizonte-toggo-plus-2027-01-02 aa7c92ea7c
+pokemon-horizonte-super-rtl-2027-01-02 838ad3792f
+pokemon-horizonte-toggo-plus-2027-01-02 e7bafd5369
 pokemon-reisen-staffel-23-25-dvd 020b627cda
 pokemon-rubin-und-saphir-staffel-6-9-dvd 4bc3161305
 pokemon-schwarz-und-weiss-staffel-14-16-dvd c9e10e46fd

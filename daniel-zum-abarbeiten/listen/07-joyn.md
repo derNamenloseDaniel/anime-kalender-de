@@ -1,6 +1,6 @@
 # Joyn: was noch zu prüfen ist
 
-Stand 2027-01-01 · **keine Verweise ohne Angabe**.
+Stand 2027-01-02 · **keine Verweise ohne Angabe**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**.
 

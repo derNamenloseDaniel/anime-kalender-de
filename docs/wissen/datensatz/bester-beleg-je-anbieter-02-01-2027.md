@@ -2,7 +2,7 @@
 
 Super Wings Staffel 2 und 4 (10014353, 10016008) hatten je einen Handbeleg mit 49 und 40 deutschen Folgen und trotzdem keinen Prime-Weg. Am echten Bau (`AK_PHASE_ZUSTAND` bei `08-news-tv` und `09-3-prime`): davor und danach kein Weg, die Schwestern 10014354 und 10016744 mit nur einer Seite bekamen ihren. `checksUndYoutube` hielt je Titel und Anbieter **einen** Beleg, und `ersetztBeleg` nahm bei gleichem Datum die spätere Zeile: die gesperrte zweite Seite (B0H43XDZTD). `09-2` verwarf sie, die gute fragte niemand mehr.
 
-**Regel jetzt** (`besterWegBeleg`, `pipeline/lib/staerkste-seite.ts`; einziger Aufrufer `ergaenzeHandAdressen` in `09-2`):
+**Regel jetzt** (`besterWegBeleg`, `pipeline/lib/bester-beleg-je-anbieter.ts`; einziger Aufrufer `ergaenzeHandAdressen` in `09-2`):
 
 1. Gesperrt, nicht verfügbar oder tot: scheidet aus, verdrängt nichts.
 2. Ein Nein zum ganzen Anbieter (ohne Adresse oder an einer Suchadresse) sperrt alles, was nicht jünger ist. Gegen ein Ja an echter Seite zählt die Suche nicht.

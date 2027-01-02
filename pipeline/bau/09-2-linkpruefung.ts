@@ -11,7 +11,7 @@ import { netflixAdresseTaugt } from '../../shared/netflix-adresse-pruefung.ts'
 import { todayIso } from '../../shared/time.ts'
 import { ersetztSucheUndMeldetWeg, urteilAmWeg } from '../lib/weg-aus-beleg.ts'
 import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
-import { besterWegBeleg } from '../lib/staerkste-seite.ts'
+import { besterWegBeleg } from '../lib/bester-beleg-je-anbieter.ts'
 import { gruppiereJeKennung } from '../lib/je-kennung.ts'
 import { dubAusDeutschemKanal, ladeDeutscheKanaele } from '../lib/youtube-kanal-deutsch.ts'
 

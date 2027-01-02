@@ -118,7 +118,7 @@ try {
   pruefe('bei beiden Anbietern belegt: beide Wege', einer([ja(A, 'B0DEUTSCH1', '2026-09-01'), zeile(A, disney, '2026-12-01', { dub: true }, 'disneyplus')]), 'B0DEUTSCH1:true', `${disney}:true`)
 
   console.log('\nBaustein')
-  const { besterWegBeleg } = await import('./lib/staerkste-seite.ts')
+  const { besterWegBeleg } = await import('./lib/bester-beleg-je-anbieter.ts')
   const gefragt: string[] = []
   const liste = [ja(A, 'B0AELTER01', '2026-09-01'), gesperrt(A, 'B0GESPERRT', '2026-12-01'), ja(A, 'B0JUENGST1', '2026-11-01')] as Parameters<typeof besterWegBeleg>[0]
   const gewaehlt = besterWegBeleg(liste, (url) => gefragt.push(url.replace(AMAZON, '')) === 0)

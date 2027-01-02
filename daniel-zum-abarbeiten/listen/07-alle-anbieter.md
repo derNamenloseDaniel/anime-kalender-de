@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2027-01-02 · **7 offene Verweise** in **7 Zeilen**.
+Stand 2027-01-02 · **8 offene Verweise** in **8 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -33,8 +33,8 @@ Synchro und zweiter ohne, Zeile 4 tot.
 
 | Offen je Anbieter | Verweise |
 |---|---|
+| [Prime Video](07-primevideo.md) | 3 |
 | [Netflix](07-netflix.md) | 2 |
-| [Prime Video](07-primevideo.md) | 2 |
 | [ADN](07-adn.md) | 2 |
 | [Pluto TV](07-plutotv.md) | 1 |
 
@@ -48,7 +48,8 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 4 | 2020-06-17 | Dorohedoro | [Teuflische Anekdoten](https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13) |
 | 5 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
 | 6 | 2019-07-28 | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
-| 7 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
+| 7 | 2015-04-24 | Wolf Girl & Black Prince | [Misstrauen - Happening Kiss](https://www.amazon.de/gp/video/detail/B0HB4LWHTH) |
+| 8 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

@@ -84,7 +84,7 @@ function bau(releases: Release[], titles = new Map([[177476, titel()]])) {
   try {
     ergaenzeTermineAusNewsUndTv({ titles, releases } as unknown as Parameters<typeof ergaenzeTermineAusNewsUndTv>[0])
     const events = releases.flatMap((r) => expandEvents(r))
-    schreibeSynopsenUndReichereAn({ allTitles: [...titles.values()] as never, releases, kanalJeAdresse: new Map() })
+    schreibeSynopsenUndReichereAn({ allTitles: [...titles.values()] as never, releases, kanalJeAdresse: new Map(), istTot: () => false })
     const belegt = belegeJoynTermine([...titles.values()], releases, events)
     return { events, belegt, titles }
   } finally {

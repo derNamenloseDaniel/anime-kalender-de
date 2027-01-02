@@ -9,6 +9,8 @@ import { richteTerminAdressen } from './13-1-termin-adressen.ts'
 import { ladeRtlKatalog } from './13-1-weg-adresse-katalog.ts'
 import { kanaeleJeSeite, setzePrimeZugaenge } from './13-1-prime-kanal-abos.ts'
 import { ladeHandbelege } from '../lib/dub-confirmed.ts'
+import { gibPrimeSammelseitenImBauWeiter } from './13-1-prime-sammelseite.ts'
+import { type IstTot } from '../lib/adresse-tot.ts'
 import { setzeJoynFenster } from './13-1-joyn-fenster.ts'
 import { setzeToggoFenster } from './13-1-toggo-fenster.ts'
 import { setzeToggoSeiten } from './13-1-toggo-seiten.ts'
@@ -33,10 +35,11 @@ export interface SynopsisEintrag {
   wege?: WatchLink[]
 }
 
-export function schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdresse }: {
+export function schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdresse, istTot }: {
   allTitles: Title[]
   releases: Release[]
   kanalJeAdresse: Map<string, string | undefined>
+  istTot: IstTot
 }) {
   // Synopsen liegen getrennt, damit die Startseite nicht Megabytes laden muss.
   //
@@ -100,6 +103,7 @@ export function schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdre
   const terminAdressen = richteTerminAdressen(releases, allTitles, kanaeleJeSeite(belege), ladeRtlKatalog())
   const zugaenge = setzePrimeZugaenge(allTitles, belege)
   log(`Prime-Wege: ${zugaenge.imPrime} in Prime enthalten, ${zugaenge.nurKanaele} nur über Kanäle, ${zugaenge.ohneAngabe} ohne Angabe${zugaenge.unbekannt.length ? `; Kanäle ohne Namen: ${zugaenge.unbekannt.join(', ')}` : ''}`)
+  gibPrimeSammelseitenImBauWeiter(allTitles, istTot)
   gerichtet += terminAdressen
   if (gerichtet) log(`${gerichtet} Prime-Verweise auf die Video-Adresse gerichtet`)
   return { trenneQuelle, synopses, annKennungen, trailer }

@@ -5,14 +5,14 @@
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2027-01-02T06:01:41.757Z",
-    "lastRun": "2027-01-02T06:01:41.757Z",
+    "lastOk": "2027-01-02T08:01:49.067Z",
+    "lastRun": "2027-01-02T08:01:49.067Z",
     "lastCount": 43
   },
   "anisearch": {
-    "lastOk": "2027-01-02T04:23:48.696Z",
-    "lastRun": "2027-01-02T04:23:48.696Z",
-    "lastCount": 200
+    "lastOk": "2027-01-02T06:18:44.726Z",
+    "lastRun": "2027-01-02T06:18:44.726Z",
+    "lastCount": 158
   },
   "adn-catalog": {
     "lastOk": "2026-12-28T05:44:24.168Z",
@@ -83,7 +83,7 @@
   },
   "rohfolgen": {
     "lastOk": "2027-01-02T02:41:41.681Z",
-    "lastRun": "2027-01-02T05:30:42.873Z",
+    "lastRun": "2027-01-02T07:14:35.851Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -112,13 +112,13 @@
     "lastCount": 11
   },
   "vorfaelle": {
-    "lastOk": "2027-01-02T05:30:36.855Z",
-    "lastRun": "2027-01-02T05:30:36.855Z",
+    "lastOk": "2027-01-02T07:14:24.242Z",
+    "lastRun": "2027-01-02T07:14:24.242Z",
     "lastCount": 1
   },
   "crunchyroll-neu": {
-    "lastOk": "2027-01-02T06:01:16.778Z",
-    "lastRun": "2027-01-02T06:01:16.778Z",
+    "lastOk": "2027-01-02T08:01:22.857Z",
+    "lastRun": "2027-01-02T08:01:22.857Z",
     "lastCount": 274
   },
   "cartoons": {
@@ -138,8 +138,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2027-01-02T06:01:45.607Z",
-    "lastRun": "2027-01-02T06:01:45.607Z",
+    "lastOk": "2027-01-02T08:01:53.597Z",
+    "lastRun": "2027-01-02T08:01:53.597Z",
     "lastCount": 264
   },
   "tv-de": {
@@ -175,7 +175,7 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2027-01-02T06:01:14.550Z",
+    "lastRun": "2027-01-02T08:01:20.232Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
@@ -185,8 +185,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2027-01-02T06:01:44.137Z",
-    "lastRun": "2027-01-02T06:01:44.137Z",
+    "lastOk": "2027-01-02T08:01:52.207Z",
+    "lastRun": "2027-01-02T08:01:52.207Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -257,8 +257,8 @@
     "lastCount": 31
   },
   "tv-guide": {
-    "lastOk": "2027-01-02T06:01:45.404Z",
-    "lastRun": "2027-01-02T06:01:45.404Z",
+    "lastOk": "2027-01-02T08:01:53.587Z",
+    "lastRun": "2027-01-02T08:01:53.587Z",
     "lastCount": 488
   }
 }

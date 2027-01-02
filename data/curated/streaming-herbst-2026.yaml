@@ -42,7 +42,7 @@
 
 # Aoashi Staffel 2, deutsche Fassung: Crunchyrolls Katalog (Abruf 13.12.2026, `data/crunchyroll-dub.json`, Staffel „Staffel 2“ der Serie G4PH0WX5J)
 # führt acht deutsche Folgen mit `verfuegbarAb` 25.10., 01.11., 08.11., 15.11., 22.11., 29.11., 06.12. und 13.12.2026 (jeweils Sonntag).
-# Anime2You (26.10.2026): „Simulcast: Jeden Sonntag um 11:00 Uhr“; der Katalog stempelt ab 29.11. 09:00 UTC, deshalb keine Uhrzeit hier.
+# Anime2You (26.10.2026): „Simulcast: Jeden Sonntag um 11:00 Uhr“; der Katalog stempelt ab 29.11. 09:00 UTC (10:00), der Bau übernimmt seine Zeit je Folge (`setzeHandZeit`).
 # Der Eintrag ersetzt den abgeleiteten Termin, der am 19.12.2026 entfiel, weil AniList die Folgenzahl nicht mehr führt
 # (Block älter als 21 Tage, `termineAusJuengstem`). Folgenzahl 12 seit 20.12.2026 belegt (Katalog, siehe unten); kein `lastEpisodeDate`: das Ende steht noch aus.
 - slug: aoashi-staffel-2-crunchyroll-de-2026-10-25
@@ -54,9 +54,10 @@
   schedule:
     firstEpisodeDate: "2026-10-25"
     # Folgenzahl 12 und Folge 9 belegt (Katalog-Abruf 20.12.2026, `data/crunchyroll-dub.json`, Serie G4PH0WX5J, „Staffel 2“): `folgen` 12, `deutsch` 9,
-    # Folge 9 `verfuegbarAb` 20.12.2026 09:00 UTC; AniList: `episodes` 12, beendet. Der Handeintrag stand bei acht Beobachtungen vom 13.12. und wird vom
-    # Katalog nicht fortgeschrieben (Hand-Slug, keine `cr-<Serie>`-Kennung): darum stand Folge 9 ohne Sichtung als „≈“ da.
+    # Folge 9 `verfuegbarAb` 20.12.2026 09:00 UTC; AniList: `episodes` 12, beendet. Weitere Folgen trägt der Katalog seit 02.01.2027 selbst nach
+    # (`serieZurAdresse`: auch eine Kurzadresse wie `/de/aoashi` findet ihre Serie).
     episodeCount: 12
+    time: "11:00"
     observed:
       1: "2026-10-25"
       2: "2026-11-01"

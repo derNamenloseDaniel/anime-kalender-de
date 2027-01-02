@@ -55734,7 +55734,6 @@
       dub: true
   checkedAt: '2026-10-31'
   note: "Tonspuren: Deutsch — Amazon-Seite B0HDZW826S: alle 6 Folgen geprüft, laut Adresse Staffel 24, zugang=kauf, gti=amzn1.dv.gti.d347ee21-e2c1-4d74-b542-a9053e9de0c9 — „Der Stier aus Stein“ bis „Yaksi Gozen“"
-
 # --- Aus dem Browser gemeldet, abgeholt am 2027-01-02 ---
 
 - anilistId: 145139
@@ -55826,3 +55825,33 @@
   dub: false
   checkedAt: '2026-10-15'
   note: "Folgen 1–13 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original], th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 12 und 24, dazwischen nicht geprüft — Folge 24: Wunsch — Netflix: Staffel 2"
+# --- Aus dem Browser gemeldet, abgeholt am 2027-01-02 ---
+
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0CB1VTN1K
+  dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0CB1VTN1K: alle 7 Folgen geprüft, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, laut Adresse Staffel 19, zugang=kauf, gti=amzn1.dv.gti.8e584857-ab5b-4d18-97da-924693814948"
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0CPNYBKD5
+  dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0CPNYBKD5: alle 6 Folgen geprüft, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, laut Adresse Staffel 22, zugang=kauf, gti=amzn1.dv.gti.39a90680-1763-4d94-aac1-1d09653d5da0"
+- anilistId: 5000006
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 6"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0H1Z6HM7X
+  dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0H1Z6HM7X: alle 7 Folgen geprüft, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, laut Adresse Staffel 23, zugang=kauf, gti=amzn1.dv.gti.9c300393-8765-4624-b921-701efdf47afd"
+- anilistId: 5000006
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 6"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0HDZW826S
+  dub: true
+  checkedAt: '2026-10-31'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High — Amazon-Seite B0HDZW826S: alle 6 Folgen geprüft, Abos: keine Angabe — Staffel nicht im Bestand, Titel von der Seite gelesen, laut Adresse Staffel 24, zugang=kauf, gti=amzn1.dv.gti.d347ee21-e2c1-4d74-b542-a9053e9de0c9"

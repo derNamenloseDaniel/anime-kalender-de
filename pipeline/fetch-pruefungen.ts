@@ -60,6 +60,8 @@ import { staffelEinsFremdeSeite } from './lib/pruefungen-staffel-eins.ts'
 import { nimmStaffelseiten } from './lib/pruefungen-staffelseite.ts'
 import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
 import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
+import { ueberAbschnitt } from './lib/pruefungen-abschnitt.ts'
+import { warumOffen } from './lib/pruefungen-offen.ts'
 import { meldungsArchiv, ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
 import { merkeAnbieterStruktur } from './lib/anbieter-struktur-merken.ts'
 import { ergaenzeVorschlagsAdressen } from './lib/pruefungen-adressen-ergaenzen.ts'
@@ -592,7 +594,7 @@ for (const gruppe of jeAdresse.values()) {
   const anbieterStaffeln = eigene ?? leseAnbieterStaffeln(gruppe)
   staffeln = staffelnMitAdresse(anbieterStaffeln, staffeln, staffelnDerAdresse(liste, nachUrl.get(schluesselAdresse(p.url)) ?? []))
   /* Beginnt die Liste nicht bei Staffel 1, ordnet die Staffelsumme zu, wenn Folgentitel sie bestätigen (F100). */
-  const summe = summeFuerGruppe(gruppe, anbieterStaffeln, staffeln)
+  let summe = summeFuerGruppe(gruppe, anbieterStaffeln, staffeln)
 
   /**
    * Die Meldungen den Staffeln zuschlagen, je eine Liste von Bereichen.
@@ -600,7 +602,7 @@ for (const gruppe of jeAdresse.values()) {
    * Ohne die Aufteilung des Anbieters bleibt es beim alten Weg: Bereiche über
    * die ganze Reihe, danach über die Folgenzahlen verteilt.
    */
-  const { jeStaffel, notizJeStaffel, ueberFolgentitel: ueberTitel, alleUeberFolgentitel } = verteileMeldungen(gruppe, anbieterStaffeln, staffeln, (grund) => liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Folgentitel widersprechen sich — ${grund}`, ids, 'Meldung des Blocks prüfen'), summe?.ok ? summe.versatz : undefined)
+  const { jeStaffel, notizJeStaffel, ueberFolgentitel: ueberTitel, alleUeberFolgentitel, zuPruefen } = verteileMeldungen(gruppe, anbieterStaffeln, staffeln, undefined, summe?.ok ? summe.versatz : undefined)
   ueberFolgentitel += ueberTitel
 
   /**
@@ -617,44 +619,34 @@ for (const gruppe of jeAdresse.values()) {
   for (const x of gruppe) if (!riegelIds.has(x.id)) uebernimmRoh(anbieterRoh, x as unknown as RohMeldung)
 
   /* Ein Cartoon mit vielen Disney+-Staffeln: jede zählt für sich, statt alle übereinander (Die Simpsons, 27.12.2026). */
-  const { cartoon, nichtAngekommen } = ausReihe ? { cartoon: ausReihe, nichtAngekommen: [] } : ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
-  const summenGrund = staffeln.length === 1 && !cartoon && !alleUeberFolgentitel ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
-  if (summenGrund && gruppe.some((x) => x.folge_nr != null)) {
-    liegenGeblieben(offenGeblieben, ohneZuordnung, p, summenGrund, ids, 'Folgenzählung klären')
-    continue
-  }
+  const { cartoon: jeEigener, nichtAngekommen } = ausReihe ? { cartoon: ausReihe, nichtAngekommen: [] } : ordneJeStaffel({ gruppe, ids, liste, staffeln, anbieterStaffeln })
+  const summenGrund = staffeln.length === 1 && !jeEigener && !alleUeberFolgentitel ? summePasstNicht(staffeln[0]!.folgen, anbieterStaffeln, weitere) : null
 
   const geordnet = ordneNachAnbieterStaffeln({ anbieterStaffeln, staffeln })
   const { zuordnung } = geordnet
   /* Aus einer geerbten Liste folgt kein „führt er nicht" (`erbtStaffelliste`). */
   const nichtGefuehrt: typeof geordnet.nichtGefuehrt = anbieterStaffeln && !eigene ? new Set() : geordnet.nichtGefuehrt
 
-  /**
-   * Eine Meldung, die niemand zuordnen kann, ist trotzdem Arbeit gewesen.
-   *
-   * Bei „My Hero Academia" führt Netflix sieben Staffeln, an unserer Adresse
-   * hängen zwei Einträge — die Paarung verweigert sich zu Recht. Ohne diesen
-   * Zweig wäre Daniels Befund („Staffel 7, Folge 170, kein deutscher Ton")
-   * lautlos verfallen, obwohl er die eigentliche Auskunft enthält: Uns fehlen
-   * fünf Verweise, und die Serie läuft dort weiter, als wir wissen.
-   */
-  // Ein Problemtext neben gültigen Paaren ist nur eine Anmerkung — abgebrochen
-  // wird erst, wenn gar keine Zuordnung zustande kam.
-  if (!cartoon && zuordnung?.problem && !zuordnung.paare.length && !summe?.ok && gruppe.some((x) => x.folge_nr != null)) {
-    const name = p.serientitel ?? p.titel ?? ''
-    ohneZuordnung.push({
-      url: p.url,
-      name: name ? `${name} — ${zuordnung.problem}` : zuordnung.problem,
-      plattform: p.plattform,
-      befund: gruppe.map((x) => `St.${x.staffel ?? '?'}/Flg.${x.folge_nr ?? '?'} ${x.befund}`).join(', '),
-      vorschlag: ids,
-      zuTun: 'Staffelaufteilung des Anbieters klären',
-    })
-    offenGeblieben.push(`${p.url} — ${zuordnung.problem}`)
+  const adnJeTitel = gewaehlt ?? (p.plattform === 'adn' ? bereicheJeAdnTitel(gruppe, staffeln, ladeAdnStaffelzuordnung()) : undefined)
+  const offen = jeEigener ? null : warumOffen({ gruppe, ids, anbieterStaffeln, jeStaffel, nichtGefuehrt, zuordnung, summenGrund, summeTraegt: Boolean(summe?.ok), zuPruefen })
+  /* Passt die Liste als Ganzes nicht, sucht jede Anbieter-Staffel für sich ihren Abschnitt bei uns (`staffel-abschnitt.ts`). */
+  const abschnitt = offen && ueberAbschnitt({ p, gruppe, ids, liste, reiheVon, anbieterStaffeln: anbieterStaffeln ?? [], belege: handbelege })
+  if (abschnitt?.art === 'schon') {
+    for (const x of gruppe) erledigteIds.add(x.id)
     continue
   }
+  if (offen && abschnitt?.art !== 'titel') {
+    liegenGeblieben(offenGeblieben, ohneZuordnung, p, [offen.grund, abschnitt?.grund].filter(Boolean).join(' — '), ids, abschnitt?.zuTun ?? offen.zuTun)
+    continue
+  }
+  const imAbschnitt = abschnitt?.art === 'titel' ? abschnitt : undefined
+  for (const grund of imAbschnitt ? [] : zuPruefen) liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Folgentitel widersprechen sich — ${grund}`, ids, 'Meldung des Blocks prüfen')
+  const cartoon = imAbschnitt?.cartoon ?? jeEigener
+  if (imAbschnitt) {
+    ids = [imAbschnitt.id]
+    summe = imAbschnitt.umrechnung
+  }
 
-  const adnJeTitel = gewaehlt ?? (p.plattform === 'adn' ? bereicheJeAdnTitel(gruppe, staffeln, ladeAdnStaffelzuordnung()) : undefined)
   const verteilbar = adnJeTitel !== undefined || (bereiche.length > 0 && staffeln.length > 1 && !anbieterStaffeln)
 
   for (const id of ids) {

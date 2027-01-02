@@ -194,6 +194,7 @@ pipeline/check-belegstaerke.ts
 pipeline/check-bereich-auge-lauf.ts
 pipeline/check-bereich-auge.ts
 pipeline/check-berlin-zeit.ts
+pipeline/check-bester-beleg-je-anbieter.ts
 pipeline/check-bestand-delta-entfernt.ts
 pipeline/check-bestand-vorher.ts
 pipeline/check-bild-und-synchro.ts
@@ -1057,6 +1058,7 @@ pipeline/check-tmdb-folgen-404-lauf.ts
 pipeline/check-tmdb-folgen-404.ts
 pipeline/check-tmdb-folgen-auswahl.ts
 pipeline/check-tmdb-folgen-lauf.ts
+tools/tmdb-folgen-laufend.test.ts
 pipeline/check-tmdb-folgen-liste.ts
 pipeline/check-tmdb-folgen-luecke-lauf.ts
 pipeline/check-tmdb-folgen-luecke.ts
@@ -1470,4 +1472,7 @@ pipeline/check-anbieterstaffeln-reihe.ts
 pipeline/check-staffel-zeichen.ts
 pipeline/check-titel-unter-mehreren.ts
 pipeline/check-titel-unter-mehreren-lauf.ts
+pipeline/check-staffel-abschnitt.ts
+pipeline/check-staffel-abschnitt-lauf.ts
+pipeline/check-zuordner-gegenprobe.ts
 pipeline/check-dub-seitenadresse.ts

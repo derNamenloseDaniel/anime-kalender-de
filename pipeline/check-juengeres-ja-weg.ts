@@ -61,7 +61,7 @@ function wegBleibt(zeilen: string[]): boolean {
     youtubeBefunde: {},
     belegFuer: (id, plattform) => (id === 140960 && plattform === 'disneyplus' ? check : undefined),
     vonHandBelegtAm: new Map(),
-    checks: new Map(),
+    alleChecks: [],
     vorherTitles: [],
   })
   return titel.streams.some((s) => s.url === SPY_URL)

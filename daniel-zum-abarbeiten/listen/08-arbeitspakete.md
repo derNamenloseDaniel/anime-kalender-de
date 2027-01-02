@@ -1,6 +1,6 @@
 # Arbeitspakete: Wo läuft es wirklich auf Deutsch?
 
-Stand 2027-01-02 · **9 offene Verweise** in **9 Zeilen**,
+Stand 2027-01-02 · **8 offene Verweise** in **8 Zeilen**,
 aufgeteilt in **1 Pakete** zu je 20.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Derselbe Bestand wie in
@@ -31,16 +31,15 @@ Mehrere Einträge in einer Zeile werden mit Punkt getrennt in derselben Reihenfo
 beantwortet (`1.0` = erster ja, zweiter nein). Eine einzelne Angabe gilt für alle Einträge
 der Zeile. Beispiel für ein ganzes Paket: `1-x 2-1 3-1.0 4-x`.
 
-## Paket 1 — Zeilen 1 bis 9
+## Paket 1 — Zeilen 1 bis 8
 
 | # | Anbieter | Reihe | Noch zu bestätigen |
 |---|---|---|---|
 | 1 | ADN | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
-| 2 | Netflix | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.netflix.com/title/81099976) |
-| 3 | Prime Video | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
-| 4 | Pluto TV | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
-| 5 | Netflix | My Hero Academia | [Vigilantes Staffel 2](https://www.netflix.com/title/82036361) |
-| 6 | Prime Video | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
-| 7 | Prime Video | The Asterisk War | [II](https://www.amazon.de/gp/video/detail/B0C7JVLPDR) |
-| 8 | ADN | Dorohedoro | [Teuflische Anekdoten](https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13) |
-| 9 | Prime Video | Wolf Girl & Black Prince | [Misstrauen - Happening Kiss](https://www.amazon.de/gp/video/detail/B0HB4LWHTH) |
+| 2 | Prime Video | Titipo: Der kleine Zug | [Titipo Titipo 2](https://www.amazon.de/gp/video/detail/B0FVF9T7ZP) |
+| 3 | Pluto TV | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
+| 4 | Netflix | My Hero Academia | [Vigilantes Staffel 2](https://www.netflix.com/title/82036361) |
+| 5 | Prime Video | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
+| 6 | Prime Video | The Asterisk War | [II](https://www.amazon.de/gp/video/detail/B0C7JVLPDR) |
+| 7 | ADN | Dorohedoro | [Teuflische Anekdoten](https://animationdigitalnetwork.com/de/video/1375-dorohedoro/31275-ova-13) |
+| 8 | Prime Video | Wolf Girl & Black Prince | [Misstrauen - Happening Kiss](https://www.amazon.de/gp/video/detail/B0HB4LWHTH) |

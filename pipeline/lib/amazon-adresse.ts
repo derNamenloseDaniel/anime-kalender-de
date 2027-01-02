@@ -129,5 +129,12 @@ export function kanalAusNotiz(notiz: string | null | undefined): string | undefi
   return namen.size === 1 ? [...namen][0] : undefined
 }
 
+/** Die Zugangsart, die die Erweiterung auf der Seite gemessen hat („zugang=abo_und_kauf“); was im Abo läuft, heißt Abo. */
+export function zugangAusNotiz(notiz: string | null | undefined): 'abo' | 'kauf' | undefined {
+  const z = /zugang=([a-z_]+)/.exec(notiz ?? '')?.[1]
+  if (z === 'abo' || z === 'abo_und_kauf') return 'abo'
+  return z === 'kauf' || z === 'kauf_oder_leihe' ? 'kauf' : undefined
+}
+
 /** Suchadresse statt Produktseite. */
 export const SUCHADRESSE = /amazon\.[a-z.]+\/s\?|[?&]k=/i

@@ -39,6 +39,9 @@ export function gtiAus(url: string | undefined): string | undefined {
   return GTI.exec(url ?? '')?.[1]
 }
 
+/** Die gti, die die Erweiterung auf der Seite gelesen und in die Notiz geschrieben hat. */
+export const gtiAusNotiz = (notiz: string | null | undefined): string | undefined => /\bgti=(amzn1\.dv\.gti\.[0-9a-f-]{36})/.exec(notiz ?? '')?.[1]
+
 /** `amazon.de/dp/amzn1.dv.gti.…`: So kommt eine Meldung an, deren Seitenkennung selbst die gti ist. */
 const GTI_IM_PFAD = /\/(amzn1\.dv\.gti\.[0-9a-f-]{36})(?=[/?#]|$)/
 

@@ -1,18 +1,18 @@
 {
   "adn": {
-    "lastOk": "2027-01-01T04:08:57.241Z",
-    "lastRun": "2027-01-01T04:08:57.241Z",
+    "lastOk": "2027-01-02T04:08:18.401Z",
+    "lastRun": "2027-01-02T04:08:18.401Z",
     "lastCount": 0
   },
   "anime2you": {
-    "lastOk": "2027-01-02T04:01:54.611Z",
-    "lastRun": "2027-01-02T04:01:54.611Z",
+    "lastOk": "2027-01-02T06:01:41.757Z",
+    "lastRun": "2027-01-02T06:01:41.757Z",
     "lastCount": 43
   },
   "anisearch": {
-    "lastOk": "2027-01-01T06:11:54.029Z",
-    "lastRun": "2027-01-01T06:11:54.029Z",
-    "lastCount": 87
+    "lastOk": "2027-01-02T04:23:48.696Z",
+    "lastRun": "2027-01-02T04:23:48.696Z",
+    "lastCount": 200
   },
   "adn-catalog": {
     "lastOk": "2026-12-28T05:44:24.168Z",
@@ -57,9 +57,9 @@
     "lastCount": 400
   },
   "motn-changes": {
-    "lastOk": "2027-01-01T04:08:58.408Z",
-    "lastRun": "2027-01-01T04:08:58.408Z",
-    "lastCount": 18
+    "lastOk": "2027-01-02T04:08:21.055Z",
+    "lastRun": "2027-01-02T04:08:21.055Z",
+    "lastCount": 35
   },
   "motn": {
     "lastOk": "2027-01-02T04:04:03.193Z",
@@ -83,7 +83,7 @@
   },
   "rohfolgen": {
     "lastOk": "2027-01-02T02:41:41.681Z",
-    "lastRun": "2027-01-02T03:09:09.686Z",
+    "lastRun": "2027-01-02T05:30:42.873Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -102,9 +102,9 @@
     "lastCount": 1
   },
   "justwatch-audio": {
-    "lastOk": "2027-01-01T04:26:28.906Z",
-    "lastRun": "2027-01-01T04:26:28.906Z",
-    "lastCount": 2
+    "lastOk": "2027-01-02T04:23:42.835Z",
+    "lastRun": "2027-01-02T04:23:42.835Z",
+    "lastCount": 3
   },
   "crunchyroll-offene": {
     "lastOk": "2026-12-22T20:09:08.912Z",
@@ -112,24 +112,25 @@
     "lastCount": 11
   },
   "vorfaelle": {
-    "lastOk": "2027-01-02T03:08:59.235Z",
-    "lastRun": "2027-01-02T03:08:59.235Z",
+    "lastOk": "2027-01-02T05:30:36.855Z",
+    "lastRun": "2027-01-02T05:30:36.855Z",
     "lastCount": 1
   },
   "crunchyroll-neu": {
-    "lastOk": "2027-01-02T04:01:25.422Z",
-    "lastRun": "2027-01-02T04:01:25.422Z",
+    "lastOk": "2027-01-02T06:01:16.778Z",
+    "lastRun": "2027-01-02T06:01:16.778Z",
     "lastCount": 274
   },
   "cartoons": {
-    "lastOk": "2027-01-01T04:19:03.472Z",
-    "lastRun": "2027-01-01T04:19:03.472Z",
-    "lastCount": 5
+    "lastOk": "2027-01-02T04:15:34.161Z",
+    "lastRun": "2027-01-02T04:15:34.161Z",
+    "lastCount": 0,
+    "leerSeit": "2027-01-02T04:15:34.161Z"
   },
   "trailer": {
-    "lastOk": "2027-01-01T04:21:58.254Z",
-    "lastRun": "2027-01-01T04:21:58.254Z",
-    "lastCount": 4
+    "lastOk": "2027-01-02T04:18:17.419Z",
+    "lastRun": "2027-01-02T04:18:17.419Z",
+    "lastCount": 3
   },
   "wikidata-titel": {
     "lastOk": "2026-12-28T05:06:12.568Z",
@@ -137,9 +138,9 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2027-01-02T04:01:58.982Z",
-    "lastRun": "2027-01-02T04:01:58.982Z",
-    "lastCount": 283
+    "lastOk": "2027-01-02T06:01:45.607Z",
+    "lastRun": "2027-01-02T06:01:45.607Z",
+    "lastCount": 264
   },
   "tv-de": {
     "lastOk": "2026-11-05T23:04:13.126Z",
@@ -148,13 +149,13 @@
     "lastError": "gesperrt (HTTP 403)"
   },
   "toggo": {
-    "lastOk": "2027-01-02T01:55:10.663Z",
-    "lastRun": "2027-01-02T01:55:10.663Z",
+    "lastOk": "2027-01-02T04:09:21.553Z",
+    "lastRun": "2027-01-02T04:09:21.553Z",
     "lastCount": 29
   },
   "wikipedia-folgen": {
-    "lastOk": "2027-01-01T04:12:21.264Z",
-    "lastRun": "2027-01-01T04:12:21.264Z",
+    "lastOk": "2027-01-02T04:11:46.833Z",
+    "lastRun": "2027-01-02T04:11:46.833Z",
     "lastCount": 10
   },
   "kinoheld": {
@@ -174,7 +175,7 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2027-01-02T04:01:22.645Z",
+    "lastRun": "2027-01-02T06:01:14.550Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
@@ -184,19 +185,19 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2027-01-02T04:01:57.466Z",
-    "lastRun": "2027-01-02T04:01:57.466Z",
+    "lastOk": "2027-01-02T06:01:44.137Z",
+    "lastRun": "2027-01-02T06:01:44.137Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
   "beleg-lesungen": {
-    "lastOk": "2027-01-01T04:07:34.267Z",
-    "lastRun": "2027-01-01T04:07:34.267Z",
-    "lastCount": 60
+    "lastOk": "2027-01-02T04:06:50.018Z",
+    "lastRun": "2027-01-02T04:06:50.018Z",
+    "lastCount": 59
   },
   "anisearch-dubs": {
-    "lastOk": "2027-01-01T04:01:02.542Z",
-    "lastRun": "2027-01-01T04:01:02.542Z",
+    "lastOk": "2027-01-02T04:01:09.287Z",
+    "lastRun": "2027-01-02T04:01:09.287Z",
     "lastCount": 12030
   },
   "anisearch-eintraege": {
@@ -205,14 +206,15 @@
     "lastCount": 400
   },
   "anisearch-zuordnung": {
-    "lastOk": "2027-01-01T04:24:20.818Z",
-    "lastRun": "2027-01-01T04:24:20.818Z",
-    "lastCount": 18657
+    "lastOk": "2027-01-02T04:23:50.136Z",
+    "lastRun": "2027-01-02T04:23:50.136Z",
+    "lastCount": 18658
   },
   "cartoon-reihen": {
-    "lastOk": "2027-01-01T04:20:20.802Z",
-    "lastRun": "2027-01-01T04:20:20.802Z",
-    "lastCount": 2
+    "lastOk": "2027-01-02T04:16:53.101Z",
+    "lastRun": "2027-01-02T04:16:53.101Z",
+    "lastCount": 0,
+    "leerSeit": "2027-01-02T04:16:53.101Z"
   },
   "tmdb-poster": {
     "lastOk": "2026-12-22T19:24:44.044Z",
@@ -245,18 +247,18 @@
     "lastCount": 14991
   },
   "wikipedia-sprecher": {
-    "lastOk": "2027-01-01T04:14:53.893Z",
-    "lastRun": "2027-01-01T04:14:53.893Z",
+    "lastOk": "2027-01-02T04:11:47.474Z",
+    "lastRun": "2027-01-02T04:11:47.474Z",
     "lastCount": 74
   },
   "animationsfilme": {
-    "lastOk": "2027-01-01T04:20:16.206Z",
-    "lastRun": "2027-01-01T04:20:16.206Z",
-    "lastCount": 15
+    "lastOk": "2027-01-02T04:16:50.511Z",
+    "lastRun": "2027-01-02T04:16:50.511Z",
+    "lastCount": 31
   },
   "tv-guide": {
-    "lastOk": "2027-01-02T04:01:58.969Z",
-    "lastRun": "2027-01-02T04:01:58.969Z",
+    "lastOk": "2027-01-02T06:01:45.404Z",
+    "lastRun": "2027-01-02T06:01:45.404Z",
     "lastCount": 488
   }
 }

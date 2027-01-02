@@ -23,6 +23,9 @@ import { erstausgabenVonHand, setzeCartoonErstausgabe, wendeCartoonBelegeAn } fr
 import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { OUT } from './grundlagen.ts'
 import { adresseBeim, kanalStattAnbieter } from './westlich-adressen.ts'
+import { filmUmzuege, mitUmgezogenenFilmen } from './film-umzug.ts'
+import { ladeUmzug, merkeAbgaenge } from './umzug.ts'
+import { ladeVorstand } from '../lib/vorstand.ts'
 
 export const FILME_AUSGABE = 'animationsfilme.json'
 
@@ -164,14 +167,18 @@ export function schreibeAnimationsfilme(anime: Title[]): Release[] {
     return []
   }
   const ohneSynchro = readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])
-  const index = animeFilmIndex([...anime, ...ohneSynchro].map(mitGezeigterLaufzeit), mitHandvorrang(readJson('data/tmdb-titles.json', {})))
+  const alleAnime = [...anime, ...ohneSynchro]
+  const tmdbTitel = mitHandvorrang(readJson('data/tmdb-titles.json', {}))
+  const index = mitUmgezogenenFilmen(animeFilmIndex(alleAnime.map(mitGezeigterLaufzeit), tmdbTitel), ladeUmzug(), alleAnime)
   const gemerkt = mitGefuehrtemStart(roh, readJson<Release[]>(`${OUT}/releases.json`, []))
   const { titel, filme } = baueFilmTitel(gemerkt, index, loadDubChecks(), todayIso())
   const erst = setzeCartoonErstausgabe(titel, erstausgabenVonHand(true))
   if (erst.uebersprungen.length) warn(`${erst.uebersprungen.length} Film-Erstausgaben nicht gesetzt (Film fehlt in ${FILME_AUSGABE}, Quelle oder Datum fehlt): ${erst.uebersprungen.join(', ')}`)
   const releases = filmKinoReleases(filme, new Set(titel.filter(synchroBelegt).map((t) => t.id)))
   vergibSeiten(titel, new Set(releases.map((r) => r.titleId)))
+  const vorher = ladeVorstand<Title[]>(`${OUT}/${FILME_AUSGABE}`)
   writeJson(`${OUT}/${FILME_AUSGABE}`, [...titel].sort((a, b) => (b.jpYear ?? 0) - (a.jpYear ?? 0) || b.id - a.id))
+  merkeAbgaenge(vorher, titel, filmUmzuege(Object.values(roh), index, alleAnime, tmdbTitel))
   log(`${titel.length} westliche Animationsfilme geschrieben, ${releases.length} Kinotermine`)
   return releases
 }

@@ -47,6 +47,9 @@ import type { Title } from '../shared/types.ts'
 import { belegGruende, entfernterBelegSchluessel, findeAuffaelliges, kanalTitelMenge, messen, neueBelege, type Kennzahlen, type LinkAbgaenge } from './lib/bestand-delta.ts'
 import { kuerzeZeilen, staffelParameter } from './lib/bestand-betroffen.ts'
 import { ausHead, verschwunden, type Stand } from './lib/bestand-fehlt.ts'
+import { abgangsGrund, seitenOhneWeiterleitung } from './lib/bestand-seiten.ts'
+import { ladeAlteSeiten, ladeEigeneAk } from './lib/alte-seiten.ts'
+import { ladeUmzug } from './bau/umzug.ts'
 import type { DataMeta } from '../shared/meta-typ.ts'
 import { bestandAusCommit, handBelegFuer, linkAbgaenge, linkLage } from './lib/bestand-link-abgang.ts'
 import { betroffeneZeilen, klassifiziereVerluste, verlorenAus, verlustBefunde, wiederDa, type ProtokollEintrag, type Quellen, type Verluste } from './lib/bestand-verluste.ts'
@@ -94,6 +97,8 @@ const titelJetzt = einmal((): Title[] => {
   const roh = lies<Title[] | Record<string, Title>>('public/data/titles.json', [])
   return Array.isArray(roh) ? roh : Object.values(roh)
 })
+/** Der Hauptbestand in `HEAD`, also vor diesem Bau. */
+const titelAusgeliefert = einmal(() => ausHead<Title>(ROOT, 'titles'))
 const summeJetzt = einmal(() => bestandsSumme(ROOT))
 /** Samt gesperrter Staffelseiten: Gefragt wird hier nach genau einer Adresse oder nach Kanal-Titeln, nie nach „nicht verfügbar“ je Anbieter. */
 const handbelege = einmal(() => mitGesperrten(ladeHandbelege()))
@@ -193,11 +198,26 @@ function betroffen(rot: boolean, verluste: Verluste | undefined): string[] | und
 
 /** Titel und kommende Termine, die gegenüber dem ausgelieferten Stand (`HEAD`) fehlen, je mit Grund. */
 function verschwundenSeitAuslieferung(): string[] {
-  const vorher: Stand = { titel: ausHead(ROOT, 'titles'), releases: ausHead(ROOT, 'releases') }
+  const vorher: Stand = { titel: titelAusgeliefert(), releases: ausHead(ROOT, 'releases') }
   const jetzt: Stand = { titel: titelJetzt(), releases: lies<Stand['releases']>('public/data/releases.json', []) }
   const kennungen = lies<{ titel?: number[][] }>('data/kennungen.json', {}).titel ?? []
   const erklaert = new Set([...lies<Title[]>('public/data/ohne-synchro.json', []).map((x) => x.id), ...umgeleiteteKennungen(kennungen)])
   return verschwunden({ vorher, jetzt, erklaert, zurueckgestellt: lies<Partial<DataMeta>>('public/data/meta.json', {}).quarantaene ?? [], heute: todayIso() })
+}
+
+/** Titelseiten, die es gegenüber dem ausgelieferten Stand (`HEAD`) nicht mehr gibt und die nirgendwohin führen. */
+function seitenSeitAuslieferung(): ReturnType<typeof seitenOhneWeiterleitung> {
+  const westlich = [...lies<Title[]>('public/data/cartoons.json', []), ...lies<Title[]>('public/data/animationsfilme.json', [])]
+  const kennungen = lies<{ titel?: number[][] }>('data/kennungen.json', {}).titel ?? []
+  return seitenOhneWeiterleitung({
+    vorher: [...titelAusgeliefert(), ...ausHead<Title>(ROOT, 'cartoons'), ...ausHead<Title>(ROOT, 'animationsfilme')],
+    jetzt: [...titelJetzt(), ...westlich],
+    erreichbar: new Set([...umgeleiteteKennungen(kennungen), ...[...titelJetzt(), ...westlich, ...lies<Title[]>('public/data/ohne-synchro.json', [])].map((t) => t.id)]),
+    umzug: ladeUmzug(),
+    alteSeiten: ladeAlteSeiten(),
+    akJeTitel: ladeEigeneAk(),
+    grund: abgangsGrund(lies('data/cartoons.json', {}), lies('data/animationsfilme.json', {}), todayIso()),
+  })
 }
 
 const dateiText = () => (existsSync(DATEI) ? readFileSync(DATEI, 'utf8') : '')
@@ -226,6 +246,9 @@ if (!args.includes('--verwerfen')) {
   const { auffaellig, erklaert } = findeAuffaelliges(jetzt, vorher, abgang.verschoben, belegGruendeAusDateien(), link, abgang.zusammengelegt, einzeln && verlustBefunde(einzeln))
   erklaert.push(...luecken(seit))
   auffaellig.push(...verschwundenSeitAuslieferung())
+  const seiten = seitenSeitAuslieferung()
+  auffaellig.push(...seiten.auffaellig)
+  erklaert.push(...seiten.erklaert)
   const titelWeg = einzeln ? einzeln.titel.map((t) => t.id).slice(0, 10) : abgang.weg
   const verloren = einzeln ? verlorenAus(einzeln) : []
   const zurueck = wiederDa(offeneVerluste(bisher), titelJetzt())

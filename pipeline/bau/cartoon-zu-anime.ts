@@ -12,11 +12,10 @@ import { ladeKanalWissen } from '../lib/kanal-wissen.ts'
 import { ladeQuarantaene } from '../lib/quarantaene.ts'
 import { fuelleWegAdressen } from './11-2-8-weg-adresse-aus-jw.ts'
 import { OUT } from './grundlagen.ts'
+import { ladeUmzug, mitNeuenUmzuegen, UMZUG_DATEI } from './umzug.ts'
+import { merkeAlteSeiten } from '../lib/alte-seiten.ts'
 import { adressenAusJustwatch, kanalStattAnbieter } from './westlich-adressen.ts'
 import { urteilJaJeWeg, urteilSchliesstSpaeteLuecken } from './urteil-schliesst-luecken.ts'
-
-/** Gedächtnis der umgezogenen Cartoons als `[Cartoon-Kennung, Anime-Kennung]` (bei `SERIE_VON_HAND` die Kennung des bleibenden Cartoons); es wächst nur, damit gemerkte Titel auch nach einem Abruf ohne den Cartoon umziehen. */
-export const UMZUG_DATEI = 'data/cartoon-umzug.json'
 
 /** Die Dateien, in denen ein Anime-Titel steht (`titles-core.json` ist ein Ausschnitt von `titles.json`, `woche.json` wird danach aus ihm geschnitten). */
 const ANIME_DATEIEN = ['titles.json', 'ohne-synchro.json', 'titles-core.json']
@@ -130,7 +129,7 @@ export function ordneCartoonsZuAnime(istTot: AdressQuellen['istTot'], releases: 
   const alle = readJson<Title[]>(`${OUT}/cartoons.json`, [])
   if (!alle.length) return
   const anime = [...readJson<Title[]>(`${OUT}/titles.json`, []), ...readJson<Title[]>(`${OUT}/ohne-synchro.json`, [])]
-  const bisher = readJson<[number, number][]>(UMZUG_DATEI, [])
+  const bisher = ladeUmzug()
   const zurueck = new Set(ladeQuarantaene().map((e) => e.titleId))
   const wartet = new Set(bisher.filter(([, a]) => zurueck.has(a)).map(([c]) => c))
   const cartoons = alle.filter((c) => !wartet.has(c.id))
@@ -142,11 +141,14 @@ export function ordneCartoonsZuAnime(istTot: AdressQuellen['istTot'], releases: 
   const weg = new Set(zwillinge.map((z) => z.cartoonId))
   const mitBeleg = loadDubChecks().filter((b) => weg.has(b.anilistId))
   if (mitBeleg.length) warn(`Handbeleg(e) für umgezogene Cartoons ${[...new Set(mitBeleg.map((b) => b.anilistId))].join(', ')} — auf den Anime-Titel umhängen`)
-  if (weg.size || cartoons.length < alle.length) writeJson(`${OUT}/cartoons.json`, cartoons.filter((c) => !weg.has(c.id)))
-  const bekannt = new Set(bisher.map(([c]) => c))
+  const bleiben = cartoons.filter((c) => !weg.has(c.id))
+  if (bleiben.length < alle.length) {
+    writeJson(`${OUT}/cartoons.json`, bleiben)
+    merkeAlteSeiten(alle, bleiben)
+  }
   const neue = [...zwillinge.map((z): [number, number] => [z.cartoonId, z.zwilling]), ...umzuegeDoppelter(cartoons)]
-  const umzug = [...bisher, ...neue.filter(([c]) => !bekannt.has(c))]
-  if (umzug.length !== bisher.length) writeJson(UMZUG_DATEI, umzug)
+  const umzug = mitNeuenUmzuegen(bisher, neue)
+  if (JSON.stringify(umzug) !== JSON.stringify(bisher)) writeJson(UMZUG_DATEI, umzug)
   /* Die Anbieter kommen aus dem Cartoon (mit JustWatch-Adresse); ist er schon aus `cartoons.json`, aus dem rohen TMDB-Eintrag. */
   const rohAlle = readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {})
   meldeOhneKandidat(cartoons, anime, rohAlle, [...zwillinge, ...unsicher].map((z) => z.cartoonId))

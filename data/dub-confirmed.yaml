@@ -55710,3 +55710,41 @@
   dub: true
   checkedAt: '2027-01-02'
   note: "Folgen 1–24 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], fr|Französisch, es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 24, dazwischen nicht geprüft — Folge 24: Invasion vom Mond"
+
+# --- Aus dem Browser gemeldet, abgeholt am 2027-01-02 ---
+
+- anilistId: 145139
+  title: "Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0G58HZ8PY
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-24'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), 中文 — Amazon-Seite B0G58HZ8PY: alle 11 Folgen geprüft, Abos: FVOD, aniversede, rtlde, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.7e7bb8bd-931b-487d-8091-7b4bd5ddc503 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+- anilistId: 20923
+  title: "Food Wars! Shokugeki no Soma"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0GJ5H3GVC
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-25'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GJ5H3GVC: alle 24 Folgen geprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.3ee9e567-183d-49e6-8ccb-d68c6943121a — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+- anilistId: 145139
+  title: "Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0G58HZ8PY
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), 中文 — Amazon-Seite B0G58HZ8PY: alle 11 Folgen geprüft, Abos: FVOD, aniversede, rtlde, crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.7e7bb8bd-931b-487d-8091-7b4bd5ddc503 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+
+- anilistId: 20923
+  title: "Food Wars! Shokugeki no Soma"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0GJ5H3GVC
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-12-28'
+  note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GJ5H3GVC: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.3ee9e567-183d-49e6-8ccb-d68c6943121a — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"

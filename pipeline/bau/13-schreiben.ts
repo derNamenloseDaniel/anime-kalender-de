@@ -86,6 +86,12 @@ function setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot }: Pic
   log(`Vor der Rückkehr gemessen: ${alt.size} Titel und Anbieter, ${wege} Weg(e) ohne Folgenangabe`)
 }
 
+/** „Im Angebot seit“ aus aniSearchs Erstausgabe, mit den aniSearch-Kennungen als Quelle. */
+function ergaenzeErstausgaben(titles: Map<number, Title>, releases: Release[]): void {
+  const kennungen = anisearchKennungen([...titles.values()].map((t) => ({ id: t.id, mal: t.malId })))
+  ergaenzeErstausgabeAngebot({ titles: titles.values(), releases, kennungen })
+}
+
 /** Die Ausgaben neben dem Datensatz: Wochendatei, Termine für den Worker, Patch Notes. */
 function schreibeNebenausgaben(): void {
   schreibeWochenDatei()
@@ -150,8 +156,7 @@ export function schreibeDatensatz({
   ergaenzeSaetze(synopses, new Set([...slim, ...verschoben].map((t) => t.id)))
   ergaenzeDeutscheFolgenzahl(synopses, new Map([...titles.values()].map((t) => [t.id, t.episodes])))
   const releasesVorAngebot = releases.length
-  const asKennungen = anisearchKennungen([...titles.values()].map((t) => ({ id: t.id, mal: t.malId })))
-  ergaenzeErstausgabeAngebot({ titles: titles.values(), releases, kennungen: asKennungen })
+  ergaenzeErstausgaben(titles, releases)
   schreibeListen({ slim, tmdbTitles, releases, titles, istTot })
   schreibeSuchadressenImEndzustand(suchOffen, slim, offeneTerminSuchen(releases, allTitles))
   ergaenzeAngebotTermine({ events, releases, ab: releasesVorAngebot, slim, titles })

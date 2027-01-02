@@ -1,5 +1,5 @@
 import { adressGleich, adressKern, dubKey, type DubCheck } from '../lib/dub-confirmed.ts'
-import { kanalAusNotiz } from '../lib/amazon-adresse.ts'
+import { kanalAusNotiz, zugangAusNotiz } from '../lib/amazon-adresse.ts'
 import { vergleicheBelege } from '../lib/staerkste-seite.ts'
 import { type PlatformId, type StreamLink, type Title } from '../../shared/types.ts'
 import { log } from '../lib/util.ts'
@@ -193,11 +193,8 @@ export function kanalUndZugangJeAdresse({ alleChecks }: {
     if (c.platform !== 'primevideo' || !c.url) continue
     const k = adressKern(c.url)
     if (/Abos: /.test(c.note ?? '') && !kanalJeAdresse.has(k)) kanalJeAdresse.set(k, kanalAusNotiz(c.note))
-    const z = /zugang=([a-z_]+)/.exec(c.note ?? '')?.[1]
-    if (z && !zugangJeAdresse.has(k)) {
-      if (z === 'abo' || z === 'abo_und_kauf') zugangJeAdresse.set(k, 'abo')
-      else if (z === 'kauf' || z === 'kauf_oder_leihe') zugangJeAdresse.set(k, 'kauf')
-    }
+    const zugang = zugangAusNotiz(c.note)
+    if (zugang && !zugangJeAdresse.has(k)) zugangJeAdresse.set(k, zugang)
   }
   return { zugangJeAdresse, kanalJeAdresse }
 }

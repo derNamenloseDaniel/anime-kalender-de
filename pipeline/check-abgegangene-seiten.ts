@@ -18,7 +18,7 @@ const schreibe = (name: string, inhalt: unknown): void => writeFileSync(join(wur
 const lies = <T>(name: string, vorgabe: T): T => (existsSync(join(wurzel, name)) ? (JSON.parse(readFileSync(join(wurzel, name), 'utf8')) as T) : vorgabe)
 for (const ordner of ['data/curated', 'public/data']) mkdirSync(join(wurzel, ordner), { recursive: true })
 // grundlagen.ts liest die ersten zwei Handdateien schon beim Import, 13-3-listen.ts die dritte.
-for (const name of ['data/kino-ankuendigungen.yaml', 'data/anisearch-ids-hand.yaml', 'data/fanservice-urteil.yaml']) schreibe(name, '[]')
+for (const name of ['kino-ankuendigungen.yaml', 'anisearch-ids-hand.yaml', 'fanservice-urteil.yaml']) schreibe(join('data', name), '[]')
 
 let verletzt = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {

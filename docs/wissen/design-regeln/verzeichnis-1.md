@@ -25,3 +25,4 @@ Teile von `docs/wissen/design-regeln.md` in der Reihenfolge der Quelle (ungefäh
 - [Eine Pille je Anbieter und Bereich (22.12.2026)](eine-pille-je-anbieter-und-bereich-22-12-2026.md)
 - [Prime-Pille nach Seiten, einheitliche Zeichen (23.12.2026)](prime-pille-nach-seiten-23-12-2026.md)
 - [TV-Karte: der Termin zuerst (27.12.2026)](tv-karte-termin-zuerst-27-12-2026.md)
+- [Viele Teile eines Anbieters klappen ein (02.01.2027)](viele-teile-eines-anbieters-klappen-ein-02-01-2027.md)

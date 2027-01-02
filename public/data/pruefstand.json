@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2027-01-02T12:45:22.462Z",
+ "erzeugtAm": "2027-01-02T14:19:25.145Z",
  "anbieter": [
   {
    "name": "Amazon",
@@ -538,10 +538,10 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 1005,
-   "gesamt": 1061,
-   "offen": 56,
-   "ohneSeite": 17,
+   "gemeldet": 1018,
+   "gesamt": 1055,
+   "offen": 37,
+   "ohneSeite": 16,
    "ziel": "https://www.netflix.com/title/81272431",
    "ziele": [
     {
@@ -625,6 +625,16 @@
      "film": false
     },
     {
+     "url": "https://www.netflix.com/title/81499847",
+     "titel": "Uncle from Another World",
+     "seit": "2026-09-21",
+     "staffeln": [
+      1,
+      2
+     ],
+     "film": false
+    },
+    {
      "url": "https://www.netflix.com/title/70205010",
      "titel": "Nana",
      "seit": "2026-08-22",
@@ -648,6 +658,14 @@
      "seit": "2026-09-06",
      "staffeln": [
       1
+     ],
+     "film": false
+    },
+    {
+     "url": "https://www.netflix.com/title/81221345",
+     "titel": "Rhyme Time Town Singalongs",
+     "staffeln": [
+      2
      ],
      "film": false
     },
@@ -677,49 +695,16 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/70177040",
-     "titel": "Danger Mouse · …177040",
-     "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/70234440",
-     "titel": "My Little Pony - Freundschaft ist Magie",
+     "url": "https://www.netflix.com/title/70171947",
+     "titel": "Mission Scooby-Doo",
      "staffeln": [
-      3,
-      4
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80044965",
-     "titel": "Oonas und Babas Insel",
-     "staffeln": [
-      2
+      1
      ],
      "film": false
     },
     {
      "url": "https://www.netflix.com/title/80045820",
-     "titel": "Danger Mouse · …045820",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80049870",
-     "titel": "Wir sind die Croods!",
-     "staffeln": [
-      2,
-      3,
-      4
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80057171",
-     "titel": "Luna Petunia",
+     "titel": "Danger Mouse",
      "staffeln": [
       2
      ],
@@ -730,22 +715,6 @@
      "titel": "Kazoops!",
      "staffeln": [
       2,
-      3
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80115338",
-     "titel": "Lama Lama",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80117560",
-     "titel": "Trolls - Die Party geht weiter!",
-     "staffeln": [
       3
      ],
      "film": false
@@ -773,58 +742,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/80189632",
-     "titel": "Charlie's Colorforms City",
-     "staffeln": [
-      2,
-      3,
-      4,
-      5,
-      6
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80198459",
-     "titel": "Cupcake und Dino: Dienste aller Art",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80202146",
-     "titel": "Luna Petunia: Return to Amazia",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80227705",
-     "titel": "Pettersson und Findus",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81297404",
-     "titel": "Bogdan Boner: Exorzist",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81330960",
-     "titel": "Die Schlümpfe",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/81516765",
      "titel": "Karmas Welt",
      "staffeln": [
@@ -837,15 +754,6 @@
      "titel": "Emily Erdbeer",
      "staffeln": [
       1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81728020",
-     "titel": "Monster High",
-     "staffeln": [
-      2,
-      3
      ],
      "film": false
     }
@@ -861,7 +769,6 @@
     "80174918": 12,
     "80174974": 10,
     "80206326": 26,
-    "80212481": 26,
     "80221272": 13,
     "80992137": 24,
     "81002444": 8,
@@ -890,7 +797,7 @@
     "81422700": 36,
     "81442091": 12,
     "81497635": 12,
-    "81499847": 13,
+    "81499847": 1,
     "81564899": 24,
     "81642998": 12,
     "81684552": 12,

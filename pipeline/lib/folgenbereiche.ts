@@ -12,6 +12,7 @@
  * liegt, weiß niemand, also bleibt sie offen. Eine geratene Grenze wäre
  * schlimmer als eine fehlende — sie sieht aus wie ein Befund.
  */
+import { SUMMEN_TOLERANZ } from './cartoon-staffeln.ts'
 
 /** Eine einzelne Meldung: Folge X hat deutschen Ton, oder eben nicht. */
 export interface Folgenmeldung {
@@ -196,27 +197,6 @@ export interface AnbieterStaffel {
   erste: number
 }
 
-/**
- * **Ein Titel von uns, mehrere Blöcke beim Anbieter, Summe gleich: die Blöcke folgen aufeinander.**
- *
- * Netflix teilt „Avatar – Der Herr der Elemente" in drei Bücher zu 20, 20 und 21 Folgen; wir führen eine Serie mit 61.
- * Folge 1 von Buch 2 ist unsere Folge 21, nicht 1 (Daniel, 11.10.2026). Der Versatz ist die Summe der Blöcke davor.
- * Weicht die Summe um mehr als drei Folgen ab (Specials, Fassungen), bleibt es beim Zählen je Block ohne Versatz.
- */
-function paareEinesTitels(
-  sortiert: AnbieterStaffel[],
-  unser: Staffeleintrag,
-): Array<{ anbieter: AnbieterStaffel; unser: Staffeleintrag; versatz?: number }> {
-  const summe = sortiert.reduce((n, a) => n + a.folgen, 0)
-  const mitVersatz = sortiert.length > 1 && Math.abs(summe - unser.folgen) <= 3
-  let davor = 0
-  return sortiert.map((anbieter) => {
-    const versatz = davor
-    davor += anbieter.folgen
-    return mitVersatz ? { anbieter, unser, versatz } : { anbieter, unser }
-  })
-}
-
 /** Ergebnis der Zuordnung einer Anbieter-Staffelliste auf unsere Einträge. */
 interface Zuordnung {
   paare: Array<{
@@ -247,6 +227,69 @@ interface Zuordnung {
   zusammengefasst?: Staffeleintrag[]
   /** Warum keine Zuordnung zustande kam — leer, wenn alles passt. */
   problem?: string
+}
+
+/** Bei einer Reihe aus drei Teilen wäre derselbe Abstand ein anderer Titel. */
+export const MIN_FOLGEN = 5
+
+/** Ein einzelner Titel ohne bekannte Folgenzahl trägt 0 oder `MAX_SAFE_INTEGER` (`staffelnDerAdresse`). */
+const folgenzahlUnbekannt = (folgen: number): boolean => !folgen || folgen === Number.MAX_SAFE_INTEGER
+
+/** Zählt der Anbieter über seine Staffeln durch (One Piece: 1, 62, 78), steht die Gesamtnummer schon in seiner Liste. */
+function zaehltDurch(sortiert: AnbieterStaffel[]): boolean {
+  let davor = 0
+  return sortiert.every((a) => {
+    const passt = a.erste === davor + 1
+    davor += a.folgen
+    return passt
+  })
+}
+
+/**
+ * **Ein Titel von uns, mehrere Blöcke beim Anbieter, Summe gleich: die Blöcke folgen aufeinander.**
+ *
+ * Netflix teilt „Avatar – Der Herr der Elemente" in drei Bücher zu 20, 20 und 21 Folgen; wir führen eine Serie mit 61.
+ * Folge 1 von Buch 2 ist unsere Folge 21, nicht 1 (Daniel, 11.10.2026). Der Versatz ist die Summe der Blöcke davor.
+ *
+ * **Passt die Summe nicht, ist der Versatz unbekannt** (02.01.2027): Bis dahin ging die Nummer des Anbieters trotzdem an den Titel, und
+ * Staffel 3 von Beat Bugs (26 Folgen) stand auf 1–26 statt 53–78. Den Versatz belegen dann nur noch Folgentitel (`titel-bloecke.ts`) oder die
+ * einzelne Staffel (`staffel-abschnitt.ts`). Ohne beides steht fest, was `ohneVersatz` nennt. Ist unsere Folgenzahl unbekannt, gilt die
+ * Gesamtnummer eines Anbieters, der durchzählt.
+ */
+function paareEinesTitels(sortiert: AnbieterStaffel[], unser: Staffeleintrag): Zuordnung {
+  if (sortiert.length < 2) return { paare: sortiert.map((anbieter) => ({ anbieter, unser })), ohneEntsprechung: [] }
+  const summe = sortiert.reduce((n, a) => n + a.folgen, 0)
+  const unbekannt = folgenzahlUnbekannt(unser.folgen)
+  if (unbekannt ? !zaehltDurch(sortiert) : Math.abs(summe - unser.folgen) > SUMMEN_TOLERANZ) {
+    const wir = unbekannt ? 'unsere Folgenzahl ist unbekannt' : `wir ${unser.folgen}`
+    return {
+      paare: ohneVersatz(sortiert, unser).map((anbieter) => ({ anbieter, unser })),
+      ohneEntsprechung: [],
+      problem: `Der Anbieter führt ${sortiert.length} Staffeln mit zusammen ${summe} Folgen, ${wir}: Welche unserer Folgen gemeint sind, ist offen`,
+    }
+  }
+  let davor = 0
+  const paare = sortiert.map((anbieter) => {
+    const versatz = davor
+    davor += anbieter.folgen
+    return { anbieter, unser, versatz }
+  })
+  return { paare, ohneEntsprechung: [] }
+}
+
+/**
+ * Welche Staffeln des Anbieters beginnen sicher bei unserer Folge 1, obwohl die Summe nicht passt?
+ *
+ * - Hat genau eine so viele Folgen wie der Titel, ist er diese Staffel (Mission: Yozakura Family, Staffel 2 bei Disney+: 27 und 12, wir 12).
+ * - Ist er länger, ist es Staffel 1 (Naruto Shippuden: 53, 59, 54 von 500). Nicht bei einem Cartoon: Seine Staffel 1 zählen wir selbst, und
+ *   sie ist oft doppelt so lang (Peppa Wutz: 13 gegen 52 kurze Folgen).
+ */
+function ohneVersatz(sortiert: AnbieterStaffel[], unser: Staffeleintrag): AnbieterStaffel[] {
+  const genau = sortiert.filter((a) => a.folgen === unser.folgen)
+  const gleichLang = genau.length ? genau : sortiert.filter((a) => a.folgen >= MIN_FOLGEN && Math.abs(a.folgen - unser.folgen) <= SUMMEN_TOLERANZ)
+  if (gleichLang.length) return gleichLang.length === 1 ? gleichLang : []
+  const erste = sortiert[0]!
+  return unser.id > 0 && erste.folgen < unser.folgen ? [erste] : []
 }
 
 /**
@@ -305,7 +348,7 @@ function ordneNachStaffellisteAbEins(
   const einzige = eineStaffelGegenMehrere(sortiert, unsere)
   if (einzige) return einzige
 
-  if (unsere.length === 1) return { paare: paareEinesTitels(sortiert, unsere[0]!), ohneEntsprechung: [] }
+  if (unsere.length === 1) return paareEinesTitels(sortiert, unsere[0]!)
 
   if (sortiert.length > unsere.length) {
     return {
@@ -442,7 +485,7 @@ function paareNachReihe(
      */
     const abstand = Math.abs(a.folgen - u.folgen)
     const kleinereZahl = Math.min(a.folgen, u.folgen)
-    if (abstand > 0 && (abstand > 3 || kleinereZahl < 5)) {
+    if (abstand > 0 && (abstand > SUMMEN_TOLERANZ || kleinereZahl < MIN_FOLGEN)) {
       abweichungen.push(`Staffel ${a.seq}: Anbieter ${a.folgen} Folgen, wir ${u.folgen} (${u.titel})`)
     }
     paare.push({ anbieter: a, unser: u })

@@ -142,7 +142,7 @@ export function gibPrimeSammelseitenWeiter(titles: readonly Title[], quellen: Sa
  */
 export function belegteSammelseiten(titles: readonly Title[], belege: readonly SammelBeleg[]): Map<string, string> {
   const messungen = messungJeSeite(belege)
-  const geteilt = titles.flatMap((t) => (t.streams ?? []).filter((s) => istPrimeWeg(s) && s.teilBereich && s.dub === true).map((s) => ({ t, s, m: messungen.get(seiteDesWegs(s)) })))
+  const geteilt = titles.flatMap((t) => (t.streams ?? []).filter((s) => istPrimeWeg(s) && s.teilBereich && s.dub === true && !s.dubAbgeleitet).map((s) => ({ t, s, m: messungen.get(seiteDesWegs(s)) })))
   return new Map(geteilt.flatMap(({ t, s, m }) => (m?.ton === 'deutsch' ? [[`${t.id}|${adressKern(s.url)}`, m.am] as const] : [])))
 }
 

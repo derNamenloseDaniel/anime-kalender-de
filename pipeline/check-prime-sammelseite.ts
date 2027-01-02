@@ -242,6 +242,7 @@ assert.deepEqual(tage(prime('B0C9FJN9TB', teil), beleg(900002, 'B0C9FJN9TB', 24)
 assert.deepEqual(tage(prime('B0C9FJN9TB'), beleg(900002, 'B0C9FJN9TB', 24)), [], 'ein Weg ohne Abschnitt ist nicht weitergegeben')
 assert.deepEqual(tage(prime('B0C9FJN9TB', { ...teil, dub: undefined }), beleg(900002, 'B0C9FJN9TB', 24)), [])
 assert.deepEqual(tage(prime('B0C7JVLPDR', teil), asteriskBeleg), [], 'eine Kanal-Seite belegt nichts')
+assert.deepEqual(tage(prime('B0C9FJN9TB', { ...teil, dubAbgeleitet: 'kanal-erbt' }), beleg(900002, 'B0C9FJN9TB', 24)), [], 'ein geerbtes Ja hat keinen Prüftag')
 
 /* ---------- Der Bau: Anreichern (13-1) legt den Weg an, die Belegart nennt den Prüftag ---------- */
 

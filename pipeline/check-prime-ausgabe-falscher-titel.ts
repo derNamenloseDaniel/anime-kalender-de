@@ -88,18 +88,21 @@ try {
   mkdirSync(join(wurzel, 'public', 'data'), { recursive: true })
   mkdirSync(join(wurzel, 'data'))
   const ungeklaert = [titel(136829, 120209, 1, 'B0CJRYSM4P'), titel(120209, 120209, 12, 'B0CJRYSM4P')]
-  schreibe(join('public', 'data', 'titles.json'), [...schatten, ...slayer, ...ungeklaert])
-  schreibe(join('data', 'dub-confirmed.yaml'), [...schattenBelege, beleg(900103, 'B0SCHMIED1', 11), beleg(900104, 'B0SCHMIED2', 11, 1), beleg(120209, 'B0CJRYSM4P', 12)])
+  /* Geteilte Seite, die nur als Teil von Staffel 1 aufgeht (22 + 26 = 48): das findet allein die Prüfung der gezeigten Wege. */
+  const rancher = [titel(900171, 900171, 48, 'B0RANCH022'), titel(900172, 900171, 25, 'B0RANCH022', 'B0RANCH025')]
+  const rancherBelege = [beleg(900171, 'B0RANCH022', 22), beleg(900171, 'B0RANCH026', 26), beleg(900172, 'B0RANCH025', 25)]
+  schreibe(join('public', 'data', 'titles.json'), [...schatten, ...slayer, ...ungeklaert, ...rancher])
+  schreibe(join('data', 'dub-confirmed.yaml'), [...schattenBelege, beleg(900103, 'B0SCHMIED1', 11), beleg(900104, 'B0SCHMIED2', 11, 1), beleg(120209, 'B0CJRYSM4P', 12), ...rancherBelege])
   schreibe(join('data', 'prime-zugeordnet.json'), meldung('primevideo'))
   schreibe(join('data', 'amazon-gti-belegt.json'), { 'amazon:b0schmied1': gti(1) })
   schreibe(join('data', 'zuordnung-fremd-bekannt.json'), [])
   const offen = lauf([])
-  assert.match(offen, /⚠ WARNUNG Prime-Seiten: 2 Titel .*900121 B0SCHATT01 \(20 Folgen, Titel 12, eher 900120\).*: 900121, 900104\n/)
+  assert.match(offen, /⚠ WARNUNG Prime-Seiten: 3 Titel .*900121 B0SCHATT01 \(20 Folgen, Titel 12, eher 900120\).*: 900121, 900104, 900172\n/)
   assert.match(offen, /900104 B0SCHMIED2 \(11 Folgen, Titel 8, eher 900103\)/)
   assert.match(offen, /Prime-Seiten ungeklärt, bleiben stehen: 136829 B0CJRYSM4P\n/)
   assert.ok(!/WARNUNG.*136829/.test(offen), 'ein ungeklärtes Paar warnt nicht')
   const gesperrt = lauf([{ anilistId: 900121, url: `${P}B0SCHATT01`, grund: 'x', entferntAm: '2027-01-01' }])
-  assert.match(gesperrt, /⚠ WARNUNG Prime-Seiten: 1 Titel .*: 900104\n/)
+  assert.match(gesperrt, /⚠ WARNUNG Prime-Seiten: 2 Titel .*: 900104, 900172\n/)
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

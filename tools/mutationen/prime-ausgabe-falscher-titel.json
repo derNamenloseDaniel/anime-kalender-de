@@ -27,5 +27,5 @@
   {"name":"Wache prueft gesperrte Meldungen mit","datei":"pipeline/check-zuordnung-fremd-bestand.ts","suche":"Object.fromEntries(ohneGesperrteSeiten(lies<Zugeordnet>('data/prime-zugeordnet.json', {})))","ersetze":"lies<Zugeordnet>('data/prime-zugeordnet.json', {})","tests":["npx tsx pipeline/check-prime-ausgabe-falscher-titel.ts"]},
   {"name":"Wache warnt auch bei ungeklaerten Paaren","datei":"pipeline/check-zuordnung-fremd-bestand.ts","suche":"funde.filter((f) => !UNGEKLAERT[`${f.id} ${f.seite}`])","ersetze":"funde","tests":["npx tsx pipeline/check-prime-ausgabe-falscher-titel.ts"]},
   {"name":"Wache nennt ungeklaerte Paare nicht","datei":"pipeline/check-zuordnung-fremd-bestand.ts","suche":"if (ungeklaert.size)","ersetze":"if (false)","tests":["npx tsx pipeline/check-prime-ausgabe-falscher-titel.ts"]},
-  {"name":"Wache laesst die gezeigten Wege weg","datei":"pipeline/check-zuordnung-fremd-bestand.ts","suche":", ...findeFalscheStaffel(seitenTitel, seitenBelege)]","ersetze":"]","tests":["npx tsx pipeline/check-prime-seite-andere-staffel.ts"]}
+  {"name":"Wache laesst die gezeigten Wege weg","datei":"pipeline/check-zuordnung-fremd-bestand.ts","suche":", ...findeFalscheStaffel(seitenTitel, seitenBelege)]","ersetze":"]","tests":["npx tsx pipeline/check-prime-ausgabe-falscher-titel.ts"]}
 ]

@@ -259,12 +259,20 @@ const text = (b: NewsBeleg) => renderToStaticMarkup(h(Erklaerung, { beleg: b, mi
 fall('das Fenster sagt, dass die Quelle den Tag nicht belegt', () => text(offen), 'Produktseite bei anisearch.de; die Ausgabe erscheint am 19.11.2026. Kein Beleg für diesen Tag.')
 fall('… bei einem gewöhnlichen Beleg nicht', () => text({ ...offen, tagOffen: undefined }), 'Produktseite bei anisearch.de; die Ausgabe erscheint am 19.11.2026.')
 const verlauf = (b: NewsBeleg) => renderToStaticMarkup(h(VerlaufZeilen, { staende: [{ am: '2026-10-02', m: { art: 'disc', datum: '2026-11-18', belege: [b] } }] as never })).includes('<a ')
+fall('… mit Messzeilen bleibt „So sah …“', () => renderToStaticMarkup(h(Erklaerung, { beleg: { url: SHOP, name: 'x', gemessenAm: '2027-01-02' }, mitBild: true })).includes('So sah x an diesem Tag aus.'), true)
+fall('von zwei Quellen zum Tag nennt der Satz die früheste', () => {
+  const je2 = (am: string, name: string): NewsBeleg => ({ url: `https://x.test/${name}`, name, veroeffentlichtAm: am })
+  return [[je2('2026-11-01', 'a'), je2('2026-10-01', 'b'), je2('2026-12-01', 'c')], [{ ...je2('2026-09-01', 'd'), tagOffen: true as const }, je2('2026-10-01', 'b')]].map((belege) => newsSatz({ art: 'disc', datum: T, belege }, '2026-12-20').split('laut ')[1])
+}, ['b vom 01.10.2026', 'b vom 01.10.2026'])
 fall('im Verlauf kein Link neben dem durchgestrichenen Tag, sonst schon', () => [verlauf(offen), verlauf({ url: MEMORIES, name: 'anisearch.de' })], [false, true])
 const panel = (r: Release, m: Partial<NewsMeldung>) => quelleFuer({ am: '2027-01-01', teilId: ID, m: { art: 'disc', release: r.slug, ...m } as NewsMeldung }, { releaseBySlug: new Map([[r.slug, r]]), releases: [r], titleById: new Map() } as never)?.url
 const umgekehrt: Release = { ...TAKAMINE, quellen: TAKAMINE.quellen!.map((x) => (x.url === TAKAMINE_ASE ? { ...x, gesehenAm: '2026-08-01' } : x)) }
 fall('Panel ohne Belege an der Meldung: die Quelle, die den Tag nennt, nicht die jüngste', () => panel(umgekehrt, { datum: '2027-02-05' }), TAKAMINE_ASE)
 fall('… ohne Tag in der Meldung wie bisher die jüngste', () => panel(umgekehrt, {}), TAKAMINE.sources[2])
 fall('… nennt keine den Tag, führt sie zur Kaufseite statt zur falschen Quelle', () => panel({ ...memories, platformUrl: SHOP } as Release, { datum: '2026-11-18' }), SHOP)
+
+fall('… im Fernsehen widerlegt ein anderer Sichtungstag nichts', () => panel(release('tv', '2027-01-07', [q(TV, '2026-12-27', { sagt: '2026-12-30' })], { platform: 'tv' }), { datum: '2027-01-07' }), TV)
+fall('… aus `sources` nie eine API-Adresse', () => panel(release('adn', '2027-01-07', [], { sources: [ADN, OFFEN_ALT] }), { datum: '2027-01-07' }), OFFEN_ALT)
 
 console.log(fehler ? `\n${fehler} Fälle rot` : '\nNur Quellen, die den Tag nennen: alle Fälle grün')
 process.exit(fehler ? 1 : 0)

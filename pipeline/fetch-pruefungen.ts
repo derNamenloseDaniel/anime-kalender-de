@@ -42,7 +42,7 @@ import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
 import { liegenGeblieben, schreibeMeldungenListe, type OhneZuordnung } from './lib/meldungen-liste.ts'
 import { bezuegeJeMeldung, grundNirgends, gruendeJeMeldung, GRUND_UMLEITUNG, schreibeLiegen, type Verworfen } from './lib/meldungen-liegen.ts'
 import { seiteFremd } from './lib/meldung-seite.ts'
-import { passtZuAndererStaffel } from './lib/folgenzahl-andere-staffel.ts'
+import { passtGrob, passtZuAndererStaffel } from './lib/folgenzahl-andere-staffel.ts'
 import { ladePruefTitel } from './lib/pruef-titel.ts'
 import { KEIN_GTI_URTEIL, ladeGtiLage, titelDerPruefung } from './lib/prime-gti-titel.ts'
 import { OFFEN, PRUEFUNGEN_ABHAKEN, quittiereGemerkte } from './lib/spaeter-quittieren.ts'
@@ -468,7 +468,7 @@ for (const gruppe of jeAdresse.values()) {
       /* Prime meldet eine gemischte Staffel je Folge (`folgen: 1`): dann zählen die Zeilen mit Folgennummer (24.12.2026). */
       const gemeldetZahl = gemeldeteFolgen(gruppe, staffelNr) ?? 0
       const zielFolgen = ziel.map((id) => liste.find((x) => x.id === id)?.episodes ?? 0).reduce((a, b) => a + b, 0)
-      if (ziel.length && gemeldetZahl && zielFolgen && (gemeldetZahl > zielFolgen * 1.5 || gemeldetZahl < zielFolgen / 1.5)) {
+      if (ziel.length && gemeldetZahl && zielFolgen && !passtGrob(gemeldetZahl, zielFolgen)) {
         liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Staffel ${staffelNr}: ${gemeldetZahl} Folgen gemeldet, Zielstaffel hat ${zielFolgen}`, ids, `Staffel ${staffelNr} prüfen: Folgenzahl passt nicht`)
         continue
       }

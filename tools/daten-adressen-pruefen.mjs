@@ -40,8 +40,8 @@ for (const [, , datei, v] of vorgeladen) {
   if (v !== soll) fehler.push(`Vorladen ${datei}: ?v=${v}, erwartet ${soll}`)
 }
 const vorgeladeneDateien = vorgeladen.map((m) => m[2])
-/* Fehlte eine Kopfdatei, startete ihre Ansicht still wieder aus den vollen Dateien. */
-for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events.json', `${CARTOON_SEITEN_MUSTER}.json`, ...Object.values(START_KOEPFE).map((n) => `${n}.json`)]) if (!vorgeladeneDateien.includes(datei)) fehler.push(`Vorladen: ${datei} fehlt`)
+/* Fehlte eine Kopfdatei, startete ihre Ansicht still wieder aus den vollen Dateien; fehlten die dünnen Termine, lüde die Seite still wieder `events.json`. */
+for (const datei of ['meta.json', 'titles-core.json', 'releases.json', 'events-duenn.json', `${CARTOON_SEITEN_MUSTER}.json`, ...Object.values(START_KOEPFE).map((n) => `${n}.json`)]) if (!vorgeladeneDateien.includes(datei)) fehler.push(`Vorladen: ${datei} fehlt`)
 
 /** Die Paketliste des Vorlade-Skripts (`tools/vite-vorladen-pakete.ts`). */
 const pakete = [...new Set([...(/ pakete = (\[.*?\]), nimm = /.exec(html)?.[1] ?? '').matchAll(/"(\/[^"]+\.(?:js|css))"/g)].map((m) => m[1]))]

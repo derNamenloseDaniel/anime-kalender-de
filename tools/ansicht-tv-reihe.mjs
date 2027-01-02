@@ -27,7 +27,8 @@ function antworter(dist, datum) {
     const url = new URL(route.request().url())
     if (url.hostname !== 'ak.test') return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: COVER_SVG })
     const datei = path.join(dist, url.pathname === '/' ? '/index.html' : url.pathname)
-    if (!existsSync(datei)) return route.fulfill({ status: 404, body: '' })
+    /* Ohne die dünne Datei holt die Seite `events.json`, und nur dort steht die Kulisse. */
+    if (!existsSync(datei) || url.pathname === '/data/events-duenn.json') return route.fulfill({ status: 404, body: '' })
     let body = await readFile(datei)
     if (path.basename(datei) === 'events.json') body = JSON.stringify(tvKulisse(JSON.parse(body.toString('utf8')), datum, ANZAHL_TV))
     return route.fulfill({ status: 200, contentType: TYPEN[path.extname(datei)] ?? 'application/octet-stream', body })

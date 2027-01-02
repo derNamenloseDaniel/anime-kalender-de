@@ -3,14 +3,17 @@
  * (Aufrufer: `fetch-pruefungen.ts`.)
  */
 import { amazonTitelAdresse } from './amazon-adresse.js'
-import { ordneUeberAnbieterstaffeln, vorhandenerBeleg, type ReiheUrteil } from './anbieterstaffeln-reihe.ts'
+import { ordneUeberAnbieterstaffeln, vorhandenerBeleg, type ReiheMeldung, type ReiheUrteil } from './anbieterstaffeln-reihe.ts'
+import type { DubCheck } from './dub-confirmed.ts'
 import type { meldungsArchiv } from './meldungen-nachlesen.ts'
 import { bekannteNetflixStaffeln } from './netflix-staffeln-bekannt.ts'
 import { KEIN_GTI_URTEIL, titelUeberGti } from './prime-gti-titel.ts'
 import type { ListenTitel, Pruefung } from './pruefungen-hilfen.ts'
 import { eigenerSchnitt } from './pruefungen-je-staffel.ts'
 import { hauptStaffeln, type Reiheneintrag } from './staffel-nummern.ts'
+import { ordneUeberZeichen, type ZeichenUrteil } from './staffel-zeichen.ts'
 import { log } from './util.ts'
+import { leseVerweiseVonHand } from './verweise-von-hand.ts'
 import { wegAusMeldung } from './weg-aus-meldung.ts'
 import { schluesselAdresse } from './zuordnung.ts'
 
@@ -35,6 +38,16 @@ interface Gruppe {
   archiv: ReturnType<typeof meldungsArchiv>
 }
 
+let handwege: ReturnType<typeof leseVerweiseVonHand> | undefined
+
+/** Die übrigen Zeichen für den Titel (`staffel-zeichen.ts`), wo die Staffelliste nicht aufgeht; ohne das Archiv keins. */
+async function ueberZeichen({ p, gruppe, ids, staffelNr, reihe, liste, archiv }: Gruppe, seite: { kennung: string; ausWegen: number[] }, belege: DubCheck[]): Promise<ZeichenUrteil | null> {
+  const alle = (await archiv(p.plattform, p.url)) as unknown as ReiheMeldung[] | null
+  if (!alle) return null
+  handwege ??= leseVerweiseVonHand()
+  return ordneUeberZeichen({ gruppe, alle: [...alle, ...gruppe], plattform: p.plattform, url: p.url, ...seite, staffelNr, ids, reihe, liste, belege, handwege })
+}
+
 /** Nur Prime und Disney+ mit Titeladresse (eine Suchadresse schriebe je Staffel einen eigenen Weg); die Reihe beginnt beim Auftragstitel. */
 async function ueberReihe({ p, gruppe, ids, staffelNr, reihe, liste, archiv }: Gruppe): Promise<ReiheUrteil | null> {
   if (!['primevideo', 'disneyplus'].includes(p.plattform) || /\/s\?/.test(p.url)) return null
@@ -54,7 +67,7 @@ async function ueberReihe({ p, gruppe, ids, staffelNr, reihe, liste, archiv }: G
 }
 
 export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste, archiv, nachUrl, gtiLage, anbieterStruktur, belege }: Gruppe & {
-  belege: Parameters<typeof vorhandenerBeleg>[0]
+  belege: DubCheck[]
   nachUrl: ReadonlyMap<string, number[]>
   gtiLage: Parameters<typeof titelUeberGti>[1]
   anbieterStruktur: Record<string, unknown>
@@ -102,6 +115,12 @@ export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste,
     if (stand === 'offen') return { art: 'offen', grund: `Staffel ${staffelNr}: Die Staffelliste des Anbieters widerspräche dem Beleg am Titel ${urteil.id}`, zuTun: `Beleg am Titel ${urteil.id} prüfen` }
     log(`Staffel ${staffelNr} von ${p.url}: laut Staffelliste des Anbieters in Titel ${urteil.id}`)
     return { art: 'reihe', ids: [urteil.id], urteil }
+  }
+  const zeichen = await ueberZeichen({ p, gruppe, ids, staffelNr, reihe, liste, archiv }, { kennung, ausWegen: ausSeite }, belege)
+  if (zeichen?.art === 'offen') return { ...zeichen, grund: `Staffel ${staffelNr}: ${zeichen.grund}` }
+  if (zeichen) {
+    log(`Staffel ${staffelNr} von ${p.url}: ${zeichen.art === 'schon' ? 'steht schon an' : 'gehört zu'} ${zeichen.ids.join(', ')}`)
+    return zeichen.art === 'schon' ? { art: 'schon' } : zeichen
   }
   return { art: 'offen', grund: `Staffel ${staffelNr} in der Reihe nicht zu bestimmen`, zuTun: `Seite ${kennung || p.url} als Verweis an den Titel von Staffel ${staffelNr} eintragen` }
 }

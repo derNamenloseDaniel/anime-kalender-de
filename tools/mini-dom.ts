@@ -88,6 +88,13 @@ export class MiniKnoten {
     return this.finde((k) => k.tagName === 'OPTION')
   }
 
+  /** Nachfahren zur Wahl `tag[merkmal]`. Mehr kann das Mini-DOM nicht; jede andere Wahl wirft, statt still nichts zu finden. */
+  querySelectorAll(wahl: string): MiniKnoten[] {
+    const [, tag, merkmal] = /^([a-z][a-z0-9]*)\[([a-z][a-z0-9-]*)\]$/.exec(wahl) ?? []
+    if (!tag || !merkmal) throw new Error(`Mini-DOM: Wahl nicht unterstützt: ${wahl}`)
+    return this.finde((k) => k.localName === tag && k.hasAttribute(merkmal))
+  }
+
   /** Alle Nachfahren in Dokumentreihenfolge, die der Prüfung `passt` genügen. */
   finde(passt: (k: MiniKnoten) => boolean): MiniKnoten[] {
     return this.childNodes.flatMap((k) => [...(passt(k) ? [k] : []), ...k.finde(passt)])

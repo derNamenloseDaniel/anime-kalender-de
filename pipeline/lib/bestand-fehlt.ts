@@ -28,7 +28,7 @@ export interface Fehlt {
   heute: string
 }
 
-const gekuerzt = (zeilen: string[]): string[] => (zeilen.length > HOECHSTENS ? [...zeilen.slice(0, HOECHSTENS), `… und ${zeilen.length - HOECHSTENS} weitere`] : zeilen)
+export const gekuerzt = (zeilen: string[]): string[] => (zeilen.length > HOECHSTENS ? [...zeilen.slice(0, HOECHSTENS), `… und ${zeilen.length - HOECHSTENS} weitere`] : zeilen)
 
 /**
  * Je verschwundenem Titel und je verschwundenem kommenden Termin eine Zeile. Ein Termin zählt nur, wenn derselbe Titel beim selben
@@ -50,7 +50,7 @@ export function verschwunden({ vorher, jetzt, erklaert, zurueckgestellt, heute }
 }
 
 /** Eine ausgelieferte Liste aus `HEAD`; ohne Git oder Datei leer, dann meldet `verschwunden` nichts aus ihr. */
-export function ausHead<T>(wurzel: string, datei: 'titles' | 'releases'): T[] {
+export function ausHead<T>(wurzel: string, datei: 'titles' | 'releases' | 'cartoons' | 'animationsfilme'): T[] {
   try {
     const text = execFileSync('git', ['show', `HEAD:public/data/${datei}.json`], { cwd: wurzel, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 60000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] })
     return JSON.parse(text) as T[]

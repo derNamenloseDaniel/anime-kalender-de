@@ -6,7 +6,7 @@ import { ladeAnisearchAbruf } from '../lib/anisearch-verworfen.ts'
 import { namensIndex } from './ohne-synchro-namen.ts'
 import { STAND_ZEILE, writeTextStand } from '../lib/stand-halten.ts'
 import { plattformAusAdresse } from '../../shared/adresse-passt.ts'
-import { hatAufnahmeBeleg, mitHandkorrekturen, ohneDoppelteAnkuendigung, ohneDoppelteSerie } from '../lib/cartoon-aufnahme.ts'
+import { mitHandkorrekturen } from '../lib/cartoon-aufnahme.ts'
 import { type CartoonEintrag, type JwAngebotTon, alsTitel, jwTonAnbieter, plattformVon, tonAnbieterNamen } from '../lib/cartoons.ts'
 import { ohneFremdeAnbieter } from '../lib/cartoon-namensvetter.ts'
 import { loadDubChecks } from '../lib/dub-confirmed.ts'
@@ -43,6 +43,9 @@ import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { setzeToggoSeiten } from './13-1-toggo-seiten.ts'
 import { setzeStaffeln, staffelnAusBelegen } from './cartoon-staffeln.ts'
 import { verteileWege } from './cartoon-wege.ts'
+import { waehleCartoons } from './cartoon-auswahl.ts'
+import { ladeUmzug, merkeAbgaenge, neuAngelegte } from './umzug.ts'
+import { ladeVorstand } from '../lib/vorstand.ts'
 import { ergaenzeCartoonHandWege, hebeFolgenzahlAufGemessene, setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { kennzeichneCartoonJwSeiten } from './cartoon-jw-seite.ts'
 import type { Staffel } from '../lib/jw-staffeln.ts'
@@ -164,7 +167,7 @@ export function schreibeCartoons(): void {
     {},
   )
   const roh = mitHandkorrekturen(ohneFremdeAnbieter(readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}), jw))
-  const eintraege = ohneDoppelteSerie(ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg)))
+  const { eintraege, paare } = waehleCartoons(roh, ladeUmzug())
   if (!eintraege.length) {
     warn('Keine data/cartoons.json — cartoons.json bleibt auf dem letzten Stand. Holen mit "npm run data:cartoons".')
     return
@@ -210,7 +213,9 @@ export function schreibeCartoons(): void {
   verteileWege(titel, jw, ungeprueft)
   ordneCartoonReihen(titel)
   markiereCartoonReihenteile(titel)
+  const vorher = ladeVorstand<Title[]>(`${OUT}/cartoons.json`)
   writeJson(`${OUT}/cartoons.json`, titel)
+  merkeAbgaenge(vorher, titel, [...paare, ...neuAngelegte(vorher, readJson<object>('data/cartoons.json', {}), titel)])
   log(`${titel.length} westliche Animationsserien geschrieben`)
 }
 

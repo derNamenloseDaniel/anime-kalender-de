@@ -383,7 +383,7 @@ const ROH_ORDNER = /^data\/[a-z0-9-]+-raw\//
 export const DATEN_APP_DATEIEN = new Set([
   'daniel-zum-abarbeiten/00-START-HIER.md', 'daniel-zum-abarbeiten/00-wache-auswertung.md', 'daniel-zum-abarbeiten/00-wache.md',
   ...[
-    'abruf-stempel.json', 'adn-anisearch-offen.json', 'adn-catalog.json', 'adn-katalog-stand.json', 'adn-leer-folge.json', 'adn-news.json', 'adn-offen-seit.json',
+    'abruf-stempel.json', 'alte-seiten.json', 'adn-anisearch-offen.json', 'adn-catalog.json', 'adn-katalog-stand.json', 'adn-leer-folge.json', 'adn-news.json', 'adn-offen-seit.json',
     'adn-vde-historie.json', 'adn.json', 'akibapass-sprache.json', 'amazon-gti-belegt.json', 'anbieter-staffeln.json', 'anbieter-vorschlaege.json',
     'anilist-cover-masse.json', 'anime-ids.json', 'anisearch-abweichungen.json', 'anisearch-artikel.json', 'anisearch-cover.json', 'anisearch-dub-ids.json',
     'anisearch-dubs.json', 'anisearch-eintraege.json', 'anisearch-folgen.json', 'anisearch-mal.json', 'anisearch-offen.json', 'anisearch-reihen-abweichungen.json',

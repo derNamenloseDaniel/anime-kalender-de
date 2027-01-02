@@ -21,6 +21,8 @@ QUELLEN=(
   data/anisearch-archiv-weg.json
   data/kennungen.json
   data/cartoon-umzug.json
+  # Titelseiten, die es unter ihrer Adresse nicht mehr gibt (02.01.2027): vom Bau ergänzt, Grundlage der Weiterleitungen.
+  data/alte-seiten.json
   data/anisearch-folgen.json
   data/anisearch-titel.json
   data/anisearch-artikel.json

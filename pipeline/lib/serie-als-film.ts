@@ -7,7 +7,11 @@
 import type { FilmRoh } from './animationsfilm-roh.ts'
 import type { FilmAngebot } from './jw-filmkatalog.ts'
 
-/** Serie (Cartoon-Kennung) → Film-Kennung. */
+/**
+ * Serie (Cartoon-Kennung) → Film-Kennung. Geprüft am 02.01.2027 und nicht eingetragen:
+ * - Herr Rossi (-231884/-100036839): Die 12 Folgen sind drei Spielfilme in Stücken, nicht nur dieser eine (de.wikipedia „Herr Rossi“).
+ * - Pocoyo (-2437/-100153952): ungeklärt. Die Wikipedia (en, es) nennt keinen Film von 2005; die Serie mit 264 Folgen geht nicht in 49 Minuten auf.
+ */
 export const SERIE_IM_FILM: Record<number, number> = {
   [-76718]: -100430162, // Revolting Rhymes: „two-part television film“, BBC One, Weihnachten 2016 (https://en.wikipedia.org/wiki/Revolting_Rhymes_(film))
 }

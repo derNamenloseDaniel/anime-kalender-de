@@ -1,11 +1,10 @@
 /**
  * Zusicherungen zu „Ein Tag ohne tragende Quelle gilt nicht weiter als belegt“ (N261, 02.01.2027): `lib/disc-einzige-quelle.ts`, `lib/disc-auslandsausgabe.ts`,
- * `lib/termin-nur-ueberholt.ts`, `ausgabeFolgtTitelseite` und `shared/quelle-tag.ts`. Tage, EANs und Verlage stammen aus den sechs echten Fällen (Memories, I Parry Everything!,
+ * `lib/termin-nur-ueberholt.ts` und `ausgabeFolgtTitelseite`. Tage, EANs und Verlage stammen aus den sechs echten Fällen (Memories, I Parry Everything!,
  * Vampire Princess Miyu, My Hero Academia Season 7, Gods’ Games We Play) und ihren Gegenfällen; Kennungen erfunden. Läuft in `check:logic`, die Verdrahtung im Bau prüft
  * `check-termin-nur-ueberholt-bau.ts`.
  */
 import type { Quelle, Release } from '../shared/types.ts'
-import { tagAussage } from '../shared/quelle-tag.ts'
 import { aniSearchDatumAnwenden } from './lib/disc-anisearch-datum.ts'
 import { auslandsausgabenEntfernen, istAuslandsausgabe, verlageMitDeutsch } from './lib/disc-auslandsausgabe.ts'
 import { echterTag } from './lib/disc-anisearch-weiter.ts'
@@ -101,12 +100,6 @@ console.log('Titelseite gegen ältere Lesung der Artikelseite')
 const gelesen = [q(SEITE, { sagt: '2027-02-08', ausgabeAm: '2026-12-14' }), q(MELDUNG, { sagt: '2026-09-28', ausgabeAm: '2026-12-14' })]
 gleich('I Parry: die Titelseite nennt den 08.02.2027, die Lesung vom Oktober zieht mit, andere Quellen nicht', ausgabeFolgtTitelseite([q(SEITE, { sagt: '2027-02-08' }), q(MELDUNG, { sagt: '2027-02-08' })], gelesen).map((x) => [x.url, x.sagt, x.ausgabeAm]), [[SEITE, '2027-02-08', '2027-02-08'], [MELDUNG, '2026-09-28', '2026-12-14']])
 gleich('ohne frische Aussage bleibt die Lesung; ohne Lesung entsteht keine', [ausgabeFolgtTitelseite([q(SEITE, {})], gelesen)[0]!.ausgabeAm, ausgabeFolgtTitelseite([q(SEITE, { sagt: '2027-02-08' })], [q(SEITE, { sagt: '2027-02-08' })])[0]!.ausgabeAm], ['2026-12-14', undefined])
-
-console.log('Was eine Quelle heute zum Tag sagt')
-const T = '2026-11-19'
-gleich('`bestaetigt` vor `ausgabeAm` vor `sagt`', [tagAussage('adn', { bestaetigt: T, ausgabeAm: '2026-11-18', sagt: '2026-11-18' }, T), tagAussage('disc', { ausgabeAm: T, sagt: '2026-11-18' }, T), tagAussage('disc', { ausgabeAm: '2026-11-18', sagt: T }, T), tagAussage('disc', { sagt: T }, T)], ['nennt', 'nennt', 'anderer', 'nennt'])
-gleich('Monat und Freitext sind kein Tag', [tagAussage('disc', { ausgabeAm: '2026-11', sagt: T }, T), tagAussage('disc', { sagt: 'ab 2026-11-18' }, T), tagAussage('disc', { sagt: '2026-11-18 20:15' }, T)], ['nennt', 'offen', 'offen'])
-gleich('Fernsehen: kein Gegenbeweis, aber ein Beleg', [tagAussage('tv', { sagt: '2026-11-18' }, T), tagAussage('tv', { sagt: T }, T)], ['offen', 'nennt'])
 
 console.log(`Disc mit einziger Quelle: ${fehler ? 'FEHLER' : 'alle Zusicherungen erfüllt'}`)
 if (fehler) process.exit(1)

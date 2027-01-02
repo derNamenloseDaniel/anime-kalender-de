@@ -24,7 +24,7 @@ export function anbieterDerKanaele(s: KanalWeg): PlatformId[] {
   return namen.flatMap((k) => anbieterDesKanals(k) ?? [])
 }
 
-/** Der Anbieter-Weg desselben Titels (Crunchyroll, ADN), dessen belegtes Ja einen Prime-Kanal-Weg trägt; `entferntAm` markiert einen Weg, der nur noch als Vermerk steht. */
+/** Der Anbieter-Weg desselben Titels (Crunchyroll, ADN, RTL+), dessen belegtes Ja einen Prime-Kanal-Weg trägt; `entferntAm` markiert einen Weg, der nur noch als Vermerk steht. */
 export function anbieterWegMitJa(s: KanalWeg, streams: StreamLink[]): StreamLink | undefined {
   const plattformen = anbieterDerKanaele(s)
   return streams.find((q) => plattformen.includes(q.platform) && q.dub === true && !q.entferntAm) // dub-lesart: irgendwie – jeder Weg mit Ja zählt (Menge/Weiche), auch ein abgeleiteter

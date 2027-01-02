@@ -102,7 +102,8 @@ await loadJson('releases.json', { pausen: [0, 0, 0] }).catch((e: Error) => (load
 pruefe('loadJson: immer 503 endet im Fehler nach vier Anfragen', anfragen === 4 && /releases\.json konnte nicht geladen werden \(503\)/.test(loadFehler), [anfragen, loadFehler])
 
 /* `loadVoices`: Fehlt die Datei (404), hat der Titel keine Stimmen — eine Anfrage, kein Verzug (Standardpausen, kein Warten). */
-const { loadVoices, loadNews } = await import('../web/src/lib/data.ts')
+const { loadNews } = await import('../web/src/lib/data.ts')
+const { loadVoices } = await import('../web/src/lib/data-panel.ts')
 anfragen = 0
 globalThis.fetch = (async () => (++anfragen, new Response('', { status: 404 }))) as typeof fetch
 const stimmen = await Promise.race([loadVoices(900001), new Promise<string>((f) => setTimeout(() => f('zu langsam'), 200))])

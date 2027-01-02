@@ -20,7 +20,7 @@
     "suche": "{ timeout: AUFBAU_FRIST_MS }).catch(meldung)", "ersetze": "{ timeout: AUFBAU_FRIST_MS })", "tests": ["node tools/cls-wechsel.test.mjs"] },
   { "name": "cls-erstladen.mjs:277 Hinweiszahl nicht mehr übergeben (Bedingung nie erfüllt)", "datei": "tools/cls-erstladen.mjs", "zeile": 277,
     "suche": "waitForFunction(zaehlen, plan.hinweisBis,", "ersetze": "waitForFunction(zaehlen, 0,", "tests": ["node tools/cls-wechsel.test.mjs"] },
-  { "name": "cls-erstladen.mjs:276 Hinweis wird nicht als „Lädt …“ gezählt", "datei": "tools/cls-erstladen.mjs", "zeile": 276,
+  { "name": "cls-erstladen.mjs:277 Hinweis wird nicht als „Lädt …“ gezählt", "datei": "tools/cls-erstladen.mjs", "zeile": 277, "zeilentext": "const zaehlen = (n) => [...document.querySelectorAll('main [role=\"status\"]')].filter((k) => k.textContent === 'Lädt …').length === n",
     "suche": "k.textContent === 'Lädt …'", "ersetze": "k.textContent !== 'Lädt …'", "tests": ["node tools/cls-wechsel.test.mjs"] },
   { "name": "cls-erstladen.mjs:279 Endzustand „frei“ wird nicht mehr abgewartet", "datei": "tools/cls-erstladen.mjs", "zeile": 279,
     "suche": "if (plan.freiBis !== null) await seite.waitForFunction(freiErreicht, null, { timeout: plan.freiBis }).catch(meldung)", "ersetze": "void plan.freiBis", "tests": ["node tools/cls-wechsel.test.mjs"] },

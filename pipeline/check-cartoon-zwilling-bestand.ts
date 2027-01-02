@@ -12,6 +12,7 @@ import { loadDubChecks, neinHandbelege } from './lib/dub-confirmed.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
 import { readJson } from './lib/util.ts'
 import { ohneTote, SERIE_VON_HAND } from './lib/cartoon-aufnahme.ts'
+import { SERIE_IM_FILM } from './lib/serie-als-film.ts'
 import { meldeTitel, mitZurueckgestellten } from './lib/quarantaene.ts'
 import { cartoonsAusRoh, fehlendeAnbieter } from './bau/cartoon-zu-anime.ts'
 import { urteilJaJeWeg } from './bau/urteil-schliesst-luecken.ts'
@@ -48,8 +49,10 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   const umzug = lies<[number, number][]>('data/cartoon-umzug.json')
   /* Ein zurückgestellter Anime (Titel-Quarantäne) fehlt mit Grund. */
   const anIds = mitZurueckgestellten(new Set(anime.map((a) => a.id)))
-  /* Das Ziel ist ein Anime oder, bei einem doppelten Cartoon (`SERIE_VON_HAND`), der bleibende Cartoon. */
-  const zielDa = (a: number) => (a < 0 ? ids.has(a) && Object.values(SERIE_VON_HAND).includes(a) : anIds.has(a))
+  /* Das Ziel ist ein Anime, bei einem doppelten Cartoon (`SERIE_VON_HAND`) der bleibende Cartoon, bei `SERIE_IM_FILM` der Film. */
+  const filmIds = new Set(readJson<Title[]>('public/data/animationsfilme.json', []).map((f) => f.id))
+  const alsFilm = (a: number) => Object.values(SERIE_IM_FILM).includes(a) && filmIds.has(a)
+  const zielDa = (a: number) => (a < 0 ? alsFilm(a) || (ids.has(a) && Object.values(SERIE_VON_HAND).includes(a)) : anIds.has(a))
   pruefe('Umzug: jeder umgezogene Cartoon ist weg, sein Ziel wird ausgeliefert', umzug.every(([c, a]) => c < 0 && !ids.has(c) && zielDa(a)), umzug.filter(([c, a]) => ids.has(c) || !zielDa(a)))
   const doppelte = cartoons.filter((c) => c.id in SERIE_VON_HAND).map((c) => c.id)
   keiner('Kein doppelter Cartoon (SERIE_VON_HAND) wird noch ausgeliefert', doppelte, doppelte)

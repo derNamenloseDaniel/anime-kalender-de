@@ -190,6 +190,7 @@ function leiteAlteAdressenUm(akVon: AkVon, kennungsZeilen: KennungsZeile[], rahm
     cartoons: readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}),
     fruehere: readJson<[number, string][]>('data/cartoon-alte-adressen.json', []),
     akVon,
+    westlicheSeiten: new Map(cartoonSeiten.map(({ t, adresse }) => [t.id, adresse])),
   }), seiten, new Set([...zurueckgestellt().ids].map(akVon)))
   log(`Weiterleitungen: ${zahl.seite} zur Titelseite, ${zahl.panel} zum Panel`)
 }

@@ -16,6 +16,9 @@ const ADRESSE_MAX = 300
 const ABGEBROCHEN = new Set(['cancelled', 'timed_out', 'startup_failure', 'stale', 'action_required'])
 const LAUF_PFAD = /^\/([^/]+\/[^/]+)\/actions\/runs\/([1-9]\d{0,14})(?:\/attempts\/([1-9]\d{0,3}))?(?:\/job\/\d{1,15})?\/?$/
 
+/** Ein übersprungener Job hat kein Log: weder Abruf noch Lücke. */
+export const istUebersprungen = (j) => j.conclusion === 'skipped'
+
 /** Fremder Text für eine Zeile der Datei: Steuerzeichen und Unicode-Zeilentrenner raus, gekürzt. */
 const kurz = (text, max = TEXT_MAX) => String(text ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').trim().slice(0, max)
 
@@ -94,8 +97,7 @@ export function leseLaeufe(adressen, zugriff, ketteId) {
 function leseLauf({ id, versuch }, { holeKopf, holeJobs, holeArchiv, holeEinzelLog, bereinigt }) {
   const kopf = holeKopf(id)
   const jobs = holeJobs(id)
-  // Übersprungene Jobs haben kein Log und fehlen deshalb nicht.
-  const fertig = jobs.filter((j) => j.status === 'completed' && j.conclusion !== 'skipped')
+  const fertig = jobs.filter((j) => j.status === 'completed' && !istUebersprungen(j))
   const { logs, hinweis } = holeArchiv({ id }, fertig)
   let grund = hinweis
   let einzeln = 0

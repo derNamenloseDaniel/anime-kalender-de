@@ -1,0 +1,8 @@
+[
+  {"name":"serie-als-film: Aufruf weg in den Filmwegen","aenderungen":[{"datei":"pipeline/bau/film-wege.ts","suche":"mitSerienAngeboten(readJson<Record<string, FilmRoh>>(FILM_DATEI, {}), readJson('data/justwatch-audio.json', {}))","ersetze":"readJson<Record<string, FilmRoh>>(FILM_DATEI, {})"}],"tests":["npx tsx pipeline/check-serie-als-film.ts"]},
+  {"name":"serie-als-film: die Serie bleibt in den Rohdaten","aenderungen":[{"datei":"pipeline/lib/cartoon-aufnahme.ts","suche":"for (const id of Object.keys(SERIE_IM_FILM)) delete raus[id]","ersetze":""}],"tests":["npx tsx pipeline/check-serie-als-film.ts"]},
+  {"name":"serie-als-film: eigene Angebote des Films gehen verloren","aenderungen":[{"datei":"pipeline/lib/serie-als-film.ts","suche":"jw: [...(film.jw ?? []), ...dazu]","ersetze":"jw: dazu"}],"tests":["npx tsx pipeline/check-serie-als-film.ts"]},
+  {"name":"serie-als-film: fehlender Film bricht die Schleife ab","aenderungen":[{"datei":"pipeline/lib/serie-als-film.ts","suche":"if (!film) continue","ersetze":"if (!film) break"}],"tests":["npx tsx pipeline/check-serie-als-film.ts"]},
+  {"name":"serie-als-film: deutscher Ton ohne Messung","aenderungen":[{"datei":"pipeline/lib/serie-als-film.ts","suche":"audio?.includes('de') ? { de: true } : {}","ersetze":"{ de: true }"}],"tests":["npx tsx pipeline/check-serie-als-film.ts"]},
+  {"name":"serie-als-film: Filmseite wird nicht genommen","aenderungen":[{"datei":"pipeline/lib/seiten-umleitungen.ts","suche":"return seite ? { ...a, adresse: seite } : a","ersetze":"return a"}],"tests":["npx tsx pipeline/check-seiten-umleitungen.ts","npx tsx pipeline/check-serie-als-film.ts"]}
+]

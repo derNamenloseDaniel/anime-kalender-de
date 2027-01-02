@@ -17,5 +17,5 @@
   { "name": "lücke: nur die erste Seite", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "if (seite >= (daten.total_pages ?? seite)) break", "ersetze": "break", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },
   { "name": "lücke: Start heute gilt als gestartet", "datei": "pipeline/lib/cartoon-luecke.ts", "suche": "t.first_air_date < heute", "ersetze": "t.first_air_date <= heute", "tests": ["npx tsx pipeline/check-cartoon-luecke.ts"] },
   { "name": "zwilling: Handzuordnung wirkungslos", "datei": "pipeline/lib/cartoon-zwilling.ts", "suche": "if (hand) {", "ersetze": "if (false) {", "tests": ["npx tsx pipeline/check-cartoon-zwilling.ts"] },
-  { "name": "bau: doppelte Ankündigungen nicht entfernt", "datei": "pipeline/bau/nebendateien.ts", "suche": "ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg))", "ersetze": "Object.values(roh).filter(hatAufnahmeBeleg)", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] }
+  {"name":"bau: doppelte Ankündigungen nicht entfernt","datei":"pipeline/bau/cartoon-auswahl.ts","suche":"ohneDoppelteAnkuendigung(einzeln, merke)","ersetze":"einzeln","tests":["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"]}
 ]

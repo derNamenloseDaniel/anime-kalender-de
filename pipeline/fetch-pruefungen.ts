@@ -60,7 +60,7 @@ import { staffelEinsFremdeSeite } from './lib/pruefungen-staffel-eins.ts'
 import { nimmStaffelseiten } from './lib/pruefungen-staffelseite.ts'
 import { ordneNachAnbieterStaffeln } from './lib/pruefungen-nicht-gefuehrt.ts'
 import { hakeAngekommeneAb, ordneJeStaffel } from './lib/pruefungen-je-staffel.ts'
-import { ueberAbschnitt, type AbschnittErgebnis } from './lib/pruefungen-abschnitt.ts'
+import { ueberAbschnitt } from './lib/pruefungen-abschnitt.ts'
 import { warumOffen } from './lib/pruefungen-offen.ts'
 import { meldungsArchiv, ohneNachgelesene } from './lib/meldungen-nachlesen.ts'
 import { merkeAnbieterStruktur } from './lib/anbieter-struktur-merken.ts'
@@ -436,8 +436,6 @@ for (const gruppe of jeAdresse.values()) {
   */
   /* Die Staffelliste des Anbieters hat Titel und Bereiche bestimmt (`anbieterstaffeln-reihe.ts`). */
   let ausReihe: ReiheUrteil | undefined
-  /* Jede Anbieter-Staffel für sich sucht ihren Abschnitt bei uns, wo sonst nichts ankommt (`staffel-abschnitt.ts`). */
-  let abschnitt: AbschnittErgebnis | null = null
   /* Ein fertiges Urteil je Folge (`wahl`) geht der Staffelnummer vor: Amazons Teil 2 ist nicht unsere Staffel 2. */
   const gewaehlt = wahl?.art === 'titel' ? wahl.jeTitel : undefined
   if (!gewaehlt) {
@@ -500,11 +498,8 @@ for (const gruppe of jeAdresse.values()) {
           for (const x of gruppe) erledigteIds.add(x.id)
           continue
         } else if (u.art === 'offen') {
-          /* Netflix führt alle Staffeln unter einer Adresse: Dort entscheidet die Staffelliste der Meldung, kein Verweis auf eine Seite. */
-          abschnitt = p.plattform === 'netflix' ? ueberAbschnitt({ p, gruppe, ids, liste, reiheVon, anbieterStaffeln: leseAnbieterStaffeln(gruppe) ?? [], belege: handbelege }) : null
-          if (abschnitt?.art === 'schon') for (const x of gruppe) erledigteIds.add(x.id)
-          else if (abschnitt?.art !== 'titel') liegenGeblieben(offenGeblieben, ohneZuordnung, p, abschnitt?.grund ?? u.grund, ids, abschnitt?.zuTun ?? u.zuTun)
-          if (abschnitt?.art !== 'titel') continue
+          liegenGeblieben(offenGeblieben, ohneZuordnung, p, u.grund, ids, u.zuTun)
+          continue
         }
       }
     }
@@ -599,7 +594,7 @@ for (const gruppe of jeAdresse.values()) {
   const anbieterStaffeln = eigene ?? leseAnbieterStaffeln(gruppe)
   staffeln = staffelnMitAdresse(anbieterStaffeln, staffeln, staffelnDerAdresse(liste, nachUrl.get(schluesselAdresse(p.url)) ?? []))
   /* Beginnt die Liste nicht bei Staffel 1, ordnet die Staffelsumme zu, wenn Folgentitel sie bestätigen (F100). */
-  const summe = summeFuerGruppe(gruppe, anbieterStaffeln, staffeln)
+  let summe = summeFuerGruppe(gruppe, anbieterStaffeln, staffeln)
 
   /**
    * Die Meldungen den Staffeln zuschlagen, je eine Liste von Bereichen.
@@ -633,8 +628,9 @@ for (const gruppe of jeAdresse.values()) {
   const nichtGefuehrt: typeof geordnet.nichtGefuehrt = anbieterStaffeln && !eigene ? new Set() : geordnet.nichtGefuehrt
 
   const adnJeTitel = gewaehlt ?? (p.plattform === 'adn' ? bereicheJeAdnTitel(gruppe, staffeln, ladeAdnStaffelzuordnung()) : undefined)
-  const offen = jeEigener || abschnitt ? null : warumOffen({ gruppe, ids, anbieterStaffeln, jeStaffel, nichtGefuehrt, zuordnung, summenGrund, summeTraegt: Boolean(summe?.ok), zuPruefen })
-  if (offen) abschnitt = ueberAbschnitt({ p, gruppe, ids, liste, reiheVon, anbieterStaffeln: anbieterStaffeln ?? [], belege: handbelege })
+  const offen = jeEigener ? null : warumOffen({ gruppe, ids, anbieterStaffeln, jeStaffel, nichtGefuehrt, zuordnung, summenGrund, summeTraegt: Boolean(summe?.ok), zuPruefen })
+  /* Passt die Liste als Ganzes nicht, sucht jede Anbieter-Staffel für sich ihren Abschnitt bei uns (`staffel-abschnitt.ts`). */
+  const abschnitt = offen && ueberAbschnitt({ p, gruppe, ids, liste, reiheVon, anbieterStaffeln: anbieterStaffeln ?? [], belege: handbelege })
   if (abschnitt?.art === 'schon') {
     for (const x of gruppe) erledigteIds.add(x.id)
     continue
@@ -646,7 +642,10 @@ for (const gruppe of jeAdresse.values()) {
   const imAbschnitt = abschnitt?.art === 'titel' ? abschnitt : undefined
   for (const grund of imAbschnitt ? [] : zuPruefen) liegenGeblieben(offenGeblieben, ohneZuordnung, p, `Folgentitel widersprechen sich — ${grund}`, ids, 'Meldung des Blocks prüfen')
   const cartoon = imAbschnitt?.cartoon ?? jeEigener
-  if (imAbschnitt) ids = [imAbschnitt.id]
+  if (imAbschnitt) {
+    ids = [imAbschnitt.id]
+    summe = imAbschnitt.umrechnung
+  }
 
   const verteilbar = adnJeTitel !== undefined || (bereiche.length > 0 && staffeln.length > 1 && !anbieterStaffeln)
 

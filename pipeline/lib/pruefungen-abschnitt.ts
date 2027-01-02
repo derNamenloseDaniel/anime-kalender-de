@@ -10,16 +10,19 @@ import { adressKern, type DubCheck } from './dub-confirmed.ts'
 import { folgentitelAusNotiz } from './folgentitel-anker.ts'
 import type { ListenTitel, Pruefung } from './pruefungen-hilfen.ts'
 import { tmdbStaffeln } from './pruefungen-je-staffel.ts'
+import { UMRECHNUNGS_VERMERK } from './handbeleg-anbieter-zaehlung.ts'
 import { findeAbschnitt, type Abschnitt, type StaffelFrage } from './staffel-abschnitt.ts'
 import { hauptStaffeln, staffelNummern, type Reiheneintrag } from './staffel-nummern.ts'
 import { sagtSchon } from './staffel-zeichen.ts'
+import type { Urteil } from './staffelsumme.ts'
 import { folgenlisteVon } from './titel-bloecke.ts'
 import { titelSchluessel } from './zuordnung.ts'
 
 export type AbschnittTitel = ListenTitel & { staffeln?: CartoonStaffel[]; staffelnQuelle?: string }
 
 export type AbschnittErgebnis =
-  | { art: 'titel'; id: number; cartoon: JeStaffel<Pruefung> }
+  /** `umrechnung`: Der Beleg sagt, dass seine Folgen nicht die Nummern des Anbieters tragen (`handbeleg-anbieter-zaehlung.ts`). */
+  | { art: 'titel'; id: number; cartoon: JeStaffel<Pruefung>; umrechnung: Extract<Urteil, { ok: true }> }
   | { art: 'schon' }
   | { art: 'offen'; grund: string; zuTun: string }
 
@@ -106,7 +109,7 @@ export function ueberAbschnitt(lage: Lage): AbschnittErgebnis | null {
   const offen = (wo: string, grund: string): AbschnittErgebnis => ({ art: 'offen', grund: `${wo}: ${grund}`, zuTun: `${wo} von ${serie}: ${grund}` })
   const aus: JeStaffel<Pruefung> = { bereiche: [], staffeln: [], widersprueche: [], offen: [] }
   const ziele = new Set<number>()
-  let neu = false
+  const umgerechnet: string[] = []
   for (const frage of fragen(lage)) {
     if (typeof frage === 'number') return offen(`Staffel ${frage}`, 'steht nicht in der Staffelliste des Anbieters')
     const wo = `Staffel ${frage.nr} (${frage.folgen} Folgen)`
@@ -116,9 +119,11 @@ export function ueberAbschnitt(lage: Lage): AbschnittErgebnis | null {
     if (stand === 'offen') return offen(wo, `widerspräche dem Beleg am Titel ${u.abschnitt.id}`)
     ziele.add(u.abschnitt.id)
     if (stand === 'schon') continue
-    neu = true
-    aus.bereiche.push(bereichVon(u.abschnitt, u.dub, frage))
+    const bereich = bereichVon(u.abschnitt, u.dub, frage)
+    aus.bereiche.push(bereich)
+    umgerechnet.push(`Staffel ${frage.nr} des Anbieters (${frage.folgen} Folgen) sind unsere Folgen ${bereich.von}–${bereich.bis}, bestimmt durch ${u.durch} und Folgenzahl`)
   }
-  if (!neu) return { art: 'schon' }
-  return ziele.size === 1 ? { art: 'titel', id: [...ziele][0]!, cartoon: aus } : offen('Mehrere Staffeln', 'sie gehören verschiedenen Titeln')
+  if (!umgerechnet.length) return { art: 'schon' }
+  const umrechnung = { ok: true as const, versatz: aus.bereiche[0]!.von - 1, vermerk: `${UMRECHNUNGS_VERMERK} ${umgerechnet.join('; ')}` }
+  return ziele.size === 1 ? { art: 'titel', id: [...ziele][0]!, cartoon: aus, umrechnung } : offen('Mehrere Staffeln', 'sie gehören verschiedenen Titeln')
 }

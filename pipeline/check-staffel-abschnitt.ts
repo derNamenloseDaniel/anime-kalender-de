@@ -131,6 +131,8 @@ const naht = (dazu: Partial<Record<keyof Lage, unknown>> = {}) => {
 const text = (e: ReturnType<typeof naht>) => (e?.art === 'titel' ? `${e.id} ${e.cartoon.bereiche.map((b) => `${b.von}–${b.bis} ${b.dub} ${b.belegt.length}`).join(', ')}` : e?.art === 'offen' ? e.zuTun : (e?.art ?? null))
 gleich('Staffel 2 liegt auf 11–20, alle geprüft', text(naht()), '-7 11–20 true 10')
 gleich('Nur die Ränder gemeldet: der Bereich gilt, geprüft steht keine', text(naht({ gruppe: [zeile(1, 2), zeile(10, 2)] })), '-7 11–20 true 0')
+const doppelstaffel = naht({ gruppe: [...gruppe(10, 2), ...gruppe(10, 1)] })
+gleich('Der Vermerk nennt jede Umrechnung', doppelstaffel?.art === 'titel' && doppelstaffel.umrechnung, { ok: true, versatz: 0, vermerk: 'Umrechnung: Staffel 1 des Anbieters (10 Folgen) sind unsere Folgen 1–10, bestimmt durch Staffelnummer und Folgenzahl; Staffel 2 des Anbieters (10 Folgen) sind unsere Folgen 11–20, bestimmt durch Staffelnummer und Folgenzahl' })
 gleich('Zwei Staffeln in einer Gruppe', text(naht({ gruppe: [...gruppe(10, 2), ...gruppe(10, 1)] })), '-7 1–10 true 10, 11–20 true 10')
 gleich('Anime: die Nummer kommt aus der Reihe', text(naht({ ids: [2], liste: LISTE, reiheVon: reihen, anbieterStaffeln: [{ seq: 2, folgen: 13, erste: 1 }], gruppe: gruppe(13, 2) })), '2 1–13 true 13')
 gleich('Ohne Staffel oder Folge, ohne Liste, bei Prime: bisheriger Grund', [naht({ gruppe: gruppe(10, null) }), naht({ gruppe: [zeile(1, 2, { folge_nr: null })] }), naht({ anbieterStaffeln: [] }), naht({ gruppe: gruppe(10, 2, { plattform: 'primevideo' }) })].map(text), [null, null, null, null])

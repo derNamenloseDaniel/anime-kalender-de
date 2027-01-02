@@ -30,7 +30,7 @@ const EMILY = -900004
 const WELPENSPASS = -900005
 const WELPENSERIE = -900006
 const RAINBOW = -900007
-const LOUDS = -900008
+const PAW = -900008
 const GUMBALL = -900009
 const SCOOBY = -900010
 const CARTOONS = [
@@ -42,20 +42,22 @@ const CARTOONS = [
   cartoon(WELPENSPASS, 'Spielspaß mit den Welpen-Freunden', WELPEN, 8, 8),
   cartoon(WELPENSERIE, 'Welpen Freunde', WELPEN, 50, 60),
   cartoon(RAINBOW, 'Rainbow High', netflix(900807), 18, 15, 18),
-  cartoon(LOUDS, 'Willkommen bei den Louds', netflix(900808), 52, 49, 48),
+  cartoon(PAW, 'Paw Patrol: Helfer auf vier Pfoten', netflix(900808), 47, 47, 50, 45, 49, 47, 47, 47),
   cartoon(GUMBALL, 'Die fantastische Welt von Gumball', netflix(900809), 36, 40, 40),
 ]
-/* JustWatch zählt Louds anders als TMDB (`data/cartoons.json`); die Belege zählen wie TMDB. */
-Object.assign(CARTOONS.find((c) => c.id === LOUDS)!, { staffeln: staffeln(52, 49, 60), staffelnQuelle: 'justwatch' })
+/* JustWatch schneidet PAW Patrol anders als TMDB (`data/cartoons.json`); die Belege zählen wie TMDB. */
+Object.assign(CARTOONS.find((c) => c.id === PAW)!, { staffeln: staffeln(60, 49, 50, 47, 50, 50, 51, 22), staffelnQuelle: 'justwatch' })
 /* Der Bau hat den Weg schon auf Staffeln verteilt: zwei Verweise an derselben Adresse. */
 CARTOONS.at(-1)!.streams.push({ platform: 'netflix', url: netflix(900809) })
 const TITIPO = [
   { id: 900011, titleDe: 'Titipo: Der kleine Zug', format: 'TV', episodes: 26, jpYear: 2018, streams: [{ platform: 'netflix', url: netflix(900810) }] },
   { id: 900012, titleDe: 'Titipo Titipo 2', format: 'TV', episodes: 26, jpYear: 2019, streams: [{ platform: 'netflix', url: netflix(900810) }] },
 ]
-const FOLGEN: Record<number, { s: number; de: string[] }> = {
-  [STADT]: { s: 2, de: ['Ein perfekter Beeren-Tag', 'Es gibt kein Freundschaftsrezept', 'Die Schwindel Allee', 'Der Wettstreit', 'Grusel-Karaoke', 'Frühjahrsputz'] },
-  [SCOOBY]: { s: 2, de: ['Das Herz des Bösen', 'Das Theater der Verdammten', 'Außerirdische unter uns', 'Die fürchterliche Herde', 'Totentanz und Schatten', 'Das große Fressen'] },
+/** Folgentitel einer Staffel; die Folgen `davor` führt unsere Liste nur englisch. */
+const FOLGEN: Record<number, { davor: number; de: string[] }> = {
+  [STADT]: { davor: 20, de: ['Ein perfekter Beeren-Tag', 'Es gibt kein Freundschaftsrezept', 'Die Schwindel Allee', 'Der Wettstreit', 'Grusel-Karaoke', 'Frühjahrsputz'] },
+  [PAW]: { davor: 332, de: ['Hühner auf Abwegen', 'Kuhrettung im Schneesturm', 'Die Schildkröteninsel', 'Die Lavafels-Insel', 'Doppelter Rubble', 'Ein Clown zu viel'] },
+  [SCOOBY]: { davor: 20, de: ['Das Herz des Bösen', 'Das Theater der Verdammten', 'Außerirdische unter uns', 'Die fürchterliche Herde', 'Totentanz und Schatten', 'Das große Fressen'] },
 }
 
 let naechste = 960000
@@ -86,8 +88,9 @@ const name = { serientitel: 'Emily Erdbeer in der großen Stadt' }
 const emily = [meldungen(netflix(900803), 1, 20, liste([1, 20], [2, 20]), undefined, name), meldungen(netflix(900803), 2, 20, liste([1, 20], [2, 20]), ausListe(beeren), name)]
 const welpen = [1, 2].map((nr) => meldungen(WELPEN, nr, 8, liste([1, 8], [2, 8]), undefined, { serientitel: 'Welpen Freunde' }))
 const rainbow = [2, 3].map((nr) => meldungen(netflix(900807), nr, 5, liste([2, 5], [3, 5]), (i) => `Teil ${i + 1}`))
-/* Zu dieser Adresse kennen wir Netflix' Aufteilung noch nicht: Die Meldung bringt sie mit. */
-const louds = meldungen(netflix(900808), 3, 26, liste([2, 26], [3, 26]), doppelt(2, 7, 12, 20))
+/* Netflix führt nur die Staffeln 1, 7 und 8 und sortiert anders: Die Folgentitel nennen keinen gemeinsamen Versatz, aber alle Staffel 8. */
+const pfoten: Record<number, string> = { 0: 'Hühner auf Abwegen / Kuhrettung im Schneesturm', 2: 'Doppelter Rubble / Ein Clown zu viel', 5: 'Die Schildkröteninsel / Die Lavafels-Insel' }
+const paw = meldungen(netflix(900808), 8, 26, liste([1, 26], [7, 26], [8, 26]), (i) => pfoten[i] ?? doppelt(3, 14, 17)(i), { serientitel: 'PAW Patrol: Helfer auf vier Pfoten' })
 const gumball = [meldungen(netflix(900809), 1, 18, liste([1, 18], [2, 20]), doppelt()), meldungen(netflix(900809), 2, 20, liste([1, 18], [2, 20]), doppelt())]
 /* Die ersten zwei Folgen stammen aus einer anderen Serie, der Rest liegt in Staffel 2. */
 const scooby = meldungen(netflix(900811), 2, 6, liste([1, 20], [2, 6]), (i) => (i < 2 ? ['Die Armflosser-List', 'Plaqueentfernung'][i]! : FOLGEN[SCOOBY]!.de[i]!))
@@ -103,12 +106,11 @@ function lauf(offen: unknown[], belege = BELEGE, bekannt: Record<string, unknown
     const schreibe = (datei: string, inhalt: unknown) => writeFileSync(join(tmp, datei), typeof inhalt === 'string' ? inhalt : JSON.stringify(inhalt))
     schreibe('public/data/titles.json', TITIPO)
     schreibe('public/data/cartoons.json', CARTOONS)
-    /* Louds steht in einer Reihe: Der Lauf sucht Staffel 3 zuerst dort, und Netflix’ Aufteilung kennt er noch nicht. */
-    schreibe('public/data/franchises.json', { [LOUDS]: [{ id: LOUDS, name: 'Willkommen bei den Louds', format: 'TV', jpStart: '2016-05-02' }, { id: 900099, name: 'Willkommen bei den Louds 2', format: 'TV', jpStart: '2019-09-11' }] })
+    schreibe('public/data/franchises.json', {})
     for (const datei of ['ohne-synchro', 'ohne-synchro-namen']) schreibe(`public/data/${datei}.json`, [])
     schreibe(join('data', 'pruefliste-regeln.json'), { erweitert: true })
-    schreibe('data/cartoon-folgen.json', Object.fromEntries(Object.entries(FOLGEN).map(([id, { s, de }]) => [id, { folgen: [...Array.from({ length: 20 }, (_, i) => ({ s: 1, e: i + 1, en: `Episode title ${i + 1}` })), ...de.map((t, i) => ({ s, e: i + 1, de: t, en: `Second title ${i + 1}` }))] }])))
-    schreibe('data/cartoons.json', { [LOUDS]: { staffeln: staffeln(52, 49, 48) } })
+    schreibe('data/cartoon-folgen.json', Object.fromEntries(Object.entries(FOLGEN).map(([id, { davor, de }]) => [id, { folgen: [...Array.from({ length: davor }, (_, i) => ({ s: 1, e: i + 1, en: `Episode title ${i + 1}` })), ...de.map((t, i) => ({ s: 2, e: i + 1, de: t, en: `Second title ${i + 1}` }))] }])))
+    schreibe('data/cartoons.json', { [PAW]: { staffeln: staffeln(47, 47, 50, 45, 49, 47, 47, 47) } })
     schreibe('data/anisearch.json', { 900011: { anisearchId: 1 }, 900012: { anisearchId: 2 } })
     schreibe('data/anisearch-folgen.json', { 1: { folgen: loks[0]!.map((de, i) => ({ nr: i + 1, de })) }, 2: { folgen: loks[1]!.map((de, i) => ({ nr: i + 1, de })) } })
     schreibe('data/anbieter-staffeln.json', bekannt)
@@ -141,14 +143,15 @@ const belegt = (erg: Lauf, id: number) =>
   erg.belege.filter((b) => b.startsWith(`anilistId: ${id}\n`)).map((b) => `${/\n {2}dub: (\w+)/.exec(b)?.[1]} ${[...b.matchAll(/from: (\d+)\s+to: (\d+)/g)].map((m) => `${m[1]}–${m[2]}`).join(', ') || 'ganz'}`)
 const grund = (erg: Lauf, m: { id: number }) => Object.entries(erg.liegt).find(([, ids]) => ids.includes(m.id))?.[0]
 
-const erg = lauf([sponge, sam, emily, welpen, rainbow, [louds], gumball, titipo, [scooby]].flat(2))
+const erg = lauf([sponge, sam, emily, welpen, rainbow, [paw], gumball, titipo, [scooby]].flat(2))
 gleich('SpongeBob: Netflix beginnt bei Staffel 8', [zahl(erg, sponge.flat()), belegt(erg, SPONGE)], [78, ['true 293–344', 'true 345–391', 'true 412–462']])
 gleich('Feuerwehrmann Sam: steht schon am Titel, nur abgehakt', [zahl(erg, sam.flat()), belegt(erg, SAM)], [52, []])
 gleich('Emily Erdbeer: die Serie von 2021, nicht die von 2003', [zahl(erg, emily.flat()), belegt(erg, STADT), belegt(erg, EMILY)], [40, ['true 1–20', 'true 21–60'], []])
 gleich('Welpen-Freunde: 8 und 8 sind der Spielspaß, sein Beleg steht schon', [zahl(erg, welpen.flat()), belegt(erg, WELPENSPASS), belegt(erg, WELPENSERIE)], [16, [], []])
 gleich('Titipo: beide Titel in Doppelfolgen ganz deutsch', [zahl(erg, titipo.flat()), belegt(erg, 900011), belegt(erg, 900012)], [26, ['true ganz'], ['true ganz']])
 gleich('Gumball: 18 und 20 Doppelfolgen sind 36 und 40', [zahl(erg, gumball.flat()), belegt(erg, GUMBALL)], [38, ['true 1–36', 'true 37–76']])
-gleich('Louds: die Aufteilung kommt aus der Meldung selbst', [zahl(erg, louds), belegt(erg, LOUDS)], [26, ['true 102–149']])
+gleich('PAW Patrol 8: gezählt wird wie bei TMDB, nicht wie bei JustWatch', [zahl(erg, paw), belegt(erg, PAW)], [26, ['true 333–379']])
+gleich('Der Beleg vermerkt die Umrechnung, sonst hielte ihn die Prüfung für Netflix-Nummern', [SPONGE, STADT].map((id) => erg.belege.filter((b) => b.startsWith(`anilistId: ${id}\n`)).at(-1)?.split('Umrechnung: ')[1]?.replace(/"[^]*$/, '')), ['Staffel 11 des Anbieters (26 Folgen) sind unsere Folgen 412–462, bestimmt durch Staffelnummer und Folgenzahl', 'Staffel 2 des Anbieters (20 Folgen) sind unsere Folgen 21–60, bestimmt durch Folgentitel und Folgenzahl'])
 gleich('Rainbow High: bleibt offen, der Grund nennt Staffel und Zahlen', [zahl(erg, rainbow.flat()), ...rainbow.map((m) => grund(erg, m[0]!))], [0, 'Staffel 2 (5 Folgen) von „Rainbow High“: unsere Staffel 2 hat 15', 'Staffel 3 (5 Folgen) von „Rainbow High“: unsere Staffel 3 hat 18'])
 gleich('Die Arbeitsliste nennt beides: woran die Liste scheiterte und die Staffel', erg.liste.split('\n').filter((z) => z.includes('beginnt bei Staffel 2: die Folgen davor sind unbekannt — Staffel') && z.includes('unsere Staffel')).length, 2)
 gleich('Mission Scooby-Doo: die passenden Folgen kommen an, die fremden stehen zur Prüfung in der Liste', [belegt(erg, SCOOBY), erg.liste.split('\n').filter((z) => z.includes('Folgentitel widersprechen sich — Staffel 2') && z.includes('Folge 1, 2') && z.endsWith('| Meldung des Blocks prüfen |')).length], [['true 23–26'], 1])
@@ -158,12 +161,12 @@ gleich('Der Beleg nennt jede geprüfte Folge in unserer Zählung', erg.belege.fi
 const anders = (menge: object[], dazu: object | ((i: number) => object)) => menge.map((m, i) => ({ ...m, ...(typeof dazu === 'function' ? dazu(i) : dazu) })) as { id: number }[]
 const ohneTitel = lauf([...anders(sponge.flat(), { notiz: '' }), ...anders(titipo.flat(), { notiz: '' }), ...anders(emily[1]!, { notiz: '' })])
 gleich('Ohne Folgentitel: keine Doppelfolge belegt, alles bleibt offen', [ohneTitel.erledigt.size, ohneTitel.belege.length, Object.keys(ohneTitel.liegt).length > 0], [0, 0, true])
-const nein = lauf([...anders(sam[0]!, { befund: 'kein_dub' }), ...anders(welpen[0]!, { befund: 'kein_dub' }), ...anders(louds, { befund: 'kein_dub' })], BELEGE + beleg(LOUDS, netflix(900808), ''))
-gleich('Kein Deutsch gegen ein Ja: offen, kein Beleg', [nein.erledigt.size, nein.belege.length, [sam[0]!, welpen[0]!, louds].map((m) => grund(nein, m[0]!)?.split('“: ')[1])], [0, 0, [`widerspräche dem Beleg am Titel ${SAM}`, `widerspräche dem Beleg am Titel ${WELPENSPASS}`, `widerspräche dem Beleg am Titel ${LOUDS}`]])
+const nein = lauf([...anders(sam[0]!, { befund: 'kein_dub' }), ...anders(welpen[0]!, { befund: 'kein_dub' }), ...anders(paw, { befund: 'kein_dub' })], BELEGE + beleg(PAW, netflix(900808), ''))
+gleich('Kein Deutsch gegen ein Ja: offen, kein Beleg', [nein.erledigt.size, nein.belege.length, [sam[0]!, welpen[0]!, paw].map((m) => grund(nein, m[0]!)?.split('“: ')[1])], [0, 0, [`widerspräche dem Beleg am Titel ${SAM}`, `widerspräche dem Beleg am Titel ${WELPENSPASS}`, `widerspräche dem Beleg am Titel ${PAW}`]])
 const gemischt = lauf([...anders(sponge[0]!, (i) => ({ befund: i === 12 ? 'kein_dub' : 'dub' })), ...anders(gumball[1]!, (i) => ({ befund: i ? 'dub' : 'weg' }))])
 gleich('Eine Folge anders oder nicht verfügbar: die Staffel bleibt offen', [gemischt.erledigt.size, gemischt.belege.length], [0, 0])
-const loudsSchon = lauf(louds, beleg(LOUDS, netflix(900808), '  dubRanges:\n    - from: 102\n      to: 149\n      dub: true\n'))
-gleich('Louds steht schon: abgehakt ohne zweiten Beleg', [zahl(loudsSchon, louds), loudsSchon.belege.length], [26, 0])
+const schon = lauf(paw, beleg(PAW, netflix(900808), '  dubRanges:\n    - from: 333\n      to: 379\n      dub: true\n'))
+gleich('PAW Patrol 8 steht schon: abgehakt ohne zweiten Beleg', [zahl(schon, paw), schon.belege.length], [26, 0])
 
 if (fehler.length) {
   console.error(fehler.join('\n'))

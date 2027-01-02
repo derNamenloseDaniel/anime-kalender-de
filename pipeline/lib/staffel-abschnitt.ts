@@ -41,7 +41,7 @@ export interface StaffelFrage {
   nameBekannt: boolean
 }
 
-export type AbschnittUrteil = { art: 'abschnitt'; abschnitt: Abschnitt; dub: boolean } | { art: 'offen'; grund: string }
+export type AbschnittUrteil = { art: 'abschnitt'; abschnitt: Abschnitt; dub: boolean; durch: 'Folgentitel' | 'Staffelnummer' } | { art: 'offen'; grund: string }
 
 const MIN_TREFFER = 2
 const MIN_ANTEIL = 0.8
@@ -138,5 +138,5 @@ export function findeAbschnitt(frage: StaffelFrage, abschnitte: readonly Abschni
     return { art: 'offen', grund: `die Folgentitel liegen in den Folgen ${ausTiteln.von}–${ausTiteln.bis}, das sind ${laenge(ausTiteln)}` }
   }
   const ziel = ausTiteln ?? ueberNummer(frage, abschnitte, treffer, listeVon)
-  return typeof ziel === 'string' ? { art: 'offen', grund: ziel } : { art: 'abschnitt', abschnitt: ziel, dub: frage.meldungen[0]!.befund === 'dub' }
+  return typeof ziel === 'string' ? { art: 'offen', grund: ziel } : { art: 'abschnitt', abschnitt: ziel, dub: frage.meldungen[0]!.befund === 'dub', durch: ausTiteln ? 'Folgentitel' : 'Staffelnummer' }
 }

@@ -30941,24 +30941,24 @@
   url: https://www.netflix.com/title/81105561
   dub: false
   dubRanges:
-    - from: 1
-      to: 23
+    - from: 127
+      to: 195
       dub: false
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+      checked: [127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195]
   checkedAt: '2026-10-13'
-  note: "Folgen 1–23 ohne deutschen Ton — Tonspuren: zxx|Kein Dialog [Original] — Gemessen in der Randprobe — gemessen: Folge 1 und 23, dazwischen nicht geprüft — Folge 23: Die wunderbarste Zeit des Jahres / Weiße Weihnachten / Das geheimnisvolle Geschenk — Netflix: Staffel 3"
+  note: "Folgen 127–195 ohne deutschen Ton — Tonspuren: zxx|Kein Dialog [Original] — Gemessen in der Randprobe — gemessen: Folge 1 und 23, dazwischen nicht geprüft — Folge 23: Die wunderbarste Zeit des Jahres / Weiße Weihnachten / Das geheimnisvolle Geschenk — Netflix: Staffel 3 — Umrechnung: Staffel 3 (23 Folgen) bei Netflix: unsere Folgen 127–195, belegt durch Folgentitel (02.01.2027)"
 - anilistId: -131721
   title: "Oggy Oggy"
   platform: netflix
   url: https://www.netflix.com/title/81105561
   dub: true
   dubRanges:
-    - from: 1
-      to: 13
+    - from: 49
+      to: 87
       dub: true
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+      checked: [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87]
   checkedAt: '2026-10-13'
-  note: "Folgen 1–13 mit deutschem Ton — Tonspuren: de|Deutsch, zxx|Kein Dialog [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: O Tannenbaum / Schöne Bescherung / Frohe Weihnachten — Netflix: Staffel 2"
+  note: "Folgen 49–87 mit deutschem Ton — Tonspuren: de|Deutsch, zxx|Kein Dialog [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: O Tannenbaum / Schöne Bescherung / Frohe Weihnachten — Netflix: Staffel 2 — Umrechnung: Staffel 2 (13 Folgen) bei Netflix: unsere Folgen 49–87, belegt durch Folgentitel (02.01.2027)"
 - anilistId: -131721
   title: "Oggy Oggy"
   platform: netflix
@@ -30966,11 +30966,11 @@
   dub: false
   dubRanges:
     - from: 1
-      to: 16
+      to: 48
       dub: false
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
   checkedAt: '2026-10-13'
-  note: "Folgen 1–16 ohne deutschen Ton — Tonspuren: zxx|Kein Dialog [Original] — Gemessen in der Randprobe — gemessen: Folge 1 und 16, dazwischen nicht geprüft — Folge 16: Reparatur leicht gemacht / Von der Rolle / Meer-Katzen — Netflix: Staffel 1"
+  note: "Folgen 1–48 ohne deutschen Ton — Tonspuren: zxx|Kein Dialog [Original] — Gemessen in der Randprobe — gemessen: Folge 1 und 16, dazwischen nicht geprüft — Folge 16: Reparatur leicht gemacht / Von der Rolle / Meer-Katzen — Netflix: Staffel 1 — Umrechnung: Staffel 1 (16 Folgen) bei Netflix: unsere Folgen 1–48, belegt durch Folgentitel (02.01.2027)"
 - anilistId: -231727
   title: "Der letzte Wolf von Lyssia"
   platform: netflix
@@ -31937,18 +31937,13 @@
   kanalMessung: nein
   checkedAt: '2026-10-13'
   note: "Tonspuren: 日本語 — Amazon-Seite B0F39ZGHQ8: alle 17 Folgen geprüft, Abos: aniversede, FVOD, zugang=abo, gti=amzn1.dv.gti.1986ab7e-ec69-4665-ae39-09b83d40887b — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-- anilistId: -105034
-  title: "Rhyme Time Town"
+- anilistId: -115085
+  title: "Rhyme Time Town Singalongs"
   platform: netflix
   url: https://www.netflix.com/title/81221345
   dub: true
-  dubRanges:
-    - from: 1
-      to: 10
-      dub: true
-      checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   checkedAt: '2026-10-13'
-  note: "Folgen 1–10 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, ja|Japanisch, yue|Kantonesisch, ko|Koreanisch, hr|Kroatisch, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Der Schneeaffen-Garten / Back mit uns! / Wir suchen Lenny"
+  note: "Folgen 1–10 mit deutschem Ton — Tonspuren: de|Deutsch, en|Englisch [Original], tr|Türkisch, nl|Niederländisch, it|Italienisch, fr|Französisch, ar|Arabisch, da|Dänisch, fi|Finnisch, el|Griechisch, he|Hebräisch, ja|Japanisch, yue|Kantonesisch, ko|Koreanisch, hr|Kroatisch, zh-TW|Mandarin (Guoyu), nb|Norwegisch, pl|Polnisch, pt-BR|Portugiesisch (Brasilien), pt|Portugiesisch (Portugal), ro|Rumänisch, sv|Schwedisch, es|Spanisch (Lateinamerika), es-ES|Spanisch (Spanien), th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 10, dazwischen nicht geprüft — Folge 10: Der Schneeaffen-Garten / Back mit uns! / Wir suchen Lenny — Die Seite heißt „Kleinreimstadt zum Mitsingen“ und führt 10 Folgen wie dieser Titel, nicht Rhyme Time Town (-105034, 12 + 27) (02.01.2027)"
 - anilistId: -235997
   title: "Dee und ihre Freunde in Oz"
   platform: netflix

@@ -37,12 +37,14 @@ const BUGS = -900012
 const YAKARI = -900013
 const BIBI = -900014
 const MAUS = -900015
+const LOUDS = -900016
 const CARTOONS = [
   cartoon(SCOOBY, 'Mission Scooby-Doo', netflix(900811), 20, 6),
   cartoon(BUGS, 'Beat Bugs', netflix(900812), 26, 26, 26),
   cartoon(YAKARI, 'Yakari', netflix(900813), 52, 26, 26, 26, 26),
   cartoon(BIBI, 'Bibi Blocksberg', netflix(900814), 16, 10, 13, 13, 8),
   cartoon(MAUS, 'Danger Mouse', netflix(900815), 50, 50),
+  cartoon(LOUDS, 'Willkommen bei den Louds', netflix(900816), 52, 49, 48),
   cartoon(SPONGE, 'SpongeBob Schwammkopf', netflix(900801), 41, 36, 40, 40, 36, 47, 52, 52, 47, 20, 51),
   cartoon(SAM, 'Feuerwehrmann Sam', netflix(900802), 8, 8, 9, 8, 26, 51, 41, 26, 25, 25, 15, 13, 26, 26, 26),
   cartoon(STADT, 'Emily Erdbeer in der großen Stadt', netflix(900803), 20, 40, 40),
@@ -119,7 +121,7 @@ function lauf(offen: unknown[], belege = BELEGE, bekannt: Record<string, unknown
     const schreibe = (datei: string, inhalt: unknown) => writeFileSync(join(tmp, datei), typeof inhalt === 'string' ? inhalt : JSON.stringify(inhalt))
     schreibe('public/data/titles.json', TITIPO)
     schreibe('public/data/cartoons.json', CARTOONS)
-    schreibe('public/data/franchises.json', {})
+    schreibe('public/data/franchises.json', { 1: [{ id: LOUDS, name: 'Willkommen bei den Louds', format: 'TV', jpStart: '2016-05-02' }, { id: -900017, name: 'Die Casagrandes', format: 'TV', jpStart: '2019-10-14' }] })
     for (const datei of ['ohne-synchro', 'ohne-synchro-namen']) schreibe(`public/data/${datei}.json`, [])
     schreibe(join('data', 'pruefliste-regeln.json'), { erweitert: true })
     schreibe('data/cartoon-folgen.json', Object.fromEntries(Object.entries(FOLGEN).map(([id, { davor, de }]) => [id, { folgen: [...Array.from({ length: davor }, (_, i) => ({ s: 1, e: i + 1, en: `Episode title ${i + 1}` })), ...de.map((t, i) => ({ s: 2, e: i + 1, de: t, en: `Second title ${i + 1}` }))] }])))
@@ -188,12 +190,14 @@ const buero = meldungen(netflix(900820), 4, 10, liste([1, 10], [2, 10], [3, 10],
 const yakari = meldungen(netflix(900813), 1, 13, '', (i) => `${FOLGEN[YAKARI]!.de[2 * i]}/${FOLGEN[YAKARI]!.de[2 * i + 1]}`)
 const bibi = meldungen(netflix(900814), 5, 8, '')
 const maus = meldungen(netflix(900815), 2, 26, liste([1, 24], [2, 26]), (i) => FOLGEN[MAUS]!.de[i]!)
+const louds = meldungen(netflix(900816), 3, 26, liste([2, 26], [3, 26]), doppelt(6, 19, 20, 23))
 const lang = [1, 2].map((nr) => meldungen(netflix(900823), nr, 12, liste([1, 12], [2, 12]), (i) => (nr === 2 && i === 2 ? 'Die lange Reise' : null)))
-const ohneSumme = lauf([bugs, [buero, yakari, bibi, maus], lang].flat(2), '')
+const ohneSumme = lauf([bugs, [buero, yakari, bibi, maus, louds], lang].flat(2), '')
 gleich('Beat Bugs: Staffel 3 hat so viele Folgen wie unsere, Staffel 2 ohne Folgentitel bleibt offen', [belegt(ohneSumme, BUGS), zahl(ohneSumme, bugs[1]!), zahl(ohneSumme, bugs[0]!), grund(ohneSumme, bugs[0]![0]!)], [['true 53–78'], 26, 0, 'Staffel 2 (13 Folgen) von „Beat Bugs“: unsere Staffel 2 hat 26'])
 gleich('Aggretsuko: Staffel 4 geht nicht an den genannten Titel der ersten', [belegt(ohneSumme, 900021), belegt(ohneSumme, 900022), zahl(ohneSumme, buero)], [[], [], 0])
 gleich('Yakari ohne Staffelliste: Die Folgentitel nennen den Ort', [belegt(ohneSumme, YAKARI), zahl(ohneSumme, yakari)], [['true 131–156'], 13])
 gleich('Bibi Blocksberg ohne Staffelliste und Folgentitel: offen, auch bei gleicher Folgenzahl', [belegt(ohneSumme, BIBI), zahl(ohneSumme, bibi), grund(ohneSumme, bibi[0]!)], [[], 0, 'Staffel 5 (8 Folgen) von „Bibi Blocksberg“: der Anbieter nennt seine Staffeln nicht, und die Folgentitel reichen nicht'])
+gleich('Die Louds: Staffel 3 ist die der Serie, nicht der dritte Titel der Reihe', [belegt(ohneSumme, LOUDS), zahl(ohneSumme, louds)], [['true 102–149'], 26])
 gleich('Danger Mouse: Netflix teilt unsere Staffel 1, die Folgentitel tragen trotz anderer Summe', [belegt(ohneSumme, MAUS), zahl(ohneSumme, maus)], [['true 25–50'], 26])
 gleich('Langer Anime: Staffel 1 beginnt bei Folge 1; aus Staffel 2 kommt nur an, was ein Folgentitel nennt, der Rest bleibt liegen', [belegt(ohneSumme, 900023), zahl(ohneSumme, lang[0]!), zahl(ohneSumme, lang[1]!), grund(ohneSumme, lang[1]![0]!)], [['true 1–12', 'true 15–15'], 12, 1, 'Staffelaufteilung der Seite klären'])
 

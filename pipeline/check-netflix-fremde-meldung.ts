@@ -40,7 +40,7 @@ const loudEigen = [81947014, 81947026, 81947035].map((g) => zeile(LOUD, g, '8194
 const sperre = ladeFremdeMeldungen()
 
 console.log('Fremde Netflix-Meldungen')
-pruefe('Sperrliste hat dreizehn Einträge (Wächter bei 0 rot)', sperre.length === 13, sperre.length)
+pruefe('Sperrliste hat vierzehn Einträge (Wächter bei 0 rot)', sperre.length === 14, sperre.length)
 const alle = [...barbie, ...unterLoud, ...loudEigen]
 const ohne = bereinigeAltbestand(alle, sperre)
 pruefe('Loud House verliert die 13 Barbie-Zeilen', ohne.veraltet.length === 13 && ohne.veraltet.every((i) => unterLoud.some((z) => z.id === i)), ohne.veraltet)
@@ -102,7 +102,7 @@ const geteilt = ohneGesperrtePruefungen([pr(1, DRAGON, '81508284'), pr(2, DRAGON
 pruefe('Rest und Zählung je Adresse', geteilt.pruefungen.map((p) => p.id).join() === '4' && geteilt.jeAdresse.get(DRAGON) === 2 && geteilt.jeAdresse.get(FARZAR) === 1, [...geteilt.jeAdresse])
 pruefe('ohne Sperrliste: nichts gesperrt', ohneGesperrtePruefungen([pr(1, DRAGON, '81508284')], []).gesperrt.length === 0)
 
-console.log('Prüfungen über die Staffelnummer (183 Meldungen unter fünf Adressen, 02.01.2027)')
+console.log('Prüfungen über die Staffelnummer (193 Meldungen unter sechs Adressen, 02.01.2027)')
 const mitStaffel = (url: string, staffel: number | null, tag: string | undefined = '2026-10-11T10:00:00Z', plattform = 'netflix') => ohneGesperrtePruefungen([{ id: 1, url, plattform, folge: null, staffel, gemeldet_am: tag }], sperre).gesperrt.length
 const SCOOBY = N('70171947')
 pruefe('Scooby-Doo: Staffel 3 und 14 sind Archer, 1 und 2 bleiben', [3, 14, 1, 2, null].map((s) => mitStaffel(SCOOBY, s)).join() === '1,1,0,0,0')
@@ -110,7 +110,7 @@ pruefe('Archer selbst bleibt', mitStaffel(N('70171942'), 14) === 0)
 pruefe('am letzten Tag gesperrt, am nächsten nicht mehr', mitStaffel(SCOOBY, 3, '2026-11-03T23:59:00Z') === 1 && mitStaffel(SCOOBY, 3, '2026-11-04T00:00:00Z') === 0)
 pruefe('ohne Meldetag oder bei einem anderen Anbieter: bleibt', ohneGesperrtePruefungen([{ id: 1, url: SCOOBY, plattform: 'netflix', folge: null, staffel: 3 }], sperre).gesperrt.length === 0 && mitStaffel(SCOOBY, 3, '2026-10-11', 'primevideo') === 0)
 pruefe('ohne Enddatum sperrt die Nummer nichts', ohneGesperrtePruefungen([{ id: 1, url: LOUD, plattform: 'netflix', folge: null, staffel: 3, gemeldet_am: '2026-10-11' }], eintrag({ staffeln: [3] })).gesperrt.length === 0)
-const FREMDE_STAFFELN: [string, number[], number[]][] = [['81245457', [2, 3], [1]], ['81279322', [5, 9, 10, 12, 14], [1, 2, 3, 4]], ['81280926', [2], [1]], ['81772673', [2, 3], [1]]]
+const FREMDE_STAFFELN: [string, number[], number[]][] = [['81245457', [2, 3], [1]], ['81279322', [5, 9, 10, 12, 14], [1, 2, 3, 4]], ['81221345', [2], [1]], ['81280926', [2], [1]], ['81772673', [2, 3], [1]]]
 for (const [seite, fremdeNr, eigene] of FREMDE_STAFFELN) pruefe(`${seite}: Staffel ${fremdeNr.join(', ')} weg, ${eigene.join(', ')} bleibt`, fremdeNr.every((s) => mitStaffel(N(seite), s) === 1) && eigene.every((s) => mitStaffel(N(seite), s) === 0))
 
 console.log('Sperrliste')
@@ -124,4 +124,4 @@ if (fehler) {
   console.error(`FEHL check-netflix-fremde-meldung: ${fehler} Fälle`)
   process.exit(1)
 }
-console.log('check-netflix-fremde-meldung: Sperre, Wächter und dreizehn Sperrlisten-Einträge geprüft.')
+console.log('check-netflix-fremde-meldung: Sperre, Wächter und vierzehn Sperrlisten-Einträge geprüft.')

@@ -12,6 +12,7 @@ import type { ListenTitel, Pruefung } from './pruefungen-hilfen.ts'
 import { eigenerSchnitt } from './pruefungen-je-staffel.ts'
 import { hauptStaffeln, type Reiheneintrag } from './staffel-nummern.ts'
 import { ordneUeberZeichen, type ZeichenUrteil } from './staffel-zeichen.ts'
+import { leseAnbieterStaffeln } from './staffelsumme-gruppe.ts'
 import { log } from './util.ts'
 import { leseVerweiseVonHand } from './verweise-von-hand.ts'
 import { wegAusMeldung } from './weg-aus-meldung.ts'
@@ -100,7 +101,9 @@ export async function ordneOhneNummer({ p, gruppe, ids, staffelNr, reihe, liste,
     log(`Staffel ${staffelNr} von ${p.url}: Seite ${kennung} gehört zu ${eindeutig[0]}`)
     return { art: 'titel', ids: eindeutig }
   }
-  if (bekannt.some((st) => st.seq === staffelNr)) {
+  /* Ein Cartoon hat eigene Staffeln, seine Reihe sind andere Serien (Die Louds und die Casagrandes): Nennt die Meldung die Staffelliste mit, gilt die. */
+  const gemeldet = p.plattform === 'netflix' && ids.length === 1 && ids[0]! < 0 ? (leseAnbieterStaffeln(gruppe) ?? []) : []
+  if ([...bekannt, ...gemeldet].some((st) => st.seq === staffelNr)) {
     log(`Staffel ${staffelNr} von ${p.url}: über Netflix' Staffelaufteilung verteilt`)
     return { art: 'netflix' }
   }

@@ -111,6 +111,11 @@ assert.equal(mitLauf({ gesehen: '2026-09-27T21:10:00Z' }), 'SEITEA 1–6', 'am T
 assert.equal(mitLauf({ anzahl: 7 }), 'SEITEA 1–6', 'eine Folge mehr gemessen')
 assert.equal(mitLauf({ anzahl: 2 }), 'SEITEA 1–6', 'zwei Läufe kommen in Frage')
 
+/* Zwei Seiten, auf die derselbe Lauf passt (Monster, B0B649YPX3 und B0BZX9QNZP): keine bekommt ihn. */
+const ohneMeldung = { gemeldet: undefined }
+const streit = werk(40, A, seite('SEITEB', '7 8 9 10 11 12', ohneMeldung), seite('SEITEC', '', { ...ohneMeldung, anzahl: 6, gesehen: '' }))
+assert.equal(teile(streit), 'SEITEA 1–6 | SEITEB: keine Folge zugeordnet | SEITEC: keine Folge zugeordnet')
+
 /* ---------- Der Bau ---------- */
 
 const P = 'https://www.amazon.de/gp/video/detail/'
@@ -196,14 +201,35 @@ const bereiche = [[1, 14], [15, 28], [29, 40], [41, 52]] as const
 const handBeleg = (mehr: (i: number) => Partial<DubCheck>): DubCheck[] => TSUBASA.seiten.map((s, i) => beleg(TSUBASA.id, s.seite, anzahl(s), { dubRanges: [{ from: bereiche[i]![0], to: bereiche[i]![1], dub: true }], ...mehr(i) }))
 assert.equal(baue(TSUBASA, [weg('B0CVQW43HC'), weg('B0DJB5NGNK')], { belege: handBeleg(() => ({})) }).wege, 'B0CVQW43HC 1–14 | B0DJB5NGNK 15–28 | B0CZTFL57B 29–40 | B0D2M355W6 41–52')
 assert.equal(ohne(baue(TSUBASA, [weg('B0CVQW43HC')], { belege: handBeleg((i) => (i === 3 ? { dubRanges: [{ from: 41, to: 51, dub: true }] } : {})) }).z), 'keine Folge zugeordnet: 900001 B0D2M355W6')
-assert.equal(ohne(baue(TSUBASA, [weg('B0CVQW43HC')], { belege: handBeleg((i) => (i === 3 ? { dubRanges: [{ from: 41, to: 52, dub: false }] } : {})) }).z), 'keine Folge zugeordnet: 900001 B0D2M355W6')
+assert.equal(ohne(baue(TSUBASA, [weg('B0CVQW43HC')], { belege: handBeleg((i) => (i === 3 ? { dubRanges: [{ from: 41, to: 52, dub: false }] } : {})) }).z), 'Deutsch nicht belegt: 900001 B0D2M355W6')
 
-/* Die Verdrahtung: eigene Anweisung in `schreibeDatensatz`, nach Terminadressen und Kanal-Ton, vor den Belegen am Weg. */
-const quelle = ts.createSourceFile('13-schreiben.ts', readFileSync(new URL('./bau/13-schreiben.ts', import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true)
-const funktion = quelle.statements.find((s): s is ts.FunctionDeclaration => ts.isFunctionDeclaration(s) && s.name?.text === 'schreibeDatensatz')
-const anweisungen = [...(funktion?.body?.statements ?? [])].map((s) => s.getText(quelle))
-const stelle = anweisungen.indexOf('setzePrimeTeileImBau(allTitles, istTot)')
-assert.ok(stelle > anweisungen.findIndex((t) => t.startsWith('tonDerKanalWege(')), 'nach dem Ton der Kanal-Wege')
-assert.ok(stelle > 0 && stelle < anweisungen.findIndex((t) => t.startsWith('kennzeichneBelegeAusDateien(')), 'vor den Belegen am Weg')
+/* Cartoon: derselbe Schritt, dazu der Ausschnitt als `teilBereich` (trifft er eine Staffel, nennt das Panel sie) und der Zugang am vorhandenen Weg. */
+const cartoon = titel(TUMBLE_LEAF, { platform: 'primevideo', url: `${P}B0HHK1NNK6`, dub: true })
+cartoon.westlich = true
+const cartoonBelege = TUMBLE_LEAF.seiten.map((s) => beleg(TUMBLE_LEAF.id, s.seite, 13, {}, '').note!.replace('abo_und_kauf', 'kauf')).map((note, i) => ({ ...beleg(TUMBLE_LEAF.id, TUMBLE_LEAF.seiten[i]!.seite, 13), note }))
+setzePrimeTeile([cartoon], { ...alsDateien([TUMBLE_LEAF]), belege: cartoonBelege, checks: cartoonBelege, gtiBelegt: {}, istTot: () => false })
+assert.deepEqual(cartoon.streams.map((s) => [s.url.slice(P.length), s.zugang, s.teilBereich, s.dubRanges]), [
+  ['B0HCJS9PZM', 'kauf', { von: 1, bis: 13 }, [{ from: 1, to: 13, dub: true }]],
+  ['B0HF32H4BV', 'kauf', { von: 14, bis: 26 }, [{ from: 14, to: 26, dub: true }]],
+  ['B0HGXRNZFF', 'kauf', { von: 27, bis: 39 }, [{ from: 27, to: 39, dub: true }]],
+  ['B0HHK1NNK6', 'kauf', { von: 40, bis: 52 }, [{ from: 40, to: 52, dub: true }]],
+])
+assert.equal(nana.t.streams.some((s) => s.teilBereich), false, 'bei Anime zählt `teilBereich` die Nummern der Seite, nicht unsere')
+
+/* Die Verdrahtung: je eine eigene Anweisung. Anime: nach Terminadressen und Kanal-Ton, vor den Belegen am Weg. Cartoons: nach der Verteilung auf Staffeln, vor dem Schreiben. */
+function anweisungenIn(datei: string, name: string): (muster: string) => number {
+  const quelle = ts.createSourceFile(datei, readFileSync(new URL(`./bau/${datei}`, import.meta.url), 'utf8'), ts.ScriptTarget.Latest, true)
+  const funktion = quelle.statements.find((s): s is ts.FunctionDeclaration => ts.isFunctionDeclaration(s) && s.name?.text === name)
+  const texte = [...(funktion?.body?.statements ?? [])].map((s) => s.getText(quelle))
+  return (muster) => texte.findIndex((t) => t.startsWith(muster))
+}
+const imBau = anweisungenIn('13-schreiben.ts', 'schreibeDatensatz')
+const anime = imBau('setzePrimeTeileImBau(allTitles, istTot)')
+assert.ok(anime > imBau('tonDerKanalWege(') && anime > 0, 'nach dem Ton der Kanal-Wege')
+assert.ok(anime < imBau('kennzeichneBelegeAusDateien('), 'vor den Belegen am Weg')
+const beiCartoons = anweisungenIn('nebendateien.ts', 'schreibeCartoons')
+const cartoons = beiCartoons('setzePrimeTeileImBau(titel, totLautHandbeleg())')
+assert.ok(cartoons > beiCartoons('verteileWege(') && cartoons > 0, 'nach der Verteilung auf Staffeln')
+assert.ok(cartoons < beiCartoons('writeJson('), 'vor dem Schreiben')
 
 console.log('Prime-Teile: alle Fälle bestanden')

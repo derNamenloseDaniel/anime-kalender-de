@@ -40,6 +40,8 @@ export interface FolgenDerSeite {
   treffer: Treffer[]
   /** So viele Folgen der Seite gehören nach ihrem Titel zu einem anderen Titel. */
   fremd: number
+  /** Die erste Folge des Laufs, wenn keine Meldung ihn mit der Seite verbindet; zwei Seiten mit demselben Wert streiten sich um ihn. */
+  herrenlos?: string
 }
 
 /** Eine Seite, wie der Beleg sie nennt: Kennung, gemessene Folgenzahl, die Tage ihrer Messungen und die Folgen, die ein Handbeleg ihr zuschreibt. */
@@ -98,12 +100,12 @@ function ausMeldungen(meldungen: readonly SeitenEintrag[], titelId: number): Fol
 }
 
 /**
- * Baut den Leser über beide Dateien. Der Lauf einer Seite kommt über ihre erste Folge; nennt keine Meldung die Seite, ist es der einzige
+ * Baut den Leser über beide Dateien. `seiten`: alle gemessenen, auch die anderer Titel, sonst gälte ihr Lauf als herrenlos. Der Lauf einer Seite kommt über ihre erste Folge; nennt keine Meldung die Seite, ist es der einzige
  * herrenlose Lauf desselben Tages mit genau so vielen Folgen und mindestens zwei Treffern für den Titel (die erste Seite von Nana). Ein Lauf mit
  * weniger Folgen als gemessen zählt nicht: Der Rest steht an einer früheren Meldung, die Stellen wären falsch. Nennt die Meldung der Seite zu
  * jeder Folge unsere Nummer, braucht es keine Stelle; sie kennt auch die Zählung von TMDB (Hyouka, Folge 13).
  */
-export function folgenLeser(folgen: Readonly<Record<string, FolgenEintrag>>, zugeordnet: Readonly<Record<string, SeitenEintrag>>, seiten: Iterable<GemesseneSeite>): FolgenLeser {
+export function folgenLeser(folgen: Readonly<Record<string, FolgenEintrag>>, zugeordnet: Readonly<Record<string, SeitenEintrag>>, seiten: Iterable<Pick<GemesseneSeite, 'seite' | 'folgen'>>): FolgenLeser {
   const meldungen = gruppiereJeKennung(Object.values(zugeordnet), (z) => (z.plattform === 'primevideo' ? (z.seite ?? undefined) : undefined))
   const ersteFolge = new Map([...meldungen].flatMap(([seite, liste]) => liste.flatMap((m) => (m.asin ? [[seite, m.asin] as const] : []))))
   const laenge = new Map([...seiten].flatMap((s) => (ersteFolge.has(s.seite) ? [[ersteFolge.get(s.seite)!, s.folgen] as const] : [])))
@@ -118,7 +120,7 @@ export function folgenLeser(folgen: Readonly<Record<string, FolgenEintrag>>, zug
       ? [laufAb.get(asin) ?? []]
       : herrenlos.filter((l) => seite.tage.has(berlinerTag(l[0]!)) && ausLauf(l, titelId).treffer.length >= 2)
     const genau = passend.filter((l) => l.length === seite.folgen)
-    const sagt = genau.length === 1 ? ausLauf(genau[0]!, titelId) : undefined
+    const sagt = genau.length === 1 ? { ...ausLauf(genau[0]!, titelId), ...(asin ? {} : { herrenlos: genau[0]![0]!.asin }) } : undefined
     /* Folgen der Cartoons kennt die erste Datei nicht: Ihr Lauf steht dort ohne einen Treffer. */
     return sagt && sagt.treffer.length + sagt.fremd > 0 ? sagt : gemeldet
   }

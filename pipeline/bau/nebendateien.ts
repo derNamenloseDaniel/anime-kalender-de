@@ -43,10 +43,11 @@ import { ergaenzeCartoonJwWege } from './cartoon-jw-wege.ts'
 import { setzeToggoSeiten } from './13-1-toggo-seiten.ts'
 import { setzeStaffeln, staffelnAusBelegen } from './cartoon-staffeln.ts'
 import { verteileWege } from './cartoon-wege.ts'
+import { setzePrimeTeileImBau } from './13-1-prime-teile.ts'
 import { waehleCartoons } from './cartoon-auswahl.ts'
 import { ladeUmzug, merkeAbgaenge, neuAngelegte } from './umzug.ts'
 import { ladeVorstand } from '../lib/vorstand.ts'
-import { ergaenzeCartoonHandWege, hebeFolgenzahlAufGemessene, setzeCartoonErstausgabe, wendeCartoonBelegeAn } from './cartoon-belege.ts'
+import { ergaenzeCartoonHandWege, hebeFolgenzahlAufGemessene, setzeCartoonErstausgabe, totLautHandbeleg, wendeCartoonBelegeAn } from './cartoon-belege.ts'
 import { kennzeichneCartoonJwSeiten } from './cartoon-jw-seite.ts'
 import type { Staffel } from '../lib/jw-staffeln.ts'
 import { ANISEARCH_ID_BASIS, alle as anisearchEintraege, startDerVertontenZeile } from './anisearch-titel.ts'
@@ -211,6 +212,7 @@ export function schreibeCartoons(): void {
   const ungeprueft = setzeStaffeln(titel, roh, jw, staffelnAusBelegen(belege))
   kennzeichneCartoonJwSeiten(titel, belege)
   verteileWege(titel, jw, ungeprueft)
+  setzePrimeTeileImBau(titel, totLautHandbeleg())
   ordneCartoonReihen(titel)
   markiereCartoonReihenteile(titel)
   const vorher = ladeVorstand<Title[]>(`${OUT}/cartoons.json`)

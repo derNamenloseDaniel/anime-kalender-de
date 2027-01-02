@@ -3,9 +3,9 @@ import { anbieterWegMitJa, geerbteWege } from '../../shared/kanal-anbieter.ts'
 import type { IstTot } from '../lib/adresse-tot.ts'
 import { amazonTitelAdresse, kanalAusNotiz, zugangAusNotiz } from '../lib/amazon-adresse.ts'
 import { gtiAusNotiz } from '../lib/amazon-gti.ts'
-import { adressKern, ladeHandbelege, roheHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
+import { adressKern, ladeHandbelege, neinHandbelege, roheHandbelege, wegVerneint, type DubCheck } from '../lib/dub-confirmed.ts'
 import { gruppiereJeKennung } from '../lib/je-kennung.ts'
-import { belegSeitenKern } from '../lib/kanal-titel.ts'
+import { istKanalTitel } from '../lib/kanal-titel.ts'
 import { primeGti, type GtiBelegt } from '../lib/prime-gleiche-gti.ts'
 import { adresseVerneint, leseZugeordnet } from '../lib/prime-meldung-riegel.ts'
 import { messungJeSeite, type SammelBeleg, type SeitenMessung } from '../lib/prime-sammelseite.ts'
@@ -16,12 +16,12 @@ import { log, readJson } from '../lib/util.ts'
 import { setzePrimeZugaenge } from './13-1-prime-kanal-abos.ts'
 
 type Bereiche = NonNullable<StreamLink['dubRanges']>
-type PrimeBeleg = SammelBeleg & { platform?: string; dubRanges?: Bereiche }
+type PrimeBeleg = SammelBeleg & { platform?: string; dubRanges?: Bereiche; zweiteQuelle?: string }
 
 export interface TeileQuellen {
   /** Die Zeilen aus `data/dub-confirmed.yaml`, unverschmolzen. */
   belege: readonly PrimeBeleg[]
-  /** Dieselben Belege, wie sie der Lader herausgibt: Dort zählt Amazons Sprachangabe eines Kanal-Titels nur mit zweiter Quelle. */
+  /** Dieselben Belege, wie sie der Lader herausgibt (für das Nein am Titel und die Kanäle der Seite). */
   checks: DubCheck[]
   folgen: Readonly<Record<string, FolgenEintrag>>
   zugeordnet: Readonly<Record<string, SeitenEintrag>>
@@ -48,11 +48,20 @@ interface Seite extends GemesseneSeite {
   /** Die gti, sonst die Seite selbst: Zwei Seiten derselben Ausgabe sind ein Teil. */
   ausgabe: string
   note: string
-  ton: SeitenMessung['ton']
+  /** Ein Beleg dieser Seite sagt Deutsch; bei einem Kanal-Titel nur mit zweiter Quelle, sonst ist es Amazons Angabe zum ganzen Kanal. */
+  deutsch: boolean
 }
 
 const merke = (z: TeileBilanz, grund: OhneGrund, zeile: string): unknown => z.ohne.set(grund, [...(z.ohne.get(grund) ?? []), zeile])
 const primeWege = (t: Title): StreamLink[] => t.streams.filter((s) => s.platform === 'primevideo' && !s.entferntAm)
+/**
+ * Die Folgen eines Teils am Weg. Ein Cartoon führt alle Staffeln in einem Titel, sein Weg nennt den Ausschnitt dort zusätzlich als `teilBereich`
+ * (`cartoon-wege.ts`): Trifft er genau Staffeln, sagt das Panel „Staffel 2“.
+ */
+function nenneFolgen(t: Title, s: StreamLink, teil: Teil): void {
+  s.dubRanges = bereicheVon(teil)
+  if (t.westlich && teil.spannen.length === 1) s.teilBereich = { ...teil.spannen[0]! }
+}
 const bereicheVon = (teil: Teil): Bereiche => teil.spannen.map(({ von, bis }) => ({ from: von, to: bis, dub: true }))
 const alsText = (teil: Teil): string => teil.spannen.map(({ von, bis }) => (von === bis ? `${von}` : `${von}–${bis}`)).join(', ')
 
@@ -64,16 +73,20 @@ function handFolgenAus(belege: readonly PrimeBeleg[], folgen: number): number[] 
   return nummern.length === folgen ? nummern : undefined
 }
 
-/** Die gemessenen Seiten, die nur einen Teil der Folgen führen; je Ausgabe eine, gezeigte zuerst. Die Sprache spielt hier noch keine Rolle. */
-function teilSeiten(t: Title, belege: readonly PrimeBeleg[], messungen: ReadonlyMap<string, SeitenMessung>, gtiBelegt: GtiBelegt): Seite[] {
+/** Die Seiten mit deutschem Ton in jeder Folge, die nur einen Teil der Folgen führen; je Ausgabe eine, gezeigte zuerst. `ohneTon` sammelt die übrigen Teile. */
+function teilSeiten(t: Title, belege: readonly PrimeBeleg[], messungen: ReadonlyMap<string, SeitenMessung>, gtiBelegt: GtiBelegt, ohneTon: string[]): Seite[] {
   const gezeigt = new Set(gezeigteSeiten(t))
   const seiten = [...gruppiereJeKennung(belege, seiteDesBelegs)].flatMap(([seite, liste]): Seite[] => {
     const m = messungen.get(seite)
     if (!m || m.folgen >= t.episodes!) return []
+    if (m.ton === 'ohne' || m.ton === 'gemischt') {
+      ohneTon.push(seite)
+      return []
+    }
     const nachTag = liste.toSorted((a, b) => String(a.checkedAt ?? '').localeCompare(String(b.checkedAt ?? '')))
     const note = nachTag.at(-1)!.note ?? ''
     const ausgabe = gtiAusNotiz(note) ?? primeGti({ url: amazonTitelAdresse(seite) }, gtiBelegt) ?? seite
-    return [{ seite, folgen: m.folgen, tage: new Set(liste.map((b) => String(b.checkedAt ?? ''))), handFolgen: handFolgenAus(nachTag, m.folgen), ausgabe, note, ton: m.ton }]
+    return [{ seite, folgen: m.folgen, tage: new Set(liste.map((b) => String(b.checkedAt ?? ''))), handFolgen: handFolgenAus(nachTag, m.folgen), ausgabe, note, deutsch: liste.some((b) => b.dub === true && (!istKanalTitel(b) || Boolean(b.zweiteQuelle))) }] // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
   })
   seiten.sort((a, b) => Number(gezeigt.has(b.seite)) - Number(gezeigt.has(a.seite)))
   const ausgaben = new Set<string>()
@@ -88,12 +101,10 @@ function neuerWeg(t: Title, teil: Teil, seite: Seite, eigene: readonly DubCheck[
   const kanal = kanalAusNotiz(seite.note)
   const weg: StreamLink = { platform: 'primevideo', url: amazonTitelAdresse(seite.seite), zugang: zugangAusNotiz(seite.note) ?? 'abo', ...(kanal ? { kanal } : {}) }
   setzePrimeZugaenge([{ ...t, streams: [weg] }], eigene)
-  if (seite.ton === 'gemischt' || seite.ton === 'ohne') return undefined
-  const belegt = eigene.some((c) => c.dub === true && belegSeitenKern(c) === adressKern(weg.url)) // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
-  const quelle = belegt ? undefined : anbieterWegMitJa(weg, t.streams)
-  if (!belegt && !quelle) return undefined
+  const quelle = seite.deutsch ? undefined : anbieterWegMitJa(weg, t.streams)
+  if (!seite.deutsch && !quelle) return undefined
   weg.dub = true
-  weg.dubRanges = bereicheVon(teil)
+  nenneFolgen(t, weg, teil)
   if (quelle) {
     weg.dubAbgeleitet = 'kanal-erbt'
     geerbteWege.add(weg)
@@ -101,13 +112,20 @@ function neuerWeg(t: Title, teil: Teil, seite: Seite, eigene: readonly DubCheck[
   return weg
 }
 
-/** Die Quellen und die Prime-Belege je Titel, einmal je Runde gruppiert. */
-type Quellen = TeileQuellen & { checksJe: ReadonlyMap<string, DubCheck[]> }
+/** Die Quellen, die Prime-Belege je Titel und die Nein-Belege, einmal je Runde gebaut. */
+type Quellen = TeileQuellen & { checksJe: ReadonlyMap<string, DubCheck[]>; nein: ReadonlySet<string> }
 
 interface Ergebnis {
   teil: Teil
   da: StreamLink[]
   neu?: StreamLink
+}
+
+/** Zugang und Kanäle fehlen an den Wegen der Cartoons; neben einem neuen Teil stünde derselbe Kauf sonst einmal unter „Kaufen“ und einmal unter „Abo“. */
+function ergaenzeZugang(t: Title, wege: StreamLink[], note: string, eigene: readonly DubCheck[]): void {
+  const zugang = zugangAusNotiz(note)
+  for (const s of wege) if (zugang && !s.zugang) s.zugang = zugang
+  setzePrimeZugaenge([{ ...t, streams: wege }], eigene)
 }
 
 /** Je Teil die vorhandenen Wege, sonst der neue; ohne beides steht der Grund in der Bilanz. */
@@ -116,9 +134,13 @@ function wegeDerTeile(t: Title, teile: readonly Teil[], seiten: readonly Seite[]
     const seite = seiten.find((s) => s.seite === teil.seite)!
     const url = amazonTitelAdresse(teil.seite)
     const da = primeWege(t).filter((s) => [s.url, s.seite].some((u) => u && adressKern(u) === adressKern(url)) || primeGti(s, q.gtiBelegt) === seite.ausgabe)
-    if (da.length) return [{ teil, da }]
-    const tot = q.istTot(url) || adresseVerneint(q.checks, t.id, 'primevideo', url)
-    const neu = tot ? undefined : neuerWeg(t, teil, seite, q.checksJe.get(String(t.id)) ?? [])
+    const eigene = q.checksJe.get(String(t.id)) ?? []
+    if (da.length) {
+      ergaenzeZugang(t, da, seite.note, eigene)
+      return [{ teil, da }]
+    }
+    const tot = q.istTot(url) || wegVerneint(q.nein, t.id, 'primevideo', url) || adresseVerneint(q.checks, t.id, 'primevideo', url)
+    const neu = tot ? undefined : neuerWeg(t, teil, seite, eigene)
     if (neu) return [{ teil, da, neu }]
     merke(z, tot ? 'tot oder verneint' : 'Deutsch nicht belegt', `${t.id} ${teil.seite}`)
     return []
@@ -143,7 +165,7 @@ function trageEin(t: Title, wege: readonly Ergebnis[], z: TeileBilanz): void {
       const eigeneAngabe = s.dubRanges?.length && s.dubAbgeleitet !== 'kanal-erbt' && !greiftUeber(s, andere)
       if (s.dub !== true || eigeneAngabe) z.unveraendert.push(zeile)
       else {
-        s.dubRanges = bereicheVon(teil)
+        nenneFolgen(t, s, teil)
         z.beschriftet.push(zeile)
       }
     }
@@ -162,7 +184,8 @@ function ordneTeile(t: Title, wege: readonly Ergebnis[]): void {
  *
  * Nur Titel mit mindestens zwei Teilen, deren Folgen belegt sind (`prime-teile.ts`) und die einen Weg haben oder bekommen; die Folgen stehen als
  * `dubRanges` am Weg, in unserer Zählung, wie bei einem Handbeleg (Captain Tsubasa). Läuft nach den Terminen und dem Ton der Kanal-Wege: Ein Termin
- * ohne Adresse bekommt sie vom einzigen Prime-Weg (`adresseDesWegs`), und ein Kanal-Teil ist so deutsch wie sein Anbieter.
+ * ohne Adresse bekommt sie vom einzigen Prime-Weg (`adresseDesWegs`), und ein Kanal-Teil ist so deutsch wie sein Anbieter. Für die Cartoons läuft
+ * derselbe Schritt beim Schreiben ihrer Datei (`nebendateien.ts`), nach der Verteilung auf Staffeln.
  */
 export function setzePrimeTeile(titles: Iterable<Title>, quellen: TeileQuellen): TeileBilanz {
   const messungen = messungJeSeite(quellen.belege)
@@ -170,13 +193,15 @@ export function setzePrimeTeile(titles: Iterable<Title>, quellen: TeileQuellen):
   const jeTitel = gruppiereJeKennung(quellen.belege, titelVon)
   const arbeit = [...titles].flatMap((t) => {
     const belege = t.episodes ? jeTitel.get(String(t.id)) : undefined
-    const seiten = belege ? teilSeiten(t, belege, messungen, quellen.gtiBelegt) : []
-    return seiten.length > 1 ? [{ t, seiten }] : []
+    const ohneTon: string[] = []
+    const seiten = belege ? teilSeiten(t, belege, messungen, quellen.gtiBelegt, ohneTon) : []
+    return seiten.length > 1 ? [{ t, seiten, ohneTon }] : []
   })
-  const lies = folgenLeser(quellen.folgen, quellen.zugeordnet, arbeit.flatMap((a) => a.seiten))
-  const q = { ...quellen, checksJe: gruppiereJeKennung(quellen.checks, titelVon) }
+  const lies = folgenLeser(quellen.folgen, quellen.zugeordnet, [...messungen].map(([seite, m]) => ({ seite, folgen: m.folgen })))
+  const q = { ...quellen, checksJe: gruppiereJeKennung(quellen.checks, titelVon), nein: neinHandbelege(quellen.checks) }
   const z: TeileBilanz = { neu: [], beschriftet: [], unveraendert: [], ohne: new Map() }
-  for (const { t, seiten } of arbeit) {
+  for (const { t, seiten, ohneTon } of arbeit) {
+    for (const s of ohneTon) merke(z, 'Deutsch nicht belegt', `${t.id} ${s}`)
     const { teile, ohne } = teileDesTitels(t.id, t.episodes!, seiten, lies)
     for (const o of ohne) merke(z, o.grund, `${t.id} ${o.seite}`)
     const wege = wegeDerTeile(t, teile, seiten, q, z)

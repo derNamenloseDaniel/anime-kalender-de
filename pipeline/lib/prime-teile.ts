@@ -134,12 +134,18 @@ function bereicheAusSumme(seiten: readonly Gelesen[], folgenzahl: number): Teil[
   return passend.length === 1 ? passend[0]!.map(({ s, von, bis }) => ({ seite: s.seite, spannen: [{ von, bis }], wie: 'summe' as const })) : undefined
 }
 
+/** Passt ein herrenloser Lauf zu zwei Seiten, steht nicht fest, zu welcher (Monster: zwei Seiten mit zwölf Folgen, am selben Tag gelesen): Er zählt für keine. */
+function ohneStreit(gelesen: readonly Gelesen[]): Gelesen[] {
+  const laeufe = gelesen.flatMap((s) => s.sagt?.herrenlos ?? [])
+  return gelesen.map((s) => (laeufe.filter((l) => l === s.sagt?.herrenlos).length > 1 ? { ...s, sagt: undefined } : s))
+}
+
 /**
  * Die Seiten eines Titels mit ihren Folgen. `seiten` nennt je Ausgabe (gti) eine, in der Reihenfolge, in der sie bei gleichen Folgen Vorrang
  * haben: zuerst, was die Webseite schon zeigt.
  */
 export function teileDesTitels(titelId: number, folgenzahl: number, seiten: readonly GemesseneSeite[], lies: FolgenLeser): TeileUrteil {
-  const gelesen = seiten.map((s) => ({ ...s, sagt: lies(s, titelId) }))
+  const gelesen = ohneStreit(seiten.map((s) => ({ ...s, sagt: lies(s, titelId) })))
   const ausSumme = bereicheAusSumme(gelesen, folgenzahl)
   if (ausSumme) return { teile: ausSumme, ohne: [] }
   const kerne: Kern[] = []

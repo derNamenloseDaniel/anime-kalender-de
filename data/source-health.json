@@ -6,8 +6,9 @@
   },
   "anime2you": {
     "lastOk": "2027-01-02T10:02:42.751Z",
-    "lastRun": "2027-01-02T10:02:42.751Z",
-    "lastCount": 43
+    "lastRun": "2027-01-02T11:02:07.817Z",
+    "lastCount": 0,
+    "lastError": "Abruf gescheitert (alle Feeds): https://www.anime2you.de/streaming-news/feed/: HTTP 403"
   },
   "anisearch": {
     "lastOk": "2027-01-02T06:18:44.726Z",
@@ -82,8 +83,8 @@
     "lastCount": 1069
   },
   "rohfolgen": {
-    "lastOk": "2027-01-02T02:41:41.681Z",
-    "lastRun": "2027-01-02T09:12:00.882Z",
+    "lastOk": "2027-01-02T10:40:13.731Z",
+    "lastRun": "2027-01-02T11:33:21.059Z",
     "lastCount": 0
   },
   "anisearch-folgen": {
@@ -112,13 +113,14 @@
     "lastCount": 11
   },
   "vorfaelle": {
-    "lastOk": "2027-01-02T09:11:56.493Z",
-    "lastRun": "2027-01-02T09:11:56.493Z",
-    "lastCount": 1
+    "lastOk": "2027-01-02T11:33:15.221Z",
+    "lastRun": "2027-01-02T11:33:15.221Z",
+    "lastCount": 0,
+    "leerSeit": "2027-01-02T11:33:15.221Z"
   },
   "crunchyroll-neu": {
-    "lastOk": "2027-01-02T10:02:01.922Z",
-    "lastRun": "2027-01-02T10:02:01.922Z",
+    "lastOk": "2027-01-02T11:01:56.192Z",
+    "lastRun": "2027-01-02T11:01:56.192Z",
     "lastCount": 275
   },
   "cartoons": {
@@ -138,8 +140,8 @@
     "lastCount": 1
   },
   "tv-programm": {
-    "lastOk": "2027-01-02T10:02:46.814Z",
-    "lastRun": "2027-01-02T10:02:46.814Z",
+    "lastOk": "2027-01-02T11:02:11.293Z",
+    "lastRun": "2027-01-02T11:02:11.293Z",
     "lastCount": 264
   },
   "tv-de": {
@@ -175,7 +177,7 @@
   },
   "crunchyroll-woche": {
     "lastOk": "2026-12-28T14:06:13.675Z",
-    "lastRun": "2027-01-02T10:01:59.036Z",
+    "lastRun": "2027-01-02T11:01:53.893Z",
     "lastCount": 0,
     "lastError": "Woche nicht lesbar aus „Crunchyrolls aktuelles Wochenprogramm vom 28.12 bis 03.01\""
   },
@@ -185,8 +187,8 @@
     "lastCount": 55
   },
   "messbelege": {
-    "lastOk": "2027-01-02T10:02:45.514Z",
-    "lastRun": "2027-01-02T10:02:45.514Z",
+    "lastOk": "2027-01-02T11:02:10.308Z",
+    "lastRun": "2027-01-02T11:02:10.308Z",
     "lastCount": 0,
     "leerSeit": "2026-11-06T18:01:33.610Z"
   },
@@ -258,7 +260,8 @@
   },
   "tv-guide": {
     "lastOk": "2027-01-02T10:02:46.801Z",
-    "lastRun": "2027-01-02T10:02:46.801Z",
-    "lastCount": 488
+    "lastRun": "2027-01-02T11:02:11.283Z",
+    "lastCount": 0,
+    "lastError": "Guide-Liste: HTTP 403"
   }
 }

@@ -171,6 +171,8 @@ export interface DubCheck {
   auchUnter?: string
   /** Wie `auchUnter`, nur bei einer Filmseite: dort ist die zweite Adresse dieselbe Seite, bei Serien oft eine andere Staffel (`selbe-seite.ts`). */
   filmAuchUnter?: string
+  /** Vom Lader gesetzt: Das Urteil stammt von einer anderen Adresse derselben Seite (`selbe-seite.ts`). Es gilt für diese Adresse, wählt aber keinen Weg. */
+  urteilDerSeite?: true
   /** Nur neben `staffelseiteGesperrt`: die Staffelnummer, die der Anbieter auf der Seite nennt. */
   staffel?: number
 }

@@ -118,7 +118,7 @@ export function ergaenzeZweiteAusgaben({ checksJePlattform, titles }: {
     for (const c of liste) if (c.url && !neuestes.has(adressKern(c.url))) neuestes.set(adressKern(c.url), c)
     if (!wege.every((s) => neuestes.get(adressKern(s.url))?.dub === false)) continue
     for (const c of neuestes.values()) {
-      if (c.dub !== true || !/amazon\.de\/(?:dp|gp\/video\/detail)\//.test(c.url ?? '')) continue
+      if (c.dub !== true || c.urteilDerSeite || !/amazon\.de\/(?:dp|gp\/video\/detail)\//.test(c.url ?? '')) continue
       if (title.streams.some((s) => adressGleich(s.url, c.url))) continue
       title.streams.push({ platform: plattform as PlatformId, url: c.url! } as StreamLink)
       ausgabeErgaenzt++

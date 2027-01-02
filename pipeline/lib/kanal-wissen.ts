@@ -39,6 +39,6 @@ export function kanalAdresseGemerkt(checks: DubCheck[], titleId: number, plattfo
 
 /** Ist diese Amazon-Seite des Titels selbst als Kanal-Seite gelesen (Adresse und Notizseite sind sie), ohne eigene Aussage (weder Ja noch Nein noch „nicht verfügbar“)? */
 export function kanalSeiteOhneAussage(checks: DubCheck[], titleId: number, adresse: string): boolean {
-  const ohneAussage = (c: DubCheck): boolean => c.kanalOhneBeleg === true && c.dub === undefined && c.available === undefined
+  const ohneAussage = (c: DubCheck): boolean => (c.kanalOhneBeleg === true && c.dub === undefined && c.available === undefined) || Boolean(c.urteilDerSeite && c.kanalOhneBeleg)
   return kanalWissen(checks).some((c) => c.anilistId === titleId && ohneAussage(c) && adressGleich(c.url, adresse) && belegSeitenKern(c) === adressKern(adresse))
 }

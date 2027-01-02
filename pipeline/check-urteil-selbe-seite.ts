@@ -13,6 +13,8 @@ import type { PlatformId, Title } from '../shared/types.ts'
 
 const kulisse = mkdtempSync(join(tmpdir(), 'ak-selbe-seite-'))
 process.env.AK_ROOT = kulisse
+const { suchadressenInTemp } = await import('./lib/suchadressen-temp.ts')
+suchadressenInTemp()
 let fehler = 0
 let faelle = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -44,6 +46,8 @@ const kanal = (id: number, seite: string, am: string, messung: 'ja' | 'nein' = '
 
 try {
   mkdirSync(join(kulisse, 'data', 'curated'), { recursive: true })
+  for (const leer of ['kino-ankuendigungen.yaml', 'shop-wege-falsches-ziel.yaml']) writeFileSync(join(kulisse, 'data', leer), '[]\n')
+  writeFileSync(join(kulisse, 'data', 'anisearch-ids-hand.yaml'), '')
   const { sammleBelege } = await import('./bau/09-1-belege.ts')
   const { werteLinkpruefungAus } = await import('./bau/09-2-linkpruefung.ts')
   const { ladeHandbelege } = await import('./lib/dub-confirmed.ts')
@@ -136,6 +140,33 @@ try {
   const staffelSperre = zeile(A, 'B0STAFFEL3', '2026-12-27', { staffelseiteGesperrt: true }, 'in Deutschland gesperrt')
   pruefe('eine gesperrte Staffelseite derselben gti, jünger als das Ja: offen', weg([jaFilm, stumm, staffelSperre], { B0URTEIL01: 1, B0WEGSEITE: 1, B0STAFFEL3: 1 }), OFFEN)
   pruefe('… älter als das Ja: das Ja gilt', weg([jaFilm, stumm, { ...staffelSperre, checkedAt: '2026-08-01' }], { B0URTEIL01: 1, B0WEGSEITE: 1, B0STAFFEL3: 1 }), JA)
+
+  console.log('\nEin Urteil der Seite wählt keinen Weg')
+  const GLEICH = { B0URTEIL01: 1, B0WEGSEITE: 1, B0OHNETON1: 2 }
+  const nachher = (wege: string[], zeilen: Zeile[] = [jaFilm, stumm]): string[] => baue(zeilen, { [A]: wege }, GLEICH).wege[A]!
+  pruefe('ein Weg ohne eigenen Beleg wechselt zur Adresse des Ja, nicht zur jüngeren Kanal-Adresse', nachher(['B0UNBEKANN']), ['B0URTEIL01:true'])
+  pruefe('neben einem Weg ohne deutschen Ton kommt die Seite des Ja einmal dazu', nachher(['B0OHNETON1'], [stumm, jaFilm, serie(A, 'B0OHNETON1', '2026-12-26', { dub: false })]), ['B0OHNETON1:false', 'B0URTEIL01:true'])
+  const { kanalSeiteOhneAussage } = await import('./lib/kanal-wissen.ts')
+  schreibe([jaFilm, serie(A, 'B0WEGSEITE', '2026-08-23', { dub: false })], {})
+  pruefe('eine Seite mit überholtem eigenem Urteil hat eine Aussage', kanalSeiteOhneAussage(ladeHandbelege(), A, AMAZON + 'B0WEGSEITE'), false)
+  schreibe([jaFilm, stumm], GLEICH)
+  const belege = ladeHandbelege()
+  pruefe('die Kanal-Seite gilt weiter als Seite ohne eigene Aussage, die des Ja nicht', [kanalSeiteOhneAussage(belege, A, AMAZON + 'B0WEGSEITE'), kanalSeiteOhneAussage(belege, A, AMAZON + 'B0URTEIL01')], [true, false])
+
+  const { schliesseWegeAb } = await import('./bau/11-wege-abschluss.ts')
+  /** Der echte Abschluss führt Wege gleicher gti zusammen; liefert die Adressen, die bleiben. */
+  const abschluss = (id: number, adressen: string[]): string[] => {
+    const t = { id, slug: `t-${id}`, titleRomaji: `T ${id}`, format: 'MOVIE', episodes: 1, streams: adressen.map((a) => ({ platform: 'primevideo', url: AMAZON + a, dub: true, zugang: 'abo' })) } as unknown as Title
+    const leer = { anisearch: {}, releases: [], zugangJeAdresse: new Map(), tmdbMehrdeutig: new Set<string>(), toteAdressen: new Set<string>(), linkBefunde: {}, verweiseEntfernt: [], crAdresseZu: () => undefined, beantworteteSuchen: new Set<string>(), suchOffen: [] }
+    schliesseWegeAb({ ...leer, titles: new Map([[id, t]]), alleChecks: belege, lautPruefungTot: () => false, checksJePlattform: new Map(), belegFuer: () => undefined })
+    return t.streams.map((s) => s.url.replace(AMAZON, ''))
+  }
+  pruefe('zwei Wege derselben Seite: der mit eigenem Urteil bleibt (Kokoro Connect)', abschluss(A, ['B0WEGSEITE', 'B0URTEIL01']), ['B0URTEIL01'])
+  pruefe('… in umgekehrter Reihenfolge', abschluss(A, ['B0URTEIL01', 'B0WEGSEITE']), ['B0URTEIL01'])
+  const { fuehrePrimeSeitenZusammen } = await import('./bau/aniverse-wird-kanal.ts')
+  const anderer = { id: 900002, streams: ['B0WEGSEITE', 'B0URTEIL01'].map((a) => ({ platform: 'primevideo', url: AMAZON + a, dub: true })) } as unknown as Title
+  fuehrePrimeSeitenZusammen([anderer], [], { 'amazon:b0wegseite': gti(1), 'amazon:b0urteil01': gti(1) }, belege)
+  pruefe('… beim anderen Titel bleibt der erste', anderer.streams.map((s) => s.url), [AMAZON + 'B0WEGSEITE'])
 
   console.log('\nDer Lader')
   const netflix = 'https://www.netflix.com/title/1'

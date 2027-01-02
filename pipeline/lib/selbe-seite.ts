@@ -4,6 +4,7 @@ import { gtiDerAdresse } from './amazon-gti.ts'
 import { dubKey, ladefehlerNein, urteilVon, verschmelze, type DubCheck } from './dub-confirmed.ts'
 import { gruppiereJeKennung } from './je-kennung.ts'
 import type { GtiBelegt } from './prime-gleiche-gti.ts'
+import { kanalSchluessel } from './kanal-titel.ts'
 import { vergleicheBelege } from './staerkste-seite.ts'
 
 /** Ein Beleg mit allem, woran seine Amazon-Seite zu erkennen ist, einmal je Zeile gerechnet. */
@@ -44,12 +45,12 @@ function geltendesUrteil(zeilen: DubCheck[]): DubCheck | undefined {
   return umstritten ? undefined : erstes
 }
 
-/** Die Zeile mit dem Urteil ihrer Seite, nach den Regeln für zwei Zeilen derselben Adresse; sie behält ihre Adresse. */
+/** Die Zeile mit dem Urteil ihrer Seite, nach den Regeln für zwei Zeilen derselben Adresse; sie behält ihre Adresse und trägt die Marke `urteilDerSeite`. */
 function mitUrteilDerSeite(zeile: DubCheck, urteil: DubCheck | undefined): DubCheck {
   if (!urteil || urteilVon(urteil) === urteilVon(zeile)) return zeile
   /* Eine Kanal-Zeile behält bei einem Ja ihre Notiz (Kanal, Zugang). Ein Nein bringt seine mit: Darin steht, ob es nur eine Sperre ist. */
   const note = ohneUrteil(zeile) && urteilVon(urteil) === 'ja' ? zeile.note : urteil.note
-  return { ...verschmelze(urteil, zeile), url: zeile.url, note }
+  return { ...verschmelze(urteil, zeile), url: zeile.url, note, urteilDerSeite: true }
 }
 
 /**
@@ -57,7 +58,7 @@ function mitUrteilDerSeite(zeile: DubCheck, urteil: DubCheck | undefined): DubCh
  * B0CXXG53QX, derselben Seite. Dort lag nur eine Kanal-Meldung ohne Urteil, also „Sprache offen“.
  *
  * Das jüngste Urteil der Seite bekommt jede Zeile desselben Titels ohne eigenes und jede, deren älteres das Gegenteil sagt. Keine Zeile kommt
- * dazu. `gesperrt`: die gesperrten Staffelseiten, die der Lader schon herausgenommen hat.
+ * dazu, und welche Adresse der Weg zeigt, entscheiden weiter die Belege mit eigenem Urteil. `gesperrt`: die gesperrten Staffelseiten, die der Lader schon herausgenommen hat.
  */
 export function uebertrageUrteile(belege: DubCheck[], gesperrt: readonly DubCheck[], gti: GtiBelegt): DubCheck[] {
   const ersatz = new Map<DubCheck, DubCheck>()
@@ -70,4 +71,10 @@ export function uebertrageUrteile(belege: DubCheck[], gesperrt: readonly DubChec
     }
   }
   return belege.map((c) => ersatz.get(c) ?? c)
+}
+
+/** Fragt, ob das Urteil eines Wegs von einer anderen Adresse derselben Seite stammt. */
+export function urteilStammtVonDerSeite(belege: readonly DubCheck[]): (titelId: number, url: string) => boolean {
+  const uebertragen = new Set(belege.filter((c) => c.urteilDerSeite).map((c) => kanalSchluessel(c.anilistId, c.url)))
+  return (titelId, url) => uebertragen.has(kanalSchluessel(titelId, url))
 }

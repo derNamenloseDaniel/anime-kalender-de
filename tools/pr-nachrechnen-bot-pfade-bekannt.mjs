@@ -43,6 +43,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-stumme-quellen.ts': ['data/source-health.json'],
   'pipeline/check-prime-gti-lauf.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
   'pipeline/check-prime-seite-fremde-folgen.ts': ['data/folgen-zuordnung.json'],
+  'tools/tmdb-folgen-laufend.test.ts': ['data/source-health.json'],
   'pipeline/check-sammelartikel.ts': ['data/sammelartikel-stand.json'],
   'tools/bestand-rot-alarm.test.mjs': ['data/sammelartikel-stand.json'],
   'tools/wache-lesestand.test.mjs': ['data/sammelartikel-stand.json'],

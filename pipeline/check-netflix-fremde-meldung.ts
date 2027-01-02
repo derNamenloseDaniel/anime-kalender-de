@@ -40,7 +40,7 @@ const loudEigen = [81947014, 81947026, 81947035].map((g) => zeile(LOUD, g, '8194
 const sperre = ladeFremdeMeldungen()
 
 console.log('Fremde Netflix-Meldungen')
-pruefe('Sperrliste hat vierzehn Einträge (Wächter bei 0 rot)', sperre.length === 14, sperre.length)
+pruefe('Sperrliste hat fünfzehn Einträge (Wächter bei 0 rot)', sperre.length === 15, sperre.length)
 const alle = [...barbie, ...unterLoud, ...loudEigen]
 const ohne = bereinigeAltbestand(alle, sperre)
 pruefe('Loud House verliert die 13 Barbie-Zeilen', ohne.veraltet.length === 13 && ohne.veraltet.every((i) => unterLoud.some((z) => z.id === i)), ohne.veraltet)

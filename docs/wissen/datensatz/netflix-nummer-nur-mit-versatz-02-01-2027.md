@@ -30,4 +30,4 @@ Ist unsere Folgenzahl unbekannt, gilt die Nummer nur, wenn der Anbieter durchzä
 
 Falsch auf der Seite standen dadurch Mission Scooby-Doo 1–10 und Unicorn Academy; beide Belege sind berichtigt.
 
-**Offen:** Karmas Welt (81516765 zeigt Musikvideos), Saiki K. Folge 1 (wohl aus Netflix-Staffel 3) und Uncle from Another World (gemessen ist nur Folge 1, unter seiner Adresse lag Made in Abyss).
+**Offen:** Uncle from Another World (gemessen ist nur Folge 1, unter seiner Adresse lag Made in Abyss).

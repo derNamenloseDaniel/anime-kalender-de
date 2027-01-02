@@ -1,6 +1,6 @@
 import { ausstrahlungsZeit, istWerbeEintrag, staffelBeschriftungen } from '../../shared/titles.ts'
 
-export type Reiheneintrag = { id: number; name: string; format?: string; beiwerk?: boolean; jpYear?: number; jpStart?: string }
+export type Reiheneintrag = { id: number; name: string; format?: string; beiwerk?: boolean; jpYear?: number; jpStart?: string; episodes?: number | null }
 
 /** Die Reihe je Titel aus `franchises.json` (Schlüssel: Kennung jedes Glieds). */
 export function reiheJeTitel(reihen: Record<string, Reiheneintrag[]>): Map<number, Reiheneintrag[]> {

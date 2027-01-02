@@ -52,7 +52,7 @@
   },
   {
     "name": "Urteil: Kanal-Nein wird geschrieben",
-    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-eintrag.ts", "suche": "const neinAusKanal = ueberKanal && !eigene.some((b) => b.dub) && p.befund !== 'dub'", "ersetze": "const neinAusKanal = false" }],
+    "aenderungen": [{ "datei": "pipeline/lib/pruefungen-eintrag.ts", "suche": "const neinAusKanal = ueberKanal && !eigene.some((b) => b.dub) && (eigene.length > 0 || p.befund !== 'dub')", "ersetze": "const neinAusKanal = false" }],
     "tests": ["npx tsx pipeline/check-fetch-pruefungen-bausteine.ts"]
   }
 ]

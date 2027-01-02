@@ -131,7 +131,9 @@ console.log('\nKanal in anderer Schreibweise (ProSieben FUN, zehn Ghibli-Filme a
   nein('Seite nur vor dem Start gemessen', film('ProSieben FUN'), fun, [messung({ checkedAt: '2026-08-25', dub: true, kanalMessung: undefined })])
   nein('ohne deutschen Ton', film('ProSieben FUN'), { ...fun, angebote: [{ ...fun.angebote![0]!, audio: ['ja'] }] })
   nein('fremder Kanal (ProSieben MAXX)', film('ProSieben MAXX'), fun)
-  nein('RTL+ ist nicht RTL+ Max', film('RTL+'), { ...fun, angebote: [{ ...aniverse, anbieter: 'RTL+ Max Amazon Channel' }] })
+  nein('RTL Passion ist nicht RTL+', film('RTL+'), { ...fun, angebote: [{ ...aniverse, anbieter: 'RTL Passion Amazon Channel' }] })
+  const rtl = film('RTL+')
+  pruefe('JustWatch „RTL+ Max“, Termin „RTL+“: derselbe Kanal', lauf(rtl, { ...fun, angebote: [{ ...aniverse, anbieter: 'RTL+ Max Amazon Channel' }] }, [messung()]).length === 1 && !rtl.schedule.estimated, rtl)
   nein('gleicher Name ohne Kanal', film('Crunchyroll'), { ...fun, angebote: [{ ...aniverse, anbieter: 'Crunchyroll' }] })
 }
 

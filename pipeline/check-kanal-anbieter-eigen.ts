@@ -7,6 +7,8 @@
  * Aufruf: npm run check:logic (steckt darin) oder `tsx pipeline/check-kanal-anbieter-eigen.ts`
  */
 import { anbieterDesKanals, anbieterBelegtKanal } from '../shared/kanal-anbieter.ts'
+import { amazonKanal, amazonKanalName, istAmazonKanal } from './lib/amazon-kanal-name.ts'
+import { wegName } from './bau/film-wege.ts'
 import type { StreamLink } from '../shared/types.ts'
 
 let verletzt = 0
@@ -29,6 +31,20 @@ pruefe('adn → adn', anbieterDesKanals('adn') === 'adn', anbieterDesKanals('adn
 pruefe('ADN → adn', anbieterDesKanals('ADN') === 'adn', anbieterDesKanals('ADN'))
 pruefe('RTL+ → rtlplus', anbieterDesKanals('RTL+') === 'rtlplus', anbieterDesKanals('RTL+'))
 pruefe('rtl+ → rtlplus', anbieterDesKanals('rtl+') === 'rtlplus', anbieterDesKanals('rtl+'))
+
+console.log('\nRTL+ Max (JustWatchs Name) ist derselbe Amazon-Kanal wie RTL+:')
+{
+  const roh = 'RTL+ Max Amazon Channel'
+  const kanal = amazonKanal(roh)
+  pruefe('Kanalname → RTL+', kanal === 'RTL+', kanal)
+  pruefe('… und damit Anbieter rtlplus', anbieterDesKanals(kanal) === 'rtlplus', anbieterDesKanals(kanal))
+  pruefe('Bezugsweg heißt „Amazon Prime (RTL+)“', amazonKanalName(roh) === 'Amazon Prime (RTL+)', amazonKanalName(roh))
+  const film = wegName(roh, 'https://watch.amazon.de/detail?gti=amzn1.dv.gti.1')
+  pruefe('Filmweg heißt „Amazon Prime (RTL+)“', film === 'Amazon Prime (RTL+)', film)
+  pruefe('JustWatch-Angebot passt zum Weg mit Kanal „RTL+“', istAmazonKanal(roh, 'RTL+'))
+  const passion = amazonKanal('RTL Passion Amazon Channel')
+  pruefe('RTL Passion bleibt ein anderer Kanal', passion === 'RTL Passion' && anbieterDesKanals(passion) === undefined, passion)
+}
 
 console.log('\nkein Anbieter:')
 pruefe('Aniverse → undefined', anbieterDesKanals('Aniverse') === undefined)

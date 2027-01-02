@@ -32,6 +32,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-meldungen-liste.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
   'pipeline/check-fetch-pruefungen-staffelseite.ts': ['data/meldungen-liegen.json'],
   'pipeline/check-meldungen-liegen.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-liegen.json'],
+  'pipeline/check-titel-unter-mehreren-lauf.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md', 'data/meldungen-liegen.json'],
   'pipeline/check-nur-originalton-liste.ts': ['daniel-zum-abarbeiten/listen/23-nur-originalton.md'],
   'pipeline/check-lib-direkt-p.ts': ['daniel-zum-abarbeiten/listen/22-belege-ohne-fundstelle.md'],
   'pipeline/check-og-schaetz.ts': ['public/og/fassung.txt', 'public/og/schaetz.txt'],

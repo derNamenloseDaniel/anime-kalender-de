@@ -65,7 +65,7 @@ const namenIn = (befunde: Record<string, JwBefundKurz>): Set<string> =>
 
 /**
  * Führt JustWatch den Anbieter dieses Termins überhaupt unter einem Namen, den wir zuordnen können? Sonst sagt sein Fehlen nichts: RTL+, WOW oder ein Kanal
- * mit anderem Namen (JustWatch: „RTL+ Max“) stünden immer als „nicht dabei“ da, und ein richtiger Termin fiele still weg.
+ * mit anderem Namen stünden immer als „nicht dabei“ da, und ein richtiger Termin fiele still weg.
  */
 const anbieterErkennbar = (r: Release, namen: ReadonlySet<string>): boolean => [...namen].some((n) => passtAnbieter(r, n))
 

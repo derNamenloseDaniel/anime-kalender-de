@@ -2,7 +2,7 @@ import { addDays, formatDate } from '@shared/time.ts'
 import { useLang } from '../../lib/i18n.tsx'
 import { useState, useEffect, type ReactNode } from 'react'
 import { type Meldung, type VermerkAusgeblieben } from '@shared/types.ts'
-import { loadMeldungen } from '../../lib/data.ts'
+import { loadMeldungen } from '../../lib/data-panel.ts'
 import { berlinTagUndZeit } from '../../lib/berlin-zeit.ts'
 import { naechsteRecherche } from '@shared/recherche-plan.ts'
 

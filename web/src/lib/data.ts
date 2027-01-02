@@ -15,7 +15,7 @@ import { SAISON_KOPF_DATEI, type SaisonKopf } from '@shared/saison-kopf.ts'
 import type { SaisonTag } from '@shared/saison.ts'
 import { entpackeKachel } from '@shared/wochen-packen.ts'
 import { fuerBesucher, istNurUntertitel } from '@shared/nur-deutsch.ts'
-import type { DataMeta, FranchiseMember, Franchises, Meldung, NewsEintrag, Release, ReleaseEvent, Title, WatchLink } from '@shared/types.ts'
+import type { DataMeta, FranchiseMember, Franchises, NewsEintrag, Release, ReleaseEvent, Title, WatchLink } from '@shared/types.ts'
 
 export interface Dataset {
   titles: Title[]
@@ -94,13 +94,20 @@ const holeKern = () => (kern = loadJson<Title[]>('titles-core.json'))
 const ladeKern = () => kern?.catch(holeKern) ?? (vorab = holeKern())
 const titelRest = () => import('./titel-rest-laden.ts')
 
+/** Die Termine, dünn (`shared/termin-duenn.ts`), wo dieser Bau sie führt; `releases` ist der Abruf desselben Datensatzes. Fehlt das nachgeladene Paket (alter Tab), kommen sie ganz. */
+function ladeTermine(releases: Promise<Release[]>): Promise<ReleaseEvent[]> {
+  const ganz = () => loadJson<ReleaseEvent[]>('events.json')
+  return 'events-duenn.json' in KENNUNGEN ? titelRest().then((m) => m.ladeTermine(loadJson, releases), ganz) : ganz()
+}
+
 export async function loadDataset(): Promise<Dataset> {
+  const roh = loadJson<Release[]>('releases.json')
   const schonDa = vorab?.catch(holeKern)
   vorab = undefined
   const [titles, releases, events, meta] = await Promise.all([
     schonDa ?? holeKern(),
-    loadJson<Release[]>('releases.json'),
-    loadJson<ReleaseEvent[]>('events.json'),
+    roh,
+    ladeTermine(roh),
     loadMeta(),
   ])
   return baueDataset(titles, releases, events, meta)
@@ -414,23 +421,6 @@ export function bereiteNewsAuf(liste: NewsEintrag[]): NewsEintrag[] {
   return liste
 }
 
-
-/**
- * Fundstellen aus den Nachrichtenquellen, nach Titel gebündelt.
- *
- * Eigene Datei und erst beim Öffnen eines Panels geholt: Sie betrifft eine
- * Handvoll Titel, und für alle anderen wäre sie Ladelast ohne Gegenwert.
- */
-export function loadMeldungen(): Promise<Map<number, Meldung[]>> {
-  return gemerkt('meldungen', () => loadJson<Meldung[]>('meldungen.json')
-    .then((liste) => {
-      const nachTitel = new Map<number, Meldung[]>()
-      for (const m of liste) nachTitel.set(m.titleId, [...(nachTitel.get(m.titleId) ?? []), m])
-      return nachTitel
-    })
-    , () => new Map<number, Meldung[]>())
-}
-
 /** Die Angaben eines Titels in `synopses/`, wie `pipeline/lib/handlung-ausliefern.ts` sie ausliefert: unser Satz, nie der Text einer Quelle. */
 export interface Synopsis {
   /** Unser Satz zur Handlung genau dieses Titels. */
@@ -463,56 +453,6 @@ const holeSynopsen = (gruppe: string) =>
 export async function loadSynopsis(titleId: number): Promise<Synopsis | undefined> {
   const gruppe = synopsenDatei(titleId)
   return gruppe === undefined ? undefined : (await holeSynopsen(gruppe))[titleId]
-}
-
-/** Eine deutsche Sprechrolle: Figur und Stimme. */
-export interface VoiceRole {
-  character: string
-  actor: string
-  /** 'MAIN' | 'SUPPORTING' | 'BACKGROUND' */
-  role?: string
-  /**
-   * Woher die Rolle stammt. Fehlt = AniList.
-   *
-   * Anime News Network verlangt fuer die Nutzung seiner Encyclopedia-Daten eine
-   * Quellennennung **und** einen Link zum jeweiligen Eintrag auf jeder Seite,
-   * die die Angaben zeigt. Ohne dieses Feld liesse sich nicht sagen, ob der
-   * Link ueberhaupt faellig ist.
-   */
-  von?: 'ann' | 'anisearch' | 'wikipedia'
-}
-
-/** Die Sprecherliste eines Titels samt Herkunft. */
-export interface Voices {
-  roles: VoiceRole[]
-  /** Adresse des ANN-Encyclopedia-Eintrags, wenn von dort Rollen stammen. */
-  annUrl?: string
-  /** de.wikipedia-Seite der Rollen (CC BY-SA: Quelle mit Link); `unsicher` = Tabelle nennt diesen Teil nicht. */
-  wikipedia?: { seite: string; url: string; unsicher?: string }
-}
-
-const voiceCache = new Map<number, Promise<Voices>>()
-
-/**
- * Deutsche Synchronsprecher eines Titels — eine eigene Datei je Titel.
- *
- * Anders als die Handlung liegt das **nicht** in Gruppen: Bei rund zwanzig
- * Rollen je Titel wäre eine Gruppe von neunzig Titeln schnell hundert Kilobyte
- * groß, und geholt wird sie für eine einzige aufgeklappte Liste. Eine Datei je
- * Titel sind zwei Kilobyte.
- *
- * Fehlt die Datei, hat AniList für diesen Titel keine deutschen Stimmen — das
- * ist kein Fehler, sondern die Antwort.
- */
-export function loadVoices(titleId: number): Promise<Voices> {
-  let geladen = voiceCache.get(titleId)
-  if (!geladen) {
-    geladen = loadJson<{ roles?: VoiceRole[]; annUrl?: string; wikipedia?: Voices['wikipedia'] }>(`voices/${titleId}.json`)
-      .then((d) => ({ roles: d.roles ?? [], annUrl: d.annUrl, wikipedia: d.wikipedia }))
-      .catch(() => ({ roles: [] }))
-    voiceCache.set(titleId, geladen)
-  }
-  return geladen
 }
 
 /**

@@ -26,3 +26,4 @@ Teile von `docs/wissen/quellen.md`, neue Abschnitte. Einstieg: [quellen.md](../q
 - [Prime-Seite mit mehreren Kanälen erbt das Deutsch ihres Anbieters (01.01.2027)](prime-seite-mit-mehreren-kanaelen-erbt-01-01-2027.md)
 - [Amazon: „in der Region gesperrt“ gilt nur für die gelesene Seite (01.01.2027)](amazon-regionsperre-gilt-nur-der-eigenen-seite-01-01-2027.md)
 - [Disc: aniSearch ist schon weiter als die Meldung (02.01.2027)](disc-anisearch-ist-schon-weiter-02-01-2027.md)
+- [Disc: Die einzige Quelle nennt inzwischen einen anderen Tag (02.01.2027)](disc-einzige-quelle-nennt-anderen-tag-02-01-2027.md)

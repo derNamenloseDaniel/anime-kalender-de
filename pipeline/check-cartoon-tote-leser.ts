@@ -25,6 +25,8 @@ export const ROH_ERLAUBT: Record<string, string> = {
   'pipeline/check-cartoon-lauf.ts': 'liest in der Wegwerf-Kulisse zurück, was der Holer in die Rohdatei geschrieben hat (Namen)',
   'pipeline/check-cartoon-tote.ts': 'liest in der Wegwerf-Kulisse zurück, was der Holer in die Rohdatei geschrieben hat (tote Einträge sind der Prüfgegenstand)',
   'pipeline/build-share-pages.ts': 'nur der frühere Name für die Weiterleitung einer alten Adresse; gerade ein toter Cartoon hatte eine Seite, die weiter ans Ziel führen muss',
+  'pipeline/bestand-historie.ts': 'sucht den Grund, aus dem eine Titelseite fehlt; ein toter Eintrag ist genau ein solcher Grund (`lib/bestand-seiten.ts`)',
+  'pipeline/check-cartoon-zwilling-bestand.ts': 'fragt, ob das Ziel eines Umzugs inzwischen tot oder unbelegt ist; die Anbieter misst sie danach an `ohneTote(rohAlle)`',
   'pipeline/check-seiten-umleitungen-lauf.ts': 'löscht die Rohdatei einer Wegwerf-Kulisse, liest die echte nicht',
   'tools/bau-eingaben.mjs': 'nennt nur den Pfad in der Liste der Bau-Eingaben, liest die Datei nicht',
   'tools/bau-eingaben.test.mjs': 'nennt nur den Pfad im Schnappschuss der Liste, liest die Datei nicht',

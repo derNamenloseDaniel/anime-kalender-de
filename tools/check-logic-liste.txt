@@ -207,6 +207,7 @@ pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
 pipeline/check-film-wege.ts
 pipeline/check-serie-als-film.ts
+pipeline/check-abgegangene-seiten.ts
 pipeline/check-quellen-westlich.ts
 pipeline/check-jahrzehnte-filter.ts
 pipeline/check-cartoon-aufnahme-bau.ts

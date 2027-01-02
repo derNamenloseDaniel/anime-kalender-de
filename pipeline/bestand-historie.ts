@@ -47,6 +47,9 @@ import type { Title } from '../shared/types.ts'
 import { belegGruende, entfernterBelegSchluessel, findeAuffaelliges, kanalTitelMenge, messen, neueBelege, type Kennzahlen, type LinkAbgaenge } from './lib/bestand-delta.ts'
 import { kuerzeZeilen, staffelParameter } from './lib/bestand-betroffen.ts'
 import { ausHead, verschwunden, type Stand } from './lib/bestand-fehlt.ts'
+import { abgangsGrund, seitenOhneWeiterleitung } from './lib/bestand-seiten.ts'
+import { ladeAlteSeiten, ladeEigeneAk } from './lib/alte-seiten.ts'
+import { ladeUmzug } from './bau/umzug.ts'
 import type { DataMeta } from '../shared/meta-typ.ts'
 import { bestandAusCommit, handBelegFuer, linkAbgaenge, linkLage } from './lib/bestand-link-abgang.ts'
 import { betroffeneZeilen, klassifiziereVerluste, verlorenAus, verlustBefunde, wiederDa, type ProtokollEintrag, type Quellen, type Verluste } from './lib/bestand-verluste.ts'
@@ -200,6 +203,21 @@ function verschwundenSeitAuslieferung(): string[] {
   return verschwunden({ vorher, jetzt, erklaert, zurueckgestellt: lies<Partial<DataMeta>>('public/data/meta.json', {}).quarantaene ?? [], heute: todayIso() })
 }
 
+/** Titelseiten, die es gegenüber dem ausgelieferten Stand (`HEAD`) nicht mehr gibt und die nirgendwohin führen. */
+function seitenSeitAuslieferung(): ReturnType<typeof seitenOhneWeiterleitung> {
+  const westlich = [...lies<Title[]>('public/data/cartoons.json', []), ...lies<Title[]>('public/data/animationsfilme.json', [])]
+  const kennungen = lies<{ titel?: number[][] }>('data/kennungen.json', {}).titel ?? []
+  return seitenOhneWeiterleitung({
+    vorher: [...ausHead<Title>(ROOT, 'titles'), ...ausHead<Title>(ROOT, 'cartoons'), ...ausHead<Title>(ROOT, 'animationsfilme')],
+    jetzt: [...titelJetzt(), ...westlich],
+    erreichbar: new Set([...umgeleiteteKennungen(kennungen), ...[...titelJetzt(), ...westlich, ...lies<Title[]>('public/data/ohne-synchro.json', [])].map((t) => t.id)]),
+    umzug: ladeUmzug(),
+    alteSeiten: ladeAlteSeiten(),
+    akJeTitel: ladeEigeneAk(),
+    grund: abgangsGrund(lies('data/cartoons.json', {}), lies('data/animationsfilme.json', {}), todayIso()),
+  })
+}
+
 const dateiText = () => (existsSync(DATEI) ? readFileSync(DATEI, 'utf8') : '')
 
 /** Markiert die letzte Zeile des laufenden Laufs als verworfen; sonst bleibt die Datei, wie sie ist. */
@@ -226,6 +244,9 @@ if (!args.includes('--verwerfen')) {
   const { auffaellig, erklaert } = findeAuffaelliges(jetzt, vorher, abgang.verschoben, belegGruendeAusDateien(), link, abgang.zusammengelegt, einzeln && verlustBefunde(einzeln))
   erklaert.push(...luecken(seit))
   auffaellig.push(...verschwundenSeitAuslieferung())
+  const seiten = seitenSeitAuslieferung()
+  auffaellig.push(...seiten.auffaellig)
+  erklaert.push(...seiten.erklaert)
   const titelWeg = einzeln ? einzeln.titel.map((t) => t.id).slice(0, 10) : abgang.weg
   const verloren = einzeln ? verlorenAus(einzeln) : []
   const zurueck = wiederDa(offeneVerluste(bisher), titelJetzt())

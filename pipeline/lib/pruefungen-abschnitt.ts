@@ -1,0 +1,124 @@
+/**
+ * Die Naht zwischen `fetch-pruefungen.ts` und `staffel-abschnitt.ts`: Eine Gruppe, die auf keinem üblichen Weg ankam, sucht je
+ * Anbieter-Staffel den Abschnitt unseres Titels. Kommt auch hier nichts heraus, nennt der Grund Serie, Staffel und Zahlen statt „klären“.
+ */
+import type { CartoonStaffel } from '../../shared/cartoon-staffeln-typ.ts'
+import { passenderSchnitt, type JeStaffel } from './cartoon-je-staffel.ts'
+import { staffelBereiche } from './cartoon-wege.ts'
+import type { DisneyStaffel } from './disney-gesamtnummer.ts'
+import { adressKern, type DubCheck } from './dub-confirmed.ts'
+import { folgentitelAusNotiz } from './folgentitel-anker.ts'
+import type { ListenTitel, Pruefung } from './pruefungen-hilfen.ts'
+import { tmdbStaffeln } from './pruefungen-je-staffel.ts'
+import { findeAbschnitt, type Abschnitt, type StaffelFrage } from './staffel-abschnitt.ts'
+import { hauptStaffeln, staffelNummern, type Reiheneintrag } from './staffel-nummern.ts'
+import { sagtSchon } from './staffel-zeichen.ts'
+import { folgenlisteVon } from './titel-bloecke.ts'
+import { titelSchluessel } from './zuordnung.ts'
+
+export type AbschnittTitel = ListenTitel & { staffeln?: CartoonStaffel[]; staffelnQuelle?: string }
+
+export type AbschnittErgebnis =
+  | { art: 'titel'; id: number; cartoon: JeStaffel<Pruefung> }
+  | { art: 'schon' }
+  | { art: 'offen'; grund: string; zuTun: string }
+
+/**
+ * Die eigenen Staffeln eines Cartoons in der Zählung seiner Folgentitel (`data/cartoon-folgen.json`, TMDB): JustWatch schneidet PAW Patrol
+ * anders (60, 49, 50 …), die Titel lägen dann in fremden Staffeln. Von Hand gezählte Staffeln gehen vor.
+ */
+function cartoonSchnitt(t: AbschnittTitel, tmdb: (id: number) => CartoonStaffel[] | undefined): CartoonStaffel[] | undefined {
+  if (t.staffelnQuelle === 'handbeleg') return t.staffeln
+  return passenderSchnitt({ episodes: t.episodes, staffeln: tmdb(t.id) }, () => t.staffeln)
+}
+
+/** Alle Staffeln hinter den Titeln `ids`; ein Anime ist selbst eine, mit ihrer Nummer in der Reihe. Filme und Titel ohne Folgenzahl fehlen. */
+export function abschnitteDerTitel(
+  ids: readonly number[],
+  liste: readonly AbschnittTitel[],
+  reiheVon: ReadonlyMap<number, Reiheneintrag[]>,
+  tmdb: (id: number) => CartoonStaffel[] | undefined = tmdbStaffeln,
+): Abschnitt[] {
+  return [...new Set(ids)].flatMap((id): Abschnitt[] => {
+    const t = liste.find((x) => x.id === id)
+    if (!t?.episodes || t.format === 'MOVIE') return []
+    const schnitt = id < 0 ? cartoonSchnitt(t, tmdb) : undefined
+    if (schnitt) return staffelBereiche(schnitt).map((b) => ({ id, ...b }))
+    const reihe = reiheVon.get(id) ?? []
+    /* Ohne Reihe ist ein Titel nur dann Staffel 1, wenn er allein an der Adresse steht (Titipo und Titipo 2 führt AniList getrennt). */
+    const allein = ids.length === 1 && hauptStaffeln(reihe).every((m) => m.id === id)
+    return [{ id, nr: allein ? 1 : staffelNummern(reihe).get(id), von: 1, bis: t.episodes }]
+  })
+}
+
+/** Netflix nennt den Folgentitel in der Notiz, Disney+ und ADN im eigenen Feld. */
+const folgentitel = (m: Pruefung): string | null => folgentitelAusNotiz(m.notiz) ?? (m.plattform === 'netflix' ? null : (m.folge ?? null))
+
+interface Lage {
+  p: Pruefung
+  gruppe: readonly Pruefung[]
+  ids: readonly number[]
+  liste: readonly AbschnittTitel[]
+  reiheVon: ReadonlyMap<number, Reiheneintrag[]>
+  anbieterStaffeln: readonly DisneyStaffel[]
+  belege: readonly DubCheck[]
+}
+
+function fragen({ p, gruppe, ids, liste, anbieterStaffeln }: Lage): (StaffelFrage | number)[] {
+  const name = titelSchluessel(p.serientitel ?? p.titel ?? '')
+  const namen = ids.flatMap((id) => liste.find((t) => t.id === id) ?? []).flatMap((t) => [t.titleDe, t.titleEn, t.titleRomaji])
+  const nameBekannt = !name || namen.some((n) => n && titelSchluessel(n) === name)
+  return [...new Set(gruppe.map((m) => m.staffel!))].sort((a, b) => a - b).map((nr) => {
+    const st = anbieterStaffeln.find((s) => s.seq === nr)
+    const folgen = st?.gesamt ?? st?.folgen
+    if (!folgen) return nr
+    return { nr, folgen, erste: st!.erste ?? 1, nameBekannt, meldungen: gruppe.filter((m) => m.staffel === nr).map((m) => ({ befund: m.befund, folge_nr: m.folge_nr, titel: folgentitel(m) })) }
+  })
+}
+
+/** Steht der Befund schon am Titel, oder widerspräche er einem Beleg desselben Anbieters? */
+function gegenBelege({ p, belege }: Lage, { id, von, bis }: Abschnitt, dub: boolean): 'neu' | 'schon' | 'offen' {
+  const eigene = belege.filter((c) => c.anilistId === id && c.platform === p.plattform)
+  if (eigene.some((c) => c.url && adressKern(c.url) === adressKern(p.url) && sagtSchon(c, dub, von, bis))) return 'schon'
+  const trifft = (c: DubCheck): boolean => (c.dubRanges?.length ? c.dubRanges.some((r) => r.dub !== dub && r.from <= bis && r.to >= von) : c.dub === !dub)
+  return eigene.some(trifft) ? 'offen' : 'neu'
+}
+
+function bereichVon(a: Abschnitt, dub: boolean, frage: StaffelFrage): JeStaffel<Pruefung>['bereiche'][number] {
+  /* Fehlt eine Folge in der Meldung, gilt der Bereich zwischen den Rändern; als geprüft steht dann keine einzelne. */
+  const alle = new Set(frage.meldungen.map((m) => m.folge_nr)).size >= frage.folgen
+  return { von: a.von, bis: a.bis, dub, belegt: alle ? Array.from({ length: a.bis - a.von + 1 }, (_, i) => a.von + i) : [] }
+}
+
+/**
+ * Nur Netflix und Disney+: Ihre Meldung trägt die Staffelliste der ganzen Seite. Bei Prime ist die Staffel einer Seite oft nur die Vorgabe
+ * „1“ (Gegenprobe 02.01.2027: 8 von 48 Antworten falsch, Kuroko’s Basketball 2 als Staffel 1).
+ */
+const MIT_STAFFELLISTE: readonly string[] = ['netflix', 'disneyplus']
+
+/** `null`: Kein Anbieter mit Staffelliste, oder eine Meldung ohne Staffel und Folge. Dann gilt der bisherige Grund. */
+export function ueberAbschnitt(lage: Lage): AbschnittErgebnis | null {
+  const { gruppe, ids, liste, reiheVon } = lage
+  if (!MIT_STAFFELLISTE.includes(lage.p.plattform) || !lage.anbieterStaffeln.length || gruppe.some((m) => !m.staffel || !m.folge_nr)) return null
+  const abschnitte = abschnitteDerTitel(ids, liste, reiheVon)
+  const erster = liste.find((t) => t.id === ids[0])
+  const serie = `„${erster?.titleDe ?? erster?.titleEn ?? ids[0]}“`
+  const offen = (wo: string, grund: string): AbschnittErgebnis => ({ art: 'offen', grund: `${wo}: ${grund}`, zuTun: `${wo} von ${serie}: ${grund}` })
+  const aus: JeStaffel<Pruefung> = { bereiche: [], staffeln: [], widersprueche: [], offen: [] }
+  const ziele = new Set<number>()
+  let neu = false
+  for (const frage of fragen(lage)) {
+    if (typeof frage === 'number') return offen(`Staffel ${frage}`, 'steht nicht in der Staffelliste des Anbieters')
+    const wo = `Staffel ${frage.nr} (${frage.folgen} Folgen)`
+    const u = findeAbschnitt(frage, abschnitte, folgenlisteVon)
+    if (u.art === 'offen') return offen(wo, u.grund)
+    const stand = gegenBelege(lage, u.abschnitt, u.dub)
+    if (stand === 'offen') return offen(wo, `widerspräche dem Beleg am Titel ${u.abschnitt.id}`)
+    ziele.add(u.abschnitt.id)
+    if (stand === 'schon') continue
+    neu = true
+    aus.bereiche.push(bereichVon(u.abschnitt, u.dub, frage))
+  }
+  if (!neu) return { art: 'schon' }
+  return ziele.size === 1 ? { art: 'titel', id: [...ziele][0]!, cartoon: aus } : offen('Mehrere Staffeln', 'sie gehören verschiedenen Titeln')
+}

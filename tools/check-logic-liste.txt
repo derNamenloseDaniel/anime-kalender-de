@@ -1464,4 +1464,6 @@ pipeline/check-anbieterstaffeln-reihe.ts
 pipeline/check-staffel-zeichen.ts
 pipeline/check-titel-unter-mehreren.ts
 pipeline/check-titel-unter-mehreren-lauf.ts
+pipeline/check-staffel-abschnitt.ts
+pipeline/check-staffel-abschnitt-lauf.ts
 pipeline/check-dub-seitenadresse.ts

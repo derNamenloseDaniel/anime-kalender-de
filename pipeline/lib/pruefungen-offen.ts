@@ -18,15 +18,19 @@ export interface OffenLage {
   summenGrund: string | null
   /** Die Staffelsumme ordnet zu, obwohl die Liste nicht bei Staffel 1 beginnt (`staffelsumme-gruppe.ts`). */
   summeTraegt: boolean
+  /** Staffeln, deren Folgentitel sich widersprechen. */
+  zuPruefen: readonly string[]
 }
 
 /** Der Grund, aus dem gleich nichts geschrieben würde; `null`: Mindestens eine Folge kommt an. */
-export function warumOffen(o: OffenLage): { grund: string; zuTun: string; jeFolge?: true } | null {
+export function warumOffen(o: OffenLage): { grund: string; zuTun: string } | null {
+  const titel = o.zuPruefen.map((g) => `Folgentitel widersprechen sich — ${g}`)
+  const offen = (grund: string, zuTun: string) => ({ grund: [...titel, grund].join(' — '), zuTun })
   const jeFolge = o.gruppe.some((m) => m.folge_nr != null)
-  if (o.summenGrund && jeFolge) return { grund: o.summenGrund, zuTun: 'Folgenzählung klären' }
+  if (o.summenGrund && jeFolge) return offen(o.summenGrund, 'Folgenzählung klären')
   /* Ein Problemtext neben gültigen Paaren ist nur eine Anmerkung. */
-  if (o.zuordnung?.problem && !o.zuordnung.paare.length && !o.summeTraegt && jeFolge) return { grund: o.zuordnung.problem, zuTun: 'Staffelaufteilung des Anbieters klären', jeFolge: true }
+  if (o.zuordnung?.problem && !o.zuordnung.paare.length && !o.summeTraegt && jeFolge) return offen(o.zuordnung.problem, 'Staffelaufteilung des Anbieters klären')
   const kommtAn = o.ids.some((id) => o.nichtGefuehrt.has(id) || o.jeStaffel.get(id)?.length)
   if (!o.anbieterStaffeln || kommtAn) return null
-  return { grund: 'keine Folge der Meldung fällt in die Zielstaffeln', zuTun: 'Staffelaufteilung der Seite prüfen' }
+  return offen('keine Folge der Meldung fällt in die Zielstaffeln', 'Staffelaufteilung der Seite prüfen')
 }

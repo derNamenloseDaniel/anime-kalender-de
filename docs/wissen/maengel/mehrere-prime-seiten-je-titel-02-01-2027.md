@@ -13,7 +13,7 @@ Amazon verkauft viele Staffeln in Teilen mit je eigener Seite (Nana: 12 + 12 + 1
 
 Die Folgen sind Seiten mal Folgen, Doppeltes (zwei Ausgaben derselben Folgen) ist darin. Besucher landen auf einem Teil, etwa bei Nana auf 12 von 47 Folgen, und sehen weder, dass es mehr gibt, noch wo.
 
-**Darstellung gibt es schon:** `teilBereich` am Weg zeigt je Seite eine Pille „Flg. 1–12“ (`web/src/components/detail/wege-falten.ts`), die Schlüssel der Pillen unterscheiden Teile (`wege-sortieren.ts`). Captain Tsubasa zeigt drei Seiten mit `dubRanges`.
+**Darstellung gibt es schon:** `teilBereich` am Weg zeigt je Seite eine Pille „Flg. 1–12“ (`web/src/components/detail/wege-falten.ts`), die Schlüssel der Pillen unterscheiden Teile (`wege-sortieren.ts`). Ein einzelner Titel geht heute schon von Hand: jede Seite als Zeile in `data/verweise-von-hand.yaml`, ihr Folgenbereich im Beleg (Captain Tsubasa, Miraculous Staffel 5 und 6).
 
 **Was fehlt, ist die Reihenfolge.** Bei keinem der 53 glatten Titel trägt jede Seite eine eigene Staffelnummer, nur einer hat Folgenbereiche an jeder Seite. Ohne sie ist „Teil 2“ geraten.
 

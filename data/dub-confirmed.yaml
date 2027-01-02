@@ -55649,7 +55649,8 @@
   note: "Folgen 1–24 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], fr|Französisch, es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 24, dazwischen nicht geprüft — Folge 24: Invasion vom Mond"
 # Miraculous, Staffel 5 und 6 (02.01.2027, eigene Titel 5000005 und 5000006). Amazon teilt die Serie in Teile und zählt sie als „Staffel 19“ bis „24“; die Folgentitel jeder Seite stehen in
 # pipeline/fixtures/miraculous-teile.ts (Meldungen vom 31.10.2026, Befund deutsch). Teil 19 bis 22 sind in dieser Reihenfolge die Folgen 1–26 der fünften Staffel wie bei TMDB. Bei Staffel 6 zählen
-# Amazon, TMDB und de.wikipedia verschieden: Die Bereiche folgen Amazon (Teil 23 und 24, die ersten 13 Folgen); die zweite Hälfte ist dort nicht gemessen.
+# Amazon, TMDB und de.wikipedia verschieden: Die Bereiche folgen wie unsere Folgenliste TMDB, zugeordnet über die Folgentitel. Teil 23 und 24 sind zusammen TMDB 1–13; die zweite Hälfte ist bei
+# Amazon nicht gemessen.
 - anilistId: 5000005
   title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
   platform: netflix
@@ -55712,7 +55713,10 @@
   dub: true
   dubRanges:
     - from: 1
-      to: 7
+      to: 6
+      dub: true
+    - from: 10
+      to: 10
       dub: true
   checkedAt: '2026-10-31'
   note: "Tonspuren: Deutsch — Amazon-Seite B0H1Z6HM7X: alle 7 Folgen geprüft, laut Adresse Staffel 23, zugang=kauf, gti=amzn1.dv.gti.9c300393-8765-4624-b921-701efdf47afd — „Illustrhater“ bis „Die schlafende Meerjungfrau“"
@@ -55722,7 +55726,10 @@
   url: https://www.amazon.de/gp/video/detail/B0HDZW826S
   dub: true
   dubRanges:
-    - from: 8
+    - from: 7
+      to: 9
+      dub: true
+    - from: 11
       to: 13
       dub: true
   checkedAt: '2026-10-31'

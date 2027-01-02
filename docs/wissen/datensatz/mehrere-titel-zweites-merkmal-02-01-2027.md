@@ -8,7 +8,7 @@ Ursachen „Mehrere Titel passen zu …“ und „Nur ein ähnlicher Name zu …
 - **Nummerierte Teile** (`staffel-nach-teilen.ts`): Amazon verkauft Miraculous in 24 Teilen. Der Reihe nach gelegt treffen sie jede Staffelgrenze genau (8+6+6+6 = 26, 1 = Weihnachts-Special, 6+6+6+7 = 25 …). Teil 1 muss schon an unserer Staffel 1 stehen.
 - **Werk ohne Synchro mit genau diesem Namen:** Die ähnlich benannten Titel haben auch zusammen weniger Folgen (Rilakkuma, 31 gegen 13 + 8).
 
-**Ein einzelner Titel mit passender Folgenzahl genügt nicht.** Gegenprobe an 1715 belegten Prime-Seiten, jede noch einmal unter den Namen ihrer Reihe: Mit einzelnen Titeln waren 26 von 241 Antworten falsch (Zero no Tsukaima, Maidragon: 12 oder 13 Folgen haben viele, und Amazon nennt spätere Staffeln wie die erste). Ab zwei Gliedern war es eine von 20, und dort ist der Beleg verdächtig (JoJo B0CJC149XP).
+**Ein einzelner Titel mit passender Folgenzahl genügt nicht.** Gegenprobe an rund 1715 belegten Prime-Seiten, jede noch einmal unter den Namen ihrer Reihe: Mit einzelnen Titeln waren 26 von 241 Antworten falsch (Zero no Tsukaima, Maidragon: 12 oder 13 Folgen haben viele, und Amazon nennt spätere Staffeln wie die erste). Ab zwei Gliedern stimmten 20 von 20, darunter die JoJo-Seite B0CJC149XP, deren falschen Beleg #8848 berichtigt hat.
 
 **Reihenfolge in Amazons Teilen:** Die Bereiche „Folgen 7–12“ zählen in Amazons Reihenfolge. Einzelne Folgen liegen bei uns auf einem anderen Platz (Optigami: bei Amazon 7, bei uns 10). Solange alle Teile einer Staffel dasselbe sagen, ändert das nichts.
 

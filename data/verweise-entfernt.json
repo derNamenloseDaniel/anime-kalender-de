@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-01T23:10:43.570Z",
+  "stand": "2027-01-02T02:42:58.422Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -989,7 +989,7 @@
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
       "geprueftAm": "2026-12-22",
       "entferntAm": "2027-01-02",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 1498,
@@ -4014,7 +4014,7 @@
       "grund": "Crunchyroll meldet: Videos dieser Serie nicht mehr verfügbar",
       "geprueftAm": "2026-12-22",
       "entferntAm": "2027-01-02",
-      "letzterWeg": true
+      "letzterWeg": false
     },
     {
       "titleId": 14829,
@@ -4633,6 +4633,17 @@
       "letzterWeg": false
     },
     {
+      "titleId": 21,
+      "titel": "One Piece",
+      "plattform": "netflix",
+      "url": "https://www.netflix.com/title/80107103",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2027-01-02",
+      "letzterWeg": false
+    },
+    {
       "titleId": 63,
       "titel": "DearS",
       "plattform": "crunchyroll",
@@ -4730,6 +4741,17 @@
       "geprueftAm": null,
       "entferntAm": "2027-01-02",
       "letzterWeg": true
+    },
+    {
+      "titleId": 237,
+      "titel": "Eureka Seven",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/gp/video/detail/B0FXJQFN8R",
+      "seriesId": null,
+      "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
+      "geprueftAm": null,
+      "entferntAm": "2027-01-02",
+      "letzterWeg": false
     },
     {
       "titleId": 274,

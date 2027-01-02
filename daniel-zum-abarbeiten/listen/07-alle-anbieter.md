@@ -1,6 +1,6 @@
 # Prüfliste: Wo läuft es wirklich auf Deutsch?
 
-Stand 2027-01-02 · **8 offene Verweise** in **8 Zeilen**.
+Stand 2027-01-02 · **7 offene Verweise** in **7 Zeilen**.
 
 Erzeugt von `npm run data:dub-checks`, **nicht von Hand pflegen**. Was geprüft ist, gehört
 nach `data/dub-confirmed.yaml`; beim nächsten Lauf verschwindet es hier.
@@ -33,8 +33,8 @@ Synchro und zweiter ohne, Zeile 4 tot.
 
 | Offen je Anbieter | Verweise |
 |---|---|
-| [Prime Video](07-primevideo.md) | 3 |
 | [Netflix](07-netflix.md) | 2 |
+| [Prime Video](07-primevideo.md) | 2 |
 | [ADN](07-adn.md) | 2 |
 | [Pluto TV](07-plutotv.md) | 1 |
 
@@ -49,7 +49,6 @@ Synchro und zweiter ohne, Zeile 4 tot.
 | 5 | 2019-12-13 | Dr. Stone | [Hauptserie](https://pluto.tv/gsa/shows/dr-stone/) |
 | 6 | 2019-07-28 | JoJo’s Bizarre Adventure | [Golden Wind](https://animationdigitalnetwork.com/de/video/444-jojo-s-bizarre-adventure?s=4) |
 | 7 | 2003-10-22 | Ikki Tousen: Dragon Girls | [Hauptserie](https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282) |
-| 8 | 1971-07-08 | Alibaba und die 40 Räuber | [Hauptserie](https://www.amazon.de/gp/video/detail/B0BZMRKTLL) |
 
 ## Warum die einzelnen Anbieter unsicher sind
 

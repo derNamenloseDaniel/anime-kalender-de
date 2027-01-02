@@ -212,7 +212,7 @@ export function schreibeCartoons(): void {
   const ungeprueft = setzeStaffeln(titel, roh, jw, staffelnAusBelegen(belege))
   kennzeichneCartoonJwSeiten(titel, belege)
   verteileWege(titel, jw, ungeprueft)
-  setzePrimeTeileImBau(titel, totLautHandbeleg())
+  setzePrimeTeileImBau(titel, totLautHandbeleg(), ungeprueft)
   ordneCartoonReihen(titel)
   markiereCartoonReihenteile(titel)
   const vorher = ladeVorstand<Title[]>(`${OUT}/cartoons.json`)

@@ -29,16 +29,20 @@ function keiner(name: string, betroffen: Title[], info = ''): void {
   pruefe(name, betroffen.length === 0, info)
 }
 
+/** Ein einzelner Weg, und derselbe Anbieter nennt an einer zweiten Adresse andere Folgen. */
+const istTeilseite = (t: Title, [s, ...weitere]: StreamLink[]): boolean => !weitere.length && t.streams.some((o) => o.platform === s!.platform && o.url !== s!.url && o.dubRanges?.length)
+
 /**
  * Jeder Teilbereich ist genau eine Staffel, keiner doppelt. Ohne Weg bleibt eine Staffel nur, wenn die Zählung aus JustWatch stammt (`fehltBeimAnbieter`
  * im Bau). Bewusst nicht gegen `justwatch-audio.json` gehalten: Der Sammler schreibt sie zwischen zwei Bauten fort, und jede neue Staffel machte
  * diese Prüfung rot, bis der Bestand neu gebaut ist.
+ * Auch die Seite eines einzelnen Teils steht für genau eine Staffel, die übrigen führen dort andere Seiten (`bau/13-1-prime-teile.ts`).
  */
 function staffelnStimmen(t: Title, wege: StreamLink[]): boolean {
   const staffeln = staffelBereiche(t.staffeln ?? [])
   const da = new Set(wege.map((s) => `${s.teilBereich?.von}-${s.teilBereich?.bis}`))
   const ohneWeg = staffeln.filter((b) => !da.delete(`${b.von}-${b.bis}`)).length
-  return da.size === 0 && wege.length === staffeln.length - ohneWeg && (ohneWeg === 0 || t.staffelnQuelle === 'justwatch')
+  return da.size === 0 && wege.length === staffeln.length - ohneWeg && (ohneWeg === 0 || t.staffelnQuelle === 'justwatch' || istTeilseite(t, wege))
 }
 
 /** Echter Bestand (nach einem Bau): Teilbereiche, Häkchen und Prüfliste stimmen zusammen. */

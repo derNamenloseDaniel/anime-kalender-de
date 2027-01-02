@@ -3,6 +3,7 @@ import { anbieterWegMitJa, geerbteWege } from '../../shared/kanal-anbieter.ts'
 import type { IstTot } from '../lib/adresse-tot.ts'
 import { amazonTitelAdresse, kanalAusNotiz, zugangAusNotiz } from '../lib/amazon-adresse.ts'
 import { gtiAusNotiz } from '../lib/amazon-gti.ts'
+import { staffelBereiche } from '../lib/cartoon-wege.ts'
 import { adressKern, ladeHandbelege, neinHandbelege, roheHandbelege, wegVerneint, type DubCheck } from '../lib/dub-confirmed.ts'
 import { gruppiereJeKennung } from '../lib/je-kennung.ts'
 import { istKanalTitel } from '../lib/kanal-titel.ts'
@@ -27,6 +28,8 @@ export interface TeileQuellen {
   zugeordnet: Readonly<Record<string, SeitenEintrag>>
   gtiBelegt: GtiBelegt
   istTot: IstTot
+  /** Cartoons, deren Staffeln nicht belegt sind (Prüfliste): Ihre Wege nennen nur Folgen. */
+  staffelnOffen?: ReadonlySet<number>
 }
 
 /** Warum eine Seite keinen Weg bekommt: kein belegter Folgenbereich, oder einer der Gründe des Baus. */
@@ -57,13 +60,14 @@ const primeWege = (t: Title): StreamLink[] => t.streams.filter((s) => s.platform
 const bereicheVon = (teil: Teil): Bereiche => teil.spannen.map(({ von, bis }) => ({ from: von, to: bis, dub: true }))
 const alsText = (teil: Teil): string => teil.spannen.map(({ von, bis }) => (von === bis ? `${von}` : `${von}–${bis}`)).join(', ')
 
-/**
- * Die Folgen eines Teils am Weg. Ein Cartoon führt alle Staffeln in einem Titel, sein Weg nennt den Ausschnitt dort zusätzlich als `teilBereich`
- * (`cartoon-wege.ts`): Trifft er genau Staffeln, sagt das Panel „Staffel 2“.
- */
-function nenneFolgen(t: Title, s: StreamLink, teil: Teil): void {
-  s.dubRanges = bereicheVon(teil)
-  if (t.westlich && teil.spannen.length === 1) s.teilBereich = { ...teil.spannen[0]! }
+/** Ein Cartoon führt alle Staffeln in einem Titel: Ist der Teil genau eine davon, nennt sein Weg sie zusätzlich als `teilBereich` (`cartoon-wege.ts`), und das Panel sagt „Staffel 2“. */
+function nenneStaffeln(t: Title, wege: readonly StreamLink[]): void {
+  const staffeln = staffelBereiche(t.staffeln ?? [])
+  for (const s of wege) {
+    const [r, ...weitere] = s.dubRanges ?? []
+    const staffel = weitere.length ? undefined : staffeln.find((b) => b.von === r?.from && b.bis === r.to)
+    if (staffel) s.teilBereich = { von: staffel.von, bis: staffel.bis }
+  }
 }
 
 /** Die Folgen, die ein Handbeleg der Seite zuschreibt; nur, wenn es genau so viele sind, wie sie hat (ein Nein darunter macht die Seite schon „gemischt“). Nicht für Cartoons: Dort zählen Meldungen je Seite ab 1 (Blaze, B0CD3129X6). */
@@ -106,7 +110,7 @@ function neuerWeg(t: Title, teil: Teil, seite: Seite, eigene: readonly DubCheck[
   const quelle = seite.deutsch ? undefined : anbieterWegMitJa(weg, t.streams)
   if (!seite.deutsch && !quelle) return undefined
   weg.dub = true
-  nenneFolgen(t, weg, teil)
+  weg.dubRanges = bereicheVon(teil)
   if (quelle) {
     weg.dubAbgeleitet = 'kanal-erbt'
     geerbteWege.add(weg)
@@ -165,7 +169,7 @@ function trageEin(t: Title, wege: readonly Ergebnis[], eigene: readonly DubCheck
       const eigeneAngabe = s.dubRanges?.length && s.dubAbgeleitet !== 'kanal-erbt' && !greiftUeber(s, andere)
       if (s.dub !== true || eigeneAngabe) z.unveraendert.push(zeile)
       else {
-        nenneFolgen(t, s, teil)
+        s.dubRanges = bereicheVon(teil)
         z.beschriftet.push(zeile)
       }
     }
@@ -208,13 +212,14 @@ export function setzePrimeTeile(titles: Iterable<Title>, quellen: TeileQuellen):
     if (wege.filter((w) => w.neu || w.da.some((s) => s.dub === true)).length >= 2) { // dub-lesart: irgendwie – jeder Weg mit Ja zählt (Menge/Weiche), auch ein abgeleiteter
       trageEin(t, wege, q.checksJe.get(String(t.id)) ?? [], z)
       ordneTeile(t, wege)
+      if (t.westlich && !quellen.staffelnOffen?.has(t.id)) nenneStaffeln(t, wege.flatMap(({ da, neu }) => neu ?? da))
     } else for (const w of wege) merke(z, 'weniger als zwei Teile mit deutschem Weg', `${t.id} ${w.teil.seite}`)
   }
   return z
 }
 
 /** Der Bau-Schritt mit den Dateien des Repos. */
-export function setzePrimeTeileImBau(titles: readonly Title[], istTot: IstTot): void {
+export function setzePrimeTeileImBau(titles: readonly Title[], istTot: IstTot, staffelnOffen?: ReadonlySet<number>): void {
   const z = setzePrimeTeile(titles, {
     belege: roheHandbelege(),
     checks: ladeHandbelege(),
@@ -222,6 +227,7 @@ export function setzePrimeTeileImBau(titles: readonly Title[], istTot: IstTot): 
     zugeordnet: leseZugeordnet<SeitenEintrag>(),
     gtiBelegt: readJson<GtiBelegt>('data/amazon-gti-belegt.json', {}),
     istTot,
+    staffelnOffen,
   })
   log(`Prime-Teile: ${z.neu.length} neue Wege (${z.neu.join('; ') || 'keiner'})`)
   log(`Prime-Teile: ${z.beschriftet.length} gezeigte Wege nennen jetzt ihre Folgen (${z.beschriftet.join('; ') || 'keiner'}), ${z.unveraendert.length} bleiben, wie sie sind`)

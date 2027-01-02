@@ -240,16 +240,17 @@ assert.equal(baue(TSUBASA, [weg('B0CVQW43HC')], { belege: eigeneWorte }).wege, '
 assert.equal(ohne(baue(TSUBASA, [weg('B0CVQW43HC')], { belege: handBeleg((i) => (i === 3 ? { dubRanges: [{ from: 41, to: 51, dub: true }] } : {})) }).z), 'keine Folge zugeordnet: 900001 B0D2M355W6')
 assert.equal(ohne(baue(TSUBASA, [weg('B0CVQW43HC')], { belege: handBeleg((i) => (i === 3 ? { dubRanges: [{ from: 41, to: 52, dub: false }] } : {})) }).z), 'Deutsch nicht belegt: 900001 B0D2M355W6')
 
-/* Cartoon: derselbe Schritt, dazu der Ausschnitt als `teilBereich` (trifft er eine Staffel, nennt das Panel sie) und der Zugang am vorhandenen Weg. */
+/* Cartoon: derselbe Schritt, dazu der Zugang am vorhandenen Weg und `teilBereich`, wo der Teil genau eine Staffel ist (hier die ersten zwei). */
 const cartoon = titel(TUMBLE_LEAF, { platform: 'primevideo', url: `${P}B0HHK1NNK6`, dub: true })
 cartoon.westlich = true
+cartoon.staffeln = [13, 13, 12, 14].map((folgen, i) => ({ nr: i + 1, folgen }))
 const cartoonBelege = TUMBLE_LEAF.seiten.map((s) => beleg(TUMBLE_LEAF.id, s.seite, 13, {}, '').note!.replace('abo_und_kauf', 'kauf')).map((note, i) => ({ ...beleg(TUMBLE_LEAF.id, TUMBLE_LEAF.seiten[i]!.seite, 13), note }))
 setzePrimeTeile([cartoon], { ...alsDateien([TUMBLE_LEAF]), belege: cartoonBelege, checks: cartoonBelege, gtiBelegt: {}, istTot: () => false })
 assert.deepEqual(cartoon.streams.map((s) => [s.url.slice(P.length), s.zugang, s.teilBereich, s.dubRanges]), [
   ['B0HCJS9PZM', 'kauf', { von: 1, bis: 13 }, [{ from: 1, to: 13, dub: true }]],
   ['B0HF32H4BV', 'kauf', { von: 14, bis: 26 }, [{ from: 14, to: 26, dub: true }]],
-  ['B0HGXRNZFF', 'kauf', { von: 27, bis: 39 }, [{ from: 27, to: 39, dub: true }]],
-  ['B0HHK1NNK6', 'kauf', { von: 40, bis: 52 }, [{ from: 40, to: 52, dub: true }]],
+  ['B0HGXRNZFF', 'kauf', undefined, [{ from: 27, to: 39, dub: true }]],
+  ['B0HHK1NNK6', 'kauf', undefined, [{ from: 40, to: 52, dub: true }]],
 ])
 const imAbo = titel(TUMBLE_LEAF, { platform: 'primevideo', url: `${P}B0HCJS9PZM`, dub: true, zugang: 'abo' })
 setzePrimeTeile([imAbo], { ...alsDateien([TUMBLE_LEAF]), belege: cartoonBelege, checks: cartoonBelege, gtiBelegt: {}, istTot: () => false })
@@ -260,7 +261,17 @@ const zweiter = titel(TUMBLE_LEAF, { platform: 'primevideo', url: `${P}B0HHK1NNK
 zweiter.westlich = true
 setzePrimeTeile([zweiter], { ...alsDateien([TUMBLE_LEAF]), belege: mitZaehlung, checks: mitZaehlung, gtiBelegt: {}, istTot: () => false })
 assert.deepEqual(zweiter.streams.map((s) => s.dubRanges), cartoon.streams.map((s) => s.dubRanges))
-assert.equal(nana.t.streams.some((s) => s.teilBereich), false, 'bei Anime zählt `teilBereich` die Nummern der Seite, nicht unsere')
+/** Die Teilbereiche eines Titels mit Staffeln, als Text. */
+function teilBereiche(t: EchterTitel, westlich: boolean, folgenJe: number[], staffelnOffen?: Set<number>): string {
+  const mitStaffeln = Object.assign(titel(t), { westlich, staffeln: folgenJe.map((folgen, i) => ({ nr: i + 1, folgen })) })
+  const belege = t.seiten.map((s) => beleg(t.id, s.seite, anzahl(s)))
+  setzePrimeTeile([mitStaffeln], { ...alsDateien([t]), belege, checks: belege, gtiBelegt: {}, istTot: () => false, staffelnOffen })
+  return mitStaffeln.streams.map((s) => (s.teilBereich ? `${s.teilBereich.von}–${s.teilBereich.bis}` : '-')).join(' ')
+}
+assert.equal(teilBereiche(PERRINE, true, [13, 13, 13, 1, 13]), '14–26 27–39 -', '40, 42–53 ist keine Staffel, auch wenn 40 eine ist')
+assert.equal(teilBereiche(PERRINE, true, [13, 13, 13, 14], new Set([PERRINE.id])), '- - -', 'Staffeln auf der Prüfliste sind nicht belegt')
+assert.equal(teilBereiche(PERRINE, true, [13, 13, 13, 14], new Set([1])), '14–26 27–39 -')
+assert.equal(teilBereiche(PERRINE, false, [13, 13, 13, 14]), '- - -', 'bei Anime zählt `teilBereich` die Nummern der Seite, nicht unsere')
 
 /* Zugang und gti aus der Notiz eines Belegs. */
 const zugangJe = ['zugang=abo', 'zugang=abo_und_kauf', 'zugang=kauf', 'zugang=kauf_oder_leihe', 'zugang=unbekannt', undefined].map(zugangAusNotiz)
@@ -280,7 +291,7 @@ const anime = imBau('setzePrimeTeileImBau(allTitles, istTot)')
 assert.ok(anime > imBau('tonDerKanalWege(') && anime > 0, 'nach dem Ton der Kanal-Wege')
 assert.ok(anime < imBau('kennzeichneBelegeAusDateien('), 'vor den Belegen am Weg')
 const beiCartoons = anweisungenIn('nebendateien.ts', 'schreibeCartoons')
-const cartoons = beiCartoons('setzePrimeTeileImBau(titel, totLautHandbeleg())')
+const cartoons = beiCartoons('setzePrimeTeileImBau(titel, totLautHandbeleg(), ungeprueft)')
 assert.ok(cartoons > beiCartoons('verteileWege(') && cartoons > 0, 'nach der Verteilung auf Staffeln')
 assert.ok(cartoons < beiCartoons('writeJson('), 'vor dem Schreiben')
 

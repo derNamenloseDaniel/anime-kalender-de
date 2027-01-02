@@ -85,6 +85,7 @@ const faelle: [string, string[], string][] = [
   ['Wochenlauf: laufende vor den Grundfälligen', ['--limit', '10'], `${LAUFEND},${1000 + ALT}`],
   ['Wochenlauf: Obergrenze bleibt', ['--limit', '2'], [1000 + ONE_PIECE, 1000 + AKUYAKU].join(',')],
   ['Tageslauf: nur laufende', ['--nur-laufende'], LAUFEND],
+  ['Tageslauf: Obergrenze bleibt', ['--nur-laufende', '--limit', '1'], String(1000 + ONE_PIECE)],
 ]
 const fehler = faelle.flatMap(([name, argumente, erwartet]) => {
   const e = laufe(argumente)

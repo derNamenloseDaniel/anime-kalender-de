@@ -62,7 +62,7 @@ pruefe('ein anderes Wort zwischen Reihe und Untertitel gleicht nicht', disc.neu.
 const zwei = lauf([DISNEY], [...WONDERLAND, titel(900003, 'Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw', { format: 'ONA' })])
 pruefe('zwei Titel mit Reihe und Untertitel: keiner wird geraten', zwei.neu.length === 0, zwei.termine)
 const nur = (name: string, format: string) => lauf([DISNEY], [titel(900002, name, { format } as Partial<Title>)]).neu.length
-pruefe('gleicher Untertitel allein oder gleiche Reihe allein genügt nicht', nur('Andere Reihe: Die Serie - Episode of Savanaclaw', 'ONA') === 0 && nur('Disney Twisted-Wonderland: Die Serie - Episode of Octavinelle', 'ONA') === 0)
+pruefe('gleicher Untertitel allein oder gleiche Reihe allein genügt nicht', nur('Disney Twisted-Wonderlord: Die Serie - Episode of Savanaclaw', 'ONA') === 0 && nur('Disney Twisted-Wonderland: Die Serie - Episode of Savanacrew', 'ONA') === 0)
 pruefe('ein Film gleichen Namens ist nicht gemeint', nur('Disney Twisted-Wonderland: Die Serie - Episode of Savanaclaw', 'MOVIE') === 0)
 const teil2 = { ...DISNEY, sammel: DISNEY.sammel!.map((e) => ({ ...e, zusatz: 'Staffel 2' })) } as Vorschlag
 pruefe('ein Zusatz „Staffel 2“ hinter dem Untertitel meint einen anderen Teil', lauf([teil2], WONDERLAND).neu.length === 0)
@@ -127,6 +127,8 @@ const ohneTag = leseSammelartikel(['»X« + OVA', 'Episoden: 10 + 2 OVAs (komple
 pruefe('auch ohne Tag in der Kopfzeile', ohneTag.length === 1 && ohneTag[0]?.zusatz === '+ OVA' && ohneTag[0].folgen === 10, ohneTag)
 const seite = mitPrimeSeiten([{ titel: 'X', zusatz: '+ OVA', deutsch: true, stream: [] }], '<p>Text</p><h3>28. Januar: »X« + OVA</h3><a href="https://www.amazon.de/dp/B0HZZZZZZZ">')[0]?.seite
 pruefe('die Amazon-Seite der Zeile bleibt am Eintrag', seite === 'https://www.amazon.de/dp/B0HZZZZZZZ', seite)
+const wunderland = artikel(1090318, 'ADN kündigt Katalogtitel an', '2026-12-30', ['adn'], ['28. Januar: »Disney Twisted-Wonderland: Episode of Savanaclaw« + OVA', 'Episoden: 8 + 1 OVA (komplett)', 'Sprache: Deutsch', 'Stream: ADN'])
+pruefe('„+ OVA“ stört die Suche nach Reihe und Untertitel nicht', lauf([wunderland], WONDERLAND).termine.join() === '900002 adn 2027-01-28', lauf([wunderland], WONDERLAND).termine)
 const refrain = lies('2026-12-30', '14. Januar: »Little Busters!« – Staffel 1 + Refrain + EX', 'Episoden: 47 (komplett)', 'Sprache: Deutsch, Japanisch (UT)', 'Stream: ADN')[0]!
 pruefe('„Staffel 1 + Refrain + EX“ bleibt „Staffel unklar“', sammelVerwurf(refrain) === 'Staffel unklar' && refrain.folgen === 47, refrain)
 

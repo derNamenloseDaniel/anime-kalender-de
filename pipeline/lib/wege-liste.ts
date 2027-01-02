@@ -1,6 +1,6 @@
 import { seitenKern } from '../../shared/adresse-kern.ts'
 import { PLATFORMS, type StreamLink } from '../../shared/types.ts'
-import { falteTeile, teilFolgen, type Folgen } from '../../web/src/components/detail/teile-falten.ts'
+import { falteTeile, teilFolgen, type Folgen } from '../../shared/teile-falten.ts'
 import { gruppiereJeKennung } from './je-kennung.ts'
 import { esc } from './titel-seite.ts'
 

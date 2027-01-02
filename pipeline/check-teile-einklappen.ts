@@ -19,7 +19,7 @@ const { dubZeilenVon } = await import('../web/src/components/detail/dub-zeilen.t
 const { folgenAuskunft } = await import('../web/src/components/detail/folgen-angabe.ts')
 const { zeilenGruppen } = await import('../web/src/components/detail/legende-zeilen.ts')
 const { gruppeVon } = await import('../web/src/components/detail/stream-pillen.ts')
-const { falteTeile, nebenTeilen, teilFolgen } = await import('../web/src/components/detail/teile-falten.ts')
+const { falteTeile, nebenTeilen, teilFolgen } = await import('../shared/teile-falten.ts')
 const { sortiereNachZugang } = await import('../web/src/components/detail/wege-sortieren.ts')
 const { streamZeilen } = await import('../web/src/components/detail/wege-zeilen.tsx')
 const { translate } = await import('../web/src/lib/i18n.tsx')
@@ -84,6 +84,8 @@ gleich(
   ['In Prime enthalten Fg. 1–24 in 2 Teilen', 'Aniverse-Kanal Fg. 25–47 in 2 Teilen'],
 )
 gleich('je Kanal eine Zeile', bildVon(titel(NANA.map((s, i) => kanal(s, i < 2 ? 'Aniverse' : 'ADN')))).klappe, ['Aniverse-Kanal Fg. 1–24 in 2 Teilen', 'ADN-Kanal Fg. 25–47 in 2 Teilen'])
+gleich('Deutsch laut JustWatch am Weg steht bei den belegten', bildVon(titel(NANA.map((s, i) => (i % 2 ? { ...s, dubQuelle: 'justwatch' as const, dubStand: '2026-12-01' } : s)))).klappe, ['Fg. 1–47 in 4 Teilen'])
+gleich('ohne andere Seiten steht kein leeres Raster da', /<div class="grid[^"]*"><\/div>/.test(renderToStaticMarkup(kasten(titel(NANA)))), false)
 
 const staffel = (asin: string, von: number, bis: number, dub?: true): StreamLink => weg(asin, { dub, teilBereich: { von, bis }, ...(dub ? { dubRanges: [{ from: von, to: bis, dub }] } : {}) })
 const gemischt = [staffel('B0S1', 1, 12, true), staffel('B0S2', 13, 24, true), staffel('B0S3', 25, 36), staffel('B0S4', 37, 47, true)]
@@ -117,6 +119,7 @@ console.log('Bedienung')
   const wurzel = createRoot(dom.wurzel as unknown as Element)
   const knopf = () => dom.wurzel.finde((k) => k.getAttribute('data-teile-klappe') !== null)[0]!
   const links = () => dom.wurzel.finde((k) => k.tagName === 'A').map((a) => /B0\w+/.exec(a.getAttribute('href')!)?.[0])
+  const pfeil = () => knopf().textContent!.slice(-1)
   const lage = () => [knopf().getAttribute('aria-expanded'), links()]
   const zeige = (t: Title) => act(async () => wurzel.render(kasten(t)))
   await zeige(titel(NANA))
@@ -125,8 +128,10 @@ console.log('Bedienung')
   gleich('der Knopf ist mindestens 44 px hoch', (knopf().getAttribute('class') ?? '').split(' ').includes('min-h-11'), true)
   gleich('kein Link und kein zweites Bedienelement im Knopf', knopf().finde((k) => k.tagName === 'A' || k.tagName === 'BUTTON' || k.getAttribute('tabindex') !== null).length, 0)
   await act(async () => klicke(dom.wurzel, knopf()))
+  gleich('aufgeklappt zeigt der Pfeil nach oben', pfeil(), '▴')
   gleich('Antippen zeigt jeden Teil mit seinem Link', lage(), ['true', ['B0N1', 'B0N2', 'B0N3', 'B0N4']])
   await act(async () => klicke(dom.wurzel, knopf()))
+  gleich('der Pfeil zeigt nach dem zweiten Antippen wieder nach unten', pfeil(), '▾')
   gleich('noch einmal klappt zu', lage(), ['false', []])
   await act(async () => klicke(dom.wurzel, knopf()))
   await zeige(titel(NANA.map((s) => ({ ...s, url: s.url.replace('B0N', 'B0M') }))))

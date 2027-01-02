@@ -14,7 +14,7 @@ import { terminZiel, wegZiel } from './pillen-ziel.ts'
 import { istVollDeutsch, pilleIstVollDeutsch } from './pille-schild.ts'
 import { hatZugang, PrimeZugaenge, type PillenAnbieter } from './prime-zugaenge.tsx'
 import type { Gruppe } from './stream-pillen.ts'
-import { falteTeile, type Folgen, type TeilAngabe } from './teile-falten.ts'
+import { falteTeile, type Folgen, type TeilAngabe } from '@shared/teile-falten.ts'
 import { TeileKlappe, type Schild } from './teile-klappe.tsx'
 
 /** Innerhalb einer Sammel-Pille zeichnet sich jede Pille als Zeile (`PillenOption`) im Knopf ihrer Seite. */
@@ -136,7 +136,7 @@ function teilAngabe(p: ReactNode): TeilAngabe | undefined {
   const art = schildVon(a)?.props.art
   if (!a.folgen || !art || !adresseVon(p) || hatEigenes(a) || String(a.unten ?? '').startsWith('≈')) return undefined
   const { imPrimeAbo, kauf } = a.anbieter ?? {}
-  return { folgen: a.folgen, gruppe: JSON.stringify([Boolean(imPrimeAbo), kanaeleVon(a.anbieter).sort(), Boolean(kauf), istVollDeutsch(art) ? 'deutsch' : art]) }
+  return { folgen: a.folgen, gruppe: JSON.stringify([imPrimeAbo, kanaeleVon(a.anbieter).sort(), kauf, istVollDeutsch(art) ? 'deutsch' : art]) }
 }
 
 const SEITEN_RASTER = 'grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-1.5'

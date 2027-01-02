@@ -14,7 +14,7 @@ import { teilenPfad, titelAdresse, titelHash } from '../../shared/teilen.ts'
 import { zeitMitMarke } from '../../shared/zeit-text.ts'
 import { ogBildAdresse } from './og-kennung.ts'
 import { staffelUndFolge, type StaffelZeile } from '../../shared/staffel-folge.ts'
-import { nebenTeilen } from '../../web/src/components/detail/teile-falten.ts'
+import { nebenTeilen } from '../../shared/teile-falten.ts'
 import { folgenSpannen, wegeEintraege } from './wege-liste.ts'
 
 /** „Staffel 4 Folge 1“ bei Sammeltiteln mit deutschen Staffelgrenzen (Horizonte), sonst „Folge 137“ — wie die Kalenderkarte (`staffelFolge`). */

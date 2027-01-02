@@ -8,7 +8,7 @@ import type { Translate } from '../../lib/i18n.tsx'
 import { abgeleiteteFolgen, reichtBis, ungefaehr, zaehleErschienen } from './antwort-regeln.ts'
 import { zaehlPlattform } from './prime-kanal.ts'
 import { erschieneneSpanne, ergaenzungGeschaetzt, planGeschaetzt } from './folgen-spanne.ts'
-import { nebenTeilen } from './teile-falten.ts'
+import { nebenTeilen } from '@shared/teile-falten.ts'
 
 interface Eingabe {
   releases: Release[]

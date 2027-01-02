@@ -1,6 +1,6 @@
-import type { StreamLink } from '@shared/types.ts'
-import { seitenKern } from '@shared/adresse-kern.ts'
-import { dubAbdeckung, zusammengefasst } from '@shared/dub-grenze.ts'
+import type { StreamLink } from './types.ts'
+import { seitenKern } from './adresse-kern.ts'
+import { dubAbdeckung, zusammengefasst } from './dub-grenze.ts'
 
 export type Folgen = { from: number; to: number }[]
 

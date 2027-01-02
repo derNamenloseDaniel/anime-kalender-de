@@ -4,10 +4,10 @@ import { useLang } from '../../lib/i18n.tsx'
 import type { DubStatusArt } from './pille.tsx'
 import { istVollDeutsch } from './pille-schild.ts'
 import { PrimeZugaenge, type PillenAnbieter } from './prime-zugaenge.tsx'
-import type { Folgen } from './teile-falten.ts'
+import type { Folgen } from '@shared/teile-falten.ts'
 
 /** Das Schild eines Wegs (`DubStatus`), soweit die Zeile es für die ganze Gruppe umschreibt. */
-export type Schild = ReactElement<{ art: DubStatusArt; beleg?: unknown; teilweise?: string; nurLuecke?: boolean; ohneHinweis?: boolean }>
+export type Schild = ReactElement<{ art: DubStatusArt; teilweise?: string; nurLuecke?: boolean; ohneHinweis?: boolean }>
 
 /** Eine Zeile der Klappe: Zugang, Folgen, Zahl der Teile, Sprache. */
 export interface KlappZeile {
@@ -26,7 +26,7 @@ function Zeile({ zeile: { anbieter, schild, folgen, anzahl }, mitKauf }: { zeile
     <span data-teile-zeile className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-t5 text-ak-leise">
       <PrimeZugaenge anbieter={anbieter} mitKauf={mitKauf} />
       {!deutsch && <b className="font-semibold text-ak-text">{t('detail.folgenBereich', { bereich })}</b>}
-      {cloneElement(schild, { beleg: undefined, ohneHinweis: true, ...(deutsch ? { teilweise: bereich, nurLuecke: true } : {}) })}
+      {cloneElement(schild, { ohneHinweis: true, ...(deutsch ? { teilweise: bereich, nurLuecke: true } : {}) })}
       {anzahl > 1 && <span>{t('detail.inTeilen', { n: anzahl })}</span>}
     </span>
   )

@@ -13,7 +13,7 @@ import { bildMeta, folgenText, vorschauBild, type PlakatMasse } from './titel-vo
 import type { Umfeld } from './titel-umfeld.ts'
 import { bannerVorladen } from './banner-vorladen.ts'
 import { folgenSpannen, wegeEintraege } from './wege-liste.ts'
-import { teilFolgen } from '../../web/src/components/detail/teile-falten.ts'
+import { teilFolgen } from '../../shared/teile-falten.ts'
 
 export { seitenTitel }
 

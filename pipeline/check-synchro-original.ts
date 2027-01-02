@@ -4,6 +4,9 @@
  * liegt eine offene Folge auf Originaltag plus Abstand — sonst bleibt die Wochenfortschreibung.
  * Läuft in `check:logic`.
  */
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import type { Release, Title } from '../shared/types.ts'
 import { expandEvents, lastEpisodeDate, releaseStatus } from '../shared/logic.ts'
 import { addDays } from '../shared/time.ts'
@@ -14,6 +17,7 @@ import { laeuftNeben } from '../web/src/components/detail/antwort-block.ts'
 import { berechneAntwort } from '../web/src/components/detail/antwort-berechnen.ts'
 import { originalTage, schreibeNachOriginal } from './bau/synchro-nach-original.ts'
 import { rolleTermineAusMitKomplettabwurf } from './bau/10-komplettabwurf.ts'
+import { ladeOriginalTermine } from './lib/original-termine.ts'
 import type { rolleTermineAus } from './bau/10-termine.ts'
 
 const T = translate as unknown as (k: string, v?: Record<string, string | number>) => string
@@ -134,6 +138,38 @@ schreibeNachOriginal([ohneKennung], { '184356': { folgen: folgen(1, ORIGINAL) } 
 pruefe('ohne TMDB-Kennung keine Adresse', ohneKennung.schedule.nachOriginal?.[12] === '2026-10-21' && !ohneKennung.schedule.nachOriginalQuelle)
 pruefe('Folgenzahl des Releases begrenzt die Tabelle', schreibeNachOriginal([release({ episodeCount: 11 })], { '184356': { folgen: folgen(1, ORIGINAL) } }) === 0)
 pruefe('ohne TMDB-Eintrag: nichts', schreibeNachOriginal([release({})], {}) === 0)
+
+/* Meldung über eine Pause (`data/original-termine.yaml`, Magic Knight Rayearth 02.01.2027): Folge 12 in Japan erst am 22.10., drei Wochen später. */
+const MELDUNG = { anilistId: 184356, folge: 12, tag: '2026-10-22', stand: '2026-10-05', quelle: 'https://www.anime2you.de/news/1', zitat: 'x' }
+const wochentakt = { ...ORIGINAL, 12: addDays(ORIGINAL[11], 7), 13: addDays(ORIGINAL[11], 14) }
+const nachMeldung = (geholtAm: string, tage: Record<number, string | null>, mehr: Record<string, unknown> = {}) => {
+  const r = release({ episodeCount: 13, ...mehr })
+  schreibeNachOriginal([release({ wochentage: [3] }), r], { '184356': { tmdbId: 297826, geholtAm, folgen: folgen(1, tage) } }, new Map([[1, { ...MELDUNG, anilistId: 1, tag: '2027-01-01' }], [184356, MELDUNG]]))
+  return r.schedule
+}
+const vorMeldung = nachMeldung('2026-10-05', wochentakt)
+pruefe('TMDB vor der Meldung gelesen: Tag der Meldung plus Abstand, Tage dahinter entfallen', JSON.stringify(vorMeldung.nachOriginal) === JSON.stringify({ 12: '2026-11-11' }), JSON.stringify(vorMeldung.nachOriginal))
+pruefe('Grundlage ist die Meldung, nicht TMDB', vorMeldung.nachOriginalQuelle === MELDUNG.quelle)
+const folge13 = expandEvents(release({ episodeCount: 13, nachOriginal: vorMeldung.nachOriginal })).filter((e) => (e.episode ?? 0) >= 12).map((e) => `${e.date}${e.estimated ? ' ≈' : ''}`)
+pruefe('danach geht es wöchentlich weiter, geschätzt', folge13.join() === '2026-11-11 ≈,2026-11-18 ≈', folge13.join())
+pruefe('TMDB nach der Meldung gelesen: TMDB gilt', nachMeldung('2026-10-06', ORIGINAL).nachOriginal?.[12] === '2026-10-21' && nachMeldung('2026-10-06', ORIGINAL).nachOriginalQuelle === 'https://www.themoviedb.org/tv/297826')
+pruefe('TMDB später gelesen, aber ohne Tag für die Folge: die Meldung gilt', nachMeldung('2026-10-06', { ...ORIGINAL, 12: null }).nachOriginal?.[12] === '2026-11-11')
+const ohneTmdb = release({ episodeCount: 13 })
+pruefe('ohne TMDB-Tage fehlt der Abstand: nichts', schreibeNachOriginal([ohneTmdb], {}, new Map([[184356, MELDUNG]])) === 0 && !ohneTmdb.schedule.nachOriginal)
+
+const probe = mkdtempSync(join(tmpdir(), 'original-termine-'))
+try {
+  const zeile = (mehr: Record<string, unknown>) => JSON.stringify([MELDUNG, { ...MELDUNG, anilistId: 2, ...mehr }])
+  const lade = (inhalt: string) => { writeFileSync(join(probe, 'p.yaml'), inhalt); return ladeOriginalTermine(join(probe, 'p.yaml')) }
+  const wirft = (inhalt: string, text: string) => { try { lade(inhalt); return false } catch (e) { return (e as Error).message.includes(text) } }
+  pruefe('Datei: zwei Zeilen je Kennung', lade(zeile({})).size === 2 && lade(zeile({})).get(2)?.tag === '2026-10-22')
+  for (const [feld, wert] of Object.entries({ anilistId: 'x', folge: 1, tag: '22.10.2026', stand: '', quelle: 'http://x', zitat: '' })) pruefe(`Datei: ${feld} fehlt oder ist falsch`, wirft(zeile({ [feld]: wert }), 'sind Pflicht'))
+  pruefe('Datei: doppelte Kennung', wirft(zeile({ anilistId: MELDUNG.anilistId }), 'steht doppelt'))
+  pruefe('fehlende Datei: keine Meldungen', ladeOriginalTermine(join(probe, 'fehlt.yaml')).size === 0)
+  pruefe('ausgelieferte Datei ist lesbar', ladeOriginalTermine().size >= 0)
+} finally {
+  rmSync(probe, { recursive: true, force: true })
+}
 
 /* Die Phase ruft es auf, bevor `rolleTermineAus` die Termine rechnet. */
 const vorRolle = release({})

@@ -53,6 +53,7 @@ export const ERZEUGTE_DATEIEN = [
   'cartoon-cover-masse.json',
   'cartoon-folgen.json',
   'cartoon-reihen.json',
+  'alte-seiten.json',
   'cartoon-staffeln-pruefliste.json',
   'cartoons.json',
   'cinestar.json',

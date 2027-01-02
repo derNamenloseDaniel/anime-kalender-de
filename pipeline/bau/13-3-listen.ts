@@ -6,6 +6,8 @@ import { ergaenzeWegeAusTmdbUndMotn } from './13-3-1-tmdb-wege.ts'
 import { ergaenzeAngebotSeit } from './13-3-angebot-seit.ts'
 import { type Release, type Title } from '../../shared/types.ts'
 import { OUT, mitAnkuendigung } from './grundlagen.ts'
+import { merkeAlteSeiten } from '../lib/alte-seiten.ts'
+import { ladeVorstand } from '../lib/vorstand.ts'
 import { ladeNeinBelege, mitErwartet, vorstaffelIndex } from '../lib/ankuendigung-erwartet.ts'
 import { fanservicesperre, mitSperre } from './sperre.ts'
 import { type TmdbTitelEintrag } from './01-quellen.ts'
@@ -86,5 +88,6 @@ export function schreibeListen({ slim, tmdbTitles, releases, titles, istTot }: {
   const vorstaffeln = vorstaffelIndex(slim as unknown as Title[])
   const nein = ladeNeinBelege()
   const ausgeliefert = slim.map((t) => mitSperre(mitErwartet(mitAnkuendigung(t), vorstaffeln, nein), fanservicesperre()))
+  merkeAlteSeiten(ladeVorstand<Title[]>(`${OUT}/titles.json`), ausgeliefert)
   writeJson(`${OUT}/titles.json`, ausgeliefert)
 }

@@ -7,6 +7,7 @@ import { entwirreWeiterleitung, adressePasst, plattformAusAdresse } from '../../
 import { type AnisearchEintrag, type TmdbTitelEintrag } from './01-quellen.ts'
 import type { TitelDe } from '../lib/titel-de.ts'
 import { uebernehmeTitelDeVonHand } from './03-2-titel-de-hand.ts'
+import { anisearchSpalte } from './anisearch-spalte.ts'
 
 type Zaehler = { deutscheTitel: number; deutscheTitelTmdb: number; umsortiert: number; fremdeAdressen: number }
 
@@ -40,6 +41,19 @@ function uebernehmeTitelDeAusAnisearch(title: Title, extra: AnisearchEintrag | u
     title.titleDe = werkTitel(de.title.trim())
     zaehler.deutscheTitel++
   }
+}
+
+/**
+ * **Pausiert eine Staffel, zählt AniList nur die Folgen davor.** PSYREN (02.01.2027): AniList „10 Folgen bis 28.12.“, aniSearch „Pausiert, 13 Folgen,
+ * bis 28.03.2027“; der Kalender nannte Folge 10 das Staffelfinale. Nennt aniSearch zur Pause ein späteres Ende und mehr Folgen, gilt aniSearch.
+ */
+function uebernehmePause(title: Title, extra: AnisearchEintrag | undefined): boolean {
+  const a = extra && anisearchSpalte(extra)
+  if (a?.status !== 'HIATUS' || !a.jpEnd || !a.episodes || !title.jpEnd || !title.episodes) return false
+  if (a.jpEnd <= title.jpEnd || a.episodes <= title.episodes) return false
+  title.episodes = a.episodes
+  title.jpEnd = a.jpEnd
+  return true
 }
 
 /*
@@ -157,10 +171,12 @@ export function uebernehmeAnisearchUndDeutscheTitel({ handTitel, titles, anisear
   // Dienst zu haben sind.
   const zaehler: Zaehler = { deutscheTitel: 0, deutscheTitelTmdb: 0, umsortiert: 0, fremdeAdressen: 0 }
   uebernehmeTitelDeVonHand({ handTitel, titles })
+  const pausiert: string[] = []
 
   for (const title of titles.values()) {
     const extra = anisearch[title.id]
     uebernehmeTitelDeAusAnisearch(title, extra, zaehler)
+    if (uebernehmePause(title, extra)) pausiert.push(title.titleDe ?? String(title.id))
     uebernehmeTitelDeAusTmdb(title, tmdbTitles, zaehler)
 
     if (!extra?.streams?.length) continue
@@ -175,6 +191,7 @@ export function uebernehmeAnisearchUndDeutscheTitel({ handTitel, titles, anisear
       (a, b) => PLATFORM_PRIORITY.indexOf(a.platform) - PLATFORM_PRIORITY.indexOf(b.platform),
     )
   }
+  if (pausiert.length) log(`${pausiert.length} pausierte Staffel(n) mit Folgenzahl und Ende aus aniSearch: ${pausiert.join(', ')}`)
   if (zaehler.deutscheTitelTmdb) log(`${zaehler.deutscheTitelTmdb} deutsche Titel von TMDB ergänzt (aniSearch hatte keinen)`)
   if (zaehler.umsortiert) log(`${zaehler.umsortiert} aniSearch-Verweise umsortiert: Adresse gehört zu einem anderen Anbieter als dem genannten`)
   if (zaehler.fremdeAdressen) log(`${zaehler.fremdeAdressen} aniSearch-Verweise verworfen: Adresse führt zu gar keinem bekannten Anbieter`)

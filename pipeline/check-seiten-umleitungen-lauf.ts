@@ -46,6 +46,10 @@ try {
   schreibe('public/data/synopses/5.json', { 101: { de: 'Langtext der Quelle.', en: 'Langtext auf Englisch.', satz: 'Satz des Anime.' } })
   /* Titel 102 % 32 = 6: der Satz beschreibt nur die Reihe */
   schreibe('public/data/synopses/6.json', { 102: { de: 'Langtext der Reihe.', satz: 'Satz der Reihe.', satzReihe: true } })
+  /* Verlassene Seiten: umbenannt, Anime jetzt ohne Synchro, Film ohne Seite; gelöscht (kein Ziel); eine Adresse, die heute wieder eine Seite ist, und eine, die schon weiterleitet. */
+  schreibe('data/alte-seiten.json', [[-900010, 'frueher-900010'], [105, '5'], [-100900001, 'film-100900001'], [-900099, 'geloescht-900099'], [102, '2'], [-900001, 'dritter-name-900001'], [-900001, 'alter-name-900001']])
+  schreibe('public/data/ohne-synchro-namen.json', [{ id: 105 }])
+  schreibe('public/data/animationsfilme.json', [{ id: -100900001, slug: '', titleEn: 'Film', genres: [], streams: [] }])
   schreibe('public/data/releases.json', [release])
   schreibe('public/data/meta.json', { belegtCount: 1, platforms: ['netflix', 'unbekannt'], quarantaene: [{ titleId: 106, pruefung: 'x', grund: 'x', releases: [] }] })
 
@@ -53,6 +57,7 @@ try {
   const lauf = bauen()
   pruefe('Seitenbau läuft durch', lauf.status === 0, lauf.stderr.slice(-600))
   pruefe('Weiterleitungen: 6 zur Titelseite, 2 zum Panel', lauf.stdout.includes('Weiterleitungen: 6 zur Titelseite, 2 zum Panel'), lauf.stdout)
+  pruefe('Verlassene Seiten: 2 zur heutigen Seite, 2 zum Panel', lauf.stdout.includes('Verlassene Titelseiten: 2 zur heutigen Seite, 2 zum Panel'), lauf.stdout)
 
   const ziel = (von: string): string => {
     const pfad = join(kulisse, 'dist/t', von, 'index.html')
@@ -67,6 +72,12 @@ try {
     ['Cartoon mit Termin', '-900009', 't/mit-termin-900009/'],
     ['doppelter Cartoon', `zweitname${WEICHT}`, `t/zweitname${BLEIBT}/`],
     ['bleibender Cartoon unter seinem früheren Namen', 'first-alt', `t/zweitname${BLEIBT}/`],
+    ['verlassen: umbenannt', 'frueher-900010', 't/alt-900010/'],
+    ['verlassen: Anime jetzt ohne Synchro', '5', '#/datenbank?t=5'],
+    ['verlassen: Film ohne Seite', 'film-100900001', '#/datenbank?t=-100900001'],
+    ['verlassen: umgezogener Cartoon', 'dritter-name-900001', 't/1/'],
+    ['verlassen: bei TMDB gelöscht', 'geloescht-900099', 'fehlt'],
+    ['verlassen, heute wieder eine Seite', '2', 'keine Weiterleitung'],
   ]) pruefe(`${name}: /t/${von}/ → ${soll}`, ziel(von!) === soll, ziel(von!))
   const LANGTEXT = /Langtext|Handlung am Titel|Satz der Reihe/
   for (const [name, seite, satz] of [

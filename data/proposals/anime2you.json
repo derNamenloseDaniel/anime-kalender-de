@@ -1,14 +1,36 @@
 {
-  "scrapedAt": "2027-01-02T09:01:52.747Z",
+  "scrapedAt": "2027-01-02T10:02:42.769Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "schon in einem Rubrik-Feed gelesen": 9,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "schon in einem Rubrik-Feed gelesen": 10,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Erste »Spy x Family«-Staffel erscheint im limitierten Steelbook + Design",
+      "articleUrl": "https://www.anime2you.de/news/1085683/spy-x-family-staffel-1-steelbook-edition/",
+      "publishedAt": "2027-01-02",
+      "category": "disc",
+      "platforms": [
+        "crunchyroll",
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-05",
+          "context": "omplettbox der ersten »Spy x Family«-Staffel kommt voraussichtlich am 5. März 2027 mit allen 25 […] Der Beitrag Erste »Spy x Family«-Staff"
+        },
+        {
+          "month": "2027-03",
+          "context": "uf Blu-ray veröffentlichen wird. Das Design findet ihr unten. Release im März 2027 Die Steelbook-Komplettbox der ersten »Spy x Family«-Staff"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Design und Extras der Blu-ray-Komplettbox von »To Be Hero X«",
       "articleUrl": "https://www.anime2you.de/news/1087081/to-be-hero-x-komplettbox-design-extras/",

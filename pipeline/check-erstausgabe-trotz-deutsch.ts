@@ -66,7 +66,7 @@ pruefe('13-schreiben ruft den Streich mit allen Titeln auf', aufruf?.args.join('
 const hier = stelle('streicheKuenftigeErstausgabeImBau')
 pruefe(
   'nach den Sperren, vor Auslieferung und Erstausgabe-Angebot',
-  hier > stelle('streicheGesperrteBelegeImBau') && hier < stelle('baueAuslieferung') && hier < stelle('ergaenzeErstausgabeAngebot'),
+  hier > stelle('streicheGesperrteBelegeImBau') && hier < stelle('baueAuslieferung') && hier < stelle('ergaenzeErstausgaben'),
   aufrufe.map((x) => `${x.stelle}:${x.name}`),
 )
 

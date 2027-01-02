@@ -1,10 +1,10 @@
 # Angekündigt, aber noch nicht im Datensatz
 
-Stand: 2027-01-01. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
+Stand: 2027-01-02. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlägen.
 
 ## Kuratierung: was noch fehlt
 
-118 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
+115 Meldungen mit künftigem Termin sind noch nicht eingearbeitet.
 
 | Termin | Plattform | Synchro | Meldung |
 |---|---|---|---|
@@ -35,10 +35,6 @@ Stand: 2027-01-01. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01-26, 2027-01 (Monat) | crunchyroll, kino | ✅ zugesagt | [Crunchyroll bringt »Witch on the Holy Night« ins Kino + Trailer](https://www.anime2you.de/news/1048494/crunchyroll-witch-on-the-holy-night-kinostart/) |
 | 2027-01 (Monat) | ? | – unklar | [»SSS-Class Revival Hunter« erhält eine Anime-Adaption + Simulcast](https://www.anime2you.de/news/1048438/sss-class-revival-hunter-erhaelt-anime/) |
 | 2027-01 (Monat) | netflix | – unklar | [Neuer Netflix-Teaser zur zweiten »Sakamoto Days«-Staffel + Visual](https://www.anime2you.de/news/1043270/sakamoto-days-staffel-2-neuer-teaser/) |
-| 2027-01-01 | ? | – unklar | [ProSieben MAXX lässt »Anime Night« für Kochshow-Marathon ausfallen](https://www.anime2you.de/news/1087072/prosieben-maxx-anime-night-pause-fuer-kochshow/) |
-| 2027-01-01 | ? | – unklar | [Horror-Anime »In a World Full of Zombies« erhält drei Zensurstufen + Teaser](https://www.anime2you.de/news/1084103/in-a-world-full-of-zombies-drei-zensurstufen/) |
-| 2027-01-01 | ? | – unklar | [HBO Max erhöht zum Jahreswechsel alle Abo-Preise in Deutschland](https://www.anime2you.de/news/1083433/hbo-max-preiserhoehung-2027/) |
-| 2027-01-01 | ? | – unklar | [Konkreter Termin von »In a World Full of Zombies« + Visual](https://www.anime2you.de/news/1073719/in-a-world-full-of-zombies-termin/) |
 | 2027-01-02 | ? | – unklar | [Disney TV streicht nächtliches Teleshopping nach fast 13 Jahren](https://www.anime2you.de/news/1082785/disney-tv-streicht-teleshopping/) |
 | 2027-01-03, 2027-01-10 | ? | – unklar | [»Dragon Ball Super: Beerus« legt Pause vor Episode 13 ein](https://www.anime2you.de/news/1089971/dragon-ball-super-beerus-pause-vor-episode-13/) |
 | 2027-01-03 | ? | – unklar | [TV-Guide: Anime im deutschen Fernsehen in KW 53/2026](https://www.anime2you.de/news/1089860/tv-guide-53-2026/) |
@@ -48,63 +44,67 @@ Stand: 2027-01-01. Erzeugt von `npm run data:report` aus den Anime2You-Vorschlä
 | 2027-01-04 | ? | – unklar | [Termin des Fantasy-Anime »Fledgling Demon Lord’s Starter Shop« + Trailer](https://www.anime2you.de/news/1081748/starttermin-von-the-fledgling-demon-lords-starter-shop/) |
 | 2027-01-04 | ? | – unklar | [Starttermin von »Shin Oishinbo« steht fest + Trailer](https://www.anime2you.de/news/1073500/konkreter-termin-von-shin-oishinbo/) |
 | 2027-01-05 | ? | – unklar | [Konkreter Termin der zweiten »Marriagetoxin«-Staffel + Trailer](https://www.anime2you.de/news/1079432/marriagetoxin-staffel-2-termin/) |
+| 2027-01-06 | disneyplus | – unklar | [Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an](https://www.anime2you.de/news/1089249/disney-plus-vier-januar-2027-neuzugaenge/) |
+| 2027-01-06 | crunchyroll | ✅ zugesagt | [Simulcast-Termin von »Sekiro: No Defeat« auf Crunchyroll + Trailer](https://www.anime2you.de/news/1089055/sekiro-no-defeat-simulcast-termin/) |
+| 2027-01-06 | crunchyroll, primevideo, adn | – unklar | [Prime Video halbiert Abopreis von ADN für drei Monate](https://www.anime2you.de/news/1088521/prime-video-halbiert-abopreis/) |
+| 2027-01-06 | netflix | – unklar | [Termin des Netflix-Anime »Bride of the Barrier Master« + Trailer](https://www.anime2you.de/news/1074561/bride-of-the-barrier-master-konkreter-termin/) |
 
-… und 78 weitere.
+… und 75 weitere.
 
-Dazu 44 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
+Dazu 47 Disc-Meldungen mit künftigem Termin; sie laufen über die Disc-Übersicht.
 
 ## Quellen
 
 | Quelle | zuletzt erfolgreich | Treffer |
 |---|---|---|
 | adn | 0.0 Tage her | 0 |
-| adn-catalog | 3.9 Tage her | 125 |
+| adn-catalog | 4.9 Tage her | 125 |
 | adn-news | 0.1 Tage her | 55 |
-| anilist-voices | 4.0 Tage her | 0 |
-| animationsfilme | 2.0 Tage her | 31 |
-| anime-offline-database | 4.0 Tage her | 8876 |
-| anime2you | 0.0 Tage her | 88 |
-| anisearch | 0.9 Tage her | 273 |
-| anisearch-cover-eigen | 57.6 Tage her | 138 |
-| anisearch-dubs | 1.0 Tage her | 12029 |
-| anisearch-eintraege | 9.4 Tage her | 400 |
-| anisearch-folgen | 4.0 Tage her | 1795 |
-| anisearch-slugs | 4.0 Tage her | 14991 |
-| anisearch-zuordnung | 1.0 Tage her | 18654 |
-| ann-voices | 4.0 Tage her | 8876 |
-| beleg-lesungen | 0.0 Tage her | 60 |
-| cartoon-folgen | 9.4 Tage her | 368 |
-| cartoon-reihen | 2.0 Tage her | 0 |
-| cartoons | 2.0 Tage her | 2 |
-| cinestar | 4.0 Tage her | 1 |
-| cr-einzelwerke | 48.5 Tage her | 1 |
-| cr-filmbloecke | 48.5 Tage her | 1 |
+| anilist-voices | 5.0 Tage her | 0 |
+| animationsfilme | 1.0 Tage her | 15 |
+| anime-offline-database | 5.0 Tage her | 8876 |
+| anime2you | 0.0 Tage her | 89 |
+| anisearch | 0.9 Tage her | 87 |
+| anisearch-cover-eigen | 58.6 Tage her | 138 |
+| anisearch-dubs | 1.0 Tage her | 12030 |
+| anisearch-eintraege | 10.4 Tage her | 400 |
+| anisearch-folgen | 5.0 Tage her | 1795 |
+| anisearch-slugs | 5.0 Tage her | 14991 |
+| anisearch-zuordnung | 1.0 Tage her | 18657 |
+| ann-voices | 5.0 Tage her | 8876 |
+| beleg-lesungen | 0.0 Tage her | 59 |
+| cartoon-folgen | 10.4 Tage her | 368 |
+| cartoon-reihen | 1.0 Tage her | 2 |
+| cartoons | 1.0 Tage her | 5 |
+| cinestar | 5.0 Tage her | 1 |
+| cr-einzelwerke | 49.5 Tage her | 1 |
+| cr-filmbloecke | 49.5 Tage her | 1 |
 | crunchyroll-dub | 0.5 Tage her | 1173 |
-| crunchyroll-neu | 0.0 Tage her | 272 |
-| crunchyroll-offene | 9.3 Tage her | 11 |
-| crunchyroll-woche | 3.6 Tage her | 0 |
-| justwatch-audio | 2.0 Tage her | 73 |
-| kinoheld | 4.0 Tage her | 18 |
-| kitsu-folgen | 9.4 Tage her | 2 |
-| link-check | 4.0 Tage her | 399 |
-| messbelege | 0.1 Tage her | 0 |
-| motn | 19.0 Tage her | 2218 |
-| motn-changes | 0.0 Tage her | 18 |
-| rohfolgen | 1.6 Tage her | 0 |
-| rtlplus-folgen | 4.0 Tage her | 3 |
-| tmdb-banner | 9.4 Tage her | 1 |
-| tmdb-folgen | 9.4 Tage her | 1069 |
-| tmdb-kino | 9.4 Tage her | 3 |
-| tmdb-poster | 9.4 Tage her | 196 |
-| tmdb-titles | 9.4 Tage her | 400 |
+| crunchyroll-neu | 0.0 Tage her | 274 |
+| crunchyroll-offene | 10.3 Tage her | 11 |
+| crunchyroll-woche | 4.6 Tage her | 0 |
+| justwatch-audio | 1.0 Tage her | 2 |
+| kinoheld | 5.0 Tage her | 18 |
+| kitsu-folgen | 10.4 Tage her | 2 |
+| link-check | 5.0 Tage her | 399 |
+| messbelege | 0.0 Tage her | 0 |
+| motn | 20.0 Tage her | 2218 |
+| motn-changes | 0.0 Tage her | 35 |
+| rohfolgen | 0.1 Tage her | 0 |
+| rtlplus-folgen | 5.0 Tage her | 3 |
+| tmdb-banner | 10.4 Tage her | 1 |
+| tmdb-folgen | 10.4 Tage her | 1069 |
+| tmdb-kino | 10.4 Tage her | 3 |
+| tmdb-poster | 10.4 Tage her | 196 |
+| tmdb-titles | 10.4 Tage her | 400 |
 | toggo | 0.0 Tage her | 29 |
-| trailer | 2.0 Tage her | 10 |
-| tv-de | 56.2 Tage her | 0 |
-| tv-guide | 0.1 Tage her | 488 |
-| tv-programm | 0.1 Tage her | 259 |
-| vorfaelle | 0.1 Tage her | 1 |
-| wikidata-imdb | 4.0 Tage her | 5574 |
-| wikidata-titel | 4.0 Tage her | 1 |
+| trailer | 1.0 Tage her | 4 |
+| tv-de | 57.2 Tage her | 0 |
+| tv-guide | 0.1 Tage her | 0 |
+| tv-programm | 0.0 Tage her | 283 |
+| vorfaelle | 0.0 Tage her | 1 |
+| wikidata-imdb | 5.0 Tage her | 5574 |
+| wikidata-titel | 5.0 Tage her | 1 |
 | wikipedia-folgen | 0.0 Tage her | 10 |
 | wikipedia-sprecher | 0.0 Tage her | 74 |
-| youtube-check | 4.0 Tage her | 3 |
+| youtube-check | 5.0 Tage her | 3 |

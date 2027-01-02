@@ -319818,7 +319818,7 @@
         "Jormungand Season 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:02:42.703Z"
+    "fetchedAt": "2027-01-02T04:04:42.157Z"
   },
   "13333": {
     "anisearchId": 7706,
@@ -319885,7 +319885,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:02:49.884Z"
+    "fetchedAt": "2027-01-02T04:04:48.926Z"
   },
   "13335": {
     "anisearchId": 7714,
@@ -320041,7 +320041,7 @@
           "dubbed": true,
           "released": "29.08.2014 - 31.10.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         }
       ],
@@ -320078,7 +320078,7 @@
         "High School DxD: Mousou Bakuyure Kaijo Original Video"
       ]
     },
-    "fetchedAt": "2026-12-02T06:02:57.055Z"
+    "fetchedAt": "2027-01-02T04:04:55.680Z"
   },
   "13359": {
     "anisearchId": 8250,
@@ -320149,7 +320149,7 @@
         "Three Musketeers: Time Machine 001"
       ]
     },
-    "fetchedAt": "2026-12-02T06:03:04.221Z"
+    "fetchedAt": "2027-01-02T04:05:02.436Z"
   },
   "13367": {
     "anisearchId": 7478,
@@ -320478,7 +320478,7 @@
         "Exiled from Paradise"
       ]
     },
-    "fetchedAt": "2026-12-02T06:03:11.410Z"
+    "fetchedAt": "2027-01-02T04:05:09.207Z"
   },
   "13403": {
     "anisearchId": 8093,
@@ -321276,7 +321276,7 @@
         "Hyouka Episode 11.5"
       ]
     },
-    "fetchedAt": "2026-12-02T06:03:18.583Z"
+    "fetchedAt": "2027-01-02T04:05:15.961Z"
   },
   "13495": {
     "anisearchId": 10710,
@@ -322406,7 +322406,7 @@
         "To Love Ru: Staffel 3"
       ]
     },
-    "fetchedAt": "2026-12-02T06:03:25.762Z"
+    "fetchedAt": "2027-01-02T04:05:22.722Z"
   },
   "13667": {
     "anisearchId": 7646,
@@ -323077,7 +323077,7 @@
         "Sakurasou no Pet na Kanojo"
       ]
     },
-    "fetchedAt": "2026-12-02T06:03:32.996Z"
+    "fetchedAt": "2027-01-02T04:05:29.508Z"
   },
   "13769": {
     "anisearchId": 3398,
@@ -324207,7 +324207,7 @@
         "Haganai OVA 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:03:40.156Z"
+    "fetchedAt": "2027-01-02T04:05:36.266Z"
   },
   "14039": {
     "anisearchId": 7797,
@@ -324452,7 +324452,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:03:47.333Z"
+    "fetchedAt": "2027-01-02T04:05:43.105Z"
   },
   "14077": {
     "anisearchId": 10359,
@@ -324661,7 +324661,7 @@
         "Pokémon Black and White 2: Introduction Movie - Full Version"
       ]
     },
-    "fetchedAt": "2026-12-02T06:03:54.501Z"
+    "fetchedAt": "2027-01-02T04:05:49.844Z"
   },
   "14131": {
     "anisearchId": 7865,
@@ -324739,7 +324739,7 @@
         "Girls und Panzer TV"
       ]
     },
-    "fetchedAt": "2026-12-02T06:04:01.678Z"
+    "fetchedAt": "2027-01-02T04:05:56.619Z"
   },
   "14145": {
     "anisearchId": 7962,
@@ -324826,7 +324826,12 @@
   "14175": {
     "anisearchId": 7551,
     "descriptionDe": "Das Kissuiso ist mal wieder im Hochbetrieb. Während Ohana sich um Wakuras Ausbildung bemüht, entdeckt sie alte Notizhefte, die einige noch für sie unbekannte Infos über die Jugendzeit ihrer Mutter enthalten. Doch während sie über ihre faule Mutter und ihre Beziehung zu ihr nachdenkt, setzt ein Stromausfall das Kissuiso lahm. Dabei sollte demnächst eine große Zahl von Besuchern kommen …Anmerkung:\nDer Film erzählt eine Nebengeschichte zur Serie.",
-    "streams": [],
+    "streams": [
+      {
+        "provider": "primevideo-channel-aniverse-de",
+        "url": "https://www.amazon.de/dp/B0C9QB3TQ8?tag=anisearch.de-21"
+      }
+    ],
     "info": {
       "languages": [
         {
@@ -324901,7 +324906,7 @@
         "Gekijouban Hana-Saku Iroha: Home Sweet Home"
       ]
     },
-    "fetchedAt": "2026-12-02T06:04:09.093Z"
+    "fetchedAt": "2027-01-02T04:01:38.871Z"
   },
   "14181": {
     "anisearchId": 1613,
@@ -325018,7 +325023,7 @@
           "dubbed": true,
           "released": "13.06.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         }
       ],
@@ -325055,7 +325060,7 @@
         "Tasogare Otome x Amnesia: Taima Otome"
       ]
     },
-    "fetchedAt": "2026-12-02T06:04:16.242Z"
+    "fetchedAt": "2027-01-02T04:06:03.380Z"
   },
   "14199": {
     "anisearchId": 7879,
@@ -325908,7 +325913,7 @@
           "dubbed": true,
           "released": "29.11.2013 - 28.03.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -325969,7 +325974,7 @@
         "Btoom!"
       ]
     },
-    "fetchedAt": "2026-12-02T06:04:23.442Z"
+    "fetchedAt": "2027-01-02T04:06:10.177Z"
   },
   "14347": {
     "anisearchId": 2292,
@@ -326340,7 +326345,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:04:30.602Z"
+    "fetchedAt": "2027-01-02T04:06:16.939Z"
   },
   "14367": {
     "anisearchId": 10569,
@@ -326587,7 +326592,7 @@
           "status": "Abgeschlossen",
           "released": "10.2012 - 12.2012",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -326641,7 +326646,7 @@
         "「K」"
       ]
     },
-    "fetchedAt": "2026-12-02T06:04:37.806Z"
+    "fetchedAt": "2027-01-02T04:06:23.803Z"
   },
   "14479": {
     "anisearchId": 7919,
@@ -326767,7 +326772,7 @@
           "dubbed": true,
           "released": "29.10.2013 - 30.05.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -326786,8 +326791,9 @@
           "dubbed": true,
           "released": "11.10.2012 - 04.04.2013",
           "publisher": [
-            "Kazé France",
-            "Animation Digital Network"
+            "Kazé (FR)",
+            "Animation Digital Network",
+            "Anime Limited (France)"
           ]
         }
       ],
@@ -326824,7 +326830,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:04:44.972Z"
+    "fetchedAt": "2027-01-02T04:06:30.587Z"
   },
   "14515": {
     "anisearchId": 7477,
@@ -327363,7 +327369,7 @@
         "STI"
       ]
     },
-    "fetchedAt": "2026-12-02T06:04:52.138Z"
+    "fetchedAt": "2027-01-02T04:06:37.384Z"
   },
   "14631": {
     "anisearchId": 8063,
@@ -327664,7 +327670,7 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0FY4N7RVR?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0GWX5XTD3?tag=anisearch.de-21"
       },
       {
         "provider": "rakuten",
@@ -327747,7 +327753,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:04:59.291Z"
+    "fetchedAt": "2027-01-02T04:06:44.153Z"
   },
   "14685": {
     "anisearchId": 7999,
@@ -327976,7 +327982,7 @@
           "released": "04.04.2014 - 11.04.2014",
           "publisher": [
             "Crunchyroll",
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Netflix, Inc.",
             "Animation Digital Network (DE)"
           ]
@@ -328002,7 +328008,7 @@
           "released": "04.04.2014 - 11.04.2014",
           "publisher": [
             "Crunchyroll",
-            "Kazé France",
+            "Kazé (FR)",
             "Netflix, Inc.",
             "Warner Bros. Entertainment France S.A.S",
             "Animation Digital Network"
@@ -328061,7 +328067,7 @@
         "JoJo : Les Aventures Bizarre des Jojo"
       ]
     },
-    "fetchedAt": "2026-12-02T06:05:06.482Z"
+    "fetchedAt": "2027-01-02T04:01:45.643Z"
   },
   "14735": {
     "anisearchId": 8190,
@@ -328100,7 +328106,7 @@
           "dubbed": true,
           "released": "31.10.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -328168,7 +328174,7 @@
         "Meitantei Conan Movie 17"
       ]
     },
-    "fetchedAt": "2026-12-02T06:05:13.633Z"
+    "fetchedAt": "2027-01-02T04:06:51.179Z"
   },
   "14741": {
     "anisearchId": 7520,
@@ -328202,7 +328208,7 @@
           "dubbed": true,
           "released": "09.10.2015 - 26.02.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -328211,7 +328217,7 @@
           "status": "Abgeschlossen",
           "released": "10.10.2012 - 21.12.2012",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         }
@@ -328254,7 +328260,7 @@
         "I Want a Date!"
       ]
     },
-    "fetchedAt": "2026-12-02T06:05:20.822Z"
+    "fetchedAt": "2027-01-02T04:06:58.023Z"
   },
   "14743": {
     "anisearchId": 10643,
@@ -328380,7 +328386,7 @@
           "dubbed": true,
           "released": "05.07.2014 - 18.07.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -328400,7 +328406,7 @@
           "dubbed": true,
           "released": "05.07.2014 - 18.07.2015",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         },
@@ -328444,7 +328450,7 @@
         "Pretty Guardian Sailor Moon Crystal Season 1 & 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:05:28.003Z"
+    "fetchedAt": "2027-01-02T04:07:04.800Z"
   },
   "14753": {
     "anisearchId": 7877,
@@ -328794,7 +328800,7 @@
           "status": "Abgeschlossen",
           "released": "04.2013 - 07.2013",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         }
@@ -328841,7 +328847,7 @@
         "My Youth Romantic Comedy Is Wrong as I Expected"
       ]
     },
-    "fetchedAt": "2026-12-02T06:05:35.205Z"
+    "fetchedAt": "2027-01-02T04:07:11.577Z"
   },
   "14817": {
     "anisearchId": 7941,
@@ -329080,7 +329086,7 @@
         "Fate/Loli"
       ]
     },
-    "fetchedAt": "2026-12-02T06:05:42.367Z"
+    "fetchedAt": "2027-01-02T04:07:18.422Z"
   },
   "14833": {
     "anisearchId": 7933,
@@ -329258,7 +329264,7 @@
           "dubbed": true,
           "released": "11.02.2015",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -329268,7 +329274,8 @@
           "dubbed": true,
           "released": "01.02.2014",
           "publisher": [
-            "Lucky Red Distribuzione"
+            "Lucky Red Distribuzione",
+            "Nexo Digital SRL"
           ]
         }
       ],
@@ -329306,6 +329313,10 @@
         {
           "name": "Luckyred",
           "url": "https://www.luckyred.it/movie/dragon-ball-z-la-battaglia-degli-dei/"
+        },
+        {
+          "name": "Nexostudios",
+          "url": "https://www.nexostudios.it/movie/dragon-ball-z-la-battaglia-degli-dei/"
         }
       ],
       "synonyms": [
@@ -329313,7 +329324,7 @@
         "Dragonball Z: Kampf der Götter"
       ]
     },
-    "fetchedAt": "2026-12-02T06:05:49.550Z"
+    "fetchedAt": "2027-01-02T04:07:25.269Z"
   },
   "14875": {
     "anisearchId": 7767,
@@ -329857,7 +329868,7 @@
         "Haganai Season 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:05:56.715Z"
+    "fetchedAt": "2027-01-02T04:07:32.057Z"
   },
   "14989": {
     "anisearchId": 7511,
@@ -330068,7 +330079,7 @@
           "dubbed": true,
           "released": "07.11.2017 - 10.11.2017",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         }
       ],
@@ -330111,7 +330122,7 @@
         "Corpse Party: Blood Covered - Repeated Fear"
       ]
     },
-    "fetchedAt": "2026-12-02T06:06:03.895Z"
+    "fetchedAt": "2027-01-02T04:07:38.822Z"
   },
   "15039": {
     "anisearchId": 7987,
@@ -330188,7 +330199,7 @@
         "Gekijouban Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai."
       ]
     },
-    "fetchedAt": "2026-12-02T06:06:11.068Z"
+    "fetchedAt": "2027-01-02T04:07:45.606Z"
   },
   "15043": {
     "anisearchId": 8089,
@@ -331436,7 +331447,7 @@
         "El príncipe pervertido y el gato de piedra"
       ]
     },
-    "fetchedAt": "2026-12-02T06:06:18.239Z"
+    "fetchedAt": "2027-01-02T04:07:52.408Z"
   },
   "15227": {
     "anisearchId": 8055,
@@ -331566,7 +331577,7 @@
         "To All The Corners of the World"
       ]
     },
-    "fetchedAt": "2026-12-02T06:06:25.424Z"
+    "fetchedAt": "2027-01-02T04:07:59.189Z"
   },
   "15279": {
     "anisearchId": 8017,
@@ -331823,7 +331834,7 @@
           "dubbed": true,
           "released": "24.06.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -331887,7 +331898,7 @@
         "One Piece: Episode of Nami - Tears of a Navigator and the Bonds of Friends"
       ]
     },
-    "fetchedAt": "2026-12-02T06:06:32.584Z"
+    "fetchedAt": "2027-01-02T04:08:05.950Z"
   },
   "15335": {
     "anisearchId": 8019,
@@ -331980,7 +331991,7 @@
         "Gintama the Movie: The Final Chapter - Be Forever Yorozuya"
       ]
     },
-    "fetchedAt": "2026-12-02T06:06:39.790Z"
+    "fetchedAt": "2027-01-02T04:08:12.704Z"
   },
   "15347": {
     "anisearchId": 10002,
@@ -332419,7 +332430,7 @@
         "La Prima Festa"
       ]
     },
-    "fetchedAt": "2026-12-02T06:06:46.968Z"
+    "fetchedAt": "2027-01-02T04:08:19.467Z"
   },
   "15417": {
     "anisearchId": 8075,
@@ -332721,7 +332732,7 @@
           "dubbed": true,
           "released": "26.06.2015 - 25.09.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -332776,7 +332787,7 @@
         "High School DxD New"
       ]
     },
-    "fetchedAt": "2026-12-02T06:06:54.149Z"
+    "fetchedAt": "2027-01-02T04:01:52.423Z"
   },
   "15455": {
     "anisearchId": 5966,
@@ -333238,7 +333249,7 @@
         "Maken-ki! Second Season"
       ]
     },
-    "fetchedAt": "2026-12-02T06:07:01.312Z"
+    "fetchedAt": "2027-01-02T04:08:26.221Z"
   },
   "15579": {
     "anisearchId": 3848,
@@ -333282,12 +333293,7 @@
   "15583": {
     "anisearchId": 8071,
     "descriptionDe": "In »Date a Live« geht es um den Jungen Shidou Itsuka, der einem weiblichen Geist begegnet, welcher von einer verwüsteten Welt ausgeschlossen wurde. Dieses Geist-Mädchen, das von Shidou »Tooka« genannt wird, sollte vor dreißig Jahren einen Großteil der Menschheit auslöschen. Nun ist sie wieder auf der Erde und der einzige Weg, wie Shidou sie stoppen kann, ist, sie zu daten. \n\nQuelle: www.anisearch.de/anime/8071",
-    "streams": [
-      {
-        "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0C8X3PRZH?tag=anisearch.de-21"
-      }
-    ],
+    "streams": [],
     "info": {
       "languages": [
         {
@@ -333361,7 +333367,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:07:08.731Z"
+    "fetchedAt": "2027-01-02T04:08:33.033Z"
   },
   "15591": {
     "anisearchId": 8051,
@@ -334252,7 +334258,7 @@
         "Hagure Yuusha no Estetica Specials"
       ]
     },
-    "fetchedAt": "2026-12-02T06:07:15.877Z"
+    "fetchedAt": "2027-01-02T04:08:39.792Z"
   },
   "15731": {
     "anisearchId": 7713,
@@ -334955,11 +334961,7 @@
     "streams": [
       {
         "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B0C9TPSLP9?tag=anisearch.de-21"
-      },
-      {
-        "provider": "aniverse",
-        "url": "https://www.amazon.de/dp/B0CB1XY64D?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0GKQ7YBB1?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -335036,7 +335038,7 @@
         "Demon Lord at Work!"
       ]
     },
-    "fetchedAt": "2026-12-02T06:07:23.077Z"
+    "fetchedAt": "2027-01-02T04:08:46.577Z"
   },
   "15811": {
     "anisearchId": 8268,
@@ -335085,7 +335087,7 @@
         "Girls und Panzer OVA Collection"
       ]
     },
-    "fetchedAt": "2026-12-02T06:07:30.247Z"
+    "fetchedAt": "2027-01-02T04:08:53.331Z"
   },
   "15813": {
     "anisearchId": 8119,
@@ -335129,7 +335131,7 @@
           "dubbed": true,
           "released": "24.04.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         }
       ],
@@ -335169,7 +335171,7 @@
         "Majocco Classical"
       ]
     },
-    "fetchedAt": "2026-12-02T06:07:37.430Z"
+    "fetchedAt": "2027-01-02T04:09:00.093Z"
   },
   "15815": {
     "anisearchId": 5707,
@@ -335363,7 +335365,7 @@
       ],
       "adaptedFrom": "Comic"
     },
-    "fetchedAt": "2026-12-02T06:07:44.614Z"
+    "fetchedAt": "2027-01-02T04:09:06.845Z"
   },
   "15863": {
     "anisearchId": 8124,
@@ -336498,7 +336500,7 @@
           "dubbed": true,
           "released": "23.04.2020 - 14.05.2020",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         }
       ],
@@ -336538,7 +336540,7 @@
         "Kokoro Connect Episode 14-17"
       ]
     },
-    "fetchedAt": "2026-12-02T06:07:51.827Z"
+    "fetchedAt": "2027-01-02T04:09:13.611Z"
   },
   "16005": {
     "anisearchId": 8140,
@@ -337122,7 +337124,7 @@
         "Toaru Kagaku no Railgun 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:07:59.030Z"
+    "fetchedAt": "2027-01-02T04:09:20.372Z"
   },
   "16051": {
     "anisearchId": 8139,
@@ -337316,7 +337318,7 @@
         "Nagiasu"
       ]
     },
-    "fetchedAt": "2026-12-02T06:08:06.223Z"
+    "fetchedAt": "2027-01-02T04:09:27.218Z"
   },
   "16099": {
     "anisearchId": 8184,
@@ -338158,7 +338160,7 @@
           "dubbed": true,
           "released": "29.04.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -338204,7 +338206,7 @@
         "One Piece Episode 576.5"
       ]
     },
-    "fetchedAt": "2026-12-02T06:08:13.401Z"
+    "fetchedAt": "2027-01-02T04:09:33.980Z"
   },
   "16241": {
     "anisearchId": 8183,
@@ -339403,7 +339405,7 @@
           "dubbed": true,
           "released": "27.11.2015 - 27.05.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -339412,7 +339414,7 @@
           "status": "Abgeschlossen",
           "released": "04.04.2013 - 06.2013",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         }
@@ -339453,7 +339455,7 @@
         "Foto Kano"
       ]
     },
-    "fetchedAt": "2026-12-02T06:08:20.580Z"
+    "fetchedAt": "2027-01-02T04:09:40.969Z"
   },
   "16399": {
     "anisearchId": 8457,
@@ -339611,7 +339613,7 @@
           "status": "Abgeschlossen",
           "released": "01.2013 - 03.2013",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Anime Limited (France)"
           ]
         }
@@ -339649,7 +339651,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:08:27.769Z"
+    "fetchedAt": "2027-01-02T04:09:47.723Z"
   },
   "16419": {
     "anisearchId": 8207,
@@ -339742,7 +339744,7 @@
         "Pretty Cure Season 10"
       ]
     },
-    "fetchedAt": "2026-12-02T06:08:34.940Z"
+    "fetchedAt": "2027-01-02T04:09:54.484Z"
   },
   "16434": {
     "anisearchId": 2659,
@@ -340403,7 +340405,7 @@
           "dubbed": true,
           "released": "27.06.2014 - 31.10.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -340453,7 +340455,7 @@
         "Shin Megami Tensei: Devil Survivor 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:08:42.149Z"
+    "fetchedAt": "2027-01-02T04:10:01.269Z"
   },
   "16514": {
     "anisearchId": 5610,
@@ -340900,7 +340902,7 @@
         "Golden Wing 123"
       ]
     },
-    "fetchedAt": "2026-12-02T06:08:49.302Z"
+    "fetchedAt": "2027-01-02T04:10:08.021Z"
   },
   "16562": {
     "anisearchId": 9281,
@@ -341018,7 +341020,7 @@
         "Little Dinosaur Doolie Movie"
       ]
     },
-    "fetchedAt": "2026-12-02T06:08:56.471Z"
+    "fetchedAt": "2027-01-02T04:10:14.759Z"
   },
   "16572": {
     "anisearchId": 9740,
@@ -341729,7 +341731,7 @@
         "Se levanta el viento"
       ]
     },
-    "fetchedAt": "2026-12-02T06:09:03.672Z"
+    "fetchedAt": "2027-01-02T04:01:59.209Z"
   },
   "16664": {
     "anisearchId": 8235,
@@ -341862,7 +341864,7 @@
         "La Leyenda de la Princesa Kaguya"
       ]
     },
-    "fetchedAt": "2026-12-02T06:09:10.851Z"
+    "fetchedAt": "2027-01-02T04:02:05.979Z"
   },
   "16668": {
     "anisearchId": 8236,
@@ -342009,7 +342011,7 @@
         "Pokémon: Movie 16 Short"
       ]
     },
-    "fetchedAt": "2026-12-02T06:09:18.017Z"
+    "fetchedAt": "2027-01-02T04:10:21.530Z"
   },
   "16680": {
     "anisearchId": 8231,
@@ -342093,7 +342095,7 @@
         "Pokémon the Movie: ExtremeSpeed Genesect - Mewtwo’s Awakening"
       ]
     },
-    "fetchedAt": "2026-12-02T06:09:25.176Z"
+    "fetchedAt": "2027-01-02T04:10:28.327Z"
   },
   "16690": {
     "anisearchId": 8340,
@@ -342151,6 +342153,10 @@
     "anisearchId": 8371,
     "descriptionDe": "Furuya und Rea versuchen ihr gemeinsames Leben auf gewohnte Bahnen zu lenken. So macht sich Furuya besonders Sorgen, wenn Rea wieder anfängt zur Schule zu gehen. Die zum Zombie gewordene Katze Baabu begleitet ihren Alltag und erlebt dabei selbst paar kleine Abenteuer. \n\nQuelle: www.anisearch.de/anime/8371",
     "streams": [
+      {
+        "provider": "primevideo-channel-aniverse-de",
+        "url": "https://www.amazon.de/dp/B0DND9TWCZ?tag=anisearch.de-21"
+      },
       {
         "provider": "adn-de",
         "url": "https://animationdigitalnetwork.com/de/video/654-sankarea-undying-love/12815-folge-13"
@@ -342230,7 +342236,7 @@
         "Too …"
       ]
     },
-    "fetchedAt": "2026-12-02T06:09:32.352Z"
+    "fetchedAt": "2027-01-02T04:10:35.078Z"
   },
   "16696": {
     "anisearchId": 8918,
@@ -342884,7 +342890,7 @@
           "dubbed": true,
           "released": "16.03.2019",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -342934,7 +342940,7 @@
         "Future Diary Redial"
       ]
     },
-    "fetchedAt": "2026-12-02T06:09:39.535Z"
+    "fetchedAt": "2027-01-02T04:10:41.842Z"
   },
   "16774": {
     "anisearchId": 8242,
@@ -343136,7 +343142,7 @@
           "dubbed": true,
           "released": "28.03.2014",
           "publisher": [
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "LEONINE Anime"
           ]
         },
@@ -343158,7 +343164,7 @@
           "dubbed": true,
           "released": "08.01.2014",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Anime Limited (France)"
           ]
         },
@@ -343210,7 +343216,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:09:46.733Z"
+    "fetchedAt": "2027-01-02T04:10:48.622Z"
   },
   "16784": {
     "anisearchId": 8902,
@@ -344345,7 +344351,7 @@
           "status": "Abgeschlossen",
           "released": "23.09.2015",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -344388,7 +344394,7 @@
         "K-Project Movie"
       ]
     },
-    "fetchedAt": "2026-12-02T06:10:01.132Z"
+    "fetchedAt": "2027-01-02T04:10:55.388Z"
   },
   "16906": {
     "anisearchId": 8248,
@@ -344615,7 +344621,7 @@
           "dubbed": true,
           "released": "24.09.2014",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         },
@@ -344650,7 +344656,7 @@
         "Kuroko no Basuke: Tip Off"
       ]
     },
-    "fetchedAt": "2026-12-02T06:10:08.541Z"
+    "fetchedAt": "2027-01-02T04:11:02.189Z"
   },
   "16918": {
     "anisearchId": 8295,
@@ -344832,7 +344838,7 @@
           "dubbed": true,
           "released": "25.03.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -344841,7 +344847,7 @@
           "status": "Abgeschlossen",
           "released": "28.01.2015",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -344869,7 +344875,7 @@
         "Chunibyo & Other Delusions OVA"
       ]
     },
-    "fetchedAt": "2026-12-02T06:10:15.714Z"
+    "fetchedAt": "2027-01-02T04:11:08.946Z"
   },
   "16936": {
     "anisearchId": 8529,
@@ -347008,6 +347014,10 @@
           "url": "https://harlock-movie.com/"
         },
         {
+          "name": "Ketchupentertainment",
+          "url": "https://ketchupentertainment.com/films/harlock-space-pirate"
+        },
+        {
           "name": "Fipfilms",
           "url": "https://fipfilms.com/portfolio-item/albator-corsaire-de-lespace/"
         },
@@ -347020,7 +347030,7 @@
         "Uchuu Kaizoku Captain Harlock"
       ]
     },
-    "fetchedAt": "2026-12-02T06:10:22.920Z"
+    "fetchedAt": "2027-01-02T04:11:15.722Z"
   },
   "17273": {
     "anisearchId": 9004,
@@ -349489,7 +349499,7 @@
         "Date a Live OVA"
       ]
     },
-    "fetchedAt": "2026-12-02T06:10:30.098Z"
+    "fetchedAt": "2027-01-02T04:11:22.496Z"
   },
   "17643": {
     "anisearchId": 8271,
@@ -349717,7 +349727,7 @@
         "Chibi Neko Tom no Daibouken: Chikyuu wo Sukue! Nakama-tachi"
       ]
     },
-    "fetchedAt": "2026-12-02T06:10:37.274Z"
+    "fetchedAt": "2027-01-02T04:11:29.242Z"
   },
   "17659": {
     "anisearchId": 8080,
@@ -351200,7 +351210,7 @@
           "dubbed": true,
           "released": "26.02.2016 - 24.06.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         }
       ],
@@ -351222,7 +351232,7 @@
         "Tokurei Sochi Dantai Stella Jo-Gakuin Koutou-ka C3-Bu"
       ]
     },
-    "fetchedAt": "2026-12-02T06:10:44.453Z"
+    "fetchedAt": "2027-01-02T04:11:36.003Z"
   },
   "17827": {
     "anisearchId": 8913,
@@ -351899,7 +351909,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:10:51.797Z"
+    "fetchedAt": "2027-01-02T04:11:42.868Z"
   },
   "17903": {
     "anisearchId": 5890,
@@ -351995,7 +352005,7 @@
           "status": "Abgeschlossen",
           "released": "07.2013 - 09.2013",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -352020,7 +352030,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:10:58.968Z"
+    "fetchedAt": "2027-01-02T04:11:49.634Z"
   },
   "17917": {
     "anisearchId": 8452,
@@ -352712,7 +352722,7 @@
         "Freezing Second Season"
       ]
     },
-    "fetchedAt": "2026-12-02T06:11:13.343Z"
+    "fetchedAt": "2027-01-02T04:11:56.403Z"
   },
   "18003": {
     "anisearchId": 17675,
@@ -353449,7 +353459,7 @@
           "dubbed": true,
           "released": "27.02.2015 - 28.08.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -353468,7 +353478,7 @@
           "status": "Abgeschlossen",
           "released": "10.10.2013 - 04.2014",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         }
@@ -353510,7 +353520,7 @@
         "Magi Staffel 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:11:20.534Z"
+    "fetchedAt": "2027-01-02T04:12:03.197Z"
   },
   "18119": {
     "anisearchId": 8477,
@@ -354721,7 +354731,7 @@
         "Príncipe del Trueno"
       ]
     },
-    "fetchedAt": "2026-12-02T06:11:34.882Z"
+    "fetchedAt": "2027-01-02T04:12:09.951Z"
   },
   "18275": {
     "anisearchId": 11349,
@@ -355277,7 +355287,7 @@
         "Goblin Bat"
       ]
     },
-    "fetchedAt": "2026-12-02T06:11:42.042Z"
+    "fetchedAt": "2027-01-02T04:12:16.701Z"
   },
   "18327": {
     "anisearchId": 9735,
@@ -355950,7 +355960,7 @@
         "Silver Fox"
       ]
     },
-    "fetchedAt": "2026-12-02T06:11:49.228Z"
+    "fetchedAt": "2027-01-02T04:12:23.449Z"
   },
   "18413": {
     "anisearchId": 8753,
@@ -356100,7 +356110,7 @@
           "dubbed": true,
           "released": "27.08.2019",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -356166,7 +356176,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:11:56.398Z"
+    "fetchedAt": "2027-01-02T04:12:30.432Z"
   },
   "18441": {
     "anisearchId": 8935,
@@ -356252,7 +356262,7 @@
         "Blood Lad: Ich bin keine Katze"
       ]
     },
-    "fetchedAt": "2026-12-02T06:12:03.580Z"
+    "fetchedAt": "2027-01-02T04:12:37.194Z"
   },
   "18443": {
     "anisearchId": 7700,
@@ -357605,7 +357615,7 @@
         "Girls und Panzer: Der Film"
       ]
     },
-    "fetchedAt": "2026-12-02T06:12:10.759Z"
+    "fetchedAt": "2027-01-02T04:12:43.966Z"
   },
   "18619": {
     "anisearchId": 8653,
@@ -357684,7 +357694,7 @@
         "Girls und Panzer OVA: This Is the Real Anzio Battle!"
       ]
     },
-    "fetchedAt": "2026-12-02T06:12:17.938Z"
+    "fetchedAt": "2027-01-02T04:12:50.727Z"
   },
   "18627": {
     "anisearchId": 8741,
@@ -358005,7 +358015,7 @@
           "dubbed": true,
           "released": "26.08.2016 - 15.03.2017",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -358014,7 +358024,7 @@
           "status": "Abgeschlossen",
           "released": "13.01.2014 - 31.03.2014",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         }
@@ -358061,7 +358071,7 @@
         "and Other Delusions! 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:12:25.106Z"
+    "fetchedAt": "2027-01-02T04:02:12.760Z"
   },
   "18677": {
     "anisearchId": 8963,
@@ -359376,7 +359386,7 @@
         "Fate/Kaleid Liner Prisma Illya: Dance at the Sports Festival"
       ]
     },
-    "fetchedAt": "2026-12-02T06:12:32.288Z"
+    "fetchedAt": "2027-01-02T04:12:57.483Z"
   },
   "18857": {
     "anisearchId": 8972,
@@ -359602,7 +359612,7 @@
           "dubbed": true,
           "released": "15.01.2014 - 28.05.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -359622,7 +359632,7 @@
           "dubbed": true,
           "released": "01.2014 - ?",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -359667,7 +359677,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:12:39.592Z"
+    "fetchedAt": "2027-01-02T04:13:04.334Z"
   },
   "18907": {
     "anisearchId": 7555,
@@ -360556,7 +360566,7 @@
         "Pokémon Movie 16 Prologue"
       ]
     },
-    "fetchedAt": "2026-12-02T06:12:46.739Z"
+    "fetchedAt": "2027-01-02T04:13:11.089Z"
   },
   "19109": {
     "anisearchId": 9329,
@@ -360591,7 +360601,7 @@
       ],
       "adaptedFrom": "Manga"
     },
-    "fetchedAt": "2026-12-02T06:12:53.905Z"
+    "fetchedAt": "2027-01-02T04:13:17.836Z"
   },
   "19111": {
     "anisearchId": 8672,
@@ -360743,7 +360753,7 @@
           "dubbed": true,
           "released": "28.05.2014",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Euroz00m"
           ]
         },
@@ -360798,7 +360808,7 @@
         "Остров Джованни"
       ]
     },
-    "fetchedAt": "2026-12-02T06:13:01.060Z"
+    "fetchedAt": "2027-01-02T04:13:24.596Z"
   },
   "19117": {
     "anisearchId": 8837,
@@ -360943,7 +360953,7 @@
           "dubbed": true,
           "released": "26.08.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -361006,7 +361016,7 @@
         "One Piece: Episode of Merry - The Tale of One More Friend"
       ]
     },
-    "fetchedAt": "2026-12-02T06:13:08.449Z"
+    "fetchedAt": "2027-01-02T04:13:31.361Z"
   },
   "19125": {
     "anisearchId": 8870,
@@ -361259,7 +361269,7 @@
           "publisher": [
             "m4e AG",
             "Crunchyroll S.A.S.",
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -361269,7 +361279,7 @@
           "dubbed": true,
           "released": "11.04.2016 - ?",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -361317,7 +361327,7 @@
         "Yokai Watch"
       ]
     },
-    "fetchedAt": "2026-12-02T06:13:15.628Z"
+    "fetchedAt": "2027-01-02T04:13:38.126Z"
   },
   "19159": {
     "anisearchId": 9056,
@@ -362114,7 +362124,7 @@
         "Hyakka Ryouran: Samurai Bride Specials"
       ]
     },
-    "fetchedAt": "2026-12-02T06:13:22.797Z"
+    "fetchedAt": "2027-01-02T04:13:44.887Z"
   },
   "19257": {
     "anisearchId": 8838,
@@ -362902,7 +362912,7 @@
         "Samumenco"
       ]
     },
-    "fetchedAt": "2026-12-02T06:13:29.979Z"
+    "fetchedAt": "2027-01-02T04:13:51.652Z"
   },
   "19367": {
     "anisearchId": 8769,
@@ -366006,7 +366016,7 @@
         "Nogenora"
       ]
     },
-    "fetchedAt": "2026-12-02T06:13:37.314Z"
+    "fetchedAt": "2027-01-02T04:13:58.494Z"
   },
   "19817": {
     "anisearchId": 4845,
@@ -367230,7 +367240,7 @@
         "Gekijouban Hunter x Hunter: The Last Mission"
       ]
     },
-    "fetchedAt": "2026-12-02T06:13:44.486Z"
+    "fetchedAt": "2027-01-02T04:14:05.256Z"
   },
   "19953": {
     "anisearchId": 9097,
@@ -367316,7 +367326,7 @@
       ],
       "adaptedFrom": "Novel"
     },
-    "fetchedAt": "2026-12-02T06:13:51.658Z"
+    "fetchedAt": "2027-01-02T04:14:12.004Z"
   },
   "19959": {
     "anisearchId": 8166,
@@ -367380,7 +367390,7 @@
         "Barbapapa Classics 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:13:58.830Z"
+    "fetchedAt": "2027-01-02T04:14:18.760Z"
   },
   "19961": {
     "anisearchId": 767,
@@ -368684,7 +368694,7 @@
           "dubbed": true,
           "released": "06.01.2014 - 31.03.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -368746,7 +368756,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:14:06.025Z"
+    "fetchedAt": "2027-01-02T04:02:19.534Z"
   },
   "20075": {
     "anisearchId": 5921,
@@ -369627,7 +369637,7 @@
         "Pokémon: The Origin"
       ]
     },
-    "fetchedAt": "2026-12-02T06:14:13.205Z"
+    "fetchedAt": "2027-01-02T04:14:25.527Z"
   },
   "20173": {
     "anisearchId": 4482,
@@ -371042,7 +371052,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:14:34.745Z"
+    "fetchedAt": "2027-01-02T04:14:45.844Z"
   },
   "20444": {
     "anisearchId": 9062,
@@ -371287,7 +371297,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:14:20.396Z"
+    "fetchedAt": "2027-01-02T04:14:32.328Z"
   },
   "20448": {
     "anisearchId": 9085,
@@ -371765,7 +371775,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:14:41.908Z"
+    "fetchedAt": "2027-01-02T04:14:52.616Z"
   },
   "20457": {
     "anisearchId": 9058,
@@ -372610,7 +372620,7 @@
         "Fate/Kaleid Liner Prisma Illya Zwei!"
       ]
     },
-    "fetchedAt": "2026-12-02T06:14:27.578Z"
+    "fetchedAt": "2027-01-02T04:14:39.083Z"
   },
   "20468": {
     "anisearchId": 9016,
@@ -372931,7 +372941,7 @@
           "publisher": [
             "Crunchyroll",
             "Netflix, Inc.",
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Animation Digital Network (DE)"
           ]
         },
@@ -372956,7 +372966,7 @@
           "released": "04.04.2014 - 12.09.2014",
           "publisher": [
             "Crunchyroll",
-            "Kazé France",
+            "Kazé (FR)",
             "Netflix, Inc.",
             "Animation Digital Network"
           ]
@@ -373002,7 +373012,7 @@
         "JoJo’s Bizarre Adventure Part 3: Stardust Crusaders"
       ]
     },
-    "fetchedAt": "2026-12-02T06:14:56.262Z"
+    "fetchedAt": "2027-01-02T04:15:06.228Z"
   },
   "20475": {
     "anisearchId": 9096,
@@ -373623,7 +373633,7 @@
         "Encouragement of Climb 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:15:32.152Z"
+    "fetchedAt": "2027-01-02T04:15:40.398Z"
   },
   "20486": {
     "anisearchId": 8280,
@@ -374161,7 +374171,7 @@
           "dubbed": true,
           "released": "31.07.2015 - 09.10.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -374205,7 +374215,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:15:03.432Z"
+    "fetchedAt": "2027-01-02T04:15:13.001Z"
   },
   "20497": {
     "anisearchId": 9397,
@@ -374633,7 +374643,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:15:10.602Z"
+    "fetchedAt": "2027-01-02T04:15:19.980Z"
   },
   "20507": {
     "anisearchId": 10814,
@@ -375262,7 +375272,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:15:39.302Z"
+    "fetchedAt": "2027-01-02T04:15:47.146Z"
   },
   "20516": {
     "anisearchId": 9260,
@@ -375556,7 +375566,7 @@
         "Tamako Market Movie"
       ]
     },
-    "fetchedAt": "2026-12-02T06:16:37.004Z"
+    "fetchedAt": "2027-01-02T04:16:41.321Z"
   },
   "20520": {
     "anisearchId": 9047,
@@ -375709,7 +375719,7 @@
           "dubbed": true,
           "released": "07.01.2014 - 25.03.2014",
           "publisher": [
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Crunchyroll"
           ]
         },
@@ -375728,7 +375738,7 @@
           "status": "Abgeschlossen",
           "released": "07.01.2014 - 25.03.2014",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Crunchyroll"
           ]
         },
@@ -375767,7 +375777,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:14:49.082Z"
+    "fetchedAt": "2027-01-02T04:14:59.423Z"
   },
   "20522": {
     "anisearchId": 9320,
@@ -376116,7 +376126,7 @@
           "dubbed": true,
           "released": "30.04.2014 - 29.06.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         }
       ],
@@ -376153,7 +376163,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:15:17.792Z"
+    "fetchedAt": "2027-01-02T04:15:26.865Z"
   },
   "20528": {
     "anisearchId": 8422,
@@ -376928,7 +376938,7 @@
         "Sengoku Musou Special: Sanada’s Chapter"
       ]
     },
-    "fetchedAt": "2026-12-02T06:15:53.657Z"
+    "fetchedAt": "2027-01-02T04:16:00.673Z"
   },
   "20541": {
     "anisearchId": 9389,
@@ -377211,7 +377221,7 @@
           "dubbed": true,
           "released": "10.09.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -377282,7 +377292,7 @@
         "Detective Conan: El caso del francotirador dimensional"
       ]
     },
-    "fetchedAt": "2026-12-02T06:15:24.986Z"
+    "fetchedAt": "2027-01-02T04:15:33.631Z"
   },
   "20547": {
     "anisearchId": 9216,
@@ -377648,7 +377658,7 @@
         "Yu-Gi-Oh! Arc Five"
       ]
     },
-    "fetchedAt": "2026-12-02T06:16:29.824Z"
+    "fetchedAt": "2027-01-02T04:16:34.546Z"
   },
   "20553": {
     "anisearchId": 9021,
@@ -377687,7 +377697,7 @@
           "dubbed": true,
           "released": "09.01.2015 - 03.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -377760,7 +377770,7 @@
         "Fleet Girls Collection"
       ]
     },
-    "fetchedAt": "2026-12-02T06:16:00.866Z"
+    "fetchedAt": "2027-01-02T04:16:07.463Z"
   },
   "20554": {
     "anisearchId": 9048,
@@ -377922,7 +377932,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:16:08.289Z"
+    "fetchedAt": "2027-01-02T04:16:14.257Z"
   },
   "20556": {
     "anisearchId": 9287,
@@ -378987,7 +378997,7 @@
         "Kill La Kill: Sayonara wo Mou Ichido"
       ]
     },
-    "fetchedAt": "2026-12-02T06:16:44.183Z"
+    "fetchedAt": "2027-01-02T04:16:48.089Z"
   },
   "20573": {
     "anisearchId": 9344,
@@ -379129,7 +379139,7 @@
         "High Score Girl"
       ]
     },
-    "fetchedAt": "2026-12-02T06:17:05.748Z"
+    "fetchedAt": "2027-01-02T04:17:08.433Z"
   },
   "20575": {
     "anisearchId": 9308,
@@ -379947,7 +379957,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:16:51.372Z"
+    "fetchedAt": "2027-01-02T04:16:54.855Z"
   },
   "20591": {
     "anisearchId": 9327,
@@ -380808,7 +380818,7 @@
           "dubbed": true,
           "released": "16.11.2018 - 29.03.2019",
           "publisher": [
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "KSM Anime"
           ]
         },
@@ -380855,7 +380865,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:17:34.493Z"
+    "fetchedAt": "2027-01-02T04:17:22.068Z"
   },
   "20603": {
     "anisearchId": 9477,
@@ -381179,7 +381189,7 @@
           "dubbed": true,
           "released": "18.07.2014 - 19.09.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -381250,7 +381260,7 @@
         "Black Butler: Season 3"
       ]
     },
-    "fetchedAt": "2026-12-02T06:17:27.303Z"
+    "fetchedAt": "2027-01-02T04:02:26.309Z"
   },
   "20607": {
     "anisearchId": 9356,
@@ -382007,7 +382017,7 @@
           "dubbed": true,
           "released": "27.03.2015 - 29.05.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -382060,7 +382070,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:17:41.663Z"
+    "fetchedAt": "2027-01-02T04:17:28.892Z"
   },
   "20616": {
     "anisearchId": 9432,
@@ -382242,7 +382252,7 @@
         "Sanzoku no Musume Ronia"
       ]
     },
-    "fetchedAt": "2026-12-02T06:17:48.839Z"
+    "fetchedAt": "2027-01-02T04:17:35.652Z"
   },
   "20618": {
     "anisearchId": 9422,
@@ -382761,7 +382771,7 @@
           "dubbed": true,
           "released": "20.01.2020 - 01.04.2021",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -382834,7 +382844,7 @@
         "ft2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:17:12.950Z"
+    "fetchedAt": "2027-01-02T04:17:15.282Z"
   },
   "20627": {
     "anisearchId": 9452,
@@ -383248,7 +383258,7 @@
     "streams": [
       {
         "provider": "amazon-(de)",
-        "url": "https://www.amazon.de/dp/B07NP2FZVG?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B07NNP4Z55?tag=anisearch.de-21"
       },
       {
         "provider": "primevideo-channel-crunchyroll-de",
@@ -383358,7 +383368,7 @@
         "Trinity 7"
       ]
     },
-    "fetchedAt": "2026-12-02T06:22:36.923Z"
+    "fetchedAt": "2027-01-02T04:21:33.633Z"
   },
   "20632": {
     "anisearchId": 9470,
@@ -383394,7 +383404,7 @@
           "dubbed": true,
           "released": "29.05.2015 - 27.11.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -383447,7 +383457,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:18:03.207Z"
+    "fetchedAt": "2027-01-02T04:17:49.261Z"
   },
   "20633": {
     "anisearchId": 9546,
@@ -383605,7 +383615,7 @@
           "dubbed": true,
           "released": "24.04.2017 - 24.08.2017",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -383615,7 +383625,7 @@
           "dubbed": true,
           "released": "?",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -383649,7 +383659,7 @@
         "dbkai2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:18:10.392Z"
+    "fetchedAt": "2027-01-02T04:17:56.026Z"
   },
   "20636": {
     "anisearchId": 9322,
@@ -384050,11 +384060,7 @@
     "streams": [
       {
         "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B07T5X873L?tag=anisearch.de-21"
-      },
-      {
-        "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B07SZKY9FV?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0DNDF74J3?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -384154,7 +384160,7 @@
         "Norn9: Norn + Nonette"
       ]
     },
-    "fetchedAt": "2026-12-02T06:02:13.922Z"
+    "fetchedAt": "2027-01-02T04:03:47.650Z"
   },
   "20644": {
     "anisearchId": 9404,
@@ -384275,7 +384281,7 @@
         "Pokémon the Movie: Diancie and the Cocoon of Destruction"
       ]
     },
-    "fetchedAt": "2026-12-02T06:16:15.465Z"
+    "fetchedAt": "2027-01-02T04:16:21.013Z"
   },
   "20645": {
     "anisearchId": 9513,
@@ -384411,7 +384417,7 @@
           "dubbed": true,
           "released": "10.2014 - 12.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -384479,7 +384485,7 @@
         "Inou-Battle in the Usually Daze"
       ]
     },
-    "fetchedAt": "2026-12-02T06:22:44.127Z"
+    "fetchedAt": "2027-01-02T04:21:40.419Z"
   },
   "20647": {
     "anisearchId": 9523,
@@ -384751,7 +384757,7 @@
         "Strike Witches O.V.A."
       ]
     },
-    "fetchedAt": "2026-12-02T06:20:20.245Z"
+    "fetchedAt": "2027-01-02T04:19:24.580Z"
   },
   "20651": {
     "anisearchId": 9525,
@@ -385806,6 +385812,10 @@
     "descriptionDe": "Kousei Arima war ein weithin bekannter Klavierspieler, doch seine Karriere endete abrupt, als mit dem Tod seiner Mutter und Lehrerin seine Welt zusammenbrach. Aufgrund des Schocks ist er seitdem nicht mehr in der Lage, die Töne oder den Klang seines Klaviers wahrzunehmen. Seine ehemals von Musik geprägte Welt versank in Stille und Dunkelheit.\n\nAuch zwei Jahre später ist Kousei immer noch entschlossen, ein Leben ohne Musik zu führen. Seine Freizeit verbringt er lieber mit seinen Freunden Ryouta Watari und Tsubaki Suwabe. Doch ein Mädchen wirft schließlich seine Vorsätze über den Haufen: Kaori Miyazono, die nicht nur wunderschön ist und eine offenherzige Persönlichkeit besitzt, sondern deren Stil Violine zu spielen einem Abbild dieser positiven Eigenschaften gleicht. Mit ihrer gefühlsbetonten Vortragsweise führt Kaori Kousei wieder hin zur Welt der Musik und zeigt ihm abermals deren Freuden. \n\nQuelle: www.anisearch.de/anime/9536",
     "streams": [
       {
+        "provider": "primevideo-channel-aniverse-de",
+        "url": "https://www.amazon.de/dp/B0GR9PJYL5?tag=anisearch.de-21"
+      },
+      {
         "provider": "netflix",
         "url": "https://www.netflix.com/title/80041089"
       }
@@ -385918,7 +385928,7 @@
         "April Is Your Lie"
       ]
     },
-    "fetchedAt": "2026-12-02T06:18:39.281Z"
+    "fetchedAt": "2027-01-02T04:18:23.640Z"
   },
   "20666": {
     "anisearchId": 9556,
@@ -385962,7 +385972,7 @@
           "dubbed": true,
           "released": "07.07.2014 - 28.09.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -386016,7 +386026,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:19:22.705Z"
+    "fetchedAt": "2027-01-02T04:02:39.841Z"
   },
   "20667": {
     "anisearchId": 9618,
@@ -386201,7 +386211,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:18:53.669Z"
+    "fetchedAt": "2027-01-02T04:18:30.461Z"
   },
   "20669": {
     "anisearchId": 9692,
@@ -386328,7 +386338,7 @@
           "dubbed": true,
           "released": "16.04.2016 - 17.04.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -386375,7 +386385,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:19:15.501Z"
+    "fetchedAt": "2027-01-02T04:02:33.071Z"
   },
   "20671": {
     "anisearchId": 9537,
@@ -386835,7 +386845,7 @@
         "DMMd"
       ]
     },
-    "fetchedAt": "2026-12-02T06:19:29.901Z"
+    "fetchedAt": "2027-01-02T04:02:46.603Z"
   },
   "20678": {
     "anisearchId": 9769,
@@ -387206,7 +387216,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:19:08.279Z"
+    "fetchedAt": "2027-01-02T04:18:43.978Z"
   },
   "20684": {
     "anisearchId": 9118,
@@ -387593,7 +387603,7 @@
         "Uchuu Senkan Yamato 2199 Movie"
       ]
     },
-    "fetchedAt": "2026-12-02T06:18:31.948Z"
+    "fetchedAt": "2027-01-02T04:18:16.714Z"
   },
   "20693": {
     "anisearchId": 9590,
@@ -387828,7 +387838,7 @@
           "dubbed": true,
           "released": "09.10.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         }
       ],
@@ -387847,7 +387857,7 @@
         "World Conquest Zvezda Plot Special"
       ]
     },
-    "fetchedAt": "2026-12-02T06:20:13.041Z"
+    "fetchedAt": "2027-01-02T04:19:17.827Z"
   },
   "20696": {
     "anisearchId": 9654,
@@ -388021,7 +388031,7 @@
           "status": "Abgeschlossen",
           "released": "04.2015 - 07.2015",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         }
@@ -388066,7 +388076,7 @@
         "Yahari Ore no Seishun Love Comedy wa Machigatteiru. Zoku"
       ]
     },
-    "fetchedAt": "2026-12-02T06:20:27.431Z"
+    "fetchedAt": "2027-01-02T04:19:31.364Z"
   },
   "20699": {
     "anisearchId": 9469,
@@ -389039,7 +389049,7 @@
           "dubbed": true,
           "released": "07.07.2014 - 22.09.2014",
           "publisher": [
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Crunchyroll"
           ]
         },
@@ -389058,7 +389068,7 @@
           "status": "Abgeschlossen",
           "released": "08.07.2014 - 23.09.2014",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Crunchyroll"
           ]
         },
@@ -389115,7 +389125,7 @@
         "Reply Hamatora"
       ]
     },
-    "fetchedAt": "2026-12-02T06:19:58.685Z"
+    "fetchedAt": "2027-01-02T04:19:04.314Z"
   },
   "20712": {
     "anisearchId": 9642,
@@ -389123,7 +389133,7 @@
     "streams": [
       {
         "provider": "primevideo-channel-aniverse-de",
-        "url": "https://www.amazon.de/dp/B0CVGGVBDS?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0B72BTZZT?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -389210,7 +389220,7 @@
         "Lance and Masques"
       ]
     },
-    "fetchedAt": "2026-12-02T06:20:48.911Z"
+    "fetchedAt": "2027-01-02T04:19:51.639Z"
   },
   "20713": {
     "anisearchId": 9640,
@@ -389345,7 +389355,7 @@
           "dubbed": true,
           "released": "30.10.2015 - 29.01.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -389409,7 +389419,7 @@
         "Selector Infected Wixoss: Season 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:20:56.086Z"
+    "fetchedAt": "2027-01-02T04:19:58.401Z"
   },
   "20715": {
     "anisearchId": 9091,
@@ -389691,7 +389701,7 @@
         "Coffin Princess Chaika 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:01:37.992Z"
+    "fetchedAt": "2027-01-02T04:20:05.183Z"
   },
   "20720": {
     "anisearchId": 9694,
@@ -390075,7 +390085,7 @@
         "Chaika: The Coffin Princess - The Targeted Coffin / Ruins Resurrected"
       ]
     },
-    "fetchedAt": "2026-12-02T06:21:03.250Z"
+    "fetchedAt": "2027-01-02T04:20:11.942Z"
   },
   "20725": {
     "anisearchId": 9677,
@@ -390328,7 +390338,7 @@
           "dubbed": true,
           "released": "04.04.2015 - 07.10.2015",
           "publisher": [
-            "Kazé France",
+            "Kazé (FR)",
             "Animation Digital Network"
           ]
         },
@@ -390379,7 +390389,7 @@
         "BBB"
       ]
     },
-    "fetchedAt": "2026-12-02T06:21:17.621Z"
+    "fetchedAt": "2027-01-02T04:20:18.728Z"
   },
   "20728": {
     "anisearchId": 9655,
@@ -390638,7 +390648,7 @@
         "ToZ: Doushi no Yoake"
       ]
     },
-    "fetchedAt": "2026-12-02T06:21:24.816Z"
+    "fetchedAt": "2027-01-02T04:20:25.491Z"
   },
   "20731": {
     "anisearchId": 9762,
@@ -391145,7 +391155,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:21:39.168Z"
+    "fetchedAt": "2027-01-02T04:20:39.028Z"
   },
   "20742": {
     "anisearchId": 9554,
@@ -391374,7 +391384,7 @@
           "dubbed": true,
           "released": "13.09.2016 - 24.01.2017",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -391443,7 +391453,7 @@
         "High School DxD BorN"
       ]
     },
-    "fetchedAt": "2026-12-02T06:21:53.530Z"
+    "fetchedAt": "2027-01-02T04:20:52.589Z"
   },
   "20746": {
     "anisearchId": 9693,
@@ -391707,7 +391717,7 @@
         "Maken-Ki! Two Specials"
       ]
     },
-    "fetchedAt": "2026-12-02T06:20:41.742Z"
+    "fetchedAt": "2027-01-02T04:19:44.870Z"
   },
   "20751": {
     "anisearchId": 9573,
@@ -391914,7 +391924,7 @@
           "dubbed": true,
           "released": "14.07.2015 - 25.09.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -391985,7 +391995,7 @@
         "Gakkou Gurashi!: School-Live!"
       ]
     },
-    "fetchedAt": "2026-12-02T06:22:08.149Z"
+    "fetchedAt": "2027-01-02T04:21:06.411Z"
   },
   "20755": {
     "anisearchId": 9701,
@@ -392718,7 +392728,7 @@
         "Date a Live: Encore"
       ]
     },
-    "fetchedAt": "2026-12-02T06:18:17.581Z"
+    "fetchedAt": "2027-01-02T04:18:02.943Z"
   },
   "20768": {
     "anisearchId": 9819,
@@ -392871,7 +392881,7 @@
         "No Game No Life Specials"
       ]
     },
-    "fetchedAt": "2026-12-02T06:22:15.322Z"
+    "fetchedAt": "2027-01-02T04:21:13.174Z"
   },
   "20770": {
     "anisearchId": 9713,
@@ -392989,7 +392999,7 @@
         "Akatsuki no Yona: The Girl Standing in the Blush of Dawn"
       ]
     },
-    "fetchedAt": "2026-12-02T06:22:22.531Z"
+    "fetchedAt": "2027-01-02T04:21:20.031Z"
   },
   "20771": {
     "anisearchId": 9873,
@@ -393024,7 +393034,7 @@
           "dubbed": true,
           "released": "14.10.2015 - 12.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -393073,7 +393083,7 @@
         "Story in Which I Was Kidnapped by a Young Lady’s School to Be a Sample of the Common People"
       ]
     },
-    "fetchedAt": "2026-12-02T06:22:29.722Z"
+    "fetchedAt": "2027-01-02T04:21:26.830Z"
   },
   "20772": {
     "anisearchId": 9596,
@@ -393374,7 +393384,7 @@
         "The Instructor of Aerial Combat Wizard Candidates"
       ]
     },
-    "fetchedAt": "2026-12-02T06:01:45.165Z"
+    "fetchedAt": "2027-01-02T04:02:53.375Z"
   },
   "20775": {
     "anisearchId": 9731,
@@ -393426,7 +393436,7 @@
           "status": "Abgeschlossen",
           "released": "26.08.2015 - 14.10.2015",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -393443,7 +393453,7 @@
         "Akame ga Kill! Chibi Shorts"
       ]
     },
-    "fetchedAt": "2026-12-02T06:22:58.467Z"
+    "fetchedAt": "2027-01-02T04:21:53.951Z"
   },
   "20776": {
     "anisearchId": 9288,
@@ -393568,7 +393578,7 @@
           "dubbed": true,
           "released": "08.09.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -393588,7 +393598,7 @@
           "dubbed": true,
           "released": "11.09.2015",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -393645,7 +393655,7 @@
         "Dragon Ball Z: La Resurrección de Freezer"
       ]
     },
-    "fetchedAt": "2026-12-02T06:23:12.835Z"
+    "fetchedAt": "2027-01-02T04:22:07.490Z"
   },
   "20779": {
     "anisearchId": 9724,
@@ -393678,7 +393688,7 @@
           "dubbed": true,
           "released": "27.05.2016",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -393687,7 +393697,7 @@
           "status": "Abgeschlossen",
           "released": "16.09.2015",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -393733,7 +393743,7 @@
         "Beyond the Boundary OVA"
       ]
     },
-    "fetchedAt": "2026-12-02T06:19:44.291Z"
+    "fetchedAt": "2027-01-02T04:18:50.740Z"
   },
   "20780": {
     "anisearchId": 9869,
@@ -394169,7 +394179,7 @@
         "Appleseed α"
       ]
     },
-    "fetchedAt": "2026-12-02T06:17:56.015Z"
+    "fetchedAt": "2027-01-02T04:17:42.420Z"
   },
   "20787": {
     "anisearchId": 9736,
@@ -394829,7 +394839,7 @@
           "dubbed": true,
           "released": "21.07.2023 - 20.10.2023",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -394882,7 +394892,7 @@
         "Pure Hearted Romance 3"
       ]
     },
-    "fetchedAt": "2026-12-02T06:23:27.187Z"
+    "fetchedAt": "2027-01-02T04:22:21.019Z"
   },
   "20798": {
     "anisearchId": 9779,
@@ -394967,7 +394977,7 @@
           "publisher": [
             "Crunchyroll",
             "Netflix, Inc.",
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Animation Digital Network (DE)"
           ]
         },
@@ -394992,7 +395002,7 @@
           "released": "09.01.2015 - 19.06.2015",
           "publisher": [
             "Crunchyroll",
-            "Kazé France",
+            "Kazé (FR)",
             "Netflix, Inc.",
             "Animation Digital Network"
           ]
@@ -395045,7 +395055,7 @@
         "JoJo’s Bizarre Adventure: Stardust Crusaders - Egypt Arc"
       ]
     },
-    "fetchedAt": "2026-12-02T06:24:24.552Z"
+    "fetchedAt": "2027-01-02T04:23:08.428Z"
   },
   "20800": {
     "anisearchId": 9749,
@@ -395472,7 +395482,7 @@
         "Cross Ange: Rondo of Angels and Dragons"
       ]
     },
-    "fetchedAt": "2026-12-02T06:23:34.370Z"
+    "fetchedAt": "2027-01-02T04:03:00.149Z"
   },
   "20807": {
     "anisearchId": 9842,
@@ -395912,7 +395922,7 @@
         "L’Attacco dei Giganti: No Regrets"
       ]
     },
-    "fetchedAt": "2026-12-02T06:23:48.731Z"
+    "fetchedAt": "2027-01-02T04:22:34.592Z"
   },
   "20812": {
     "anisearchId": 9778,
@@ -396190,7 +396200,7 @@
           "dubbed": true,
           "released": "13.01.2015 - 03.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -396242,7 +396252,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:24:03.048Z"
+    "fetchedAt": "2027-01-02T04:22:48.128Z"
   },
   "20816": {
     "anisearchId": 9766,
@@ -397119,7 +397129,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:24:46.063Z"
+    "fetchedAt": "2027-01-02T04:23:28.721Z"
   },
   "20830": {
     "anisearchId": 9601,
@@ -397499,7 +397509,7 @@
           "dubbed": true,
           "released": "24.11.2017",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -397524,9 +397534,10 @@
         },
         {
           "language": "Italienisch",
-          "status": "Zukünftig",
+          "title": "One Piece: 3D2Y - Oltre la morte di Ace! Il giuramento di Luffy ai compagni",
+          "status": "Abgeschlossen",
           "dubbed": true,
-          "released": "2025 - ?",
+          "released": "21.12.2026",
           "publisher": [
             "Yamato Video S.r.l."
           ]
@@ -397569,7 +397580,7 @@
         "One Piece 3D2Y: Ace no Shi wo Koete! Luffy Nakama to no Chikai"
       ]
     },
-    "fetchedAt": "2026-12-02T06:22:51.296Z"
+    "fetchedAt": "2027-01-02T04:21:47.189Z"
   },
   "20836": {
     "anisearchId": 9836,
@@ -397702,7 +397713,7 @@
           "dubbed": true,
           "released": "17.04.2015 - 12.06.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -397769,7 +397780,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:24:53.261Z"
+    "fetchedAt": "2027-01-02T04:23:35.481Z"
   },
   "20840": {
     "anisearchId": 9046,
@@ -399160,7 +399171,7 @@
         "Fate/Kaleid Liner Prisma Illya Zwei!: Mahou Shoujo in Onsen Ryokou"
       ]
     },
-    "fetchedAt": "2026-12-02T06:24:31.718Z"
+    "fetchedAt": "2027-01-02T04:23:15.186Z"
   },
   "20863": {
     "anisearchId": 9897,
@@ -399311,7 +399322,7 @@
           "dubbed": true,
           "released": "26.01.2018",
           "publisher": [
-            "Kazé Deutschland",
+            "Kazé (DE)",
             "Hardball Films"
           ]
         },
@@ -399321,7 +399332,7 @@
           "status": "Abgeschlossen",
           "released": "06.07.2016",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -399338,7 +399349,7 @@
         "Gokukoku no Brynhildr Special"
       ]
     },
-    "fetchedAt": "2026-12-02T06:21:46.350Z"
+    "fetchedAt": "2027-01-02T04:20:45.793Z"
   },
   "20868": {
     "anisearchId": 9892,
@@ -400074,7 +400085,7 @@
           "dubbed": true,
           "released": "18.02.2017",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -400136,7 +400147,7 @@
         "The Disappearance of Conan Edogawa: The Worst Two Days in History"
       ]
     },
-    "fetchedAt": "2026-12-02T06:16:58.554Z"
+    "fetchedAt": "2027-01-02T04:17:01.645Z"
   },
   "20879": {
     "anisearchId": 10335,
@@ -400656,7 +400667,7 @@
         "Haikyuu!!: Lev Genzan!"
       ]
     },
-    "fetchedAt": "2026-12-02T06:23:05.638Z"
+    "fetchedAt": "2027-01-02T04:22:00.719Z"
   },
   "20885": {
     "anisearchId": 9868,
@@ -400815,7 +400826,7 @@
           "dubbed": true,
           "released": "22.03.2017",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -400824,7 +400835,7 @@
           "status": "Abgeschlossen",
           "released": "28.09.2016",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -400863,7 +400874,7 @@
         "Chunibyo & Other Delusions! Heart Throb OVA"
       ]
     },
-    "fetchedAt": "2026-12-02T06:25:22.168Z"
+    "fetchedAt": "2027-01-02T04:03:06.919Z"
   },
   "20892": {
     "anisearchId": 9773,
@@ -401298,7 +401309,7 @@
           "status": "Abgebrochen",
           "released": "27.06.2014 - 01.08.2014",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -401308,7 +401319,7 @@
           "dubbed": true,
           "released": "05.02.2014 - ?",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -401347,7 +401358,7 @@
         "Deployment Knights"
       ]
     },
-    "fetchedAt": "2026-12-02T06:18:24.765Z"
+    "fetchedAt": "2027-01-02T04:18:09.954Z"
   },
   "20906": {
     "anisearchId": 10028,
@@ -401910,7 +401921,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:26:26.746Z"
+    "fetchedAt": "2027-01-02T04:03:20.478Z"
   },
   "20913": {
     "anisearchId": 8251,
@@ -402849,7 +402860,7 @@
           "dubbed": true,
           "released": "28.08.2015",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         }
       ],
@@ -402867,7 +402878,7 @@
         "Riddle Story of Devil Special"
       ]
     },
-    "fetchedAt": "2026-12-02T06:22:00.717Z"
+    "fetchedAt": "2027-01-02T04:20:59.605Z"
   },
   "20927": {
     "anisearchId": 9943,
@@ -404992,7 +405003,7 @@
           "dubbed": true,
           "released": "01.04.2017 - 17.06.2017",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -405074,7 +405085,7 @@
         "Ataque a los Titanes: Secunda Temporada"
       ]
     },
-    "fetchedAt": "2026-12-02T06:23:41.571Z"
+    "fetchedAt": "2027-01-02T04:22:27.812Z"
   },
   "20959": {
     "anisearchId": 10044,
@@ -405170,7 +405181,7 @@
         "Love Stage!! Das war nicht nur ein bisschen!"
       ]
     },
-    "fetchedAt": "2026-12-02T06:20:05.869Z"
+    "fetchedAt": "2027-01-02T04:19:11.065Z"
   },
   "20961": {
     "anisearchId": 10066,
@@ -406081,13 +406092,14 @@
           "dubbed": true,
           "released": "30.08.2021",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
           "language": "Französisch",
           "title": "Lupin III : Le Tombeau de Daisuke Jigen",
           "status": "Abgeschlossen",
+          "dubbed": true,
           "released": "11.07.2017",
           "publisher": [
             "Black Box Éditions"
@@ -406144,7 +406156,7 @@
         "Lupin III: La tomba di Jigen Daisuke"
       ]
     },
-    "fetchedAt": "2026-12-02T06:19:00.868Z"
+    "fetchedAt": "2027-01-02T04:18:37.220Z"
   },
   "20979": {
     "anisearchId": 10048,
@@ -407264,7 +407276,7 @@
     "streams": [
       {
         "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B0DNDCFJ4N?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0H8ZFMKMK?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -407375,7 +407387,7 @@
         "Gate: Thus the JSDF Fought There!"
       ]
     },
-    "fetchedAt": "2026-12-02T06:01:59.533Z"
+    "fetchedAt": "2027-01-02T04:03:27.322Z"
   },
   "20995": {
     "anisearchId": 10072,
@@ -411181,7 +411193,7 @@
         "GitS (2015)"
       ]
     },
-    "fetchedAt": "2026-12-02T06:25:00.411Z"
+    "fetchedAt": "2027-01-02T04:23:42.232Z"
   },
   "21058": {
     "anisearchId": 10210,
@@ -411189,7 +411201,7 @@
     "streams": [
       {
         "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B0CVGSNMX6?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0DNG89T2S?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -411239,7 +411251,7 @@
           "status": "Abgeschlossen",
           "released": "06.07.2015 - 21.09.2015",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -411281,7 +411293,7 @@
         "Snow White with the Red Hair (Season 1)"
       ]
     },
-    "fetchedAt": "2026-12-02T06:02:06.744Z"
+    "fetchedAt": "2027-01-02T04:03:34.107Z"
   },
   "21059": {
     "anisearchId": 10222,
@@ -412590,7 +412602,7 @@
         "Free! Iwatobi Swim Club 2 Special"
       ]
     },
-    "fetchedAt": "2026-12-02T06:24:38.879Z"
+    "fetchedAt": "2027-01-02T04:23:21.938Z"
   },
   "21092": {
     "anisearchId": 10269,
@@ -420649,7 +420661,7 @@
     "streams": [
       {
         "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B0CVBLNC3X?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0FVLKDZQ5?tag=anisearch.de-21"
       }
     ],
     "info": {
@@ -420699,7 +420711,7 @@
           "status": "Abgeschlossen",
           "released": "11.01.2016 - 29.03.2016",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         }
       ],
@@ -420743,7 +420755,7 @@
         "Snow White with the Red Hair 2nd Season"
       ]
     },
-    "fetchedAt": "2026-12-02T06:32:12.919Z"
+    "fetchedAt": "2027-01-02T04:03:40.884Z"
   },
   "21260": {
     "anisearchId": 10834,
@@ -421358,7 +421370,7 @@
         "Pokémon Movie 18"
       ]
     },
-    "fetchedAt": "2026-12-02T06:23:55.896Z"
+    "fetchedAt": "2027-01-02T04:22:41.363Z"
   },
   "21267": {
     "anisearchId": 10859,
@@ -421760,7 +421772,7 @@
         "Pokemon Movie 17 Short"
       ]
     },
-    "fetchedAt": "2026-12-02T06:16:22.626Z"
+    "fetchedAt": "2027-01-02T04:16:27.771Z"
   },
   "21274": {
     "anisearchId": 10528,
@@ -428195,7 +428207,7 @@
         "Sound! Euphonium: Running Monaka"
       ]
     },
-    "fetchedAt": "2026-12-02T06:34:29.540Z"
+    "fetchedAt": "2027-01-02T04:03:54.432Z"
   },
   "21377": {
     "anisearchId": 11270,
@@ -431173,7 +431185,7 @@
           "dubbed": true,
           "released": "28.08.2018",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -431220,7 +431232,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:35:41.344Z"
+    "fetchedAt": "2027-01-02T04:04:01.456Z"
   },
   "21426": {
     "anisearchId": 10979,
@@ -437056,7 +437068,7 @@
         "Concrete Revolutio Staffel 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:37:14.857Z"
+    "fetchedAt": "2027-01-02T04:04:08.275Z"
   },
   "21544": {
     "anisearchId": 11032,
@@ -443707,7 +443719,12 @@
   "21685": {
     "anisearchId": 11184,
     "descriptionDe": "Die Geschichte dreht sich um Masamune Izumi, einen Oberstufenschüler, der trotz seiner 15 Jahre schon Light-Novel-Autor ist. Masamune selbst schreibt jedoch nur den Text der Light Novels, die extrem erotischen Zeichnungen dazu stammen von seinem Illustrator „Eromanga-sensei“. Den hat allerdings noch nie jemand zu Gesicht bekommen, weshalb Masamune auch davon ausgeht, dass das nur wieder ein widerlicher, perverser Otaku ist. Ganz andere Probleme bereitet ihm allerdings seine kleine 12-jährige Schwester, Sagiri Izumi. Die beiden sind zwar nicht blutsverwandt, doch sie leben seit einem Jahr und wegen einiger Umstände alleine unter einem Dach. Seitdem hat sie sich jedoch in ihrem Zimmer eingeschlossen und geht auch nicht mehr zur Schule. Masamune möchte nun, dass sie endlich wieder ihr Zimmer verlässt. Allerdings stellt sich dabei heraus, dass Sagiri gleichzeitig auch „Eromanga-sensei“ ist. Und zu all dem Chaos, das zwischen den beiden nun ausbricht, versucht auch noch eine erfolgreiche Light-Novel-Autorin, „Eromanga-sensei“ für ihre Werke abzuwerben. \n\nQuelle: www.anisearch.de/anime/11184",
-    "streams": [],
+    "streams": [
+      {
+        "provider": "adn-de",
+        "url": "https://animationdigitalnetwork.com/de/video/1314"
+      }
+    ],
     "info": {
       "languages": [
         {
@@ -443799,7 +443816,7 @@
         "Ero Manga Sensei"
       ]
     },
-    "fetchedAt": "2026-12-02T06:02:21.124Z"
+    "fetchedAt": "2027-01-02T04:04:15.056Z"
   },
   "21686": {
     "anisearchId": 11185,
@@ -458952,7 +458969,7 @@
           "released": "07.01.2017 - 25.03.2017",
           "publisher": [
             "Crunchyroll",
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -459017,7 +459034,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:02:28.331Z"
+    "fetchedAt": "2027-01-02T04:04:21.835Z"
   },
   "97604": {
     "anisearchId": 12849,
@@ -460978,7 +460995,7 @@
           "dubbed": true,
           "released": "09.04.2019 - 02.07.2019",
           "publisher": [
-            "Kazé Deutschland"
+            "Kazé (DE)"
           ]
         },
         {
@@ -460998,7 +461015,7 @@
           "dubbed": true,
           "released": "09.04.2019 - 02.07.2019",
           "publisher": [
-            "Kazé France"
+            "Kazé (FR)"
           ]
         },
         {
@@ -461053,7 +461070,7 @@
         "One Punch Man Staffel 2"
       ]
     },
-    "fetchedAt": "2026-12-02T06:43:28.736Z"
+    "fetchedAt": "2027-01-02T04:04:28.618Z"
   },
   "97669": {
     "anisearchId": 11812,
@@ -461501,7 +461518,7 @@
         "El Mágico Libro de Zero"
       ]
     },
-    "fetchedAt": "2026-12-02T06:02:35.530Z"
+    "fetchedAt": "2027-01-02T04:04:35.391Z"
   },
   "97683": {
     "anisearchId": 11825,
@@ -524850,7 +524867,7 @@
         "Tao Tao: Der kleine Panda Bär"
       ]
     },
-    "fetchedAt": "2026-12-02T06:21:31.976Z"
+    "fetchedAt": "2027-01-02T04:20:32.245Z"
   },
   "102462": {
     "anisearchId": 13245,
@@ -525276,7 +525293,7 @@
         "Shaolin Kids"
       ]
     },
-    "fetchedAt": "2026-12-02T06:01:52.342Z"
+    "fetchedAt": "2027-01-02T04:03:13.665Z"
   },
   "102502": {
     "anisearchId": 10588,
@@ -569926,7 +569943,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:23:19.996Z"
+    "fetchedAt": "2027-01-02T04:22:14.255Z"
   },
   "108819": {
     "anisearchId": 10747,
@@ -581030,7 +581047,7 @@
     "streams": [
       {
         "provider": "amazon-de",
-        "url": "https://www.amazon.de/dp/B0DGRLST7Z?tag=anisearch.de-21"
+        "url": "https://www.amazon.de/dp/B0HB6MS1W2?tag=anisearch.de-21"
       },
       {
         "provider": "maxdome",
@@ -581079,7 +581096,7 @@
         }
       ]
     },
-    "fetchedAt": "2026-12-02T06:20:34.584Z"
+    "fetchedAt": "2027-01-02T04:19:38.115Z"
   },
   "110733": {
     "anisearchId": 14528,
@@ -640150,7 +640167,7 @@
         "New Don Chuck Stories"
       ]
     },
-    "fetchedAt": "2026-12-02T06:19:51.470Z"
+    "fetchedAt": "2027-01-02T04:18:57.536Z"
   },
   "126439": {
     "anisearchId": 18229,
@@ -669475,7 +669492,7 @@
         "Metal Fight Beyblade Zero G Specials"
       ]
     },
-    "fetchedAt": "2026-12-02T06:15:46.503Z"
+    "fetchedAt": "2027-01-02T04:15:53.896Z"
   },
   "136119": {
     "anisearchId": 16477,
@@ -685190,7 +685207,7 @@
         "Stitch! The Mischievous Alien’s Great Adventure: Brother of the Universe"
       ]
     },
-    "fetchedAt": "2026-12-02T06:24:10.211Z"
+    "fetchedAt": "2027-01-02T04:22:54.890Z"
   },
   "140350": {
     "anisearchId": 16663,
@@ -711780,7 +711797,7 @@
       "runtimeMinutes": 46,
       "season": "Sommer 2012"
     },
-    "fetchedAt": "2026-12-02T06:24:17.366Z"
+    "fetchedAt": "2027-01-02T04:23:01.641Z"
   },
   "147815": {
     "anisearchId": 10621,
@@ -785455,7 +785472,7 @@
         "Nukige Mitai na Shima ni Sunderu Watashi wa Dou Surya Ii desu ka? (抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？)"
       ]
     },
-    "fetchedAt": "2027-01-01T06:01:21.960Z"
+    "fetchedAt": "2027-01-02T04:01:11.822Z"
   },
   "174390": {
     "anisearchId": 19453,

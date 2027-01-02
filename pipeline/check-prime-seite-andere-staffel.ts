@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { findeFalscheStaffel, folgenJeSeite, geteilteMitWiderspruch, type SeitenBeleg, type SeitenTitel } from './lib/prime-seite-andere-staffel.ts'
+import { findeFalscheStaffel, folgenJeSeite, geteilteMitWiderspruch, gezeigteSeiten, seiteDesBelegs, type SeitenBeleg, type SeitenTitel } from './lib/prime-seite-andere-staffel.ts'
 
 const P = 'https://www.amazon.de/gp/video/detail/'
 const titel = (id: number, franchiseId: number, episodes: number, ...seiten: string[]): SeitenTitel => ({
@@ -70,6 +70,9 @@ assert.deepEqual(funde(fremdHalb, [beleg(900095, 'B0ELF00011', 11), beleg(900096
 
 /* Die jüngste Messung zählt, gleich in welcher Reihenfolge. */
 const zwei = [beleg(1, 'B0MESSUNG1', 13, '2026-10-13'), beleg(1, 'B0MESSUNG1', 5, '2026-09-28')]
+/* Die gemessene Seite aus der Notiz geht vor der Adresse; gezeigt wird je Seite einmal und nur Prime. */
+assert.equal(seiteDesBelegs(beleg(1, 'B0MESSUNG1', 13, '2026-10-13', 'B0EINSTIEG')), 'B0MESSUNG1')
+assert.deepEqual(gezeigteSeiten({ id: 1, streams: [...titel(1, 1, 1, 'B0MESSUNG1', 'B0MESSUNG1', 'B0MESSUNG2').streams!, ...netflix.streams] }), ['B0MESSUNG1', 'B0MESSUNG2'])
 /* Nennt die Notiz keine Seite, gilt die Adresse des Belegs. */
 assert.equal(folgenJeSeite([{ anilistId: 1, url: P + 'B0MESSUNG2', note: 'Tonspuren: alle 7 Folgen geprüft' }]).get('B0MESSUNG2'), 7)
 assert.equal(folgenJeSeite(zwei).get('B0MESSUNG1'), 13)

@@ -50,6 +50,8 @@ try {
   pruefe('Katalog führt jetzt X: Exit 0 mit Warnzeile samt zuId-Hinweis', katalog.status === 0 && katalog.ausgabe.includes('⚠ WARNUNG Eigene Titel: Katalog führt jetzt „Fixture Eins“ (Titel 77)') && katalog.ausgabe.includes('zuId: 77'), katalog.ausgabe)
   const ohneTermin = lauf(zeile(), [eigener], [], [{ titleId: ID, platform: 'netflix' }, { titleId: 42, platform: 'joyn' }])
   pruefe('Termin nur beim falschen Anbieter oder an fremdem Titel: Exit 0 mit Warnung', ohneTermin.status === 0 && ohneTermin.ausgabe.includes('keinen Termin bei joyn'), ohneTermin.ausgabe)
+  const gelaufen = lauf(zeile().replace('anbieter: [joyn]', 'anbieter: []'), [eigener], [], [])
+  pruefe('ohne Anbieter lief der Titel schon: kein Termin, keine Warnung', gelaufen.status === 0 && !gelaufen.ausgabe.includes('⚠ WARNUNG'), gelaufen.ausgabe)
   const umgezogen = lauf(zeile(['  zuId: 77']), [{ id: 77, titleDe: 'Katalog', format: 'MOVIE' }], [], [])
   pruefe('zuId gesetzt und eigener Titel weg: Exit 0, keine Katalog-Warnung', umgezogen.status === 0 && !umgezogen.ausgabe.includes('⚠ WARNUNG'), umgezogen.ausgabe)
   const nochDa = lauf(zeile(['  zuId: 77']), [eigener, { id: 77, titleDe: 'Katalog', format: 'MOVIE' }], [], [termin])

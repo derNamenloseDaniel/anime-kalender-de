@@ -551,3 +551,42 @@
   url: https://www.amazon.de/gp/video/detail/B0DNC27MBN
   belegtAm: '2026-12-24'
   beleg: 'Gemeinsame Prime-Seite beider Staffeln: aniSearch nennt B0DNC27MBN auf den Seiten von Staffel 1 (10555) und Staffel 2 (10991), beide in data/anisearch.json. Anime2You 1044599 (27.08.2026) nennt alle 24 Episoden bei Prime Video, das sind 13 + 11; JustWatch (data/justwatch-audio.json, Abruf 22.12.2026) führt sie als eine Staffel mit 24 Folgen bei „Amazon Prime Video“ (FLATRATE). Amazon-Seite nicht abgerufen. Der Eintrag urteilt nicht über den Ton.'
+
+# Miraculous, Staffel 5 und 6 (5000005, 5000006): Amazon verkauft jede Staffel in Teilen mit eigener Seite. Aus den Belegen legt der Bau je Anbieter nur einen Weg an
+# (docs/wissen/maengel/mehrere-prime-seiten-je-titel-02-01-2027.md); hier steht jeder Teil, seinen Folgenbereich trägt der Beleg in dub-confirmed.yaml.
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CB1VTN1K
+  belegtAm: '2027-01-02'
+  beleg: 'Amazon führt den Teil als „Staffel 19“ mit 7 Folgen, „Evolution“ bis „Wiedersehen“ (Meldung vom 31.10.2026, deutsch; Folgentitel in pipeline/fixtures/miraculous-teile.ts)'
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0C94H534K
+  belegtAm: '2027-01-02'
+  beleg: 'Amazon führt den Teil als „Staffel 20“ mit 6 Folgen, „Illusion“ bis „Auswanderung“ (Meldung vom 31.10.2026, deutsch; Folgentitel in pipeline/fixtures/miraculous-teile.ts)'
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CKBMLDTL
+  belegtAm: '2027-01-02'
+  beleg: 'Amazon führt den Teil als „Staffel 21“ mit 7 Folgen, „Verhöhnung“ bis „Enthüllung“ (Meldung vom 31.10.2026, deutsch; Folgentitel in pipeline/fixtures/miraculous-teile.ts)'
+- anilistId: 5000005
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 5"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0CPNYBKD5
+  belegtAm: '2027-01-02'
+  beleg: 'Amazon führt den Teil als „Staffel 22“ mit 6 Folgen, „Konfrontation“ bis „Neugestaltung“ (Meldung vom 31.10.2026, deutsch; Folgentitel in pipeline/fixtures/miraculous-teile.ts)'
+- anilistId: 5000006
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 6"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0H1Z6HM7X
+  belegtAm: '2027-01-02'
+  beleg: 'Amazon führt den Teil als „Staffel 23“ mit 7 Folgen, „Illustrhater“ bis „Die schlafende Meerjungfrau“ (Meldung vom 31.10.2026, deutsch; Folgentitel in pipeline/fixtures/miraculous-teile.ts)'
+- anilistId: 5000006
+  title: "Miraculous: Geschichten von Ladybug und Cat Noir Staffel 6"
+  platform: primevideo
+  url: https://www.amazon.de/gp/video/detail/B0HDZW826S
+  belegtAm: '2027-01-02'
+  beleg: 'Amazon führt den Teil als „Staffel 24“ mit 6 Folgen, „Der Stier aus Stein“ bis „Yaksi Gozen“ (Meldung vom 31.10.2026, deutsch; Folgentitel in pipeline/fixtures/miraculous-teile.ts)'

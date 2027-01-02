@@ -4,13 +4,13 @@ Teil 1 von 4 des Skills `zum-ende-kommen`; Einstieg: [SKILL.md](SKILL.md).
 
 Zwei Modi; in beiden steht am Schluss eine Übergabe, mit der die nächste Sitzung ohne Nachfragen weitermacht.
 
-**Sanft ist der Standard: „zum ende kommen“, „feierabend“, „nichts neues mehr“** (Daniel 23.11.2026 21:45: „mach sanft zum default, damit ich nur zum ende kommen sagen muss“).
+**Sanft ist der Standard, auch bei „ende“ und „Schluss für heute“; ebenso „zum ende kommen“, „feierabend“, „nichts neues mehr“** (Daniel 02.01.2027: „alles was angefangen ist darf zu ende laufen, du gibst mir bericht, was läuft noch, wie lange voraussichtlich“).
 - Nichts Neues anfangen, Wecker stoppen (Abschnitt „Was ab jetzt nicht mehr passiert“).
-- Laufende Agenten bekommen sofort die Nachricht, an einem sauberen Punkt anzuhalten: Fertiges mit Nachtrag pushen, Halbfertiges als WIP pushen, Bericht schreiben, aufhören.
-- Ihre Berichte schließe ich noch ab (Abschnitt „Was trotzdem zu Ende gebracht wird“); laufende Merge-Reihen und Remote-Läufe dürfen auslaufen.
+- Angefangenes läuft zu Ende: Agenten machen ihren Auftrag fertig bis zum PR, Tests, Messungen, Merge-Reihen und Remote-Läufe laufen aus. Niemand wird angehalten.
+- Daniel bekommt sofort den Bericht, was noch läuft und wie lange voraussichtlich (Teil 4, „Bericht beim sanften Ende“).
 - Der Schnitt (unten) läuft sofort, die Übergabe wird danach mit jedem Bericht nachgeführt; „nichts läuft mehr“ steht erst, wenn alles still ist.
 
-**Hart: „ende“ allein, „Schluss für heute“, „sofort“, „hart“, „PC geht aus“ — der PC wird heruntergefahren** (Daniel 05.11.2026: „wenn ende dann ende. dann darf nichts mehr laufen“). Lokal läuft nichts weiter: Agenten schreiben ihre Übergabe und werden beendet, Merge-Reihen, Monitore und Hintergrundskripte sofort gestoppt (Kontrolle: Ende-Bericht, Schnitt-Schritt 6). „Was trotzdem zu Ende gebracht wird“ gilt nur, soweit es in Minuten erledigt ist; der Rest geht per Schnitt-Schritt 4 remote (GitHub Actions, Cloud) oder bleibt für morgen. Anlass: Eine Merge-Reihe sollte bis 01:34 laufen und blockierte das Git-Update, dazu 62 verwaiste `tail`/`grep`-Monitore.
+**Hart: nur „sofort“, „hart“, „PC geht aus“ — der PC wird heruntergefahren.** Lokal läuft nichts weiter: Agenten pushen Fertiges mit Nachtrag und Halbfertiges als WIP, schreiben ihre Übergabe und werden beendet; Merge-Reihen, Monitore und Hintergrundskripte sofort stoppen (Kontrolle: Ende-Bericht, Schnitt-Schritt 6). „Was trotzdem zu Ende gebracht wird“ gilt nur, soweit es in Minuten erledigt ist; der Rest geht per Schnitt-Schritt 4 remote oder bleibt für morgen. Sagt Daniel das nach einem sanften Ende, gilt ab da hart. (Bis 02.01.2027 hieß auch „ende“ allein hart.)
 
 **Mit Uhrzeit** („ende 23 uhr“): bis dahin normaler Betrieb, ab der Uhrzeit sanft, außer Daniel sagt hart (Abschnitt „Geplantes Ende“).
 

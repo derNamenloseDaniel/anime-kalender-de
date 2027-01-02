@@ -1,6 +1,7 @@
-/* Nachgeladen (`data.ts`), damit der Start nicht wächst: setzt die dünnen Titellisten mit dem Kern zusammen (`shared/titel-rest.ts`). */
+/* Nachgeladen (`data.ts`), damit der Start nicht wächst: setzt die dünnen Titellisten mit dem Kern (`shared/titel-rest.ts`) und die dünnen Termine mit ihren Releases (`shared/termin-duenn.ts`) zusammen. */
 import { TITEL_REST_DATEI, fuelleAuf, type DuenneListe } from '@shared/titel-rest.ts'
-import type { Title } from '@shared/types.ts'
+import { TERMIN_DUENN_DATEI, fuelleTermine, type DuenneTermine } from '@shared/termin-duenn.ts'
+import type { Release, ReleaseEvent, Title } from '@shared/types.ts'
 import { ohneEcchi } from './ecchi.ts'
 
 type Lade = <T>(datei: string, opt?: { pausen: number[] }) => Promise<T>
@@ -22,6 +23,21 @@ export async function ladeTitelliste(lade: Lade, kern: () => Promise<Title[]>, m
     }
   }
   return lade<Title[]>('titles.json')
+}
+
+/**
+ * Alle Termine wie in `events.json`: aus `events-duenn.json` und den Releases, wie sie aus der Datei kommen (vor `fuerBesucher`: auch ein Termin mit Untertiteln
+ * allein braucht sein Release). Scheitert der Abruf oder passen die Releases nicht dazu, kommt die ganze `events.json`. Scheitern die Releases, scheitert der
+ * Datensatz ohnehin: kein weiterer Abruf.
+ */
+export async function ladeTermine(lade: Lade, releases: Promise<Release[]>): Promise<ReleaseEvent[]> {
+  const liste = await lade<DuenneTermine>(`${TERMIN_DUENN_DATEI}.json`, { pausen: [0] }).catch((e: Error) => void console.warn(e.message))
+  if (liste) {
+    const termine = fuelleTermine(liste, await releases)
+    if (termine) return termine
+    console.warn(`${TERMIN_DUENN_DATEI}.json passt nicht zu releases.json, lade events.json`)
+  }
+  return lade<ReleaseEvent[]>('events.json')
 }
 
 /**

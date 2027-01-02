@@ -242,7 +242,7 @@ function eintragGenuegt(item: DubCheck): boolean {
 }
 
 /** Die Zeilen der Datei unverschmolzen: `verschmelze` behält das jüngste Datum, wer den Tag jeder Prüfung braucht (`synchroPruefungen`), verlöre ihn. Ein Ja allein aus einem ADN-Sprung ist keine Prüfung. */
-export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'dub' | 'checkedAt' | 'nurArtikel'>[] {
+export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges' | 'note' | 'checkedAt' | 'nurArtikel'>[] {
   if (!existsSync(DATEI)) return []
   const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
   const nurSprung = oderAusgesetzt(nurAusAdnSprung())

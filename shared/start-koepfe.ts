@@ -38,7 +38,7 @@ const nurKarte = ({ id, slug, coverImage, titleDe, namensZusatz, titleEn, titleR
  */
 const ohneArchiv = (e: NewsEintrag): NewsEintrag => ({
   ...e,
-  meldungen: e.meldungen.map((m) => (m.belege ? { ...m, belege: m.belege.map(({ url, name, veroeffentlichtAm }) => ({ url, name, veroeffentlichtAm })) } : m)),
+  meldungen: e.meldungen.map((m) => (m.belege ? { ...m, belege: m.belege.map(({ url, name, veroeffentlichtAm, tagOffen }) => ({ url, name, veroeffentlichtAm, ...(tagOffen ? { tagOffen } : {}) })) } : m)),
 })
 
 /**

@@ -32,7 +32,7 @@ export function grundNirgends(gruppe: readonly Meldung[], unbekannt: boolean, vo
 }
 
 /** Der Grund eines Eintrags der Arbeitsliste: die Handlung, sonst was der Namensvergleich ergab. */
-function grundVon(o: OhneZuordnung): string {
+export function grundVon(o: Pick<OhneZuordnung, 'zuTun' | 'name' | 'url' | 'vorschlag'>): string {
   if (o.zuTun) return o.zuTun
   const name = o.name ? `„${o.name}“` : `der Seite ${o.url}`
   if (!o.vorschlag.length) return `Kein Titel passt zu ${name}: Titel suchen, sonst anlegen`
@@ -54,12 +54,30 @@ export function gruendeJeMeldung(abschnitte: readonly { gruppe: readonly Meldung
   return gruende
 }
 
+/** Je liegender Meldung Anbieter und Titel ihrer Gruppe („primevideo 20,21“); daraus zählt `tools/zuordner-ursachen.mjs` den Nutzen. */
+export function bezuegeJeMeldung(abschnitte: readonly { gruppe: readonly Meldung[]; ab: number }[], liste: readonly OhneZuordnung[], gruende: ReadonlyMap<number, string>): Map<number, string> {
+  const bezuege = new Map<number, string>()
+  abschnitte.forEach(({ gruppe, ab }, i) => {
+    const titel = [...new Set(liste.slice(ab, abschnitte[i + 1]?.ab ?? liste.length).flatMap((o) => o.vorschlag))].sort((a, b) => a - b)
+    if (!titel.length) return
+    for (const m of gruppe) if (gruende.has(m.id)) bezuege.set(m.id, `${m.plattform} ${titel.join(',')}`)
+  })
+  return bezuege
+}
+
+/** Wert → Meldungsnummern, nach Nummer sortiert. */
+function gebuendelt(jeMeldung: ReadonlyMap<number, string>): Record<string, number[]> {
+  const bund: Record<string, number[]> = {}
+  for (const [id, wert] of [...jeMeldung].sort((a, b) => a[0] - b[0])) (bund[wert] ??= []).push(id)
+  return bund
+}
+
 /** Nach Grund gebündelt und sortiert (kleine Datei, gleicher Stand ergibt gleichen Inhalt); die Verworfenen sammeln sich an. */
-export function schreibeLiegen(gruende: ReadonlyMap<number, string>, verworfen: readonly Verworfen[], datei = resolve(ROOT, LIEGEN_DATEI)): void {
-  const liegt: Record<string, number[]> = {}
-  for (const [id, grund] of [...gruende].sort((a, b) => a[0] - b[0])) (liegt[grund] ??= []).push(id)
+export function schreibeLiegen(gruende: ReadonlyMap<number, string>, verworfen: readonly Verworfen[], datei = resolve(ROOT, LIEGEN_DATEI), bezuege: ReadonlyMap<number, string> = new Map()): void {
+  const liegt = gebuendelt(gruende)
+  const bezug = bezuege.size ? gebuendelt(bezuege) : undefined
   const bisher: Verworfen[] = existsSync(datei) ? (JSON.parse(readFileSync(datei, 'utf8')).verworfen ?? []) : []
   const bekannt = new Set(bisher.map((v) => v.id))
   const alle = [...bisher, ...verworfen.filter((v) => !bekannt.has(v.id))]
-  writeFileSync(datei, JSON.stringify({ liegt, verworfen: alle }, null, 1) + '\n')
+  writeFileSync(datei, JSON.stringify({ liegt, bezug, verworfen: alle }, null, 1) + '\n')
 }

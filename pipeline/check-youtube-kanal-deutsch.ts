@@ -66,7 +66,7 @@ try {
     youtubeBefunde: {},
     belegFuer: (id) => belege[id] as never,
     vonHandBelegtAm: new Map(),
-    checks: new Map(),
+    alleChecks: [],
     vorherTitles: [],
   })
   const dub = (id: number) => titles.get(id)?.streams[0]?.dub

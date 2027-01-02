@@ -24,17 +24,20 @@
  * erschienenen Folge ohne echten Titel und Serien mit angekündigter Folge (Datum ab heute, damit eine Verschiebung vor dem Termin ankommt)
  * kommen schon nach 6 Tagen wieder, vor den übrigen (`lib/tmdb-folgen-auswahl.ts`).
  *
+ * **Laufend bei uns** (künftiger Folgentermin im Kalender): nach 6 Tagen wieder, vor allem anderen; `--nur-laufende` holt nur sie (täglich hinter `data:cartoon-reihen`).
+ *
  * **Lückentitel** (`lib/tmdb-folgen-luecke.ts`): Titel mit Folgen im belegt deutschen Bereich ohne deutschen Titel und ohne Eintrag
  * kommen zuerst dran, auch ohne Anbieter; ohne Dub-Bereich gilt jeder offene Folgentitel (`abrufLuecke`). Der Bau übernimmt daraus nur Titel, die nicht englisch und kein „Folge N" sind (`folgentitel-tmdb.ts`).
  * TMDB-Grenze (developer.themoviedb.org/docs/rate-limiting, 24.10.2026): Obergrenze ≈ 40 Anfragen/s, 429 beachten; hier 120 ms Pause ≈ 8/s.
  *
- * Aufruf: `npx tsx pipeline/fetch-tmdb-folgen.ts [--limit N] [--alter TAGE] [--nur-luecke]`
+ * Aufruf: `npx tsx pipeline/fetch-tmdb-folgen.ts [--limit N] [--alter TAGE] [--nur-luecke] [--nur-laufende]`
  */
 import { loadEnv, fetchJson, log, readJson, sleep, warn, writeJson } from './lib/util.ts'
 import { recordSource } from './lib/health.ts'
-import type { Title } from '../shared/types.ts'
+import type { Release, Title } from '../shared/types.ts'
 import { todayIso } from '../shared/time.ts'
 import { abrufLuecke, streicheFremdeKennungen, waehleAbrufe, type FolgenDatei } from './lib/tmdb-folgen-luecke.ts'
+import { mitKuenftigenFolgen } from './lib/tmdb-folgen-auswahl.ts'
 import { tmdbFolgenNutzbar } from './bau/folgentitel-tmdb-gegenprobe.ts'
 import { istSerie404, type Vermerk404 } from './lib/tmdb-folgen-404.ts'
 
@@ -42,6 +45,8 @@ const args = process.argv.slice(2)
 const LIMIT = Number(args[args.indexOf('--limit') + 1]) || 400
 /** Probelauf: nur Titel mit Lücke im Dub-Bereich ohne Eintrag, z. B. `--nur-luecke --limit 20`. */
 const NUR_LUECKE = args.includes('--nur-luecke')
+/** Nur Serien mit künftigem Folgentermin bei uns; der Tageslauf hängt es an `data:cartoon-reihen`. */
+const NUR_LAUFENDE = args.includes('--nur-laufende')
 const ALTER_TAGE = Number(args[args.indexOf('--alter') + 1]) || 30
 
 const BASE = 'https://api.themoviedb.org/3'
@@ -122,7 +127,8 @@ async function main(): Promise<void> {
   const apiKey = process.env.TMDB_API_KEY
   if (!apiKey) {
     warn('TMDB_API_KEY fehlt — ohne Schlüssel gibt TMDB keine Folgen heraus.')
-    recordSource('tmdb-folgen', 0, 'kein Schlüssel')
+    if (NUR_LAUFENDE) recordSource('tmdb-folgen-laufend', 0, 'kein Schlüssel')
+    else recordSource('tmdb-folgen', 0, 'kein Schlüssel')
     return
   }
 
@@ -147,9 +153,10 @@ async function main(): Promise<void> {
   const episoden = new Map(alle.map((x) => [x.id, tmdbFolgenNutzbar(x.t.format, x.t.episodes) ? (x.t.episodes as number) : 0]))
   const luecke = (id: string): number => abrufLuecke(readJson<FolgenDatei | undefined>(`public/data/folgen/${id}.json`, undefined), episoden.get(id) ?? 0)
   const fehlt = readJson<Record<string, Vermerk404>>('data/tmdb-folgen-404.json', {})
-  const offen = waehleAbrufe({ alle, bestand, heute: todayIso(), alterTage: ALTER_TAGE, limit: LIMIT, nurLuecke: NUR_LUECKE, luecke, fehlt })
+  const laufend = mitKuenftigenFolgen(readJson<Release[]>('public/data/releases.json', []), todayIso())
+  const offen = waehleAbrufe({ alle, bestand, heute: todayIso(), alterTage: ALTER_TAGE, limit: LIMIT, nurLuecke: NUR_LUECKE, luecke, fehlt, laufend, nurLaufende: NUR_LAUFENDE })
 
-  log(`${offen.length} Titel mit Folgenbedarf (Grenze ${ALTER_TAGE} Tage, höchstens ${LIMIT}${NUR_LUECKE ? ', nur Lückentitel' : ''})`)
+  log(`${offen.length} Titel mit Folgenbedarf (Grenze ${ALTER_TAGE} Tage, höchstens ${LIMIT}${NUR_LUECKE ? ', nur Lückentitel' : ''}${NUR_LAUFENDE ? ', nur laufende' : ''}, ${offen.filter((x) => laufend.has(x.id)).length} laufend)`)
 
   let geholt = 0
   let folgenGesamt = 0
@@ -173,7 +180,9 @@ async function main(): Promise<void> {
   writeJson('data/tmdb-folgen.json', bestand)
   writeJson('data/tmdb-folgen-404.json', fehlt)
   log(`${geholt} Titel geholt, ${folgenGesamt} Folgen; Bestand jetzt ${Object.keys(bestand).length}`)
-  recordSource('tmdb-folgen', Object.keys(bestand).length, undefined, geholt)
+  // Eigener Name für den täglichen Teilabruf: Unter dem Namen des Wochenlaufs verdeckte er dessen Ausfall.
+  if (NUR_LAUFENDE) recordSource('tmdb-folgen-laufend', Object.keys(bestand).length, undefined, geholt)
+  else recordSource('tmdb-folgen', Object.keys(bestand).length, undefined, geholt)
 }
 
 await main()

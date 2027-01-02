@@ -12,7 +12,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:cr-GT00383994@2026-12-30@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20261230T151500Z
 DTEND:20261230T154500Z
 SUMMARY:Magic Knight Rayearth – Folge 10/≈24
@@ -22,34 +22,8 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
-UID:cr-GT00383994@2027-01-06@anime-kalender-de
-DTSTAMP:20270101T191815Z
-DTSTART:20270106T151500Z
-DTEND:20270106T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 11/≈24
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
- olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
- chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
- der Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/160
- 13/
-CATEGORIES:Crunchyroll
-END:VEVENT
-BEGIN:VEVENT
-UID:cr-GT00383994@2027-01-13@anime-kalender-de
-DTSTAMP:20270101T191815Z
-DTSTART:20270113T151500Z
-DTEND:20270113T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 12/≈24
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
- olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
- chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
- der Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/160
- 13/
-CATEGORIES:Crunchyroll
-END:VEVENT
-BEGIN:VEVENT
 UID:sailor-moon-super-s-2026-12-04@2027-01-15@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Sailor Moon Super S (Disc)
@@ -59,24 +33,11 @@ DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nAuf Deuts
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
-UID:cr-GT00383994@2027-01-20@anime-kalender-de
-DTSTAMP:20270101T191815Z
-DTSTART:20270120T151500Z
-DTEND:20270120T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 13/≈24
-DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
- olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
- chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
- der Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/160
- 13/
-CATEGORIES:Crunchyroll
-END:VEVENT
-BEGIN:VEVENT
 UID:cr-GT00383994@2027-01-27@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270127T151500Z
 DTEND:20270127T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 14/≈24
+SUMMARY:Magic Knight Rayearth – Folge 11/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -86,10 +47,10 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-03@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270203T151500Z
 DTEND:20270203T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 15/≈24
+SUMMARY:Magic Knight Rayearth – Folge 12/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -99,10 +60,10 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-10@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270210T151500Z
 DTEND:20270210T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 16/≈24
+SUMMARY:Magic Knight Rayearth – Folge 13/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -112,10 +73,10 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-17@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270217T151500Z
 DTEND:20270217T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 17/≈24
+SUMMARY:Magic Knight Rayearth – Folge 14/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -125,23 +86,21 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:sailor-moon-sailor-stars-2027-01-15@2027-02-19@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Sailor Moon Sailor Stars (Disc)
 DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nAuf Deuts
  ch vor der Disc bei ADN im Streaming (spätestens ab 01.06.2026).\nUhrzeit
-  noch nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter 
- Tag\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: htt
- ps://anime-kalender.de/t/873/
+  noch nicht bestätigt.\nDetails: https://anime-kalender.de/t/873/
 CATEGORIES:DVD / Blu-ray
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-02-24@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270224T151500Z
 DTEND:20270224T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 18/≈24
+SUMMARY:Magic Knight Rayearth – Folge 15/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -151,10 +110,10 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-03@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270303T151500Z
 DTEND:20270303T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 19/≈24
+SUMMARY:Magic Knight Rayearth – Folge 16/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -164,10 +123,10 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-10@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270310T151500Z
 DTEND:20270310T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 20/≈24
+SUMMARY:Magic Knight Rayearth – Folge 17/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -176,11 +135,23 @@ DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
 CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
+UID:wish-upon-the-pleiades-gesamtausgabe@2027-03-13@anime-kalender-de
+DTSTAMP:20270102T131257Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Wish upon the Pleiades (2015) – Gesamtausgabe (Disc)
+DESCRIPTION:Plattform: DVD / Blu-ray\nRelease-Art: DVD / Blu-ray\nUhrzeit n
+ och nicht bestätigt.\nGeschätzter Termin: kein vom Anbieter genannter Ta
+ g\, sondern aus Rhythmus oder Originalterminen abgeleitet.\nDetails: https
+ ://anime-kalender.de/t/6572/
+CATEGORIES:DVD / Blu-ray
+END:VEVENT
+BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-17@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270317T151500Z
 DTEND:20270317T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 21/≈24
+SUMMARY:Magic Knight Rayearth – Folge 18/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -190,10 +161,10 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-24@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270324T151500Z
 DTEND:20270324T154500Z
-SUMMARY:Magic Knight Rayearth – Folge 22/≈24
+SUMMARY:Magic Knight Rayearth – Folge 19/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -203,10 +174,10 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-03-31@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270331T141500Z
 DTEND:20270331T144500Z
-SUMMARY:Magic Knight Rayearth – Folge 23/≈24
+SUMMARY:Magic Knight Rayearth – Folge 20/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
  chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
@@ -216,9 +187,48 @@ CATEGORIES:Crunchyroll
 END:VEVENT
 BEGIN:VEVENT
 UID:cr-GT00383994@2027-04-07@anime-kalender-de
-DTSTAMP:20270101T191815Z
+DTSTAMP:20270102T131257Z
 DTSTART:20270407T141500Z
 DTEND:20270407T144500Z
+SUMMARY:Magic Knight Rayearth – Folge 21/≈24
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
+ olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
+ chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
+ der Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/160
+ 13/
+CATEGORIES:Crunchyroll
+END:VEVENT
+BEGIN:VEVENT
+UID:cr-GT00383994@2027-04-14@anime-kalender-de
+DTSTAMP:20270102T131257Z
+DTSTART:20270414T141500Z
+DTEND:20270414T144500Z
+SUMMARY:Magic Knight Rayearth – Folge 22/≈24
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
+ olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
+ chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
+ der Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/160
+ 13/
+CATEGORIES:Crunchyroll
+END:VEVENT
+BEGIN:VEVENT
+UID:cr-GT00383994@2027-04-21@anime-kalender-de
+DTSTAMP:20270102T131257Z
+DTSTART:20270421T141500Z
+DTEND:20270421T144500Z
+SUMMARY:Magic Knight Rayearth – Folge 23/≈24
+DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
+ olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes
+ chätzter Termin: kein vom Anbieter genannter Tag\, sondern aus Rhythmus o
+ der Originalterminen abgeleitet.\nDetails: https://anime-kalender.de/t/160
+ 13/
+CATEGORIES:Crunchyroll
+END:VEVENT
+BEGIN:VEVENT
+UID:cr-GT00383994@2027-04-28@anime-kalender-de
+DTSTAMP:20270102T131257Z
+DTSTART:20270428T141500Z
+DTEND:20270428T144500Z
 SUMMARY:Magic Knight Rayearth – Folge 24/≈24
 DESCRIPTION:Plattform: Crunchyroll\nRelease-Art: Wöchentlich (Simuldub)\nF
  olgenzahl geschätzt: 2 Cours laut Wikipedia (englisch)\, 22.12.2026.\nGes

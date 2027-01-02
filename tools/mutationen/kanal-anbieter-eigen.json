@@ -89,5 +89,8 @@
     "tests": [
       "node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"
     ]
-  }
+  },
+  { "name": "shared/kanal-tabelle.ts:17 RTL+ fehlt in der Tabelle", "aenderungen": [{ "datei": "shared/kanal-tabelle.ts", "suche": "'rtl+': 'rtlplus',", "ersetze": "", "zeile": 17 }], "tests": ["node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"] },
+  { "name": "shared/kanal-tabelle.ts:17 RTL+ zeigt auf adn", "aenderungen": [{ "datei": "shared/kanal-tabelle.ts", "suche": "'rtl+': 'rtlplus',", "ersetze": "'rtl+': 'adn',", "zeile": 17 }], "tests": ["node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"] },
+  { "name": "shared/kanal-tabelle.ts:17 RTL ohne Plus zählt auch", "aenderungen": [{ "datei": "shared/kanal-tabelle.ts", "suche": "'rtl+': 'rtlplus',", "ersetze": "'rtl+': 'rtlplus', rtl: 'rtlplus',", "zeile": 17 }], "tests": ["node node_modules/tsx/dist/cli.mjs pipeline/check-kanal-anbieter-eigen.ts"] }
 ]

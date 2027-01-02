@@ -212,7 +212,7 @@ const verteilt = (folgen: Folge[], groessen: Array<[number, number]>) => {
   const v = verteileMeldungen(
     folgen.map((f) => ({ staffel: f.seq, folge_nr: f.nr, befund: f.befund ?? 'dub', plattform: 'netflix', notiz: f.ohneTitel ? 'Netflix' : `Folge ${f.nr}: ${f.teile.map((n) => lang[n - 1]?.de ?? `Fremd ${n} im Test`).join(' / ')} — Netflix: Staffel ${f.seq}` })),
     groessen.map(([seq, folgenZahl]) => ({ seq, name: `Staffel ${seq}`, folgen: folgenZahl, erste: 1 })), [{ id: KURZ, titel: 'Kurzfolgen', folgen: 40 }])
-  return { nr: (v.jeStaffel.get(KURZ) ?? []).map((x) => x.folge).join(), nein: (v.jeStaffel.get(KURZ) ?? []).filter((x) => !x.dub).map((x) => x.folge).join(), alle: v.alleUeberFolgentitel, offen: v.zuPruefen.length }
+  return { nr: (v.jeStaffel.get(KURZ) ?? []).map((x) => x.folge).join(), nein: (v.jeStaffel.get(KURZ) ?? []).filter((x) => !x.dub).map((x) => x.folge).join(), alle: v.alleUeberFolgentitel, ohneOrt: v.ohneOrt.length, offen: v.zuPruefen.length }
 }
 pruefe('teileVon trennt an „ / “, ein Titel ohne bleibt ganz', teileVon('A / B / C').join() === 'A,B,C' && teileVon('Fate/Zero').join() === 'Fate/Zero')
 pruefe('istDoppelfolge: nur mit „ / “, fehlender Titel nie', istDoppelfolge('A / B') && !istDoppelfolge('Fate/Zero') && !istDoppelfolge(null))
@@ -239,7 +239,7 @@ pruefe('Doppelfolgen ohne Treffer: offen statt nach der Zahl', ohneTreffer.nr ==
 const danach = verteilt([...S1, ...doppelt(2, [[91], [92], [93]])], [[1, 3], [2, 3]])
 pruefe('einfache Folgen ohne Treffer hinter Doppelfolgen: offen statt auf 4–6', danach.nr === '1,2,3,4,5,6' && danach.offen === 1, danach)
 const davorEinfach = verteilt([...doppelt(1, [[91], [92], [93]]), ...doppelt(2, [[7, 8], [9, 10], [11, 12]])], [[1, 3], [2, 3]])
-pruefe('einfache Folgen ohne Treffer vor Doppelfolgen: die Zahl gilt weiter', davorEinfach.nr === '1,2,3,7,8,9,10,11,12' && davorEinfach.offen === 0, davorEinfach)
+pruefe('einfache Folgen ohne Treffer vor Doppelfolgen: ihre Staffel zählt anders als unsere, ohne Titel bleibt sie offen', davorEinfach.nr === '7,8,9,10,11,12' && davorEinfach.offen === 0 && davorEinfach.ohneOrt === 3 && !davorEinfach.alle, davorEinfach)
 const gleich = verteilt(doppelt(1, Array.from({ length: lang.length }, (_, i) => (i === 3 || i === 5 ? [91 + i, 191 + i] : [91 + i]))), [[1, lang.length]])
 pruefe('so viele Folgen wie bei uns: die Zahl gilt trotz „/“', gleich.nr.startsWith('1,2,3,4,5,') && gleich.offen === 0, gleich)
 const einSchraeg = verteilt(doppelt(1, [[91], [92, 192], [93]]), [[1, 3]])

@@ -1,14 +1,36 @@
 {
-  "scrapedAt": "2027-01-01T15:02:40.576Z",
+  "scrapedAt": "2027-01-02T12:02:03.696Z",
   "verworfen": {
     "streaming: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 7,
     "disc: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 12,
     "kino: kein künftiger Tag, keine Pause, keine Sendezeit, keine Sprachaussage": 15,
-    "schon in einem Rubrik-Feed gelesen": 9,
-    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 14,
+    "Gesamt-Feed ohne Deutschland-Bezug (Japan, Figuren, Trailer)": 13,
+    "schon in einem Rubrik-Feed gelesen": 10,
     "Sprachhinweis älter als 45 Tage": 5
   },
   "proposals": [
+    {
+      "articleTitle": "Erste »Spy x Family«-Staffel erscheint im limitierten Steelbook + Design",
+      "articleUrl": "https://www.anime2you.de/news/1085683/spy-x-family-staffel-1-steelbook-edition/",
+      "publishedAt": "2027-01-02",
+      "category": "disc",
+      "platforms": [
+        "crunchyroll",
+        "disc"
+      ],
+      "dates": [
+        {
+          "iso": "2027-03-05",
+          "context": "omplettbox der ersten »Spy x Family«-Staffel kommt voraussichtlich am 5. März 2027 mit allen 25 […] Der Beitrag Erste »Spy x Family«-Staff"
+        },
+        {
+          "month": "2027-03",
+          "context": "uf Blu-ray veröffentlichen wird. Das Design findet ihr unten. Release im März 2027 Die Steelbook-Komplettbox der ersten »Spy x Family«-Staff"
+        }
+      ],
+      "dub": "unklar",
+      "alreadyCurated": false
+    },
     {
       "articleTitle": "Design und Extras der Blu-ray-Komplettbox von »To Be Hero X«",
       "articleUrl": "https://www.anime2you.de/news/1087081/to-be-hero-x-komplettbox-design-extras/",
@@ -41,7 +63,32 @@
       ],
       "dates": [],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "YAIBA: Samurai Legend",
+          "zusatz": "Staffel 1",
+          "datum": "2027-01-01",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 24
+        },
+        {
+          "titel": "Call of the Night",
+          "zusatz": "Staffel 2",
+          "datum": "2027-01-25",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Netflix"
+          ],
+          "folgen": 12
+        }
+      ],
+      "sammelGelesen": "2027-01-02"
     },
     {
       "articleTitle": "Drei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
@@ -53,7 +100,41 @@
       ],
       "dates": [],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": false,
+      "sammel": [
+        {
+          "titel": "Sword of the Demon Hunter",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Prime Video"
+          ],
+          "folgen": 24,
+          "seite": "https://www.amazon.de/dp/B0F27TQK68"
+        },
+        {
+          "titel": "The Devil is a Part-Timer!",
+          "zusatz": "Staffel 2",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Prime Video"
+          ],
+          "folgen": 24,
+          "seite": "https://www.amazon.de/dp/B0GHXTRS6B"
+        },
+        {
+          "titel": "The Ones Within",
+          "deutsch": true,
+          "woechentlich": false,
+          "stream": [
+            "Prime Video"
+          ],
+          "folgen": 12,
+          "seite": "https://www.amazon.de/dp/B0DNCJ3RZK"
+        }
+      ],
+      "sammelGelesen": "2027-01-02"
     },
     {
       "articleTitle": "AniMoon-Angebot: Beide »Haganai«-Staffeln zu Sonderpreisen",
@@ -80,10 +161,6 @@
         {
           "iso": "2027-01-06",
           "context": "roßen »Mehrwertsteuer geschenkt«-Aktion ein. Wir fassen zusammen. Bis 6. Januar 2027 Die Rabattaktion startet am heutigen 1. Januar 2027 um"
-        },
-        {
-          "iso": "2027-01-01",
-          "context": "sen zusammen. Bis 6. Januar 2027 Die Rabattaktion startet am heutigen 1. Januar 2027 um 12:00 Uhr in den Onlineshops von MediaMarkt und SATU"
         }
       ],
       "dub": "unklar",
@@ -588,7 +665,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "ProSieben MAXX holt »Dragon Ball Z Kai« erneut zurück",
@@ -611,7 +688,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "peppermint anime lizenziert »Tsugumi Project« + Simulcast",
@@ -652,7 +729,7 @@
         }
       ],
       "dub": "unklar",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "aniverse entfernt sechs Anime-Titel aus seinem Programm",
@@ -1067,7 +1144,7 @@
           "datumGeschaetzt": true
         }
       ],
-      "sammelGelesen": "2026-12-28"
+      "sammelGelesen": "2027-01-02"
     },
     {
       "articleTitle": "Zwei Anime-Neuzugänge ab sofort bei aniverse verfügbar",
@@ -1108,7 +1185,7 @@
           "seite": "https://www.amazon.de/dp/B0HKZH6CGM"
         }
       ],
-      "sammelGelesen": "2026-12-28"
+      "sammelGelesen": "2027-01-02"
     },
     {
       "articleTitle": "aniverse kündigt vier neue Simulcasts für Winter 2027 an",
@@ -1165,7 +1242,7 @@
           "datum": "2027-01-09"
         }
       ],
-      "sammelGelesen": "2026-12-28"
+      "sammelGelesen": "2027-01-02"
     },
     {
       "articleTitle": "Disney+ kündigt vier Anime-Neuzugänge für Januar 2027 an",
@@ -1218,7 +1295,7 @@
           "nurUntertitel": true
         }
       ],
-      "sammelGelesen": "2026-12-28"
+      "sammelGelesen": "2027-01-02"
     },
     {
       "articleTitle": "Anime-Neuheiten im Januar 2027 auf DVD und Blu-ray",
@@ -7077,7 +7154,7 @@
         }
       ],
       "dub": "ja",
-      "alreadyCurated": false
+      "alreadyCurated": true
     },
     {
       "articleTitle": "»Angel’s Egg« erscheint in neuer Edition auf 4K-Blu-ray",
@@ -7826,27 +7903,6 @@
         }
       ],
       "verschiebungenMitZusatz": true
-    },
-    {
-      "articleTitle": "Design und Extras der limitierten Blu-ray-Edition von »YAIBA: Samurai Legend«",
-      "articleUrl": "https://www.anime2you.de/news/1068751/yaiba-samurai-legend-limited-edition-design/",
-      "publishedAt": "2026-11-06",
-      "category": "disc",
-      "platforms": [
-        "disc"
-      ],
-      "dates": [
-        {
-          "iso": "2026-12-04",
-          "context": "Volume von »YAIBA: Samurai Legend« erscheint nach aktuellem Stand am 4. Dezember 2026 als Blu-ray und enthält die ersten zwölf Episoden auf"
-        },
-        {
-          "month": "2026-12",
-          "context": "egend« vorgestellt. Die neuen Produktbilder findet ihr unten. Release ab Dezember 2026 Das erste Volume von »YAIBA: Samurai Legend« erschein"
-        }
-      ],
-      "dub": "ja",
-      "alreadyCurated": false
     },
     {
       "articleTitle": "Anime-Weihnachtsfilm »Tokyo Godfathers« bald erneut auf ZDFneo",

@@ -36,6 +36,8 @@ const weg = (platform: string, rest: object = {}) => ({ platform, url: `https://
 const deutsch = (from: number, to: number) => ({ from, to, dub: true })
 const release = (titleId: number, slug: string, rest: object = {}) => ({ slug, titleId, name: `Werk ${titleId}`, platform: 'netflix', sources: ['https://quelle.example/1'], schedule: { firstEpisodeDate: '2026-11-04' }, ...rest })
 const staffeln = [{ nr: 1, folgen: 11 }, { nr: 2, folgen: 10 }]
+const TEIL = weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, dub: true, dubRanges: [deutsch(1, 11)] })
+const TEIL_2 = { ...weg('disneyplus'), url: 'https://disneyplus.example/teil-2' }
 const JUSTWATCH = { dubQuelle: 'justwatch', dubStand: '2026-12-01', dubHintOnly: true }
 
 /* „Im Angebot seit“: je Zusicherung ein eigener Titel, dazwischen einer ohne Fehler. */
@@ -141,8 +143,8 @@ const CARTOONS: Fall[] = [
     pruefung: 'pipeline/check-cartoon-wege-bestand.ts',
     dateien: {
       'data/cartoons.json': {},
-      /* 3 und 7 sind belegt; 3 fehlt eine Staffel (Zählung nicht aus JustWatch), der Bereich von 7 reicht über die Staffel hinaus. */
-      'data/dub-confirmed.yaml': [-900003, -900007].map((anilistId) => ({ anilistId, platform: 'disneyplus', url: 'https://disneyplus.example/serie', dub: true, checkedAt: '2026-11-01' })),
+      /* 3, 7 und 10 bis 13 sind belegt; 3 fehlt eine Staffel (Zählung nicht aus JustWatch), der Bereich von 7 reicht über die Staffel hinaus. */
+      'data/dub-confirmed.yaml': [-900003, -900007, -900010, -900011, -900012, -900013].map((anilistId) => ({ anilistId, platform: 'disneyplus', url: 'https://disneyplus.example/serie', dub: true, checkedAt: '2026-11-01' })),
       'data/cartoon-staffeln-pruefliste.json': [{ titleId: -900002 }],
       [`${D}cartoons.json`]: [
         titel(-900001, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, ...JUSTWATCH }), weg('disneyplus', { teilBereich: { von: 12, bis: 21 } })] }),
@@ -154,9 +156,14 @@ const CARTOONS: Fall[] = [
         titel(-900007, { staffeln, streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, dub: true, dubRanges: [deutsch(1, 12)] }), weg('disneyplus', { teilBereich: { von: 12, bis: 21 } })] }),
         titel(-900008, { streams: [weg('netflix')] }),
         titel(-900009, { staffeln, staffelnQuelle: 'justwatch', streams: [weg('disneyplus', { teilBereich: { von: 1, bis: 11 }, ...JUSTWATCH })] }),
+        /* Die Seite eines Teils: gut, wenn eine zweite Adresse desselben Anbieters andere Folgen nennt (10), sonst fehlt eine Staffel (11 bis 13). */
+        titel(-900010, { staffeln, streams: [TEIL, { ...TEIL_2, dubRanges: [deutsch(12, 20)] }] }),
+        titel(-900011, { staffeln, streams: [TEIL, TEIL_2] }),
+        titel(-900012, { staffeln, streams: [TEIL, weg('netflix', { dubRanges: [deutsch(12, 20)] })] }),
+        titel(-900013, { staffeln: [...staffeln, { nr: 3, folgen: 5 }], streams: [TEIL, { ...TEIL, teilBereich: { von: 12, bis: 21 }, dubRanges: [deutsch(12, 21)] }, { ...TEIL_2, dubRanges: [deutsch(22, 26)] }] }),
       ],
     },
-    marken: [-900002, -900003, -900004, -900005, -900006, -900007],
+    marken: [-900002, -900003, -900004, -900005, -900006, -900007, -900011, -900012, -900013],
   },
   {
     pruefung: 'pipeline/check-cartoon-wege-falten-bestand.ts',

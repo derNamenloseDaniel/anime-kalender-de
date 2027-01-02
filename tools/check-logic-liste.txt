@@ -194,6 +194,7 @@ pipeline/check-belegstaerke.ts
 pipeline/check-bereich-auge-lauf.ts
 pipeline/check-bereich-auge.ts
 pipeline/check-berlin-zeit.ts
+pipeline/check-bester-beleg-je-anbieter.ts
 pipeline/check-bestand-delta-entfernt.ts
 pipeline/check-bestand-vorher.ts
 pipeline/check-bild-und-synchro.ts
@@ -206,6 +207,8 @@ pipeline/check-westlich-adressen.ts
 pipeline/check-animationsfilm-kern.ts
 pipeline/check-animationsfilm-panel.ts
 pipeline/check-film-wege.ts
+pipeline/check-serie-als-film.ts
+pipeline/check-abgegangene-seiten.ts
 pipeline/check-quellen-westlich.ts
 pipeline/check-jahrzehnte-filter.ts
 pipeline/check-cartoon-aufnahme-bau.ts
@@ -317,6 +320,7 @@ pipeline/check-disc-anisearch-bau.ts
 pipeline/check-disc-anisearch-datum.ts
 pipeline/check-disc-archiv.ts
 pipeline/check-disc-anisearch-kalender.ts
+pipeline/check-disc-anisearch-weiter.ts
 pipeline/check-disc-bereich.ts
 pipeline/check-disc-bonus-marke-weg.ts
 pipeline/check-disc-ean.ts
@@ -736,6 +740,7 @@ pipeline/check-prime-seite-je-staffel.ts
 pipeline/check-erstausgabe-spaetestens.ts
 pipeline/check-erstausgabe-dezember-start.ts
 pipeline/check-bakugan-seite.ts
+pipeline/check-news-beleg-tag.ts
 pipeline/check-news-beleg-termin.ts
 pipeline/check-rueckkehr-bleibt.ts
 pipeline/check-news-disc-quelle-bau.ts
@@ -808,7 +813,11 @@ pipeline/check-premiere.ts
 pipeline/check-prime-gleiche-gti.ts
 pipeline/check-prime-gti-lauf.ts
 pipeline/check-prime-gti-titel.ts
+pipeline/check-prime-ausgabe-falscher-titel.ts
+pipeline/check-prime-seite-fremde-folgen.ts
 pipeline/check-prime-seite-andere-staffel.ts
+pipeline/check-prime-sammelseite.ts
+pipeline/check-prime-teile.ts
 pipeline/check-prime-kanal.ts
 pipeline/check-prime-kanalseite-ohne-aussage.ts
 pipeline/check-prime-kaufweg-ablauf.ts
@@ -1008,6 +1017,7 @@ pipeline/check-synchro-ohne-tag-leser.ts
 pipeline/check-synchro-ohne-tag-news.ts
 pipeline/check-synchro-ohne-tag.ts
 pipeline/check-synchro-original.ts
+pipeline/check-pausierte-staffel.ts
 pipeline/check-synchro-termin-offen.ts
 pipeline/check-synchro-widerspruch.ts
 pipeline/check-tab-titel-quelle-lauf.ts
@@ -1049,6 +1059,7 @@ pipeline/check-tmdb-folgen-404-lauf.ts
 pipeline/check-tmdb-folgen-404.ts
 pipeline/check-tmdb-folgen-auswahl.ts
 pipeline/check-tmdb-folgen-lauf.ts
+tools/tmdb-folgen-laufend.test.ts
 pipeline/check-tmdb-folgen-liste.ts
 pipeline/check-tmdb-folgen-luecke-lauf.ts
 pipeline/check-tmdb-folgen-luecke.ts
@@ -1330,6 +1341,7 @@ pipeline/check-saison-kopf.ts
 pipeline/check-saison-reihenfolge.ts
 pipeline/check-datenbank-start.ts
 pipeline/check-titel-rest.ts
+pipeline/check-termin-duenn.ts
 pipeline/check-datenbank-erste-liste.ts
 pipeline/check-release-folgen-regel.ts
 pipeline/check-tv-doppelfolge.ts
@@ -1458,4 +1470,11 @@ tools/handkennungen-takt.test.ts
 pipeline/check-anbieter-filter.ts
 tools/saison-dateien-schreiben.test.ts
 pipeline/check-anbieterstaffeln-reihe.ts
+pipeline/check-staffel-zeichen.ts
+pipeline/check-titel-unter-mehreren.ts
+pipeline/check-titel-unter-mehreren-lauf.ts
+pipeline/check-staffel-abschnitt.ts
+pipeline/check-staffel-abschnitt-lauf.ts
+pipeline/check-netflix-versatz.ts
+pipeline/check-zuordner-gegenprobe.ts
 pipeline/check-dub-seitenadresse.ts

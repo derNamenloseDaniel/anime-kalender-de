@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { GRUND_OHNE_DEUTSCH, GRUND_WEG, grundNirgends, gruendeJeMeldung, schreibeLiegen } from './lib/meldungen-liegen.ts'
+import { bezuegeJeMeldung, GRUND_OHNE_DEUTSCH, GRUND_WEG, grundNirgends, gruendeJeMeldung, schreibeLiegen } from './lib/meldungen-liegen.ts'
 // @ts-expect-error Werkzeug ohne Typen
 import { ohneGrund } from '../tools/briefkasten-wache-logik.mjs'
 
@@ -70,7 +70,7 @@ function lauf(zeilen: unknown[], bisher?: object) {
     const json = (p: string) => (existsSync(join(tmp, p)) ? JSON.parse(readFileSync(join(tmp, p), 'utf8')) : null)
     const liste = join(tmp, 'daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md')
     return {
-      liegen: json('data/meldungen-liegen.json') as { liegt: Record<string, number[]>; verworfen: { id: number; grund: string }[] },
+      liegen: json('data/meldungen-liegen.json') as { liegt: Record<string, number[]>; bezug?: Record<string, number[]>; verworfen: { id: number; grund: string }[] },
       abhaken: (json('data/cache/quittung-offen/pruefungen-abhaken.json') ?? []) as number[],
       liste: existsSync(liste) ? readFileSync(liste, 'utf8') : '',
     }
@@ -96,7 +96,7 @@ const zeilen = [
   zeile(11, 'https://animationdigitalnetwork.com/de/video/9999-zzz', 'kein_dub', { plattform: 'adn', sprachen: '["Japanisch"]' }),
   /* Dieselbe Aussage bei Amazon: Dort verfehlt der Namensvergleich eigene Titel, sie bleibt liegen. */
   zeile(13, seite('B0OHNEDE13'), 'kein_dub', { sprachen: '["日本語"]' }),
-  /* Netflix beginnt erst bei Staffel 8: Die Aufteilung geht nicht auf, der Grund nennt das. */
+  /* Netflix beginnt erst bei Staffel 8: Die Aufteilung geht nicht auf, der Grund nennt Staffel, Folgenzahl und Titel. */
   ...[1, 2].map((n) => zeile(13 + n, 'https://www.netflix.com/title/81000002', 'dub', { plattform: 'netflix', titel: 'Staffelprobe', staffel: 8, folge_nr: n, folge: `Folge ${n}`, staffeln: '[{"seq":8,"folgen":10,"erste":1},{"seq":9,"folgen":10,"erste":1}]' })),
   /* Dieselbe Aussage, aber der Name ähnelt einem Titel von uns: bleibt liegen. */
   zeile(12, 'https://animationdigitalnetwork.com/de/video/9998-liegeprobe', 'kein_dub', { plattform: 'adn', titel: 'Liegeprobe', sprachen: '["Japanisch"]' }),
@@ -113,7 +113,7 @@ pruefe(erg.abhaken.includes(11) && erg.liegen?.verworfen.some((v) => v.id === 11
 pruefe(!erg.liste.includes('9999-zzz'), 'steht nicht in der Arbeitsliste')
 pruefe(grundVon(4) === 'Kein Titel passt zu „Zzz Unbekannt“: Titel suchen, sonst anlegen', `Grund ohne Treffer: ${grundVon(4)}`)
 pruefe(grundVon(12) === 'Nur ein ähnlicher Name zu „Liegeprobe“: Folgen vergleichen', `Grund bei ähnlichem Namen: ${grundVon(12)}`)
-pruefe(grundVon(14) === 'Staffelaufteilung des Anbieters klären' && grundVon(15) === grundVon(14), `Grund bei nicht aufgehenden Staffeln: ${grundVon(14)}`)
+pruefe(grundVon(14) === 'Staffel 8 (10 Folgen) von „Staffelprobe“: diese Staffel führen wir nicht' && grundVon(15) === grundVon(14), `Grund bei nicht aufgehenden Staffeln: ${grundVon(14)}`)
 for (const id of [2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15]) {
   pruefe(!erg.abhaken.includes(id), `Meldung ${id} bleibt offen`)
   pruefe(Boolean(grundVon(id)), `Meldung ${id} hat einen Grund`)
@@ -122,6 +122,7 @@ pruefe(erg.abhaken.includes(7) && !grundVon(7), 'zugeordnete Meldung wird abgeha
 pruefe(!erg.abhaken.includes(8) && grundVon(8)?.includes('Fehltakt') === true, `Fehltakt-Meldung bleibt liegen, mit Grund: ${grundVon(8)}`)
 pruefe(erg.liegen?.verworfen.length === 3, `nur Meldung 1 und 11 kommen neu dazu: ${erg.liegen?.verworfen.length}`)
 pruefe(grundVon(4) !== grundVon(8), 'je Gruppe der eigene Grund')
+pruefe(Object.entries(erg.liegen?.bezug ?? {}).some(([k, ids]) => /^primevideo \d/.test(k) && ids.includes(9)), `der Lauf nennt Anbieter und Titel: ${JSON.stringify(erg.liegen?.bezug)}`)
 /* Tag 2 der Wache: nichts, was dieser Lauf offen ließ, ist ohne Grund. */
 const offen = (zeilen as { id: number; url: string; gemeldet_am: string }[]).filter((z) => !erg.abhaken.includes(z.id))
 pruefe(ohneGrund(offen, erg.liegen, new Set(), Date.parse('2026-12-24T12:00:00Z')).length === 0, 'die Wache findet nach dem Lauf nichts ohne Grund')
@@ -139,6 +140,11 @@ const ohneHandlung = gruendeJeMeldung([{ gruppe: [m(1)], ab: 0 }, { gruppe: [m(2
 ], new Set())
 pruefe(ohneHandlung.get(1) === 'Mehrere Titel passen zu „n“: Folgen vergleichen', `mehrere Treffer: ${ohneHandlung.get(1)}`)
 pruefe(ohneHandlung.get(2) === 'Kein Titel passt zu der Seite u2: Titel suchen, sonst anlegen', `ohne Namen: ${ohneHandlung.get(2)}`)
+
+/* Bezug: Anbieter und Titel der Gruppe, sortiert und einfach; ohne Grund oder ohne Titel keiner. */
+const mitTitel = (...vorschlag: number[]) => ({ ...eintrag('t'), vorschlag })
+const bezuege = bezuegeJeMeldung([{ gruppe: [m(1), m(2)], ab: 0 }, { gruppe: [m(3)], ab: 2 }, { gruppe: [m(4)], ab: 3 }], [mitTitel(20, 3), mitTitel(3), mitTitel(), mitTitel(7)], new Map([[1, 'g'], [3, 'g'], [4, 'g']]))
+pruefe(JSON.stringify([...bezuege]) === JSON.stringify([[1, 'primevideo 3,20'], [4, 'primevideo 7']]), `Bezug je Gruppe: ${JSON.stringify([...bezuege])}`)
 
 const weg = (url: string, befund = 'weg') => ({ ...m(1), url, befund, plattform: 'adn' })
 const seiteX = 'https://x/dp/1'
@@ -160,6 +166,11 @@ schreibeLiegen(new Map([[2, 'x'], [1, 'x']]), [vermerk], datei)
 schreibeLiegen(new Map(), [vermerk], datei)
 schreibeLiegen(new Map([[2, 'x'], [1, 'x']]), [], datei)
 pruefe(readFileSync(datei, 'utf8') === JSON.stringify({ liegt: { x: [1, 2] }, verworfen: [vermerk] }, null, 1) + '\n', `Datei: ${readFileSync(datei, 'utf8')}`)
+schreibeLiegen(new Map([[2, 'x'], [1, 'x']]), [], datei, new Map([[2, 'adn 5'], [1, 'adn 5']]))
+pruefe(readFileSync(datei, 'utf8') === JSON.stringify({ liegt: { x: [1, 2] }, bezug: { 'adn 5': [1, 2] }, verworfen: [vermerk] }, null, 1) + '\n', `Datei mit Bezug: ${readFileSync(datei, 'utf8')}`)
+/* Nach der Nummer, nicht nach der Schreibweise: 9 steht vor 10. */
+schreibeLiegen(new Map([[10, 'x'], [9, 'x']]), [], datei)
+pruefe(readFileSync(datei, 'utf8').replace(/\s/g, '').includes('"x":[9,10]'), `nach Nummer sortiert: ${readFileSync(datei, 'utf8')}`)
 rmSync(ordner, { recursive: true, force: true })
 
 if (fehler.length) {

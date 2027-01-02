@@ -7,19 +7,31 @@
  * Dazu (29.10.2026): keine Seite an Titeln verschiedener Reihen (`franchiseId`), Fälle in `check-zuordnung-fremd.ts`.
  * Liest `public/data` und gehört deshalb in `check:bestand`; die Fälle ohne Bestand stehen in `check-zuordnung-fremd.ts`.
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import { melde } from './lib/quarantaene.ts'
 import { besitzerMitHerkunft, fremdZugeordneteImBestand, gegenBekannt, geteilteSeitenImBestand } from './lib/zuordnung-fremd-bestand.ts'
 import { beschreibeGeteilte } from './lib/zuordnung-geteilt.ts'
-import { warnungFalscheStaffel, type SeitenBeleg, type SeitenTitel } from './lib/prime-seite-andere-staffel.ts'
+import { findeFalscheAusgabe, UNGEKLAERT, type Zugeordnet } from './lib/prime-ausgabe-falscher-titel.ts'
+import type { GtiBelegt } from './lib/prime-gleiche-gti.ts'
+import { ohneGesperrteSeiten } from './lib/prime-meldung-riegel.ts'
+import { findeFremdeFolgen, warnungFremdeFolgen, type FolgenHerkunft } from './lib/prime-seite-fremde-folgen.ts'
+import { findeFalscheStaffel, warnungFalscheStaffel, type SeitenBeleg, type SeitenTitel } from './lib/prime-seite-andere-staffel.ts'
 
-/* Geschärft am 25.12.2026: auch die Seite einer anderen Staffel derselben Reihe, erkannt an der Folgenzahl (nur Hinweis, vorab, damit er immer im Log steht). */
-const staffelHinweis = warnungFalscheStaffel(
-  JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as SeitenTitel[],
-  (yaml.load(readFileSync('data/dub-confirmed.yaml', 'utf8')) as SeitenBeleg[] | null) ?? [],
-)
+/* Geschärft am 25.12.2026: auch die Seite einer anderen Staffel derselben Reihe, erkannt an der Folgenzahl (nur Hinweis, vorab, damit er immer im Log steht);
+   am 01.01.2027 dazu Seiten, die nur ein Beleg oder eine Meldung am Titel führt, und der Vergleich über die Ausgabe (gti);
+   am 02.01.2027 die Seite, deren erste Folge nach ihrem Folgentitel einer anderen Reihe gehört. Fehlt eine Datei (Wegwerf-Ordner), zählt sie leer. */
+const lies = <T>(datei: string, leer: T): T => (existsSync(datei) ? (JSON.parse(readFileSync(datei, 'utf8')) as T) : leer)
+const seitenTitel = JSON.parse(readFileSync('public/data/titles.json', 'utf8')) as SeitenTitel[]
+const seitenBelege = (yaml.load(readFileSync('data/dub-confirmed.yaml', 'utf8')) as SeitenBeleg[] | null) ?? []
+const zugeordnet = Object.fromEntries(ohneGesperrteSeiten(lies<Zugeordnet>('data/prime-zugeordnet.json', {})))
+const funde = [...findeFalscheAusgabe(seitenTitel, seitenBelege, zugeordnet, lies<GtiBelegt>('data/amazon-gti-belegt.json', {})), ...findeFalscheStaffel(seitenTitel, seitenBelege)]
+const staffelHinweis = warnungFalscheStaffel(funde.filter((f) => !UNGEKLAERT[`${f.id} ${f.seite}`]))
 if (staffelHinweis) console.log(staffelHinweis)
+const ungeklaert = new Set(funde.map((f) => `${f.id} ${f.seite}`).filter((p) => UNGEKLAERT[p]))
+if (ungeklaert.size) console.log(`  Prime-Seiten ungeklärt, bleiben stehen: ${[...ungeklaert].join(', ')}`)
+const folgenHinweis = warnungFremdeFolgen(findeFremdeFolgen([...seitenTitel, ...lies<SeitenTitel[]>('public/data/cartoons.json', [])], zugeordnet, lies<FolgenHerkunft>('data/folgen-zuordnung.json', {})))
+if (folgenHinweis) console.log(folgenHinweis)
 
 const treffer = fremdZugeordneteImBestand('.')
 const bekannt = JSON.parse(readFileSync('data/zuordnung-fremd-bekannt.json', 'utf8')) as string[]

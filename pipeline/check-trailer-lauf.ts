@@ -103,11 +103,12 @@ let kanalVideos: { id: string; titel: string }[] = []
 let labelVideos: { id: string; titel: string }[] = []
 let beispielAbrufe = 0
 
-/** Rennt gegen eine Wartezeit: ein hängender Lauf (Frist-Abbruch) endet nie, `true` heißt „kam nicht zu Ende“. */
+/** Der Abruf, an dem der Lauf hängen soll, ist gestellt. */
+let haengt = (): void => {}
+/** Ein hängender Lauf (Frist-Abbruch) endet nie: `true`, sobald er den hängenden Abruf stellt, `false`, wenn er vorher fertig ist. Ohne Wartezeit: 2,5 s reichten unter Last nicht immer bis dorthin. */
 async function bisAbbruch(lauf: Promise<void>): Promise<boolean> {
-  const fertig = lauf.then(() => false)
-  const frist = new Promise<boolean>((ok) => setTimeout(() => ok(true), 2500))
-  return Promise.race([fertig, frist])
+  const dort = new Promise<boolean>((ok) => (haengt = () => ok(true)))
+  return Promise.race([lauf.then(() => false), dort])
 }
 
 globalThis.fetch = (async (eingabe: string | URL | Request): Promise<Response> => {
@@ -137,7 +138,10 @@ globalThis.fetch = (async (eingabe: string | URL | Request): Promise<Response> =
   const tv = treffer[2]!
   tmdbAbrufe.push(tv)
   arten.push(`${treffer[1]}:${tv}`)
-  if (tv === haengeBei) return new Promise<Response>(() => {})
+  if (tv === haengeBei) {
+    haengt()
+    return new Promise<Response>(() => {})
+  }
   if (netzfehlerBei.has(tv)) throw new Error('Netz weg')
   if (fehlerBei.has(tv)) return antwort({}, 500)
   if (nichtGefuehrtBei.has(tv)) return antwort({ status_message: 'not found' }, 404)

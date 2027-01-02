@@ -285,3 +285,23 @@
 - {anilistId: 129610, folge: 24, titel: "Einer für alle und alle für einen", quelle: "de.wikipedia „Sonic X“ Staffel 3, Nr. 76; TMDB 10926 Staffel 3 Folge 24 gleich"}
 - {anilistId: 129610, folge: 25, titel: "Cosmos Bestimmung", quelle: "de.wikipedia „Sonic X“ Staffel 3, Nr. 77; TMDB 10926 Staffel 3 Folge 25 gleich"}
 - {anilistId: 129610, folge: 26, titel: "Leb wohl, Sonic!", quelle: "de.wikipedia „Sonic X“ Staffel 3, Nr. 78; TMDB 10926 Staffel 3 Folge 26 gleich"}
+
+# Miraculous Staffel 5 (5000005): TMDB führt vier Titel deutsch wie englisch. Die Reihenfolge ist die von TMDB Staffel 5 und Amazon (Teil 19 bis 22, 26 von 26 Titeln gleich); de.wikipedia zählt nach der Produktion.
+- {anilistId: 5000005, folge: 1, titel: "Evolution", quelle: "TMDB Staffel 5 Folge 1, deutsch wie englisch; de.wikipedia Episodenliste Nr. 105 „Evolution“ (Abruf 02.01.2027); Amazon-Seite B0CB1VTN1K gleich"}
+- {anilistId: 5000005, folge: 8, titel: "Illusion", quelle: "TMDB Staffel 5 Folge 8, deutsch wie englisch; de.wikipedia Episodenliste Nr. 109 „Illusion“ (Abruf 02.01.2027); Amazon-Seite B0C94H534K gleich"}
+- {anilistId: 5000005, folge: 15, titel: "Intuition", quelle: "TMDB Staffel 5 Folge 15, deutsch wie englisch; de.wikipedia Episodenliste Nr. 119 „Intuition“ (Abruf 02.01.2027); Amazon-Seite B0CKBMLDTL gleich"}
+- {anilistId: 5000005, folge: 23, titel: "Revolution", quelle: "TMDB Staffel 5 Folge 23, deutsch wie englisch; de.wikipedia Episodenliste Nr. 127 „Revolution“ (Abruf 02.01.2027); Amazon-Seite B0CPNYBKD5 gleich"}
+
+# Miraculous Staffel 6 (5000006): Die Nummern folgen TMDB Staffel 6 (data/tmdb-folgen.json), Amazon und de.wikipedia ordnen anders; belegt ist je Titel der Name, nicht die Nummer.
+# 15 und 20 heißen bei de.wikipedia anders als bei TMDB; es sind die beiden einzigen Titel, die auf jeder Seite ohne Gegenstück bleiben, und die Sendetage passen. Schreibweise nach de.wikipedia, unsicher.
+- {anilistId: 5000006, folge: 2, titel: "Sublimation", quelle: "TMDB Staffel 6 Folge 2, deutsch wie englisch; de.wikipedia Episodenliste Nr. 134 „Sublimation“ (Abruf 02.01.2027); Amazon-Seite B0H1Z6HM7X gleich"}
+- {anilistId: 5000006, folge: 4, titel: "Daddycop", quelle: "TMDB Staffel 6 Folge 4, deutsch wie englisch; de.wikipedia Episodenliste Nr. 135 „Daddycop“ (Abruf 02.01.2027); Amazon-Seite B0H1Z6HM7X gleich"}
+- {anilistId: 5000006, folge: 6, titel: "Climatiqueen", quelle: "TMDB Staffel 6 Folge 6, deutsch wie englisch; de.wikipedia Episodenliste Nr. 132 „Climatiqueen“ (Abruf 02.01.2027); Amazon-Seite B0H1Z6HM7X gleich"}
+- {anilistId: 5000006, folge: 13, titel: "Yaksi Gozen", quelle: "TMDB Staffel 6 Folge 13, deutsch wie englisch; de.wikipedia Episodenliste Nr. 144 „Yaksi Gozen“ (Abruf 02.01.2027); Amazon-Seite B0HDZW826S gleich"}
+- {anilistId: 5000006, folge: 15, titel: "Der maskierte Rächer", quelle: "de.wikipedia Episodenliste Nr. 145 „Der maskierte Rächer“, Frankreich 12.11.2025 (Abruf 02.01.2027); TMDB Staffel 6 Folge 15 „Grendiaper“, 16.11.2025"}
+- {anilistId: 5000006, folge: 16, titel: "Vampigami", quelle: "TMDB Staffel 6 Folge 16, deutsch wie englisch; de.wikipedia Episodenliste Nr. 139 „Vampigami“ (Abruf 02.01.2027)"}
+- {anilistId: 5000006, folge: 18, titel: "Heartfixer", quelle: "TMDB Staffel 6 Folge 18, deutsch wie englisch; de.wikipedia Episodenliste Nr. 151 „Heartfixer“ (Abruf 02.01.2027)"}
+- {anilistId: 5000006, folge: 19, titel: "Lady Chaos", quelle: "TMDB Staffel 6 Folge 19, deutsch wie englisch; de.wikipedia Episodenliste Nr. 153 „Lady Chaos“ (Abruf 02.01.2027)"}
+- {anilistId: 5000006, folge: 20, titel: "Tristanansi", quelle: "de.wikipedia Episodenliste Nr. 154 „Tristanansi“, Frankreich 12.04.2026 (Abruf 02.01.2027); TMDB Staffel 6 Folge 20 „Sadnansi“, 19.04.2026"}
+- {anilistId: 5000006, folge: 21, titel: "Riginarazione", quelle: "TMDB Staffel 6 Folge 21, deutsch wie englisch; de.wikipedia Episodenliste Nr. 150 „Riginarazione“ (Abruf 02.01.2027)"}
+- {anilistId: 5000006, folge: 26, titel: "Nemesis", quelle: "TMDB Staffel 6 Folge 26, deutsch wie englisch; de.wikipedia Episodenliste Nr. 157 „Nemesis“ (Abruf 02.01.2027)"}

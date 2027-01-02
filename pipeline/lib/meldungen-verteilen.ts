@@ -18,7 +18,7 @@ export interface VerteilMeldung {
   staffel: number | null
 }
 
-export interface Verteilung {
+export interface Verteilung<M = VerteilMeldung> {
   /** Je unsere Staffel die gemeldeten Folgen in ihrer Zählung. */
   jeStaffel: Map<number, Array<{ folge: number; dub: boolean }>>
   /**
@@ -31,6 +31,8 @@ export interface Verteilung {
   ueberFolgentitel: number
   /** Jede gezählte Meldung hat ihre Folge über die Titel gefunden: Dann sagt eine andere Folgensumme des Anbieters nichts mehr (Doppelfolgen). */
   alleUeberFolgentitel: boolean
+  /** Meldungen, zu denen weder Titel noch Zahl eine unserer Folgen nennen. */
+  ohneOrt: M[]
   /** Blöcke, deren Titel sich widersprechen: keine Zuordnung, Grund für die Prüfliste (`episodentitel-block.ts`). */
   zuPruefen: string[]
 }
@@ -44,16 +46,16 @@ function protokolliere(urteile: Map<number, Blockurteil>, zuPruefen: string[]): 
   }
 }
 
-export function verteileMeldungen(
-  gruppe: VerteilMeldung[],
+export function verteileMeldungen<M extends VerteilMeldung>(
+  gruppe: M[],
   anbieterStaffeln: AnbieterStaffel[] | undefined,
   staffeln: Staffeleintrag[],
   /** Bekommt den Grund jedes widersprüchlichen Blocks (Prüfliste); die Prüfung braucht ihn nicht. */
   meldeZuPruefen: (grund: string) => void = () => {},
   /** Versatz der Staffelsumme (`staffelsumme.ts`), wo die Liste des Anbieters nicht bei Staffel 1 beginnt und Folgentitel ihn bestätigen. */
   summenVersatz?: number,
-): Verteilung {
-  const verteilung: Verteilung = { jeStaffel: new Map(), notizJeStaffel: new Map(), ueberFolgentitel: 0, alleUeberFolgentitel: false, zuPruefen: [] }
+): Verteilung<M> {
+  const verteilung: Verteilung<M> = { jeStaffel: new Map(), notizJeStaffel: new Map(), ueberFolgentitel: 0, alleUeberFolgentitel: false, ohneOrt: [], zuPruefen: [] }
   if (!anbieterStaffeln || !staffeln.length) return verteilung
   /*
     **Bei einem Titel von uns entscheidet je Block der Folgentitel** (`episodentitel-block.ts`), gleich wie der Anbieter
@@ -84,7 +86,10 @@ export function verteileMeldungen(
       : ankerStaffel
         ? { staffel: ankerStaffel, folgeInStaffel: anker!.nr }
         : nachSumme ?? ordneMeldungZuPlattform(m.plattform, { folge: m.folge_nr, staffel: m.staffel }, staffeln, anbieterStaffeln)
-    if (!treffer) continue
+    if (!treffer) {
+      verteilung.ohneOrt.push(m)
+      continue
+    }
     if (ueberBlock || ankerStaffel) verteilung.ueberFolgentitel++
     const bisher = verteilung.jeStaffel.get(treffer.staffel.id) ?? []
     for (const folge of ueberBlock ?? [treffer.folgeInStaffel]) bisher.push({ folge, dub: m.befund === 'dub' })

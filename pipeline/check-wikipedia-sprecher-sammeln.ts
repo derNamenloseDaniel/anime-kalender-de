@@ -124,11 +124,14 @@ globalThis.fetch = (async (u: string, o: RequestInit) => {
   return new Response(seite('Synchronisation'), { status: 200 })
 }) as typeof fetch
 ausgabe.length = 0
-const start = performance.now()
+/* Die Pause wird an ihrem Zeitgeber abgelesen (Dauer, Zahl der Abrufe davor) und läuft sofort ab: Eine gemessene Obergrenze riss unter Last. */
+const pausen: number[][] = []
+const echtTakt = globalThis.setTimeout
+globalThis.setTimeout = ((f: () => void, ms = 0) => (ms >= 1000 ? (pausen.push([ms, anfragen.length]), echtTakt(f, 0)) : echtTakt(f, ms))) as typeof setTimeout
 mitschreiben()
 await main()
 zurueck()
-const dauer = performance.now() - start
+globalThis.setTimeout = echtTakt
 globalThis.fetch = echtFetch
 pruefe(
   'eingebauter Abruf: /wiki/<Seite>?action=raw, eigener User-Agent, Weiterleitung nicht folgen',
@@ -136,7 +139,7 @@ pruefe(
     anfragen.every((a) => a.ua?.startsWith('anime-kalender-de/') && a.redirect === 'manual'),
   anfragen,
 )
-pruefe('eingebaute Pause: rund 2 s zwischen zwei Abrufen', dauer >= 1900 && dauer < 6000, Math.round(dauer))
+pruefe('eingebaute Pause: 2 s zwischen zwei Abrufen', JSON.stringify(pausen) === '[[2000,1]]', pausen)
 const datei = JSON.parse(readFileSync(join(wurzel, 'data', 'wikipedia-sprecher.json'), 'utf8')) as SprecherDatei
 pruefe('main schreibt die Sammlung', Object.keys(datei.seiten).join('|') === 'Serie A|Serie B' && datei.seiten['Serie A']?.zeilen.length === 1, datei)
 pruefe('Quelle grün mit Zahl der Seiten mit Tabelle', typeof gesundheit().lastOk === 'string' && gesundheit().lastCount === 2 && gesundheit().lastError === undefined, gesundheit())

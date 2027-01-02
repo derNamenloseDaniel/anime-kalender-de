@@ -8,6 +8,6 @@
  {"name":"Kanal an der Amazon-Seite zählt nicht","aenderungen":[{"datei":"pipeline/bau/cartoon-wege.ts","suche":" || (amazon && /amazon/i.test(a.anbieter))","ersetze":"","zeile":55}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
  {"name":"Kanal-Weg zählt jedes Amazon-Angebot","aenderungen":[{"datei":"pipeline/bau/cartoon-wege.ts","suche":" && !weg.kanal","ersetze":"","zeile":54}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
  {"name":"Amazon-Seite zählt jeden Anbieter","aenderungen":[{"datei":"pipeline/bau/cartoon-wege.ts","suche":"(amazon && /amazon/i.test(a.anbieter))","ersetze":"amazon","zeile":55}],"tests":["npx tsx pipeline/check-cartoon-wege.ts"]},
- {"name":"Bestand: Lücke überall erlaubt","aenderungen":[{"datei":"pipeline/check-cartoon-wege-bestand.ts","suche":"(ohneWeg === 0 || t.staffelnQuelle === 'justwatch')","ersetze":"true","zeile":41}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
- {"name":"Bestand: Lücke nirgends erlaubt","aenderungen":[{"datei":"pipeline/check-cartoon-wege-bestand.ts","suche":" || t.staffelnQuelle === 'justwatch')","ersetze":")","zeile":41}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]}
+ {"name":"Bestand: Lücke überall erlaubt","aenderungen":[{"datei":"pipeline/check-cartoon-wege-bestand.ts","suche":"(ohneWeg === 0 || t.staffelnQuelle === 'justwatch' || istTeilseite(t, wege))","ersetze":"true","zeile":41}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
+ {"name":"Bestand: Lücke nirgends erlaubt","aenderungen":[{"datei":"pipeline/check-cartoon-wege-bestand.ts","suche":" || t.staffelnQuelle === 'justwatch' || istTeilseite(","ersetze":" || istTeilseite(","zeile":41}],"tests":["npx tsx tools/bestand-nennt-titel.test.ts"]}
 ]

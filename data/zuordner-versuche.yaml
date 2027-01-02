@@ -3,4 +3,35 @@
 #   am: '2027-01-02'
 #   ergebnis: regel (Automatik verbessert) oder nicht-automatisch (erst dann von Hand eintragen)
 #   notiz: PR und was übrig bleibt, oder warum keine Regel es sicher kann
-[]
+- ursache: 'Seite X als Verweis an den Titel von Staffel N eintragen'
+  am: '2027-01-01'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-staffel-ueber-folgensumme, pipeline/lib/staffel-zeichen.ts. Nachgespielt 178 → 110 Meldungen, 83 → 41 Fälle. Rest: Super Wings Staffel 7 bis 10 (40 Meldungen, diese Staffeln führen wir nicht), Willkommen bei den Louds bei Netflix (26, Doppelfolgen), Netflix 81221345 (10, der Name meint eine andere Serie), 6 „nicht verfügbar“, sonst Seiten ohne passende oder ohne bekannte Folgenzahl.'
+- ursache: 'Mehrere Titel passen zu „…“: Folgen vergleichen'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-mehrere-titel, pipeline/lib/titel-unter-mehreren.ts. Nachgespielt 124 → 24 Meldungen, 5 → 1 Fall. Rest: Fairy Tail (24, nicht anfassen). Miraculous Teil 19, 22, 23 und 24 (4) liegen jetzt unter „Teil einer Staffel, die wir nicht führen“: Staffel 5 und 6 fehlen im Bestand.'
+- ursache: 'Nur ein ähnlicher Name zu „…“: Folgen vergleichen'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-mehrere-titel, pipeline/lib/titel-unter-mehreren.ts. Nachgespielt 40 → 0 Meldungen (Captain Tsubasa, 91 = 52 + 39 Folgen). Die 78 zu PAW Patrol lagen schon seit dem 01.01.2027 woanders (Doppelfolgen in Staffel 7 und 8). Ein einzelner Titel mit passender Folgenzahl bleibt mit Absicht offen: 26 von 241 Gegenproben waren falsch.'
+- ursache: 'Staffelaufteilung des Anbieters klären'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-staffelaufteilung, pipeline/lib/staffel-abschnitt.ts. Nachgespielt 227 → 15 Meldungen. Rest: Rainbow High (Netflix nennt 5 Folgen „Teil 1“ bis „Teil 5“, unsere Staffeln haben 15 und 18); er liegt jetzt unter „Staffel N (N Folgen) von „…“: unsere Staffel N hat N“.'
+- ursache: 'Meldung des Blocks prüfen; Staffelaufteilung der Seite prüfen'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-staffelaufteilung, dieselbe Regel. Sicher gelöst: PAW Patrol Staffel 8 (26). Offen mit genauem Grund: Numberblocks (Netflix 20 Folgen, wir 15) und Cosmo & Wanda – Ein neuer Wunsch (bei uns eine Staffel). My Hero Academia trägt keine Staffelnummer.'
+- ursache: 'Folgenzählung klären'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-staffelaufteilung, dieselbe Regel. Die fantastische Welt von Gumball, 18 und 20 Doppelfolgen sind unsere 36 und 40: nachgespielt 30 → 0 Meldungen.'
+- ursache: 'Seite X als Verweis an den Titel von Staffel N eintragen'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-netflix-versatz. Meldet Netflix für einen Cartoon die Staffelliste mit, entscheidet staffel-abschnitt.ts: Willkommen bei den Louds Staffel 3 (26 Doppelfolgen) sind unsere Folgen 102–149, 26 → 0 Meldungen.'
+- ursache: 'Staffel N von „…“: steht nicht in der Staffelliste des Anbieters'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-netflix-versatz. Folgen einer anderen Serie, die die Erweiterung bis zum 03.11.2026 unter der nächsten Adresse meldete: 193 Meldungen unter sechs Adressen stehen mit Staffelnummer und Stichtag in data/netflix-fremde-meldungen.json und fallen aus der Zuordnung.'

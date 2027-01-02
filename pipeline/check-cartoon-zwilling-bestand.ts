@@ -11,7 +11,8 @@ import { umleiteKarte, umleiteListe } from '../web/src/lib/ak-umleiten.ts'
 import { loadDubChecks, neinHandbelege } from './lib/dub-confirmed.ts'
 import type { CartoonEintrag } from './lib/cartoons.ts'
 import { readJson } from './lib/util.ts'
-import { ohneTote, SERIE_VON_HAND } from './lib/cartoon-aufnahme.ts'
+import { istFilmKennung } from '../shared/film-kennung.ts'
+import { hatAufnahmeBeleg, ohneTote, SERIE_VON_HAND } from './lib/cartoon-aufnahme.ts'
 import { meldeTitel, mitZurueckgestellten } from './lib/quarantaene.ts'
 import { cartoonsAusRoh, fehlendeAnbieter } from './bau/cartoon-zu-anime.ts'
 import { urteilJaJeWeg } from './bau/urteil-schliesst-luecken.ts'
@@ -48,9 +49,13 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   const umzug = lies<[number, number][]>('data/cartoon-umzug.json')
   /* Ein zurückgestellter Anime (Titel-Quarantäne) fehlt mit Grund. */
   const anIds = mitZurueckgestellten(new Set(anime.map((a) => a.id)))
-  /* Das Ziel ist ein Anime oder, bei einem doppelten Cartoon (`SERIE_VON_HAND`), der bleibende Cartoon. */
-  const zielDa = (a: number) => (a < 0 ? ids.has(a) && Object.values(SERIE_VON_HAND).includes(a) : anIds.has(a))
-  pruefe('Umzug: jeder umgezogene Cartoon ist weg, sein Ziel wird ausgeliefert', umzug.every(([c, a]) => c < 0 && !ids.has(c) && zielDa(a)), umzug.filter(([c, a]) => ids.has(c) || !zielDa(a)))
+  /* Das Ziel ist ein Anime, der bleibende Cartoon eines doppelten oder der Film statt der Serie. Ein Cartoon darf fehlen, wenn TMDB ihn inzwischen selbst nicht mehr führt oder belegt. */
+  const filmIds = new Set(readJson<Title[]>('public/data/animationsfilme.json', []).map((f) => f.id))
+  const rohAlle = lies<Record<string, CartoonEintrag>>('data/cartoons.json')
+  const westlichDa = (a: number) => ids.has(a) || filmIds.has(a)
+  const zuRechtWeg = (a: number) => !istFilmKennung(a) && !(rohAlle[String(a)] && hatAufnahmeBeleg(rohAlle[String(a)]!))
+  const zielDa = (a: number) => (a < 0 ? westlichDa(a) || zuRechtWeg(a) : anIds.has(a))
+  pruefe('Umzug: jeder umgezogene Cartoon ist weg, sein Ziel wird ausgeliefert', umzug.every(([c, a]) => c < 0 && !westlichDa(c) && zielDa(a)), umzug.filter(([c, a]) => westlichDa(c) || !zielDa(a)))
   const doppelte = cartoons.filter((c) => c.id in SERIE_VON_HAND).map((c) => c.id)
   keiner('Kein doppelter Cartoon (SERIE_VON_HAND) wird noch ausgeliefert', doppelte, doppelte)
   pruefe('Umzug: eine Cartoon-Kennung steht nur einmal im Umzug', new Set(umzug.map(([c]) => c)).size === umzug.length)
@@ -58,7 +63,7 @@ console.log('\nCartoon oder Anime (ausgelieferter Datensatz):')
   const paare = cartoonUmzug('data/kennungen.json', akVon)
   pruefe('Umzug: ak-umleitung.json führt jede alte Cartoon-Kennung auf die ak des Anime-Titels oder den bleibenden Cartoon', paare.length === umzug.length && paare.every(([c, ak], i) => c === umzug[i]![0] && ak === akVon(umzug[i]![1]) && (ak > 0 || umzug[i]![1] < 0)), paare)
   /* Projektziel 4: Die Anbieter des Cartoons (TMDB, Deutschland) bleiben am Zwilling erhalten, nur ohne Sprachangabe. */
-  const roh = ohneTote(lies<Record<string, CartoonEintrag>>('data/cartoons.json'))
+  const roh = ohneTote(rohAlle)
   const nachId = new Map(anime.map((a) => [a.id, a]))
   const handNein = neinHandbelege(loadDubChecks())
   const ausRoh = new Map(cartoonsAusRoh(roh, readJson('data/justwatch-audio.json', {})).map((t) => [t.id, t]))

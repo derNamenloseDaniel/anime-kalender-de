@@ -1,5 +1,5 @@
 import { PLATZHALTER } from '../bau/folgentitel-tmdb.ts'
-import { englischFehlt, waehleFaellige, type BestandKurz } from './tmdb-folgen-auswahl.ts'
+import { englischFehlt, waehleFaellige, waehleLaufende, type BestandKurz } from './tmdb-folgen-auswahl.ts'
 import { vermerkGilt, type Vermerk404 } from './tmdb-folgen-404.ts'
 
 /** Eine Folgendatei `public/data/folgen/<id>.json`, soweit die Lückenzählung sie liest. */
@@ -75,21 +75,31 @@ export interface AbrufWahl<T extends AbrufKandidat> {
   /** Nur die Lückentitel, ohne die regulären Fälligen (Probelauf `--nur-luecke`). */
   nurLuecke: boolean
   luecke: (id: string) => number
+  /** Serien mit künftigem Folgentermin bei uns (`mitKuenftigenFolgen`): vor allen anderen, auch ohne Anbieter und Folgenzahl. */
+  laufend?: ReadonlySet<string>
+  /** Nur die laufenden (täglicher Lauf `--nur-laufende`). */
+  nurLaufende?: boolean
   /** Negativvermerke (TMDB antwortete 404): solche Titel bleiben bis zur Altersgrenze draußen. */
   fehlt?: Record<string, Vermerk404>
 }
 
-/** Lückentitel zuerst (höchstens `LUECKE_LIMIT`, auch bei `nurLuecke`), danach die regulär Fälligen von Titeln mit Anbieter; insgesamt höchstens `limit`. */
+/** Laufende Serien zuerst, dann Lückentitel (höchstens `LUECKE_LIMIT`, auch bei `nurLuecke`), danach die regulär Fälligen von Titeln mit Anbieter; insgesamt höchstens `limit`. */
 export function waehleAbrufe<T extends AbrufKandidat>(w: AbrufWahl<T>): T[] {
   // Unbekannte Folgenzahl (laufende Langläufer wie Shin-chan) zählt für Lückentitel als Serie, regulär nicht.
   const frei = w.alle.filter((k) => !vermerkGilt(w.fehlt?.[k.id], k.tmdb?.tmdbId, w.heute, w.alterTage))
-  const serien = frei.filter((k) => (k.t.episodes ?? 2) > 1)
+  const laufend = waehleLaufende(frei, w.laufend ?? new Set(), w.bestand, w.heute)
+  if (w.nurLaufende) return laufend.slice(0, w.limit)
+  const vorn = new Set<T>(laufend)
+  const serien = frei.filter((k) => (k.t.episodes ?? 2) > 1 && !vorn.has(k))
   const grenze = Math.min(LUECKE_LIMIT, w.limit)
   const luecke = waehleLuecke(serien, w.bestand, w.luecke, grenze)
   if (w.nurLuecke) return luecke
+  for (const k of luecke) vorn.add(k)
   // Ein Eintrag ohne `en` trägt dem Bau nichts; ohne Anbieter käme er sonst nie wieder dran (Messung 02.12.2026: 5 offene Fälle).
-  const faellig = frei.filter((k) => ((k.t.streams ?? []).length > 0 || englischFehlt(w.bestand[k.id])) && (k.t.episodes ?? 0) > 1 && !luecke.includes(k))
-  return [...luecke, ...waehleFaellige(faellig, w.bestand, w.heute, w.alterTage, w.limit)].slice(0, w.limit)
+  // Läuft eine Serie ohne bekannte Folgenzahl, hält nur der erneute Abruf ihre Sendetage aktuell (Magic Knight Rayearth 2026: seit 04.11. nicht mehr gelesen, die Pause im Dezember fehlte).
+  const istSerie = (k: T): boolean => (k.t.episodes ?? (w.bestand[k.id] ? 2 : 0)) > 1
+  const faellig = frei.filter((k) => ((k.t.streams ?? []).length > 0 || englischFehlt(w.bestand[k.id])) && istSerie(k) && !vorn.has(k))
+  return [...laufend, ...luecke, ...waehleFaellige(faellig, w.bestand, w.heute, w.alterTage, w.limit)].slice(0, w.limit)
 }
 
 /** Streicht Folgenlisten, deren Kennung nicht mehr die in `tmdb-titles.json` ist (26.10.2026: Titel 161 wechselte 42814 → 21788); der Titel gilt dann als ohne Eintrag und wird neu geholt. */

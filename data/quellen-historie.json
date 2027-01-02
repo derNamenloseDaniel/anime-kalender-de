@@ -454,11 +454,19 @@
   ],
   "cafe-terrace-and-its-goddesses-s1-box": [
     {
+      "url": "https://www.anisearch.de/article/191414,the-cafe-terrace-and-its-goddesses-staffel-1-gesamtausgabe-limited-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-02",
+      "sagt": "2027-04-02",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-18",
       "sagt": "2027-02-05",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-04-02"
     },
     {
       "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
@@ -466,7 +474,7 @@
       "gesehenAm": "2026-10-03",
       "sagt": "2026-11-20",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-05"
+      "grund": "Termin laut aniSearch: 2027-04-02"
     },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
@@ -474,7 +482,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-10-02",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-05"
+      "grund": "Termin laut aniSearch: 2027-04-02"
     },
     {
       "url": "https://www.anime2you.de/news/1033082/disc-neuheiten-august-2026/",
@@ -482,7 +490,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-09-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-05"
+      "grund": "Termin laut aniSearch: 2027-04-02"
     },
     {
       "url": "https://www.anime2you.de/news/1035909/24-blu-ray-termine-verschoben/",
@@ -490,7 +498,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-09-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-05"
+      "grund": "Termin laut aniSearch: 2027-04-02"
     }
   ],
   "case-study-of-vanitas-s1-vol2": [
@@ -1142,19 +1150,19 @@
   ],
   "please-put-them-on-takamine-vol2": [
     {
-      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-12-20",
-      "sagt": "2027-02-19",
-      "stand": "aktuell"
-    },
-    {
       "url": "https://www.anisearch.de/article/191370,bitte-zieh-dich-an-takamine-vol-2-3-limited-edition-blu-ray",
       "name": "anisearch.de",
       "gesehenAm": "2026-12-06",
       "sagt": "2027-03-19",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-20",
+      "sagt": "2027-02-19",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -1162,7 +1170,7 @@
       "gesehenAm": "2026-11-07",
       "sagt": "2027-01-15",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     },
     {
       "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
@@ -1170,7 +1178,7 @@
       "gesehenAm": "2026-10-03",
       "sagt": "2026-12-18",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
@@ -1178,7 +1186,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-11-06",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     },
     {
       "url": "https://www.anime2you.de/news/1035909/24-blu-ray-termine-verschoben/",
@@ -1186,16 +1194,24 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-10-16",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-19"
+      "grund": "Termin laut aniSearch: 2027-03-19"
     }
   ],
   "im-standing-on-a-million-lives-s2-box": [
+    {
+      "url": "https://www.anisearch.de/article/204632,im-standing-on-a-million-lives-staffel-2-gesamtausgabe-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-02",
+      "sagt": "2027-05-14",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
       "sagt": "2027-02-05",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-05-14"
     },
     {
       "url": "https://www.anime2you.de/news/1035909/24-blu-ray-termine-verschoben/",
@@ -1203,7 +1219,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-12-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-02-05"
+      "grund": "Termin laut aniSearch: 2027-05-14"
     }
   ],
   "sakamoto-days-vol2": [
@@ -1895,6 +1911,12 @@
   ],
   "oshi-no-ko-s3-vol1": [
     {
+      "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1037042/oshi-no-ko-staffel-3-disc-termin/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
@@ -1903,6 +1925,12 @@
     }
   ],
   "oshi-no-ko-s3-vol2": [
+    {
+      "url": "https://www.anime2you.de/news/1085891/amazon-zwoelf-blu-ray-neuheiten-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    },
     {
       "url": "https://www.anime2you.de/news/1037042/oshi-no-ko-staffel-3-disc-termin/",
       "name": "anime2you.de",
@@ -5005,6 +5033,12 @@
   ],
   "yaiba-samurai-legend-vol-2-2027-02-19": [
     {
+      "url": "https://www.anime2you.de/news/1068751/yaiba-samurai-legend-limited-edition-design/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anisearch.de/article/214951,yaiba-samurai-legend-staffel-1-vol-2-2-limited-edition-blu-ray",
       "name": "anisearch.de",
       "gesehenAm": "2026-10-02",
@@ -5381,7 +5415,7 @@
       "name": "anime2you.de",
       "gesehenAm": "2026-12-28",
       "sagt": "2026-12-18",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://www.anime2you.de/news/1045437/30-crunchyroll-animoon-termine-verschoben/",
@@ -5617,11 +5651,18 @@
   ],
   "auto-148969-disc": [
     {
+      "url": "https://www.anisearch.de/article/216203,kubo-wont-let-me-be-invisible-gesamtausgabe-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-02",
+      "sagt": "2026-12-10",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1082946/kubo-wont-let-me-be-invisible-synchro-trailer/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-09",
       "sagt": "2026-12-10",
-      "stand": "aktuell"
+      "stand": "vermutlich-ueberholt"
     },
     {
       "url": "https://www.anime2you.de/news/1044503/kubo-wont-let-me-be-invisible-blu-ray-komplettbox/",
@@ -5629,7 +5670,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-11-19",
       "stand": "ueberholt",
-      "grund": "Jüngere Meldung nennt: 2026-12-10"
+      "grund": "Termin laut aniSearch: 2026-12-10"
     }
   ],
   "auto-113971-netflix": [
@@ -5842,11 +5883,19 @@
   ],
   "auto-166477-disc": [
     {
+      "url": "https://www.anisearch.de/article/218815,the-cafe-terrace-and-its-goddesses-staffel-2-gesamtausgabe-limited-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-02",
+      "sagt": "2027-06-18",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1072337/animoon-polyband-20-disc-verschiebungen/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-18",
       "sagt": "2027-03-19",
-      "stand": "aktuell"
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-06-18"
     },
     {
       "url": "https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/",
@@ -5854,7 +5903,7 @@
       "gesehenAm": "2026-11-07",
       "sagt": "2027-02-05",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-03-19"
+      "grund": "Termin laut aniSearch: 2027-06-18"
     },
     {
       "url": "https://www.anime2you.de/news/1056385/22-verschiebungen-animoon-crunchyroll-peppermint/",
@@ -5862,7 +5911,7 @@
       "gesehenAm": "2026-10-13",
       "sagt": "2027-01-15",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-03-19"
+      "grund": "Termin laut aniSearch: 2027-06-18"
     },
     {
       "url": "https://www.anime2you.de/news/1048218/cafe-terrace-and-its-goddesses-staffel-2-disc-termin/",
@@ -5870,7 +5919,7 @@
       "gesehenAm": "2026-10-01",
       "sagt": "2026-12-04",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-03-19"
+      "grund": "Termin laut aniSearch: 2027-06-18"
     }
   ],
   "auto-143103-kino": [
@@ -6550,11 +6599,19 @@
   ],
   "7th-prince-s2-box": [
     {
+      "url": "https://www.anisearch.de/article/218814,i-was-reincarnated-as-the-7th-prince-so-i-can-take-my-time-perfecting-my-magical-ability-staffel-2-gesamtausgabe-limited-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-02",
+      "sagt": "2027-04-02",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1048203/reincarnated-as-the-7th-prince-staffel-2-disc-termin/",
       "name": "anime2you.de",
       "gesehenAm": "2026-10-01",
-      "stand": "aktuell",
-      "sagt": "2027-02-05"
+      "sagt": "2027-02-05",
+      "stand": "ueberholt",
+      "grund": "Termin laut aniSearch: 2027-04-02"
     }
   ],
   "cr-GT00384004": [
@@ -9974,6 +10031,12 @@
   ],
   "hell-mode-staffel-1-komplettbox": [
     {
+      "url": "https://www.anime2you.de/news/1072200/anime-planet-februar-neuheiten-2027-vorbestellbar/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1071412/hell-mode-staffel-1-blu-ray-komplettbox/",
       "name": "anime2you.de",
       "gesehenAm": "2026-11-18",
@@ -13028,6 +13091,12 @@
   ],
   "dragon-ball-z-movies-box-3": [
     {
+      "url": "https://www.anime2you.de/news/1085934/dragon-ball-z-dritte-filmbox-termin/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    },
+    {
       "url": "https://www.anime2you.de/news/1087375/acht-crunchyroll-neuheiten-im-akiba-pass-shop/",
       "name": "anime2you.de",
       "gesehenAm": "2026-12-27",
@@ -13684,19 +13753,19 @@
   ],
   "please-put-them-on-takamine-vol3": [
     {
-      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
-      "name": "anime2you.de",
-      "gesehenAm": "2026-12-28",
-      "stand": "aktuell",
-      "sagt": "2027-03-19"
-    },
-    {
       "url": "https://www.anisearch.de/article/191371,bitte-zieh-dich-an-takamine-vol-3-3-limited-edition-blu-ray",
       "name": "anisearch.de",
       "gesehenAm": "2026-12-28",
       "sagt": "2027-05-14",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anime2you.de/news/1087082/22-animoon-ksm-polyband-disc-termine-verschoben/",
+      "name": "anime2you.de",
+      "gesehenAm": "2026-12-28",
+      "sagt": "2027-03-19",
       "stand": "ueberholt",
-      "grund": "Termin verschoben auf: 2027-03-19"
+      "grund": "Termin laut aniSearch: 2027-05-14"
     }
   ],
   "attack-on-titan-the-last-attack-bluray": [
@@ -14212,6 +14281,69 @@
       "name": "anime2you.de",
       "gesehenAm": "2027-01-01",
       "sagt": "2027-01-25",
+      "stand": "aktuell"
+    }
+  ],
+  "auto-175914-netflix": [
+    {
+      "url": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-02",
+      "sagt": "2027-01-25",
+      "stand": "aktuell"
+    }
+  ],
+  "dragon-ball-z-kai-prosieben-maxx-2027-01": [
+    {
+      "url": "https://www.anime2you.de/news/1090372/prosieben-maxx-holt-dragon-ball-z-kai-zurueck/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    }
+  ],
+  "iruma-kun-s1-prosieben-maxx-2027-01": [
+    {
+      "url": "https://www.anime2you.de/news/1090383/prosieben-maxx-wiederholt-iruma-kun/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    }
+  ],
+  "nukitashi-vol3": [
+    {
+      "url": "https://www.anisearch.de/article/189535,nukitashi-welcome-to-love-island-vol-3-3-limited-mediabook-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    }
+  ],
+  "labyrinth-blu-ray": [
+    {
+      "url": "https://www.anisearch.de/article/225526,labyrinth-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    }
+  ],
+  "wish-upon-the-pleiades-gesamtausgabe": [
+    {
+      "url": "https://www.anisearch.de/article/223483,wish-upon-the-pleiades-gesamtausgabe-limited-edition-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    }
+  ],
+  "farm-related-skills-komplettbox-handel": [
+    {
+      "url": "https://www.anime2you.de/news/1086234/farm-related-skills-blu-ray-komplettbox/",
+      "name": "anime2you.de",
+      "gesehenAm": "2027-01-02",
+      "stand": "aktuell"
+    },
+    {
+      "url": "https://www.anisearch.de/article/225710,ive-somehow-gotten-stronger-when-i-improved-my-farm-related-skills-gesamtausgabe-blu-ray",
+      "name": "anisearch.de",
+      "gesehenAm": "2027-01-02",
       "stand": "aktuell"
     }
   ]

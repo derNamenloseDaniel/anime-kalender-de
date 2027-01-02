@@ -1,13 +1,6 @@
 {
-  "stand": "2027-01-01",
+  "stand": "2027-01-02",
   "eintraege": [
-    {
-      "titel": "Bocchi the Rock!",
-      "id": 130003,
-      "anbieter": "disc",
-      "start": "2026-12-18",
-      "seit": "2026-11-08"
-    },
     {
       "titel": "Three-Body Animated Anthology: Parallel Realms",
       "id": 220211,
@@ -91,6 +84,13 @@
       "anbieter": "unbekannt",
       "start": "2027-01-03",
       "seit": "2026-12-04"
+    },
+    {
+      "titel": "The Eternal Fool's Words of Wisdom: A Pawsitively Fantastic Adventure",
+      "id": 207328,
+      "anbieter": "unbekannt",
+      "start": "2027-01-03",
+      "seit": "2026-12-10"
     },
     {
       "titel": "Red Riding Hood: A Detective Story",
@@ -233,7 +233,7 @@
       "seit": "2026-12-08"
     },
     {
-      "titel": "Toratsugumi: Tsugumi Project",
+      "titel": "Toratsugumi: TSUGUMI PROJECT",
       "id": 214055,
       "anbieter": "unbekannt",
       "start": "2027-01-07",
@@ -326,13 +326,6 @@
     {
       "titel": "Historié",
       "id": 205130,
-      "anbieter": "unbekannt",
-      "start": "2027-01-09",
-      "seit": "2026-12-10"
-    },
-    {
-      "titel": "The Eternal Fool's Words of Wisdom: A Pawsitively Fantastic Adventure",
-      "id": 207328,
       "anbieter": "unbekannt",
       "start": "2027-01-09",
       "seit": "2026-12-10"
@@ -583,13 +576,6 @@
       "anbieter": "unbekannt",
       "start": "2026-12-17",
       "seit": "2026-12-18"
-    },
-    {
-      "titel": "The First Order 2",
-      "id": 206283,
-      "anbieter": "unbekannt",
-      "start": "2026-12-17",
-      "seit": "2026-11-17"
     },
     {
       "titel": "Kubo Won’t Let Me Be Invisible",

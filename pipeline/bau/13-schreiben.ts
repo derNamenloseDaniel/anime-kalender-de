@@ -37,6 +37,7 @@ import { lagereCartoonHandlungenAus } from './cartoon-handlungen.ts'
 import { ergaenzeDeutscheFolgenzahl } from './deutsche-folgenzahl-einbinden.ts'
 import { jwNeinAnSeite } from './kanal-erbt-anbieter.ts'
 import { tonDerKanalWege } from './deutsch-nicht-gegen-sprach-termin.ts'
+import { setzePrimeTeileImBau } from './13-1-prime-teile.ts'
 import { kennzeichneBelegeAusDateien } from './beleg-art-laden.ts'
 import { bereinigeCrFolgenwege } from '../lib/cr-folgenweg.ts'
 import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
@@ -86,6 +87,12 @@ function setzeAnbieterStand({ releases, events, titles, meta, ohneAngebot }: Pic
   log(`Vor der Rückkehr gemessen: ${alt.size} Titel und Anbieter, ${wege} Weg(e) ohne Folgenangabe`)
 }
 
+/** „Im Angebot seit“ aus aniSearchs Erstausgabe, mit den aniSearch-Kennungen als Quelle. */
+function ergaenzeErstausgaben(titles: Map<number, Title>, releases: Release[]): void {
+  const kennungen = anisearchKennungen([...titles.values()].map((t) => ({ id: t.id, mal: t.malId })))
+  ergaenzeErstausgabeAngebot({ titles: titles.values(), releases, kennungen })
+}
+
 /** Die Ausgaben neben dem Datensatz: Wochendatei, Termine für den Worker, Patch Notes. */
 function schreibeNebenausgaben(): void {
   schreibeWochenDatei()
@@ -113,7 +120,7 @@ export function schreibeDatensatz({
 }: DatensatzEingaben, staffelSammel: StaffelSammel[] = []) {
   /* Der vorige Bestand muss vor dem ersten Schreiben von titles.json gelesen werden (`13-3-listen`). */
   const bekannteSeiten = bekannteSeitenAusBestand()
-  const { trenneQuelle, synopses, annKennungen, trailer } = schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdresse })
+  const { trenneQuelle, synopses, annKennungen, trailer } = schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdresse, istTot })
 
   const joynBelegt = belegeJoynTermine(allTitles, releases, events)
   if (joynBelegt) log(`${joynBelegt} Joyn-Termin(e) ohne ≈: Tag aus belegtem Plan, Uhrzeit = Sendeende (abgeleitet)`)
@@ -123,6 +130,7 @@ export function schreibeDatensatz({
   uebernehmeSpaeteBefunde(allTitles)
 
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
+  setzePrimeTeileImBau(allTitles, istTot) // nach Terminadressen und Kanal-Ton, vor den Belegen am Weg
   kennzeichneBelegeAusDateien(allTitles, motnTon, releases)
   bereinigeCrFolgenwege(allTitles, verweiseEntfernt) // erst hier stehen dub und dubBeleg
   streicheGesperrteBelegeImBau(allTitles)
@@ -150,8 +158,7 @@ export function schreibeDatensatz({
   ergaenzeSaetze(synopses, new Set([...slim, ...verschoben].map((t) => t.id)))
   ergaenzeDeutscheFolgenzahl(synopses, new Map([...titles.values()].map((t) => [t.id, t.episodes])))
   const releasesVorAngebot = releases.length
-  const asKennungen = anisearchKennungen([...titles.values()].map((t) => ({ id: t.id, mal: t.malId })))
-  ergaenzeErstausgabeAngebot({ titles: titles.values(), releases, kennungen: asKennungen })
+  ergaenzeErstausgaben(titles, releases)
   schreibeListen({ slim, tmdbTitles, releases, titles, istTot })
   schreibeSuchadressenImEndzustand(suchOffen, slim, offeneTerminSuchen(releases, allTitles))
   ergaenzeAngebotTermine({ events, releases, ab: releasesVorAngebot, slim, titles })

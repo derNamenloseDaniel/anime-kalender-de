@@ -20,7 +20,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "70171942": {
   "staffeln": [
@@ -126,7 +126,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "70180088": {
   "staffeln": [
@@ -276,7 +276,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "70252973": {
   "staffeln": [
@@ -392,7 +392,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "70297439": {
   "staffeln": [
@@ -784,6 +784,29 @@
   ],
   "gemeldetAm": "2026-12-26"
  },
+ "80026226": {
+  "staffeln": [
+   {
+    "seq": 1,
+    "name": "St. 1",
+    "folgen": 26,
+    "erste": 1
+   },
+   {
+    "seq": 7,
+    "name": "St. 7",
+    "folgen": 26,
+    "erste": 1
+   },
+   {
+    "seq": 8,
+    "name": "St. 8",
+    "folgen": 26,
+    "erste": 1
+   }
+  ],
+  "gemeldetAm": "2027-01-02"
+ },
  "80028732": {
   "staffeln": [
    {
@@ -1082,7 +1105,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "80057250": {
   "staffeln": [
@@ -1569,7 +1592,7 @@
     "erste": 1156
    }
   ],
-  "gemeldetAm": "2026-08-26"
+  "gemeldetAm": "2027-01-02"
  },
  "80107989": {
   "staffeln": [
@@ -3222,7 +3245,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "80240585": {
   "staffeln": [
@@ -3935,7 +3958,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81017193": {
   "staffeln": [
@@ -3963,7 +3986,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81019775": {
   "staffeln": [
@@ -4756,7 +4779,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81103133": {
   "staffeln": [
@@ -5205,7 +5228,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81246530": {
   "staffeln": [
@@ -5289,7 +5312,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81273085": {
   "staffeln": [
@@ -5435,7 +5458,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81280926": {
   "staffeln": [
@@ -5446,7 +5469,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81280998": {
   "staffeln": [
@@ -5866,7 +5889,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81398721": {
   "staffeln": [
@@ -6413,7 +6436,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81588208": {
   "staffeln": [
@@ -6491,7 +6514,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81612719": {
   "staffeln": [
@@ -6646,7 +6669,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81642998": {
   "staffeln": [
@@ -6741,6 +6764,23 @@
    }
   ],
   "gemeldetAm": "2026-08-22"
+ },
+ "81684733": {
+  "staffeln": [
+   {
+    "seq": 1,
+    "name": "St. 1",
+    "folgen": 11,
+    "erste": 1
+   },
+   {
+    "seq": 2,
+    "name": "St. 2",
+    "folgen": 13,
+    "erste": 12
+   }
+  ],
+  "gemeldetAm": "2027-01-02"
  },
  "81685150": {
   "staffeln": [
@@ -6937,7 +6977,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81732000": {
   "staffeln": [
@@ -6976,7 +7016,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81788312": {
   "staffeln": [
@@ -7071,7 +7111,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "81943491": {
   "staffeln": [
@@ -7188,7 +7228,7 @@
     "erste": 1
    }
   ],
-  "gemeldetAm": "2027-01-01"
+  "gemeldetAm": "2027-01-02"
  },
  "82145299": {
   "staffeln": [

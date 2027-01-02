@@ -17,7 +17,7 @@
  *
  * Läuft automatisch nach `npm run build`.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SYNOPSEN_DATEIEN } from '../shared/synopsis-gruppe.ts'
@@ -52,6 +52,7 @@ import { schreibeAnsichtSeiten } from './lib/ansicht-seiten.ts'
 import { schreibeRohbauten } from './lib/rohbauten.ts'
 import { ladeTitelStartBauer, titelStartElement, titelStartMarke } from './lib/titel-start-seite.ts'
 import { ohneReiterListen } from '../tools/vite-vorladen.ts'
+import { alteSeitenAdressen, ladeAlteSeiten } from './lib/alte-seiten.ts'
 
 const DIST = resolve(ROOT, 'dist')
 /** Kennung des Standard-Vorschaubilds zum gebauten Bestand — dieselbe Rechnung wie `build-og.ts`, damit Bild und `?v=` zusammenpassen. */
@@ -172,6 +173,7 @@ function schreibeAlleTitelSeiten(akVon: AkVon, kennungsZeilen: KennungsZeile[], 
   schreibeTitelSeiten([...mitAk, ...cartoonSeiten], rahmen, umfeld)
 
   leiteAlteAdressenUm(akVon, kennungsZeilen, rahmen, cartoonSeiten, new Set([...mitAk, ...cartoonSeiten].map((s) => s.adresse)))
+  leiteAlteSeitenUm(akVon, titelListe, cartoons)
   log(`${titelListe.length} Titel-Seiten und ${cartoons.length} Cartoon-Seiten, Übersicht und Startseite geschrieben`)
   const buchstaben = schreibeVerzeichnis(DIST, rahmen, angeboten.map(({ t, adresse }) => ({ name: titelName(t), adresse, belegt: synchroBelegt(t) })))
   writeSitemap(angeboten.map(({ t, adresse }) => ({ slug: adresse, lastmod: titelAenderung(t, rahmen.jeTitel.get(t.id) ?? [], rahmen.today) })), verzeichnisAdressen(buchstaben))
@@ -190,8 +192,23 @@ function leiteAlteAdressenUm(akVon: AkVon, kennungsZeilen: KennungsZeile[], rahm
     cartoons: readJson<Record<string, CartoonEintrag>>('data/cartoons.json', {}),
     fruehere: readJson<[number, string][]>('data/cartoon-alte-adressen.json', []),
     akVon,
+    westlicheSeiten: new Map(cartoonSeiten.map(({ t, adresse }) => [t.id, adresse])),
   }), seiten, new Set([...zurueckgestellt().ids].map(akVon)))
   log(`Weiterleitungen: ${zahl.seite} zur Titelseite, ${zahl.panel} zum Panel`)
+}
+
+/** Adressen, unter denen ein Titel früher stand (`data/alte-seiten.json`): zu seiner Seite von heute, ohne Seite zu seinem Panel. Was es unter der Adresse schon gibt, bleibt. */
+function leiteAlteSeitenUm(akVon: AkVon, anime: Title[], westliche: Title[]): void {
+  const ohneSynchro = readJson<Pick<Title, 'id'>[]>('public/data/ohne-synchro-namen.json', [])
+  const alte = alteSeitenAdressen(ladeAlteSeiten(), {
+    umzug: readJson<[number, number][]>('data/cartoon-umzug.json', []),
+    akVon,
+    imBestand: new Set([...anime, ...ohneSynchro, ...liesWestliche()].map((t) => akVon(t.id))),
+    westlicheSeiten: new Map(westliche.map((t) => [t.id, t.slug])),
+  }).filter(({ von }) => !existsSync(resolve(DIST, teilenPfad(von), 'index.html')))
+  const seiten = new Set([...anime.map((t) => String(akVon(t.id))), ...westliche.map((t) => t.slug)])
+  const zahl = schreibeUmleitungen(DIST, alte, seiten)
+  log(`Verlassene Titelseiten: ${zahl.seite} zur heutigen Seite, ${zahl.panel} zum Panel`)
 }
 
 /** Eine Seite je Titel: Hat er Termine, trägt sie den nächsten (sonst den letzten) samt der übrigen; sonst die schlichte Titelseite. */

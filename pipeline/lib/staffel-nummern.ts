@@ -1,12 +1,22 @@
 import { ausstrahlungsZeit, istWerbeEintrag, staffelBeschriftungen } from '../../shared/titles.ts'
 
-export type Reiheneintrag = { id: number; name: string; format?: string; beiwerk?: boolean; jpYear?: number; jpStart?: string }
+export type Reiheneintrag = { id: number; name: string; format?: string; beiwerk?: boolean; jpYear?: number; jpStart?: string; episodes?: number | null }
 
 /** Die Reihe je Titel aus `franchises.json` (Schlüssel: Kennung jedes Glieds). */
 export function reiheJeTitel(reihen: Record<string, Reiheneintrag[]>): Map<number, Reiheneintrag[]> {
   const reiheVon = new Map<number, Reiheneintrag[]>()
   for (const r of Object.values(reihen)) for (const m of r) reiheVon.set(m.id, r)
   return reiheVon
+}
+
+/**
+ * Reihenfolge in der Reihe; nennt ein Glied nur sein Jahr, kommt es nach den datierten desselben Jahrs (02.01.2027, Miraculous: aniSearch datiert
+ * Staffel 4 auf die koreanische Ausstrahlung vom 26.12.2022, Staffel 5 nennt nur 2022 und stand davor; beide haben 26 Folgen). `hauptStaffeln`
+ * bleibt bei `ausstrahlungsZeit`, damit ihre Zählung zu `staffelBeschriftungen` passt (Arifureta: Picture Drama nur mit Jahr).
+ */
+export function nachStart(a: Reiheneintrag, b: Reiheneintrag): number {
+  const platz = (m: Reiheneintrag): string => m.jpStart ?? `${ausstrahlungsZeit(m)}-99`
+  return platz(a).localeCompare(platz(b)) || a.id - b.id
 }
 
 /** Die Serien einer Reihe in Ausstrahlungsreihenfolge, ohne Beiwerk und Werbung. */
@@ -43,6 +53,9 @@ export function staffelNummern(reihe: Reiheneintrag[]): Map<number, number> {
     if (b) return void aus.set(m.id, Number(b[1]))
     const rest = m.name.startsWith(kopf) ? m.name.slice(kopf.length).trim() : ''
     if (/^\d+$/.test(rest)) return void aus.set(m.id, Number(rest))
+    /* „Super Wings (Staffel 2)“: aniSearchs Klammer, direkt hinter dem Reihennamen (01.01.2027). */
+    const klammer = /^\(Staffel (\d+)\)$/.exec(rest)
+    if (klammer) return void aus.set(m.id, Number(klammer[1]))
     /* Römisch wie „Mob Psycho 100 II" / „III" (18.09.2026: Daniels Meldungen blieben sonst liegen). */
     const roemisch: Record<string, number> = { II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 }
     if (roemisch[rest.toUpperCase()]) return void aus.set(m.id, roemisch[rest.toUpperCase()]!)

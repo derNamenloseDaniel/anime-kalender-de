@@ -1,0 +1,17 @@
+[
+  {"name":"Kontrolle (unmutiert)","aenderungen":[],"tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"jeder Anbieter zaehlt","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":"z.plattform !== 'primevideo' || !z.seite","ersetze":"!z.seite","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"ohne gelesene Seite weiter","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":"if (z.plattform !== 'primevideo' || !z.seite) continue","ersetze":"if (z.plattform !== 'primevideo') continue","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"geratene Folge zaehlt","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":"f?.grund !== 'titel' || f.titel === undefined","ersetze":"f?.titel === undefined","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"Auftrag ohne bekannte Reihe zaehlt","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":"eigene === undefined || ","ersetze":"","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"Ziel ohne bekannte Reihe zaehlt","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":"andere === undefined || ","ersetze":"","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"gleiche Reihe zaehlt","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":" || eigene === andere","ersetze":"","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"andere Reihe zaehlt nicht","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":"eigene === andere","ersetze":"eigene !== andere","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"Titel ohne Reihe ohne Ersatz","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":"t.franchiseId ?? t.id","ersetze":"t.franchiseId!","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"Seite fehlt im Schluessel","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":"`${z.titleId} ${z.seite}`","ersetze":"`${z.titleId}x${Math.random()}`","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"leere Warnung","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":"if (!funde.length) return undefined","ersetze":"","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"Ziel fehlt im Hinweis","datei":"pipeline/lib/prime-seite-fremde-folgen.ts","suche":" (gehört zu ${f.gehoertZu})","ersetze":"","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"Wache druckt den Hinweis nicht","datei":"pipeline/check-zuordnung-fremd-bestand.ts","suche":"if (folgenHinweis) console.log(folgenHinweis)","ersetze":"void folgenHinweis","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"Wache liest Cartoons nicht","datei":"pipeline/check-zuordnung-fremd-bestand.ts","suche":"...lies<SeitenTitel[]>('public/data/cartoons.json', [])","ersetze":"","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]},
+  {"name":"Wache liest Folgen nicht","datei":"pipeline/check-zuordnung-fremd-bestand.ts","suche":"lies<FolgenHerkunft>('data/folgen-zuordnung.json', {})","ersetze":"{}","tests":["npx tsx pipeline/check-prime-seite-fremde-folgen.ts"]}
+]

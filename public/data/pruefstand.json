@@ -1,29 +1,21 @@
 {
- "erzeugtAm": "2027-01-01T18:52:32.480Z",
+ "erzeugtAm": "2027-01-02T12:45:22.462Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1586,
-   "gesamt": 1617,
-   "offen": 31,
-   "ohneSeite": 6,
+   "gemeldet": 1597,
+   "gesamt": 1625,
+   "offen": 28,
+   "ohneSeite": 4,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
-    "https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video",
     "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
-    "https://www.amazon.de/s?k=Bikini%20Warriors&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/B0HKLZZ54Y",
+   "ziel": "https://www.amazon.de/gp/video/detail/B0HKK838BT",
    "ziele": [
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0HKLZZ54Y",
-     "titel": "Devils' Crest",
-     "seit": "2027-01-01",
-     "erneut": "Fällig seit 01.01.: Folge 10 mit deutschem Ton da? Bitte melden"
-    },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HKK838BT",
      "titel": "The Detective Is Already Dead: Staffel 2 (The Detective Is Already Dead Season 2)",
@@ -53,9 +45,39 @@
      "erneut": "Seit 01.01. nur laut Anime2You: Titel mit deutschem Ton da? Bitte melden"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/B0FDRD62BF",
+     "titel": "Call of the Night: Season 2 (Call of the Night Season 2)",
+     "seit": "2027-01-02",
+     "erneut": "Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-08-31 deutschen Ton und tut es seit 2027-01-02 nicht mehr — bitte gegenprüfen"
+    },
+    {
      "url": "https://www.amazon.de/gp/video/detail/B0FF9V23Y4",
      "titel": "Kaiju No. 8: Staffel 2 (Kaiju No. 8 Season 2)",
      "erneut": "Zuordnung: Der Beleg nennt Folgen bis 12, unser Titel hat 11 — bitte die Folgen hier melden, damit ihre Titel zeigen, welche Folge wohin gehört"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CK4HJ1LT",
+     "titel": "Ragna Crimson",
+     "seit": "2027-01-02",
+     "erneut": "Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-08-31 deutschen Ton und tut es seit 2027-01-02 nicht mehr — bitte gegenprüfen"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0DVB75FLS",
+     "titel": "Strike Witches: Road to Berlin",
+     "seit": "2027-01-02",
+     "erneut": "Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-11-29 deutschen Ton und tut es seit 2027-01-02 nicht mehr — bitte gegenprüfen"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CXYFJM2C",
+     "titel": "Peter Grill and the Philosopher’s Time (Peter Grill and the Philosopher's Time)",
+     "seit": "2027-01-02",
+     "erneut": "Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-10-23 deutschen Ton und tut es seit 2027-01-02 nicht mehr — bitte gegenprüfen"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CGQ64WRN",
+     "titel": "Dragon Quest: The Adventure of Dai",
+     "seit": "2026-10-25",
+     "erneut": "Wiedervorlage: Das „nein“ vom 2026-09-16 stammt aus der Zeit vor Version 4.32.1, bitte einmal nachmessen"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CH86XWR9",
@@ -63,7 +85,7 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/dp/B0FXJQFN8R",
+     "url": "https://www.amazon.de/gp/video/detail/B0FXJQFN8R",
      "titel": "The Dragon Dentist",
      "seit": "2027-01-01",
      "erneut": "Wiedervorlage: Deutsch gemeldet am 25.08., danach galt die Seite als in der Region nicht verfügbar; seitdem nicht mehr angesehen — bitte erneut melden"
@@ -91,10 +113,6 @@
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
     },
     {
-     "url": "https://www.amazon.de/gp/video/detail/B0BZMRKTLL",
-     "titel": "Alibaba und die 40 Räuber (Ali Baba and the Forty Thieves)"
-    },
-    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.750ec778-8de2-4686-89f3-b5622878b2e0",
      "titel": "Trolls - Die Party geht weiter! (Trolls: The Beat Goes On!)",
      "hinweis": "Staffeln unklar: TMDB zählt 103 Folgen insgesamt, der Anbieter kann sie anders schneiden"
@@ -115,6 +133,11 @@
      "hinweis": "Staffeln unklar: TMDB zählt 40 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.c4941261-07b6-47e2-b319-6ee2a3871f01",
+     "titel": "PopPixie",
+     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.f345ef8c-80ca-40af-96e0-8abc424b68bf",
      "titel": "Fünf Freunde - Für alle Fälle (Famous 5: On the Case)",
      "hinweis": "Staffeln unklar: TMDB zählt 26 Folgen insgesamt, der Anbieter kann sie anders schneiden"
@@ -124,7 +147,7 @@
      "titel": "Blade Runner 2022 - Blackout (ブレードランナー ブラックアウト 2022)"
     }
    ],
-   "naechster": "Devils' Crest",
+   "naechster": "The Detective Is Already Dead: Staffel 2 (The Detective Is Already Dead Season 2)",
    "bekannt": {
     "B0FC7GPC31": 13,
     "B0DGGZSKRM": 13,
@@ -151,6 +174,8 @@
     "B0H4NHJPMJ": 25,
     "B00WZUS3EI": 26,
     "B0CHH6TTQ6": 24,
+    "B09KX2VLPR": 24,
+    "B0DMQHKWPJ": 12,
     "B0DJD3V2W9": 12,
     "B0G2P8B9N7": 48,
     "B0G5D2R3N5": 52,
@@ -209,16 +234,16 @@
     "B0CH5VT86J": 23,
     "B0CZM9P2SK": 12,
     "B0CHN32WSN": 25,
-    "B0HB4LWHTH": 12,
     "B0CJQDS7KZ": 12,
     "B0FX5S5ZV1": 12,
     "B0DMDWHYBC": 24,
     "B0GZ5Q2Z5F": 12,
     "B0DHCNTKCR": 12,
+    "B0CJCL64CK": 12,
     "B0CH5Y7YDV": 12,
     "B0CH4WG3W1": 13,
     "B0883CSMBB": 13,
-    "B0CGHWFC5C": 24,
+    "B0GJ5H3GVC": 24,
     "B0FDRC8B5Q": 12,
     "B0CHKG67BC": 12,
     "B0DNDCFJ4N": 12,
@@ -237,11 +262,11 @@
     "B0F14S6334": 12,
     "0GZZW2CDSPJY95EL7FSWFDN6V2": 13,
     "B0GXK7RJFW": 39,
+    "B0BYTCRC1M": 13,
     "B0F4VGY2QP": 12,
     "B0CH8YTK4T": 12,
     "B0CGZYFTW2": 13,
     "B0CHQJ1TMK": 12,
-    "B0CGLYLYFZ": 10,
     "B0CJJHX83T": 10,
     "B0F5J5JTSL": 10,
     "B0B8Q9YCN5": 12,
@@ -251,6 +276,7 @@
     "B0D19WGZ6Z": 12,
     "B08HSHY3QF": 13,
     "B0DJBMLXCY": 8,
+    "B0DNGCWNTR": 12,
     "B0CH8Y33YD": 12,
     "B0CH9DBWF7": 12,
     "B0CHG2BMHJ": 12,
@@ -262,6 +288,7 @@
     "B0B8T48JNZ": 13,
     "B0FV2DT45Q": 12,
     "B0DFH48ZSP": 12,
+    "B0HLSJNZNQ": 12,
     "B0CH3V1LLS": 24,
     "B0CH889WXL": 12,
     "B0FY44LDNK": 1,
@@ -280,6 +307,7 @@
     "B0F2JH4Y5M": 13,
     "B0CHN38LC1": 13,
     "B0B5M7HJ1K": 24,
+    "B0CX8P2X35": 12,
     "B0CFK9Z37P": 13,
     "B0CW36HBFY": 12,
     "0JGAZGWGB8P5U7ATA79IKTYIF8": 12,
@@ -290,6 +318,7 @@
     "B0D2D9Z3NR": 13,
     "B0CJHHPC2F": 12,
     "B0C7NSMB25": 12,
+    "B0CHN2GW12": 10,
     "B07XYDCVFK": 12,
     "B0G29XKNY3": 1,
     "B0CJN3VCHV": 12,
@@ -340,6 +369,7 @@
     "B0CH3B7PZG": 12,
     "B0CGW75JRG": 12,
     "B0CB214NHF": 12,
+    "B0CHQ4LRQ3": 24,
     "B0CH7KYKTZ": 12,
     "B0CK5QPP1M": 2,
     "B0B8SLRX6J": 12,
@@ -354,6 +384,7 @@
     "B0B6SVRZSS": 12,
     "B0CWF24FSQ": 12,
     "B0CGZWVSN5": 24,
+    "B0DXV8Q1CP": 13,
     "B0CHMFRBLB": 12,
     "B0C9THMX4D": 12,
     "B0B6GH3ZK4": 20,
@@ -368,7 +399,7 @@
     "B0CH3D7TB3": 20,
     "B0CHK764MZ": 21,
     "B0D88C7894": 25,
-    "B0CJLB4CMP": 25,
+    "B0CJLTMLBT": 25,
     "B0CKHPSM81": 12,
     "B0CGXBG9KL": 1,
     "B0CHQ53547": 12,
@@ -397,6 +428,7 @@
     "B0CJP8Z668": 12,
     "B0DHKSQW3Z": 25,
     "B0CK2PTL73": 25,
+    "B0HCDFWTJB": 12,
     "B0CGTHDMWV": 12,
     "B0CGPJ4GTS": 12,
     "B0H4C7LCXK": 24,
@@ -417,6 +449,7 @@
     "B0CG88BR31": 12,
     "B0CXF97V2H": 12,
     "B0CKC2M8TX": 13,
+    "B0CJ5P7PRX": 12,
     "B0CJG3W6R5": 12,
     "B0CWVNK2GG": 12,
     "B0CM966R9V": 24,
@@ -493,15 +526,21 @@
     "B0GKC61P6D": 12,
     "B0HC399JMG": 12,
     "B0GKYCLCZQ": 12,
-    "B0HKCYH1C6": 1
+    "B0HKCYH1C6": 1,
+    "B0CB1VTN1K": 7,
+    "B0C94H534K": 13,
+    "B0CKBMLDTL": 20,
+    "B0CPNYBKD5": 26,
+    "B0H1Z6HM7X": 10,
+    "B0HDZW826S": 13
    }
   },
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 1009,
-   "gesamt": 1111,
-   "offen": 102,
+   "gemeldet": 1005,
+   "gesamt": 1061,
+   "offen": 56,
    "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81272431",
    "ziele": [
@@ -510,21 +549,6 @@
      "titel": "Numberblocks",
      "staffeln": [
       1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80107103",
-     "titel": "One Piece",
-     "seit": "2027-01-01",
-     "staffeln": [
-      1,
-      2,
-      3,
-      4,
-      38,
-      39,
-      40
      ],
      "film": false
     },
@@ -540,7 +564,12 @@
     {
      "url": "https://www.netflix.com/title/81684733",
      "titel": "Oshi no Ko: Mein Star",
-     "seit": "2026-08-22",
+     "seit": "2026-10-15",
+     "staffeln": [
+      1,
+      2,
+      3
+     ],
      "film": false
     },
     {
@@ -567,11 +596,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/82030192",
-     "titel": "Yaiba: Samurai Legend",
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/81642888",
      "titel": "Urusei Yatsura",
      "seit": "2026-10-15",
@@ -587,6 +611,16 @@
      "seit": "2026-10-21",
      "staffeln": [
       1
+     ],
+     "film": false
+    },
+    {
+     "url": "https://www.netflix.com/title/81249833",
+     "titel": "Vinland Saga",
+     "seit": "2027-01-02",
+     "staffeln": [
+      1,
+      2
      ],
      "film": false
     },
@@ -643,22 +677,6 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/80026226",
-     "titel": "Paw Patrol: Helfer auf vier Pfoten",
-     "hinweis": "Staffeln unklar: TMDB zählt 581 Folgen insgesamt, der Anbieter kann sie anders schneiden",
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/70155547",
-     "titel": "SpongeBob Schwammkopf",
-     "staffeln": [
-      8,
-      9,
-      11
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/70177040",
      "titel": "Danger Mouse · …177040",
      "hinweis": "Staffeln unklar: TMDB zählt 89 Folgen insgesamt, der Anbieter kann sie anders schneiden",
@@ -668,39 +686,8 @@
      "url": "https://www.netflix.com/title/70234440",
      "titel": "My Little Pony - Freundschaft ist Magie",
      "staffeln": [
-      2,
       3,
       4
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/70243420",
-     "titel": "Die fantastische Welt von Gumball",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/70254353",
-     "titel": "Kleine Prinzessin",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80014749",
-     "titel": "Rick and Morty",
-     "staffeln": [
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
      ],
      "film": false
     },
@@ -734,8 +721,7 @@
      "url": "https://www.netflix.com/title/80057171",
      "titel": "Luna Petunia",
      "staffeln": [
-      2,
-      3
+      2
      ],
      "film": false
     },
@@ -745,14 +731,6 @@
      "staffeln": [
       2,
       3
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80108159",
-     "titel": "Fragestunde mit den StoryBots",
-     "staffeln": [
-      2
      ],
      "film": false
     },
@@ -768,21 +746,6 @@
      "url": "https://www.netflix.com/title/80117560",
      "titel": "Trolls - Die Party geht weiter!",
      "staffeln": [
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80124711",
-     "titel": "Die Supermonster",
-     "staffeln": [
-      2,
       3
      ],
      "film": false
@@ -838,51 +801,8 @@
      "film": false
     },
     {
-     "url": "https://www.netflix.com/title/80213643",
-     "titel": "Chips und Toffel",
-     "staffeln": [
-      2,
-      3,
-      4
-     ],
-     "film": false
-    },
-    {
      "url": "https://www.netflix.com/title/80227705",
      "titel": "Pettersson und Findus",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81033141",
-     "titel": "Mighty Express",
-     "staffeln": [
-      5,
-      6
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81047300",
-     "titel": "Ein Lustiges Hundeleben",
-     "staffeln": [
-      3
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81050118",
-     "titel": "LEGO Friends - Freundinnen auf Mission",
-     "staffeln": [
-      2
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/81099976",
-     "titel": "Titipo: Der kleine Zug",
      "staffeln": [
       2
      ],
@@ -916,8 +836,7 @@
      "url": "https://www.netflix.com/title/81580433",
      "titel": "Emily Erdbeer",
      "staffeln": [
-      1,
-      2
+      1
      ],
      "film": false
     },
@@ -991,8 +910,8 @@
   {
    "name": "Disney+",
    "plattform": "disneyplus",
-   "gemeldet": 351,
-   "gesamt": 352,
+   "gemeldet": 336,
+   "gesamt": 337,
    "offen": 1,
    "ohneSeite": 15,
    "ziel": "https://www.disneyplus.com/browse/entity-b4164759-c6f0-4a75-a66b-ea37ab71ab6a",
@@ -1039,10 +958,10 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 4,
-   "offen": 4,
+   "gesamt": 2,
+   "offen": 2,
    "titel": 0,
-   "ohneSeite": 4,
+   "ohneSeite": 2,
    "ziel": "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
    "ziele": [
     {
@@ -1052,19 +971,11 @@
     {
      "url": "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
      "titel": "Basilisk: Chronik der Koga-Ninja"
-    },
-    {
-     "url": "https://www.amazon.de/s?k=Bikini%20Warriors&i=instant-video",
-     "titel": "Bikini Warriors"
-    },
-    {
-     "url": "https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video",
-     "titel": "Eureka Seven"
     }
    ],
    "naechster": "Appleseed XIII: Tartaros",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 10
+   "ungeklaert": 12
   }
  ]
 }

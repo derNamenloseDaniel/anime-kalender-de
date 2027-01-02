@@ -16,11 +16,15 @@ export function liveArgument(argv) {
   return url.origin
 }
 
-/** Was mit einer Anfrage geschieht: `weiter` (echte Adresse, unverändert), `kulisse` (events.json bekommt die Saal-Kulisse), `ersatz` (fremdes Ziel: Bild aus dem festen Ersatz), `ignorieren` (kein http). */
+/** Die dünne Termindatei (`shared/termin-duenn.ts`): Ohne sie holt die Seite `events.json`, und nur dort steht die Kulisse. */
+export const DUENNE_TERMINE = '/data/events-duenn.json'
+
+/** Was mit einer Anfrage geschieht: `weiter` (echte Adresse, unverändert), `kulisse` (events.json bekommt die Saal-Kulisse), `fehlt` (die dünnen Termine: 404), `ersatz` (fremdes Ziel: Bild aus dem festen Ersatz), `ignorieren` (kein http). */
 export function liveAktion(anfrageUrl, basis) {
   const url = new URL(anfrageUrl)
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return 'ignorieren'
   if (url.origin !== basis) return 'ersatz'
+  if (url.pathname.endsWith(DUENNE_TERMINE)) return 'fehlt'
   return url.pathname.endsWith('/data/events.json') ? 'kulisse' : 'weiter'
 }
 
@@ -44,6 +48,7 @@ export const ERSATZ_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="200" h
 export async function antworteLive(route, basis, kulisse) {
   const aktion = liveAktion(route.request().url(), basis)
   if (aktion === 'ersatz') return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: ERSATZ_SVG })
+  if (aktion === 'fehlt') return route.fulfill({ status: 404, body: '' })
   if (aktion !== 'kulisse') return route.continue()
   const antwort = await route.fetch()
   return route.fulfill({ response: antwort, body: kulisse(await antwort.body()) })

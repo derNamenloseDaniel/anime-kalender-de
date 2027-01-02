@@ -9,11 +9,20 @@ export function reiheJeTitel(reihen: Record<string, Reiheneintrag[]>): Map<numbe
   return reiheVon
 }
 
+/**
+ * Reihenfolge in der Reihe; nennt ein Glied nur sein Jahr, kommt es nach den datierten desselben Jahrs (02.01.2027, Miraculous: aniSearch datiert
+ * Staffel 4 auf die koreanische Ausstrahlung vom 26.12.2022, Staffel 5 nennt nur 2022 und stand davor; beide haben 26 Folgen).
+ */
+export function nachStart(a: Reiheneintrag, b: Reiheneintrag): number {
+  const platz = (m: Reiheneintrag): string => m.jpStart ?? `${ausstrahlungsZeit(m)}-99`
+  return platz(a).localeCompare(platz(b)) || a.id - b.id
+}
+
 /** Die Serien einer Reihe in Ausstrahlungsreihenfolge, ohne Beiwerk und Werbung. */
 export const hauptStaffeln = (reihe: Reiheneintrag[]): Reiheneintrag[] =>
   reihe
     .filter((m) => (m.format === 'TV' || m.format === 'ONA') && !m.beiwerk && !istWerbeEintrag(m))
-    .sort((a, b) => ausstrahlungsZeit(a).localeCompare(ausstrahlungsZeit(b)) || a.id - b.id)
+    .sort(nachStart)
 
 /**
  * Staffelnummer je Hauptstaffel einer Reihe — nur wenn die Reihe mehr als eine hat.

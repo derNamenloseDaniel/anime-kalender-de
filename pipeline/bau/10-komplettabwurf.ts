@@ -10,6 +10,9 @@ import type { Geschichten } from '../../shared/news-typen.ts'
 import { loadDubChecks, neinHandbelege, roheHandbelege } from '../lib/dub-confirmed.ts'
 import { markiereExklusiv } from './exklusiv-markieren.ts'
 import { schreibeNachOriginal } from './synchro-nach-original.ts'
+import { ladeOriginalTermine } from '../lib/original-termine.ts'
+import { FOLGENTAGE_DATEI, setzeFolgentage } from '../lib/prime-folgentage.ts'
+import { adresseDesWegs } from './13-1-termin-adressen.ts'
 
 /**
  * Hat Crunchyroll die ganze Staffel auf einmal gebracht? Belegt ist nur die letzte Folge als einzige Kachel: Ihre Nummer
@@ -67,6 +70,9 @@ export function rolleTermineAusMitKomplettabwurf(
   const pruefungen = (quelle.pruefungen ?? (() => synchroPruefungen(roheHandbelege())))()
   markiereErstausgabe({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })
   markiereExklusiv({ alle: args.releases, pruefen: args.releases, titles: args.titles, handNein, pruefungen })
-  schreibeNachOriginal(args.releases, quelle.tmdb ?? readJson('data/tmdb-folgen.json', {}))
+  /* Erst alle beobachteten Tage, dann die Tabelle: Sie misst den Abstand an ihnen. Bis zum 02.01.2027 kamen die Prime-Tage danach, und „Die sieben Ritter …“ stand in der Sendepause mit Folge 13 im Kalender. */
+  const mitFolgentagen = setzeFolgentage(args.releases, readJson(FOLGENTAGE_DATEI, {}), (r) => adresseDesWegs(r, args.titles.get(r.titleId)) ?? r.platformUrl)
+  if (mitFolgentagen.length) log(`${mitFolgentagen.length} Prime-Wochenserie(n) mit gemessenen Folgentagen: ${mitFolgentagen.join(', ')}`)
+  schreibeNachOriginal(args.releases, quelle.tmdb ?? readJson('data/tmdb-folgen.json', {}), ladeOriginalTermine())
   return (quelle.rolle ?? rolleTermineAus)(args)
 }

@@ -600,13 +600,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt schluessel (1. von 1)",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:41 Parameter am Aufrufort entfernt schluessel (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
         "suche": "schluessel([film.titleOrig, film.titleDe])",
         "ersetze": "schluessel()",
-        "zeile": 36
+        "zeile": 41, "zeilentext": "return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))"
       }
     ],
     "tests": [
@@ -628,13 +628,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt anime.nachName.get (1. von 1)",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:41 Parameter am Aufrufort entfernt anime.nachName.get (1. von 1)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
         "suche": "anime.nachName.get(s)",
         "ersetze": "anime.nachName.get()",
-        "zeile": 36
+        "zeile": 41, "zeilentext": "return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))"
       }
     ],
     "tests": [
@@ -642,13 +642,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Argumente getauscht passt",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:41 Argumente getauscht passt",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
         "suche": "passt(film, t)",
         "ersetze": "passt(t, film)",
-        "zeile": 36
+        "zeile": 41, "zeilentext": "return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))"
       }
     ],
     "tests": [
@@ -656,13 +656,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt passt (1. von 2)",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:41 Parameter am Aufrufort entfernt passt (1. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
         "suche": "passt(film, t)",
         "ersetze": "passt(t)",
-        "zeile": 36
+        "zeile": 41, "zeilentext": "return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))"
       }
     ],
     "tests": [
@@ -670,13 +670,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Parameter am Aufrufort entfernt passt (2. von 2)",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:41 Parameter am Aufrufort entfernt passt (2. von 2)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
         "suche": "passt(film, t)",
         "ersetze": "passt(film)",
-        "zeile": 36
+        "zeile": 41, "zeilentext": "return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))"
       }
     ],
     "tests": [
@@ -684,13 +684,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Argument → Nachbar passt (1. durch 2.)",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:41 Argument → Nachbar passt (1. durch 2.)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
         "suche": "passt(film, t)",
         "ersetze": "passt(t, t)",
-        "zeile": 36
+        "zeile": 41, "zeilentext": "return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))"
       }
     ],
     "tests": [
@@ -698,13 +698,13 @@
     ]
   },
   {
-    "name": "pipeline/lib/animationsfilm-zwilling.ts:36 Argument → Nachbar passt (2. durch 1.)",
+    "name": "pipeline/lib/animationsfilm-zwilling.ts:41 Argument → Nachbar passt (2. durch 1.)",
     "aenderungen": [
       {
         "datei": "pipeline/lib/animationsfilm-zwilling.ts",
         "suche": "passt(film, t)",
         "ersetze": "passt(film, film)",
-        "zeile": 36
+        "zeile": 41, "zeilentext": "return schluessel([film.titleOrig, film.titleDe]).some((s) => (anime.nachName.get(s) ?? []).some((t) => passt(film, t)))"
       }
     ],
     "tests": [

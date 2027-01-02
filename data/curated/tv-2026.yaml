@@ -423,6 +423,48 @@
     - https://www.anime2you.de/news/1079536/
     - https://www.anime2you.de/news/1087072/
 
+# Dragon Ball Z Kai — Anime2You 1090372 (30.12.2026): „startet am 19. Januar 2027 um 17:45 Uhr mit der ersten Episode auf ProSieben MAXX. Ab dem 20. Januar 2027 ist
+# der Anime jeweils von Montag bis Freitag ab 17:15 Uhr in Doppelfolgen zu sehen.“ Die ersten 97 Folgen sind dieser Titel, „The Final Chapters“ führen wir eigen.
+- slug: dragon-ball-z-kai-prosieben-maxx-2027-01
+  anilistId: 6033
+  search: "Dragon Ball Kai"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2027-01-19"
+    time: "17:15"
+    zeiten: { 1: "17:45" }
+    episodeCount: 97
+    wochentage: [1, 2, 3, 4, 5]
+    folgenJeSendetag: 2
+    observed:
+      1: "2027-01-19"
+      2: "2027-01-20"
+      3: "2027-01-20"
+  hinweis: "Wiederholung ab Folge 1, ab dem 20. Januar zwei Folgen am Stück ab 17:15 Uhr."
+  sources:
+    - https://www.anime2you.de/news/1090372/prosieben-maxx-holt-dragon-ball-z-kai-zurueck/
+
+# Welcome to Demon School! Iruma-kun, Staffel 1 — Anime2You 1090383 (30.12.2026): „ab dem 22. Januar 2027 jeweils von Montag bis Freitag um 16:45 Uhr erneut mit
+# deutscher Sprachfassung auf ProSieben MAXX“, „23-teiligen ersten Staffel“.
+- slug: iruma-kun-s1-prosieben-maxx-2027-01
+  anilistId: 107693
+  search: "Mairimashita! Iruma-kun"
+  platform: tv
+  sender: ProSieben MAXX
+  releaseType: weekly
+  schedule:
+    firstEpisodeDate: "2027-01-22"
+    time: "16:45"
+    episodeCount: 23
+    wochentage: [1, 2, 3, 4, 5]
+    observed:
+      1: "2027-01-22"
+  hinweis: "Wiederholung der ersten Staffel, montags bis freitags."
+  sources:
+    - https://www.anime2you.de/news/1090383/prosieben-maxx-wiederholt-iruma-kun/
+
 # Higurashi GOU — Anime2You 1082964 (10.12.2026): „startet demzufolge am 28. Dezember 2026 und läuft fortan jeden Montag ab 21:45 Uhr in Doppelfolgen auf ProSieben FUN“,
 # „erneut mit deutscher Vertonung“, „Alle 24 Episoden“.
 - slug: higurashi-gou-prosieben-fun

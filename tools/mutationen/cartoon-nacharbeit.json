@@ -15,5 +15,5 @@
   { "name": "aufnahme: doppelte Serie ohne Starttag", "datei": "pipeline/lib/cartoon-aufnahme.ts", "suche": "`${name}|${e.start}`", "ersetze": "name", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] },
   { "name": "aufnahme: Anbieter der Doppelten verloren", "datei": "pipeline/lib/cartoon-aufnahme.ts", "suche": "[...jetzt.anbieterDe, ...e.anbieterDe]", "ersetze": "jetzt.anbieterDe", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] },
   { "name": "aufnahme: weniger Stimmen gewinnt", "datei": "pipeline/lib/cartoon-aufnahme.ts", "suche": "(b.stimmen ?? 0) - (a.stimmen ?? 0)", "ersetze": "(a.stimmen ?? 0) - (b.stimmen ?? 0)", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] },
-  { "name": "nebendateien: doppelte Serie bleibt", "datei": "pipeline/bau/nebendateien.ts", "suche": "ohneDoppelteSerie(ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg)))", "ersetze": "ohneDoppelteAnkuendigung(Object.values(roh).filter(hatAufnahmeBeleg))", "tests": ["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"] }
+  {"name":"nebendateien: doppelte Serie bleibt","datei":"pipeline/bau/cartoon-auswahl.ts","suche":"ohneDoppelteSerie(ohneDoppelteAnkuendigung(einzeln, merke), merke)","ersetze":"ohneDoppelteAnkuendigung(einzeln, merke)","tests":["npx tsx pipeline/check-cartoon-aufnahme-bau.ts"]}
 ]

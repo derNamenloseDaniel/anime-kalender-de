@@ -8,7 +8,7 @@
  * - die Seite mehr Folgen hat als der Titel und genau ein Titel der Reihe genau so viele.
  * Erklärt ein zweiter Titel der Reihe zusammen mit dem eigenen die Zahl, deckt die Seite beide ab und ist kein Fund.
  */
-import { gtiDerAdresse } from './amazon-gti.ts'
+import { gtiAusNotiz, gtiDerAdresse } from './amazon-gti.ts'
 import type { GtiBelegt } from './prime-gleiche-gti.ts'
 import { folgenJeSeite, gezeigteSeiten, seiteDesBelegs, SPIEL, type FalscheStaffel, type SeitenBeleg, type SeitenTitel } from './prime-seite-andere-staffel.ts'
 
@@ -44,7 +44,7 @@ function lageVon(titles: readonly SeitenTitel[], belege: readonly SeitenBeleg[],
     const seite = seiteDesBelegs(b)
     if (!seite || !b.anilistId || b.dub === undefined) continue // ohne Sprachurteil trägt der Beleg nichts Falsches
     jeSchluessel(lage.traeger, seite, b.anilistId)
-    const gti = /\bgti=(amzn1\.dv\.gti\.[0-9a-f-]{36})/.exec(b.note ?? '')?.[1]
+    const gti = gtiAusNotiz(b.note)
     if (gti) lage.gti.set(seite, gti)
   }
   for (const z of Object.values(zugeordnet)) if (z.seite && z.plattform === 'primevideo') jeSchluessel(lage.traeger, z.seite, z.titleId)

@@ -54,7 +54,7 @@ const releases = [
   release(CHAINSAW, '2026-12-01', 'disc'),
 ]
 
-function laufe(argumente: string[]): { abrufe: string; fehler?: string } {
+function laufe(argumente: string[], schluessel = 'test'): { abrufe: string; quellen: string; fehler?: string } {
   const kulisse = mkdtempSync(join(tmpdir(), 'tmdb-folgen-laufend-'))
   const schreibe = (pfad: string, inhalt: unknown): void => {
     mkdirSync(dirname(join(kulisse, pfad)), { recursive: true })
@@ -70,10 +70,11 @@ function laufe(argumente: string[]): { abrufe: string; fehler?: string } {
       cwd: wurzel,
       encoding: 'utf8',
       timeout: 120_000,
-      env: { ...process.env, AK_ROOT: kulisse, TMDB_API_KEY: 'test' },
+      env: { ...process.env, AK_ROOT: kulisse, TMDB_API_KEY: schluessel },
     })
     const abrufe = readFileSync(join(kulisse, 'abrufe.txt'), 'utf8').trim().split('\n').join(',')
-    return { abrufe, ...(lauf.status === 0 ? {} : { fehler: `Lauf endet mit ${lauf.status}: ${lauf.stderr.slice(-300)}` }) }
+    const quellen = Object.keys(JSON.parse(readFileSync(join(kulisse, 'data/source-health.json'), 'utf8')) as object).join(',')
+    return { abrufe, quellen, ...(lauf.status === 0 ? {} : { fehler: `Lauf endet mit ${lauf.status}: ${lauf.stderr.slice(-300)}` }) }
   } finally {
     rmSync(kulisse, { recursive: true, force: true })
   }
@@ -92,6 +93,17 @@ const fehler = faelle.flatMap(([name, argumente, erwartet]) => {
   if (e.fehler) return [`${name}: ${e.fehler}`]
   return e.abrufe === erwartet ? [] : [`${name}: Abrufe ${e.abrufe || '(keine)'}, erwartet ${erwartet}`]
 })
+
+/* Der Teilabruf meldet unter eigenem Namen, sonst verdeckt er einen ausgefallenen Wochenlauf (so ausgefallen seit dem 28.12.2026). */
+for (const [argumente, schluessel, erwartet] of [
+  [['--limit', '1'], 'test', 'tmdb-folgen'],
+  [['--nur-laufende', '--limit', '1'], 'test', 'tmdb-folgen-laufend'],
+  [[], '', 'tmdb-folgen'],
+  [['--nur-laufende'], '', 'tmdb-folgen-laufend'],
+] as [string[], string, string][]) {
+  const { quellen } = laufe(argumente, schluessel)
+  if (quellen !== erwartet) fehler.push(`Quelle bei „${argumente.join(' ')}“${schluessel ? '' : ' ohne Schlüssel'}: ${quellen}, erwartet ${erwartet}`)
+}
 
 const skript = (JSON.parse(readFileSync(join(wurzel, 'package.json'), 'utf8')) as { scripts: Record<string, string> }).scripts['data:cartoon-reihen']!
 if (!skript.includes('fetch-tmdb-folgen.ts --nur-laufende')) fehler.push(`data:cartoon-reihen holt die laufenden Serien nicht mit: ${skript}`)

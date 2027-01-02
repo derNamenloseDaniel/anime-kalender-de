@@ -127,7 +127,8 @@ async function main(): Promise<void> {
   const apiKey = process.env.TMDB_API_KEY
   if (!apiKey) {
     warn('TMDB_API_KEY fehlt — ohne Schlüssel gibt TMDB keine Folgen heraus.')
-    recordSource('tmdb-folgen', 0, 'kein Schlüssel')
+    if (NUR_LAUFENDE) recordSource('tmdb-folgen-laufend', 0, 'kein Schlüssel')
+    else recordSource('tmdb-folgen', 0, 'kein Schlüssel')
     return
   }
 
@@ -179,7 +180,9 @@ async function main(): Promise<void> {
   writeJson('data/tmdb-folgen.json', bestand)
   writeJson('data/tmdb-folgen-404.json', fehlt)
   log(`${geholt} Titel geholt, ${folgenGesamt} Folgen; Bestand jetzt ${Object.keys(bestand).length}`)
-  recordSource('tmdb-folgen', Object.keys(bestand).length, undefined, geholt)
+  // Eigener Name für den täglichen Teilabruf: Unter dem Namen des Wochenlaufs verdeckte er dessen Ausfall.
+  if (NUR_LAUFENDE) recordSource('tmdb-folgen-laufend', Object.keys(bestand).length, undefined, geholt)
+  else recordSource('tmdb-folgen', Object.keys(bestand).length, undefined, geholt)
 }
 
 await main()

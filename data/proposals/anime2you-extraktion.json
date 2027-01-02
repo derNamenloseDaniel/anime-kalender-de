@@ -1049,6 +1049,11 @@
       "am": "2026-10-30",
       "vorschlaege": 0
     },
+    "1065593": {
+      "am": "2027-01-02",
+      "vorschlaege": 0,
+      "grund": "Figur ohne Deutschland-Bezug"
+    },
     "1065614": {
       "am": "2026-10-31",
       "vorschlaege": 2
@@ -1730,6 +1735,11 @@
     "1071048": {
       "am": "2026-11-15",
       "vorschlaege": 0
+    },
+    "1071090": {
+      "am": "2027-01-02",
+      "vorschlaege": 0,
+      "grund": "Figur ohne Deutschland-Bezug"
     },
     "1071118": {
       "am": "2026-11-15",
@@ -3899,6 +3909,10 @@
       "am": "2026-12-15",
       "vorschlaege": 0,
       "uebersprungen": "kein Deutschland-Bezug"
+    },
+    "1085683": {
+      "am": "2027-01-02",
+      "vorschlaege": 1
     },
     "1085698": {
       "am": "2026-12-17",
@@ -36204,6 +36218,29 @@
       "quelle": "https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/",
       "veroeffentlicht": "2027-01-01",
       "gelesenAm": "2027-01-01"
+    },
+    {
+      "titel": "Spy x Family",
+      "zitat": "Die Steelbook-Komplettbox der ersten »Spy x Family«-Staffel kommt voraussichtlich am 5. März 2027 mit allen 25 Episoden in der deutschen Synchronfassung sowie im japanischen Originalton mit deutschen Untertiteln auf sechs Discs in den Handel.",
+      "art": "disc",
+      "sprache": "deutsch+omu",
+      "plattform": "disc",
+      "datum": "2027-03-05",
+      "uhrzeit": null,
+      "anbieter": "Crunchyroll",
+      "sender": null,
+      "wochentage": null,
+      "folgen": "25",
+      "unsicher": null,
+      "wochentag": "Freitag",
+      "warnungen": [
+        "anbieter „Crunchyroll“ steht nur im Artikeltext, nicht im Zitat – gegenlesen"
+      ],
+      "artikelId": "1085683",
+      "artikel": "Erste »Spy x Family«-Staffel erscheint im limitierten Steelbook + Design",
+      "quelle": "https://www.anime2you.de/news/1085683/spy-x-family-staffel-1-steelbook-edition/",
+      "veroeffentlicht": "2027-01-02",
+      "gelesenAm": "2027-01-02"
     }
   ]
 }

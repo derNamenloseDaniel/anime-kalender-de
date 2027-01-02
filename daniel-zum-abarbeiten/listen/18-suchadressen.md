@@ -1,6 +1,6 @@
 # Suchadressen — welcher Titel steckt dahinter?
 
-_Stand 2027-01-02 · 13 offen_
+_Stand 2027-01-02 · 14 offen_
 
 Diese Verweise führten auf eine **Suche** statt auf eine Titelseite und sind
 deshalb von der Seite verschwunden. Was hier steht, ist die Frage danach, wo
@@ -47,6 +47,12 @@ hinter einem /dp/ kann eine DVD liegen.
 - Anbieter: **primevideo** · unser Titel 2571
 - war verlinkt als: <https://www.amazon.de/s?k=Die%20Biene%20Maja&i=instant-video>
 - aniSearch nennt: <https://www.amazon.de/exec/obidos/ASIN/B013PQII9K/anisearch.de-21/> — passt das?
+- **Antwort:** 
+
+## Eureka Seven
+
+- Anbieter: **primevideo** · unser Titel 237
+- war verlinkt als: <https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video>
 - **Antwort:** 
 
 ## Hanasaku Iroha the Movie: Home Sweet Home

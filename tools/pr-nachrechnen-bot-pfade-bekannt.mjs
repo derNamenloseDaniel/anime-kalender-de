@@ -42,6 +42,7 @@ const WEGWERF_WURZEL = {
   'pipeline/check-netflix-ohne-staffel-lauf.ts': ['data/meldungen-liegen.json', 'data/meldungs-auffaelligkeiten.json'],
   'pipeline/check-stumme-quellen.ts': ['data/source-health.json'],
   'pipeline/check-prime-gti-lauf.ts': ['daniel-zum-abarbeiten/listen/11-meldungen-ohne-zuordnung.md'],
+  'tools/tmdb-folgen-laufend.test.ts': ['data/source-health.json'],
   'pipeline/check-sammelartikel.ts': ['data/sammelartikel-stand.json'],
   'tools/bestand-rot-alarm.test.mjs': ['data/sammelartikel-stand.json'],
   'tools/wache-lesestand.test.mjs': ['data/sammelartikel-stand.json'],

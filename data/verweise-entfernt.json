@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-02T06:36:58.287Z",
+  "stand": "2027-01-02T10:23:54.945Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -4751,7 +4751,7 @@
       "grund": "belegtes Nein: laut Seite in dieser Region nicht mehr im Angebot (keine Aussage zur Tonspur)",
       "geprueftAm": null,
       "entferntAm": "2027-01-02",
-      "letzterWeg": false
+      "letzterWeg": true
     },
     {
       "titleId": 274,
@@ -6830,7 +6830,18 @@
       "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
       "geprueftAm": null,
       "entferntAm": "2027-01-02",
-      "letzterWeg": false
+      "letzterWeg": true
+    },
+    {
+      "titleId": 114099,
+      "titel": "Dragon Quest: The Adventure of Dai",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/dp/B0CGQ64WRN",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2027-01-02",
+      "letzterWeg": true
     },
     {
       "titleId": 114340,

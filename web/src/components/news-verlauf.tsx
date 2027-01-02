@@ -7,7 +7,7 @@ import { belegLink, hostVon, istLink } from '@shared/quelle.ts'
 /**
  * **Der Verlauf unter der geltenden Meldung** (Entwurf B): kleine Zeitleiste, die überholten Stände
  * gedämpft und durchgestrichen, jeder mit „überholt am …" und seinem eigenen Beleg. Der Beleg des
- * Alten bleibt — er belegt, was damals galt.
+ * Alten bleibt — er belegt, was damals galt; eine Quelle, die den Tag nicht nennt (`tagOffen`), steht hier nicht.
  */
 export function VerlaufZeilen({ staende }: { staende: Stand[] }) {
   const { t } = useLang()
@@ -21,7 +21,7 @@ export function VerlaufZeilen({ staende }: { staende: Stand[] }) {
             <span className="tabular-nums">{datumKurz(s.am)}</span>
             {s.ueberholtAm && <span> · {t('news.ueberholtAm', { datum: datumKurz(s.ueberholtAm) })}</span>}
             <span className="block line-through">{newsSatz(s.m)}</span>
-            {belege.map((b) => {
+            {belege.filter((b) => !('tagOffen' in b)).map((b) => {
               const ziel = belegLink(b)
               return ziel ? (
                 <a key={b.url} href={ziel} target="_blank" rel="noopener noreferrer" className="mr-2 underline decoration-dotted underline-offset-2 hover:text-ak-text">

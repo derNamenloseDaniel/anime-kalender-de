@@ -223,3 +223,8 @@
   grund: 'Die Seite führt Sword of the Demon Hunter: Kijin Gentosho (143598), nicht Eureka Seven'
   beleg: 'https://www.amazon.de/gp/video/detail/B0F27TQK68'
   entferntAm: '2027-01-02'
+- anilistId: -133620
+  url: https://www.netflix.com/title/81516765
+  grund: 'Die Seite zeigt Musikvideos, nicht die Serie; der Link führt jetzt zu 81021116, Sprache dort noch nicht gelesen'
+  beleg: 'https://www.netflix.com/title/81021116'
+  entferntAm: '2027-01-02'

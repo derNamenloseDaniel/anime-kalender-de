@@ -29,5 +29,5 @@ if (offen.length) {
   console.log(`VERSTÖSSE: ${offen.length}`)
   process.exit(1)
 }
-console.log(`check-netflix-fremde-genutzt-bestand: ${funde.length} genutzte Sperrlisten-Adressen, alle ${Object.keys(BEKANNT).length - veraltet.length} bekannt.`)
+console.log(`check-netflix-fremde-genutzt-bestand: ${funde.length} genutzte Sperrlisten-Adressen, ${Object.keys(BEKANNT).length - veraltet.length} bekannt, die übrigen eigene Seiten (EIGENE).`)
 console.log('VERSTÖSSE: 0')

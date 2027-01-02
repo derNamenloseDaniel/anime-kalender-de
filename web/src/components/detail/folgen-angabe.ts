@@ -1,6 +1,6 @@
 import { type StreamLink, type Release, type Title } from '@shared/types.ts'
 import { joynAngabe } from '../../lib/joyn.ts'
-import { dubBild, bereicheGekuerzt, dubLuecken, dubGrenze, bereicheKurz } from '@shared/dub-grenze.ts'
+import { dubBild, bereicheGekuerzt, dubLuecken, dubGrenze, bereicheKurz, zusammengefasst } from '@shared/dub-grenze.ts'
 import { releaseStatus, expandEvents } from '@shared/logic.ts'
 import { berlinToUtc, formatDate } from '@shared/time.ts'
 import { staffelVersatz } from '@shared/staffel-versatz.ts'
@@ -8,17 +8,6 @@ import type { Translate } from '../../lib/i18n.tsx'
 import { abgeleiteteFolgen, reichtBis, ungefaehr, zaehleErschienen } from './antwort-regeln.ts'
 import { zaehlPlattform } from './prime-kanal.ts'
 import { erschieneneSpanne, ergaenzungGeschaetzt, planGeschaetzt } from './folgen-spanne.ts'
-
-/** Überlappende und aneinanderstoßende Bereiche zu einem: 1–5 und 6–12 sind „1–12“. */
-export function zusammengefasst(bereiche: { from: number; to: number }[]): { from: number; to: number }[] {
-  const raus: { from: number; to: number }[] = []
-  for (const b of [...bereiche].sort((x, y) => x.from - y.from)) {
-    const letzter = raus[raus.length - 1]
-    if (letzter && b.from <= letzter.to + 1) letzter.to = Math.max(letzter.to, b.to)
-    else raus.push({ from: b.from, to: b.to })
-  }
-  return raus
-}
 
 interface Eingabe {
   releases: Release[]

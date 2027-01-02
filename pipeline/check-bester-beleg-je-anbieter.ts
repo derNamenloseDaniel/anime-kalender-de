@@ -110,6 +110,16 @@ try {
   pruefe('… gegen ein Ja an echter Seite zählt die Suche nicht', einer([ja(A, 'B0DEUTSCH1', '2026-08-31'), suche]), 'B0DEUTSCH1:true')
   pruefe('… und nicht gegen eine jüngere Kanal-Seite', einer([suche, kanal(A, 'B0KANAL001', '2026-09-14')]), 'B0KANAL001:undefined')
 
+  /* Captain Tsubasa Staffel 2 (163024): der Knopf „Prime führt diesen Titel nicht“ meldet unter der Seite aus unserer Liste. */
+  const fehlt = (note: string, am = '2026-11-15') => zeile(163024, 'B0CM3H8VQS', am, { available: false, note })
+  const LISTE = 'Aus der Prüfliste gemeldet: nachgesehen, den Titel gibt es bei Prime Video nicht'
+  const tsubasa = (...zeilen: Zeile[]) => baue([kanal(163024, 'B0GC9MPBHQ', '2026-10-16', 39), ...zeilen])[163024]!
+  pruefe('Captain Tsubasa: „den Titel gibt es bei Prime Video nicht“ unter einer Seite, ältere Kanal-Seite: kein Weg', tsubasa(fehlt(LISTE)))
+  pruefe('… ebenso „Suche: kein Treffer“ unter einer Seite', tsubasa(fehlt('Suche auf Prime Video: kein Treffer für diesen Titel, nur Verwandtes (Captain Tsubasa)')))
+  pruefe('… eine jüngere Kanal-Seite trägt den Weg wieder (Blaze)', tsubasa(fehlt(LISTE, '2026-10-15')), 'B0GC9MPBHQ:undefined')
+  pruefe('… ein Nein nur zu dieser Seite nimmt ihn nicht', tsubasa(fehlt('Titelseite auf Prime Video geöffnet und geprüft: Sie gehört nicht zu diesem Titel')), 'B0GC9MPBHQ:undefined')
+  pruefe('… ein Ja an echter Seite bleibt', baue([ja(163024, 'B0DEUTSCH1', '2026-10-16'), fehlt(LISTE)])[163024]!, 'B0DEUTSCH1:true')
+
   console.log('\nJe Titel und Anbieter getrennt')
   const disney = 'https://www.disneyplus.com/de-de/series/x/abc'
   const getrennt = baue([ja(A, 'B0DEUTSCH1', '2026-09-01'), zeile(A, disney, '2026-12-01', { available: false }, 'disneyplus'), zeile(B, disney, '2026-09-01', { dub: true }, 'disneyplus'), gesperrt(B, 'B0GESPERRT', '2026-12-01')])

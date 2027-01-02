@@ -13,6 +13,7 @@ import { todayIso } from '@shared/time.ts'
 import { laeuftFuerSlug, meldungenImPanel, mitGeschichte, trenneUeberholte, type Zeile } from './neuigkeiten-regeln.ts'
 import { GeschichteZeile } from './geschichte-zeile.tsx'
 import { hostVon, istLink } from '@shared/quelle.ts'
+import { tagAussage } from '@shared/quelle-tag.ts'
 import { GlockeZeichen, PanelKarte } from './panel-karte.tsx'
 import { ErstausgabeZeile } from './erstausgabe-zeile.tsx'
 import { erstausgabeNeuigkeitTitel } from './antwort-regeln.ts'
@@ -139,7 +140,7 @@ function NeuigkeitZeile({ z, data }: { z: Zeile; data: Dataset }) {
 /**
  * Wohin „Quelle" führt: der jüngste Beleg des Releases, um den es geht; ohne Beleg die Seite beim
  * Anbieter. Eine Meldung ohne eigenes Release („neu auf Deutsch") nimmt das Release ihres Teils
- * beim genannten Anbieter.
+ * beim genannten Anbieter. Nennt die Meldung einen Tag, zählt keine Quelle, die einen anderen nennt.
  */
 export function quelleFuer(z: Zeile, data: Dataset): { url: string; name: string } | undefined {
   /*
@@ -153,9 +154,11 @@ export function quelleFuer(z: Zeile, data: Dataset): { url: string; name: string
     ? data.releaseBySlug.get(z.m.release)
     : data.releases.find((r) => r.titleId === z.teilId && r.platform === z.m.platform)
   if (!release) return anbieterSeite(z, data)
-  const beleg = [...(release.quellen ?? [])].filter((q) => istLink(q.url)).sort((a, b) => b.gesehenAm.localeCompare(a.gesehenAm))[0]
+  const tag = z.m.datum
+  const fremd = new Set(tag ? release.quellen?.filter((q) => tagAussage(release.platform, q, tag) === 'anderer').map((q) => q.url) : [])
+  const beleg = [...(release.quellen ?? [])].filter((q) => istLink(q.url) && !fremd.has(q.url)).sort((a, b) => b.gesehenAm.localeCompare(a.gesehenAm))[0]
   if (beleg) return { url: beleg.url, name: beleg.name }
-  const quelle = release.sources.find(istLink)
+  const quelle = release.sources.find((u) => istLink(u) && !fremd.has(u))
   if (quelle) return { url: quelle, name: hostVon(quelle) }
   if (release.platformUrl) return { url: release.platformUrl, name: PLATFORMS[release.platform]?.name ?? release.platform }
   return anbieterSeite(z, data)

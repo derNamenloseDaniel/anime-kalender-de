@@ -25,6 +25,7 @@
  */
 import { buendelKennung } from '../../shared/film-kennung.ts'
 import { addDays } from '../../shared/time.ts'
+import { belegZumStand } from './news-beleg-termin.ts'
 import { traegtFestgehaltenesWeiterer } from './news-einfrieren.ts'
 import { verschobeneDiscs } from './news-verschoben.ts'
 import { fassungAn, istTermin, nachfolgerVon, ohneWiederholung, synchroBleibtAngekuendigt, wurdeGesendet } from './news-rueckzug.ts'
@@ -84,7 +85,7 @@ function ausMeldung(m: DatiertNews, name: (t: Title) => string, wurzel: (t: Titl
     cover: m.titel.coverImage,
     wurzel: wurzel(m.titel),
     platform: m.platform,
-    quelle: m.quelle,
+    quelle: m.quelle ?? m.belege?.[0]?.url,
     geschaetzt: m.geschaetzt,
     ...(m.proWoche ? { proWoche: m.proWoche } : {}),
     ...(m.art === 'takt' ? { taktAngaben: taktAngabenVon(m) } : {}),
@@ -182,8 +183,9 @@ export function pflegeTerminverlauf({
     verlauf[release] = neue.map((n) => ausMeldung(n, name, wurzel))
   }
   for (const [release, kette] of Object.entries(vergangen)) vergangen[release] = ohneWiederholung(kette)
+  const jeSlug = new Map((releases ?? []).map((r) => [r.slug, r]))
   const nurOmu = new Set((releases ?? []).filter(istNurUntertitel).map((r) => r.slug))
-  return verlaufsKette({ zugesagt: synchroBleibtAngekuendigt(datiert, vergangen), vergangen, verlauf, jetztProRelease, nachId, grenze, heute, nurOriginalton, nurOmu, kennungen: new Set((releases ?? []).map((r) => r.slug)), verschoben: verschobeneDiscs(releases ?? []) }).map((m) => traegtFestgehaltenesWeiterer(historie.weiterer, m))
+  return verlaufsKette({ zugesagt: synchroBleibtAngekuendigt(datiert, vergangen), vergangen, verlauf, jetztProRelease, nachId, grenze, heute, nurOriginalton, nurOmu, kennungen: new Set(jeSlug.keys()), verschoben: verschobeneDiscs(releases ?? []) }).map((m) => belegZumStand(traegtFestgehaltenesWeiterer(historie.weiterer, m), jeSlug))
 }
 
 /**

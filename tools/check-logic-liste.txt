@@ -738,6 +738,7 @@ pipeline/check-prime-seite-je-staffel.ts
 pipeline/check-erstausgabe-spaetestens.ts
 pipeline/check-erstausgabe-dezember-start.ts
 pipeline/check-bakugan-seite.ts
+pipeline/check-news-beleg-tag.ts
 pipeline/check-news-beleg-termin.ts
 pipeline/check-rueckkehr-bleibt.ts
 pipeline/check-news-disc-quelle-bau.ts

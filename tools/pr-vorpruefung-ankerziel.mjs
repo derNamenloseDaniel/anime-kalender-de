@@ -7,14 +7,14 @@
  * Absicht: Zeile „Anker: absichtlich – Grund“ im PR-Text.
  */
 import { leseDiff, neueZeile } from './lib/diff-lesen.mjs'
+import { ankerAbsicht } from './mutationsanker-basis.mjs'
 import { fundzeile } from './mutationsanker-bezug.mjs'
 import { normalisiereListe, parseListeText } from './mutationslaeufer.mjs'
 
 const LISTE = /^tools\/mutationen\/.*\.json$/
 const MAX_ZEILEN = 12
 
-/** Absichtlich umgesetzte Anker: eine Zeile „Anker: absichtlich – Grund“ im PR-Text. */
-export const ankerAbsicht = (text) => /^Anker: absichtlich\s*[–-]\s*\S/m.test(text)
+export { ankerAbsicht }
 
 /** Anker einer Liste mit Zeile; `schluessel` ist über Verschiebungen gleich (Zeilenzahl im Namen gestrichen). Kaputte und Paar-Listen: leer (sie meldet `ankerRot`). */
 function ankerVon(text) {

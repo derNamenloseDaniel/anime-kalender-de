@@ -13,10 +13,12 @@ import { istAnker, namensTraeger, ziehNamenNach } from './mutationsanker-ankern.
 import { fundzeile, hunksZwischen, zielZeile } from './mutationsanker-bezug.mjs'
 import { objektSpannen, setzeOrt } from './mutationsanker-schieben.mjs'
 import { normalisierePfad, trefferZeilen, zeilentextFuer } from './mutationslaeufer.mjs'
-import { ankerAbsicht } from './pr-vorpruefung-ankerziel.mjs'
 import { basisLeser } from './ratsche-basis.mjs'
 
 const ohneCr = (text) => text.replaceAll('\r\n', '\n')
+
+/** Absichtlich umgesetzte Anker: eine Zeile „Anker: absichtlich – Grund“ im PR-Text (auch für tools/pr-vorpruefung-ankerziel.mjs). */
+export const ankerAbsicht = (text) => /^Anker: absichtlich\s*[–-]\s*\S/m.test(text)
 
 const genannteDateien = (text) => [...new Set(Array.from(text.matchAll(/"datei"\s*:\s*("(?:[^"\\]|\\.)*")/g), (m) => JSON.parse(m[1])))]
 

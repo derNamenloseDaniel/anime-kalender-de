@@ -23,7 +23,7 @@ Eine Kanal-Seite bleibt Adressbeleg: Der Weg steht als „Sprache offen“.
 
 Ein nur älterer Gewinner: 0.
 
-**Warum ein Ja der jüngeren Kanal-Seite nicht vorgeht:** ausprobiert und verworfen. Die Ja-Seite bringt meist schon die Meldung mit, den Kanal-Weg aber nur der Beleg. Mit Vorrang verloren Yu-Gi-Oh! GX (482) und Plus-Sized Elf (173388) ihren Kanal-Weg, sechs weitere Titel tauschten Wege.
+**Warum ein Ja der jüngeren Kanal-Seite nicht vorgeht:** ausprobiert und verworfen. Die Ja-Seite bringt meist schon die Meldung mit, den Kanal-Weg aber nur der Beleg. Mit Vorrang verloren Yu-Gi-Oh! GX (482) und Plus-Sized Elf (173388) ihren Kanal-Weg, acht weitere Titel tauschten Wege.
 
 **Offen, andere Ursache:** Bei 9 Titeln steht ein Prime-Weg auf „Sprache offen“, obwohl eine andere Zeile Ja sagt.
 

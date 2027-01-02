@@ -17,10 +17,16 @@ const MIN_LAENGE = 6
 const maskiere = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** Ganze Wörter, auch gegenüber Ziffern („2Ao no Exorcist“ ist kein Fund). */
-const wortRegex = (n: string): RegExp => new RegExp(`(?<![\\p{L}\\p{N}])${maskiere(n)}(?![\\p{L}\\p{N}])`, 'u')
+const wortRegex = (n: string, schalter = 'u'): RegExp => new RegExp(`(?<![\\p{L}\\p{N}])${maskiere(n)}(?![\\p{L}\\p{N}])`, schalter)
 
 /** Beginnt `name` mit `kopf` als ganzem Wort (oder ist gleich)? */
 const beginntMitWort = (name: string, kopf: string): boolean => name.startsWith(kopf) && !/[\p{L}\p{N}]/u.test(name.charAt(kopf.length))
+
+/** Text ohne die Namen, die die Seite genau so zeigt: „Ninjago“ in „LEGO Ninjago: Meister des Spinjitzu“ ist kein Kürzel eines anderen Titels. */
+const ohneAngezeigte = (text: string, angezeigt: string[]): string =>
+  angezeigt
+    .filter((a) => a.length >= MIN_LAENGE && text.includes(a))
+    .reduce((rest, a) => rest.replace(wortRegex(a, 'gu'), '\n'), text)
 
 /** Englischer/Romaji-Name samt dem Teil vor „: “ („Tempal: Item no Chikara“ → „Tempal“). */
 function kandidaten(t: TitelNamen): string[] {
@@ -37,12 +43,13 @@ function kandidaten(t: TitelNamen): string[] {
  */
 export function abweichendeTitel(text: string, titel: TitelNamen[]): Abweichung[] {
   const angezeigt = titel.map(anzeigeName)
+  const rest = ohneAngezeigte(text, angezeigt)
   const funde = new Map<string, string>()
   titel.forEach((t, i) => {
     if (text.includes(angezeigt[i])) return
     for (const n of kandidaten(t)) {
       if (n.length < MIN_LAENGE || n === n.toLowerCase() || funde.has(n)) continue
-      if (!wortRegex(n).test(text)) continue
+      if (!wortRegex(n).test(rest)) continue
       if (angezeigt.some((a) => beginntMitWort(a, n))) continue
       funde.set(n, angezeigt[i])
     }

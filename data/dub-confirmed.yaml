@@ -55710,7 +55710,6 @@
   dub: true
   checkedAt: '2027-01-02'
   note: "Folgen 1–24 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], fr|Französisch, es-ES|Spanisch (Spanien) — Gemessen in der Randprobe — gemessen: Folge 1 und 24, dazwischen nicht geprüft — Folge 24: Invasion vom Mond"
-
 # --- Aus dem Browser gemeldet, abgeholt am 2027-01-02 ---
 
 - anilistId: 145139
@@ -55721,7 +55720,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-24'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), 中文 — Amazon-Seite B0G58HZ8PY: alle 11 Folgen geprüft, Abos: FVOD, aniversede, rtlde, crunchyrollde, zugang=abo, gti=amzn1.dv.gti.7e7bb8bd-931b-487d-8091-7b4bd5ddc503 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 20923
   title: "Food Wars! Shokugeki no Soma"
   platform: primevideo
@@ -55730,7 +55728,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-25'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GJ5H3GVC: alle 24 Folgen geprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.3ee9e567-183d-49e6-8ccb-d68c6943121a — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 145139
   title: "Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc"
   platform: primevideo
@@ -55739,7 +55736,6 @@
   kanalMessung: ja
   checkedAt: '2026-12-28'
   note: "Tonspuren: Deutsch, Deutsch Dialogue Boost: Medium, Deutsch Dialogue Boost: High, 日本語, 日本語 Dialogue Boost: Medium, 日本語 Dialogue Boost: High, English, Español (España), Español (Latinoamérica), Français, Italiano, Polski, Polski [Opis audio], Português (Brasil), 中文 — Amazon-Seite B0G58HZ8PY: alle 11 Folgen geprüft, Abos: FVOD, aniversede, rtlde, crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, unbekannt=1, zugang=abo, gti=amzn1.dv.gti.7e7bb8bd-931b-487d-8091-7b4bd5ddc503 — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
-
 - anilistId: 20923
   title: "Food Wars! Shokugeki no Soma"
   platform: primevideo
@@ -55748,3 +55744,51 @@
   kanalMessung: ja
   checkedAt: '2026-12-28'
   note: "Tonspuren: Deutsch, 日本語 — Amazon-Seite B0GJ5H3GVC: alle 24 Folgen geprüft, Abos: crunchyrollde, zugang=abo, gti=amzn1.dv.gti.3ee9e567-183d-49e6-8ccb-d68c6943121a — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+# --- Aus dem Browser gemeldet, abgeholt am 2027-01-02 ---
+
+- anilistId: 150672
+  title: "Oshi no Ko: Mein Star"
+  platform: netflix
+  url: https://www.netflix.com/title/81684733
+  dub: true
+  checkedAt: '2026-10-15'
+  note: "Folgen 1–11 mit deutschem Ton — Tonspuren: de|Deutsch, ja|Japanisch [Original], th|Thailändisch — Gemessen in der Randprobe — gemessen: Folge 1 und 11, dazwischen nicht geprüft — Folge 11: Idol — Netflix: Staffel 1"
+- anilistId: 100745
+  title: "Captain Tsubasa"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0GC9MPBHQ
+  kanalMessung: nein
+  checkedAt: '2026-10-16'
+  note: "Folge 31 ohne deutschen Ton — Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0GC9MPBHQ: nur 67 von 91 Folgen geladen — Rest ungeprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, zugang=abo, gti=amzn1.dv.gti.1ab95cc6-1ab2-45f5-d2e8-0e0ceccdff4e, regionsperre=laut Seite nicht mehr im Abo — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 163024
+  title: "Captain Tsubasa: Staffel 2 - Die Junioren"
+  platform: primevideo
+  url: https://www.amazon.de/dp/B0GC9MPBHQ
+  dub: true
+  kanalMessung: ja
+  checkedAt: '2026-10-16'
+  note: "Folgen 1–39 mit deutschem Ton — Tonspuren: Deutsch, English, Español (Latinoamérica), Français, Português (Brasil), 日本語 — Amazon-Seite B0GC9MPBHQ: nur 67 von 91 Folgen geladen — Rest ungeprüft, Abos: crunchyrollde — Staffel nicht im Bestand, Titel von der Seite gelesen, zugang=abo, gti=amzn1.dv.gti.1ab95cc6-1ab2-45f5-d2e8-0e0ceccdff4e, regionsperre=laut Seite nicht mehr im Abo — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg"
+- anilistId: 141821
+  title: "Demon Slave: The Chained Soldier"
+  platform: adn
+  url: https://animationdigitalnetwork.com/de/video/1125-demon-slave
+  dub: true
+  dubRanges:
+    - from: 1
+      to: 5
+      dub: false
+    - from: 6
+      to: 6
+      dub: true
+    - from: 7
+      to: 12
+      dub: false
+  checkedAt: '2026-11-09'
+  note: "Folgen 1–5 ohne deutschen Ton, Folge 6 mit deutschem Ton, Folgen 7–12 ohne deutschen Ton — Tonspuren: ja"
+- anilistId: 176276
+  title: "Demon Slave: Staffel 2"
+  platform: adn
+  url: https://animationdigitalnetwork.com/de/video/1125-demon-slave
+  dub: false
+  checkedAt: '2026-11-09'
+  note: "Folgen 1–12 ohne deutschen Ton — Tonspuren: ja"

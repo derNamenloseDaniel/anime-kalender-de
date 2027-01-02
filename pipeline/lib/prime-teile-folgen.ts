@@ -9,6 +9,7 @@
  *
  * Hier wird nur gelesen und zusammengeführt; welchen Bereich die Treffer belegen, entscheidet `prime-teile.ts`.
  */
+import { toIsoDate } from '../../shared/time.ts'
 import { gruppiereJeKennung } from './je-kennung.ts'
 
 /** Ein Eintrag aus `data/folgen-zuordnung.json`; nur `titel` und `datum` sind ein Treffer, alle anderen Gründe sind geraten. */
@@ -79,6 +80,9 @@ function laeufeAus(folgen: Readonly<Record<string, FolgenEintrag>>, laenge: Read
   return laeufe
 }
 
+/** Der Tag der Meldung, wie ihn der Beleg nennt (`checkedAt`): Berliner Datum, der Zeitpunkt selbst steht in UTC. */
+const berlinerTag = (z: Zeile): string => (z.gesehen ? toIsoDate(new Date(z.gesehen)) : '')
+
 /** Die Treffer eines Laufs für den Titel, mit ihrer Stelle auf der Seite. */
 function ausLauf(lauf: readonly Zeile[], titelId: number): FolgenDerSeite {
   const sicher = lauf.flatMap((z, i) => (istTreffer(z) ? [{ titel: z.titel!, folge: z.folge!, stelle: i + 1 }] : []))
@@ -112,7 +116,7 @@ export function folgenLeser(folgen: Readonly<Record<string, FolgenEintrag>>, zug
     const asin = ersteFolge.get(seite.seite)
     const passend = asin
       ? [laufAb.get(asin) ?? []]
-      : herrenlos.filter((l) => seite.tage.has((l[0]!.gesehen ?? '').slice(0, 10)) && ausLauf(l, titelId).treffer.length >= 2)
+      : herrenlos.filter((l) => seite.tage.has(berlinerTag(l[0]!)) && ausLauf(l, titelId).treffer.length >= 2)
     const genau = passend.filter((l) => l.length === seite.folgen)
     const sagt = genau.length === 1 ? ausLauf(genau[0]!, titelId) : undefined
     /* Folgen der Cartoons kennt die erste Datei nicht: Ihr Lauf steht dort ohne einen Treffer. */

@@ -37,6 +37,7 @@ import { lagereCartoonHandlungenAus } from './cartoon-handlungen.ts'
 import { ergaenzeDeutscheFolgenzahl } from './deutsche-folgenzahl-einbinden.ts'
 import { jwNeinAnSeite } from './kanal-erbt-anbieter.ts'
 import { tonDerKanalWege } from './deutsch-nicht-gegen-sprach-termin.ts'
+import { setzePrimeTeileImBau } from './13-1-prime-teile.ts'
 import { kennzeichneBelegeAusDateien } from './beleg-art-laden.ts'
 import { bereinigeCrFolgenwege } from '../lib/cr-folgenweg.ts'
 import { schliesseSpaeteLuecken } from './urteil-schliesst-luecken.ts'
@@ -129,6 +130,7 @@ export function schreibeDatensatz({
   uebernehmeSpaeteBefunde(allTitles)
 
   tonDerKanalWege(allTitles, releases, jwNeinAnSeite())
+  setzePrimeTeileImBau(allTitles, istTot) // nach Terminadressen und Kanal-Ton, vor den Belegen am Weg
   kennzeichneBelegeAusDateien(allTitles, motnTon, releases)
   bereinigeCrFolgenwege(allTitles, verweiseEntfernt) // erst hier stehen dub und dubBeleg
   streicheGesperrteBelegeImBau(allTitles)

@@ -813,6 +813,7 @@ pipeline/check-prime-gti-titel.ts
 pipeline/check-prime-ausgabe-falscher-titel.ts
 pipeline/check-prime-seite-andere-staffel.ts
 pipeline/check-prime-sammelseite.ts
+pipeline/check-prime-teile.ts
 pipeline/check-prime-kanal.ts
 pipeline/check-prime-kanalseite-ohne-aussage.ts
 pipeline/check-prime-kaufweg-ablauf.ts

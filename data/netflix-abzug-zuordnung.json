@@ -82,9 +82,79 @@
         "folgentitel"
       ],
       "ohneNummer": 2
+    },
+    {
+      "reihe": "82030192",
+      "seasonId": "82030194",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 24,
+      "titelId": 177476,
+      "staffel": 1,
+      "zeichen": [
+        "folgentitel",
+        "einzige"
+      ],
+      "ohneNummer": 0
     }
   ],
   "offen": [
+    {
+      "reihe": "80107103",
+      "seasonId": "82756676",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 25,
+      "grund": "kein Titel von uns zu dieser Adresse"
+    },
+    {
+      "reihe": "80107103",
+      "seasonId": "82038349",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 33,
+      "grund": "kein Titel von uns zu dieser Adresse"
+    },
+    {
+      "reihe": "80107103",
+      "seasonId": "81750571",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 34,
+      "grund": "kein Titel von uns zu dieser Adresse"
+    },
+    {
+      "reihe": "80107103",
+      "seasonId": "80234581",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 38,
+      "grund": "kein Titel von uns zu dieser Adresse"
+    },
+    {
+      "reihe": "80107103",
+      "seasonId": "80234580",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 15,
+      "grund": "kein Titel von uns zu dieser Adresse"
+    },
+    {
+      "reihe": "80107103",
+      "seasonId": "80234820",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 16,
+      "grund": "kein Titel von uns zu dieser Adresse"
+    },
+    {
+      "reihe": "80107103",
+      "seasonId": "80107104",
+      "ueberschrift": null,
+      "serientitel": null,
+      "folgen": 61,
+      "grund": "kein Titel von uns zu dieser Adresse"
+    },
     {
       "reihe": "80164216",
       "seasonId": "81756221",

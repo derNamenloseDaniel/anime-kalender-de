@@ -17,9 +17,9 @@ Die Folgen sind Seiten mal Folgen, Doppeltes (zwei Ausgaben derselben Folgen) is
 
 **Nachgezählt** (Bestand 674c87073f, N258): 149 Titel, 492 Seiten, davon glatt 51 Titel mit 135 Seiten (Anime 20 mit 48).
 
-**Behoben für 48 Titel** (02.01.2027): 132 Seiten haben einen Weg bekommen, 65 gezeigte nennen jetzt ihre Folgen. Regel, Gegenprobe und Bauschritt: [prime-teile-einer-staffel-je-ein-weg-02-01-2027.md](../datensatz/prime-teile-einer-staffel-je-ein-weg-02-01-2027.md). Die Annahme, ohne Staffelnummer sei die Reihenfolge geraten, stimmte nicht: `data/folgen-zuordnung.json` kennt die Folgentitel.
+**Behoben für 48 Titel** (02.01.2027): 131 Seiten haben einen Weg bekommen, 65 gezeigte nennen jetzt ihre Folgen. Regel, Gegenprobe und Bauschritt: [prime-teile-einer-staffel-je-ein-weg-02-01-2027.md](../datensatz/prime-teile-einer-staffel-je-ein-weg-02-01-2027.md). Die Annahme, ohne Staffelnummer sei die Reihenfolge geraten, stimmte nicht: `data/folgen-zuordnung.json` kennt die Folgentitel.
 
 **Offen, mit Grund im Bauprotokoll** („Prime-Teile ohne Weg“):
 - Cartoons ohne zugeordnete Folgen: 335 Seiten (Kokosnuss, Meine Freundin Conni, Bibi und Tina). `data/cartoon-folgen.json` führt für sie keine passenden Folgentitel. Anime: 29 Seiten.
-- Deutsch nicht belegt: 57 Seiten, fast alle Kanal-Titel ohne zweite Quelle (Pokémon, Sonne & Mond).
+- Deutsch nicht belegt: 55 Seiten, fast alle Kanal-Titel ohne zweite Quelle (Pokémon, Sonne & Mond).
 - Ab etwa vier Teilen gehören die Seiten hinter eine Pille (Pokémon: 15).

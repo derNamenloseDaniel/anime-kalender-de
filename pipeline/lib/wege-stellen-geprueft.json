@@ -30,6 +30,7 @@
   "pipeline/bau/13-1-prime-teile.ts::neuerWeg": { "anzahl": 1, "pruefung": "ohne", "grund": "Fehlalarm: reicht den neuen Weg in der Form eines Titels an setzePrimeZugaenge; angelegt wird er in trageEin" },
   "pipeline/bau/13-1-prime-teile.ts::ergaenzeZugang": { "anzahl": 1, "pruefung": "ohne", "grund": "Fehlalarm: reicht vorhandene Wege in der Form eines Titels an setzePrimeZugaenge; kein neuer Weg" },
   "pipeline/bau/13-1-prime-teile.ts::trageEin": { "anzahl": 1, "pruefung": "ohne", "grund": "der Aufrufer wegeDerTeile verwirft tote und verneinte Seiten (istTot, wegVerneint, adresseVerneint), bevor ein neuer Weg entsteht" },
+  "pipeline/bau/13-1-prime-teile.ts::setzePrimeTeile": { "anzahl": 1, "pruefung": "ohne", "grund": "Fehlalarm: reicht vorhandene Wege an hatDeutschenStream, nur gelesen; kein neuer Weg" },
   "pipeline/bau/13-1-toggo-seiten.ts::haengeAn": { "anzahl": 1, "pruefung": "ohne", "grund": "TOGGO-Seitenadresse aus dem eigenen TOGGO-Katalog bzw. der Handliste; Cartoon-Bau" },
   "pipeline/bau/13-3-1-tmdb-wege.ts::ergaenzeWegeAusTmdbUndMotn": { "anzahl": 1, "pruefung": "istTot" },
   "pipeline/bau/adn-kuratiert-ton.ts::belegeTonKuratierterAdnTermine": { "anzahl": 1, "pruefung": "ohne", "grund": "Adresse aus dem Termin oder der ADN-Show desselben Laufs; vor 09-2" },

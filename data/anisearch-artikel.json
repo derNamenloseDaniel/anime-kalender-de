@@ -210271,6 +210271,35 @@
     "fetchedAt": "2026-12-28T05:07:08.785Z",
     "stand": 1
   },
+  "225281": {
+    "tag": "2027-03-25",
+    "tagSeit": "2027-01-02",
+    "ean": "4020628530372",
+    "audio": [
+      "Deutsch",
+      "Japanisch"
+    ],
+    "untertitel": [
+      "Deutsch"
+    ],
+    "publisher": "KSM Anime",
+    "umfang": "Film + Staffel / Gesamtausgabe",
+    "medium": "Blu-ray",
+    "enthalten": [
+      {
+        "anisearchId": 11747,
+        "typ": "Film",
+        "folgen": 3
+      },
+      {
+        "anisearchId": 7334,
+        "typ": "Film",
+        "folgen": 1
+      }
+    ],
+    "fetchedAt": "2027-01-02T05:04:18.791Z",
+    "stand": 1
+  },
   "225282": {
     "tag": "2027-03-25",
     "tagSeit": "2026-12-30",

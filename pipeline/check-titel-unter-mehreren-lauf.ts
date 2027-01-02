@@ -84,6 +84,7 @@ function lauf(offen: unknown[], alle: unknown[]) {
     if (r.status !== 0 || !ausgabe.includes('Prüfungen abgeholt')) fehler.push(`Lauf endete mit ${r.status}: ${ausgabe.slice(-800)}`)
     const lies = (datei: string): string => (existsSync(join(tmp, datei)) ? readFileSync(join(tmp, datei), 'utf8') : '')
     return {
+      ausgabe,
       belege: lies('data/dub-confirmed.yaml').split('\n- ').slice(1),
       erledigt: new Set(JSON.parse(lies('data/cache/quittung-offen/pruefungen-abhaken.json') || '[]') as number[]),
       liegen: JSON.parse(lies('data/meldungen-liegen.json') || '{"liegt":{},"verworfen":[]}') as { liegt: Record<string, number[]>; verworfen: { id: number; grund: string }[] },
@@ -120,6 +121,8 @@ gleich('Miraculous: ein anderes Special bekommt nichts', belegt(900155), [])
 const dahinter = offeneTeile.filter((m) => !erg.erledigt.has(m.id))
 gleich('Miraculous: die Teile nach Staffel 4 bleiben offen, mit Grund', [...new Set(dahinter.slice(0, 6).map(grund))], ['Teil einer Staffel, die wir nicht führen: Staffel anlegen'])
 gleich('Miraculous: der Grund steht in der Arbeitsliste', erg.liste.split('\n').filter((z) => z.includes('| Miraculous |') && z.includes('Staffel anlegen')).length, 6)
+
+gleich('Das Protokoll nennt Titel und offene Teile', [erg.ausgabe.includes(`„Miraculous“ (${prime('B07YSXN8BT')}, Staffel 6): titel 900153`), erg.ausgabe.includes(`„Miraculous“ (${prime('B0CB1VTN1K')}, Staffel 19): Teil einer Staffel, die wir nicht führen`), erg.ausgabe.includes('Staffel 1): titel 900101, 900102')], [true, true, true])
 
 /* Gegenproben mit denselben Seiten: je Lauf fehlt das Merkmal, das oben entschieden hat. */
 const ohneErsten = lauf(offeneTeile, offeneTeile)

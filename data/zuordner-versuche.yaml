@@ -7,3 +7,11 @@
   am: '2027-01-01'
   ergebnis: regel
   notiz: 'Zweig fix/zuordner-staffel-ueber-folgensumme, pipeline/lib/staffel-zeichen.ts. Nachgespielt 178 → 110 Meldungen, 83 → 41 Fälle. Rest: Super Wings Staffel 7 bis 10 (40 Meldungen, diese Staffeln führen wir nicht), Willkommen bei den Louds bei Netflix (26, Doppelfolgen), Netflix 81221345 (10, der Name meint eine andere Serie), 6 „nicht verfügbar“, sonst Seiten ohne passende oder ohne bekannte Folgenzahl.'
+- ursache: 'Mehrere Titel passen zu „…“: Folgen vergleichen'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-mehrere-titel, pipeline/lib/titel-unter-mehreren.ts. Nachgespielt 124 → 24 Meldungen, 5 → 1 Fall. Rest: Fairy Tail (24, nicht anfassen). Miraculous Teil 19, 22, 23 und 24 (4) liegen jetzt unter „Teil einer Staffel, die wir nicht führen“: Staffel 5 und 6 fehlen im Bestand.'
+- ursache: 'Nur ein ähnlicher Name zu „…“: Folgen vergleichen'
+  am: '2027-01-02'
+  ergebnis: regel
+  notiz: 'Zweig fix/zuordner-mehrere-titel, pipeline/lib/titel-unter-mehreren.ts. Nachgespielt 40 → 0 Meldungen (Captain Tsubasa, 91 = 52 + 39 Folgen). Die 78 zu PAW Patrol lagen schon seit dem 01.01.2027 woanders (Doppelfolgen in Staffel 7 und 8). Ein einzelner Titel mit passender Folgenzahl bleibt mit Absicht offen: 26 von 241 Gegenproben waren falsch.'

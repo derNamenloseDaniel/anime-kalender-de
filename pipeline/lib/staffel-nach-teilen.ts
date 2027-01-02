@@ -59,11 +59,10 @@ function verteilungen(teile: readonly number[], titel: readonly TeilTitel[], von
   return [...ohne, ...verteilungen(teile, danach, von + n).map((rest) => [...lage, ...rest])]
 }
 
-/** Genau getroffene Grenzen belegen die Zählung: eine Staffel aus mehreren Teilen oder zwei Staffeln hintereinander. */
+/** Genau getroffene Grenzen belegen die Zählung: mindestens zwei Teile in gefüllten Staffeln; ein Special mit einer Folge trifft jede Grenze. */
 function genugGrenzen(lage: readonly (TeilUrteil | null)[], titel: readonly TeilTitel[]): boolean {
   const staffeln = new Set(titel.filter((t) => !t.darfFehlen).map((t) => t.id))
-  const gefuellt = lage.filter((l): l is TeilLage => l !== null && l !== 'dahinter' && staffeln.has(l.id))
-  return new Set(gefuellt.map((l) => l.id)).size > 1 || gefuellt.length > 1
+  return lage.filter((l) => l !== null && l !== 'dahinter' && staffeln.has(l.id)).length > 1
 }
 
 /** Wo Teil `nr` liegt; `null`, wenn die Verteilungen sich widersprechen, keine aufgeht oder der Teil in keinem gefüllten Titel steht. */

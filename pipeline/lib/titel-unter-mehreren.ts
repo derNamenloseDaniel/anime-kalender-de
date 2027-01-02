@@ -121,7 +121,7 @@ function nachFolgensumme({ gruppe, name, nachTitel, liste, reiheVon }: WahlLage)
   const [id, ...weitere] = new Set(nachTitel.get(titelSchluessel(name)) ?? [])
   const reihe = id === undefined ? undefined : reiheVon.get(id)
   const folgen = seitenFolgen(gruppe)
-  if (id === undefined || weitere.length || !reihe || folgen < 2) return null
+  if (id === undefined || weitere.length || !reihe) return null
   const genannt = nummern(gruppe.map((m) => m.staffel))
   if (genannt.some((n) => n !== 1 && n !== staffelNummern(reihe).get(id))) return null
   const kette = hauptStaffeln(reihe).map((m) => ({ id: m.id, folgen: folgenVon(liste, m.id) ?? m.episodes }))
@@ -139,7 +139,7 @@ function nachFolgensumme({ gruppe, name, nachTitel, liste, reiheVon }: WahlLage)
 /** Die Reihe bis zum Tag der Meldung: jede Staffel, dazu Specials und Filme, soweit ihr Name zu dem der Seite passt. */
 function teilKette({ gruppe, vorschlag, liste }: WahlLage, reihe: Reiheneintrag[]): TeilTitel[] {
   const haupt = new Set(hauptStaffeln(reihe).map((m) => m.id))
-  const tag = gruppe.map((m) => m.gemeldet_am.slice(0, 10)).sort().at(-1)!
+  const tag = gruppe.at(-1)!.gemeldet_am
   return reihe
     .filter((m) => (haupt.has(m.id) || vorschlag.includes(m.id)) && ausstrahlungsZeit(m) <= tag)
     .sort((a, b) => ausstrahlungsZeit(a).localeCompare(ausstrahlungsZeit(b)) || a.id - b.id)
@@ -169,7 +169,7 @@ async function nachTeilen(lage: WahlLage): Promise<TitelWahl | null> {
   const urteil = lageDesTeils(groessen, teilKette(lage, reihe), nr)
   if (urteil === 'dahinter') return { art: 'offen', zuTun: 'Teil einer Staffel, die wir nicht führen: Staffel anlegen' }
   const gelesen = urteil && groessen.get(nr) === seitenFolgen(gruppe) && vorschlag.includes(urteil.id) ? seitenBereiche(gruppe, urteil.laenge) : null
-  if (!urteil || !gelesen || !liste.some((t) => t.id === urteil.id)) return null
+  if (!urteil || !gelesen) return null
   const bereiche = gelesen.bereiche.map((b) => ({ ...b, von: b.von + urteil.versatz, bis: b.bis + urteil.versatz, belegt: b.belegt.map((n) => n + urteil.versatz) }))
   return { art: 'titel', ids: [urteil.id], jeTitel: new Map([[urteil.id, { bereiche, widersprueche: gelesen.widersprueche.map((n) => n + urteil.versatz) }]]) }
 }

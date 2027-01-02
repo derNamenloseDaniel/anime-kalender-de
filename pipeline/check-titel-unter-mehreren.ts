@@ -39,7 +39,7 @@ gleich('Zwei Verteilungen, eine davon belegt die Zählung nicht', lage([[12], [1
 gleich('Ein Titel ohne Folgenzahl: dahinter ist nichts bestimmt', [1, 3].map((nr) => lage([[12], [undefined], [12]], [6, 6, 12], nr)), ['1+0/6', null])
 
 /* --- Die Auswahl. Kennung 100, 101 … in Reihenfolge; `teil`: eine Meldung mit den Feldern, auf die es ankommt. --- */
-type Titel = { name: string; folgen?: number; en?: string; start?: string; format?: string; reihe?: number; seite?: string; nurReihe?: boolean }
+type Titel = { name: string; folgen?: number; en?: string; start?: string; format?: string; reihe?: number; seite?: string; nurReihe?: boolean; /** Folgenzahl in `franchises.json`, wo sie abweicht. */ inReihe?: number | null }
 type Zeile = { b?: string; nr?: number; st?: number | null; folgen?: number | null; notiz?: string; seite?: string | null; name?: string; am?: string; staffeln?: [number, number][] }
 interface Fall {
   plattform?: string
@@ -50,11 +50,13 @@ interface Fall {
   adn?: Record<number, string>
   katalog?: number[]
   archiv?: Zeile[] | null
+  /** `franchises.json` nennt die Glieder in anderer Folge. */
+  umgekehrt?: boolean
 }
 const prime = (kennung: string) => `https://www.amazon.de/dp/${kennung}`
 
-function baue({ plattform = 'primevideo', name, titel, zeilen, vorschlag, adn = {}, katalog = [], archiv = [] }: Fall): WahlLage {
-  const mit = titel.map((t, i) => ({ id: 100 + i, titleDe: t.name, titleEn: t.en, format: t.format ?? 'TV', episodes: t.folgen, jpYear: 2001 + i, franchiseId: t.reihe ?? 100, seite: t.seite, nurReihe: t.nurReihe, start: t.start ?? `${2001 + i}-01-01` }))
+function baue({ plattform = 'primevideo', name, titel, zeilen, vorschlag, adn = {}, katalog = [], archiv = [], umgekehrt = false }: Fall): WahlLage {
+  const mit = titel.map((t, i) => ({ id: 100 + i, titleDe: t.name, titleEn: t.en, format: t.format ?? 'TV', episodes: t.folgen, jpYear: 2001 + i, franchiseId: t.reihe ?? 100, seite: t.seite, nurReihe: t.nurReihe, inReihe: t.inReihe, start: t.start ?? `${2001 + i}-01-01` }))
   const liste = mit.filter((t) => !t.nurReihe)
   const nachTitel = new Map<string, number[]>()
   for (const t of liste) for (const n of [t.titleDe, t.titleEn]) if (n) nachTitel.set(titelSchluessel(n), [...new Set([...(nachTitel.get(titelSchluessel(n)) ?? []), t.id])])
@@ -80,7 +82,7 @@ function baue({ plattform = 'primevideo', name, titel, zeilen, vorschlag, adn = 
     nachTitel,
     nachUrl: new Map(liste.flatMap((t) => (t.seite ? [[schluesselAdresse(prime(t.seite)), [t.id]] as const] : []))),
     liste: liste as never,
-    reiheVon: new Map(mit.map((t) => [t.id, mit.filter((x) => x.franchiseId === t.franchiseId).map((x) => ({ id: x.id, name: x.titleDe, format: x.format, jpStart: x.start, episodes: x.episodes }))])),
+    reiheVon: new Map(mit.map((t) => [t.id, (umgekehrt ? [...mit].reverse() : mit).filter((x) => x.franchiseId === t.franchiseId).map((x) => ({ id: x.id, name: x.titleDe, format: x.format, jpStart: x.start, episodes: x.inReihe === undefined ? x.episodes : x.inReihe }))])),
     adnStaffeln: () => adn,
     katalog: () => katalog,
     archiv: async (passt) => archiv && (archiv.map(alsZeile) as never as Parameters<typeof passt>[0][]).filter(passt),
@@ -96,6 +98,12 @@ async function wahl(fall: Fall): Promise<string | null> {
 }
 const folgen = (von: number, bis: number, dazu: Zeile = {}): Zeile[] => Array.from({ length: bis - von + 1 }, (_, i) => ({ nr: von + i, folgen: 1, ...dazu }))
 
+/** Die einzeln geprüften Folgen je Titel. */
+async function geprueft(fall: Fall): Promise<string> {
+  const w = await waehleTitel(baue(fall))
+  return w?.art === 'titel' ? [...(w.jeTitel ?? [])].map(([id, t]) => `${id}: ${t.bereiche.flatMap((b) => b.belegt).join()}`).join(' | ') : ''
+}
+
 /* Netflix: die eigene Staffelliste. */
 const OSHI: Titel[] = [{ name: 'Oshi no Ko', folgen: 11 }, { name: 'Oshi no Ko', folgen: 13 }, { name: 'Oshi no Ko', folgen: 11 }]
 const netflix = (staffeln: [number, number][], titel = OSHI, name = 'Oshi no Ko') => wahl({ plattform: 'netflix', name, titel, zeilen: [{ nr: 1, staffeln, seite: null }] })
@@ -107,6 +115,7 @@ gleich('Netflix: die Liste beginnt bei Staffel 2', await netflix([[2, 11], [3, 1
 gleich('Netflix: mehr Staffeln als wir', await netflix([[1, 11], [2, 13], [3, 11], [4, 12]]), null)
 gleich('Netflix: die zweite Staffel heißt anders', await netflix([[1, 11], [2, 13]], [OSHI[0]!, { name: 'Oshi no Ko: Nachspiel', folgen: 13 }]), null)
 gleich('Netflix: gleicher Name in zwei Reihen', await netflix([[1, 11], [2, 13]], [OSHI[0]!, { ...OSHI[1]!, reihe: 7 }]), null)
+gleich('Netflix: nur der dritte Titel gehört zu einer anderen Reihe', await netflix([[1, 11], [2, 13]], [OSHI[0]!, OSHI[1]!, { ...OSHI[2]!, reihe: 7 }]), null)
 gleich('Netflix: ohne Staffelliste', await wahl({ plattform: 'netflix', name: 'Oshi no Ko', titel: OSHI, zeilen: [{ nr: 1 }] }), null)
 
 /* ADN: Staffel der Meldung gegen data/adn-staffelzuordnung.yaml. */
@@ -134,6 +143,9 @@ gleich('Captain Tsubasa: 91 = 52 + 39', await tsubasa([...folgen(52, 52, { b: 'k
 gleich('Halb geladen ohne Kanal: das Nein belegt nichts', await tsubasa([...folgen(52, 52, { b: 'kein_dub', notiz: HALB }), ...folgen(53, 91, { notiz: HALB })]), 'titel 102,103 | 102:  | 103: 1-39 ja')
 gleich('Ganz geladen: das Nein gilt', await tsubasa([...folgen(1, 60, { b: 'kein_dub' }), ...folgen(61, 91)]), 'titel 102,103 | 102: 1-52 nein | 103: 1-8 nein, 9-39 ja')
 gleich('Widersprüche in der Zählung des Titels', await tsubasa([...folgen(1, 91), { nr: 54, folgen: 1, b: 'kein_dub' }]), 'titel 102,103 | 102: 1-52 ja | 103: 1-1 ja, 2-2 nein, 3-39 ja strittig 2')
+gleich('Widersprüche an den Grenzen', await tsubasa([...folgen(1, 91), { nr: 52, folgen: 1, b: 'kein_dub' }, { nr: 53, folgen: 1, b: 'kein_dub' }, { nr: 91, folgen: 1, b: 'kein_dub' }]), 'titel 102,103 | 102: 1-51 ja, 52-52 nein strittig 52 | 103: 1-1 nein, 2-38 ja, 39-39 nein strittig 1,39')
+gleich('Geprüfte Folgen in der Zählung des Titels', await geprueft({ name: NAME, titel: TSUBASA, zeilen: [51, 52, 53, 54, 91].map((nr) => ({ nr, folgen: 1 })), vorschlag: [102] }), '102: 51,52 | 103: 1,2,39')
+gleich('Die Folgenzahl des Titels geht der in der Reihe vor', await tsubasa([{ folgen: 91 }], TSUBASA.map((t, i) => (i === 3 ? { ...t, inReihe: 13 } : t))), 'titel 102,103 | 102: 1-52 ja | 103: 1-39 ja')
 gleich('Eine Aussage zur ganzen Seite', await tsubasa([{ folgen: 91 }]), 'titel 102,103 | 102: 1-52 ja | 103: 1-39 ja')
 gleich('Eine Aussage zur halb geladenen Seite', await tsubasa([{ folgen: 40, notiz: HALB }]), null)
 gleich('Zwei Aussagen zur ganzen Seite, verschieden', await tsubasa([{ folgen: 91 }, { folgen: 91, b: 'kein_dub' }]), null)
@@ -164,6 +176,14 @@ gleich('Teile: der zweite', await mira([ARCHIV[1]!]), 'titel 100 | 100: 15-26 ja
 gleich('Teile: das Special', await mira([ARCHIV[2]!]), 'titel 101 | 101: 1-1 ja')
 gleich('Teile: kein Deutsch, in Staffel 2', await mira([{ ...ARCHIV[4]!, b: 'kein_dub' }]), 'titel 102 | 102: 7-12 nein')
 gleich('Teile: je Folge gemeldet', await mira([{ ...ARCHIV[4]!, nr: 1, folgen: 1 }, { ...ARCHIV[4]!, nr: 6, folgen: 1 }, { ...ARCHIV[4]!, nr: 6, folgen: 1, b: 'kein_dub' }]), 'titel 102 | 102: 7-7 ja, 12-12 nein strittig 12')
+gleich('Teile: geprüfte Folgen in der Zählung des Titels', await geprueft({ name: 'Mira', titel: SERIE, archiv: ARCHIV, zeilen: [{ ...ARCHIV[4]!, nr: 2, folgen: 1 }, { ...ARCHIV[4]!, nr: 6, folgen: 1 }] }), '102: 8,12')
+gleich('Teile: die Reihe steht in anderer Folge da', await mira([ARCHIV[2]!], { umgekehrt: true }), 'titel 101 | 101: 1-1 ja')
+gleich('Teile: am selben Tag gestartet, die kleinere Kennung zuerst', await mira([ARCHIV[3]!], { umgekehrt: true, titel: [SERIE[0]!, { ...SERIE[1]!, start: '2003-01-01' }, SERIE[2]!] }), 'titel 102 | 102: 1-6 ja')
+gleich('Teile: ein Special, das Amazon nicht führt', await mira([ARCHIV[3]!], { titel: [...SERIE.slice(0, 2), { ...SERIE[2]!, start: '2005-01-01' }, { name: 'Mira: Film', folgen: 3, format: 'MOVIE', start: '2004-01-01' }] }), 'titel 102 | 102: 1-6 ja')
+gleich('Teile: die Seite eines Specials ist kein Anker', await mira([ARCHIV[1]!], { titel: [SERIE[0]!, { ...SERIE[1]!, seite: 'B0SPECIAL1' }, SERIE[2]!], archiv: [...ARCHIV, { st: 1, folgen: 1, seite: 'B0SPECIAL1', name: 'Mira: Weihnachten' }] }), 'titel 100 | 100: 15-26 ja')
+gleich('Teile: auch eine Webserie', await mira([ARCHIV[1]!], { titel: [{ ...SERIE[0]!, format: 'ONA' }, ...SERIE.slice(1)] }), 'titel 100 | 100: 15-26 ja')
+gleich('Teile: die Folgenzahl des Titels geht der in der Reihe vor', await mira([ARCHIV[1]!], { titel: [{ ...SERIE[0]!, inReihe: 20 }, ...SERIE.slice(1)] }), 'titel 100 | 100: 15-26 ja')
+gleich('Teile: am Tag der Meldung gestartet', await mira([ARCHIV[3]!], { titel: [...SERIE.slice(0, 2), { ...SERIE[2]!, start: '2026-11-01' }] }), 'titel 102 | 102: 1-6 ja')
 gleich('Teile: nach der letzten Staffel', await mira([ARCHIV[5]!]), 'offen: Teil einer Staffel, die wir nicht führen: Staffel anlegen')
 gleich('Teile: Archiv nicht lesbar', await mira([ARCHIV[1]!], { archiv: null }), null)
 gleich('Teile: Teil 1 steht an keinem Titel', await mira([ARCHIV[1]!], { titel: [{ ...SERIE[0]!, seite: undefined }, ...SERIE.slice(1)] }), null)

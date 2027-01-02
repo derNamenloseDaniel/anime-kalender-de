@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2027-01-02T07:16:37.373Z",
+ "erzeugtAm": "2027-01-02T08:21:01.746Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1585,
-   "gesamt": 1613,
-   "offen": 28,
+   "gemeldet": 1590,
+   "gesamt": 1617,
+   "offen": 27,
    "ohneSeite": 4,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
@@ -14,14 +14,8 @@
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
-   "ziel": "https://www.amazon.de/gp/video/detail/B0HG69RT1Y",
+   "ziel": "https://www.amazon.de/gp/video/detail/B0HKK838BT",
    "ziele": [
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0HG69RT1Y",
-     "titel": "Die sieben Ritter des Königreichs der Marronniers",
-     "seit": "2027-01-02",
-     "erneut": "Fällig seit 02.01.: Folge 13 mit deutschem Ton da? Bitte melden"
-    },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HKK838BT",
      "titel": "The Detective Is Already Dead: Staffel 2 (The Detective Is Already Dead Season 2)",
@@ -147,7 +141,7 @@
      "titel": "Blade Runner 2022 - Blackout (ブレードランナー ブラックアウト 2022)"
     }
    ],
-   "naechster": "Die sieben Ritter des Königreichs der Marronniers",
+   "naechster": "The Detective Is Already Dead: Staffel 2 (The Detective Is Already Dead Season 2)",
    "bekannt": {
     "B0FC7GPC31": 13,
     "B0DGGZSKRM": 13,

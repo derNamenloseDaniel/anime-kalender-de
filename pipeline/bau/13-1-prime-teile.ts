@@ -16,7 +16,7 @@ import { log, readJson } from '../lib/util.ts'
 import { setzePrimeZugaenge } from './13-1-prime-kanal-abos.ts'
 
 type Bereiche = NonNullable<StreamLink['dubRanges']>
-type PrimeBeleg = SammelBeleg & { platform?: string; dubRanges?: Bereiche; zweiteQuelle?: string }
+type PrimeBeleg = Omit<SammelBeleg, 'dubRanges'> & { platform?: string; dubRanges?: Bereiche; zweiteQuelle?: string }
 
 export interface TeileQuellen {
   /** Die Zeilen aus `data/dub-confirmed.yaml`, unverschmolzen. */

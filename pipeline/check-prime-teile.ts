@@ -10,6 +10,8 @@ import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import { setzePrimeTeile, type TeileBilanz } from './bau/13-1-prime-teile.ts'
 import { alsDateien, BAKUGAN, HYOUKA, LAYTON, NANA, PERRINE, POKEMON_XY, TUMBLE_LEAF, ZEXAL, type EchterTitel } from './fixtures/prime-teile.ts'
+import { zugangAusNotiz } from './lib/amazon-adresse.ts'
+import { gtiAusNotiz } from './lib/amazon-gti.ts'
 import type { DubCheck } from './lib/dub-confirmed.ts'
 import { merkeGesperrte } from './lib/staffelseite-gesperrt.ts'
 import { folgenLeser } from './lib/prime-teile-folgen.ts'
@@ -259,6 +261,12 @@ zweiter.westlich = true
 setzePrimeTeile([zweiter], { ...alsDateien([TUMBLE_LEAF]), belege: mitZaehlung, checks: mitZaehlung, gtiBelegt: {}, istTot: () => false })
 assert.deepEqual(zweiter.streams.map((s) => s.dubRanges), cartoon.streams.map((s) => s.dubRanges))
 assert.equal(nana.t.streams.some((s) => s.teilBereich), false, 'bei Anime zählt `teilBereich` die Nummern der Seite, nicht unsere')
+
+/* Zugang und gti aus der Notiz eines Belegs. */
+const zugangJe = ['zugang=abo', 'zugang=abo_und_kauf', 'zugang=kauf', 'zugang=kauf_oder_leihe', 'zugang=unbekannt', undefined].map(zugangAusNotiz)
+assert.deepEqual(zugangJe, ['abo', 'abo', 'kauf', 'kauf', undefined, undefined])
+const GTI = 'amzn1.dv.gti.23b95e73-f703-49b7-977a-e19fe8dd59ed'
+assert.deepEqual([`zugang=kauf, gti=${GTI} — Kaufausgabe`, `gti=${GTI.slice(0, -1)}`, undefined].map(gtiAusNotiz), [GTI, undefined, undefined])
 
 /* Die Verdrahtung: je eine eigene Anweisung. Anime: nach Terminadressen und Kanal-Ton, vor den Belegen am Weg. Cartoons: nach der Verteilung auf Staffeln, vor dem Schreiben. */
 function anweisungenIn(datei: string, name: string): (muster: string) => number {

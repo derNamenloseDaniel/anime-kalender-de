@@ -179,7 +179,7 @@ anisearch-206914-primevideo 2ae5924241
 anisearch-207141-netflix 0f344d2798
 anisearch-210032-netflix 9f919a73fa
 anne-shirley-vol2 b161922975
-aoashi-staffel-2-crunchyroll-de-2026-10-25 a7773d686f
+aoashi-staffel-2-crunchyroll-de-2026-10-25 74f69289b6
 apothecary-diaries-s1-steelbook f6bfe611ed
 apothecary-diaries-s2-vol1 db4578c1e4
 apothecary-diaries-s2-vol2 32a2bb3f2e
@@ -508,11 +508,11 @@ cr-GT00362253 6f4ce1871e
 cr-GT00365598 6e6dc80548
 cr-GT00371857 2bd2571003
 cr-GT00371860 ac6f09a22f
-cr-GT00371866 cd5c34448d
+cr-GT00371866 3756e06bbb
 cr-GT00371869 24754feb8f
 cr-GT00371893 98cdd13d6e
 cr-GT00378078 687fc44e8e
-cr-GT00383994 2e777f2c3d
+cr-GT00383994 cc1586c318
 cr-GT00383999 bea756dcd9
 cr-GT00384004 b639ae049a
 cr-GT00384006 bde393b33c
@@ -598,6 +598,7 @@ dragon-ball-z-filmbox-2-angriff-der-cyborgs b15be41224
 dragon-ball-z-filmbox-2-coolers-rueckkehr 0183eaf975
 dragon-ball-z-filmbox-2-der-legendaere-super-saiyajin 5e1ab99655
 dragon-ball-z-filmbox-2-rache-fuer-freezer f8400d373b
+dragon-ball-z-kai-prosieben-maxx-2027-01 60befff804
 dragon-ball-z-movies-box-3 393d3e0ae5
 dragon-maid-lonely-dragon-movie-disc a44877e4a6
 dragon-maid-s1-steelbook eff6163d84
@@ -678,6 +679,7 @@ inuyasha-der-film-die-schwerter-die-die-welt-unterwerfen-crunchyroll-2026-02-26 
 inuyasha-der-film-gefuehle-die-die-zeit-ueberwinden-crunchyroll-de-2026-02-26 3717867514
 inuyasha-the-final-act-crunchyroll-de-2026-02-26 bd7408e3df
 invaders-of-the-rokujyoma-crunchyroll-de-2023-11-28 daa9689ddb
+iruma-kun-s1-prosieben-maxx-2027-01 6f03d144b5
 iwakakeru-sport-climbing-girls-crunchyroll-de-2022-06-16 5d11e49ecf
 josie-der-tiger-und-die-fische-crunchyroll-de-2022-08-12 918d899c72
 jujutsu-kaisen-0-disneyplus 9561f79beb
@@ -824,7 +826,6 @@ motn-105228-disneyplus 2bb63349a1
 motn-105310-crunchyroll ea4189c809
 motn-107226-primevideo d06dab9c7f
 motn-107420-primevideo 384a264aaf
-motn-107693-disneyplus efdb32c8de
 motn-108465-netflix 2fa30ae948
 motn-109321-primevideo c5e6639165
 motn-110547-primevideo 702057c308
@@ -1054,7 +1055,7 @@ sakugan-crunchyroll-de-2021-11-18 1639f6eb9f
 schwarzesmarken-crunchyroll-de-2017-11-16 c1786893f9
 senran-kagura-crunchyroll-de-2023-11-28 bc84e8752c
 sentenced-to-be-a-hero-crunchyroll-de-2026-01-03 2520ed37a6
-seven-knights-marronnier-kingdom-primevideo c12dfcce2d
+seven-knights-marronnier-kingdom-primevideo aceca693f1
 seven-mortal-sins-crunchyroll-de-2022-08-04 9dbacaca16
 shakugan-no-shana-komplett-bundle 10da824091
 shaman-king-2001-part1-primevideo ef865b5a55

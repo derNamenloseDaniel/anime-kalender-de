@@ -25,6 +25,8 @@ const ALT = 'https://www.anime2you.de/news/900001/probe-blu-ray-komplettbox/'
 const NEU = 'https://www.anime2you.de/news/900002/disc-termine-verschoben/'
 const HAENDLER = 'https://www.anisearch.de/article/900003,probe-blu-ray'
 const VERLAG = 'https://verlag.example.de/probe-vol1'
+/* Ein zweiter Shop ohne Angabe: Der Bau bricht ab, wenn die Entdoppelung mehr als 30 % der Belege nimmt. */
+const SHOP = 'https://shop.example.de/probe-vol1'
 
 const q = (url: string, o: Partial<Quelle>): Quelle => ({ url, name: 'x', gesehenAm: '2026-11-01', stand: 'aktuell', ...o })
 const titel = {
@@ -45,7 +47,7 @@ const disc = {
   releaseType: 'disc',
   year: 2027,
   schedule: { firstEpisodeDate: TAG },
-  sources: [ALT, NEU, HAENDLER, VERLAG],
+  sources: [ALT, NEU, HAENDLER, VERLAG, SHOP],
   quellen: [
     q(ALT, { veroeffentlichtAm: '2026-09-21' }),
     q(NEU, { sagt: TAG, veroeffentlichtAm: '2026-12-19' }),
@@ -68,7 +70,7 @@ try {
   const m = news.flatMap((e) => e.meldungen).find((x) => x.release === disc.slug)
   pruefe('Kulisse: die Disc-Meldung steht in news.json', m?.datum === TAG, news)
   pruefe('die Quelle ist der jüngste Artikel, der das Datum nennt', m?.quelle === NEU, m?.quelle)
-  pruefe('je Anbieter ein Beleg, und zwar dieser', JSON.stringify(m?.belege?.map((b) => b.url)) === JSON.stringify([NEU, HAENDLER, VERLAG]), m?.belege?.map((b) => b.url))
+  pruefe('je Anbieter ein Beleg, und zwar dieser; der Händler nennt einen anderen Tag und fehlt', JSON.stringify(m?.belege?.map((b) => b.url)) === JSON.stringify([NEU, VERLAG, SHOP]), m?.belege?.map((b) => b.url))
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

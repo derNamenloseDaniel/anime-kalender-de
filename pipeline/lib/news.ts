@@ -34,7 +34,7 @@ import { buendelKennung } from '../../shared/film-kennung.ts'
 import { anzeigeName, eindeutschenStaffel } from '../../shared/titles.ts'
 import { hostVon, istApiAdresse } from '../../shared/quelle.ts'
 import { adnApiBeleg } from './beleg-api.ts'
-import { belegZumTermin, vorneweg } from './news-beleg-termin.ts'
+import { belegeZumTag, belegZumTermin, ohneTagbeleg, vorneweg, type TagLage } from './news-beleg-termin.ts'
 import { geerbteWege } from '../../shared/kanal-anbieter.ts'
 import { istNurUntertitel } from '../../shared/nur-deutsch.ts'
 import { ohneDoppelteFolgen, verspaetungsMeldungen } from './news-verspaetung.ts'
@@ -122,9 +122,9 @@ interface NeuerTitel {
  * Daniel am 28.09.2026 zu den Neuigkeiten im Newsletter: „inkl Link zur Quelle". Die Quelle ist
  * nicht unsere Titelseite, sondern die Stelle, an der wir gelesen haben: meist ein Artikel
  * (anime2you.de, anisearch.de), bei ADN der Kalender-Endpunkt. Der wird nur genommen, wenn nichts
- * Lesbares dasteht — ein Link auf `gw.api.…` erklärt niemandem etwas.
+ * Lesbares dasteht — ein Link auf `gw.api.…` erklärt niemandem etwas. Eine Adresse aus `ohneTag` belegt den Tag nicht und wird übergangen.
  */
-function quelleVonRelease(r: Release): string | undefined {
+function quelleVonRelease(r: Release, ohneTag: (url: string) => boolean = () => false): string | undefined {
   /*
     **Die geltende Quelle zuerst** (01.10.2026). `quellen` führt die Historie mit,
     und dort stand die falsche aniSearch-Seite (Spin-off) noch als
@@ -132,25 +132,29 @@ function quelleVonRelease(r: Release): string | undefined {
     die gehegte Liste des Termins (kuratiert, dann Ankündigung) und damit der
     bessere erste Griff.
   */
-  const aktuelle = (r.quellen ?? []).filter((q) => q.stand === 'aktuell')
+  const sources = (r.sources ?? []).filter((u) => !ohneTag(u))
+  const quellen = (r.quellen ?? []).filter((q) => !ohneTag(q.url))
+  const aktuelle = quellen.filter((q) => q.stand === 'aktuell')
+  /* Überholte nur ohne eigene `sources`: Dort steht auch unser früherer Termin als `sagt`, teils an einer Kennung ohne Adresse (Memories). */
+  const rest = r.sources?.length ? aktuelle : quellen
   return (
     belegZumTermin(r) ??
-    r.sources?.find((u) => !u.includes('//gw.api.')) ??
+    sources.find((u) => !u.includes('//gw.api.')) ??
     aktuelle.find((q) => !q.url.includes('//gw.api.'))?.url ??
-    r.sources?.[0] ??
-    (r.quellen ?? []).find((q) => !q.url.includes('//gw.api.'))?.url ??
-    (r.quellen ?? [])[0]?.url
+    sources[0] ??
+    rest.find((q) => !q.url.includes('//gw.api.'))?.url ??
+    rest[0]?.url
   )
 }
 
 /**
- * **Die Belege eines Termins — je Dokument einer** (01.10.2026).
+ * **Die Belege der deutschen Fassung — je Dokument einer** (01.10.2026). Ob einer auch den Tag nennt, entscheidet `belegeZumTag`.
  *
  * Daniel am 01.10.2026: gezählt wird **nach Artikel-Adresse**. Ein zweimal gelesener oder später
  * aktualisierter Artikel bleibt **eine** Quelle; nur ein weiteres Dokument kommt dazu. Deshalb
  * wird hier über die Adresse dedupliziert, nicht über die Lesung.
  *
- * Überholte Quellen zählen nicht mit: Sie belegen den geltenden Stand nicht mehr.
+ * Überholte Quellen zählen nur mit, wenn sie in `sources` stehen: Sie belegen die Fassung weiter, aber nicht den Tag.
  */
 export function belegeVonRelease(r: Release): NewsBeleg[] | undefined {
   const nachUrl = new Map<string, NewsBeleg>()
@@ -169,6 +173,12 @@ export function belegeVonRelease(r: Release): NewsBeleg[] | undefined {
   return nachUrl.size ? vorneweg([...nachUrl.values()], belegZumTermin(r)) : undefined
 }
 
+/** Seit wann der Tag dieser Meldung dasteht, und welche anderen Tage vorher in den News standen. */
+function tagLage(historie: NewsHistorie, schluessel: string, fallback: string, art: NewsArt, r: Release): TagLage {
+  const staende = [...(historie.vergangen?.[r.slug] ?? []), ...(historie.termine?.[r.slug] ?? [])]
+  return { seit: historie.zuerst[schluessel] ?? fallback, vorher: staende.filter((v) => v.art === art && v.datum !== r.schedule.firstEpisodeDate) }
+}
+
 /** Die Marke „Deutsche TV-Premiere“ nur, wenn der Handbeleg unter den Belegen der Meldung selbst steht (Meldung = Aussage zu ihrem Tag). */
 function premiereSteht(r: Release): boolean {
   const quelle = r.premiere?.quelle
@@ -185,6 +195,7 @@ function terminMeldungen(
   releases: Release[],
   nachId: Map<number, Title>,
   heute: string,
+  historie: NewsHistorie,
 ): (NewsMeldung & { schluessel: string; fallback: string; titel: Title })[] {
   const raus: (NewsMeldung & { schluessel: string; fallback: string; titel: Title })[] = []
   for (const r of releases) {
@@ -192,7 +203,6 @@ function terminMeldungen(
     if (!t) continue
     /* Ein widerlegter, behaupteter deutscher Termin wird zurückgezogen, nicht erneut angekündigt (02.10.2026). Ein Termin nur mit Untertiteln ist keine Meldung. */
     if (r.widerlegt?.gemeldet || istNurUntertitel(r)) continue
-    const quelle = quelleVonRelease(r)
     const datum = r.schedule?.firstEpisodeDate
     const anderswo = t.streams.some((s) => eigenesJa(s) && s.platform !== r.platform)
     /* Die Folgen nach einem rückwirkend eingetragenen Start stehen schon in dessen Meldung. */
@@ -214,9 +224,12 @@ function terminMeldungen(
       */
       const art: NewsArt =
         r.nachtrag ? 'nachgetragen' : r.releaseType === 'disc' ? 'disc' : r.platform === 'kino' ? 'kino' : 'angekuendigt'
+      const schluessel = `${art}:${r.slug}:${datum}`
+      const fallback = datum > heute || art === 'nachgetragen' ? heute : datum
+      const ohneTag = ohneTagbeleg(r, tagLage(historie, schluessel, fallback, art, r))
       raus.push({
-        schluessel: `${art}:${r.slug}:${datum}`,
-        fallback: datum > heute || art === 'nachgetragen' ? heute : datum,
+        schluessel,
+        fallback,
         art,
         ...(art === 'nachgetragen' ? { von: r.schedule?.firstEpisodeNumber ?? 1, hinweis: r.nachtrag?.kurz, abschnitte: r.nachtrag?.abschnitte, ...(r.schedule?.time ? { zeit: r.schedule.time } : {}) } : {}),
         titel: t,
@@ -226,7 +239,7 @@ function terminMeldungen(
         datum,
         release: r.slug,
         ...(art === 'disc' && ausgabeKurz(r.edition) ? { ausgabe: ausgabeKurz(r.edition) } : {}),
-        quelle, belege: belegeVonRelease(r), ...(r.schedule?.estimated ? { geschaetzt: true } : {}), ...(art === 'angekuendigt' && (t.deErstausgabe?.synchro || anderswo) ? { weiterer: true } : {}),
+        quelle: quelleVonRelease(r, ohneTag), belege: belegeZumTag(belegeVonRelease(r), ohneTag), ...(r.schedule?.estimated ? { geschaetzt: true } : {}), ...(art === 'angekuendigt' && (t.deErstausgabe?.synchro || anderswo) ? { weiterer: true } : {}),
         /* Die Notiz des Releases (`note`) ist intern und kommt nie in eine Meldung. */
         ...(art === 'angekuendigt' && r.platform !== 'tv' ? { ...ankuendigungJahre(t, r, datum, anderswo), ...folgenBereich(r) } : {}),
         ...(art === 'angekuendigt' ? terminSprachWort(r, t) : {}),
@@ -597,7 +610,7 @@ export function baueNews(
   ]
 
   /* 3. Termine: angekündigt, auf Disc, im Kino — und die, die niemand eingehalten hat. */
-  roh.push(...haltPremiereFest(historie, terminMeldungen(releases, nachId, heute)), ...omuMeldungen([...titles, ...omuTitel], releases), ...offizielleMeldungen(titles, offizielle), ...aktionMeldungen(titles, aktionen))
+  roh.push(...haltPremiereFest(historie, terminMeldungen(releases, nachId, heute, historie)), ...omuMeldungen([...titles, ...omuTitel], releases), ...offizielleMeldungen(titles, offizielle), ...aktionMeldungen(titles, aktionen))
   roh.push(...synchroOhneTagMeldungen([...titles, ...omuTitel]))
   let datiert = datiereMeldungen(roh, historie, heute, grenze)
 

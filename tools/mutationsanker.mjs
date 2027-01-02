@@ -3,6 +3,8 @@
  * Anker-Wächter für Mutationslisten (tools/mutationen/*.json): findet der Läufer (tools/mutationslaeufer.mjs)
  * jeden `suche`-Anker noch in seiner `datei`? Sonst wäre der Mutant beim Prüfer „nicht gefunden“.
  * Dieselbe Suche wie der Läufer (planeMutant), keine zweite Fassung.
+ * Steht ein Suchtext auf mehreren Zeilen, reicht „auffindbar“ nicht: --alle, --diff und der Aufruf mit Listen melden zusätzlich (Exit 1) jeden Anker, der eine andere
+ * Fundstelle trifft als die von der PR-Basis abgebildete, --ankern setzt ihn dorthin (tools/mutationsanker-basis.mjs; Basis: ANKER_BASIS, sonst Merge-Basis mit origin/zug bzw. origin/main).
  *
  * Aufruf: node tools/mutationsanker.mjs <liste.json>…   prüft genau diese Listen
  *         node tools/mutationsanker.mjs --alle          prüft alle Listen, Exit 1 bei totem Anker
@@ -37,6 +39,7 @@ import { flagWache } from './flags-pruefen.mjs'
 import { ankerVorschlaege, mehrdeutige, umhaengenText, vorschlagZeilen } from './mutationsanker-umhaengen.mjs'
 import { ankereAlle, mehrfachAnker } from './mutationsanker-ankern.mjs'
 import { bezugAusGit } from './mutationsanker-bezug.mjs'
+import { abweichungText, basisVergleich, setzeAbweichungen } from './mutationsanker-basis.mjs'
 import { ankerDerDatei, auszulassende, neueListen, neueListenNachsatz, nullHinweis, schiebeAlle } from './mutationsanker-schieben.mjs'
 import { normalisiereListe, normalisierePfad, parseListeText, planeMutant } from './mutationslaeufer.mjs'
 
@@ -178,6 +181,41 @@ function schlageVor(listen, umhaengen) {
   return { geaendert, mehrdeutig }
 }
 
+const BASIS_REZEPT = '  → setzen: node tools/mutationsanker.mjs --ankern <datei>; mit Absicht umgesetzt: dem Mutanten einen neuen Namen geben'
+
+/** Meldet die mehrdeutigen Anker der Listen, die eine andere Fundstelle treffen als an der PR-Basis; Rückgabe: ihre Zahl (tote Anker meldet schon die Suche). */
+function basisRot(listen, lies = gemerkt(leseDatei)) {
+  const vergleich = basisVergleich(lies)
+  if (!vergleich) {
+    console.log('Mutationsanker (Basis): weder origin/zug noch origin/main lesbar, Fundstellen nicht verglichen')
+    return 0
+  }
+  const zeilen = listen.flatMap((l) => vergleich.von(l).filter((e) => e.ist !== null).map((e) => abweichungText(l, e)))
+  for (const z of zeilen) console.error(`  ✖ ${z}`)
+  if (zeilen.length) console.error(BASIS_REZEPT)
+  console.log(`Mutationsanker (Basis ${vergleich.ref}): ${zeilen.length} mehrdeutige Anker auf anderer Fundstelle`)
+  return zeilen.length
+}
+
+/** --ankern, letzter Schritt (die Basis gilt vor dem Verlauf): Anker auf die abgebildete Fundstelle setzen. Rückgabe: Zahl der ohne eindeutiges Ziel gebliebenen. */
+function ankereNachBasis(listen, ziel) {
+  const vergleich = basisVergleich(gemerkt(leseDatei))
+  if (!vergleich) return 0
+  let geaendert = 0
+  let offen = 0
+  for (const name of listen) {
+    const funde = vergleich.von(name, ziel)
+    if (!funde.length) continue
+    const r = setzeAbweichungen(leseDatei(name), funde, leseDatei)
+    if (r.geaendert) writeFileSync(name, r.text)
+    geaendert += r.geaendert
+    for (const e of funde) console.log(`  ${e.soll === null ? '✖' : '→'} ${abweichungText(name, e)}`)
+    offen += funde.filter((e) => e.soll === null).length
+  }
+  console.log(`Mutationsanker (ankern, Basis ${vergleich.ref}): ${geaendert} Anker auf die Fundstelle der Basis gesetzt, ${offen} ohne eindeutiges Ziel`)
+  return offen
+}
+
 /** Wächter vor dem Push: Befunde von ankerRot für den Diff gegen origin/main (ohne origin/main: nichts zu prüfen); ANKER_BASIS ersetzt die Basis (Test im flachen CI-Checkout ohne origin/main). */
 function diffRot() {
   let basis = process.env.ANKER_BASIS
@@ -185,10 +223,10 @@ function diffRot() {
     basis ||= execFileSync('git', ['merge-base', 'origin/main', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
   } catch {
     console.log('Mutationsanker (Diff): kein origin/main, nichts geprüft')
-    return []
+    return { rot: [], listen: [] }
   }
-  const diff = execFileSync('git', ['diff', '--name-only', '--no-renames', `${basis}..HEAD`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-  return ankerRot(diff.split('\n').filter(Boolean))
+  const dateien = execFileSync('git', ['diff', '--name-only', '--no-renames', `${basis}..HEAD`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean)
+  return { rot: ankerRot(dateien), listen: [...new Set([...listenImDiff(dateien), ...listenMitZiel(dateien)])] }
 }
 
 /** Pfade der Mutationslisten im Baum der Basis des Zweigs (erster lesbarer Ref: origin/zug, origin/main); null, wenn keiner lesbar ist. */
@@ -213,8 +251,9 @@ function ankernMain(rest) {
   const r = ankereAlle(listen, leseDatei, (name, text) => writeFileSync(name, text), new Set(), ziel ?? null, bezug, alles)
   if (bezug.ohne.size) console.log(`Mutationsanker (ankern): ${bezug.ohne.size} mehrfach vorkommende Anker ohne Bezugsstand im Verlauf (dafür gilt nur die Zeilennummer)`)
   for (const f of r.fehler) console.error(`  ✖ ${f}`)
+  const offen = ankereNachBasis(listen, ziel ?? null)
   console.log(`Mutationsanker (ankern): ${r.geaendert} Anker neu verankert, ${r.fehler.length} nicht verankerbar\nMutationsanker (ankern): ${r.namenMit} Namen mit datei:zeile mitgezogen, ${r.namenOhne} Mutanten mit verschobenem Anker, deren Name unberührt blieb`)
-  return r.fehler.length ? 1 : 0
+  return r.fehler.length || offen ? 1 : 0
 }
 
 /** --schieben <datei> <ab> <n>: `zeile` aller Anker der Datei ab Zeile `ab` um n verschieben, dann jeden verschobenen Anker prüfen. */
@@ -251,11 +290,12 @@ function main() {
   const ende = flagWache(process.argv.slice(2), FLAGS)
   if (ende !== null) return ende
   if (process.argv.includes('--diff')) {
-    const rot = diffRot()
+    const { rot, listen } = diffRot()
     for (const f of rot) console.error(`  ✖ ${f}`)
     if (rot.length) console.error('  → Anker nachziehen: Datei, Mutant und `suche` stehen oben; Vorschläge: node tools/mutationsanker.mjs <liste.json> --umhaengen')
+    const versetzt = listen.length ? basisRot(listen) : 0
     console.log(`Mutationsanker (Diff): ${rot.length} Anker nicht auffindbar`)
-    return rot.length ? 1 : 0
+    return rot.length || versetzt ? 1 : 0
   }
   const ai = process.argv.indexOf('--ankern')
   if (ai !== -1) return ankernMain(process.argv.slice(ai + 1))
@@ -279,8 +319,9 @@ function main() {
       if (n) console.log(`${n} Anker umgehängt`)
       if (mehrdeutig) console.log(`${mehrdeutig} Anker mehrdeutig, von Hand`)
     }
+    const versetzt = basisRot(alle, lies)
     console.log(`Mutationsanker (alle): ${alle.length} Listen, ${gesamt.anzahl} Mutanten, ${gesamt.fehler.length} Anker nicht auffindbar`)
-    return gesamt.fehler.length ? 1 : 0
+    return gesamt.fehler.length || versetzt ? 1 : 0
   }
   if (!args.length) {
     const basis = execFileSync('git', ['merge-base', 'origin/main', 'HEAD'], { encoding: 'utf8' }).trim()
@@ -295,8 +336,9 @@ function main() {
     if (mehrdeutig) console.log(`${mehrdeutig} Anker mehrdeutig, von Hand`)
   }
   for (const z of testsLueckenZeilen(args)) console.error(`  ⚠ ${z}`)
+  const versetzt = basisRot(args)
   console.log(`Mutationsanker: ${args.length} Listen, ${anzahl} Mutanten, ${fehler.length} Anker nicht auffindbar`)
-  return fehler.length ? 1 : 0
+  return fehler.length || versetzt ? 1 : 0
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(main())

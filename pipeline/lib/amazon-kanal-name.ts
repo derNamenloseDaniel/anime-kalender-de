@@ -11,6 +11,8 @@ export function amazonKanal(anbieter: string): string | undefined {
   if (!/ Amazon Channel$/i.test(anbieter)) return undefined
   const name = anbieter.replace(/ Amazon Channel$/i, '')
   if (/^Anime Digital Network$/i.test(name)) return 'ADN'
+  /* „RTL+ Max“ ist JustWatchs Name, Amazon nennt denselben Kanal „RTL+“ (`docs/wissen/datensatz/rtl-plus-max-kanalname-02-01-2027.md`). */
+  if (/^RTL\+ Max$/i.test(name)) return 'RTL+'
   return /^Aniverse$/i.test(name) ? 'aniverse' : name
 }
 

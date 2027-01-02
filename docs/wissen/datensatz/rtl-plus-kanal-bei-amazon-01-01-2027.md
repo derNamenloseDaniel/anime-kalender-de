@@ -27,4 +27,4 @@ A = [Anime2You, 28.04.2026](https://www.anime2you.de/news/1005331/rtl-plus-zwoel
 - **Gegenprobe:** 173 Prime-Belege an 75 Titeln nennen `rtlde` unter den Abos. In allen steht Deutsch unter den Tonspuren.
 - **Wirkung des Eintrags allein:** nur Yu-Gi-Oh! Der Film (1894) erbt. Bonds Beyond Time (6951) erbt nicht: JustWatch nennt dort schon Deutsch, und `kanalErbtVomAnbieter` lässt solche Wege aus.
 - **Darum zusätzlich der direkte Beleg:** Meldung A nennt beide Filme auf Deutsch, auch im Prime-Kanal. Sie steht als `zweiteQuelle` an den Messungen vom 18.10.2026 (`data/dub-confirmed.yaml`), beide Prime-Wege tragen damit ein eigenes Ja.
-- **Offen:** Bezugswege „Amazon Prime (RTL+ Max)“ und Cartoon-Wege mit `kanal: 'RTL+ Max'` (JustWatchs Name desselben Kanals) erben weiter nichts.
+- „RTL+ Max“ (JustWatchs Name) heißt seit 02.01.2027 überall „RTL+“: [rtl-plus-max-kanalname](rtl-plus-max-kanalname-02-01-2027.md).

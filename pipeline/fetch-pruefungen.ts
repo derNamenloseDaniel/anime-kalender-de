@@ -39,6 +39,7 @@ import { ratePerName } from './lib/namens-zuordnung.ts'
 import { istUnbekannteSeite, katalogTreffer, neuerZaehler, urteileUnbekannt, widerspruchZumTitel } from './lib/unbekannte-seite.ts'
 import { reiheJeTitel, staffelNummern, type Reiheneintrag } from './lib/staffel-nummern.ts'
 import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
+import { waehleTitel, type TitelWahl } from './lib/titel-unter-mehreren.ts'
 import { liegenGeblieben, schreibeMeldungenListe, type OhneZuordnung } from './lib/meldungen-liste.ts'
 import { bezuegeJeMeldung, grundNirgends, gruendeJeMeldung, GRUND_UMLEITUNG, schreibeLiegen, type Verworfen } from './lib/meldungen-liegen.ts'
 import { seiteFremd } from './lib/meldung-seite.ts'
@@ -340,6 +341,8 @@ for (const gruppe of jeAdresse.values()) {
     continue
   }
   const unbekannt = istUnbekannteSeite(gruppe.map((m) => m.notiz))
+  /* Mehrere oder nur ähnliche Namen: ein zweites Merkmal der Meldung entscheidet (`titel-unter-mehreren.ts`). */
+  let wahl: TitelWahl | null = null
   if (unbekannt && ids.length) unbekanntZaehler.ueberAdresse++
   if (!ids.length) {
     // Der Titel ist die letzte Chance — und nur ein Vorschlag: Ein Name ist
@@ -355,23 +358,28 @@ for (const gruppe of jeAdresse.values()) {
     // Seite ohne Auftrag (`unbekannt=1`): exakt zählt nur, wenn Folgenzahl, Format und Reihe passen (`widerspruchZumTitel`).
     const gemeldet = Math.max(0, ...gruppe.map((x) => (typeof x.folgen === 'number' ? x.folgen : 0)))
     const widerspruch = exakt && unbekannt ? widerspruchZumTitel(gemeldet, liste.find((x) => x.id === eindeutig[0]), reiheVon.get(eindeutig[0]!)?.length ?? 1) : null
-    if (exakt && !widerspruch) {
+    if (!exakt && !unbekannt && gti.art === 'keiner') {
+      wahl = await waehleTitel({ gruppe, name, vorschlag: eindeutig, nachTitel, nachUrl, liste, reiheVon, adnStaffeln: ladeAdnStaffelzuordnung, katalog: () => katalogTreffer(ROOT, name), archiv: (passt) => archiv(p.plattform, passt as never) as never })
+    }
+    const vorschlag = wahl?.art === 'katalog' ? [] : eindeutig
+    if (wahl?.art === 'titel') ids = wahl.ids
+    else if (exakt && !widerspruch) {
       // Der Name stimmt **genau** — da gibt es nichts zu entscheiden, nur
       // etwas einzutragen. Die Adresse ist neu und kommt gleich mit.
       ids = eindeutig
       selbstZugeordnet++
       if (unbekannt) unbekanntZaehler.eindeutig++
-    } else if (grundNirgends(gruppe, unbekannt, eindeutig)) {
+    } else if (grundNirgends(gruppe, unbekannt, vorschlag)) {
       for (const x of gruppe) {
         erledigteIds.add(x.id)
-        verworfen.push({ id: x.id, url: x.url, plattform: x.plattform, grund: grundNirgends(gruppe, unbekannt, eindeutig)!, am: heute })
+        verworfen.push({ id: x.id, url: x.url, plattform: x.plattform, grund: grundNirgends(gruppe, unbekannt, vorschlag)!, am: heute })
       }
       continue
     } else {
       // Kasten „Nicht auf der Prüfliste": Grund und Zähler statt der Standardzeile (`urteileUnbekannt`).
-      const urteil = unbekannt ? urteileUnbekannt(eindeutig, katalogTreffer(ROOT, name), widerspruch) : null
-      if (urteil) unbekanntZaehler[urteil.art]++
-      ohneZuordnung.push({ url: p.url, name, plattform: p.plattform, befund: p.befund, vorschlag: urteil?.vorschlag ?? eindeutig, ...(urteil && { zuTun: urteil.zuTun }), ...(gti.art === 'offen' && { zuTun: `Nicht zugeordnet: ${gti.grund}` }) })
+      const urteil = unbekannt || wahl?.art === 'katalog' ? urteileUnbekannt(vorschlag, katalogTreffer(ROOT, name), widerspruch) : null
+      if (urteil && unbekannt) unbekanntZaehler[urteil.art]++
+      ohneZuordnung.push({ url: p.url, name, plattform: p.plattform, befund: p.befund, vorschlag: urteil?.vorschlag ?? eindeutig, ...(urteil && { zuTun: urteil.zuTun }), ...(wahl?.art === 'offen' && { zuTun: wahl.zuTun }), ...(gti.art === 'offen' && { zuTun: `Nicht zugeordnet: ${gti.grund}` }) })
       offenGeblieben.push(
         `${p.url} — im Datensatz nicht gefunden${eindeutig.length ? ` (Vorschlag: ${eindeutig.join(', ')})` : ''}`,
       )
@@ -426,7 +434,9 @@ for (const gruppe of jeAdresse.values()) {
   */
   /* Die Staffelliste des Anbieters hat Titel und Bereiche bestimmt (`anbieterstaffeln-reihe.ts`). */
   let ausReihe: ReiheUrteil | undefined
-  {
+  /* Ein fertiges Urteil je Folge (`wahl`) geht der Staffelnummer vor: Amazons Teil 2 ist nicht unsere Staffel 2. */
+  const gewaehlt = wahl?.art === 'titel' ? wahl.jeTitel : undefined
+  if (!gewaehlt) {
     /*
       **Nur, wenn die ganze Gruppe eine Staffel meint** (18.09.2026). Eine Gruppe ist
       alles zu einer Adresse; bei Prime ist das eine Staffel, bei Netflix die ganze
@@ -644,7 +654,7 @@ for (const gruppe of jeAdresse.values()) {
     continue
   }
 
-  const adnJeTitel = p.plattform === 'adn' ? bereicheJeAdnTitel(gruppe, staffeln, ladeAdnStaffelzuordnung()) : undefined
+  const adnJeTitel = gewaehlt ?? (p.plattform === 'adn' ? bereicheJeAdnTitel(gruppe, staffeln, ladeAdnStaffelzuordnung()) : undefined)
   const verteilbar = adnJeTitel !== undefined || (bereiche.length > 0 && staffeln.length > 1 && !anbieterStaffeln)
 
   for (const id of ids) {

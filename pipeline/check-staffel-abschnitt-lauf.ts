@@ -106,7 +106,7 @@ function lauf(offen: unknown[], belege = BELEGE, bekannt: Record<string, unknown
     /* Louds steht in einer Reihe: Der Lauf sucht Staffel 3 zuerst dort, und Netflix’ Aufteilung kennt er noch nicht. */
     schreibe('public/data/franchises.json', { [LOUDS]: [{ id: LOUDS, name: 'Willkommen bei den Louds', format: 'TV', jpStart: '2016-05-02' }, { id: 900099, name: 'Willkommen bei den Louds 2', format: 'TV', jpStart: '2019-09-11' }] })
     for (const datei of ['ohne-synchro', 'ohne-synchro-namen']) schreibe(`public/data/${datei}.json`, [])
-    schreibe('data/pruefliste-regeln.json', { erweitert: true })
+    schreibe(join('data', 'pruefliste-regeln.json'), { erweitert: true })
     schreibe('data/cartoon-folgen.json', Object.fromEntries(Object.entries(FOLGEN).map(([id, { s, de }]) => [id, { folgen: [...Array.from({ length: 20 }, (_, i) => ({ s: 1, e: i + 1, en: `Episode title ${i + 1}` })), ...de.map((t, i) => ({ s, e: i + 1, de: t, en: `Second title ${i + 1}` }))] }])))
     schreibe('data/cartoons.json', { [LOUDS]: { staffeln: staffeln(52, 49, 48) } })
     schreibe('data/anisearch.json', { 900011: { anisearchId: 1 }, 900012: { anisearchId: 2 } })

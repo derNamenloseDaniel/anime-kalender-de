@@ -37,7 +37,7 @@ function lauf(welche: string[], belege: string): string {
     schreibe('public/data/titles.json', titel)
     schreibe('public/data/cartoons.json', SERIEN.map(cartoon))
     schreibe('public/data/franchises.json', { 900031: REIHE.map(([id, name, episodes, jpStart]) => ({ id, name, episodes, jpStart, format: 'TV' })) })
-    schreibe('data/pruefliste-regeln.json', { erweitert: true })
+    schreibe(join('data', 'pruefliste-regeln.json'), { erweitert: true })
     schreibe('data/cartoon-folgen.json', Object.fromEntries(SERIEN.map((id) => [id, { folgen: Array.from({ length: 8 }, (_, i) => ({ s: i < 4 ? 1 : 2, e: (i % 4) + 1, de: folgentitel(id, i + 1), en: `Episode title ${i + 1}` })) }])))
     /* Serie 1 stimmt; Serie 2 meldet unter Nummer 1 die Folgen von Staffel 2; Serie 3 hat keine Folgentitel; Serie 4 ist nur halb gemeldet. */
     schreibe('data/anbieter-roh.json', { netflix: Object.fromEntries([seite(-900021, 2, 5), seite(-900022, 1, 5), seite(-900023, 1, null), seite(-900024, 1, 1, 3)]) })

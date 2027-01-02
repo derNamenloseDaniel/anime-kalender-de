@@ -6,6 +6,7 @@ import type { UnsereFolge } from './lib/episodentitel-block.ts'
 import { abschnitteDerTitel, ueberAbschnitt, type AbschnittTitel } from './lib/pruefungen-abschnitt.ts'
 import { warumOffen, type OffenLage } from './lib/pruefungen-offen.ts'
 import { findeAbschnitt, teileDerFolge, type Abschnitt, type StaffelFrage } from './lib/staffel-abschnitt.ts'
+import { sagtSchon } from './lib/staffel-zeichen.ts'
 import { probelisten } from './lib/titel-bloecke.ts'
 
 const fehler: string[] = []
@@ -21,7 +22,7 @@ gleich('Mehrere Schrägstriche ohne Leerzeichen sind ein Name', teileDerFolge('C
 gleich('Mit Leerzeichen getrennt zählt nur das', teileDerFolge('AC/DC spielt / Der Auftritt').length, 2)
 
 /* --- Die Regel. Staffeln hintereinander: [Folgen je Staffel]; Antwort „Titel S<Nr> von–bis“. --- */
-const schnitt = (id: number, ...folgen: number[]): Abschnitt[] => folgen.map((n, i) => ({ id, nr: i + 1, von: folgen.slice(0, i).reduce((a, b) => a + b, 1), bis: folgen.slice(0, i + 1).reduce((a, b) => a + b, 0) }))
+const schnitt = (id: number, ...folgen: number[]): Abschnitt[] => folgen.map((_, i) => ({ id, nr: i + 1, von: folgen.slice(0, i).reduce((a, b) => a + b, 1), bis: folgen.slice(0, i + 1).reduce((a, b) => a + b, 0) }))
 const titelListe = (...titel: (string | null)[]): UnsereFolge[] => titel.map((de, i) => ({ nr: i + 1, de, en: `Episode title ${i + 1}` }))
 type Meldung = StaffelFrage['meldungen'][number]
 const folgen = (n: number, titel: (i: number) => string | null = () => null, befund = 'dub', erste = 1): Meldung[] => Array.from({ length: n }, (_, i) => ({ befund, folge_nr: i + erste, titel: titel(i) }))
@@ -147,6 +148,9 @@ const gegen = 'Staffel 2 (10 Folgen) von „Testserie“: widerspräche dem Bele
 gleich('Ein Nein gegen ein Ja desselben Anbieters: offen', [beleg({}), beleg(ja(20, 20)), beleg(ja(11, 11)), beleg({ url: undefined })].map((belege) => text(naht({ belege, gruppe: nein }))), [gegen, gegen, gegen, gegen])
 gleich('Ein Nein neben einem Ja für andere Folgen', [beleg(ja(1, 10)), beleg(ja(21, 30)), beleg({ anilistId: -6 })].map((belege) => text(naht({ belege, gruppe: nein }))), ['-7 11–20 false 10', '-7 11–20 false 10', '-7 11–20 false 10'])
 gleich('Eine Staffel steht schon, die andere nicht: nur die neue', text(naht({ gruppe: [...gruppe(10, 1), ...gruppe(10, 2)], belege: beleg(ja(1, 10)) })), '-7 11–20 true 10')
+const urteil = (dazu: object, deutsch = true) => sagtSchon({ anilistId: 1, platform: 'netflix', checkedAt: '2026-12-01', dub: true, ...dazu }, deutsch, 11, 20)
+gleich('Ein Beleg sagt es schon: ganz oder über den ganzen Bereich', [urteil({}), urteil(ja(11, 20)), urteil(ja(12, 20)), urteil(ja(11, 19))], [true, true, false, false])
+gleich('Nicht aus einem Artikel, nicht bei „nicht verfügbar“, nicht mit dem anderen Urteil', [urteil({ nurArtikel: true }), urteil({ available: false }), urteil({}, false), urteil({ dub: false }, false), urteil({ dubRanges: [{ from: 11, to: 20, dub: false }] })], [false, false, false, true, false])
 probelisten.set(-71, titelListe('Der rote Faden', 'Das blaue Band'))
 probelisten.set(-72, titelListe('Die grüne Wiese', 'Der graue Stein'))
 const paar = [serie(-71, 'Erste', 2, { staffeln: st(2), staffelnQuelle: 'handbeleg' }), serie(-72, 'Zweite', 2, { staffeln: st(2), staffelnQuelle: 'handbeleg' })]

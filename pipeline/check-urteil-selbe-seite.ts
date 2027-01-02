@@ -144,6 +144,15 @@ try {
   pruefe('ein Adressbeleg bei Netflix bleibt ohne Urteil', geladen.find((c) => c.url === netflix)?.dub, undefined)
   const zweite = geladen.find((c) => c.url === AMAZON + 'B0WEGSEITE')
   pruefe('die Zeile behält Adresse, Notiz und Datum', [zweite?.dub, zweite?.note, zweite?.checkedAt], [true, stumm.note, '2026-12-26'])
+  const einigeAlt = film(A, 'B0URTEIL02', 'B0URTEIL01', '2026-08-01', { dub: true }, 'zugang=kauf, aelter')
+  schreibe([jaFilm, einigeAlt, stumm], {})
+  const einig = ladeHandbelege()[1]
+  pruefe('sind sich zwei Zeilen einig, bleibt jede, wie sie ist', [einig?.checkedAt, einig?.note], ['2026-08-01', einigeAlt.note])
+  schreibe([jaFilm, serie(A, 'B0WEGSEITE', '2026-08-23', { dub: false }, 'regionsperre=weg')], {})
+  const ueberholt = ladeHandbelege()[1]
+  pruefe('eine überholte Zeile nimmt die Notiz des jüngeren Urteils', [ueberholt?.dub, ueberholt?.note], [true, jaFilm.note])
+  schreibe([jaFilm, { ...staffelSperre, anilistId: 900002 }, stumm], {})
+  pruefe('eine Sperre bei einem anderen Titel ändert nichts', ladeHandbelege().map((c) => c.dub), [true, true])
   pruefe('keine Zeile kommt dazu, das Ja bleibt an seiner Adresse', [geladen.length, geladen[0]?.url, geladen[0]?.checkedAt], [3, jaFilm.url, '2026-08-24'])
 } finally {
   rmSync(kulisse, { recursive: true, force: true })

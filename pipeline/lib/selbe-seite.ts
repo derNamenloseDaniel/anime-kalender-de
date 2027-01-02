@@ -21,7 +21,7 @@ function seiteVon(beleg: DubCheck, gti: GtiBelegt): Seite {
 }
 
 /**
- * Meinen zwei Prime-Belege nachweislich dieselbe Seite? Amazons gti entscheidet, wo sie für beide Adressen belegt ist. Sonst zählt die zweite
+ * Meinen zwei Belege nachweislich dieselbe Seite? Amazons gti entscheidet, wo sie für beide Adressen belegt ist. Sonst zählt die zweite
  * Adresse aus der Notiz, aber nur bei Filmen: Bei Serien steht dort oft die Adresse einer anderen Staffel (25 von 45 prüfbaren Fällen, 02.01.2027).
  */
 const selbeSeite = (a: Seite, b: Seite): boolean => (a.gti && b.gti ? a.gti === b.gti : a.auch === b.kern || b.auch === a.kern)
@@ -60,9 +60,8 @@ function mitUrteilDerSeite(zeile: DubCheck, urteil: DubCheck | undefined): DubCh
  * dazu. `gesperrt`: die gesperrten Staffelseiten, die der Lader schon herausgenommen hat.
  */
 export function uebertrageUrteile(belege: DubCheck[], gesperrt: readonly DubCheck[], gti: GtiBelegt): DubCheck[] {
-  const titelKey = (c: DubCheck): string | undefined => (c.platform === 'primevideo' && c.url ? dubKey(c.anilistId, c.platform) : undefined)
   const ersatz = new Map<DubCheck, DubCheck>()
-  for (const desTitels of gruppiereJeKennung([...belege, ...gesperrt], titelKey).values()) {
+  for (const desTitels of gruppiereJeKennung([...belege, ...gesperrt], (c) => (c.url ? dubKey(c.anilistId, c.platform) : undefined)).values()) {
     if (new Set(desTitels.map(urteilVon)).size < 2) continue // alle einig, nichts zu übertragen
     const seiten = desTitels.map((c) => seiteVon(c, gti))
     for (const s of seiten) {

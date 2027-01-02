@@ -82,6 +82,8 @@ console.log('\nSchnitt: News')
   const beleg = { url: 'https://x.test/a', name: 'x.test', veroeffentlichtAm: '2026-12-24' }
   const mitBeleg = baueNewsKopf(KERN, [], [meldung(900007, HEUTE, { art: 'neu', quelle: 'q', belege: [{ ...beleg, bild: 'b.webp', markierung: [1], erstGeprueftAm: 'x' }] }, { art: 'disc' })], STAND).news![0]!
   pruefe('Belege ohne Bild und Prüfdaten, alles andere bleibt', gleich(mitBeleg.meldungen, [{ art: 'neu', quelle: 'q', belege: [{ url: beleg.url, name: beleg.name, veroeffentlichtAm: beleg.veroeffentlichtAm }] }, { art: 'disc' }]), mitBeleg.meldungen)
+  const ohneTag = baueNewsKopf(KERN, [], [meldung(900007, HEUTE, { art: 'disc', belege: [{ ...beleg, tagOffen: true, bild: 'b.webp' }] })], STAND).news![0]!
+  pruefe('ein Beleg ohne den Tag bleibt als solcher kenntlich (sonst stünde „laut …“ beim Öffnen)', gleich(ohneTag.meldungen, [{ art: 'disc', belege: [{ ...beleg, tagOffen: true }] }]), ohneTag.meldungen)
   pruefe('nur Kino-Releases', newsKopf.releases.length === 5 && newsKopf.releases.every((r) => r.platform === 'kino'))
   const reich = titel(900001, { slug: 'film-1', titleEn: 'En', titleRomaji: 'Ro', studios: ['S'], watchLinks: [{ url: 'https://x' }], bannerImage: 'b.jpg' })
   const klein1 = baueNewsKopf([reich], [release(900001, 'kino', HEUTE, { sources: ['https://x'], quellen: [{ url: 'https://x' }], cinemaUntil: MORGEN, sprache: 'de', year: 2026 })], [], STAND)

@@ -109,6 +109,8 @@ export const FRISTEN = {
   'tmdb-kino': 9,
   /* Wochenlauf plus zwei Tage Luft — ein ausgefallener Lauf ist noch kein Alarm. */
   'tmdb-folgen': 9,
+  /* Täglicher Teilabruf der laufenden Serien (hinter `data:cartoon-reihen`), getrennt vom Wochenlauf. */
+  'tmdb-folgen-laufend': 4,
   /* Wochenlauf wie die TMDB-Folgen der Anime. */
   'cartoon-folgen': 9,
   /* Stündlich, aber nur wenn gemeldet wurde — eine Woche ohne Meldung ist normal. */

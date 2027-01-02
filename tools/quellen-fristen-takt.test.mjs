@@ -113,11 +113,12 @@ const TAEGLICH = {
   'cartoon-reihen': 4,
   cartoons: 4,
   animationsfilme: 4,
+  'tmdb-folgen-laufend': 4,
   trailer: 4,
   'wikipedia-folgen': 4,
   'wikipedia-sprecher': 4,
 }
-const WOCHE = ['adn-catalog', 'anisearch-eintraege', 'crunchyroll-dub', 'justwatch-audio', 'motn-changes']
+const WOCHE = ['adn-catalog', 'anisearch-eintraege', 'crunchyroll-dub', 'justwatch-audio', 'motn-changes', 'tmdb-folgen']
 // Quelle aus der Cloud gesperrt (tv.de, HTTP 403 seit 06.11.2026): bewusst lange Frist (90 Tage seit 12.12.2026; Blocker und Sender-Wächter melden die Lücke weiter).
 const SPERRE_CLOUD = { 'tv-de': 90 }
 for (const name of new Set([...Object.keys(stunde), ...Object.keys(tag)])) {

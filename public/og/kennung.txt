@@ -1,7 +1,7 @@
 2-5-dimensional-seduction-2026-09-07 852cbc33de
 2-5-dimensional-seduction-vol4 9fe5a334bf
 365-days-to-the-wedding-crunchyroll-de-2024-10-24 9808a155a1
-7th-prince-s2-box f2274b334b
+7th-prince-s2-box 8964f8bdc6
 86-eighty-six-crunchyroll-de-2026-08-13 f8d44c2c1f
 86-eighty-six-teil-2-crunchyroll-de-2026-08-13 b1324d1f11
 a-couple-of-cuckoos-2026-09-04 b29df1ee2a
@@ -264,7 +264,7 @@ auto-165159-rtlplus-staffel-3 f26a17b24f
 auto-165159-tv-toggo-plus 0e12f9f919
 auto-16592-primevideo 2e30c98b10
 auto-166216-netflix 9d3cbf00cb
-auto-166477-disc 976b95f135
+auto-166477-disc b1c614c01e
 auto-16662-tv-prosieben-fun 6c33f3cd19
 auto-16664-tv-prosieben-maxx 607b9ee0a5
 auto-167142-primevideo f742ddf8c5
@@ -461,7 +461,7 @@ bucchigiri-crunchyroll-de-2024-02-04 bbd0d0302a
 burn-the-witch-crunchyroll-de-2021-03-15 f7bf677fbe
 bye-bye-earth-crunchyroll-de-2024-08-03 8de5780ac9
 bye-bye-earth-staffel-2-crunchyroll-de-2025-04-26 7e1642e3e3
-cafe-terrace-and-its-goddesses-s1-box 7aceb78a63
+cafe-terrace-and-its-goddesses-s1-box 28925b3a14
 call-of-the-night-s2-prosieben-maxx 4699adf167
 call-of-the-night-s2-vol2 33bf4fbbcf
 campfire-cooking-in-another-world-with-my-absurd-skill-crunchyroll-de-2025-04-11 b7ba360fdc
@@ -614,6 +614,7 @@ failure-frame-box 9c9b24352b
 failure-frame-i-became-the-strongest-and-annihilated-everything-with-2025-02-04 d7c4d42671
 fairy-tail-100-years-quest-crunchyroll-de-2024-08-11 b1860696f1
 farm-related-skills-komplettbox 2e240fc46f
+farm-related-skills-komplettbox-handel f291aa10e6
 fate-grand-order-filmset-camelot-paladin-agateram a4f1059c13
 fate-grand-order-filmset-camelot-wandering-agateram 89023e319e
 fate-grand-order-filmset-final-singularity-solomon 70d328dc25
@@ -666,7 +667,7 @@ i-parry-everything-2026-09-28 3b4f4b49fc
 i-was-reincarnated-as-the-7th-prince-so-i-can-take-my-time-perfecting-2024-04-23 5a80ed60a3
 i-was-reincarnated-as-the-7th-prince-so-i-can-take-my-time-perfecting-2025-07-30 388c8007cb
 im-standing-on-a-million-lives-s1-box 7deb9dbc34
-im-standing-on-a-million-lives-s2-box cade85d120
+im-standing-on-a-million-lives-s2-box 646009fee6
 in-the-land-of-leadale-crunchyroll-de-2022-02-16 62fc9c4b56
 inazuma-eleven-movie-team-oger de91b1a922
 inazuma-eleven-s1-box 63e84320f8
@@ -754,6 +755,7 @@ konosuba-an-explosion-on-this-wonderful-world-crunchyroll-de-2024-05-07 90c364a0
 kuess-ihn-nicht-mich-crunchyroll-de-2021-07-28 2808fdbe90
 kuroko-winter-cup-movie-2-primevideo 7f67eca94f
 kuroko-winter-cup-movie-3-primevideo 95cc2b1243
+labyrinth-blu-ray f818e7a845
 last-boss-s2-crunchyroll 55fc569798
 laughing-under-the-clouds-gaiden-part-1-komplettbox-blu-ray-2019-07-12 804bfe3fe3
 laughing-under-the-clouds-gaiden-part-1-komplettbox-dvd-2019-07-12 804bfe3fe3
@@ -961,6 +963,7 @@ no-guns-life-crunchyroll-de-2021-10-21 3010500ff3
 noblesse-crunchyroll-de-2020-11-18 5efe4adfe5
 nukitashi-vol1 099276c484
 nukitashi-vol2 c2f4009b99
+nukitashi-vol3 59f4555f4a
 nyaight-of-the-living-cat-crunchyroll-de-2025-07-27 a22a3268c0
 one-piece-film-red-crunchyroll-de-2023-09-01 03026a4cae
 one-piece-s4-s8-disneyplus 544acb0f6a
@@ -989,8 +992,8 @@ plastic-memories-crunchyroll-de-2022-06-01 dacce92a7f
 platinum-end-crunchyroll-de-2021-11-18 9a0c95a482
 play-it-cool-guys-crunchyroll-de-2022-12-19 18a9fd810d
 please-put-them-on-takamine-vol1 c1e0a6da76
-please-put-them-on-takamine-vol2 855c160ce1
-please-put-them-on-takamine-vol3 6d2dddf90a
+please-put-them-on-takamine-vol2 9d36271676
+please-put-them-on-takamine-vol3 e15f3c04e7
 pokemon-diamant-und-perl-staffel-10-13-dvd 7a9c16b38a
 pokemon-die-anfaenge-staffel-1-2-dvd 0a1bfa9edf
 pokemon-die-macht-in-uns-rtlplus e8d2b3f668
@@ -1217,6 +1220,7 @@ wind-breaker-crunchyroll-de-2024-04-26 a90a90e2f4
 wind-breaker-s2-vol1 e45a59230f
 wind-breaker-s2-vol2 7adfaafae1
 wind-breaker-staffel-2-crunchyroll-de-2025-04-24 16f5d2d6b5
+wish-upon-the-pleiades-gesamtausgabe 45f093e7b4
 wistoria-wand-and-sword-crunchyroll-de-2024-07-28 177940b3de
 witch-watch-crunchyroll-de-2025-04-20 7561cc158e
 witch-watch-vol1 c7820c8f32

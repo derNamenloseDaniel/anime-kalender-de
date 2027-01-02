@@ -19,4 +19,4 @@ Ursache „Staffelaufteilung des Anbieters klären“: 227 Meldungen, ein Satz, 
 
 **Der Grund sagt jetzt, was fehlt:** „Staffel 2 (5 Folgen) von „Rainbow High“: unsere Staffel 2 hat 15“. „Steht nicht in der Staffelliste des Anbieters“ heißt: Die Folgen gehören zu einer anderen Serie, die Netflix danach abspielte (unter Mission Scooby-Doo liegen elf Staffeln, darunter Archer).
 
-**Älteres, das dabei auffiel:** Passt die Folgensumme eines Cartoons nicht, schreibt der übliche Weg Netflix’ Nummer ohne Versatz hin. So steht Staffel 3 von Beat Bugs auf den Folgen 1–26 statt 53–78, ebenso Lama Lama 2 und Luna Petunia: Return to Amazia 2. Die Gegenprobe `titel` nennt sie.
+**Seit dem 02.01.2027 auch davor:** Passt die Folgensumme nicht, schreibt der übliche Weg keine Nummer des Anbieters mehr ohne Versatz hin (Beat Bugs Staffel 3 stand auf 1–26 statt 53–78): `docs/wissen/datensatz/netflix-nummer-nur-mit-versatz-02-01-2027.md`. „Alle Folgen müssen dasselbe sagen“ gilt seither nur noch, wo der Anbieter anders zählt als wir.

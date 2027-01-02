@@ -52,7 +52,7 @@ export const artLabel = (m: NewsMeldung): string =>
  */
 function lautQuelle(m: NewsMeldung, am?: string): string {
   if (!am || (m.art !== 'angekuendigt' && m.art !== 'disc' && m.art !== 'kino')) return ''
-  const frueh = (m.belege ?? []).filter((b) => b.veroeffentlichtAm && b.veroeffentlichtAm < am).sort((a, b) => a.veroeffentlichtAm!.localeCompare(b.veroeffentlichtAm!))[0]
+  const frueh = (m.belege ?? []).filter((b) => b.veroeffentlichtAm && b.veroeffentlichtAm < am && !b.tagOffen).sort((a, b) => a.veroeffentlichtAm!.localeCompare(b.veroeffentlichtAm!))[0]
   return frueh ? ` ${t('news.lautQuelle', { quelle: frueh.name, datum: datumKurz(frueh.veroeffentlichtAm!) })}` : ''
 }
 

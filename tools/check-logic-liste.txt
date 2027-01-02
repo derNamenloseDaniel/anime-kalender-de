@@ -740,6 +740,7 @@ pipeline/check-prime-seite-je-staffel.ts
 pipeline/check-erstausgabe-spaetestens.ts
 pipeline/check-erstausgabe-dezember-start.ts
 pipeline/check-bakugan-seite.ts
+pipeline/check-news-beleg-tag.ts
 pipeline/check-news-beleg-termin.ts
 pipeline/check-rueckkehr-bleibt.ts
 pipeline/check-news-disc-quelle-bau.ts
@@ -1057,6 +1058,7 @@ pipeline/check-tmdb-folgen-404-lauf.ts
 pipeline/check-tmdb-folgen-404.ts
 pipeline/check-tmdb-folgen-auswahl.ts
 pipeline/check-tmdb-folgen-lauf.ts
+tools/tmdb-folgen-laufend.test.ts
 pipeline/check-tmdb-folgen-liste.ts
 pipeline/check-tmdb-folgen-luecke-lauf.ts
 pipeline/check-tmdb-folgen-luecke.ts
@@ -1473,5 +1475,6 @@ pipeline/check-titel-unter-mehreren.ts
 pipeline/check-titel-unter-mehreren-lauf.ts
 pipeline/check-staffel-abschnitt.ts
 pipeline/check-staffel-abschnitt-lauf.ts
+pipeline/check-netflix-versatz.ts
 pipeline/check-zuordner-gegenprobe.ts
 pipeline/check-dub-seitenadresse.ts

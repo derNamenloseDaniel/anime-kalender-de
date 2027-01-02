@@ -86,7 +86,25 @@ async function main(): Promise<void> {
   pruefe('Bau nach einem Lauf, der aniSearch schon angewendet hat: der Tag bleibt der von aniSearch', nachAngewendetem() === '2999-11-06')
 
 
+  pruefeGesamtausgabe(ergaenzeTermineAusNewsUndTv, titles)
   await pruefeUebersicht(ergaenzeTermineAusNewsUndTv, titles)
+}
+
+/** Café Terrace (02.01.2027): aniSearch nannte den 30.10. früher selbst und steht jetzt auf dem 04.12.; die Ausgabe trägt keine Nummer. */
+function pruefeGesamtausgabe(ergaenzeTermineAusNewsUndTv: typeof import('./bau/08-news-tv.ts').ergaenzeTermineAusNewsUndTv, titles: Map<number, unknown>): void {
+  schreibe('quellen-historie.json', {})
+  schreibe('disc-ausgaben.json', { 900005: [{ edition: 'Dracheball - Gesamtausgabe [Blu-ray]', datum: '2999-12-04', url: ARTIKEL, format: 'Blu-ray', kurz: 'Gesamtausgabe' }] })
+  schreibe('anisearch-artikel.json', { 900006: { tag: '2999-12-04', tagSeit: '2026-10-12', tageVorher: ['2999-10-30'], audio: ['Japanisch', 'Deutsch'], publisher: 'Test', fetchedAt: '2026-10-12T05:53:59.292Z' } })
+  const rs = [{ slug: 'dracheball-box', titleId: 900005, name: 'Dracheball – Staffel 1', platform: 'disc', releaseType: 'disc', schedule: { firstEpisodeDate: '2999-10-30' }, year: 2999, sources: ['https://www.anime2you.de/news/900007/alt/'] }]
+  const alt = console.log
+  console.log = () => undefined
+  try {
+    ergaenzeTermineAusNewsUndTv({ titles, releases: rs } as unknown as Parameters<typeof ergaenzeTermineAusNewsUndTv>[0])
+  } finally {
+    console.log = alt
+  }
+  const tag = rs[0]!.schedule.firstEpisodeDate
+  pruefe('Bau: eine Gesamtausgabe ohne Nummer folgt aniSearch auf den späteren Tag', tag === '2999-12-04', tag)
 }
 
 async function pruefeUebersicht(

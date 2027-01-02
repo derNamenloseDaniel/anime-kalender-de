@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2027-01-02T10:25:09.363Z",
+ "erzeugtAm": "2027-01-02T12:24:17.334Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1593,
-   "gesamt": 1621,
+   "gemeldet": 1597,
+   "gesamt": 1625,
    "offen": 28,
    "ohneSeite": 4,
    "suchAdressen": [
@@ -174,6 +174,7 @@
     "B0H4NHJPMJ": 25,
     "B00WZUS3EI": 26,
     "B0CHH6TTQ6": 24,
+    "B09KX2VLPR": 24,
     "B0DMQHKWPJ": 12,
     "B0DJD3V2W9": 12,
     "B0G2P8B9N7": 48,

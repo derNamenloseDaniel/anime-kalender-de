@@ -1,6 +1,7 @@
 import type { Release } from '../../shared/types.ts'
 import { terminDerMeldung, type Verluste, type Vorschlag } from './meldungen.ts'
-import { anbieterDesSammelartikels, sammelAnbieter, sammelVerwurf } from './sammelartikel.ts'
+import { anbieterDesSammelartikels, sammelAnbieter, sammelVerwurf, type SammelEintrag, type SammelVerwurf } from './sammelartikel.ts'
+import { istBeigabe, mitZusatz } from './sammel-zeile.ts'
 import { spracheDerMeldung } from './sprachbefund.ts'
 import { log } from './util.ts'
 import { writeJsonStand } from './stand-halten.ts'
@@ -21,6 +22,8 @@ export interface NichtZugeordnet {
   quelle: string
   /** Gesetzt bei Verlusten der Claude-Lesung (`anime2you-uebernahme.ts`): warum kein Termin entstand. */
   grund?: string
+  /** `tag` ist nur der Meldetag („ab sofort“), kein genannter Starttag. */
+  tagGeschaetzt?: true
 }
 
 /** Deutsche Meldungen mit Tag, die keiner der neuen Termine nennt — vor der Frage, ob ein Handeintrag sie schon belegt. */
@@ -31,13 +34,17 @@ function ohneNeuenTermin(sammelVorschlaege: Vorschlag[], neueReleases: Release[]
     .filter((v) => ![...behandelt].some((h) => h.includes(v.articleTitle)))
 }
 
-const eintrag = (v: Vorschlag): NichtZugeordnet => ({
-  titel: v.articleTitle.replace(/^»|«.*$/g, ''),
-  artikel: v.articleUrl,
-  tag: v.dates!.find((d) => d.iso)!.iso!,
-  anbieter: v.platforms ?? [],
-  quelle: 'Sammelartikel',
-})
+const eintrag = (v: Vorschlag): NichtZugeordnet => {
+  const tag = v.dates!.find((d) => d.iso)!
+  return {
+    titel: v.articleTitle.replace(/^»|«.*$/g, ''),
+    artikel: v.articleUrl,
+    tag: tag.iso!,
+    anbieter: v.platforms ?? [],
+    quelle: 'Sammelartikel',
+    ...(tag.geschaetzt ? { tagGeschaetzt: true as const } : {}),
+  }
+}
 
 /**
  * Einzelartikel zu Streaming mit Tag und deutschem Ton, aus denen `releasesAus` kein Release machte (kein Titel, Teil unklar, kein Anbieter):
@@ -50,17 +57,20 @@ export function einzelOhneRelease(verluste: Verluste, sammelVorschlaege: Vorschl
     .map((v) => ({ titel: /»([^«]+)«/.exec(v.articleTitle)?.[1] ?? v.articleTitle, artikel: v.articleUrl, tag: terminDerMeldung(v)!, anbieter: v.platforms ?? [], quelle: 'Einzelartikel' }))
 }
 
+const teilOffen = (e: SammelEintrag, grund: SammelVerwurf | undefined): boolean => grund === 'Staffel unklar' || (!grund && istBeigabe(e.zusatz))
+
 /**
  * **Sammelzeilen mit deutschem Ton und Starttag, die `sammelVerwurf` wegen unklarer Staffel wegwirft** (One Punch Man „Staffel 1 und 2“, Disney+,
  * Anime2You 1075866, 25.11.2026: weder auf der Liste noch eine Warnung, der Disney+-Start fehlte unbemerkt). Kein Release wird erfunden, keine
  * Staffel geraten: die Zeile steht mit Grund auf der Liste, damit sie jemand von Hand zuordnet. Zeilen ohne deutschen Ton fehlen hier wie bisher.
+ * Auch „X + OVA“ steht hier: Den Termin bekommt nur das Werk X, welcher Titel die OVA ist, sagt die Zeile nicht.
  */
 export function staffelUnklarVerworfen(proposals: Vorschlag[]): NichtZugeordnet[] {
   return proposals.flatMap((p) =>
     (p.sammel ?? [])
-      .filter((e) => e.deutsch && sammelVerwurf(e, anbieterDesSammelartikels(p)) === 'Staffel unklar')
+      .filter((e) => e.deutsch && teilOffen(e, sammelVerwurf(e, anbieterDesSammelartikels(p))))
       .map((e) => ({
-        titel: e.titel,
+        titel: istBeigabe(e.zusatz) ? mitZusatz(e.titel, e.zusatz) : e.titel,
         artikel: p.articleUrl,
         tag: e.datum!,
         anbieter: sammelAnbieter(e, anbieterDesSammelartikels(p)),

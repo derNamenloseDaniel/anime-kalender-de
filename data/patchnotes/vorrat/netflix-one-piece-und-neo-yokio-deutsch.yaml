@@ -1,0 +1,5 @@
+kategorie: bugfix
+thema: deutsch
+titel: ['One Piece', 'Neo Yokio', 'Mobile Suit Gundam GQuuuuuuX']
+wartetAuf: 'Nächster Bestandsbau nach dem Merge. Probe: One Piece (21) hat in public/data/titles.json einen Netflix-Weg mit dub: true und den Folgen 1–130, Mobile Suit Gundam GQuuuuuuX (185213) bei Prime Video die Folgen 1–12, Neo Yokio (-74044) in public/data/cartoons.json bei Netflix die Folgen 1–6.'
+seit: '2027-01-02'

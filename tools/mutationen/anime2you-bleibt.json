@@ -1,6 +1,6 @@
 [
   { "name": "Kontrolle (unmutiert)", "aenderungen": [] },
-  { "name": "bleibt: nicht eingearbeitet fliegt", "aenderungen": [{ "datei": "pipeline/lib/anime2you-bleibt.ts", "suche": "if (!p.alreadyCurated) return true", "ersetze": "if (!p.alreadyCurated) return false" }], "tests": ["npx tsx pipeline/check-anime2you-bleibt.ts"] },
+  { "name": "bleibt: nicht eingearbeitet fliegt", "aenderungen": [{ "datei": "pipeline/lib/anime2you-bleibt.ts", "suche": "if (!p.alreadyCurated || wartetAufLesen(p)) return true", "ersetze": "if (wartetAufLesen(p)) return true" }], "tests": ["npx tsx pipeline/check-anime2you-bleibt.ts"] },
   { "name": "bleibt: Zukunftsdatum zählt nicht", "aenderungen": [{ "datei": "pipeline/lib/anime2you-bleibt.ts", "suche": ">= heute)) return true", "ersetze": ">= heute)) return false" }], "tests": ["npx tsx pipeline/check-anime2you-bleibt.ts"] },
   { "name": "bleibt: heute zählt nicht (> statt >=)", "aenderungen": [{ "datei": "pipeline/lib/anime2you-bleibt.ts", "suche": ">= heute)) return true", "ersetze": "> heute)) return true" }], "tests": ["npx tsx pipeline/check-anime2you-bleibt.ts"] },
   { "name": "bleibt: Monatsende -31 entfällt", "aenderungen": [{ "datei": "pipeline/lib/anime2you-bleibt.ts", "suche": "`${d.month}-31`", "ersetze": "`${d.month}`" }], "tests": ["npx tsx pipeline/check-anime2you-bleibt.ts"] },

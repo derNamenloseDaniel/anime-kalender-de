@@ -1,30 +1,45 @@
 import { adressGleich, dubKey, loadDubChecks, neinHandbelege, type DubCheck } from '../lib/dub-confirmed.ts'
 import { baueIstTot, type IstTot } from '../lib/adresse-tot.ts'
+import { besterWegBeleg } from '../lib/bester-beleg-je-anbieter.ts'
 import { merkeHandWeg } from '../lib/handbeleg-weg.ts'
+import { urteilAmWeg } from '../lib/weg-aus-beleg.ts'
 import { mitGesperrten } from '../lib/staffelseite-gesperrt.ts'
 import { loadWatchLinks, type CuratedWatch } from '../lib/curated.ts'
 import { handErstausgabe, ladeErstausgabeVonHand, type ErstausgabeVonHand } from '../lib/erstausgabe-von-hand.ts'
+import { gruppiereJeKennung } from '../lib/je-kennung.ts'
 import { istFilmKennung } from '../../shared/film-kennung.ts'
-import type { PlatformId, Title } from '../../shared/types.ts'
+import type { PlatformId, StreamLink, Title } from '../../shared/types.ts'
 
-export type CartoonBeleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges'>
+export type CartoonBeleg = Pick<DubCheck, 'anilistId' | 'platform' | 'url' | 'dub' | 'available' | 'dubRanges' | 'checkedAt' | 'note'>
+
+/**
+ * Adresse, Urteil und Bereiche, die die Belege eines Titels bei einem Anbieter dem Weg geben: alles aus einer Zeile, gewählt wie bei den Anime
+ * (`besterWegBeleg`). Eine Ja-Zeile geht jeder ohne Urteil (Kanal-Ausgabe) vor. Bis 02.01.2027 kamen Adresse und Bereiche aus der jeweils letzten
+ * Zeile der Datei, also auch aus zwei Seiten (Lost in Oz: Adresse von Staffel 2, Folgen 1–13 von Staffel 1). Tote Seiten kennt dieser Bau nur
+ * als „nicht verfügbar“, die stehen nicht in `zeilen`.
+ */
+function wegAngaben(zeilen: CartoonBeleg[]): Partial<StreamLink> {
+  const ja = zeilen.filter((b) => b.dub === true) // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
+  const wahl = ja.length ? ja : zeilen
+  const beleg = besterWegBeleg(wahl, () => false) ?? wahl.at(-1)!
+  return { ...(beleg.url ? { url: beleg.url } : {}), ...(ja.length ? urteilAmWeg(beleg) : {}) }
+}
 
 /**
  * Handbelege (negative Kennung) tragen Adresse und Sprache an die Wege der Cartoons nach oder nehmen den Weg heraus.
  * Erst kommen alle Ja, dann nimmt `neinHandbelege` den Weg nur, wenn das Nein der ganzen Plattform gilt: Ein Nein zu einer anderen
  * Prime-Ausgabe nimmt den Weg einer Ausgabe mit Ja nicht mit (Hazbin Hotel: zwei Ja, ein Nein, das spätere Nein löschte den Prime-Weg ganz).
- * Die Adresse eines Wegs mit Ja kommt aus einer Ja-Zeile; eine Zeile ohne Urteil (Kanal-Ausgabe) überschreibt sie nicht.
  * `gesperrt` sind die gesperrten Staffelseiten: Sie nehmen nur den Weg mit genau ihrer Adresse.
  * Gibt die Zahl der Ja-Wege zurück.
  */
 export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[], gesperrt: readonly CartoonBeleg[] = []): number {
   const nachId = new Map(titel.map((t) => [t.id, t]))
   let belegt = 0
-  const jaAdresse = new Set<Title['streams'][number]>()
-  for (const b of belege) {
+  const tragende = belege.filter((b) => b.available !== false && b.dub !== false && (b.dub || b.url))
+  for (const zeilen of gruppiereJeKennung(tragende, (b) => dubKey(b.anilistId, b.platform)).values()) {
+    const b = zeilen[0]!
     const t = nachId.get(b.anilistId)
-    if (!t || b.available === false || b.dub === false) continue
-    if (b.dub !== true && !b.url) continue
+    if (!t) continue
     /* Ein Kanal ist ein eigener Weg: Der Beleg zu Prime selbst gilt ihm nicht (`westlich-adressen.ts`). */
     let s = t.streams.find((x) => x.platform === b.platform && !x.kanal)
     if (!s) {
@@ -32,13 +47,8 @@ export function wendeCartoonBelegeAn(titel: Title[], belege: CartoonBeleg[], ges
       t.streams.push(s)
       merkeHandWeg(t, s.platform)
     }
-    if (b.url && (b.dub === true || !jaAdresse.has(s))) s.url = b.url // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
-    if (b.dub === true) { // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
-      jaAdresse.add(s)
-      s.dub = true
-      if (b.dubRanges?.length) s.dubRanges = b.dubRanges
-      belegt++
-    }
+    Object.assign(s, wegAngaben(zeilen))
+    if (zeilen.some((z) => z.dub === true)) belegt++ // dub-lesart: handbeleg – gemessenes Ja des Belegs, nicht abgeleitet
   }
   const nein = neinHandbelege(belege)
   const seiteGesperrt = (t: Title, s: Title['streams'][number]) => gesperrt.some((g) => g.anilistId === t.id && g.platform === s.platform && adressGleich(g.url, s.url))
@@ -82,7 +92,8 @@ export function ergaenzeCartoonHandWege(titel: Title[], eintraege: CuratedWatch[
   return neu
 }
 
-function totLautHandbeleg(): IstTot {
+/** Tot ist im Cartoon-Bau nur, was ein Handbeleg „nicht verfügbar“ nennt. */
+export function totLautHandbeleg(): IstTot {
   return baueIstTot(new Set(mitGesperrten(loadDubChecks()).flatMap((c) => (c.available === false && c.url ? [c.url] : []))), () => false)
 }
 

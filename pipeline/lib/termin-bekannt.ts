@@ -5,6 +5,7 @@ import { anbieterDerMeldung, istAbschied, terminDerMeldung, type Vorschlag } fro
 import { belegtDurchTermin, istStreamingMeldung, type KalenderTermin } from './meldungen-ohne-release.ts'
 import { anbieterDesSammelartikels, sammelAnbieter } from './sammelartikel.ts'
 import type { NichtZugeordnet } from './sammel-unzugeordnet.ts'
+import { mitZusatz } from './sammel-zeile.ts'
 import { nurUntertitelGilt, nurUntertitelMeldungen } from './nur-untertitel-gemeldet.ts'
 import { spracheDerMeldung, type Sprachbefund } from './sprachbefund.ts'
 import { offenBeiAnbieter } from './termin-sprache-offen.ts'
@@ -38,8 +39,7 @@ export function gemeldeteStarts(meldungen: Vorschlag[], lesungen: GespeicherterV
   for (const v of meldungen) {
     for (const e of v.sammel ?? []) {
       if (!e.datum || e.terminOffen) continue
-      const titel = e.zusatz ? `${e.titel} – ${e.zusatz}` : e.titel
-      termine.push({ titel, artikel: v.articleUrl, tag: e.datum, anbieter: sammelAnbieter(e, anbieterDesSammelartikels(v)), am: v.publishedAt, quelle: 'Sammelartikel', sprache: e.deutsch ? 'ja' : e.spracheOffen ? 'offen' : 'nein' })
+      termine.push({ titel: mitZusatz(e.titel, e.zusatz), artikel: v.articleUrl, tag: e.datum, anbieter: sammelAnbieter(e, anbieterDesSammelartikels(v)), am: v.publishedAt, quelle: 'Sammelartikel', sprache: e.deutsch ? 'ja' : e.spracheOffen ? 'offen' : 'nein', ...(e.datumGeschaetzt ? { tagGeschaetzt: true as const } : {}) })
     }
     const tag = v.category === 'streaming' && !v.sammel?.length && !istAbschied(v.articleTitle) ? terminDerMeldung(v) : undefined
     const anbieter = anbieterDerMeldung(v)

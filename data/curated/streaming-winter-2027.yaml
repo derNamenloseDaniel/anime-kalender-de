@@ -93,3 +93,96 @@
   sources:
     - https://news.animationdigitalnetwork.com/de/2026/12/29/line-up-winter-2027/
     - https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/
+
+# Prime Video, 01.01.2027 (Anime2You 1090733 „Drei Anime-Neuzugänge ab sofort bei Prime Video verfügbar“): „Darüber hinaus sind die 24-teilige zweite Staffel der Fantasy-Serie
+# »The Devil is a Part-Timer!« sowie die zwölfteilige Mystery-Serie »The Ones Within« ab sofort wieder mit deutscher Sprachfassung im Prime-Abo enthalten.“
+# Der Tag ist der Meldetag (`estimated`). Die 24 Episoden sind bei AniList zwei Einträge mit je 12; welcher gemeint ist, sagt die Meldung nicht, der automatische Weg rät dann nicht.
+# Die Amazon-Seite B0C9FJN9TB führt alle 24 (data/dub-confirmed.yaml, 25.08.2026), B0DNCJ3RZK The Ones Within (28.09.2026).
+- slug: the-devil-is-a-part-timer-ii-primevideo
+  anilistId: 130592
+  platform: primevideo
+  platformUrl: https://www.amazon.de/gp/video/detail/B0C9FJN9TB
+  releaseType: batch
+  dateMeaning: available-from
+  rueckkehr: true # Artikel: „ab sofort wieder … im Prime-Abo enthalten“, „Die Staffel war zuvor schon einmal verfügbar“
+  schedule: { firstEpisodeDate: "2027-01-01", episodeCount: 12, estimated: true }
+  sources: [https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/]
+
+- slug: the-devil-is-a-part-timer-ii-teil-2-primevideo
+  anilistId: 155168
+  platform: primevideo
+  platformUrl: https://www.amazon.de/gp/video/detail/B0C9FJN9TB
+  releaseType: batch
+  dateMeaning: available-from
+  rueckkehr: true # wie oben, zweite Hälfte derselben Staffel
+  schedule: { firstEpisodeDate: "2027-01-01", episodeCount: 12, estimated: true }
+  sources: [https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/]
+
+- slug: auto-102926-primevideo
+  anilistId: 102926
+  platform: primevideo
+  platformUrl: https://www.amazon.de/gp/video/detail/B0DNCJ3RZK
+  releaseType: batch
+  dateMeaning: available-from
+  rueckkehr: true # Artikel: „Die Serie war zuvor schon einmal verfügbar“
+  schedule: { firstEpisodeDate: "2027-01-01", episodeCount: 12, estimated: true }
+  sources: [https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/]
+
+# Joyn, vier Filme nach der Sendung auf ProSieben MAXX (Anime2You 1088431, 25.12.2026, „Alle Anime-Filme im Januar 2027 auf ProSieben MAXX“): „Alle Filme können jeweils im
+# Anschluss wie gewohnt kostenlos in der Mediathek auf Joyn gestreamt werden“, je Film „Sprache: Deutsch“ und „Stream: Joyn (nach TV-Ausstrahlung)“. Die Sendungen standen schon im
+# Kalender (20:15 Uhr), der Joyn-Start nicht: Der Artikel läuft im Gesamt-Feed, seine Liste liest der Sammler nicht. Eine Uhrzeit für Joyn nennt er nicht.
+- slug: auto-101317-joyn # Black Fox
+  anilistId: 101317
+  platform: joyn
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2027-01-08" }
+  dub: true
+  dubQuelle: https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/
+  dubZitat: "Sprache: Deutsch Stream: Joyn (nach TV-Ausstrahlung)"
+  dubGeprueftAm: '2027-01-02'
+  hinweis: "Kostenlos nach der Sendung auf ProSieben MAXX (20:15 Uhr)."
+  sources:
+    - https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/
+
+- slug: auto-12477-joyn # Patema Inverted
+  anilistId: 12477
+  platform: joyn
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2027-01-15" }
+  dub: true
+  dubQuelle: https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/
+  dubZitat: "Sprache: Deutsch Stream: Joyn (nach TV-Ausstrahlung)"
+  dubGeprueftAm: '2027-01-02'
+  hinweis: "Kostenlos nach der Sendung auf ProSieben MAXX (20:15 Uhr)."
+  sources:
+    - https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/
+
+- slug: auto-101249-joyn # Penguin Highway
+  anilistId: 101249
+  platform: joyn
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2027-01-22" }
+  dub: true
+  dubQuelle: https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/
+  dubZitat: "Sprache: Deutsch Stream: Joyn (nach TV-Ausstrahlung)"
+  dubGeprueftAm: '2027-01-02'
+  hinweis: "Kostenlos nach der Sendung auf ProSieben MAXX (20:15 Uhr)."
+  sources:
+    - https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/
+
+- slug: auto-7311-joyn # Das Verschwinden der Haruhi Suzumiya
+  anilistId: 7311
+  platform: joyn
+  releaseType: movie
+  dateMeaning: available-from
+  schedule: { firstEpisodeDate: "2027-01-29" }
+  dub: true
+  dubQuelle: https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/
+  dubZitat: "Sprache: Deutsch Stream: Joyn (nach TV-Ausstrahlung)"
+  dubGeprueftAm: '2027-01-02'
+  hinweis: "Kostenlos nach der Sendung auf ProSieben MAXX (20:15 Uhr)."
+  sources:
+    - https://www.anime2you.de/news/1088431/prosieben-maxx-filme-januar-2027/

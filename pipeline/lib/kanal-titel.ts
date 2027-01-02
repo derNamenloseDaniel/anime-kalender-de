@@ -90,7 +90,7 @@ export function belegOhneGenaueAdresse(liste: DubCheck[], anzahlWege: number, al
   if (url && kanalMenge(alleChecks).has(kanalSchluessel(titelId, url))) return undefined
   if (anzahlWege > 1) return undefined
   const suche = !!url && /amazon\.[a-z.]+\/s\?/i.test(url)
-  const uebertragbar = liste.filter((c) => !sperrtNurAndereSeite(c, url))
+  const uebertragbar = liste.filter((c) => !sperrtNurAndereSeite(c, url)).filter((c) => !c.urteilDerSeite)
   return suche ? uebertragbar.find((c) => !(c.url && (c.available === false || c.dub === false))) : uebertragbar[0]
 }
 

@@ -16,18 +16,20 @@ import { vereinigeBereiche, vereinigeGleichzeitige, type DubBereich } from './du
 import { ladeYaml } from './lauf-speicher.ts'
 import { oderAusgesetzt } from './beleg-sperre.ts'
 import { gemischteTeilladung } from './teilladung.ts'
-import { ROOT } from './util.ts'
+import { readJson, ROOT, warn } from './util.ts'
 import { adressKern, adressGleich, istSammelKern } from '../../shared/adresse-kern.ts'
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
 import type { CartoonStaffel } from '../../shared/cartoon-staffeln-typ.ts'
-import { warn } from './util.ts'
 import { loadCurated } from './curated.ts'
 import { dubChecksAusTerminen } from './dub-aus-terminen.ts'
 import { kanalJaUeberholtNein, ohneKanalSprache } from './kanal-titel.ts'
 import { istEinzelneBrowserTotmeldung } from './browser-tot-einzeln.ts'
 import { nurAusAdnSprung } from './handbeleg-adn-sprung.ts'
 import { ergaenzeMerkliste, MERKLISTE } from './kanal-merkliste.ts'
+import { gepruefteFolgen } from './gepruefte-folgen.ts'
 import { gesperrteStaffelseiten, merkeGesperrte, wirksameSperren } from './staffelseite-gesperrt.ts'
+import type { GtiBelegt } from './prime-gleiche-gti.ts'
+import { uebertrageUrteile } from './selbe-seite.ts'
 
 export interface DubCheck {
   anilistId: number
@@ -167,6 +169,10 @@ export interface DubCheck {
   staffelseiteGesperrt?: true
   /** Nur im Lader, nie in der Datei: die zweite Adresse derselben Amazon-Seite aus der Notiz („Seitenadresse: …“); bleibt beim Verschmelzen stehen. */
   auchUnter?: string
+  /** Wie `auchUnter`, nur bei einer Filmseite: dort ist die zweite Adresse dieselbe Seite, bei Serien oft eine andere Staffel (`selbe-seite.ts`). */
+  filmAuchUnter?: string
+  /** Vom Lader gesetzt: Das Urteil stammt von einer anderen Adresse derselben Seite (`selbe-seite.ts`). Es gilt für diese Adresse, wählt aber keinen Weg. */
+  urteilDerSeite?: true
   /** Nur neben `staffelseiteGesperrt`: die Staffelnummer, die der Anbieter auf der Seite nennt. */
   staffel?: number
 }
@@ -252,7 +258,7 @@ export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'url
 /** Titel, Anbieter und Adresse: Zeilen mit demselben Schlüssel meinen dieselbe Seite. */
 const seitenSchluessel = (c: DubCheck): string => `${dubKey(c.anilistId, c.platform)}|${adressKern(c.url)}`
 
-/** Die Handbelege, je Seite verschmolzen. Gesperrte Staffelseiten stehen nicht darin, sondern in `gesperrteStaffelseiten()` zu dieser Liste. */
+/** Die Handbelege, je Seite verschmolzen; ein Urteil gilt für jede belegte Adresse derselben Seite (`uebertrageUrteile`). Gesperrte Staffelseiten stehen nicht darin, sondern in `gesperrteStaffelseiten()` zu dieser Liste. */
 export function ladeHandbelege(): DubCheck[] {
   if (!existsSync(DATEI)) return []
   const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
@@ -299,9 +305,11 @@ export function ladeHandbelege(): DubCheck[] {
     if (vorhanden !== undefined) out[vorhanden] = verschmelze(out[vorhanden]!, item)
     else stelle.set(schluessel, out.push(item) - 1)
   }
-  if (!gesperrt.size) return out
+  const gti = readJson<GtiBelegt>('data/amazon-gti-belegt.json', {})
+  if (!gesperrt.size) return uebertrageUrteile(out, [], gti)
   /* Ein geltendes Nein der gesperrten Seite bleibt, wie es ist; ein Ja oder ein bloßer Adressbeleg gilt nicht mehr. */
-  return merkeGesperrte(out.filter((c) => !gesperrt.has(seitenSchluessel(c)) || urteilVon(c) === 'nein'), [...gesperrt.values()])
+  const gelten = out.filter((c) => !gesperrt.has(seitenSchluessel(c)) || urteilVon(c) === 'nein')
+  return merkeGesperrte(uebertrageUrteile(gelten, [...gesperrt.values()], gti), [...gesperrt.values()])
 }
 
 /** Schlüssel für den Abgleich: ein Anime auf einer Plattform. */
@@ -343,17 +351,10 @@ export function verschmelze(a0: DubCheck, b0: DubCheck): DubCheck {
     ...alt,
     ...Object.fromEntries(Object.entries(neu).filter(([, v]) => v !== undefined && v !== null)),
   } as DubCheck
-  /*
-    Meldungen sind oft Teilmeldungen (Cartoon je Staffel, Anime aus der Erweiterung): Die Bereiche ergänzen sich,
-    ein Urteil der jüngeren Meldung gilt nur für die Folgen, die sie nennt.
-  */
-  const [altBereiche, neuBereiche] = [gemesseneBereiche(alt), gemesseneBereiche(neu)]
-  if (Number.isFinite(a.anilistId) && a.anilistId === b.anilistId && altBereiche && neuBereiche && (alt.dubRanges?.length || neu.dubRanges?.length)) {
-    const gleichAlt = (a.checkedAt ?? '') === (b.checkedAt ?? '')
-    verschmolzen.dubRanges = (gleichAlt ? vereinigeGleichzeitige : vereinigeBereiche)(altBereiche, neuBereiche)
-  }
+  const folgen = mischeFolgen(alt, neu)
+  if (folgen) Object.assign(verschmolzen, folgen)
   delete verschmolzen.juengstesUrteil
-  const urteil = juengeresUrteil(alt, neu)
+  const urteil = juengeresUrteil(alt, folgen?.dub === undefined ? neu : { ...neu, dub: folgen.dub, juengstesUrteil: undefined })
   if (urteil) verschmolzen.juengstesUrteil = urteil
   // Ein jüngeres Ja hebt das ältere „nicht verfügbar“ auf (Spy × Family, Disney+: sonst fiel der Weg live weg).
   if (urteil === 'ja' && verschmolzen.available === false) delete verschmolzen.available
@@ -362,10 +363,39 @@ export function verschmelze(a0: DubCheck, b0: DubCheck): DubCheck {
   return alt.seiteNichtWerk || neu.seiteNichtWerk ? seiteNichtWerkUrteil(verschmolzen) : verschmolzen
 }
 
+/**
+ * Bereiche und Urteil zweier Zeilen derselben Seite; `undefined`, wenn nichts zu mischen ist (02.01.2027, für Anime und Cartoons gleich).
+ * Meldungen sind oft Teilmeldungen: Das Urteil der jüngeren gilt nur für die Folgen, die sie nennt, und `dub` heißt „irgendeine Folge ist
+ * deutsch“. Bis dahin kam `dub` allein aus der letzten Zeile: „Folge 7 ohne deutschen Ton“ nahm Neo Yokio bei Netflix die Folgen 1–6, drei
+ * Neins zu den Folgen ab 1089 nahmen One Piece den ganzen Netflix-Weg. Ein jüngeres Nein zur ganzen Seite löscht die Bereiche davor.
+ */
+function mischeFolgen(alt: DubCheck, neu: DubCheck): Pick<DubCheck, 'dub' | 'dubRanges'> | undefined {
+  if (!Number.isFinite(alt.anilistId) || alt.anilistId !== neu.anilistId) return undefined
+  const gleichAlt = (alt.checkedAt ?? '') === (neu.checkedAt ?? '')
+  if (!gleichAlt && (neu.available === false || (neu.dub === false && !neu.dubRanges?.length))) return { dubRanges: undefined }
+  const altBereiche = gemesseneBereiche(alt)
+  const neuBereiche = gemesseneBereiche(neu) ?? (gleichAlt ? undefined : ganzeSeiteDeutsch(neu, altBereiche))
+  if (!altBereiche || !neuBereiche || !(alt.dubRanges?.length || neu.dubRanges?.length)) return undefined
+  const dubRanges = (gleichAlt ? vereinigeGleichzeitige : vereinigeBereiche)(altBereiche, neuBereiche)
+  return { dub: dubRanges.some((r) => r.dub), dubRanges }
+}
+
+/**
+ * Ein Ja ohne Bereiche zu einer Amazon-Seite, deren Folgen alle gelesen sind, ergänzt die ältere Teilmeldung (Gundam GQuuuuuuX: im August 1–4 mit,
+ * 5–12 ohne Deutsch, am 21.12.2026 „alle 12 Folgen geprüft“, alle deutsch). Nur, wo Seite und Titel gleich zählen: nicht bei Cartoons (ihre
+ * Bereiche laufen über alle Staffeln) und nicht, wenn die Seite mitten im Titel beginnt (Yu-Gi-Oh! Zexal: 49 Folgen, bei uns ab 50).
+ */
+function ganzeSeiteDeutsch(neu: DubCheck, altBereiche: DubBereich[] | undefined): DubBereich[] | undefined {
+  const bis = gepruefteFolgen(neu)
+  const zaehltGleich = neu.anilistId > 0 && altBereiche?.[0]?.from === 1 && altBereiche.every((r) => r.to <= bis)
+  return zaehltGleich ? [{ from: 1, to: bis, dub: true }] : undefined
+}
+
 /** Merkt die zweite Adresse derselben Amazon-Seite, bevor eine jüngere Zeile die Notiz ersetzt. */
 function mitSeitenadresse(c: DubCheck): DubCheck {
   const auchUnter = /Seitenadresse: ([A-Z0-9]{10,26})\b/.exec(c?.note ?? '')?.[1]
-  return auchUnter ? { ...c, auchUnter } : c
+  if (!auchUnter) return c
+  return { ...c, auchUnter, ...(/: Film geprüft/.test(c.note ?? '') ? { filmAuchUnter: auchUnter } : {}) }
 }
 
 /** Trägt die verschmolzene Zeile ein Ja, das allein aus Artikeln stammt? Eine Zeile mit gelesenem Ja oder ein Nein als Ergebnis macht sie zur Messung. */

@@ -469,6 +469,7 @@ pipeline/check-fsk-termin.ts
 pipeline/check-fsk-stufe.ts
 pipeline/check-fsk-von-hand.ts
 pipeline/check-geheimnis-testlauf.ts
+pipeline/check-gemeldete-starts.ts
 pipeline/check-genre-aus-tmdb.ts
 pipeline/check-geschaetzt-ungefaehr.ts
 pipeline/check-geteilte-adressen.ts
@@ -702,6 +703,7 @@ pipeline/check-nein-handbeleg-abschluss.ts
 pipeline/check-nein-handbeleg-aufrufer.ts
 pipeline/check-nein-handbeleg-cr.ts
 pipeline/check-nein-handbeleg-datum.ts
+pipeline/check-nein-nimmt-kein-ja.ts
 pipeline/check-nein-handbeleg.ts
 pipeline/check-nein-nach-start-widerlegt.ts
 pipeline/check-kanal-nein-nach-start.ts
@@ -817,6 +819,7 @@ pipeline/check-prime-ausgabe-falscher-titel.ts
 pipeline/check-prime-seite-fremde-folgen.ts
 pipeline/check-prime-seite-andere-staffel.ts
 pipeline/check-prime-sammelseite.ts
+pipeline/check-prime-teile.ts
 pipeline/check-prime-kanal.ts
 pipeline/check-prime-kanalseite-ohne-aussage.ts
 pipeline/check-prime-kaufweg-ablauf.ts
@@ -900,6 +903,7 @@ pipeline/check-deutsch-termin-offen.ts
 pipeline/check-deutsch-termin-offen-bau.ts
 pipeline/check-sammel-titel.ts
 pipeline/check-sammel-unzugeordnet.ts
+pipeline/check-sammel-zeile.ts
 pipeline/check-sammelartikel-bestandsabgleich.ts
 pipeline/check-sammelartikel-erledigt.ts
 pipeline/check-sammelartikel-poc-ausschluss.ts
@@ -1118,6 +1122,7 @@ pipeline/check-unsicheres-raus.ts
 pipeline/check-urteil-art.ts
 pipeline/check-urteil-fremde-adresse.ts
 pipeline/check-urteil-frueh.ts
+pipeline/check-urteil-selbe-seite.ts
 pipeline/check-urteil-spaet.ts
 pipeline/check-urteile-ablauf.ts
 pipeline/check-us-nein-adresse.ts

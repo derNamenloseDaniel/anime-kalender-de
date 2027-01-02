@@ -22,6 +22,7 @@ import { mitTakt, wochentaktVermerke } from './sammel-takt.ts'
 import { deutschTerminOffen } from './deutsch-termin-offen.ts'
 import { istKalenderTag, jahrOhneAngabe } from './kalender-tag.ts'
 import { folgenbereichDesEintrags } from './folgenbereich-meldung.ts'
+import { anbieterDerZeile, istBeigabe, kompletteFolgen } from './sammel-zeile.ts'
 
 export interface SammelEintrag {
   titel: string
@@ -44,6 +45,8 @@ export interface SammelEintrag {
   nurUntertitel?: true
   /** „Deutsch (Termin offen)“: deutsche Fassung zugesagt, `datum` ist aber nur der Start mit Untertiteln (`lib/deutsch-termin-offen.ts`). */
   terminOffen?: true
+  /** „Laufzeit: 107 Minuten“ statt „Episoden:“: Der Eintrag ist ein Film. */
+  film?: true
   /** „Hinweis: Rückkehr ins Programm“: Der Anbieter führte den Titel schon einmal. */
   rueckkehr?: true
   /** Die Anbieter laut „Stream:" — im Klartext. */
@@ -52,8 +55,11 @@ export interface SammelEintrag {
   seite?: string
 }
 
-/** Überschriften der Anbieter-Sammelartikel: „Netflix: Alle Anime-Neuzugänge im Oktober 2026" u. ä. */
-export const ANBIETER_SAMMELARTIKEL = /Disney\+.{0,60}(?:ergänzt|und mehr|weitere)|Neuzugänge|Neuzugang|Katalogtitel|Simulcasts (?:und|für)|neue (?:Herbst|Winter|Frühlings|Sommer)-Simulcasts|Simulcast-Lizenzen/i
+/**
+ * Überschriften der Anbieter-Sammelartikel: „Netflix: Alle Anime-Neuzugänge im Oktober 2026" u. ä., auch ohne das Wort „Neuzugänge“: „Zwei Anime-Klassiker ab sofort
+ * bei aniverse verfügbar“, „13 Anime-Filme ab sofort kostenlos auf Joyn verfügbar“ (sechs solche Artikel vom 01.12.2026 bis 01.01.2027 las niemand ganz).
+ */
+export const ANBIETER_SAMMELARTIKEL = /Anime-(?:Filme|Klassiker|Titel|Serien|Fortsetzungen)\b.{0,20}\bab sofort\b|Disney\+.{0,60}(?:ergänzt|und mehr|weitere)|Neuzugänge|Neuzugang|Katalogtitel|Simulcasts (?:und|für)|neue (?:Herbst|Winter|Frühlings|Sommer)-Simulcasts|Simulcast-Lizenzen/i
 
 /** Artikel-HTML → Text mit einer Zeile je Absatz, Listenpunkt und Umbruch — die Vorlage ist zeilenweise. */
 export function artikelZeilen(html: string): string {
@@ -83,7 +89,7 @@ export function mitPrimeSeiten(eintraege: SammelEintrag[], html: string): Sammel
   }))
   return eintraege.map((e) => {
     const passend = bloecke.filter((b) => {
-      const k = /»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(|$)/.exec(b.kopf)
+      const k = /»(.+?)«\s*(?:(?:[–-]\s*|(?=\+))([^()]+?))?\s*(?:\(|$)/.exec(b.kopf)
       return k?.[1]?.trim() === e.titel && (k[2]?.trim() ?? '') === (e.zusatz ?? '')
     })
     const seiten = new Set(passend.flatMap((b) => [...b.seiten]))
@@ -106,7 +112,7 @@ const MONATE: Record<string, number> = {
   dezember: 12,
 }
 const KOPF =
-  /^\s*(?:Ab\s+)?(?:(\d{1,2})\.\s*(?:([A-Za-zÄÖÜäöü]+)|(\d{1,2})\.)|(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)|sofort):\s*»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
+  /^\s*(?:Ab\s+)?(?:(\d{1,2})\.\s*(?:([A-Za-zÄÖÜäöü]+)|(\d{1,2})\.)|(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)|sofort):\s*»(.+?)«\s*(?:(?:[–-]\s*|(?=\+))([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
 
 function iso(tag: number, monat: number, veroeffentlicht: string): string | undefined {
   const jahr = jahrOhneAngabe(monat, veroeffentlicht)
@@ -123,12 +129,17 @@ interface Kopf {
   klammer?: string
 }
 
-/** „Rückkehr ins Programm“ (aniverse) oder „… aus dem Crunchyroll-Katalog entfernt und sind nun wieder verfügbar“: 66 Sammelartikel gelesen am 23.12.2026, keine dritte Form. */
-const RUECKKEHR = /^Rückkehr ins Programm|\bentfernt\b.*\bwieder verfügbar\b/i
+/**
+ * „Rückkehr ins Programm“ (aniverse), „… aus dem Crunchyroll-Katalog entfernt und sind nun wieder verfügbar“, „Die Serie war zuvor schon einmal verfügbar“ (Prime Video) und
+ * „Die Staffel war in der Vergangenheit bereits verfügbar …“ (Netflix): alle Formen in 108 Sammelartikeln, gelesen am 02.01.2027. „Der Originalton war zuvor bereits verfügbar“ ist keine.
+ */
+const RUECKKEHR = /^Rückkehr ins Programm|\bentfernt\b.*\bwieder verfügbar\b|^Die (?:Serie|Staffel) war (?:zuvor schon einmal|in der Vergangenheit bereits) verfügbar/i
+/** Überschrift der Titelliste eines Artikels, der nur schon Verfügbares nennt. „Neu bei Prime Video:“ fehlte, 17 Zeilen aus sechs Artikeln blieben ohne Tag (10.10.2026 bis 01.01.2027). */
+const AB_SOFORT_LISTE = /^(?:Ab sofort(?:\s[^»]{0,40})?|Neu bei [^»:]{2,30}):$/i
 /** Eintragsfelder unter der Kopfzeile. */
 const FELD = /^(Simulcast|Episoden|Sprache|Stream|Hinweis|Start|Laufzeit|Synchro-Termin):\s*(.+)$/
 /** Kopfzeile ohne Tag: nur „»Titel« – Zusatz“ — sie zählt erst, wenn gleich darunter ein Feld folgt (die Titelliste oben im Artikel hat keins). */
-const KOPF_OHNE_TAG = /^»(.+?)«\s*(?:[–-]\s*([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
+const KOPF_OHNE_TAG = /^»(.+?)«\s*(?:(?:[–-]\s*|(?=\+))([^()]+?))?\s*(?:\(([^()]+)\))?\s*$/
 
 /** Erkennt die Kopfzeile eines Eintrags („1. Oktober: »Titel« – Staffel 2 (Simulcast)“ oder ohne Tag, dann mit Feld darunter). */
 function liesKopf(zeilen: string[], i: number): Kopf | undefined {
@@ -175,7 +186,7 @@ function startOhneKopfTag(feld: { start?: string; simulcast?: string; episoden?:
   /* „Serie sollte am 30. September entfernt werden“: sie war schon da, der Meldetag wäre kein Start. */
   if (!abSofortListe || feld.bleibt) return {}
   const tag = veroeffentlicht.slice(0, 10)
-  const wochentag = /Jeden\s+(\p{L}+tag)/iu.exec(feld.simulcast ?? '')?.[1]?.toLowerCase()
+  const wochentag = /Jeden\s+(\p{L}+(?:tag|woch))/iu.exec(feld.simulcast ?? '')?.[1]?.toLowerCase()
   if (wochentag === undefined || WOCHENTAG[wochentag] === undefined) return { datum: tag, datumGeschaetzt: true }
   if (!/^1(?:\s+von\s+\d+)?(?:\s+verfügbar)?$/.test(feld.episoden ?? '')) return {}
   return { datum: addDays(tag, -((weekdayIndex(tag) - WOCHENTAG[wochentag] + 7) % 7)), datumGeschaetzt: true }
@@ -186,7 +197,7 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
   const zeilen = text.split('\n').map((z) => z.trim()).filter(Boolean)
   const nachTitel = new Map<string, SammelEintrag & { felder: number }>()
   const vermerke = wochentaktVermerke(zeilen)
-  const abSofortListe = zeilen.some((z) => /^Ab sofort(?:\s[^»]{0,40})?:$/i.test(z))
+  const abSofortListe = zeilen.some((z) => AB_SOFORT_LISTE.test(z))
   for (let i = 0; i < zeilen.length; i++) {
     const k = liesKopf(zeilen, i)
     if (!k) continue
@@ -209,14 +220,15 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
       if (!f) continue
       e.felder++
       if (f[1] === 'Start') feld.start = f[2]
+      if (f[1] === 'Laufzeit') e.film = true
       if (f[1] === 'Simulcast') {
         e.woechentlich = true
         feld.simulcast = f[2]
       }
       if (f[1] === 'Episoden') {
         feld.episoden = f[2]
-        const n = /(\d+)\s*\(komplett\)/.exec(f[2]!)
-        if (n) e.folgen = Number(n[1])
+        const n = kompletteFolgen(f[2]!)
+        if (n) e.folgen = n
       }
       if (f[1] === 'Sprache') {
         feld.sprache = f[2]
@@ -227,7 +239,7 @@ export function leseSammelartikel(text: string, veroeffentlicht: string): Sammel
       if (f[1] === 'Hinweis' && /entfernt werden/i.test(f[2]!)) feld.bleibt = true
       if (f[1] === 'Hinweis' && RUECKKEHR.test(f[2]!)) e.rueckkehr = true
       if (f[1] === 'Hinweis' && /Synchronisation noch nicht bestätigt/i.test(f[2]!)) e.deutsch = false
-      if (f[1] === 'Stream') e.stream = f[2]!.split(/,\s*/).filter((s) => !/noch nicht verfügbar/i.test(s))
+      if (f[1] === 'Stream') e.stream = anbieterDerZeile(f[2]!)
     }
     /* Kopfzeile „… (OmU)“: neu ist nur die Untertitelfassung; „Sprache: Deutsch, …“ meint den schon vorhandenen Ton (Conan 1–150 und 151–235). */
     const nurOmu = /^\s*OmU\s*$/i.test(k.klammer ?? '')
@@ -260,7 +272,7 @@ const ANBIETER: Record<string, string> = {
  * (My Happy Marriage landete so an Staffel 1), „Staffel 1 und 2" (MHA Vigilantes landete am
  * Haupt-MHA), „Part 1 und 2". Ein einzelnes „Part N“ gehört nicht hierher (`EINZELNER_PART`).
  */
-const UNKLARER_TEIL = /sonderfolge|special|ova|oad|film|movie|part|teil|\bund\b|episode\s*\d+\s*bis/i
+const UNKLARER_TEIL = /sonderfolge|special|ova|oad|film|movie|part|teil|\bund\b|\+|episode\s*\d+\s*bis/i
 /** Genau „Part N“/„Teil N“: den Teil entscheidet `releasesAus` am Namen (`teil-hinweis.ts`); findet er keinen, steht die Zeile in `nicht-zugeordnet.json`, statt hier still zu fallen (Berserk Part 2, 26.11.2026). */
 const EINZELNER_PART = /^\s*(?:part|teil)\s*0*\d{1,2}\s*$/i
 
@@ -285,7 +297,7 @@ export function sammelVerwurf(e: SammelEintrag, anbieterDesArtikels?: string): S
   if (!e.deutsch && !e.spracheOffen) return 'kein deutscher Ton'
   if (e.terminOffen) return 'deutscher Termin offen'
   if (!e.datum) return 'kein Starttag'
-  if (e.zusatz && UNKLARER_TEIL.test(e.zusatz) && !EINZELNER_PART.test(e.zusatz) && !folgenbereichDesEintrags(e)) return 'Staffel unklar'
+  if (e.zusatz && UNKLARER_TEIL.test(e.zusatz) && !EINZELNER_PART.test(e.zusatz) && !istBeigabe(e.zusatz) && !folgenbereichDesEintrags(e)) return 'Staffel unklar'
   return sammelAnbieter(e, anbieterDesArtikels).length ? undefined : 'kein Anbieter'
 }
 
@@ -344,7 +356,8 @@ export function vorschlaegeAusSammelartikel(
     if (sammelVerwurf(e, anbieterDesArtikels)) continue
     const kanalDesVorschlags = kanal ?? kanalDesEintrags(e)
     raus.push({
-      articleTitle: `»${e.titel}«${e.zusatz ? ` – ${e.zusatz}` : ''}`,
+      /* „X + OVA“: der Termin gilt dem Werk X; das Beiwerk steht auf `nicht-zugeordnet.json` (`beigabenOffen`). */
+      articleTitle: `»${e.titel}«${e.zusatz && !istBeigabe(e.zusatz) ? ` – ${e.zusatz}` : ''}`,
       articleUrl: artikel.url,
       publishedAt: artikel.publishedAt,
       category: 'streaming',
@@ -358,6 +371,7 @@ export function vorschlaegeAusSammelartikel(
       woechentlich: Boolean(e.woechentlich),
       ...(kanalDesVorschlags ? { kanal: kanalDesVorschlags } : {}),
       ...(e.rueckkehr ? { rueckkehr: true as const } : {}),
+      ...(e.film ? { film: true as const } : {}),
       ...(e.seite ? { seite: e.seite } : {}),
     })
   }

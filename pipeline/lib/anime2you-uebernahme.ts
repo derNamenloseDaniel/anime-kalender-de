@@ -225,6 +225,13 @@ function releaseAus(v: GespeicherterVorschlag, t: Title, platform: string, tag: 
   }
 }
 
+const KEIN_STREAM = new Set(['tv', 'kino', 'disc'])
+/**
+ * Ein Handtermin am Artikel gilt für seine Art: Der Joyn-Start von Hand ist nicht die Sendung, die derselbe Artikel meldet (1088431, vier Filme im Januar 2027: die
+ * Sendungen auf ProSieben MAXX fielen weg, sobald der Joyn-Start von Hand eingetragen war).
+ */
+const artikelSchluessel = (titleId: number, platform: string, url: string): string => `${titleId}|${KEIN_STREAM.has(platform) ? platform : 'stream'}|${ohneSchraegstrich(url)}`
+
 /** Die Abgleichs-Mengen gegen `vorhanden`: Weg → Releases, und die Titel, deren Artikeladresse ein Handeintrag schon nennt. */
 function bestandsSicht(vorhanden: Release[]) {
   const jeWeg = new Map<string, Release[]>()
@@ -232,7 +239,7 @@ function bestandsSicht(vorhanden: Release[]) {
   for (const r of vorhanden) {
     const k = wegSchluessel(r.titleId, r.platform, r.sender)
     jeWeg.set(k, [...(jeWeg.get(k) ?? []), r])
-    for (const u of r.sources ?? []) handArtikel.add(`${r.titleId}|${ohneSchraegstrich(u)}`)
+    for (const u of r.sources ?? []) handArtikel.add(artikelSchluessel(r.titleId, r.platform, u))
   }
   return { jeWeg, handArtikel, slugs: new Set(vorhanden.map((r) => r.slug)) }
 }
@@ -293,7 +300,7 @@ export function uebernahmeAus(e: UebernahmeEingabe): UebernahmeErgebnis {
     /* Ein Band („Vol. 2“) ist eine Ausgabe: je Band gilt der Tag des neuesten Artikels (er kommt zuerst), der ältere Tag desselben Bands ist überholt. Ohne erkennbaren Band gilt der Tag. */
     const band = platform === 'disc' ? (volNummer(z?.name ?? v.titel) ?? (z ? undefined : bandImSatz(v.zitat))) : undefined
     const k = `${wegSchluessel(t.id, platform, v.sender ?? undefined)}${platform === 'disc' ? `|${band !== undefined ? `vol${band}` : tag}` : ''}${bereich ? `|ab${bereich.von}` : ''}`
-    if (gleichTag || sicht.handArtikel.has(`${t.id}|${ohneSchraegstrich(v.quelle)}`) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
+    if (gleichTag || sicht.handArtikel.has(artikelSchluessel(t.id, platform, v.quelle)) || (platform !== 'disc' && vorher.some((r) => r.automatisch))) {
       zaehle(gezaehlt, 'schonBelegt')
       /* Der neueste Artikel eines Bands ist schon belegt: ein älterer Tag desselben Bands darf nicht an seine Stelle rücken. */
       if (band !== undefined) neu.add(k)

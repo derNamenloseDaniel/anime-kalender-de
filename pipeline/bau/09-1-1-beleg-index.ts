@@ -1,5 +1,5 @@
 import { adressGleich, adressKern, dubKey, type DubCheck } from '../lib/dub-confirmed.ts'
-import { kanalAusNotiz } from '../lib/amazon-adresse.ts'
+import { kanalAusNotiz, zugangAusNotiz } from '../lib/amazon-adresse.ts'
 import { vergleicheBelege } from '../lib/staerkste-seite.ts'
 import { type PlatformId, type StreamLink, type Title } from '../../shared/types.ts'
 import { log } from '../lib/util.ts'
@@ -118,7 +118,7 @@ export function ergaenzeZweiteAusgaben({ checksJePlattform, titles }: {
     for (const c of liste) if (c.url && !neuestes.has(adressKern(c.url))) neuestes.set(adressKern(c.url), c)
     if (!wege.every((s) => neuestes.get(adressKern(s.url))?.dub === false)) continue
     for (const c of neuestes.values()) {
-      if (c.dub !== true || !/amazon\.de\/(?:dp|gp\/video\/detail)\//.test(c.url ?? '')) continue
+      if (c.dub !== true || c.urteilDerSeite || !/amazon\.de\/(?:dp|gp\/video\/detail)\//.test(c.url ?? '')) continue
       if (title.streams.some((s) => adressGleich(s.url, c.url))) continue
       title.streams.push({ platform: plattform as PlatformId, url: c.url! } as StreamLink)
       ausgabeErgaenzt++
@@ -193,11 +193,8 @@ export function kanalUndZugangJeAdresse({ alleChecks }: {
     if (c.platform !== 'primevideo' || !c.url) continue
     const k = adressKern(c.url)
     if (/Abos: /.test(c.note ?? '') && !kanalJeAdresse.has(k)) kanalJeAdresse.set(k, kanalAusNotiz(c.note))
-    const z = /zugang=([a-z_]+)/.exec(c.note ?? '')?.[1]
-    if (z && !zugangJeAdresse.has(k)) {
-      if (z === 'abo' || z === 'abo_und_kauf') zugangJeAdresse.set(k, 'abo')
-      else if (z === 'kauf' || z === 'kauf_oder_leihe') zugangJeAdresse.set(k, 'kauf')
-    }
+    const zugang = zugangAusNotiz(c.note)
+    if (zugang && !zugangJeAdresse.has(k)) zugangJeAdresse.set(k, zugang)
   }
   return { zugangJeAdresse, kanalJeAdresse }
 }

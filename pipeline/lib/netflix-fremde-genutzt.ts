@@ -79,7 +79,25 @@ export const BEKANNT: Record<string, string> = {
 }
 
 /** Zerlegt die Funde in neue (nicht in `bekannt`) und bekannte Adressen ohne Fund (zum Streichen). */
-export function teileFunde(funde: GenutzteFremde[], bekannt: Record<string, string> = BEKANNT): { neu: GenutzteFremde[]; veraltet: string[] } {
+export function teileFunde(funde: GenutzteFremde[], bekannt: Record<string, string> = BEKANNT, eigene: Record<string, EigeneSeite> = EIGENE): { neu: GenutzteFremde[]; veraltet: string[] } {
   const gefunden = new Set(funde.map((f) => f.adresse))
-  return { neu: funde.filter((f) => !(f.adresse in bekannt)), veraltet: Object.keys(bekannt).filter((a) => !gefunden.has(a)) }
+  return { neu: funde.filter((f) => !(f.adresse in bekannt)).filter((f) => !nurDerBesitzer(f, eigene[f.adresse])), veraltet: Object.keys(bekannt).filter((a) => !gefunden.has(a)) }
 }
+
+/** Der Titel, dem die Seite nachweislich gehört, und woran das gemessen ist. */
+export type EigeneSeite = { titel: number; grund: string }
+
+/**
+ * Seiten, auf die zwar fremde Zeilen geraten sind (die Sperrliste nimmt sie an ihrer Kennung heraus), deren Messwerte aber dem Besitzer
+ * gehören: an Folgentiteln und Folgenzahl gemessen (02.01.2027, Anlass Louds: Der Zuordner ordnete Staffel 3 richtig zu, der Bau stand).
+ * Frei ist nur der Besitzer; ein Beleg eines anderen Titels an der Adresse bleibt ein Fund.
+ */
+export const EIGENE: Record<string, EigeneSeite> = {
+  '81186971': {
+    titel: -68073,
+    grund: 'JustWatch nennt die Seite für „Willkommen bei den Louds“. Staffel 3 dort: 26 Folgen mit 48 Teilen, unsere Staffel 3 hat 48; 27 von 28 wiedergefundenen Folgentiteln stammen aus ihr. Die Barbie-Folgen stehen nur unter 81184735.',
+  },
+}
+
+/** Nutzt nur der Besitzer der Seite die Adresse, ist sie kein Fund. */
+const nurDerBesitzer = (f: GenutzteFremde, seite: EigeneSeite | undefined): boolean => seite !== undefined && f.belege.every((id) => id === seite.titel)

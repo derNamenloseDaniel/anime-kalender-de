@@ -18,6 +18,33 @@ function pruefe(name: string, bedingung: boolean, gefunden?: unknown): void {
   console.error(`  ✖ ${name}${gefunden === undefined ? '' : ` — gefunden: ${JSON.stringify(gefunden)}`}`)
 }
 
+/** „Ab sofort“ am 26.12. und der genannte 24.12. aus der Ankündigung (Peter Pan, Aniverse): Der Bau übernimmt den genannten Tag. */
+async function genannterTagImBau(): Promise<void> {
+  const { ergaenzeTermineAusNewsUndTv } = await import('./bau/08-news-tv.ts')
+  const a = (nr: number, am: string, datum: string, mehr: object) => ({
+    articleTitle: 'Netflix: Anime-Neuzugänge',
+    articleUrl: `https://www.anime2you.de/news/${nr}/`,
+    publishedAt: am,
+    category: 'streaming',
+    platforms: ['netflix'],
+    dates: [],
+    dub: 'unklar',
+    sammel: [{ titel: 'Gefunden', datum, deutsch: true, woechentlich: false, stream: ['Netflix'], folgen: 12, ...mehr }],
+  })
+  writeFileSync(join(wurzel, 'data', 'proposals', 'anime2you.json'), JSON.stringify({ proposals: [a(1, '2026-12-26', '2026-12-26', { datumGeschaetzt: true }), a(2, '2026-11-20', '2026-12-24', {})] }))
+  const releases: { schedule: { firstEpisodeDate: string; estimated?: boolean } }[] = []
+  const zeilen: string[] = []
+  const laut = console.log
+  console.log = (...x: unknown[]) => void zeilen.push(x.join(' '))
+  try {
+    ergaenzeTermineAusNewsUndTv({ titles: new Map([[900124, { id: 900124, franchiseId: 900124, titleDe: 'Gefunden', format: 'TV', jpYear: 2014 }]]), releases } as never)
+  } finally {
+    console.log = laut
+  }
+  pruefe('Bau: der genannte Starttag steht im Kalender, nicht der Meldetag', releases.length === 1 && releases[0]!.schedule.firstEpisodeDate === '2026-12-24' && !releases[0]!.schedule.estimated, releases)
+  pruefe('Bau: die Zahl steht im Protokoll', zeilen.some((z) => z.includes('1 Termine standen am Meldetag') && z.includes('2026-12-24')), zeilen.filter((z) => z.includes('Meldetag')))
+}
+
 async function main(): Promise<void> {
   const { releasesAus } = await import('./lib/meldungen.ts')
   const { vorschlaegeAusAllenSammelartikeln } = await import('./lib/sammelartikel.ts')
@@ -92,6 +119,7 @@ async function main(): Promise<void> {
     console.log = stumm
   }
   const imBau = JSON.parse(readFileSync(join(wurzel, 'data', 'proposals', 'nicht-zugeordnet.json'), 'utf8')) as { eintraege: { titel: string }[] }
+  await genannterTagImBau()
   pruefe('Bau: nur Edgerunners steht auf der Liste, Blue Box nicht', imBau.eintraege.length === 1 && imBau.eintraege[0]!.titel.includes('Edgerunners'), imBau.eintraege)
 }
 

@@ -69,6 +69,8 @@ assert.equal(urteil('netflix', [1, 2]), null, 'die möglichen Titel widerspreche
 
 /* `bezug` des Laufs gilt je Meldung; die Arbeitsliste wird dann nicht gefragt. */
 assert.deepEqual([...urteile({ liegt: { g: [10, 11, 12] }, bezug: { 'netflix 2': [10], 'netflix 1,5': [11] } }, [{ grund: 'g', plattform: 'netflix', vorschlag: [2] }], urteil)], [[10, true], [11, false]])
+/* Jeder Titel des Bezugs zählt: Erst der zweite widerspricht dem ersten (in beide Richtungen) oder ist überhaupt im Bestand. */
+assert.deepEqual([...urteile({ bezug: { 'netflix 1,2': [13], 'netflix 2,1': [14], 'netflix 99,2': [15], 'netflix 99,1': [16] } }, [], urteil)], [[13, null], [14, null], [15, true], [16, false]])
 
 /* Stand ohne `bezug`: die Arbeitsliste, Grund für Grund. */
 const zeile = (plattform, name, ids, zuTun) => `| ${plattform} | https://x/u | ${name} | dub | ${ids.map((id) => `[T](https://anilist.co/anime/${id})`).join('<br>') || '—'} | ${zuTun} |`

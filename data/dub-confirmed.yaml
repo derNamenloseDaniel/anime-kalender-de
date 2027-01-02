@@ -1622,6 +1622,7 @@
 - anilistId: 101571
   title: "Aggretsuko"
   platform: netflix
+  url: https://www.netflix.com/title/80198505
   dub: true
   dubRanges:
     - from: 1

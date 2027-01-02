@@ -17,8 +17,8 @@ process.env.AK_ROOT = wurzel
 const schreibe = (name: string, inhalt: unknown): void => writeFileSync(join(wurzel, name), typeof inhalt === 'string' ? inhalt : JSON.stringify(inhalt))
 const lies = <T>(name: string, vorgabe: T): T => (existsSync(join(wurzel, name)) ? (JSON.parse(readFileSync(join(wurzel, name), 'utf8')) as T) : vorgabe)
 for (const ordner of ['data/curated', 'public/data']) mkdirSync(join(wurzel, ordner), { recursive: true })
-// grundlagen.ts liest diese zwei Handdateien schon beim Import.
-for (const name of ['data/kino-ankuendigungen.yaml', 'data/anisearch-ids-hand.yaml']) schreibe(name, '[]')
+// grundlagen.ts liest die ersten zwei Handdateien schon beim Import, 13-3-listen.ts die dritte.
+for (const name of ['data/kino-ankuendigungen.yaml', 'data/anisearch-ids-hand.yaml', 'data/fanservice-urteil.yaml']) schreibe(name, '[]')
 
 let verletzt = 0
 function pruefe(name: string, ist: unknown, soll: unknown): void {
@@ -134,6 +134,18 @@ async function pruefeFilme(): Promise<void> {
   pruefe('ohne den Anime erscheint der Film wieder', lies<Title[]>('public/data/animationsfilme.json', []).length, 3)
 }
 
+/** „Shangri-La Frontier“ Staffel 3 und „MegaMan: NT Warrior AXESS“ wechselten im Dezember 2026 hinter den Umschalter „ohne Synchro“. */
+async function pruefeAnime(): Promise<void> {
+  console.log('\nAnime:')
+  const { schreibeListen } = await import('./bau/13-3-listen.ts')
+  const anime = (id: number, slug: string) => ({ id, slug, titleRomaji: slug, genres: [], streams: [] })
+  schreibe('data/kennungen.json', { titel: [[16768, 189323], [1819, 2108], [21, 900100]] })
+  schreibe('data/alte-seiten.json', [])
+  schreibe('public/data/titles.json', [anime(189323, 'shangri-la'), anime(2108, 'megaman'), anime(900100, 'bleibt')])
+  schreibeListen({ slim: [anime(900100, 'bleibt')] as never, tmdbTitles: {}, releases: [], titles: new Map(), istTot: () => false })
+  pruefe('ein Anime ohne Seite: seine Adresse trägt unsere Kennung', alteSeiten(), [[189323, '16768'], [2108, '1819']])
+}
+
 async function pruefeRegeln(): Promise<void> {
   console.log('\nRegeln:')
   const { mitNeuenUmzuegen, neuAngelegte } = await import('./bau/umzug.ts')
@@ -197,6 +209,7 @@ async function pruefeGruende(): Promise<void> {
 try {
   await pruefeSerien()
   await pruefeFilme()
+  await pruefeAnime()
   await pruefeRegeln()
   await pruefeGruende()
 } finally {

@@ -51,6 +51,8 @@ try {
   bauen()
   const uebrig = lies<{ id: number }[]>('public/data/cartoons.json')
   pruefe('Umzug bekannt, zwei Staffel-Kandidaten: Cartoon verlässt cartoons.json', uebrig.length === 0, uebrig)
+  const alteSeiten = lies<[number, string][]>('data/alte-seiten.json')
+  pruefe('… und seine Adresse steht im Gedächtnis, auch wenn TMDB den Eintrag später löscht', JSON.stringify(alteSeiten) === '[[-900001,"zz-insel"]]', alteSeiten)
   const umzug = lies<[number, number][]>('data/cartoon-umzug.json')
   pruefe('Umzug bleibt auf der ersten Staffel (kein zweiter Eintrag, kein Wechsel)', JSON.stringify(umzug) === '[[-900001,900100]]', umzug)
 

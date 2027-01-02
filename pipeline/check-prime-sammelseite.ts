@@ -57,6 +57,7 @@ assert.equal(summe(900002, 26, TEUFEL), 'offen', '12 + 12 und zwei Bonusfolgen')
 assert.equal(summe(900002, 23, TEUFEL), 'offen')
 assert.equal(summe(900002, 12, TEUFEL), 'offen')
 assert.equal(summe(900099, 24, TEUFEL), 'offen', 'der Träger steht nicht in der Reihe')
+assert.equal(summe(900001, 13, [TEUFEL[0]!, tv(900002, '2022-07-14', 25)]), 'offen', 'die Seite einer einzigen Staffel ist keine Sammelseite')
 
 /* Drei Titel: Dr. Stone: Science Future mit 12 + 12 + 13 geht auf; mit 24 passt der mittlere Teil zu beiden Nachbarn und bleibt offen. */
 const DREI = [tv(900031, '2025-01-09', 12), tv(900032, '2025-07-10', 12), tv(900033, '2026-04-02', 13)]
@@ -66,6 +67,8 @@ assert.equal(summe(900032, 24, GLEICH), 'offen', 'davor oder danach: zwei Ketten
 assert.equal(summe(900031, 24, GLEICH), '900031 1–12, 900032 13–24', 'am Rand gibt es nur eine')
 assert.equal(summe(900031, 24, [GLEICH[0]!, tv(900032, '2025-07-10', undefined), GLEICH[2]!]), 'offen', 'eine Staffel ohne Folgenzahl dazwischen')
 assert.equal(summe(900031, 24, [GLEICH[0]!, tv(900032, '2025-07-10', 12, { ohneSynchro: true }), GLEICH[2]!]), '900031 1–12, 900032 13–24', 'ein Teil ohne deutsche Fassung zählt mit, der dritte Titel bekommt nichts')
+
+assert.equal(summe(900032, 24, [tv(900030, '2023-01-09', 12), tv(900031, '2024-01-09', undefined), tv(900032, '2025-07-10', 12), GLEICH[2]!]), '900032 1–12, 900033 13–24', 'über eine Staffel ohne Folgenzahl reicht keine zweite Kette')
 
 /* Special dazwischen (Sword Art Online: War of Underworld, 12 + Folge 12.5 + 11): die 23 sind die beiden Staffeln. Mit 24 zählte die Seite es mit: offen. */
 const SPECIAL = [tv(900041, '2019-10-13', 12), tv(900042, '2020-07-05', 1, { format: 'SPECIAL', beiwerk: true }), tv(900043, '2020-07-12', 11)]
@@ -87,6 +90,9 @@ for (const [n, soll] of [[21, '900062 1–12, 900063 13–24'], [22, 'offen'], [
 }
 /* Die Schleim-Tagebücher: ein Ableger zwischen den Hälften ergänzt jede von ihnen zu 24. */
 assert.equal(summe(900071, 24, [tv(900071, '2021-01-12', 12), tv(900072, '2021-04-06', 12, { eigenesWerk: true }), tv(900073, '2021-07-06', 12)]), 'offen')
+
+/* Ein Startmonat ohne Tag reicht nicht. */
+assert.equal(summe(900081, 25, [tv(900081, '2022-04-09', 12), tv(900082, '2022-10', 13)]), 'offen')
 
 /* Reihenfolge nicht belegt: derselbe Starttag, nur ein Jahr, gar kein Jahr; eine angekündigte Staffel in einem späteren Jahr stört nicht. */
 const PAAR = [tv(900081, '2022-04-09', 12), tv(900082, '2022-10-01', 13)]
@@ -183,6 +189,7 @@ assert.deepEqual(versuch([], bezugsweg('Amazon Prime (Aniverse)', 'B0ANDERE02', 
 assert.deepEqual(versuch([prime('B0ANDERE02', { kanal: 'Aniverse' })]), schon)
 assert.deepEqual(versuch([prime('B0ANDERE02', { kanaele: ['ADN', 'aniverse'] })]), schon)
 assert.deepEqual(versuch([prime('B0ANDERE02', { kanal: 'ADN' })]), neu)
+assert.deepEqual(versuch([prime('B0ANDERE02', { kanaele: ['ADN', 'Crunchyroll'] })]), neu)
 assert.deepEqual(versuch([prime('B0ANDERE02', { kanal: 'ADN', imPrimeAbo: true })]), schon, 'im Prime-Abo braucht es keinen Kanal')
 assert.deepEqual(versuch([prime('B0ANDERE02')]), schon, 'ein Abo ohne Angabe')
 assert.deepEqual(versuch([prime('B0ANDERE02', { zugang: 'kauf' })]), neu, 'ein Kauf ersetzt kein Abo')
@@ -242,9 +249,10 @@ try {
   schreibe('data/dub-confirmed.yaml', [beleg(900002, 'B0C9FJN9TB', 24), { ...asteriskBeleg, zweiteQuelle: 'Anime2You' }])
   schreibe('data/amazon-gti-belegt.json', { 'amazon:b0c7jvlpdr': 'amzn1.dv.gti.7', 'amazon:b0gleich07': 'amzn1.dv.gti.7' })
   schreibe('public/data/franchises.json', { 900001: TEUFEL, 900021: ASTERISK })
-  const bau = (istTot: (url: string) => boolean): Title[] => {
+  const bau = (istTot: (url: string) => boolean, bezug?: Title['watchLinks']): Title[] => {
     const alle = [...teufelTitel(), ...asterisk()]
     alle[1]!.streams = [prime('B0C9FJN9TB')] // Kanäle und Prime-Abo setzt der Schritt davor aus dem Beleg
+    alle[4]!.watchLinks = bezug
     schreibeSynopsenUndReichereAn({ allTitles: alle, releases: [], kanalJeAdresse: new Map(), istTot })
     return alle
   }
@@ -254,6 +262,7 @@ try {
   kennzeichneBelegeAusDateien(fertig, new Set(), [])
   assert.deepEqual(fertig.map((t) => t.streams.map((s) => s.dubBeleg ?? '')), [[], ['hand@2026-08-25'], ['hand@2026-08-25'], ['hand@2026-08-25'], ['']])
   assert.deepEqual(wege(bau((url) => url.endsWith('B0C9FJN9TB'))[2]!), [], 'die Tot-Frage kommt beim Schritt an')
+  assert.deepEqual(wege(bau(() => false, bezugsweg('Amazon Prime (Crunchyroll)', 'B0GLEICH07'))[4]!), [], 'gleiche gti laut amazon-gti-belegt.json')
 } finally {
   rmSync(wurzel, { recursive: true, force: true })
 }

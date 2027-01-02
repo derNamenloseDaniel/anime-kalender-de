@@ -8,3 +8,4 @@ Fortsetzung von [verzeichnis-5.md](verzeichnis-5.md). Einstieg: [datensatz.md](.
 - [Alte Netflix-Meldungen mit dem heutigen Zuordner nachgelesen (01.01.2027)](netflix-alte-meldungen-nachgelesen-01-01-2027.md)
 - [RTL+ führt seinen Amazon-Kanal: gemessen und eingetragen (01.01.2027)](rtl-plus-kanal-bei-amazon-01-01-2027.md)
 - [Anbieter-Staffel ohne Nummer bei uns: drei Zeichen für den Titel (01.01.2027)](staffel-ohne-nummer-drei-zeichen-01-01-2027.md)
+- [Prime-Seite mit mehreren Staffeln: der Weg an jede davon (02.01.2027)](prime-seite-mit-mehreren-staffeln-02-01-2027.md)

@@ -84,7 +84,7 @@ gleich(
   ['In Prime enthalten Fg. 1–24 in 2 Teilen', 'Aniverse-Kanal Fg. 25–47 in 2 Teilen'],
 )
 gleich('je Kanal eine Zeile', bildVon(titel(NANA.map((s, i) => kanal(s, i < 2 ? 'Aniverse' : 'ADN')))).klappe, ['Aniverse-Kanal Fg. 1–24 in 2 Teilen', 'ADN-Kanal Fg. 25–47 in 2 Teilen'])
-gleich('Deutsch laut JustWatch am Weg steht bei den belegten', bildVon(titel(NANA.map((s, i) => (i % 2 ? { ...s, dubQuelle: 'justwatch' as const, dubStand: '2026-12-01' } : s)))).klappe, ['Fg. 1–47 in 4 Teilen'])
+gleich('Deutsch laut JustWatch am Weg steht bei den belegten', bildVon(titel(NANA.map((s, i) => (i % 2 ? { ...s, dub: undefined, dubQuelle: 'justwatch' as const, dubStand: '2026-12-01' } : s)))).klappe, ['Fg. 1–47 in 4 Teilen'])
 gleich('ohne andere Seiten steht kein leeres Raster da', /<div class="grid[^"]*"><\/div>/.test(renderToStaticMarkup(kasten(titel(NANA)))), false)
 
 const staffel = (asin: string, von: number, bis: number, dub?: true): StreamLink => weg(asin, { dub, teilBereich: { von, bis }, ...(dub ? { dubRanges: [{ from: von, to: bis, dub }] } : {}) })

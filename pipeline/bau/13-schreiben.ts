@@ -113,7 +113,7 @@ export function schreibeDatensatz({
 }: DatensatzEingaben, staffelSammel: StaffelSammel[] = []) {
   /* Der vorige Bestand muss vor dem ersten Schreiben von titles.json gelesen werden (`13-3-listen`). */
   const bekannteSeiten = bekannteSeitenAusBestand()
-  const { trenneQuelle, synopses, annKennungen, trailer } = schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdresse })
+  const { trenneQuelle, synopses, annKennungen, trailer } = schreibeSynopsenUndReichereAn({ allTitles, releases, kanalJeAdresse, istTot })
 
   const joynBelegt = belegeJoynTermine(allTitles, releases, events)
   if (joynBelegt) log(`${joynBelegt} Joyn-Termin(e) ohne ≈: Tag aus belegtem Plan, Uhrzeit = Sendeende (abgeleitet)`)

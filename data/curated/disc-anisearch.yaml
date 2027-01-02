@@ -8,6 +8,9 @@
 # Mehrere Editionen am selben Tag sind ein Eintrag — sie stehen zusammengefasst in `edition`.
 
 # Entfernt am 06.10.2026: From Bureaucrat to Villainess (12.10.); der archivierte aniSearch-Bestand führt genau diese Ausgabe mit Flagge gb, also keine deutsche Disc.
+# Entfernt am 02.01.2027, ausländische Ausgaben derselben Art: 2.5 Dimensional Seduction (207793, Flagge gb), My Gift Lvl 9999 (210609, Flagge us; ersetzt durch die deutsche Gesamtausgabe von KSM),
+#   I Parry Everything! (209338, MVM Entertainment, EAN 50…), Vampire Princess Miyu (208085, AnimEigo, EAN 07…), My Hero Academia Season 7 mit Yuei Heroes Battle (213001, Crunchyroll USA, EAN 07…).
+# Entfernt am 02.01.2027: Gods’ Games We Play, Gesamtausgabe von Crunchyroll (185053), der 01.12.2026 ist widerlegt: Anime2You 21.06.2025 „05.09. → TBA“ (/news/909447/), aniSearch seit Oktober „31.12.2027“ (Platzhalter). Wieder eintragen, sobald ein Tag genannt ist.
 
 - slug: detektei-layton-katrielles-raetselhafte-faelle-2026-10-22
   anilistId: 100785
@@ -185,37 +188,16 @@
   schedule: { firstEpisodeDate: "2026-11-19" }
   sources: ["https://www.anisearch.de/article/216205,naruto-shippuden-the-movie-collection-blu-ray-8-filme-re-release"]
 
-- slug: vampire-princess-miyu-2026-09-08
-  anilistId: 1384
-  titleDe: "Vampire Princess Miyu"
-  platform: disc
-  releaseType: disc
-  publisher: "Kazé Deutschland"
-  edition: "Limited Edition Blu-ray"
-  schedule: { firstEpisodeDate: "2026-09-08" }
-  sources: ["https://www.anisearch.de/article/208085,vampire-princess-miyu-ova-limited-edition-blu-ray"]
-
-- slug: gods-games-we-play-2026-12-01
-  anilistId: 144176
-  titleDe: "Gods’ Games We Play"
-  platform: disc
-  releaseType: disc
-  publisher: "Crunchyroll"
-  edition: "Gesamtausgabe Blu-ray"
-  # 01.12.2026 stammt aus dem aniSearch-Archiv vom 01.10.; die Seite nannte am 04.10. „31. Dez 2027“ (aniSearch-Platzhalter), am 07.11. zeigte sie ein anderes Produkt. Keine zweite Quelle: Termin bleibt, als ≈ gekennzeichnet.
-  schedule: { firstEpisodeDate: "2026-12-01", estimated: true }
-  sources: ["https://www.anisearch.de/article/185053,gods-games-we-play-gesamtausgabe-blu-ray"]
-
 - slug: memories-2026-11-18
   anilistId: 1462
   titleDe: "Memories"
   platform: disc
   releaseType: disc
-  publisher: "Sony Pictures Entertainment Deutschland GmbH"
+  publisher: "KSM Anime"
   edition: "Memories Blu-ray"
   buyUrl: https://www.amazon.de/dp/B0HG4RG4TW
-  schedule: { firstEpisodeDate: "2026-11-18" }
-  sources: ["https://www.anisearch.de/article/216207,memories-blu-ray"]
+  schedule: { firstEpisodeDate: "2026-11-19" }
+  sources: ["https://www.anisearch.de/article/216207,memories-blu-ray", https://www.anime2you.de/news/1044592/ksm-anime-zehn-disc-neuheiten-bei-amazon/]
 
 - slug: the-ancient-magus-bride-staffel-2-2026-09-18
   anilistId: 154364
@@ -242,16 +224,6 @@
     - https://collectors-junkies.com/code-geass-lelouch-of-the-rebellion-staffel-12-gesamtausgabe-auf-blu-ray-ab-september-2026/
     - https://www.amazon.de/Code-Geass-Gesamtausgabe-Staffel-Blu-ray/dp/B0H7HTWHGB
 
-- slug: 2-5-dimensional-seduction-2026-09-07
-  anilistId: 158559
-  titleDe: "2.5 Dimensional Seduction"
-  platform: disc
-  releaseType: disc
-  publisher: "Animation Digital Network (DE)"
-  edition: "Collector’s Edition Blu-ray"
-  schedule: { firstEpisodeDate: "2026-09-07" }
-  sources: ["https://www.anisearch.de/article/207793,2-5-dimensional-seduction-season-1-collectors-edition-blu-ray"]
-
 - slug: the-ancient-magus-bride-staffel-2-cour-2-2026-09-18
   anilistId: 166452
   titleDe: "The Ancient Magus’ Bride Staffel 2 (Cour 2)"
@@ -271,26 +243,6 @@
   edition: "The Movie Collection Blu-ray (8 Filme) (Re-Release)"
   schedule: { firstEpisodeDate: "2026-11-19" }
   sources: ["https://www.anisearch.de/article/216205,naruto-shippuden-the-movie-collection-blu-ray-8-filme-re-release"]
-
-- slug: my-hero-academia-yuei-heroes-battle-2026-10-20
-  anilistId: 169402
-  titleDe: "My Hero Academia: Yuei Heroes Battle"
-  platform: disc
-  releaseType: disc
-  publisher: "Crunchyroll"
-  edition: "My Hero Academia: Season 7 Blu-ray"
-  schedule: { firstEpisodeDate: "2026-10-20" }
-  sources: ["https://www.anisearch.de/article/213001,my-hero-academia-season-7-blu-ray"]
-
-- slug: i-parry-everything-2026-09-28
-  anilistId: 170695
-  titleDe: "I Parry Everything!"
-  platform: disc
-  releaseType: disc
-  publisher: "Animation Digital Network (DE)"
-  edition: "Collector’s Edition Blu-ray"
-  schedule: { firstEpisodeDate: "2026-09-28" }
-  sources: ["https://www.anisearch.de/article/209338,i-parry-everything-season-1-collectors-edition-blu-ray"]
 
 - slug: promise-of-wizard-2026-09-17
   anilistId: 170916
@@ -346,15 +298,18 @@
   schedule: { firstEpisodeDate: "2027-03-05" }
   sources: ["https://www.anisearch.de/article/201866,sakamoto-days-vol-4-4-limited-steelcase-edition-blu-ray", https://www.anime2you.de/news/1068595/28-blu-ray-verschiebungen/]
 
-- slug: my-gift-lvl-9999-unlimited-gacha-backstabbed-in-a-backwater-dungeon-i-m-out-for-
+- slug: my-gift-lvl-9999-unlimited-gacha-gesamtausgabe-2026-09-24
   anilistId: 184322
   titleDe: "My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I’m Out for Revenge!"
   platform: disc
   releaseType: disc
-  publisher: "Animation Digital Network (DE)"
-  edition: "Complete Series Blu-ray"
-  schedule: { firstEpisodeDate: "2026-09-08" }
-  sources: ["https://www.anisearch.de/article/210609,my-gift-lvl-9999-unlimited-gacha-backstabbed-in-a-backwater-dungeon-im-out-for-revenge-complete-series-blu-ray"]
+  publisher: "KSM Anime"
+  edition: "Gesamtausgabe Blu-ray"
+  buyUrl: https://www.amazon.de/dp/B0GYFBC1QK
+  schedule: { firstEpisodeDate: "2026-09-24" }
+  sources:
+    - https://www.anisearch.de/article/206522,my-gift-lvl-9999-unlimited-gacha-backstabbed-in-a-backwater-dungeon-im-out-for-revenge-gesamtausgabe-blu-ray
+    - https://www.anime2you.de/news/1048275/my-gift-lvl-9999-unlimited-gacha-synchro-trailer/
 
 - slug: kamisama-kiss-staffel-2-2026-11-15
   anilistId: 20801

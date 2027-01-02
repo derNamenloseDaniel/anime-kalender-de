@@ -9,16 +9,23 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { ROOT } from './util.ts'
 
-/** Ein Eintrag der Sperrliste: alle Zeilen unter `url` mit einer dieser Staffelkennungen oder gti sind fremd. */
+/**
+ * Ein Eintrag der Sperrliste: alle Zeilen unter `url` mit einer dieser Staffelkennungen oder gti sind fremd. Eine Prüfung kennt ihre
+ * Staffelkennung nicht; dort zählt auch die Staffelnummer, wenn die Seite selbst keine solche Staffel führt (`staffeln`, Mission Scooby-Doo:
+ * Staffel 3 bis 14 sind Archer). Sie gilt nur für Meldungen bis `bis`: Später kann die Seite diese Staffel selbst bekommen.
+ */
 export type FremdeMeldung = {
   url: string
   richtig: string
   kennungen?: string[]
   gti?: string[]
+  staffeln?: number[]
+  /** Letzter Tag der fremden Meldungen, `YYYY-MM-DD`; Pflicht neben `staffeln`. */
+  bis?: string
   beleg: string
 }
 
-type Zeile = { id: number; url: string; plattform?: string | null; gti?: string | null; staffel_text?: string | null }
+type Zeile = { id: number; url: string; plattform?: string | null; gti?: string | null; staffel_text?: string | null; staffel?: number | null; gemeldet_am?: string | null }
 
 /** Eine Test-Kulisse ohne die Datei hat nichts zu sperren; dass die echte Datei da ist, sichert `check-netflix-fremde-meldung.ts`. */
 export function ladeFremdeMeldungen(wurzel: string = ROOT): FremdeMeldung[] {
@@ -33,9 +40,12 @@ function istNetflix(f: Zeile): boolean {
   return f.plattform === 'netflix' || /netflix\.com\/title\//.test(f.url)
 }
 
+const fremdeStaffel = (f: Zeile, e: FremdeMeldung): boolean =>
+  f.staffel != null && (e.staffeln ?? []).includes(f.staffel) && Boolean(f.gemeldet_am && e.bis && f.gemeldet_am.slice(0, 10) <= e.bis)
+
 export function istFremd(f: Zeile, sperre: FremdeMeldung[]): boolean {
   return sperre.some(
-    (e) => e.url === f.url && ((f.staffel_text != null && (e.kennungen ?? []).includes(f.staffel_text)) || (f.gti != null && (e.gti ?? []).includes(String(f.gti)))),
+    (e) => e.url === f.url && ((f.staffel_text != null && (e.kennungen ?? []).includes(f.staffel_text)) || (f.gti != null && (e.gti ?? []).includes(String(f.gti))) || fremdeStaffel(f, e)),
   )
 }
 

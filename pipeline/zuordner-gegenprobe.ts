@@ -119,7 +119,7 @@ function netflixStaffeln(): NetflixStaffel[] {
     const abschnitte = abschnitteDerTitel(nachUrl.get(schluesselAdresse(`https://www.netflix.com/title/${kennung}`)) ?? [], liste, reiheVon)
     return (seite.staffeln ?? []).flatMap(({ seq, folgen, erste }): NetflixStaffel[] => {
       const meldungen = Object.entries(seite.folgen).flatMap(([nr, f]) => (f.s === seq ? [{ befund: f.b, folge_nr: Number(nr.split(':').at(-1)), titel: f.t }] : []))
-      return abschnitte.length && folgen > 1 && meldungen.length >= folgen ? [{ kennung, abschnitte, frage: { nr: seq, folgen, erste: erste ?? 1, nameBekannt: true, meldungen } }] : []
+      return abschnitte.length && folgen > 1 && meldungen.length >= folgen ? [{ kennung, abschnitte, frage: { nr: seq, folgen, erste: erste ?? 1, nameBekannt: true, davor: seite.staffeln!.filter((s) => s.seq < seq).map((s) => ({ nr: s.seq, folgen: s.folgen })), meldungen } }] : []
     })
   })
 }

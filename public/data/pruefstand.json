@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2027-01-02T02:44:15.758Z",
+ "erzeugtAm": "2027-01-02T04:47:48.709Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1590,
-   "gesamt": 1613,
-   "offen": 23,
+   "gemeldet": 1584,
+   "gesamt": 1612,
+   "offen": 28,
    "ohneSeite": 4,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
@@ -51,9 +51,33 @@
      "erneut": "Seit 01.01. nur laut Anime2You: Titel mit deutschem Ton da? Bitte melden"
     },
     {
+     "url": "https://www.amazon.de/gp/video/detail/B0FDRD62BF",
+     "titel": "Call of the Night: Season 2 (Call of the Night Season 2)",
+     "seit": "2027-01-02",
+     "erneut": "Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-08-31 deutschen Ton und tut es seit 2027-01-02 nicht mehr — bitte gegenprüfen"
+    },
+    {
      "url": "https://www.amazon.de/gp/video/detail/B0FF9V23Y4",
      "titel": "Kaiju No. 8: Staffel 2 (Kaiju No. 8 Season 2)",
      "erneut": "Zuordnung: Der Beleg nennt Folgen bis 12, unser Titel hat 11 — bitte die Folgen hier melden, damit ihre Titel zeigen, welche Folge wohin gehört"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CK4HJ1LT",
+     "titel": "Ragna Crimson",
+     "seit": "2027-01-02",
+     "erneut": "Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-08-31 deutschen Ton und tut es seit 2027-01-02 nicht mehr — bitte gegenprüfen"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0DVB75FLS",
+     "titel": "Strike Witches: Road to Berlin",
+     "seit": "2027-01-02",
+     "erneut": "Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-11-29 deutschen Ton und tut es seit 2027-01-02 nicht mehr — bitte gegenprüfen"
+    },
+    {
+     "url": "https://www.amazon.de/gp/video/detail/B0CXYFJM2C",
+     "titel": "Peter Grill and the Philosopher’s Time (Peter Grill and the Philosopher's Time)",
+     "seit": "2027-01-02",
+     "erneut": "Wiedervorlage: Eine zweite Quelle nannte hier seit 2026-10-23 deutschen Ton und tut es seit 2027-01-02 nicht mehr — bitte gegenprüfen"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0CH86XWR9",
@@ -107,6 +131,11 @@
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.2dbae059-0fb4-48a1-836a-4d3eef702b72",
      "titel": "Die Drachenreiter von Berk (DreamWorks Dragons)",
      "hinweis": "Staffeln unklar: TMDB zählt 40 Folgen insgesamt, der Anbieter kann sie anders schneiden"
+    },
+    {
+     "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.c4941261-07b6-47e2-b319-6ee2a3871f01",
+     "titel": "PopPixie",
+     "hinweis": "Staffeln unklar: TMDB zählt 52 Folgen insgesamt, der Anbieter kann sie anders schneiden"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.f345ef8c-80ca-40af-96e0-8abc424b68bf",
@@ -214,7 +243,7 @@
     "B0CH5Y7YDV": 12,
     "B0CH4WG3W1": 13,
     "B0883CSMBB": 13,
-    "B0CGHWFC5C": 24,
+    "B0GJ5H3GVC": 24,
     "B0FDRC8B5Q": 12,
     "B0CHKG67BC": 12,
     "B0DNDCFJ4N": 12,
@@ -233,11 +262,11 @@
     "B0F14S6334": 12,
     "0GZZW2CDSPJY95EL7FSWFDN6V2": 13,
     "B0GXK7RJFW": 39,
+    "B0BYTCRC1M": 13,
     "B0F4VGY2QP": 12,
     "B0CH8YTK4T": 12,
     "B0CGZYFTW2": 13,
     "B0CHQJ1TMK": 12,
-    "B0CGLYLYFZ": 10,
     "B0CJJHX83T": 10,
     "B0F5J5JTSL": 10,
     "B0B8Q9YCN5": 12,
@@ -370,7 +399,7 @@
     "B0CH3D7TB3": 20,
     "B0CHK764MZ": 21,
     "B0D88C7894": 25,
-    "B0CJLB4CMP": 25,
+    "B0CJLTMLBT": 25,
     "B0CKHPSM81": 12,
     "B0CGXBG9KL": 1,
     "B0CHQ53547": 12,
@@ -503,9 +532,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 999,
+   "gemeldet": 997,
    "gesamt": 1060,
-   "offen": 61,
+   "offen": 63,
    "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81272431",
    "ziele": [
@@ -571,6 +600,16 @@
      "seit": "2026-10-21",
      "staffeln": [
       1
+     ],
+     "film": false
+    },
+    {
+     "url": "https://www.netflix.com/title/81249833",
+     "titel": "Vinland Saga",
+     "seit": "2027-01-02",
+     "staffeln": [
+      1,
+      2
      ],
      "film": false
     },

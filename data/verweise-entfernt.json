@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-02T04:46:09.408Z",
+  "stand": "2027-01-02T04:59:13.579Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -8032,28 +8032,6 @@
       "letzterWeg": false
     },
     {
-      "titleId": 159042,
-      "titel": "Reincarnated as a Sword: Season 2",
-      "plattform": "adn",
-      "url": "https://animationdigitalnetwork.com/de/video/970-reincarnated-as-a-sword?s=2",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2027-01-02",
-      "letzterWeg": false
-    },
-    {
-      "titleId": 185515,
-      "titel": "2.5 Dimensional Seduction",
-      "plattform": "primevideo",
-      "url": "https://www.amazon.de/dp/B0D84DKFSH",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2027-01-02",
-      "letzterWeg": true
-    },
-    {
       "titleId": 204650,
       "titel": "Tougen Anki: Nikko Kegon Falls Arc",
       "plattform": "crunchyroll",
@@ -8074,6 +8052,28 @@
       "geprueftAm": null,
       "entferntAm": "2027-01-02",
       "letzterWeg": false
+    },
+    {
+      "titleId": 159042,
+      "titel": "Reincarnated as a Sword: Season 2",
+      "plattform": "adn",
+      "url": "https://animationdigitalnetwork.com/de/video/970-reincarnated-as-a-sword?s=2",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2027-01-02",
+      "letzterWeg": false
+    },
+    {
+      "titleId": 185515,
+      "titel": "2.5 Dimensional Seduction",
+      "plattform": "primevideo",
+      "url": "https://www.amazon.de/dp/B0D84DKFSH",
+      "seriesId": null,
+      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
+      "geprueftAm": null,
+      "entferntAm": "2027-01-02",
+      "letzterWeg": true
     },
     {
       "titleId": 206774,

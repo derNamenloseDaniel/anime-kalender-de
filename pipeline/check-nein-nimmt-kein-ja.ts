@@ -105,6 +105,7 @@ try {
   beide('älteres Nein, jüngeres Ja', (id) => [meldung(id, X, '2026-10-02', [[2, 3, true]]), meldung(id, X, '2026-10-01', [[1, 3, false]])], '1 ja -1–1 +2–3')
   beide('jüngeres Nein nennt alle Folgen des Ja: kein Deutsch', (id) => [meldung(id, X, '2026-10-01', [[1, 3, true]]), meldung(id, X, '2026-10-02', [[1, 4, false]])], '1 nein -1–4', '')
   beide('nur Nein bleibt Nein', (id) => [meldung(id, X, '2026-10-01', [[1, 3, false]]), meldung(id, X, '2026-10-02', [[4, 6, false]])], '1 nein -1–6', '')
+  beide('älteres Ja zu anderen Folgen steht hinter Ja und Nein in der Datei', (id) => [meldung(id, X, '2026-10-01', [[1, 3, true]]), meldung(id, X, '2026-10-02', [[1, 3, false]]), meldung(id, X, '2026-10-01', [[4, 6, true]])], '1 ja -1–3 +4–6')
 
   console.log('\nEin Nein zur ganzen Seite')
   const neinGanz = (id: number, am: string) => ganz(id, X, am, { dub: false })
@@ -124,6 +125,8 @@ try {
   pruefe('Yu-Gi-Oh! Zexal: Die Seite beginnt bei unserer Folge 50, ihre Zahl sagt nichts über 1–49', anime(seite(10015, [[50, 73, true]], 49), [GQ]), 'B0CY9PY3VC ja +50–73')
   pruefe('Seite kürzer als der Bereich: bleibt', anime(seite(900002, [[1, 24, false]], 12), [GQ]), 'B0CY9PY3VC ja -1–24')
   pruefe('am selben Tag: bleibt', anime(seite(900002, [[1, 4, true], [5, 12, false]], 12, '2026-08-25'), [GQ]), 'B0CY9PY3VC ja +1–4 -5–12')
+  pruefe('… auch ohne Nein: nur eine jüngere Lesung ergänzt', anime(seite(900002, [[1, 4, true]], 12, '2026-08-25'), [GQ]), 'B0CY9PY3VC ja +1–4')
+  pruefe('Bereich beginnt nicht bei 1, die Seite ist lang genug: bleibt', anime(seite(900002, [[5, 8, true]], 12), [GQ]), 'B0CY9PY3VC ja +5–8')
   pruefe('Cartoon: Die Seite zählt nur ihre Staffel, bleibt', cartoon(seite(-900002, [[1, 4, true]], 12), [GQ]), 'B0CY9PY3VC ja +1–4')
 
   console.log('\nMehrere Seiten: dieselbe Wahl wie bei den Anime')
@@ -139,13 +142,16 @@ try {
   const kanal = (id: number): Zeile => ganz(id, B, '2026-12-26', { dub: true }, `${gelesen('B0SEITE002', 40)} — ACHTUNG: Kanal-Titel, Amazons Sprachangabe ist hier kein Beleg`)
   pruefe('Cartoon: jüngere Kanal-Seite ohne Urteil nimmt dem Ja den Weg nicht', cartoon([voll(-900004, A, 7), kanal(-900004)]), 'B0SEITE001 ja')
   pruefe('Cartoon: nur die Kanal-Seite: Sprache offen', cartoon([kanal(-900004)]), 'B0SEITE002 offen')
+  pruefe('Cartoon: zwei Kanal-Seiten: die jüngere', cartoon([{ ...kanal(-900004), url: A, checkedAt: '2026-10-12' }, kanal(-900004), { ...kanal(-900004), url: `${AMAZON}B0SEITE003`, checkedAt: '2026-10-13' }]), 'B0SEITE002 offen')
+  const weg = { ...voll(-900004, A, 7), available: false }
+  pruefe('Cartoon: „nicht verfügbar“ zählt nicht als Weg mit Ja', String(wendeCartoonBelegeAn([titel(-900004, [])], [weg])), '0')
   pruefe('Cartoon: Ja nur an der Suche behält ihre Adresse', cartoon([ganz(-900004, 'https://www.amazon.de/s?k=x', '2026-12-26', { dub: true })].map((z) => ({ ...z, platform: 'primevideo' as const }))), 'https://www.amazon.de/s?k=x ja')
 } finally {
   rmSync(kulisse, { recursive: true, force: true })
 }
-if (faelle !== 46) {
+if (faelle !== 52) {
   fehler++
-  console.error(`  ✖ ${faelle} Fälle gelaufen, 46 erwartet`)
+  console.error(`  ✖ ${faelle} Fälle gelaufen, 52 erwartet`)
 }
 console.log(fehler ? `\n${fehler} Zusicherung(en) verletzt.` : '\nAlle Zusicherungen halten.')
 process.exit(fehler ? 1 : 0)

@@ -1,5 +1,0 @@
-kategorie: feature
-text: 'ProSieben MAXX und FUN wieder mit Sendeterminen'
-untertitel: 'Etwa Dragon Ball, Eyeshield 21 und My Hero Academia'
-wartetAuf: "Nächster Stundenlauf (Schritt TV-Programm) plus Bestandsbau nach dem Merge. Probe: public/data/events.json enthält auto-223-tv-prosieben-maxx@2026-12-18#119. Fehlt der Termin, ist der Guide-Abruf gescheitert (data/source-health.json, tv-guide)."
-seit: '2026-12-27'

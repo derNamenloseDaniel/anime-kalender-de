@@ -1,5 +1,5 @@
 {
-  "stand": "2027-01-02T04:59:13.579Z",
+  "stand": "2027-01-02T06:36:58.287Z",
   "verweise": [
     {
       "titleId": 99629,
@@ -7293,17 +7293,6 @@
       "geprueftAm": null,
       "entferntAm": "2027-01-02",
       "letzterWeg": true
-    },
-    {
-      "titleId": 150672,
-      "titel": "Oshi no Ko: Mein Star",
-      "plattform": "netflix",
-      "url": "https://www.netflix.com/title/81684733",
-      "seriesId": null,
-      "grund": "belegtes Nein: dort gibt es keine deutsche Tonspur",
-      "geprueftAm": null,
-      "entferntAm": "2027-01-02",
-      "letzterWeg": false
     },
     {
       "titleId": 154116,

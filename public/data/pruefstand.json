@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2027-01-02T04:47:48.709Z",
+ "erzeugtAm": "2027-01-02T07:16:37.373Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1584,
-   "gesamt": 1612,
+   "gemeldet": 1585,
+   "gesamt": 1613,
    "offen": 28,
    "ohneSeite": 4,
    "suchAdressen": [
@@ -233,7 +233,6 @@
     "B0CH5VT86J": 23,
     "B0CZM9P2SK": 12,
     "B0CHN32WSN": 25,
-    "B0HB4LWHTH": 12,
     "B0CJQDS7KZ": 12,
     "B0FX5S5ZV1": 12,
     "B0DMDWHYBC": 24,
@@ -558,7 +557,12 @@
     {
      "url": "https://www.netflix.com/title/81684733",
      "titel": "Oshi no Ko: Mein Star",
-     "seit": "2026-08-22",
+     "seit": "2026-10-15",
+     "staffeln": [
+      1,
+      2,
+      3
+     ],
      "film": false
     },
     {

@@ -47,6 +47,7 @@ gleich('Spielraum: drei Folgen ja, vier nein', [antwort(frage(1, 10, { meldungen
 
 gleich('Folgen ohne Titel zählen als mindestens eine: 6 doppelte und 4 offene sind nicht 11', [antwort(frage(1, 10, { meldungen: folgen(10, (i) => (i < 6 ? `Hier ${i}x/Dort ${i}x` : null)) }), schnitt(-1, 11)), antwort(frage(1, 10, { meldungen: folgen(10, (i) => (i < 6 ? `Hier ${i}x/Dort ${i}x` : null)) }), schnitt(-1, 13))], ['unsere Staffel 1 hat 11', '-1 S1 1–13'])
 gleich('Drei Teile je Folge (Lucas, die Spinne: 26 Folgen, 77 Teile)', antwort(frage(1, 8, { meldungen: folgen(8, (i) => `Eins ${i}x / Zwei ${i}x / Drei ${i}x`) }), schnitt(-1, 24)), '-1 S1 1–24')
+gleich('Eine einzige Doppelfolge ist Anfang und Ende zugleich', antwort(frage(1, 1, { meldungen: folgen(1, doppelt([])) }), schnitt(-1, 2)), '-1 S1 1–2')
 gleich('TMDB zählt die Staffel wie Netflix (Luna Petunia 3: 6 Doppelfolgen, wir führen 6)', antwort(frage(1, 12, { meldungen: folgen(12, doppelt([])) }), schnitt(-1, 12)), '-1 S1 1–12')
 
 /* Feuerwehrmann Sam: gleich viele Folgen. Rainbow High: 5 gegen 15 und 18. */
@@ -168,6 +169,7 @@ const doppelstaffel = naht({ gruppe: [...gruppe(10, 2), ...gruppe(10, 1)] })
 gleich('Der Vermerk nennt jede Umrechnung', doppelstaffel?.art === 'titel' && doppelstaffel.umrechnung, { ok: true, versatz: 0, vermerk: 'Umrechnung: Staffel 1 des Anbieters (10 Folgen) sind unsere Folgen 1–10, bestimmt durch Staffelnummer und Folgenzahl; Staffel 2 des Anbieters (10 Folgen) sind unsere Folgen 11–20, bestimmt durch Staffelnummer und Folgenzahl' })
 gleich('Zwei Staffeln in einer Gruppe', text(naht({ gruppe: [...gruppe(10, 2), ...gruppe(10, 1)] })), '-7 1–10 true 10, 11–20 true 10')
 gleich('Anime: die Nummer kommt aus der Reihe', text(naht({ ids: [2], liste: LISTE, reiheVon: reihen, anbieterStaffeln: [{ seq: 2, folgen: 13, erste: 1 }], gruppe: gruppe(13, 2) })), '2 1–13 true 13')
+gleich('Anime mit OVA beim Anbieter: 14 gegen 13', text(naht({ ids: [2], liste: LISTE, reiheVon: reihen, anbieterStaffeln: [{ seq: 2, folgen: 14, erste: 1 }], gruppe: gruppe(14, 2) })), '2 1–13 true 13')
 gleich('Ohne Staffel oder Folge, ohne Liste, bei Prime: bisheriger Grund', [naht({ gruppe: gruppe(10, null) }), naht({ gruppe: [zeile(1, 2, { folge_nr: null })] }), naht({ anbieterStaffeln: [] }), naht({ gruppe: gruppe(10, 2, { plattform: 'primevideo' }) })].map(text), [null, null, null, null])
 gleich('Staffel fehlt in der Liste des Anbieters', text(naht({ gruppe: gruppe(10, 14) })), 'Staffel 14 von „Testserie“: steht nicht in der Staffelliste des Anbieters')
 gleich('Die Naht reicht weiter, dass die Liste nur aus den Meldungen stammt', text(naht({ ohneListe: true })), 'Staffel 2 (10 Folgen) von „Testserie“: der Anbieter nennt seine Staffeln nicht, und die Folgentitel reichen nicht')

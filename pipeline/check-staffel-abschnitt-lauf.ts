@@ -210,6 +210,11 @@ gleich('Die Louds: Staffel 3 ist die der Serie, nicht der dritte Titel der Reihe
 gleich('Danger Mouse: Netflix teilt unsere Staffel 1, die Folgentitel tragen trotz anderer Summe', [belegt(ohneSumme, MAUS), zahl(ohneSumme, maus)], [['true 25–50'], 26])
 gleich('Langer Anime: Staffel 1 beginnt bei Folge 1; aus Staffel 2 kommt nur an, was ein Folgentitel nennt, der Rest bleibt liegen', [belegt(ohneSumme, 900023), zahl(ohneSumme, lang[0]!), zahl(ohneSumme, lang[1]!), grund(ohneSumme, lang[1]![0]!)], [['true 1–12', 'true 15–15'], 12, 1, 'Staffelaufteilung der Seite klären'])
 
+const teils = meldungen(netflix(900823), 2, 12, liste([1, 120], [2, 12]), (i) => (i === 2 ? 'Die lange Reise' : null))
+const geteilt = meldungen(netflix(900810), 1, 3, liste([1, 40], [2, 40]), (i) => loks[0]![i]!)
+const ohnePaar = lauf([teils, geteilt].flat(), '')
+gleich('Passt keine Staffel: Ein einzelner Folgentitel oder zwei Titel an der Seite lassen alles offen', [belegt(ohnePaar, 900023), belegt(ohnePaar, 900011), ohnePaar.erledigt.size], [[], [], 0])
+
 if (fehler.length) {
   console.error(fehler.join('\n'))
   process.exit(1)

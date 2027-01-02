@@ -30951,18 +30951,6 @@
   title: "Oggy Oggy"
   platform: netflix
   url: https://www.netflix.com/title/81105561
-  dub: true
-  dubRanges:
-    - from: 49
-      to: 87
-      dub: true
-      checked: [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87]
-  checkedAt: '2026-10-13'
-  note: "Folgen 49–87 mit deutschem Ton — Tonspuren: de|Deutsch, zxx|Kein Dialog [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: O Tannenbaum / Schöne Bescherung / Frohe Weihnachten — Netflix: Staffel 2 — Umrechnung: Staffel 2 (13 Folgen) bei Netflix: unsere Folgen 49–87, belegt durch Folgentitel (02.01.2027)"
-- anilistId: -131721
-  title: "Oggy Oggy"
-  platform: netflix
-  url: https://www.netflix.com/title/81105561
   dub: false
   dubRanges:
     - from: 1
@@ -30971,6 +30959,18 @@
       checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
   checkedAt: '2026-10-13'
   note: "Folgen 1–48 ohne deutschen Ton — Tonspuren: zxx|Kein Dialog [Original] — Gemessen in der Randprobe — gemessen: Folge 1 und 16, dazwischen nicht geprüft — Folge 16: Reparatur leicht gemacht / Von der Rolle / Meer-Katzen — Netflix: Staffel 1 — Umrechnung: Staffel 1 (16 Folgen) bei Netflix: unsere Folgen 1–48, belegt durch Folgentitel (02.01.2027)"
+- anilistId: -131721
+  title: "Oggy Oggy"
+  platform: netflix
+  url: https://www.netflix.com/title/81105561
+  dub: true
+  dubRanges:
+    - from: 49
+      to: 87
+      dub: true
+      checked: [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87]
+  checkedAt: '2026-10-13'
+  note: "Folgen 49–87 mit deutschem Ton — Tonspuren: de|Deutsch, zxx|Kein Dialog [Original], it|Italienisch, fr|Französisch, es-ES|Spanisch (Spanien), en|Englisch — Gemessen in der Randprobe — gemessen: Folge 1 und 13, dazwischen nicht geprüft — Folge 13: O Tannenbaum / Schöne Bescherung / Frohe Weihnachten — Netflix: Staffel 2 — Umrechnung: Staffel 2 (13 Folgen) bei Netflix: unsere Folgen 49–87, belegt durch Folgentitel (02.01.2027)"
 - anilistId: -231727
   title: "Der letzte Wolf von Lyssia"
   platform: netflix

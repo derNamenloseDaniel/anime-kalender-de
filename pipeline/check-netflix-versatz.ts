@@ -31,8 +31,14 @@ gleich('Eine einzige Staffel beginnt bei unserer Folge 1', [eine.paare.length, e
 gleich('Mission: Yozakura Family: 27 + 12, wir 12', ersteFolgen(staffeln([27, 12]), 12, ANIME), [null, 1])
 gleich('Aggretsuko: fünf Staffeln mit 10, wir 10: welche, ist offen', ersteFolgen(staffeln([10, 10, 10, 10, 10]), 10, ANIME), [null, null, null, null, null])
 gleich('Mit OVA: 30 + 13 gegen 12', ersteFolgen(staffeln([30, 13]), 12, ANIME), [null, 1])
+gleich('Ungefähr gleich lang: drei Folgen mehr ja, vier nicht; ab fünf Folgen', [ersteFolgen(staffeln([30, 15]), 12, ANIME), ersteFolgen(staffeln([30, 16]), 12, ANIME), ersteFolgen(staffeln([30, 5]), 6, ANIME)], [[null, 1], [null, null], [null, 1]])
 gleich('Die genaue Zahl geht der ungefähren vor', ersteFolgen(staffeln([13, 12]), 12, ANIME), [null, 1])
 gleich('Unter fünf Folgen zählt nur die genaue Zahl', ersteFolgen(staffeln([30, 4]), 5, ANIME), [null, null])
+
+/* --- Zwei Titel, zwei Staffeln: Eine kleine Abweichung ist die OVA, bei einer Reihe unter fünf Folgen ein anderer Titel. --- */
+const zweiTitel = (anbieter: number[], unsere: number[]) => ordneNachStaffelliste(staffeln(anbieter), unsere.map((folgen, i) => ({ id: ANIME + i, titel: `Titel ${i + 1}`, folgen }))).problem ?? null
+gleich('Gleich kurz, drei mehr, fünf gegen sechs', [zweiTitel([12, 3], [12, 3]), zweiTitel([12, 15], [12, 12]), zweiTitel([12, 6], [12, 5])], [null, null, null])
+gleich('Vier gegen drei ist ein anderer Titel', zweiTitel([12, 4], [12, 3]), 'Staffel 2: Anbieter 4 Folgen, wir 3 (Titel 2)')
 
 /* --- Länger als jede Staffel: Nur der Anfang steht fest. --- */
 gleich('Naruto Shippuden: 53 + 59 + 54 von 500, nur Staffel 1', ersteFolgen(staffeln([53, 59, 54]), 500, ANIME), [1, null, null])

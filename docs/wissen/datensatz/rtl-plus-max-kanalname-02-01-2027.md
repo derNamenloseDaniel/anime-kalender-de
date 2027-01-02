@@ -11,3 +11,5 @@ JustWatch nennt den Kanal „RTL+ Max Amazon Channel“, Amazons Seite führt ih
 **Alle Kanalnamen an Prime-Wegen** (ausgelieferter Bestand, 02.01.2027): Zwei Schreibweisen meinten einen Kanal der Tabelle, „RTL+ Max“ und „Anime Digital Network Amazon Channel“ (2 Cartoon-Bezugswege, offen gelassen, nicht Teil dieser Änderung). „Aniverse“/„aniverse“ und „ProSieben FUN“/„Fun“ unterscheiden sich nur in der Großschreibung.
 
 **Wirkung:** 84 Wege „RTL+ Max“ standen auf „Sprache offen“ (38 Anime-Bezugswege, je 23 Wege an Cartoons und Filmen). Neues Deutsch bekommt keiner: Cartoons und Filme haben keinen Weg bei RTL+ selbst. Fünf doppelte offene Zeilen neben der belegten RTL+-Zeile entfallen (11061, 21459, 113415, 140960, 10012621).
+
+**Folge für fällige Termine:** Ein Termin mit Kanal „RTL+“ findet jetzt JustWatchs Angebot (`istAmazonKanal`); bisher galt er als nicht prüfbar. Im Bau-Vergleich ändert sich kein Termin.

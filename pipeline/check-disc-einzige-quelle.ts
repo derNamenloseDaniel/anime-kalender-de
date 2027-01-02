@@ -99,6 +99,7 @@ gleich('der Zeitplan wird ersetzt, nicht verändert', vorher, { firstEpisodeDate
 console.log('Titelseite gegen ältere Lesung der Artikelseite')
 const gelesen = [q(SEITE, { sagt: '2027-02-08', ausgabeAm: '2026-12-14' }), q(MELDUNG, { sagt: '2026-09-28', ausgabeAm: '2026-12-14' })]
 gleich('I Parry: die Titelseite nennt den 08.02.2027, die Lesung vom Oktober zieht mit, andere Quellen nicht', ausgabeFolgtTitelseite([q(SEITE, { sagt: '2027-02-08' }), q(MELDUNG, { sagt: '2027-02-08' })], gelesen).map((x) => [x.url, x.sagt, x.ausgabeAm]), [[SEITE, '2027-02-08', '2027-02-08'], [MELDUNG, '2026-09-28', '2026-12-14']])
+gleich('Sakamoto Days Vol. 3: die überholte Seite trägt unseren alten Tag in `sagt`; ihre Lesung bleibt', ausgabeFolgtTitelseite([q(SEITE, { sagt: '2027-01-29', stand: 'ueberholt' })], [q(SEITE, { sagt: '2027-01-29', ausgabeAm: '2027-02-12', stand: 'ueberholt' })])[0]!.ausgabeAm, '2027-02-12')
 gleich('ohne frische Aussage bleibt die Lesung; ohne Lesung entsteht keine', [ausgabeFolgtTitelseite([q(SEITE, {})], gelesen)[0]!.ausgabeAm, ausgabeFolgtTitelseite([q(SEITE, { sagt: '2027-02-08' })], [q(SEITE, { sagt: '2027-02-08' })])[0]!.ausgabeAm], ['2026-12-14', undefined])
 
 console.log(`Disc mit einziger Quelle: ${fehler ? 'FEHLER' : 'alle Zusicherungen erfüllt'}`)

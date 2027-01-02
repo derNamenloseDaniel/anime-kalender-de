@@ -97,6 +97,8 @@ const titelJetzt = einmal((): Title[] => {
   const roh = lies<Title[] | Record<string, Title>>('public/data/titles.json', [])
   return Array.isArray(roh) ? roh : Object.values(roh)
 })
+/** Der Hauptbestand in `HEAD`, also vor diesem Bau. */
+const titelAusgeliefert = einmal(() => ausHead<Title>(ROOT, 'titles'))
 const summeJetzt = einmal(() => bestandsSumme(ROOT))
 /** Samt gesperrter Staffelseiten: Gefragt wird hier nach genau einer Adresse oder nach Kanal-Titeln, nie nach „nicht verfügbar“ je Anbieter. */
 const handbelege = einmal(() => mitGesperrten(ladeHandbelege()))
@@ -196,7 +198,7 @@ function betroffen(rot: boolean, verluste: Verluste | undefined): string[] | und
 
 /** Titel und kommende Termine, die gegenüber dem ausgelieferten Stand (`HEAD`) fehlen, je mit Grund. */
 function verschwundenSeitAuslieferung(): string[] {
-  const vorher: Stand = { titel: ausHead(ROOT, 'titles'), releases: ausHead(ROOT, 'releases') }
+  const vorher: Stand = { titel: titelAusgeliefert(), releases: ausHead(ROOT, 'releases') }
   const jetzt: Stand = { titel: titelJetzt(), releases: lies<Stand['releases']>('public/data/releases.json', []) }
   const kennungen = lies<{ titel?: number[][] }>('data/kennungen.json', {}).titel ?? []
   const erklaert = new Set([...lies<Title[]>('public/data/ohne-synchro.json', []).map((x) => x.id), ...umgeleiteteKennungen(kennungen)])
@@ -208,7 +210,7 @@ function seitenSeitAuslieferung(): ReturnType<typeof seitenOhneWeiterleitung> {
   const westlich = [...lies<Title[]>('public/data/cartoons.json', []), ...lies<Title[]>('public/data/animationsfilme.json', [])]
   const kennungen = lies<{ titel?: number[][] }>('data/kennungen.json', {}).titel ?? []
   return seitenOhneWeiterleitung({
-    vorher: [...ausHead<Title>(ROOT, 'titles'), ...ausHead<Title>(ROOT, 'cartoons'), ...ausHead<Title>(ROOT, 'animationsfilme')],
+    vorher: [...titelAusgeliefert(), ...ausHead<Title>(ROOT, 'cartoons'), ...ausHead<Title>(ROOT, 'animationsfilme')],
     jetzt: [...titelJetzt(), ...westlich],
     erreichbar: new Set([...umgeleiteteKennungen(kennungen), ...[...titelJetzt(), ...westlich, ...lies<Title[]>('public/data/ohne-synchro.json', [])].map((t) => t.id)]),
     umzug: ladeUmzug(),

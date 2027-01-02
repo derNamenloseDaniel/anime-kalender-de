@@ -183,11 +183,15 @@ async function pruefeGruende(): Promise<void> {
   pruefe('Serie: gelöscht und ohne Beleg sind Gründe, belegt oder spurlos nicht', [-341401, -228674, -205118, -900001].map(grund), ['TMDB hat den Eintrag gelöscht', 'kein Anbieter, Sender oder Studio mehr', undefined, undefined])
   pruefe('Film: die Aufnahmeregel ist ein Grund, aufgenommen oder spurlos nicht', [-100013851, -100778810, -100900001].map(grund), ['Film nicht mehr aufgenommen (kurz)', undefined, undefined])
 
-  const { animeZwillingeNachName } = await import('./lib/animationsfilm-zwilling.ts')
-  const anime = (id: number, jpYear: number) => ({ id, titleEn: 'The Animatrix', jpYear, format: 'MOVIE', runtimeMin: 102 }) as unknown as Title
-  const index = { tmdbIds: new Set<number>(), nachName: new Map([['animatrix', [anime(900001, 2003), anime(900002, 2010)]], ['theanimatrix', [anime(900003, 2004)]]]) }
-  const namen = animeZwillingeNachName(ANIMATRIX as never, index)
-  pruefe('Zwillinge nach Name: beide Namen des Films, nur passendes Jahr, je einmal', namen.map((t) => t.id).sort(), [900001, 900003].filter((id) => namen.some((t) => t.id === id)).sort())
+  const { seitenOhneWeiterleitung } = await import('./lib/bestand-seiten.ts')
+  const viele = Array.from({ length: 22 }, (_, i) => ({ id: -900100 - i, slug: `weg-${i}`, titleEn: `Weg ${i}` }))
+  const meldung = seitenOhneWeiterleitung({ vorher: viele, jetzt: [], erreichbar: new Set(), umzug: [], alteSeiten: [], akJeTitel: new Map(), grund: (id) => (id === -900100 ? 'bekannt' : undefined) })
+  pruefe('Massenabgang: 20 Zeilen und der Rest als Zahl, Bekanntes getrennt', [meldung.auffaellig.length, meldung.auffaellig.at(-1), meldung.erklaert], [21, '… und 1 weitere', ['Titelseite ohne Weiterleitung: Weg 0 (/t/weg-0/) – bekannt']])
+
+  const { animeFilmIndex, animeZwillingeNachName } = await import('./lib/animationsfilm-zwilling.ts')
+  const anime = (id: number, titleEn: string, jpYear: number, titleRomaji?: string) => ({ id, titleEn, titleRomaji, jpYear, format: 'MOVIE', runtimeMin: 102 }) as unknown as Title
+  const index = animeFilmIndex([anime(900001, 'The Animatrix', 2003, 'Animatrix'), anime(900002, 'Animatrix', 2010), anime(900003, 'Animatrix', 2004), anime(900004, 'Matrix', 2003)], {})
+  pruefe('Zwillinge nach Name: beide Namen des Films, nur passendes Jahr, je einmal', animeZwillingeNachName(ANIMATRIX as never, index).map((t) => t.id), [900001, 900003])
 }
 
 try {

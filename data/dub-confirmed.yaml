@@ -3172,6 +3172,7 @@
       to: 24
       dub: false
       checked: [1, 2, 24]
+  nichtImBestand: true
   checkedAt: '2026-08-22'
   note: "Folgen 1–24 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original] — 1 Tonspuren, 0 Audiodeskriptionen"
 - anilistId: 112625
@@ -4325,6 +4326,7 @@
       to: 24
       dub: false
       checked: [1, 2, 24]
+  nichtImBestand: true
   checkedAt: '2026-08-22'
   note: "Folgen 1–24 ohne deutschen Ton — Tonspuren: ja|Japanisch [Original] — 1 Tonspuren, 0 Audiodeskriptionen"
 # --- Aus dem Browser gemeldet, abgeholt am 2026-08-23 ---

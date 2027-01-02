@@ -21,6 +21,6 @@ Probe: `pipeline/check-nein-nimmt-kein-ja.ts`.
 **Dabei gefunden, in den Belegen berichtigt:**
 
 - One Piece: Sechs Netflix-Meldungen trugen die Nummer innerhalb der Staffel (1–16 statt 62–77).
-- Saiki K. (21804): Die „deutsche Folge 1“ heißt „Neuauflage der spielsüchtigen Mädchen“ und ist Folge 1 von Kakegurui ×× (100876), gemeldet nach einem Seitenwechsel.
+- Saiki K. (21804): Die „deutsche Folge 1“ heißt „Neuauflage der spielsüchtigen Mädchen“ und ist Folge 1 von Kakegurui ×× (100876), gemeldet nach einem Seitenwechsel. Ohne sie gibt es keinen deutschen Weg, der Titel steht nicht mehr im Bestand (`nichtImBestand`).
 - Karmas Welt: 81516765 zeigt Musikvideos, die Serie steht unter 81021116. Rhyme Time Town: 80226787 statt der Mitsing-Serie. Beide Links stehen ohne Sprachurteil.
 - DuckTales (-72350): Alle drei Staffeln stehen laut JustWatch unter entity-4da7fce0. Was entity-8603eb8d ist, weiß niemand.

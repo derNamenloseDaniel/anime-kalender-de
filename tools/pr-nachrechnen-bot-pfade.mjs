@@ -46,7 +46,6 @@ export const BOT_DATEIEN_OHNE_LESER = [
   'data/ann-raw',
   'data/beleg-fehlschlaege.json',
   'data/bestand-historie.jsonl',
-  'data/folgen-zuordnung.json',
   'data/imdb-ids.json',
   'data/kanal-widerspruch.json',
   'data/meldungen-liegen.json',

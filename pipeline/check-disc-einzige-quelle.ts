@@ -67,10 +67,12 @@ const artikel: DiscIndex['artikel'] = {
   14: { ean: '4988003000001', publisher: 'Avex Pictures Inc.' },
   15: { ean: '1300000000001', publisher: 'Discotek Media' },
   16: { ean: '1400000000001', publisher: 'Discotek Media' },
+  18: { ean: '5051890000003', publisher: 'Warner Home Video - DVD' },
   17: { ean: '50610855204', publisher: 'MVM Entertainment Ltd.' },
 } as unknown as DiscIndex['artikel']
 const deutsche = verlageMitDeutsch(artikel)
-gleich('Verlage mit deutschem Ton unter ausländischer EAN; Crunchyrolls deutsche Discs haben eine Schweizer', [...deutsche], ['peppermint anime GmbH', 'Warner Bros. Entertainment GmbH'])
+gleich('Firmen und Verlage mit deutschem Ton unter ausländischer EAN; Crunchyrolls deutsche Discs haben eine Schweizer', [...deutsche], ['0190758', 'peppermint anime GmbH', '5051890', 'Warner Bros. Entertainment GmbH'])
+gleich('weder derselbe Verlag unter anderer Firma (peppermint) noch dieselbe Firma unter anderem Verlagsnamen (Warner Home Video) gilt als ausländisch', [5, 9, 18].map((n) => istAuslandsausgabe(artikel[n], deutsche)), [false, false, false])
 gleich('ausländisch: MVM, AnimEigo, Crunchyroll USA (UPC), Aniplex USA, Australien, Japan, USA bis 13', Object.keys(artikel).filter((n) => istAuslandsausgabe(artikel[n], deutsche)).map(Number), [1, 2, 3, 12, 13, 14, 15])
 gleich('unbekannter Artikel: keine Aussage', istAuslandsausgabe(undefined, deutsche), false)
 const aus = (nr: number): string => `https://www.anisearch.de/article/${nr},x`

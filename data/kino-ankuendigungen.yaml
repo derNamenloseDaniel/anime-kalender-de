@@ -90,10 +90,12 @@
   title: "The Eminence in Shadow: Lost Echoes (Kage no Jitsuryokusha ni Naritakute!: Zankyou-hen)"
   deZeitraum: "2027"
   verleih: "peppermint anime"
-  note: "auf der AnimagiC für deutsche Kinos lizenziert, noch ohne Termin und Fassung"
-  checkedAt: '2026-09-13'
+  fassung: "beides"
+  note: "auf der AnimagiC für deutsche Kinos lizenziert, Sprache laut Anime2You Deutsch und Japanisch mit Untertiteln, noch ohne Termin"
+  checkedAt: '2027-01-02'
   sources:
     - https://www.anime2you.de/news/1036645/eminence-in-shadow-lost-echoes-im-kino/
+    - https://www.anime2you.de/news/1036799/peppermint-anime-zehn-neue-lizenzen-und-disc-titel/
     - https://animecorner.me/the-eminence-in-shadow-movie-reveals-new-trailer-and-visual-2027-release-date/
 
 - anilistId: 183418

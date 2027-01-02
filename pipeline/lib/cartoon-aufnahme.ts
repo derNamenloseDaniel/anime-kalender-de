@@ -6,6 +6,7 @@
  * Produzenten ist: ein Netzwerk, das kein Webkanal ist, oder ein Produktionsstudio. Der Eintrag bleibt in `data/cartoons.json` und
  * erscheint von selbst, sobald TMDB Anbieter, Sender oder Studio nachträgt (verschoben, nicht gelöscht).
  */
+import { SERIE_IM_FILM } from './serie-als-film.ts'
 import type { CartoonEintrag } from './cartoons.ts'
 import { titelSchluessel } from './zuordnung.ts'
 
@@ -66,9 +67,10 @@ function vereint(bleibt: CartoonEintrag, weicht: CartoonEintrag): CartoonEintrag
   return { ...weicht, ...eigene, anbieterDe: [...new Set([...bleibt.anbieterDe, ...weicht.anbieterDe])] } as CartoonEintrag
 }
 
-/** Die Rohdatei nach den beiden Handlisten oben. Ein Paar bleibt getrennt, wenn der bleibende Eintrag fehlt oder tot ist; ein toter weicht ohne seine Angaben. */
+/** Die Rohdatei nach den Handlisten oben, ohne die Serien, die als Film geführt werden (`SERIE_IM_FILM`). Ein Paar bleibt getrennt, wenn der bleibende Eintrag fehlt oder tot ist; ein toter weicht ohne seine Angaben. */
 export function mitHandkorrekturen(roh: Record<string, CartoonEintrag>, doppelt = SERIE_VON_HAND, falsch = FALSCHE_BESCHREIBUNG): Record<string, CartoonEintrag> {
   const raus = { ...roh }
+  for (const id of Object.keys(SERIE_IM_FILM)) delete raus[id]
   for (const [weicht, bleibt] of Object.entries(doppelt)) {
     const [alt, neu] = [raus[weicht], raus[bleibt]]
     if (!lebt(neu)) continue

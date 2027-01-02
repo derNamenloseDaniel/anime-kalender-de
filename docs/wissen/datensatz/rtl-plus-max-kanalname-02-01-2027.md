@@ -13,3 +13,5 @@ JustWatch nennt den Kanal „RTL+ Max Amazon Channel“, Amazons Seite führt ih
 **Wirkung:** 84 Wege „RTL+ Max“ standen auf „Sprache offen“ (38 Anime-Bezugswege, je 23 Wege an Cartoons und Filmen). Neues Deutsch bekommt keiner: Cartoons und Filme haben keinen Weg bei RTL+ selbst. Fünf doppelte offene Zeilen neben der belegten RTL+-Zeile entfallen (11061, 21459, 113415, 140960, 10012621).
 
 **Folge für fällige Termine:** Ein Termin mit Kanal „RTL+“ findet jetzt JustWatchs Angebot (`istAmazonKanal`); bisher galt er als nicht prüfbar. Im Bau-Vergleich ändert sich kein Termin.
+
+**Nebenbefund, offen:** Super Wings Staffel 2 und 4 (10014353, 10016008) haben eine Prime-Seite mit Abo `rtlde` im Handbeleg, aber keinen Prime-Weg. `ergaenzeHandAdressen` (`09-2`) nimmt je Titel und Anbieter nur einen Beleg; hier ist es die zweite, nicht verfügbare Seite. Über alle Kanäle 4 Titel.

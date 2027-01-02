@@ -1,18 +1,16 @@
 {
- "erzeugtAm": "2027-01-01T23:12:43.861Z",
+ "erzeugtAm": "2027-01-02T02:44:15.758Z",
  "anbieter": [
   {
    "name": "Amazon",
    "plattform": "primevideo",
-   "gemeldet": 1580,
-   "gesamt": 1605,
-   "offen": 25,
-   "ohneSeite": 6,
+   "gemeldet": 1590,
+   "gesamt": 1613,
+   "offen": 23,
+   "ohneSeite": 4,
    "suchAdressen": [
     "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
-    "https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video",
     "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
-    "https://www.amazon.de/s?k=Bikini%20Warriors&i=instant-video",
     "https://www.amazon.de/s?k=The%20Birth%20Of%20Kitaro%20-%20Das%20Geheimnis%20von%20Gegege&i=instant-video",
     "https://www.amazon.de/s?k=Black%20Butler&i=instant-video"
    ],
@@ -23,12 +21,6 @@
      "titel": "Die sieben Ritter des Königreichs der Marronniers",
      "seit": "2027-01-02",
      "erneut": "Fällig seit 02.01.: Folge 13 mit deutschem Ton da? Bitte melden"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0HKLZZ54Y",
-     "titel": "Devils' Crest",
-     "seit": "2027-01-01",
-     "erneut": "Fällig seit 01.01.: Folge 10 mit deutschem Ton da? Bitte melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HKK838BT",
@@ -43,14 +35,14 @@
     {
      "url": "https://www.amazon.de/gp/video/detail/B0HJK2XKR3",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …K2XKR3",
-     "seit": "2027-01-02",
-     "erneut": "Synchro läuft noch: am 2026-12-26 deutsch bis Folge 11 — bitte erneut melden"
+     "seit": "2026-12-11",
+     "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/gp/video/detail/0OPTCDPN7UYNAUNUCD1KACDL6P",
      "titel": "A Wild Last Boss Appeared! Staffel 2 (A Wild Last Boss Appeared! Season 2) · …ACDL6P",
-     "seit": "2027-01-02",
-     "erneut": "Synchro läuft noch: am 2026-12-26 deutsch bis Folge 11 — bitte erneut melden"
+     "seit": "2026-12-11",
+     "erneut": "Synchro läuft noch: am 2026-12-04 deutsch bis Folge 7 — bitte erneut melden"
     },
     {
      "url": "https://www.amazon.de/dp/B0F27TQK68",
@@ -69,7 +61,7 @@
      "erneut": "Amazon Prime (Crunchyroll): „deutsch“ nur angenommen, Seite nie gelesen. Bitte melden"
     },
     {
-     "url": "https://www.amazon.de/dp/B0FXJQFN8R",
+     "url": "https://www.amazon.de/gp/video/detail/B0FXJQFN8R",
      "titel": "The Dragon Dentist",
      "seit": "2027-01-01",
      "erneut": "Wiedervorlage: Deutsch gemeldet am 25.08., danach galt die Seite als in der Region nicht verfügbar; seitdem nicht mehr angesehen — bitte erneut melden"
@@ -95,10 +87,6 @@
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.a91edae6-6d15-43a2-b5cc-a9a417105282",
      "titel": "Ikki Tousen: Dragon Girls (Battle Vixens: Ikki Tousen)"
-    },
-    {
-     "url": "https://www.amazon.de/gp/video/detail/B0BZMRKTLL",
-     "titel": "Alibaba und die 40 Räuber (Ali Baba and the Forty Thieves)"
     },
     {
      "url": "https://watch.amazon.de/detail?gti=amzn1.dv.gti.750ec778-8de2-4686-89f3-b5622878b2e0",
@@ -157,6 +145,7 @@
     "B0H4NHJPMJ": 25,
     "B00WZUS3EI": 26,
     "B0CHH6TTQ6": 24,
+    "B0DMQHKWPJ": 12,
     "B0DJD3V2W9": 12,
     "B0G2P8B9N7": 48,
     "B0G5D2R3N5": 52,
@@ -514,9 +503,9 @@
   {
    "name": "Netflix",
    "plattform": "netflix",
-   "gemeldet": 992,
-   "gesamt": 1061,
-   "offen": 69,
+   "gemeldet": 999,
+   "gesamt": 1060,
+   "offen": 61,
    "ohneSeite": 17,
    "ziel": "https://www.netflix.com/title/81272431",
    "ziele": [
@@ -525,21 +514,6 @@
      "titel": "Numberblocks",
      "staffeln": [
       1
-     ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/80107103",
-     "titel": "One Piece",
-     "seit": "2027-01-01",
-     "staffeln": [
-      1,
-      2,
-      3,
-      4,
-      38,
-      39,
-      40
      ],
      "film": false
     },
@@ -579,11 +553,6 @@
      "staffeln": [
       1
      ],
-     "film": false
-    },
-    {
-     "url": "https://www.netflix.com/title/82030192",
-     "titel": "Yaiba: Samurai Legend",
      "film": false
     },
     {
@@ -967,10 +936,10 @@
    "name": "Suchadressen",
    "plattform": "suchadressen",
    "gemeldet": 0,
-   "gesamt": 4,
-   "offen": 4,
+   "gesamt": 2,
+   "offen": 2,
    "titel": 0,
-   "ohneSeite": 4,
+   "ohneSeite": 2,
    "ziel": "https://www.amazon.de/s?k=Appleseed%20XIII%3A%20Tartaros&i=instant-video",
    "ziele": [
     {
@@ -980,19 +949,11 @@
     {
      "url": "https://www.amazon.de/s?k=Basilisk%3A%20Chronik%20der%20Koga-Ninja&i=instant-video",
      "titel": "Basilisk: Chronik der Koga-Ninja"
-    },
-    {
-     "url": "https://www.amazon.de/s?k=Bikini%20Warriors&i=instant-video",
-     "titel": "Bikini Warriors"
-    },
-    {
-     "url": "https://www.amazon.de/s?k=Eureka%20Seven&i=instant-video",
-     "titel": "Eureka Seven"
     }
    ],
    "naechster": "Appleseed XIII: Tartaros",
    "hinweis": "Suchadressen ohne Titelseite: den richtigen Treffer beim Anbieter heraussuchen",
-   "ungeklaert": 10
+   "ungeklaert": 11
   }
  ]
 }

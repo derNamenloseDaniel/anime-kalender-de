@@ -89,5 +89,7 @@
   {"name":"Prime-Teile: Bestand: Teilseite: andere Anbieter zählen","datei":"pipeline/check-cartoon-wege-bestand.ts","suche":"o.platform === s!.platform && o.url","ersetze":"o.url","tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
   {"name":"Prime-Teile: Bestand: Teilseite: dieselbe Adresse zählt","datei":"pipeline/check-cartoon-wege-bestand.ts","suche":" && o.url !== s!.url","ersetze":"","tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
   {"name":"Prime-Teile: Bestand: Teilseite: Adresse ohne Folgen zählt","datei":"pipeline/check-cartoon-wege-bestand.ts","suche":" && o.dubRanges?.length)","ersetze":")","tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
-  {"name":"Prime-Teile: Bestand: Teilseite: auch mehrere Wege","datei":"pipeline/check-cartoon-wege-bestand.ts","suche":"!weitere.length && t.streams","ersetze":"t.streams","tests":["npx tsx tools/bestand-nennt-titel.test.ts"]}
+  {"name":"Prime-Teile: Bestand: Teilseite: auch mehrere Wege","datei":"pipeline/check-cartoon-wege-bestand.ts","suche":"!weitere.length && t.streams","ersetze":"t.streams","tests":["npx tsx tools/bestand-nennt-titel.test.ts"]},
+  {"name":"Prime-Teile: beleg-index: Zugang nicht aus der Notiz","datei":"pipeline/bau/09-1-1-beleg-index.ts","suche":"const zugang = zugangAusNotiz(c.note)","ersetze":"const zugang = undefined as 'abo' | undefined","tests":["npx tsx pipeline/check-prime-teile.ts"]},
+  {"name":"Prime-Teile: falscher Titel: gti nicht aus der Notiz","datei":"pipeline/lib/prime-ausgabe-falscher-titel.ts","suche":"const gti = gtiAusNotiz(b.note)","ersetze":"const gti = undefined as string | undefined","tests":["npx tsx pipeline/check-prime-ausgabe-falscher-titel.ts"]}
 ]

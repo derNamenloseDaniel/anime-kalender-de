@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import ts from 'typescript'
+import { kanalUndZugangJeAdresse } from './bau/09-1-1-beleg-index.ts'
 import { setzePrimeTeile, type TeileBilanz } from './bau/13-1-prime-teile.ts'
 import { alsDateien, BAKUGAN, HYOUKA, LAYTON, NANA, PERRINE, POKEMON_XY, TUMBLE_LEAF, ZEXAL, type EchterTitel } from './fixtures/prime-teile.ts'
 import { zugangAusNotiz } from './lib/amazon-adresse.ts'
@@ -276,6 +277,9 @@ assert.equal(teilBereiche(PERRINE, false, [13, 13, 13, 14]), '- - -', 'bei Anime
 /* Zugang und gti aus der Notiz eines Belegs. */
 const zugangJe = ['zugang=abo', 'zugang=abo_und_kauf', 'zugang=kauf', 'zugang=kauf_oder_leihe', 'zugang=unbekannt', undefined].map(zugangAusNotiz)
 assert.deepEqual(zugangJe, ['abo', 'abo', 'kauf', 'kauf', undefined, undefined])
+const mitZugang = (url: string, checkedAt: string, note: string): DubCheck => ({ anilistId: 1, platform: 'primevideo', url, checkedAt, note })
+const { zugangJeAdresse } = kanalUndZugangJeAdresse({ alleChecks: [mitZugang(`${P}B0B6793P3C`, '2026-09-01', 'zugang=abo'), mitZugang(`${P}B0B6793P3C`, '2026-09-28', 'zugang=kauf'), mitZugang(`${P}B0B6793P3C`, '2026-10-01', 'ohne Angabe')] })
+assert.deepEqual([...zugangJeAdresse.values()], ['kauf'], 'der jüngste Beleg mit Angabe')
 const GTI = 'amzn1.dv.gti.23b95e73-f703-49b7-977a-e19fe8dd59ed'
 assert.deepEqual([`zugang=kauf, gti=${GTI} — Kaufausgabe`, `gti=${GTI.slice(0, -1)}`, undefined].map(gtiAusNotiz), [GTI, undefined, undefined])
 

@@ -41,7 +41,7 @@ import { reiheJeTitel, staffelNummern, type Reiheneintrag } from './lib/staffel-
 import { verteileMeldungen } from './lib/meldungen-verteilen.ts'
 import { waehleTitel, type TitelWahl } from './lib/titel-unter-mehreren.ts'
 import { liegenGeblieben, schreibeMeldungenListe, type OhneZuordnung } from './lib/meldungen-liste.ts'
-import { grundNirgends, gruendeJeMeldung, GRUND_UMLEITUNG, schreibeLiegen, type Verworfen } from './lib/meldungen-liegen.ts'
+import { bezuegeJeMeldung, grundNirgends, gruendeJeMeldung, GRUND_UMLEITUNG, schreibeLiegen, type Verworfen } from './lib/meldungen-liegen.ts'
 import { seiteFremd } from './lib/meldung-seite.ts'
 import { passtGrob, passtZuAndererStaffel } from './lib/folgenzahl-andere-staffel.ts'
 import { ladePruefTitel } from './lib/pruef-titel.ts'
@@ -761,7 +761,8 @@ for (const a of riegel.jeAdresse.filter((x) => x.zurueck)) {
 if (!TROCKEN) haengeBelegeAn({ datei: resolve(ROOT, 'data/dub-confirmed.yaml'), zeilen, meldungen: pruefungen, heute, log, warn })
 
 if (!TROCKEN) schreibeMeldungenListe(ohneZuordnung, liste, heute)
-if (!TROCKEN) schreibeLiegen(new Map([...gruendeJeMeldung(abschnitte, ohneZuordnung, erledigteIds), ...zurueckgestellt.map((id) => [id, GRUND_UMLEITUNG] as const)]), verworfen)
+const gruende = new Map([...gruendeJeMeldung(abschnitte, ohneZuordnung, erledigteIds), ...zurueckgestellt.map((id) => [id, GRUND_UMLEITUNG] as const)])
+if (!TROCKEN) schreibeLiegen(gruende, verworfen, undefined, bezuegeJeMeldung(abschnitte, ohneZuordnung, gruende))
 
 if (Object.keys(anbieterStruktur).length && !TROCKEN) {
   writeFileSync(

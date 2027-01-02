@@ -1,0 +1,5 @@
+kategorie: bugfix
+thema: links
+titel: ['My Hero Academia', 'My Hero Academia Staffel 6', 'Haikyu!! Karasuno vs. Shiratorizawa']
+wartetAuf: 'Nächster Bestandsbau nach dem Merge. Probe: My Hero Academia (21459) und Staffel 6 (139630) haben in public/data/titles.json keinen Weg mehr an B0CWKZ91KX, Haikyu!! Karasuno vs. Shiratorizawa (21698) keinen an B0CGLYLYFZ.'
+seit: '2027-01-01'

@@ -1159,3 +1159,58 @@
   grund: 'Die Seite zeigt keine Folgen; sie liegen auf der zweiten Seite B0CGLZG87X, gemeldet und zugeordnet (Handprüfung 29.12.2026)'
   entferntAm: '2026-12-30'
   wegEntfaellt: true
+- anilistId: 166240
+  url: https://www.amazon.de/gp/video/detail/B0G58HZ8PY
+  grund: 'Die Seite führt 11 Folgen und hat dieselbe gti wie B0FD7YTKWK: Swordsmith Village Arc (145139, 11), nicht Hashira Training (8) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+- anilistId: 166240
+  url: https://www.amazon.de/gp/video/detail/B0HFNX2Y2R
+  grund: 'Die Seite führt 26 Folgen: Staffel 1 (101922), nicht Hashira Training (8); Beleg umgehängt (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+- anilistId: 21450
+  url: https://www.amazon.de/gp/video/detail/B0CJC149XP
+  grund: 'Die Seite führt 48 Folgen und hat dieselbe gti wie B0GX7VDJK3: Stardust Crusaders (20474 und 20799, 24 + 24), nicht Diamond Is Unbreakable (39) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+- anilistId: 102883
+  url: https://www.amazon.de/gp/video/detail/B0CJC149XP
+  grund: 'Die Seite führt 48 Folgen und hat dieselbe gti wie B0GX7VDJK3: Stardust Crusaders (20474 und 20799, 24 + 24), nicht Golden Wind (39) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+- anilistId: 14719
+  url: https://www.amazon.de/gp/video/detail/B0GX7VDJK3
+  grund: 'Die Seite führt 48 Folgen: Stardust Crusaders (20474 und 20799, 24 + 24), nicht die erste Serie (26, Seite B0CH1LLV72) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+- anilistId: 21459
+  url: https://www.amazon.de/gp/video/detail/B0CWKZ91KX
+  grund: 'Die Seite führt 21 Folgen und hat dieselbe gti wie B0CWLDY8GW: Staffel 7 (163139, 21), nicht Staffel 1 (13, Seite B0CH24VZJS) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+  wegEntfaellt: true
+- anilistId: 139630
+  url: https://www.amazon.de/gp/video/detail/B0CWKZ91KX
+  grund: 'Die Seite führt 21 Folgen und hat dieselbe gti wie B0CWLDY8GW: Staffel 7 (163139, 21), nicht Staffel 6 (25, Seite B0CJLB4CMP) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+  wegEntfaellt: true
+- anilistId: 21698
+  url: https://www.amazon.de/gp/video/detail/B0CGLYLYFZ
+  grund: 'Die Seite führt 25 Folgen und hat dieselbe gti wie B0CGM219R1: To the Top (106625 und 113538, 13 + 12), nicht Karasuno vs. Shiratorizawa (10, Seite B0CJJHX83T) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+  wegEntfaellt: true
+- anilistId: 106625
+  url: https://www.amazon.de/gp/video/detail/B0D36DMW2Y
+  grund: 'Die Seite führt 26 Folgen und hat dieselbe gti wie 0Q6QUJIEW346VMM87OG648DPND: Staffel 1 (20464), nicht To the Top (13, Seite B0D2NL5GYX) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+- anilistId: 21518
+  url: https://www.amazon.de/gp/video/detail/B0GJ5H3GVC
+  grund: 'Die Seite führt 24 Folgen und hat dieselbe gti wie B0CGHWFC5C: Staffel 1 (20923, 24), nicht The Second Plate (13) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+- anilistId: 116566
+  url: https://www.amazon.de/gp/video/detail/B0GXQWGBFP
+  grund: 'Die Seite führt 18 Folgen und hat dieselbe gti wie B0GSCS1W5R: Boogiepop and Others (101283, 18), nicht Akudama Drive (12, Seite B0H348BY3J) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+- anilistId: 161964
+  url: https://www.amazon.de/gp/video/detail/B0B8TNHXSN
+  grund: 'Die Seite führt 20 Folgen und hat dieselbe gti wie B0B6GH3ZK4: Staffel 1 (130298, 20), nicht Staffel 2 (12, Seite B0CJ1VR18Y) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'
+- anilistId: 18277
+  url: https://www.amazon.de/gp/video/detail/B0DJBMLXCY
+  grund: 'Die Seite führt 10 Folgen und hat dieselbe gti wie B0CH6H53HP: Strike the Blood II (21815, 8) mit der OVA Königreich der Valkyre (21098, 2), nicht Staffel 1 (24, Seite B0GKYJFFWQ) (Folgenzahl, 01.01.2027)'
+  entferntAm: '2027-01-01'

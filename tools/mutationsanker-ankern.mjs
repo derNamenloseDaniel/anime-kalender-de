@@ -67,7 +67,7 @@ const nummerEgal = (quelle, a) => !findeStelle(quelle, a).fehler && (a.zeilentex
 const brauchtBezug = (quelle, a) => a.zeile !== undefined && a.suche !== '@ENDE' && trefferZeilen(quelle, a).length > 0 && !nummerEgal(quelle, a)
 
 /** Ist `a` (ein JSON-Objekt aus der Liste) ein Anker? */
-const istAnker = (a) => typeof a.datei === 'string' && typeof a.suche === 'string' && typeof a.ersetze === 'string' && (a.zeile === undefined || Number.isInteger(a.zeile))
+export const istAnker = (a) => typeof a.datei === 'string' && typeof a.suche === 'string' && typeof a.ersetze === 'string' && (a.zeile === undefined || Number.isInteger(a.zeile))
 
 /** Alle Anker der Listen, die einen Bezugsstand brauchen (`brauchtBezug`), als [{ liste, a }]: tools/mutationsanker-bezug.mjs holt sie gesammelt. */
 export function mehrfachAnker(listen, lies, nurDatei = null, cwd = process.cwd()) {

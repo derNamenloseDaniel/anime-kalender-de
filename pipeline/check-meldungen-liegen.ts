@@ -96,7 +96,7 @@ const zeilen = [
   zeile(11, 'https://animationdigitalnetwork.com/de/video/9999-zzz', 'kein_dub', { plattform: 'adn', sprachen: '["Japanisch"]' }),
   /* Dieselbe Aussage bei Amazon: Dort verfehlt der Namensvergleich eigene Titel, sie bleibt liegen. */
   zeile(13, seite('B0OHNEDE13'), 'kein_dub', { sprachen: '["日本語"]' }),
-  /* Netflix beginnt erst bei Staffel 8: Die Aufteilung geht nicht auf, der Grund nennt das. */
+  /* Netflix beginnt erst bei Staffel 8: Die Aufteilung geht nicht auf, der Grund nennt Staffel, Folgenzahl und Titel. */
   ...[1, 2].map((n) => zeile(13 + n, 'https://www.netflix.com/title/81000002', 'dub', { plattform: 'netflix', titel: 'Staffelprobe', staffel: 8, folge_nr: n, folge: `Folge ${n}`, staffeln: '[{"seq":8,"folgen":10,"erste":1},{"seq":9,"folgen":10,"erste":1}]' })),
   /* Dieselbe Aussage, aber der Name ähnelt einem Titel von uns: bleibt liegen. */
   zeile(12, 'https://animationdigitalnetwork.com/de/video/9998-liegeprobe', 'kein_dub', { plattform: 'adn', titel: 'Liegeprobe', sprachen: '["Japanisch"]' }),
@@ -113,7 +113,7 @@ pruefe(erg.abhaken.includes(11) && erg.liegen?.verworfen.some((v) => v.id === 11
 pruefe(!erg.liste.includes('9999-zzz'), 'steht nicht in der Arbeitsliste')
 pruefe(grundVon(4) === 'Kein Titel passt zu „Zzz Unbekannt“: Titel suchen, sonst anlegen', `Grund ohne Treffer: ${grundVon(4)}`)
 pruefe(grundVon(12) === 'Nur ein ähnlicher Name zu „Liegeprobe“: Folgen vergleichen', `Grund bei ähnlichem Namen: ${grundVon(12)}`)
-pruefe(grundVon(14) === 'Staffelaufteilung des Anbieters klären' && grundVon(15) === grundVon(14), `Grund bei nicht aufgehenden Staffeln: ${grundVon(14)}`)
+pruefe(grundVon(14) === 'Staffel 8 (10 Folgen) von „Staffelprobe“: erste oder letzte Folge fehlt' && grundVon(15) === grundVon(14), `Grund bei nicht aufgehenden Staffeln: ${grundVon(14)}`)
 for (const id of [2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15]) {
   pruefe(!erg.abhaken.includes(id), `Meldung ${id} bleibt offen`)
   pruefe(Boolean(grundVon(id)), `Meldung ${id} hat einen Grund`)

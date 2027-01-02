@@ -16,7 +16,7 @@ import { vereinigeBereiche, vereinigeGleichzeitige, type DubBereich } from './du
 import { ladeYaml } from './lauf-speicher.ts'
 import { oderAusgesetzt } from './beleg-sperre.ts'
 import { gemischteTeilladung } from './teilladung.ts'
-import { ROOT } from './util.ts'
+import { readJson, ROOT } from './util.ts'
 import { adressKern, adressGleich, istSammelKern } from '../../shared/adresse-kern.ts'
 import { PLATFORMS, type PlatformId } from '../../shared/types.ts'
 import type { CartoonStaffel } from '../../shared/cartoon-staffeln-typ.ts'
@@ -28,6 +28,8 @@ import { istEinzelneBrowserTotmeldung } from './browser-tot-einzeln.ts'
 import { nurAusAdnSprung } from './handbeleg-adn-sprung.ts'
 import { ergaenzeMerkliste, MERKLISTE } from './kanal-merkliste.ts'
 import { gesperrteStaffelseiten, merkeGesperrte, wirksameSperren } from './staffelseite-gesperrt.ts'
+import type { GtiBelegt } from './prime-gleiche-gti.ts'
+import { uebertrageUrteile } from './selbe-seite.ts'
 
 export interface DubCheck {
   anilistId: number
@@ -167,6 +169,8 @@ export interface DubCheck {
   staffelseiteGesperrt?: true
   /** Nur im Lader, nie in der Datei: die zweite Adresse derselben Amazon-Seite aus der Notiz („Seitenadresse: …“); bleibt beim Verschmelzen stehen. */
   auchUnter?: string
+  /** Wie `auchUnter`, nur bei einer Filmseite: dort ist die zweite Adresse dieselbe Seite, bei Serien oft eine andere Staffel (`selbe-seite.ts`). */
+  filmAuchUnter?: string
   /** Nur neben `staffelseiteGesperrt`: die Staffelnummer, die der Anbieter auf der Seite nennt. */
   staffel?: number
 }
@@ -252,7 +256,7 @@ export function roheHandbelege(): Pick<DubCheck, 'anilistId' | 'platform' | 'url
 /** Titel, Anbieter und Adresse: Zeilen mit demselben Schlüssel meinen dieselbe Seite. */
 const seitenSchluessel = (c: DubCheck): string => `${dubKey(c.anilistId, c.platform)}|${adressKern(c.url)}`
 
-/** Die Handbelege, je Seite verschmolzen. Gesperrte Staffelseiten stehen nicht darin, sondern in `gesperrteStaffelseiten()` zu dieser Liste. */
+/** Die Handbelege, je Seite verschmolzen; ein Urteil gilt für jede belegte Adresse derselben Seite (`uebertrageUrteile`). Gesperrte Staffelseiten stehen nicht darin, sondern in `gesperrteStaffelseiten()` zu dieser Liste. */
 export function ladeHandbelege(): DubCheck[] {
   if (!existsSync(DATEI)) return []
   const raw = ladeYaml(readFileSync(DATEI, 'utf8'))
@@ -299,9 +303,11 @@ export function ladeHandbelege(): DubCheck[] {
     if (vorhanden !== undefined) out[vorhanden] = verschmelze(out[vorhanden]!, item)
     else stelle.set(schluessel, out.push(item) - 1)
   }
-  if (!gesperrt.size) return out
+  const gti = readJson<GtiBelegt>('data/amazon-gti-belegt.json', {})
+  if (!gesperrt.size) return uebertrageUrteile(out, [], gti)
   /* Ein geltendes Nein der gesperrten Seite bleibt, wie es ist; ein Ja oder ein bloßer Adressbeleg gilt nicht mehr. */
-  return merkeGesperrte(out.filter((c) => !gesperrt.has(seitenSchluessel(c)) || urteilVon(c) === 'nein'), [...gesperrt.values()])
+  const gelten = out.filter((c) => !gesperrt.has(seitenSchluessel(c)) || urteilVon(c) === 'nein')
+  return merkeGesperrte(uebertrageUrteile(gelten, [...gesperrt.values()], gti), [...gesperrt.values()])
 }
 
 /** Schlüssel für den Abgleich: ein Anime auf einer Plattform. */
@@ -365,7 +371,8 @@ export function verschmelze(a0: DubCheck, b0: DubCheck): DubCheck {
 /** Merkt die zweite Adresse derselben Amazon-Seite, bevor eine jüngere Zeile die Notiz ersetzt. */
 function mitSeitenadresse(c: DubCheck): DubCheck {
   const auchUnter = /Seitenadresse: ([A-Z0-9]{10,26})\b/.exec(c?.note ?? '')?.[1]
-  return auchUnter ? { ...c, auchUnter } : c
+  if (!auchUnter) return c
+  return { ...c, auchUnter, ...(/: Film geprüft/.test(c.note ?? '') ? { filmAuchUnter: auchUnter } : {}) }
 }
 
 /** Trägt die verschmolzene Zeile ein Ja, das allein aus Artikeln stammt? Eine Zeile mit gelesenem Ja oder ein Nein als Ergebnis macht sie zur Messung. */
